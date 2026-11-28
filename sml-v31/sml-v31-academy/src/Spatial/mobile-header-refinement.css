@@ -101,6 +101,14 @@
   }
 
   .topbar .nav > :last-child { border-bottom: 0; }
+
+  .topbar-booking:focus-visible,
+  .menu-toggle:focus-visible,
+  .topbar .nav button:focus-visible,
+  .topbar .nav a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
 }
 
 @media (max-width: 360px) {
@@ -110,4 +118,13 @@
   .brand-caption { font-size: 6px; letter-spacing: .1em; }
   .topbar-booking { min-height: 38px; padding: 0 9px; font-size: 8px; }
   .menu-toggle { flex-basis: 39px; width: 39px; height: 39px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle,
+  .menu-toggle span,
+  .topbar-booking {
+    transition: none !important;
+    animation: none !important;
+  }
 }
