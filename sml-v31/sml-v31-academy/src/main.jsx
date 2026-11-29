@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
 import AppOriginal from './App/App.jsx';
 import LegalPage from './UI/Legal/LegalPage.jsx';
+import InitialShell from './Spatial/InitialShell.jsx';
 import { RUTAS } from './Data/Legal.js';
 import './styles/global.css';
 
@@ -10,7 +11,7 @@ const Academia = lazy(() => import('./Academy/Academia.jsx'));
 const SpatialApp = lazy(() => import('./Spatial/SpatialApp.jsx'));
 
 function PublicHome() {
-  return <Suspense fallback={null}><SpatialApp /></Suspense>;
+  return <Suspense fallback={<InitialShell />}><SpatialApp /></Suspense>;
 }
 
 const ruta = window.location.pathname.replace(/\/$/, '') || '/';
