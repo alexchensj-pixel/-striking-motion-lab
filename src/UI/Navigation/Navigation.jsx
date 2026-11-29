@@ -6,7 +6,6 @@ import { goToSection, irAReservar } from '../../Scene/Transitions/navigation.js'
 // Método es una página independiente: no salta al capítulo del recorrido inmersivo.
 const MAIN = [
   { id: 'disciplinas', label: 'Disciplinas', target: 'disciplinas' },
-  { id: 'method', label: 'Método', target: 'method' },
   { id: 'training', label: 'Entrenamiento', target: 'training' },
   { id: 'founder', label: 'Sobre Alex', target: 'founder' },
   { id: 'experiences', label: 'Empresas', target: 'experiences' },
@@ -64,6 +63,9 @@ export default function Navigation() {
             </button>
           </li>
         ))}
+        <li className="nav__method-entry" data-on="false" data-id="method">
+          <a href="/metodo" onClick={() => setOpen(false)}>Conoce el método</a>
+        </li>
         <li data-on={isOn('book')} data-id={ACTION.id}>
           <button type="button" aria-current={isOn('book') ? 'true' : undefined} onClick={() => { setOpen(false); irAReservar(); }}>
             {ACTION.label}
@@ -73,3 +75,4 @@ export default function Navigation() {
     </nav>
   );
 }
+
