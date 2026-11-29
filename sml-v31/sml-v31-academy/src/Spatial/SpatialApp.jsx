@@ -25,12 +25,12 @@ class SpatialBoundary extends React.Component {
 }
 
 const navItems = [
-  ['inicio', 'Inicio'], ['metodo', 'Método'],
+  ['inicio', 'Inicio'],
   ['entrenamiento', 'Precios'], ['alex', 'Sobre Alex'], ['reserva', 'Reservar'],
   ['empresas', 'Empresas'],
 ];
-const chapterTarget = { inicio: 'entrada', metodo: 'asesoria-lab', entrenamiento: 'slot', alex: 'proof-chen', reserva: 'reserva', empresas: 'empresas' };
-const activeNavForChapter = { entrada: 'inicio', 'asesoria-lab': 'metodo', slot: 'entrenamiento', 'proof-chen': 'alex', reserva: 'reserva' };
+const chapterTarget = { inicio: 'entrada', entrenamiento: 'slot', alex: 'proof-chen', reserva: 'reserva', empresas: 'empresas' };
+const activeNavForChapter = { entrada: 'inicio', slot: 'entrenamiento', 'proof-chen': 'alex', reserva: 'reserva' };
 const spatialHeroTitle = ['Técnica de competición.', 'A tu medida.'];
 const spatialHeroContext = 'Observación técnica, análisis individual y entrenamiento adaptado a tu nivel y tus objetivos. Aprende a moverte, golpear y defenderte con criterio.';
 const spatialEvaluationText = 'No es una clase de prueba: es una sesión privada para analizar tu punto de partida, observar cómo te mueves y definir qué necesitas trabajar.';
@@ -233,7 +233,6 @@ function App() {
             <div className="hero-start-note">¿Empiezas desde cero? No necesitas experiencia previa. Entrenamos desde tu nivel y llevo el material.</div>
             <div className="hero-actions hero-actions--editorial">
               <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar evaluación · 30 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
-              <button className="secondary-cta" type="button" onClick={() => go('metodo')}>Conocer el método <span aria-hidden="true">↗</span></button>
             </div>
             <p className="hero-cta-note">Sesión privada de evaluación. Si contratas un plan mensual, descontamos los 30 € del primer mes.</p>
           </div>
@@ -246,7 +245,8 @@ function App() {
             <p className="hero-console-label">01 / SELECCIONA TU FORMATO</p>
             <div className="hero-format-cards" aria-label="Elige tu formato de entrenamiento">
           <button type="button" className={`hero-format-card ${activeService === 'individual' ? 'is-selected' : ''}`} aria-pressed={activeService === 'individual'} onClick={() => { chooseService('individual'); go('entrenamiento'); }}>
-            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="5"/><path d="M6 28v-3a10 10 0 0 1 20 0v3H6Z"/></svg><strong>1:1</strong><span>Individuales</span>
+            <svg viewBox=
+"0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="5"/><path d="M6 28v-3a10 10 0 0 1 20 0v3H6Z"/></svg><strong>1:1</strong><span>Individuales</span>
           </button>
           <button type="button" className={`hero-format-card ${activeService === 'parejas' ? 'is-selected' : ''}`} aria-pressed={activeService === 'parejas'} onClick={() => { chooseService('parejas'); go('entrenamiento'); }}>
             <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="4"/><circle cx="23" cy="12" r="3.5"/><path d="M2.5 27v-2a8.5 8.5 0 0 1 17 0v2h-17ZM19 20a7 7 0 0 1 10.5 6v1H23"/></svg><strong>Parejas</strong><span>Entrena en pareja</span>
@@ -378,7 +378,8 @@ function App() {
               <div className="plan-comparison-scroll">
                 <table className="plan-comparison-table">
                   <thead><tr><th scope="col">Atributo</th><th scope="col">Arsenal</th><th scope="col">Striker</th><th scope="col">Fight IQ</th></tr></thead>
-                  <tbody>{planComparisonRows.map((row) => <tr key={row.label}><th scope="row">{row.label}</th><td>{row.arsenal}</td><td>{row.striker}</td><td>{row.fightIq}</td></tr>)}</tbody>
+                  <tbody>{planComparisonRows.map((row) => <tr key={row.label}><th scope="row">{row.label}</th><td>{row.arsenal}</td><td>{row.striker}</td><td>{row.fightIq}</td></tr>)}</tbod
+y>
                 </table>
               </div>
             </div>}
@@ -484,7 +485,8 @@ function App() {
         <p className="eyebrow">HOSPITALITY / FORMATOS EN PROPUESTA</p>
         <div className="b2b-proposals">
           <article className="b2b-proposal"><h3>Hotel 101</h3><p>Formato propuesto para sesiones privadas individuales, en pareja o grupos de 3–4 personas. Propuesta comercial, no presentada como colaboración ejecutada.</p></article>
-          <article className="b2b-proposal"><h3>ILUNION Atrium</h3><p>Formato propuesto de entrenamiento privado para huéspedes, adaptable a la operativa y los espacios del hotel. Propuesta comercial pendiente de confirmación.</p></article>
+ 
+         <article className="b2b-proposal"><h3>ILUNION Atrium</h3><p>Formato propuesto de entrenamiento privado para huéspedes, adaptable a la operativa y los espacios del hotel. Propuesta comercial pendiente de confirmación.</p></article>
         </div>
         <p className="eyebrow">A SIMPLE PARTNERSHIP MODEL</p>
         <div className="b2b-process"><article><strong>01 · Diseñamos</strong><span>Definimos objetivo, audiencia, duración, aforo y espacio.</span></article><article><strong>02 · Producimos</strong><span>SML aporta entrenador, material y coordinación de la experiencia.</span></article><article><strong>03 · Activamos</strong><span>El partner aporta espacio y acceso al público; ejecutamos y ajustamos el formato.</span></article></div>
@@ -498,9 +500,10 @@ function App() {
     <footer className="footer footer-complete">
       <div><strong>{site.nombre}</strong><p>{site.claim} · {site.ciudad}</p><p>{site.disciplinas}</p></div>
       <div><strong>Contacto</strong><a href={waLink('Hola, quiero información sobre los entrenamientos.')} target="_blank" rel="noopener noreferrer">WhatsApp · {site.whatsappVisible}</a><a href={site.instagram.url} target="_blank" rel="noopener noreferrer">Instagram · {site.instagram.handle}</a><a href={site.maps} target="_blank" rel="noopener noreferrer">Google Maps</a></div>
-      <div><strong>Acceso</strong><a href="/academia">Academia ↗</a><a href="/mi-sml">Mi SML ↗</a><a href={RUTAS.privacidad}>Política de privacidad</a><a href={RUTAS.aviso}>Aviso legal</a></div>
+      <div><strong>Acceso</strong><a href="/metodo">Descubre el método ↗</a><a href="/academia">Academia ↗</a><a href="/mi-sml">Mi SML ↗</a><a href={RUTAS.privacidad}>Política de privacidad</a><a href={RUTAS.aviso}>Aviso legal</a></div>
       <p className="footer-bottom">© {new Date().getFullYear()} Striking Motion Lab · Madrid, España. Los servicios se realizan con reserva previa.</p>
     </footer>
   </>;
 }
 export default App;
+
