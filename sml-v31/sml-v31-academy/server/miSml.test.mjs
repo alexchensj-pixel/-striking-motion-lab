@@ -116,3 +116,14 @@ test('ADMIN: un cliente no puede listar clientes ni pedir una ficha ajena', asyn
   assert.equal(a.status, 403);
   assert.equal(b.status, 403);
 });
+
+
+test('POST informe de sesión: solo admin puede crear y responde con el informe', async () => {
+  const { atender, RUTA_ADMIN_INFORME_SESION } = await import('./miSml.js');
+  let called = false;
+  const deps = { verify: async () => ({ sub:'auth0|admin' }), adminSub:'auth0|admin', fuente:{ crearInformeSesion:async body => { called=true; return { estado:'created', informe:{ id:'recReport', contenido:body.contenido } }; } } };
+  const ok = await atender({ method:'POST', pathname:RUTA_ADMIN_INFORME_SESION, authorization:'Bearer token', body:{ contenido:'Jab-cross' } }, deps);
+  assert.equal(ok.status, 201); assert.equal(ok.body.data, 'session-report-created'); assert.equal(called, true);
+  const denied = await atender({ method:'POST', pathname:RUTA_ADMIN_INFORME_SESION, authorization:'Bearer token', body:{} }, { ...deps, verify:async()=>({sub:'auth0|student'}) });
+  assert.equal(denied.status, 403);
+});

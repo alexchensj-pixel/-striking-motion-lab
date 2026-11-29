@@ -86,3 +86,36 @@ test('Airtable: campos internos del análisis solo salen por la ruta de detalle 
   assert.equal(r.client.adminMovementAnalysis[0]['Hipótesis entrenador'], 'Solo administración');
   assert.equal(r.client.movementAnalysis[0]['Hipótesis entrenador'], undefined);
 });
+
+
+test('Airtable: crea informe de sesión, lo vincula al alumno y solo expone el resumen al cliente', async () => {
+  process.env.AIRTABLE_BASE_ID = 'appTest'; process.env.AIRTABLE_TOKEN = 'pat_test';
+  const contactId = 'rec12345678901234';
+  const calls = []; let created = null; let updated = null;
+  const fake = async (table) => {
+    calls.push(table);
+    if (table === 'Contactos') return { records: [{ id: contactId, fields: { Nombre: 'Ana', Sesiones: [{id:'recOld'}] } }] };
+    if (table === 'Sesiones') return { records: [{ id:'recReport', fields: { 'Sesión':'Informe', Fecha:'2026-11-29', Disciplina:'Muay Thai', Formato:'Personalizado', Notas:'SML_SESSION_REPORT_V1:'+JSON.stringify({ version:1, fecha:'2026-11-29', duracionMinutos:60, disciplina:'Muay Thai', contenido:'Jab y cross', tecnicas:'Jab-cross', puntosFuertes:'Buena guardia', correcciones:'Volver a guardia', siguienteObjetivo:'Mejorar distancia' }) } }] };
+    return { records: [] };
+  };
+  const createRecord = async (table, payload) => { created = {table,payload}; return { id:'recReport' }; };
+  const updateRecord = async (table, id, fields) => { updated = {table,id,fields}; };
+  const { crearInformeSesion, obtenerPorContactoId } = await import('./miSmlAirtable.js');
+  const result = await crearInformeSesion({ contactId, fecha:'2026-11-29', duracionMinutos:60, disciplina:'Muay Thai', contenido:'Jab y cross', siguienteObjetivo:'Mejorar distancia' }, { fetchTable:fake, createRecord, updateRecord });
+  assert.equal(result.estado, 'created');
+  assert.equal(created.table, 'Sesiones');
+  assert.equal(created.payload.fields['Notas'].startsWith('SML_SESSION_REPORT_V1:'), true);
+  assert.deepEqual(updated, { table:'Contactos', id:contactId, fields:{ Sesiones:['recOld','recReport'] } });
+  const client = await obtenerPorContactoId(contactId, { fetchTable:fake });
+  assert.equal(client.client.sessionReports.length, 1);
+  assert.equal(client.client.sessionReports[0].contenido, 'Jab y cross');
+  assert.equal(JSON.stringify(client.client).includes('SML_SESSION_REPORT_V1:'), false);
+});
+
+test('Airtable: rechaza informes incompletos sin escribir', async () => {
+  const { crearInformeSesion } = await import('./miSmlAirtable.js');
+  let wrote = false;
+  const result = await crearInformeSesion({ contactId:'rec12345678901234', fecha:'bad', duracionMinutos:5, disciplina:'', contenido:'' }, { fetchTable:async()=>({records:[]}), createRecord:async()=>{wrote=true;} });
+  assert.equal(result.estado, 'invalid-input');
+  assert.equal(wrote, false);
+});

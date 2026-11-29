@@ -591,3 +591,6 @@
     padding: .65rem;
   }
 }
+
+/* Session Reports: feedback concreto después de cada clase */
+.msml__report-summary{display:grid;gap:14px;padding-top:16px}.msml__report-summary p{display:grid;gap:5px;margin:0;color:var(--fg,#f5f5f5);font-size:.94rem;line-height:1.65;white-space:pre-wrap}.msml__report-summary strong{color:var(--dim,#a6a8ad);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}.msml__report-summary small{color:var(--dim,#a6a8ad);font-family:var(--font-mono,monospace);font-size:.72rem}
