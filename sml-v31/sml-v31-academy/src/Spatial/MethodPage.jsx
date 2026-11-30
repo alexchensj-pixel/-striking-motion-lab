@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { site, advisorySubstages, evaluacionInicial } from '../Data/Content.js';
+import './method-page.css';
 
 const spatialEvaluationText = 'No es una clase de prueba: es una sesión privada para analizar tu punto de partida, observar cómo te mueves y definir qué necesitas trabajar.';
 const methodStepMedia = [null, { video: '/method-movement.mp4', poster: '/method-movement-poster.webp', src: '/method-movement-poster.webp', width: 512, height: 848 }, null, null];
