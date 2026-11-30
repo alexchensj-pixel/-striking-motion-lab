@@ -2,24 +2,17 @@ import { useEffect, useState } from 'react';
 import { useStore } from '../../App/store.js';
 import { goToSection, irAReservar } from '../../Scene/Transitions/navigation.js';
 
-// NAVEGACIÓN = «¿A qué parte de SML quiero ir?». Cada entrada lleva DIRECTAMENTE a su sección.
-//   Principal: ENTRENAMIENTO · SOBRE CHEN · EMPRESAS. Método abre su página independiente.
-//   Acción (acento, separada del resto):        RESERVAR  → irAReservar()
-// DESCUBRIR ya no es ítem del menú, pero sigue existiendo como sección (goToSection('explore'), #descubrir) para el hero, el footer y Estudio.
-// FAQ · Contacto · Instagram · Privacidad · Aviso legal no son destinos del menú: viven en el footer / en su sección.
-// El logo / home es el SML del HUD (no se duplica aquí). ESTUDIO DE COMBATE no es sección principal: se abre desde Explore (y Método).
-// EMPRESAS pasa por goToSection('experiences'), que cierra lo que haya encima, gestiona el historial y llama a openB2B (lógica B2B intacta).
+// NAVEGACIÓN = destinos principales de la web. Método es una página pública accesible desde el menú.
 const MAIN = [
   { id: 'training', label: 'Entrenamiento', target: 'training' },
   { id: 'founder', label: 'Sobre Chen', target: 'founder' },
   { id: 'experiences', label: 'Empresas', target: 'experiences' },
 ];
-const ACTION = { id: 'book', label: 'Reservar' }; // data-id="book": conserva el acento definido en global.css
+const ACTION = { id: 'book', label: 'Reservar' };
 
-// La sección resaltada es activeSection (store), no la posición del scroll. La FAQ no es sección: mientras ocupa el centro no se resalta ningún ítem.
 export default function Navigation() {
   const section = useStore((s) => s.activeSection);
-  const [open, setOpen] = useState(false); // móvil: menú desplegado
+  const [open, setOpen] = useState(false);
   const [faqOn, setFaqOn] = useState(false);
 
   useEffect(() => {
@@ -37,7 +30,6 @@ export default function Navigation() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  // Menú abierto (móvil): lo marca en <html> para que el CSS retire el CTA contextual y las flechas mientras esté desplegado.
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.navOpen = open ? 'true' : 'false';
@@ -46,7 +38,6 @@ export default function Navigation() {
 
   const overFaq = faqOn && section !== 'experiences' && section !== 'estudio';
   const isOn = (target) => !overFaq && section === target;
-
   const go = (target) => { setOpen(false); goToSection(target); };
 
   return (
@@ -62,6 +53,11 @@ export default function Navigation() {
             </button>
           </li>
         ))}
+        <li data-id="method">
+          <button type="button" onClick={() => { setOpen(false); window.location.assign('/metodo'); }}>
+            Método
+          </button>
+        </li>
         <li data-id="academy">
           <button type="button" onClick={() => { setOpen(false); window.location.assign('/academia'); }}>
             Academy
@@ -72,9 +68,6 @@ export default function Navigation() {
             Mi SML
           </button>
         </li>
-        <li className="nav__method-entry" data-id="method">
-          <a href="/metodo" onClick={() => setOpen(false)}>Descubre el método</a>
-        </li>
         <li data-on={isOn('book')} data-id={ACTION.id}>
           <button type="button" aria-current={isOn('book') ? 'true' : undefined} onClick={() => { setOpen(false); irAReservar(); }}>
             {ACTION.label}
@@ -84,5 +77,3 @@ export default function Navigation() {
     </nav>
   );
 }
-
-
