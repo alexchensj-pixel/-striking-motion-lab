@@ -398,3 +398,5 @@ export const cierre = {
   noSe: 'No sé qué elegir — Solicitar asesoramiento →',
   mensajeAsesoria: 'Hola, sigo sin tener claro qué disciplina encaja conmigo. ¿Puedes orientarme?',
 };
+
+// Preview rebuild trigger: methodology remains an optional standalone page.
