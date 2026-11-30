@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /mi-sml
+Disallow: /api/
+
+Sitemap: https://strikingmotionlab.com/sitemap.xml
