@@ -215,6 +215,7 @@ function App() {
       <button className="menu-toggle" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-controls="site-navigation" aria-label={menuOpen ? 'Cerrar navegación' : 'Abrir navegación'}><span/><span/></button>
       <nav id="site-navigation" className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Navegación principal">
         {navItems.map(([id, label]) => <button key={id} type="button" aria-current={active === id ? 'location' : undefined} onClick={() => go(id)}>{label}</button>)}
+        <a href="/metodo" onClick={() => setMenuOpen(false)}>Método ↗</a>
         <a href="/academia">Academia ↗</a><a href="/mi-sml">Mi SML ↗</a>
       </nav>
       <span className="top-index">SPATIAL EXPERIENCE / 001</span>
