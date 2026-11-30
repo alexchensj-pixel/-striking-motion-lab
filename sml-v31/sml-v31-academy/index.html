@@ -48,8 +48,18 @@
   <body>
     <div id="root"></div>
     <script>
-      // El CTA de grupos abre el buscador integrado; WhatsApp queda como canal alternativo.
-      window.SML_GROUP_FINDER = true;
+      // El CTA de grupos abre el buscador integrado; WhatsApp queda reservado al contacto posterior.
+      document.addEventListener('click', (event) => {
+        const link = event.target.closest('a');
+        if (!link || link.textContent.trim().toLocaleLowerCase('es').indexOf('consultar grupos en mi zona') !== 0) return;
+        event.preventDefault();
+        const toggle = document.querySelector('.group-finder-toggle');
+        if (!toggle) return;
+        if (toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
+        window.setTimeout(() => {
+          document.querySelector('.gf')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
+      });
     </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
