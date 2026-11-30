@@ -68,7 +68,7 @@ export const entradaNarrativa = {
 export const chapters = [
   { id: 'entrada',          n: '01', label: 'Inicio',                vh: 210 },
   { id: 'character-select', n: '02', label: 'Descubrir',             vh: 165 }, // EXPLORE (V22): una sola pantalla de decisión (sin película); 65vh de meseta antes del umbral (antes 35: se entraba en el velo eligiendo)
-  { id: 'asesoria-lab',     n: '03', label: 'Método',                 vh: 250 }, // V22 · paso 4: cinco pasos densos (antes 360vh); en móvil el capítulo fluye (sin pin)
+  { id: 'asesoria-lab',     n: '03', label: 'Primera sesión',        vh: 110 }, // Tramo comercial breve; la metodología completa vive en /metodo
   { id: 'slot',             n: '04', label: 'Entrenamiento',         vh: 280 }, // cuatro pasos (Elección directa · Frecuencia · Combinación · Resultado) sobre las piezas de la máquina 3D: pantalla fija; el primero ya es una elección completa (420 vh era para seis)
   { id: 'proof-chen',       n: '05', label: 'Sobre Chen',            vh: 260 },
   { id: 'reserva',          n: '06', label: 'Reserva',               vh: 160 }, // 60vh de llegada (antes 40): el umbral 05→06 cede ese tiempo a la puerta
@@ -82,8 +82,8 @@ export const scrollChapters = chapters.filter((c) => c.id !== 'character-select'
 
 // Umbrales narrativos entre capítulos (tramo de scroll con velo + viaje de cámara).
 export const thresholdLabels = {
-  'entrada>asesoria-lab': 'De la entrada al método',
-  'asesoria-lab>slot': 'Del protocolo a la configuración',
+  'entrada>asesoria-lab': 'Tu primer paso',
+  'asesoria-lab>slot': 'De la primera sesión al entrenamiento',
   'slot>proof-chen': 'Resolución · evidencia',
   'proof-chen>reserva': 'Acceso',
 };

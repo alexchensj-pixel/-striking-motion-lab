@@ -142,54 +142,17 @@ const methodOpacity = (seg) => 1 - smoothstep(seg['asesoria-lab>slot'] ?? 0, 0, 
 export default function AsesoriaLab() {
   const flow = useFlow();
   useThresholdFade('asesoria-lab', methodOpacity);
-  const substage = useStore((s) => s.substage);
-  // Antes del primer cálculo de progreso `substage` vale 'apertura' (cabecera): el primer paso es el que se muestra.
-  const current = STEPS.some((s) => s.id === substage) ? substage : STEPS[0].id;
 
   return (
-    // key: al cruzar el breakpoint se remonta el capítulo para que ScrollTrigger/timeline se creen (o no) con el modo correcto.
-    <Chapter key={flow ? 'flow' : 'stage'} id="asesoria-lab" flow={flow} build={flow ? undefined : build} onProgress={onProgress}>
-      <div className="al__wrap">
+    <Chapter key={flow ? 'flow' : 'stage'} id="asesoria-lab" flow={flow}>
+      <div className="al__wrap al__first-session">
         <header className="al__head">
-          <h2 className="al__titular">{HEAD.titular.map((l) => <span key={l}>{l}</span>)}</h2>
+          <p className="al__eyebrow">TU PUNTO DE PARTIDA</p>
+          <h2 className="al__titular"><span>Empieza desde tu nivel.</span><span>Lo demás lo construimos juntos.</span></h2>
         </header>
-
         <EvaluacionInicial flow={flow} />
-
-        <ol className="al__steps" aria-label="El método">
-          {STEPS.map((s, i) => {
-            const cur = STEPS.findIndex((x) => x.id === current);
-            const on = i === cur;
-            // Móvil: solo la estación activa monta cuerpo; el resto es identidad (número + nombre). Escritorio: igual, el cuerpo cuelga de la plate.
-            const open = on;
-            const state = i < cur ? 'done' : on ? 'on' : 'next'; // estación ya recorrida · activa · pendiente (conexión con la siguiente)
-            return (
-              <li key={s.id} className="al__step" data-open={open} data-step={s.id} data-state={state}>
-                <button
-                  type="button"
-                  className="al__stepHead"
-                  aria-expanded={open}
-                  aria-current={open ? 'step' : undefined}
-                  onClick={() => scrollToChapterProgress('asesoria-lab', (i + 0.5) / N)}
-                >
-                  <span className="al__num">{s.num}</span>
-                  <span className="al__name">{s.n}</span>
-                  {s.etiqueta && !open && !flow && <span className="al__tag">{s.etiqueta}</span>}
-                </button>
-                {flow && on && <StepBody s={s} />}
-              </li>
-            );
-          })}
-        </ol>
-
-        {/* Profundización (no es un paso del método): abre el overlay de Estudio, igual que desde Descubrir. */}
-        <button type="button" className="al__estudio" onClick={() => goToSection('estudio')}>{estudio.marca} →</button>
-
-        {(!flow || current === STEPS[N - 1].id) && (
-          <p className="al__cierre">{metodoCierre.map((l) => <span key={l}>{l}</span>)}</p>
-        )}
+        <p className="al__first-session-note">60 minutos · Sesión privada · Todo el material incluido</p>
       </div>
-      {!flow && STEPS.map((s, i) => <StepPlate key={s.id} s={s} i={i} on={s.id === current} />)}
     </Chapter>
   );
 }
