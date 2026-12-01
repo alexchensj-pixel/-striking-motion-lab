@@ -250,7 +250,7 @@ function App() {
               <div className="hero-format-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="8" r="3.5"/><circle cx="5.5" cy="12" r="3"/><circle cx="26.5" cy="12" r="3"/><path d="M9 27v-2a7 7 0 0 1 14 0v2H9ZM1 27v-2a6 6 0 0 1 5-5.9M31 27v-2a6 6 0 0 0-5-5.9"/></svg><strong>15 €</strong><span>Grupo · persona</span></div>
             </div>
             <div className="hero-proof">{hero.confianza}</div>
-            <div className="hero-quicklinks"><button type="button" onClick={() => go('entrenamiento')}>Ver precios</button><button type="button" onClick={() => go('empresas')}>Empresas y eventos</button><button type="button" className="intro-skip" onClick={() => go('entrenamiento')}>Saltar introducción ↓</button></div>
+            <div className="hero-quicklinks"><button type="button" onClick={() => { chooseService('grupos'); go('entrenamiento'); }}>Grupos desde 55 €/mes</button><button type="button" onClick={() => go('empresas')}>Empresas y eventos</button></div>
           </aside>
         </div>
         <div className="scroll-cue">DESLIZA PARA EXPLORAR ↓</div>
