@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.academy-next{min-height:100vh;background:#101112;color:#f2f0eb;font-family:'DM Sans',sans-serif;padding-bottom:48px}
+.academy-next *{box-sizing:border-box}
+.an-topbar{height:76px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.1)}
+.an-brand{display:flex;align-items:center;gap:12px;background:none;border:0;color:#f2f0eb;text-decoration:none;cursor:pointer}
+.an-brand strong{font:800 21px 'Manrope',sans-serif;letter-spacing:-.06em}
+.an-brand span{font-size:10px;letter-spacing:.2em;color:#a6a39d}
+.an-toplink{border:0;background:none;color:#d7d2c8;font-size:12px;text-decoration:none;cursor:pointer}
+.an-home,.an-path,.an-lesson{width:min(1120px,calc(100% - 40px));margin:0 auto}
+.an-home-hero{padding:clamp(64px,10vw,128px) 0 84px;max-width:820px}
+.an-eyebrow{font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:#b1a99c;margin:0 0 15px}
+.an-home-hero h1,.an-path-hero h1,.an-lesson h1{font:700 clamp(42px,7vw,78px)/1.02 'Manrope',sans-serif;letter-spacing:-.065em;margin:0}
+.an-home-hero h1 em,.an-path-hero h1 em{font-style:normal;color:#c9a46c}
+.an-home-hero>p:last-child{max-width:560px;color:#b8b5ae;font-size:16px;line-height:1.75;margin-top:24px}
+.an-discipline-heading{display:flex;justify-content:space-between;align-items:end;border-top:1px solid rgba(255,255,255,.15);padding-top:28px;margin-bottom:26px}
+.an-discipline-heading h2{font:600 clamp(28px,4vw,42px)/1.1 'Manrope',sans-serif;letter-spacing:-.05em;margin:0}
+.an-discipline-heading>span{font-size:11px;color:#8f8c85;letter-spacing:.15em}
+.an-discipline-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.an-discipline-card{padding:0;text-align:left;background:#191a1b;color:inherit;border:1px solid rgba(255,255,255,.09);cursor:pointer;transition:transform .2s,border-color .2s}
+.an-discipline-card:hover{transform:translateY(-4px);border-color:#c9a46c}
+.an-discipline-image{height:210px;position:relative;overflow:hidden;background:#272727}
+.an-discipline-image img{width:100%;height:100%;object-fit:cover;filter:saturate(.75);transition:transform .4s}
+.an-discipline-card:hover img{transform:scale(1.04)}
+.an-discipline-image>span{position:absolute;left:16px;top:14px;font:600 12px 'Manrope',sans-serif;color:white}
+.an-discipline-copy{padding:22px}
+.an-discipline-copy h3{font:700 25px 'Manrope',sans-serif;letter-spacing:-.04em;margin:0 0 8px}
+.an-discipline-copy>p:not(.an-eyebrow){color:#aaa69e;font-size:13px;line-height:1.5;min-height:40px}
+.an-card-link{display:inline-block;margin-top:18px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#d7b57d}
+.an-method{margin-top:100px;border-top:1px solid rgba(255,255,255,.15);padding-top:28px}
+.an-method>div{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.an-method article{border-left:1px solid #6c5a40;padding-left:18px}
+.an-method article>span{font-size:11px;color:#c9a46c}
+.an-method article strong{display:block;font:600 18px 'Manrope',sans-serif;margin:12px 0}
+.an-method article p{color:#aaa69e;font-size:13px;line-height:1.6;margin:0}
+.an-footer{width:min(1120px,calc(100% - 40px));margin:64px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;color:#8d8982;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.an-path,.an-lesson{padding-top:36px}
+.an-back{border:0;background:none;color:#c7c1b6;padding:8px 0;cursor:pointer;font-size:12px}
+.an-path-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:44px 0 36px}
+.an-path-hero>div>p:last-child{max-width:480px;color:#b8b5ae;line-height:1.7;font-size:14px}
+.an-path-hero img{width:100%;height:300px;object-fit:cover;filter:saturate(.7)}
+.an-progress-card{display:grid;grid-template-columns:1fr auto;gap:12px;padding:22px;background:#1a1b1c;border:1px solid rgba(255,255,255,.1);align-items:center}
+.an-progress-card>div:first-child{display:flex;flex-direction:column;gap:6px}
+.an-progress-card strong{font:600 18px 'Manrope',sans-serif}
+.an-progress-card>b{font:700 24px 'Manrope',sans-serif;color:#d7b57d}
+.an-progress-track{grid-column:1/-1;height:5px;background:#343536;overflow:hidden}
+.an-progress-track span{display:block;height:100%;background:#c9a46c;transition:width .25s}
+.an-tabs{display:flex;gap:8px;margin:34px 0 22px;border-bottom:1px solid rgba(255,255,255,.14)}
+.an-tabs button{border:0;border-bottom:2px solid transparent;background:none;color:#a9a59e;padding:13px 15px;cursor:pointer;font-size:12px}
+.an-tabs button.is-active{color:#f2f0eb;border-color:#c9a46c}
+.an-level{border:1px solid rgba(255,255,255,.12);margin-bottom:14px;background:#171819}
+.an-level-head{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:start;padding:22px}
+.an-level-head>span{font:600 23px 'Manrope',sans-serif;color:#c9a46c}
+.an-level-head h2{font:600 23px 'Manrope',sans-serif;margin:0 0 6px}
+.an-level-head p:not(.an-eyebrow){font-size:13px;color:#aaa69e;line-height:1.5;margin:0}
+.an-level-head small{font-size:11px;color:#a9a59e}
+.an-lesson-list{border-top:1px solid rgba(255,255,255,.09)}
+.an-lesson-row{width:100%;display:grid;grid-template-columns:38px 1fr auto;gap:14px;align-items:center;padding:15px 22px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:inherit;text-align:left;cursor:pointer}
+.an-lesson-row:last-child{border-bottom:0}
+.an-lesson-row:hover{background:rgba(255,255,255,.035)}
+.an-lesson-index{width:30px;height:30px;border:1px solid #55534f;display:grid;place-items:center;color:#c9a46c}
+.an-lesson-index.is-complete{background:#c9a46c;color:#111;border-color:#c9a46c}
+.an-lesson-title strong,.an-lesson-title small{display:block}
+.an-lesson-title strong{font-size:13px}
+.an-lesson-title small{font-size:11px;color:#99958d;margin-top:4px}
+.an-lesson-status{font-size:9px;letter-spacing:.1em;color:#c9a46c}
+.an-skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.an-skill-group{border:1px solid rgba(255,255,255,.12);padding:20px;background:#171819}
+.an-skill-group h2{font:600 18px 'Manrope',sans-serif;margin:0 0 16px}
+.an-skill-group>div{display:grid;gap:7px}
+.an-skill-group button{display:grid;grid-template-columns:24px 1fr;gap:3px 10px;text-align:left;padding:12px;background:#202122;border:0;color:#f2f0eb;cursor:pointer}
+.an-skill-group button>span{grid-row:span 2;color:#c9a46c}
+.an-skill-group button strong{font-size:12px}
+.an-skill-group button small{font-size:10px;color:#9e9a92}
+.an-context-note{margin-top:24px;padding:18px 20px;border-left:2px solid #c9a46c;background:#1a1b1c}
+.an-context-note strong{font-size:12px}
+.an-context-note p,.an-local-note{font-size:12px;line-height:1.6;color:#aaa69e;margin:8px 0 0}
+.an-button{border:1px solid transparent;padding:13px 18px;font:600 11px 'DM Sans',sans-serif;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
+.an-button--primary{background:#c9a46c;color:#151515}
+.an-button--secondary{background:transparent;border-color:#6b665d;color:#e7e1d7}
+.an-button:disabled{opacity:.35;cursor:not-allowed}
+.an-continue{margin-top:22px}
+.an-local-note{max-width:700px}
+.an-lesson{max-width:900px}
+.an-lesson h1{font-size:clamp(38px,6vw,64px);margin:12px 0}
+.an-lead{font-size:16px;color:#b8b5ae;margin:0 0 34px}
+.an-panel{background:#191a1b;border:1px solid rgba(255,255,255,.1);padding:24px;margin:18px 0}
+.an-panel-head{display:flex;gap:15px;align-items:start;margin-bottom:20px}
+.an-panel-head>span{font:600 22px 'Manrope',sans-serif;color:#c9a46c}
+.an-panel-head h2{font:600 22px 'Manrope',sans-serif;margin:0}
+.an-panel-head .an-eyebrow{margin-bottom:6px}
+.an-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.an-video{margin:0}
+.an-video video{width:100%;display:block;background:#080808;max-height:460px}
+.an-video figcaption{font-size:10px;color:#aaa69e;padding-top:8px}
+.an-copy{font-size:14px;line-height:1.75;color:#c4c0b8;margin:0 0 13px}
+.an-steps{margin-top:28px}
+.an-steps h3,.an-errors h3,.an-checklist h3{font:600 17px 'Manrope',sans-serif;margin:0 0 15px}
+.an-steps article{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.08)}
+.an-steps article>span{color:#c9a46c;font-size:11px}
+.an-steps article strong,.an-errors article strong{font-size:13px}
+.an-steps article p,.an-errors article p{color:#aaa69e;font-size:12px;line-height:1.65;margin:5px 0 0}
+.an-errors{margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
+.an-errors article{padding:12px 0}
+.an-callout{padding:16px;margin-top:14px;background:#222324;border-left:2px solid #c9a46c}
+.an-callout strong{font-size:12px}
+.an-callout p{font-size:12px;line-height:1.65;color:#bcb7ae;margin:7px 0 0}
+.an-checklist{margin-top:24px}
+.an-checklist>p{color:#9e9a92;font-size:11px;margin:0 0 12px}
+.an-check{display:flex;gap:11px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08);font-size:12px;line-height:1.5;cursor:pointer}
+.an-check input{accent-color:#c9a46c;width:16px;height:16px;flex:0 0 auto}
+.an-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.an-progress-note{font-size:10px;color:#9e9a92;margin:12px 0 0}
+.an-safety{font-size:11px;line-height:1.6;color:#b3a58f;margin:18px 0 40px}
+@media(max-width:760px){
+ .an-discipline-grid{grid-template-columns:1fr}
+ .an-discipline-image{height:190px}
+ .an-method{margin-top:64px}
+ .an-method>div{grid-template-columns:repeat(2,1fr);row-gap:28px}
+ .an-path-hero{grid-template-columns:1fr;gap:20px}
+ .an-path-hero img{height:220px}
+ .an-skill-groups{grid-template-columns:1fr}
+ .an-video-grid{grid-template-columns:1fr}
+ .an-footer{flex-direction:column;gap:9px}
+}
+@media(max-width:460px){
+ .an-home,.an-path,.an-lesson{width:calc(100% - 28px)}
+ .an-topbar{height:64px;padding:0 14px}
+ .an-discipline-heading{align-items:start}
+ .an-level-head{grid-template-columns:32px 1fr auto;padding:16px 13px;gap:10px}
+ .an-lesson-row{grid-template-columns:30px 1fr;padding:13px}
+ .an-lesson-status{grid-column:2}
+ .an-panel{padding:17px}
+ .an-actions{flex-direction:column}
+ .an-actions button{width:100%}
+}
