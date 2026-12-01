@@ -594,3 +594,83 @@
 
 /* Session Reports: feedback concreto después de cada clase */
 .msml__report-summary{display:grid;gap:14px;padding-top:16px}.msml__report-summary p{display:grid;gap:5px;margin:0;color:var(--fg,#f5f5f5);font-size:.94rem;line-height:1.65;white-space:pre-wrap}.msml__report-summary strong{color:var(--dim,#a6a8ad);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}.msml__report-summary small{color:var(--dim,#a6a8ad);font-family:var(--font-mono,monospace);font-size:.72rem}
+
+
+/* MI SML — cinematic performance workspace */
+.msml {
+  --msml-orange: #e85a24;
+  --msml-line: rgba(255,255,255,.12);
+  background:
+    radial-gradient(65rem 34rem at 100% -8%, rgba(232,90,36,.13), transparent 62%),
+    radial-gradient(42rem 30rem at -12% 42%, rgba(232,90,36,.07), transparent 65%),
+    linear-gradient(180deg,#07090c 0%,#0a0c10 48%,#07090c 100%);
+}
+.msml__bar {
+  position:relative; align-items:center; min-height:58px; padding:0 0 14px;
+  border-bottom-color:rgba(255,255,255,.14); color:#f5f5f5;
+}
+.msml__brand { font-family:var(--font-display,inherit); font-size:1.55rem; font-weight:900; letter-spacing:-.08em; }
+.msml__brand::first-letter { color:#fff; }
+.msml__where { color:#e7e8eb; font-size:.68rem; letter-spacing:.2em; }
+.msml__where::before { width:17px; height:2px; background:var(--msml-orange); }
+.msml__dashboard { max-width:1240px; gap:30px; padding-top:clamp(28px,4vw,52px); }
+.msml__dashboard-top { align-items:center; padding-bottom:22px; border-bottom-color:rgba(255,255,255,.09); }
+.msml__dashboard-top .msml__kicker { color:#f08b62; letter-spacing:.2em; }
+.msml__dashboard-title { font-size:clamp(2.4rem,5.8vw,4.2rem); letter-spacing:-.065em; }
+.msml__dashboard-subtitle { max-width:56ch; color:#b0b3ba; }
+.msml__logout { border-color:rgba(255,255,255,.18); border-radius:999px; background:rgba(255,255,255,.035); }
+.msml__client-hero {
+  min-height:230px; align-items:flex-end; padding:clamp(26px,4vw,46px);
+  border:1px solid rgba(255,255,255,.15); border-radius:20px;
+  background:
+    linear-gradient(90deg,rgba(5,7,10,.94) 0%,rgba(5,7,10,.78) 48%,rgba(5,7,10,.22) 100%),
+    linear-gradient(0deg,rgba(5,7,10,.82),transparent 65%),
+    url('../Assets/Images/hero-lab.jpg') center 43%/cover,
+    #101318;
+  box-shadow:0 24px 70px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.08);
+}
+.msml__client-hero::after { content:''; position:absolute; inset:auto 0 0; height:2px; background:linear-gradient(90deg,var(--msml-orange),rgba(232,90,36,0) 72%); }
+.msml__client-hero h2 { font-size:clamp(2rem,4vw,3.2rem); letter-spacing:-.06em; text-shadow:0 3px 22px rgba(0,0,0,.65); }
+.msml__client-hero p { color:rgba(245,246,248,.82); }
+.msml__hero-emblem { border-color:rgba(232,90,36,.75); background:rgba(7,9,12,.28); box-shadow:0 0 32px rgba(232,90,36,.13); backdrop-filter:blur(8px); }
+.msml__overview { gap:12px; margin:0 0 8px; }
+.msml__metric {
+  position:relative; overflow:hidden; min-height:132px; justify-content:space-between;
+  padding:20px 21px; border-color:rgba(255,255,255,.12); border-radius:15px;
+  background:linear-gradient(145deg,rgba(28,31,36,.88),rgba(12,14,18,.9));
+  box-shadow:0 14px 36px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.045);
+}
+.msml__metric::after { content:''; position:absolute; left:0; top:0; width:34%; height:1px; background:linear-gradient(90deg,var(--msml-orange),transparent); }
+.msml__metric .msml__eyebrow { color:#e98a65; letter-spacing:.16em; }
+.msml__metric strong { font-size:clamp(1.3rem,2.4vw,1.9rem); letter-spacing:-.04em; }
+.msml__metric small { color:#aeb2ba; }
+.msml__section { margin-top:12px; padding:clamp(18px,2.5vw,28px); border:1px solid rgba(255,255,255,.095); border-radius:18px; background:linear-gradient(145deg,rgba(20,23,28,.76),rgba(9,11,14,.68)); box-shadow:0 18px 48px rgba(0,0,0,.16); }
+.msml__section-heading { align-items:center; padding-bottom:14px; border-bottom-color:rgba(255,255,255,.1); }
+.msml__section-heading h2 { font-size:clamp(1.45rem,3vw,2rem); letter-spacing:-.045em; }
+.msml__section-heading .msml__eyebrow { color:#e98a65; }
+.msml__count { border:1px solid rgba(232,90,36,.26); border-radius:999px; padding:6px 10px; background:rgba(232,90,36,.07); color:#f1a181; }
+.msml__analysis-card,.msml__routine-card { border-color:rgba(255,255,255,.12); border-radius:15px; background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); }
+.msml__analysis-meta span { color:#f08b62; }
+.msml__analysis-field h3,.msml__report-summary strong { color:#f08b62; }
+.msml__empty-state { border-style:solid; border-color:rgba(255,255,255,.12); border-radius:15px; background:rgba(255,255,255,.018); }
+.msml__routine-form { border-radius:16px; background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); }
+.msml__search { border-radius:999px; }
+.msml__admin-client { border-radius:14px; background:linear-gradient(110deg,rgba(255,255,255,.05),rgba(255,255,255,.015)); }
+.msml__admin-client:hover { border-color:rgba(232,90,36,.72); box-shadow:0 8px 26px rgba(232,90,36,.08); }
+.msml__client-avatar { border-radius:13px; background:linear-gradient(145deg,rgba(232,90,36,.22),rgba(232,90,36,.06)); color:#ffb08d; }
+.msml__btn--primary,.msml__btn:not(.msml__btn--ghost) { border-color:var(--msml-orange); border-radius:999px; background:linear-gradient(110deg,#f36a32,#d94b19); color:#fff; box-shadow:0 8px 24px rgba(232,90,36,.18); }
+.msml__btn--ghost:hover:not(:disabled) { border-color:var(--msml-orange); background:rgba(232,90,36,.1); color:#fff; }
+.msml :focus-visible { outline-color:var(--msml-orange); }
+@media(max-width:680px) {
+  .msml__dashboard { gap:16px; padding-top:18px; }
+  .msml__dashboard-top { padding-bottom:15px; }
+  .msml__client-hero { min-height:190px; padding:22px 18px; background-position:center,center,58% center,#101318; }
+  .msml__hero-emblem { display:none; }
+  .msml__overview { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .msml__metric { min-height:112px; padding:14px; gap:8px; }
+  .msml__metric:last-child { grid-column:1/-1; min-height:88px; }
+  .msml__section { padding:16px 13px; border-radius:15px; }
+  .msml__section-heading { align-items:flex-start; }
+  .msml__section-heading h2 { font-size:1.45rem; }
+  .msml__count { font-size:.68rem; }
+}
