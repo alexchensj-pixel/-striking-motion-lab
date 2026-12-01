@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-const LegacyWorld = React.lazy(() => import('./LegacyWorld.jsx'));
+import LegacyWorld from './LegacyWorld.jsx';
 import Chapter from '../Experience/Chapter.jsx';
 import Threshold from '../Scene/Transitions/Threshold.jsx';
 import {
