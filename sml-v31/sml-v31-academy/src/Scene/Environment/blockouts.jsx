@@ -1,5 +1,5 @@
 import { forwardRef, useMemo, useRef } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import { BoxGeometry, BufferAttribute, Color, EdgesGeometry, MathUtils } from 'three';
 import { useStore } from '../../App/store.js';
 import { disciplines } from '../../Data/Disciplines.js';
@@ -214,8 +214,6 @@ export function Pillars() {
 // Room/roomSpec.js, idénticas a las anteriores). Sus líneas siguen aquí, con intensidad distinta según su función;
 // el volumen, los materiales y la luz los aporta RoomArchitecture por dentro de esas mismas aristas.
 export function Room() {
-  const { size } = useThree();
-  const portrait = size.width / Math.max(1, size.height) < 0.8;
   // Las aristas de la sala se apagan con la MISMA ganancia que su cuerpo (getRoomGain): fuera de la 03 no quedan marcos flotando.
   const mats = useRef([]);
   const lastGain = useRef(null);
@@ -240,7 +238,7 @@ export function Room() {
       {/* Centro del laboratorio: sacos bajo las luminarias de x = ±6 (el tapiz de entrenamiento va pintado en el suelo, Room/roomPaint.js) */}
       <LabGear />
       {/* Máquina de selección (5 módulos) sobre la plataforma: Machine/ */}
-      <SelectionMachine scale={portrait ? 0.68 : 1} />
+      <SelectionMachine />
     </group>
   );
 }
