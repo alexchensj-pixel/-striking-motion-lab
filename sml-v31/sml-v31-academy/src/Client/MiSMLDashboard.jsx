@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import LearnerExperience from './LearnerExperience.jsx';
 import { createAdminMovementAnalysis, publishAdminMovementAnalysis, createAdminSessionReport, generateAdminRoutine, getAdminClient, getAdminClients, getCurrentClient, signOut } from './clientApi.js';
 
 export default function MiSMLDashboard({ onSessionEnded }) {
@@ -83,6 +84,7 @@ function ClientView({ client, admin = false }) {
     ? [...analysisSource].sort((a, b) => String(b['Fecha evaluación'] || '').localeCompare(String(a['Fecha evaluación'] || '')))
     : [];
   return <div className="msml__data" aria-label={admin ? 'Ficha de cliente' : 'Datos de cliente'}>
+    {!admin && <LearnerExperience client={client} />}
     <div className="msml__client-hero"><div><span className="msml__eyebrow">{admin ? 'PERFIL DEL ALUMNO' : 'BIENVENIDO A TU ESPACIO SML'}</span><h2>{client.nombre || 'Tu entrenamiento'}</h2><p>{admin ? 'Datos, seguimiento técnico y planificación individual.' : 'Aquí se reúne tu plan, las sesiones y tu evolución técnica.'}</p></div><span className="msml__hero-emblem" aria-hidden="true">SML<span>+</span></span></div>
     <div className="msml__overview">
       <article className="msml__metric"><span className="msml__eyebrow">PLAN ACTUAL</span><strong>{client.plan?.tipo || 'Plan por confirmar'}</strong><small>{client.plan?.frecuencia ? `${client.plan.frecuencia} · ` : ''}{client.plan?.precio != null ? `${client.plan.precio} €` : 'Consulta los detalles con tu entrenador'}</small></article>
@@ -93,7 +95,7 @@ function ClientView({ client, admin = false }) {
       <div className="msml__section-heading"><div><span className="msml__eyebrow">SEGUIMIENTO DE CADA CLASE</span><h2 id="msml-session-reports-title">Informes de sesión</h2></div><span className="msml__count">{sessionReports.length} {sessionReports.length === 1 ? 'informe' : 'informes'}</span></div>
       {sessionReports.length ? <div className="msml__analysis-list">{sessionReports.map((report) => <article className="msml__analysis-card" key={report.id}><div className="msml__analysis-meta"><span>{report.disciplina || 'Entrenamiento'}</span><time>{report.fecha ? new Date(`${report.fecha}T12:00:00`).toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }) : 'Sesión'}</time></div><div className="msml__report-summary"><p><strong>Trabajo realizado</strong>{report.contenido}</p>{report.tecnicas && <p><strong>Técnicas trabajadas</strong>{report.tecnicas}</p>}{report.puntosFuertes && <p><strong>Puntos fuertes</strong>{report.puntosFuertes}</p>}{report.correcciones && <p><strong>Correcciones</strong>{report.correcciones}</p>}<p><strong>Siguiente objetivo</strong>{report.siguienteObjetivo}</p><small>{report.duracionMinutos} min · {report.formato || 'Personalizado'}</small></div></article>)}</div> : <div className="msml__empty-state"><span className="msml__empty-mark" aria-hidden="true">+</span><h3>Aún no hay informes de sesión</h3><p>Después de cada entrenamiento, tu entrenador podrá dejar aquí qué habéis trabajado, tus puntos fuertes y el siguiente objetivo.</p></div>}
     </section>
-    <section className="msml__section" aria-labelledby="msml-analysis-title">
+    <section className="msml__section" id="msml-analysis" aria-labelledby="msml-analysis-title">
       <div className="msml__section-heading"><div><span className="msml__eyebrow">SEGUIMIENTO TÉCNICO</span><h2 id="msml-analysis-title">Movement Analysis</h2></div><span className="msml__count">{analysis.length} {analysis.length === 1 ? 'registro' : 'registros'}</span></div>
       {analysis.length ? <div className="msml__analysis-list">{analysis.map((entry, index) => {
         const date = entry['Fecha evaluación'];

@@ -12,7 +12,7 @@ const DISCIPLINES = ['boxeo', 'muay-thai', 'k1', 'academy'];
 const fail = (code) => { throw Object.assign(new Error(code), { code }); };
 const esc = (value) => String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 const emptyProgress = () => Object.fromEntries(DISCIPLINES.map((id) => [id, {
-  completed: [], visited: [], practiced: {}, checks: {},
+  completed: [], visited: [], practiced: {}, checks: {}, profile: null,
 }]));
 
 async function airtableGet(table, params = '') {
@@ -107,6 +107,17 @@ export function normalizarProgreso(input) {
       }
     }
 
+    if (source.profile && typeof source.profile === 'object' && !Array.isArray(source.profile)) {
+      const profile = source.profile;
+      const experience = ['principiante', 'intermedio', 'avanzado'].includes(profile.experience) ? profile.experience : '';
+      const discipline = ['boxeo', 'muay-thai', 'k1'].includes(profile.discipline) ? profile.discipline : 'muay-thai';
+      const goals = Array.isArray(profile.goals) ? [...new Set(profile.goals.filter((x) => typeof x === 'string').map((x) => x.trim().slice(0, 100)).filter(Boolean))].slice(0, 5) : [];
+      const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+      const availability = Array.isArray(profile.availability) ? [...new Set(profile.availability.filter((x) => days.includes(x)))] : [];
+      const updatedAt = typeof profile.updatedAt === 'string' && !Number.isNaN(Date.parse(profile.updatedAt)) ? new Date(profile.updatedAt).toISOString() : null;
+      result.academy.profile = experience && goals.length && availability.length ? { experience, discipline, goals, availability, updatedAt } : null;
+    }
+
     if (source.checks && typeof source.checks === 'object' && !Array.isArray(source.checks)) {
       for (const [rawTitle, values] of Object.entries(source.checks).slice(0, 150)) {
         const title = rawTitle.trim().slice(0, 180);
@@ -169,8 +180,17 @@ export async function leerProgresoAcademy(identity, deps = {}) {
 }
 
 export async function guardarProgresoAcademy(identity, input, deps = {}) {
-  const progress = normalizarProgreso(input);
   const record = await resolverContactoAcademy(identity, deps);
+  const raw = record.fields && record.fields[PROGRESS_FIELD];
+  let previous = emptyProgress();
+  try { const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw; previous = normalizarProgreso(parsed && parsed.progress || parsed || {}); } catch { /* start with an empty progress record */ }
+  const merged = { ...previous };
+  for (const discipline of DISCIPLINES) {
+    if (input && input[discipline] && typeof input[discipline] === 'object' && !Array.isArray(input[discipline])) {
+      merged[discipline] = { ...previous[discipline], ...input[discipline] };
+    }
+  }
+  const progress = normalizarProgreso(merged);
   const savedAt = new Date().toISOString();
   const payload = JSON.stringify({ schemaVersion: 1, updatedAt: savedAt, progress });
   const update = deps.updateRecord || airtablePatch;

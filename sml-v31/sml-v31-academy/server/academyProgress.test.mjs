@@ -24,7 +24,7 @@ test('normalizarProgreso conserva progreso válido de las tres disciplinas', () 
     boxeo: { completed: ['Jab'], practiced: { Jab: { count: 3, lastAt: '2026-12-01T10:00:00Z' } }, checks: { Jab: [0, 2, 2] } },
     'muay-thai': { completed: ['Teep'] },
     k1: { completed: ['Low kick'] },
-    academy: { completed: ['La guardia'], visited: ['Jab'], practiced: { Jab: { count: 2, minutes: 10 } } },
+    academy: { completed: ['La guardia'], visited: ['Jab'], practiced: { Jab: { count: 2, minutes: 10 } }, profile: { experience: 'principiante', discipline: 'muay-thai', goals: ['Aprender desde cero'], availability: ['Lunes', 'Miércoles'] } },
     admin: { secret: true },
   });
   assert.deepEqual(result.boxeo.completed, ['Jab']);
@@ -35,6 +35,8 @@ test('normalizarProgreso conserva progreso válido de las tres disciplinas', () 
   assert.deepEqual(result.academy.completed, ['La guardia']);
   assert.deepEqual(result.academy.visited, ['Jab']);
   assert.equal(result.academy.practiced.Jab.minutes, 10);
+  assert.equal(result.academy.profile.experience, 'principiante');
+  assert.deepEqual(result.academy.profile.availability, ['Lunes', 'Miércoles']);
   assert.equal(result.admin, undefined);
 });
 
@@ -99,7 +101,7 @@ test('leerProgresoAcademy recupera el JSON guardado', async () => {
 });
 
 test('guardarProgresoAcademy escribe el progreso en el contacto autenticado', async () => {
-  const record = activeRecord();
+  const record = activeRecord({ 'Progreso Academy': JSON.stringify({ progress: { academy: { profile: { experience: 'intermedio', discipline: 'boxeo', goals: ['Mejorar mi técnica'], availability: ['Martes'] } } } }) });
   let written = null;
   await guardarProgresoAcademy(
     { sub: 'auth0|student-1' },
@@ -113,5 +115,6 @@ test('guardarProgresoAcademy escribe el progreso en el contacto autenticado', as
   const saved = JSON.parse(written.fields['Progreso Academy']);
   assert.equal(saved.schemaVersion, 1);
   assert.deepEqual(saved.progress.boxeo.completed, ['Jab']);
+  assert.equal(saved.progress.academy.profile.experience, 'intermedio');
   assert.ok(saved.updatedAt);
 });
