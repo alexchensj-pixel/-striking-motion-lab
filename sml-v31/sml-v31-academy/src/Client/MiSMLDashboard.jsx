@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import LearnerExperience from './LearnerExperience.jsx';
-import { createAdminMovementAnalysis, publishAdminMovementAnalysis, createAdminSessionReport, generateAdminRoutine, getAdminClient, getAdminClients, getCurrentClient, signOut } from './clientApi.js';
+import { createAdminMovementAnalysis, publishAdminMovementAnalysis, createAdminSessionReport, generateAdminRoutine, publishAdminRoutine, getAdminClient, getAdminClients, getCurrentClient, signOut } from './clientApi.js';
 
 export default function MiSMLDashboard({ onSessionEnded }) {
   const [mode, setMode] = useState('loading');
@@ -54,19 +54,23 @@ export default function MiSMLDashboard({ onSessionEnded }) {
     </>}
     {(mode === 'admin-loading' || mode === 'admin-detail') && <>
       {mode === 'admin-loading' && <p className="msml__status">Cargando cliente…</p>}
-      {mode === 'admin-detail' && selected && <ClientView client={selected} admin />}
+      {mode === 'admin-detail' && selected && <ClientView client={selected} admin onDataRefresh={setSelected} />}
       <button type="button" className="msml__btn msml__btn--ghost" onClick={() => { setSelected(null); setError(false); setMode('admin'); }}>Volver a clientes</button>
     </>}
-    {mode === 'client' && selected && <ClientView client={selected} />}
+    {mode === 'client' && selected && <ClientView client={selected} onDataRefresh={setSelected} />}
   </section>;
 }
 
-function ClientView({ client, admin = false }) {
+function ClientView({ client, admin = false, onDataRefresh }) {
   const [routineForm, setRoutineForm] = useState({ objetivo: '', nivel: 'Inicial', sesionesPorSemana: '2', duracionMinutos: '30', material: 'Sombra, cuerda y manoplas si están disponibles', focoTecnico: 'Técnica, coordinación y biomecánica', limitaciones: '' });
   const [routineBusy, setRoutineBusy] = useState(false);
+  const [routinePublishBusy, setRoutinePublishBusy] = useState(false);
   const [routineMessage, setRoutineMessage] = useState('');
   const [routineError, setRoutineError] = useState('');
   const [createdRoutine, setCreatedRoutine] = useState(null);
+  const [refreshBusy, setRefreshBusy] = useState(false);
+  const [refreshMessage, setRefreshMessage] = useState('');
+  const [refreshError, setRefreshError] = useState('');
   const rutinas = Array.isArray(client.rutinas) ? client.rutinas : [];
   const sessionReports = Array.isArray(client.sessionReports) ? client.sessionReports : [];
   const [reportForm, setReportForm] = useState({ fecha: new Date().toISOString().slice(0, 10), duracionMinutos: '60', disciplina: 'Muay Thai', formato: 'Personalizado', contenido: '', tecnicas: '', puntosFuertes: '', correcciones: '', siguienteObjetivo: '' });
@@ -83,9 +87,18 @@ function ClientView({ client, admin = false }) {
   const analysis = Array.isArray(analysisSource)
     ? [...analysisSource].sort((a, b) => String(b['Fecha evaluación'] || '').localeCompare(String(a['Fecha evaluación'] || '')))
     : [];
+  const refreshDashboard = async () => {
+    setRefreshBusy(true); setRefreshError(''); setRefreshMessage('');
+    try {
+      const fresh = admin ? await getAdminClient(client._meta?.contactoId || client.id) : await getCurrentClient();
+      onDataRefresh?.(fresh);
+      setRefreshMessage('Datos actualizados.');
+    } catch (e) { setRefreshError(e?.code === 'unauthenticated' ? 'La sesión ha caducado. Vuelve a entrar.' : 'No se han podido actualizar los datos. Inténtalo de nuevo.'); }
+    finally { setRefreshBusy(false); }
+  };
   return <div className="msml__data" aria-label={admin ? 'Ficha de cliente' : 'Datos de cliente'}>
     {!admin && <LearnerExperience client={client} />}
-    <div className="msml__client-hero"><div><span className="msml__eyebrow">{admin ? 'PERFIL DEL ALUMNO' : 'BIENVENIDO A TU ESPACIO SML'}</span><h2>{client.nombre || 'Tu entrenamiento'}</h2><p>{admin ? 'Datos, seguimiento técnico y planificación individual.' : 'Aquí se reúne tu plan, las sesiones y tu evolución técnica.'}</p></div><span className="msml__hero-emblem" aria-hidden="true">SML<span>+</span></span></div>
+    <div className="msml__client-hero"><div><span className="msml__eyebrow">{admin ? 'PERFIL DEL ALUMNO' : 'BIENVENIDO A TU ESPACIO SML'}</span><h2>{client.nombre || 'Tu entrenamiento'}</h2><p>{admin ? 'Datos, seguimiento técnico y planificación individual.' : 'Aquí se reúne tu plan, las sesiones y tu evolución técnica.'}</p><button type="button" className="msml__btn msml__btn--ghost msml__refresh" onClick={refreshDashboard} disabled={refreshBusy}>{refreshBusy ? 'Actualizando…' : '↻ Actualizar seguimiento'}</button>{refreshMessage && <small className="msml__refresh-status" role="status">{refreshMessage}</small>}{refreshError && <small className="msml__note" role="alert">{refreshError}</small>}</div><span className="msml__hero-emblem" aria-hidden="true">SML<span>+</span></span></div>
     <div className="msml__overview">
       <article className="msml__metric"><span className="msml__eyebrow">PLAN ACTUAL</span><strong>{client.plan?.tipo || 'Plan por confirmar'}</strong><small>{client.plan?.frecuencia ? `${client.plan.frecuencia} · ` : ''}{client.plan?.precio != null ? `${client.plan.precio} €` : 'Consulta los detalles con tu entrenador'}</small></article>
       <article className="msml__metric"><span className="msml__eyebrow">SESIONES RESTANTES</span><strong>{client.clases?.restantes ?? '—'}</strong><small>{client.clases?.realizadas ?? 0} realizadas de {client.clases?.contratadas ?? '—'} contratadas</small></article>
@@ -144,12 +157,12 @@ function ClientView({ client, admin = false }) {
         <button className="msml__btn" type="submit" disabled={analysisBusy}>{analysisBusy ? 'Guardando…' : 'Guardar como borrador privado'}</button>
       </form>
       {analysisError && <p className="msml__note" role="alert">{analysisError}</p>}{analysisMessage && <p className="msml__routine-success" role="status">{analysisMessage}</p>}
-      {draftAnalysis && <article className="msml__analysis-card"><div className="msml__analysis-meta"><strong>Borrador guardado</strong><span>Privado</span></div><p>{draftAnalysis.Observación || draftAnalysis.observacion || analysisForm.observacion}</p><button className="msml__btn" type="button" disabled={analysisBusy} onClick={async () => { setAnalysisBusy(true); setAnalysisError(''); try { await publishAdminMovementAnalysis({ contactId: client._meta?.contactoId || client.id, analysisId: draftAnalysis.id, ...analysisForm }); setAnalysisMessage('Análisis publicado en el espacio del alumno.'); setDraftAnalysis(null); } catch { setAnalysisError('No se ha podido publicar. Revisa la ficha y vuelve a intentarlo.'); } finally { setAnalysisBusy(false); } }}>Publicar para el alumno</button></article>}
+      {draftAnalysis && <article className="msml__analysis-card"><div className="msml__analysis-meta"><strong>Borrador guardado</strong><span>Privado</span></div><p>{draftAnalysis.Observación || draftAnalysis.observacion || analysisForm.observacion}</p><button className="msml__btn" type="button" disabled={analysisBusy} onClick={async () => { setAnalysisBusy(true); setAnalysisError(''); try { await publishAdminMovementAnalysis({ contactId: client._meta?.contactoId || client.id, analysisId: draftAnalysis.id, ...analysisForm }); const fresh = await getAdminClient(client._meta?.contactoId || client.id); onDataRefresh?.(fresh); setAnalysisMessage('Análisis publicado y visible en el espacio del alumno.'); setDraftAnalysis(null); } catch { setAnalysisError('No se ha podido publicar. Revisa la ficha y vuelve a intentarlo.'); } finally { setAnalysisBusy(false); } }}>Publicar para el alumno</button></article>}
     </section>}
     {admin && <section className="msml__section" aria-labelledby="msml-session-report-create-title">
       <div className="msml__section-heading"><div><span className="msml__eyebrow">REGISTRO DEL ENTRENADOR</span><h2 id="msml-session-report-create-title">Crear informe de sesión</h2></div></div>
       <p className="msml__routine-help">Registra el valor de esta clase. El informe se vincula al alumno y aparece en su espacio privado.</p>
-      <form className="msml__routine-form" onSubmit={async (event) => { event.preventDefault(); setReportBusy(true); setReportError(''); setReportMessage(''); setCreatedReport(null); try { const report = await createAdminSessionReport({ contactId: client._meta?.contactoId || client.id, ...reportForm, duracionMinutos: Number(reportForm.duracionMinutos) }); setCreatedReport(report); setReportMessage('Informe guardado. Recarga la ficha para verlo en el historial del alumno.'); } catch (e) { setReportError(e?.code === 'forbidden' ? 'Tu cuenta no tiene permiso para crear informes.' : e?.code === 'unauthenticated' ? 'La sesión ha caducado. Vuelve a entrar.' : e?.code === 'invalid-input' ? 'Revisa la fecha, duración y los campos obligatorios.' : 'No se ha podido guardar el informe. Comprueba Airtable y vuelve a intentarlo.'); } finally { setReportBusy(false); } }}>
+      <form className="msml__routine-form" onSubmit={async (event) => { event.preventDefault(); setReportBusy(true); setReportError(''); setReportMessage(''); setCreatedReport(null); try { const report = await createAdminSessionReport({ contactId: client._meta?.contactoId || client.id, ...reportForm, duracionMinutos: Number(reportForm.duracionMinutos) }); setCreatedReport(report); const fresh = await getAdminClient(client._meta?.contactoId || client.id); onDataRefresh?.(fresh); setReportMessage('Informe guardado y añadido al historial del alumno.'); } catch (e) { setReportError(e?.code === 'forbidden' ? 'Tu cuenta no tiene permiso para crear informes.' : e?.code === 'unauthenticated' ? 'La sesión ha caducado. Vuelve a entrar.' : e?.code === 'invalid-input' ? 'Revisa la fecha, duración y los campos obligatorios.' : 'No se ha podido guardar el informe. Comprueba Airtable y vuelve a intentarlo.'); } finally { setReportBusy(false); } }}>
         <div className="msml__routine-form-grid"><label>Fecha<input type="date" required value={reportForm.fecha} onChange={e => setReportForm(v => ({...v, fecha:e.target.value}))} /></label><label>Duración<select value={reportForm.duracionMinutos} onChange={e => setReportForm(v => ({...v, duracionMinutos:e.target.value}))}>{[30,45,60,75,90,120].map(n => <option key={n} value={n}>{n} min</option>)}</select></label><label>Disciplina<select value={reportForm.disciplina} onChange={e => setReportForm(v => ({...v, disciplina:e.target.value}))}><option>Muay Thai</option><option>Boxeo</option><option>Kickboxing</option><option>K1</option><option>Preparación física</option></select></label></div>
         <label>Formato<input maxLength="80" value={reportForm.formato} onChange={e => setReportForm(v => ({...v, formato:e.target.value}))} /></label>
         <label>Qué hemos trabajado<textarea required maxLength="2000" rows={3} value={reportForm.contenido} onChange={e => setReportForm(v => ({...v, contenido:e.target.value}))} placeholder="Contenido principal de la sesión…" /></label>
@@ -193,7 +206,7 @@ function ClientView({ client, admin = false }) {
       </form>
       {routineError && <p className="msml__note" role="alert">{routineError}</p>}
       {routineMessage && <p className="msml__routine-success" role="status">{routineMessage}</p>}
-      {createdRoutine && <article className="msml__routine-card"><div className="msml__analysis-meta"><span>BORRADOR PRIVADO</span><span>{createdRoutine.estado || 'Pendiente revisión'}</span></div><h3>{createdRoutine.titulo || 'Rutina semanal SML'}</h3>{createdRoutine.objetivo && <p><strong>Objetivo:</strong> {createdRoutine.objetivo}</p>}<div className="msml__routine-content">{createdRoutine.contenido}</div></article>}
+      {createdRoutine && <article className="msml__routine-card"><div className="msml__analysis-meta"><span>BORRADOR PRIVADO</span><span>{createdRoutine.estado || 'Pendiente revisión'}</span></div><h3>{createdRoutine.titulo || 'Rutina semanal SML'}</h3>{createdRoutine.objetivo && <p><strong>Objetivo:</strong> {createdRoutine.objetivo}</p>}<div className="msml__routine-content">{createdRoutine.contenido}</div><button className="msml__btn" type="button" disabled={routinePublishBusy || !createdRoutine.id} onClick={async () => { setRoutinePublishBusy(true); setRoutineError(''); setRoutineMessage(''); try { await publishAdminRoutine({ contactId: client._meta?.contactoId || client.id, routineId: createdRoutine.id }); const fresh = await getAdminClient(client._meta?.contactoId || client.id); onDataRefresh?.(fresh); setRoutineMessage('Rutina publicada y visible en el espacio del alumno.'); setCreatedRoutine(null); } catch (e) { setRoutineError(e?.code === 'forbidden' ? 'Tu cuenta no tiene permiso para publicar rutinas.' : e?.code === 'not-found' ? 'No se ha encontrado la rutina vinculada a este alumno.' : 'No se ha podido publicar la rutina. Comprueba la conexión e inténtalo de nuevo.'); } finally { setRoutinePublishBusy(false); } }}>{routinePublishBusy ? 'Publicando…' : 'Publicar rutina para el alumno'}</button></article>}
     </section>}
   </div>;
 }
