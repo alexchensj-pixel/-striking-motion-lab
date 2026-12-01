@@ -226,7 +226,6 @@ function App() {
       <>
       <Chapter id="entrada" className="spatial-chapter spatial-chapter--entry">
         <div id="inicio" className="hero journey-section">
-        <img className="hero-photo" src={image.heroLab} alt="" aria-hidden="true" decoding="async" fetchPriority="high" />
         <div className="hero-spatial-layout">
           <div className="hero-spatial-copy">
             <p className="hero-overline">{hero.kicker}</p>
