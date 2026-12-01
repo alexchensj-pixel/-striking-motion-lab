@@ -7,12 +7,12 @@ const EMAIL_FIELD = 'Email Mi SML';
 const STATE_FIELD = 'Estado';
 const PROGRESS_FIELD = 'Progreso Academy';
 const ACTIVE_STATE = 'Cliente activo';
-const DISCIPLINES = ['boxeo', 'muay-thai', 'k1'];
+const DISCIPLINES = ['boxeo', 'muay-thai', 'k1', 'academy'];
 
 const fail = (code) => { throw Object.assign(new Error(code), { code }); };
 const esc = (value) => String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 const emptyProgress = () => Object.fromEntries(DISCIPLINES.map((id) => [id, {
-  completed: [], practiced: {}, checks: {},
+  completed: [], visited: [], practiced: {}, checks: {},
 }]));
 
 async function airtableGet(table, params = '') {
@@ -89,6 +89,10 @@ export function normalizarProgreso(input) {
       )].slice(0, 150);
     }
 
+    if (Array.isArray(source.visited)) {
+      result[discipline].visited = [...new Set(source.visited.filter((title) => typeof title === 'string').map((title) => title.trim().slice(0, 180)).filter(Boolean))].slice(0, 150);
+    }
+
     if (source.practiced && typeof source.practiced === 'object' && !Array.isArray(source.practiced)) {
       for (const [rawTitle, entry] of Object.entries(source.practiced).slice(0, 150)) {
         const title = rawTitle.trim().slice(0, 180);
@@ -98,7 +102,8 @@ export function normalizarProgreso(input) {
         const parsedDate = typeof entry.lastAt === 'string' && !Number.isNaN(Date.parse(entry.lastAt))
           ? new Date(entry.lastAt).toISOString()
           : null;
-        result[discipline].practiced[title] = { count, lastAt: parsedDate };
+        const minutes = Number(entry.minutes);
+        result[discipline].practiced[title] = { count, minutes: Number.isInteger(minutes) && minutes >= 0 && minutes <= 1000000 ? minutes : 0, lastAt: parsedDate };
       }
     }
 

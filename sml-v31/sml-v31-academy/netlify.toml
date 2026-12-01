@@ -19,6 +19,11 @@
   status = 200
 
 [[redirects]]
+  from = "/api/academy/progress"
+  to = "/.netlify/functions/academy-progress"
+  status = 200
+
+[[redirects]]
   from = "/api/mi-sml/me"
   to = "/.netlify/functions/mi-sml-me"
   status = 200

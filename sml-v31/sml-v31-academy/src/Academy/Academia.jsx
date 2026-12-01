@@ -5,6 +5,7 @@ import heroLab from '../Assets/Images/hero-lab.jpg';
 import stillMuayThai from '../Assets/Images/still-muay-thai.jpg';
 import chenRing from '../Assets/Images/chen-ring.jpg';
 import { LESSON_VIDEOS } from './lessonVideos.js';
+import { getSession, getAccessToken } from '../Client/clientApi.js';
 import './academia.css';
 
 const LESSONS = (modules) => modules.flatMap((module, moduleIndex) => module.lessons.map((lesson, lessonIndex) => ({ ...lesson, moduleIndex, lessonIndex, moduleId: module.id, moduleTitle: module.title })));
@@ -28,6 +29,9 @@ export default function Academia() {
   });
   const [seconds, setSeconds] = useState(120);
   const [running, setRunning] = useState(false);
+  const [progressStatus, setProgressStatus] = useState('checking');
+  const [progressReady, setProgressReady] = useState(false);
+  const [syncEnabled, setSyncEnabled] = useState(false);
   const [round, setRound] = useState(1);
   const [rest, setRest] = useState(false);
   const activeModule = modules[active.module];
@@ -47,6 +51,93 @@ export default function Academia() {
   useEffect(() => { try { window.localStorage.setItem('sml-academy-v42-visited', JSON.stringify(visited)); } catch { /* storage may be unavailable */ } }, [visited]);
   useEffect(() => { try { window.localStorage.setItem('sml-academy-v42-practice', JSON.stringify(practiceLog)); } catch { /* storage may be unavailable */ } }, [practiceLog]);
   useEffect(() => { try { window.localStorage.setItem('sml-academy-v42-self-checks', JSON.stringify(selfChecks)); } catch { /* storage may be unavailable */ } }, [selfChecks]);
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      try {
+        const session = await getSession();
+        if (!live) return;
+        if (!session.authenticated) {
+          setProgressStatus('local');
+          setProgressReady(true);
+          return;
+        }
+        const token = await getAccessToken();
+        const response = await fetch('/api/academy/progress', {
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+          cache: 'no-store', credentials: 'omit',
+        });
+        if (response.status === 401 || response.status === 403) {
+          setProgressStatus('access-required');
+          setProgressReady(true);
+          return;
+        }
+        if (!response.ok) throw new Error('academy-progress-unavailable');
+        const body = await response.json();
+        const remote = body?.progress?.academy || {};
+        const allLessons = LESSONS(modules);
+        const remoteCompleted = Array.isArray(remote.completed) ? remote.completed : [];
+        const remotePracticed = remote.practiced && typeof remote.practiced === 'object' ? remote.practiced : {};
+        const remoteChecks = remote.checks && typeof remote.checks === 'object' ? remote.checks : {};
+        const keyForTitle = (title) => { const item = allLessons.find((entry) => entry.title === title); return item ? `${item.moduleIndex}-${item.lessonIndex}` : null; };
+        const remoteCompletedKeys = remoteCompleted.map(keyForTitle).filter(Boolean);
+        const remoteVisitedKeys = (Array.isArray(remote.visited) ? remote.visited : []).map(keyForTitle).filter(Boolean);
+        setCompleted((prev) => [...new Set([...prev, ...remoteCompletedKeys])]);
+        setVisited((prev) => [...new Set([...prev, ...remoteVisitedKeys])]);
+        setPracticeLog((prev) => {
+          const merged = { ...prev };
+          for (const [title, saved] of Object.entries(remotePracticed)) {
+            const key = keyForTitle(title); if (!key || !saved?.count) continue;
+            const local = merged[key] || { count: 0, minutes: 0, note: '' };
+            merged[key] = { ...local, count: Math.max(local.count || 0, saved.count || 0), minutes: Math.max(local.minutes || 0, saved.minutes || 0) };
+          }
+          return merged;
+        });
+        const checkLabels = ['needs-work', 'getting-there', 'controlled'];
+        const remoteCheckMap = Object.fromEntries(allLessons.filter((item) => Array.isArray(remoteChecks[item.title]) && remoteChecks[item.title].length).map((item) => [`${item.moduleIndex}-${item.lessonIndex}`, checkLabels[remoteChecks[item.title][0]] || '']).filter(([, value]) => value));
+        setSelfChecks((prev) => ({ ...prev, ...remoteCheckMap }));
+        setSyncEnabled(true);
+        setProgressStatus('synced');
+        setProgressReady(true);
+      } catch {
+        if (!live) return;
+        setProgressStatus('sync-error');
+        setProgressReady(true);
+      }
+    })();
+    return () => { live = false; };
+  }, [modules]);
+
+  useEffect(() => {
+    if (!progressReady || !syncEnabled) return undefined;
+    const timeout = window.setTimeout(async () => {
+      try {
+        const token = await getAccessToken();
+        const allLessons = LESSONS(modules);
+        const titleForKey = (key) => {
+          const [mi, li] = key.split('-').map(Number);
+          return modules[mi]?.lessons?.[li]?.title;
+        };
+        const academy = {
+          completed: completed.map(titleForKey).filter(Boolean),
+          visited: visited.map(titleForKey).filter(Boolean),
+          practiced: Object.fromEntries(Object.entries(practiceLog).map(([key, item]) => [titleForKey(key), { count: item.count, minutes: item.minutes || 0, lastAt: new Date().toISOString() }]).filter(([title]) => title)),
+          checks: Object.fromEntries(Object.entries(selfChecks).map(([key, value]) => [titleForKey(key), [['needs-work', 'getting-there', 'controlled'].indexOf(value)]]).filter(([title]) => title)),
+        };
+        const response = await fetch('/api/academy/progress', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ progress: { academy } }), cache: 'no-store', credentials: 'omit',
+        });
+        if (!response.ok) throw new Error('academy-progress-save-failed');
+        setProgressStatus('synced');
+      } catch {
+        setProgressStatus('sync-error');
+      }
+    }, 850);
+    return () => window.clearTimeout(timeout);
+  }, [completed, visited, practiceLog, selfChecks, progressReady, syncEnabled, modules]);
+
   useEffect(() => {
     if (!running) return undefined;
     if (seconds <= 0) { setRunning(false); return undefined; }
@@ -107,8 +198,8 @@ export default function Academia() {
       <div className="academy__programhero"><div><p className="academy__eyebrow">TU RECORRIDO · PRINCIPIANTES</p><h1>Aprende Boxeo<br/>y Muay Thai<br/><em>desde 0 en casa.</em></h1><p>Empieza por los fundamentos y avanza hacia los golpes, las patadas y la coordinación. Puedes seguir el orden recomendado o volver a cualquier lección cuando necesites repasar.</p><div className="academy__progresslabel"><span>LECCIONES COMPLETADAS</span><strong>{totalCompleted}/{TOTAL_LESSONS}</strong></div><div className="academy__progress"><span style={{ width: `${totalCompleted / TOTAL_LESSONS * 100}%` }}/></div><div className="academy__passportstats"><span><strong>{totalVisited}</strong> visitadas</span><span><strong>{totalPracticed}</strong> con práctica registrada</span></div></div><img src={chenRing} alt="Entrenamiento de combate de Striking Motion Lab"/></div>
       <div className="academy__moduleshead"><h2>Tu recorrido de aprendizaje</h2><p>{TOTAL_LESSONS} lecciones en {modules.length} módulos. Recomendación: avanza en orden para construir la base antes de integrar las técnicas.</p></div>
       <div className="academy__modules">{modules.map((module, mi) => <article className="academy__module" key={module.id}><div className="academy__moduleintro"><span>{module.id}</span><div><h3>{module.title}</h3><p>{module.description}</p></div><small>{module.duration}</small></div><div className="academy__lessons">{module.lessons.map((item, li) => { const done = completed.includes(`${mi}-${li}`); return <button className="academy__lessonrow" key={item.title} onClick={() => openLesson(mi, li)}><span className={done ? 'academy__check is-done' : 'academy__check'}>{done ? '✓' : String(lessonNumber(modules, item.title)).padStart(2, '0')}</span><span>{item.title}</span><span className="academy__lessonmeta">{done ? 'COMPLETADA' : visited.includes(`${mi}-${li}`) ? 'VISITADA' : 'EMPEZAR'} ↗</span></button>; })}</div></article>)}</div>
-      <section className="academy__passport"><div className="academy__passporthead"><div><p className="academy__eyebrow">REGISTRO PERSONAL</p><h2>Movement Passport</h2><p>Una vista de las lecciones que has visitado, completado y practicado.</p></div><span className="academy__passportlocal">GUARDADO EN ESTE DISPOSITIVO</span></div><div className="academy__passportgrid">{movementPassport.map((item, i) => <div className="academy__passportrow" key={item.title}><span className="academy__passportnum">{String(i + 1).padStart(2, '0')}</span><div><strong>{item.title}</strong><small>{item.moduleTitle}</small></div><span className={item.completed ? 'academy__passportstatus is-complete' : item.practiced ? 'academy__passportstatus is-practiced' : item.visited ? 'academy__passportstatus is-visited' : 'academy__passportstatus'}>{item.completed ? 'Completada' : item.practiced ? `Practicada ×${item.count}` : item.visited ? 'Visitada' : 'Pendiente'}</span></div>)}</div></section>
-      <p className="academy__prototypeNote">Puedes aprender a tu ritmo y volver a las lecciones cuando lo necesites. Tu progreso y el registro de práctica se guardan en este dispositivo y no se sincronizan entre dispositivos.</p>
+      <section className="academy__passport"><div className="academy__passporthead"><div><p className="academy__eyebrow">REGISTRO PERSONAL</p><h2>Movement Passport</h2><p>Una vista de las lecciones que has visitado, completado y practicado.</p></div><span className="academy__passportlocal">{progressStatus === 'checking' ? 'COMPROBANDO PROGRESO' : progressStatus === 'synced' ? 'PROGRESO SINCRONIZADO' : progressStatus === 'sync-error' ? 'ERROR DE SINCRONIZACIÓN' : progressStatus === 'access-required' ? 'ACCESO DE CLIENTE NO VINCULADO' : 'GUARDADO EN ESTE DISPOSITIVO'}</span></div><div className="academy__passportgrid">{movementPassport.map((item, i) => <div className="academy__passportrow" key={item.title}><span className="academy__passportnum">{String(i + 1).padStart(2, '0')}</span><div><strong>{item.title}</strong><small>{item.moduleTitle}</small></div><span className={item.completed ? 'academy__passportstatus is-complete' : item.practiced ? 'academy__passportstatus is-practiced' : item.visited ? 'academy__passportstatus is-visited' : 'academy__passportstatus'}>{item.completed ? 'Completada' : item.practiced ? `Practicada ×${item.count}` : item.visited ? 'Visitada' : 'Pendiente'}</span></div>)}</div></section>
+      <p className="academy__prototypeNote">Puedes aprender a tu ritmo y volver a las lecciones cuando lo necesites. {progressStatus === 'synced' ? 'Tu progreso se sincroniza con tu cuenta de Mi SML.' : progressStatus === 'sync-error' ? 'No se ha podido sincronizar ahora; tu progreso local se conserva y volveremos a intentarlo al realizar cambios.' : progressStatus === 'access-required' ? 'Tu sesión no está vinculada a un cliente activo. El progreso se conserva en este dispositivo.' : 'Tu progreso se guarda en este dispositivo. Accede a Mi SML para sincronizarlo con tu cuenta.'} {progressStatus !== 'synced' && <a href='/mi-sml'>Abrir Mi SML ↗</a>}</p>
     </section>}
 
     {view === 'lesson' && lesson && <section className="academy__lessonpage">

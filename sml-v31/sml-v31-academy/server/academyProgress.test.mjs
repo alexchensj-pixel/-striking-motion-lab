@@ -24,6 +24,7 @@ test('normalizarProgreso conserva progreso válido de las tres disciplinas', () 
     boxeo: { completed: ['Jab'], practiced: { Jab: { count: 3, lastAt: '2026-12-01T10:00:00Z' } }, checks: { Jab: [0, 2, 2] } },
     'muay-thai': { completed: ['Teep'] },
     k1: { completed: ['Low kick'] },
+    academy: { completed: ['La guardia'], visited: ['Jab'], practiced: { Jab: { count: 2, minutes: 10 } } },
     admin: { secret: true },
   });
   assert.deepEqual(result.boxeo.completed, ['Jab']);
@@ -31,6 +32,9 @@ test('normalizarProgreso conserva progreso válido de las tres disciplinas', () 
   assert.deepEqual(result.boxeo.checks.Jab, [0, 2]);
   assert.deepEqual(result['muay-thai'].completed, ['Teep']);
   assert.deepEqual(result.k1.completed, ['Low kick']);
+  assert.deepEqual(result.academy.completed, ['La guardia']);
+  assert.deepEqual(result.academy.visited, ['Jab']);
+  assert.equal(result.academy.practiced.Jab.minutes, 10);
   assert.equal(result.admin, undefined);
 });
 
