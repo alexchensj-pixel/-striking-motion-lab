@@ -36,9 +36,10 @@ function mergeProgress(local, remote) {
   return merged;
 }
 
-function readProgress() {
+function readProgress(key = STORAGE_KEY + ':guest') {
   try {
-    const value = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}');
+    const legacyGuestValue = key === STORAGE_KEY + ':guest' ? window.localStorage.getItem(STORAGE_KEY) : null;
+    const value = JSON.parse(window.localStorage.getItem(key) || legacyGuestValue || '{}');
     return value && typeof value === 'object' ? value : {};
   } catch {
     return {};
@@ -54,7 +55,8 @@ export default function AcademiaNext() {
   const [view, setView] = useState('home');
   const [tab, setTab] = useState('path');
   const [activeTitle, setActiveTitle] = useState(null);
-  const [progress, setProgress] = useState(readProgress);
+  const [storageKey, setStorageKey] = useState(STORAGE_KEY + ':guest');
+  const [progress, setProgress] = useState(() => readProgress(STORAGE_KEY + ':guest'));
   const [syncStatus, setSyncStatus] = useState('loading');
   const [remoteReady, setRemoteReady] = useState(false);
   const discipline = DISCIPLINES.find((item) => item.id === disciplineId);
@@ -63,18 +65,22 @@ export default function AcademiaNext() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      window.localStorage.setItem(storageKey, JSON.stringify(progress));
     } catch {
       // The academy remains usable if local storage is unavailable.
     }
-  }, [progress]);
+  }, [progress, storageKey]);
 
   useEffect(() => {
     let current = true;
     getAcademyProgress()
-      .then(({ progress: remote }) => {
+      .then(({ progress: remote, scope }) => {
         if (!current) return;
-        setProgress((local) => mergeProgress(local, remote));
+        const accountKey = typeof scope === 'string' && /^[a-f0-9]{20}$/.test(scope)
+          ? STORAGE_KEY + ':' + scope
+          : STORAGE_KEY + ':guest';
+        setStorageKey(accountKey);
+        setProgress(mergeProgress(readProgress(accountKey), remote));
         setRemoteReady(true);
         setSyncStatus('synced');
       })

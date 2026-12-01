@@ -5,6 +5,7 @@ import {
   resolverContactoAcademy,
   leerProgresoAcademy,
   guardarProgresoAcademy,
+  progressScope,
 } from './academyProgress.js';
 
 const activeRecord = (overrides = {}) => ({
@@ -31,6 +32,12 @@ test('normalizarProgreso conserva progreso válido de las tres disciplinas', () 
   assert.deepEqual(result['muay-thai'].completed, ['Teep']);
   assert.deepEqual(result.k1.completed, ['Low kick']);
   assert.equal(result.admin, undefined);
+});
+
+test('progressScope is stable and isolates different Auth0 accounts', () => {
+  assert.equal(progressScope('auth0|student-1'), progressScope('auth0|student-1'));
+  assert.notEqual(progressScope('auth0|student-1'), progressScope('auth0|student-2'));
+  assert.match(progressScope('auth0|student-1'), /^[a-f0-9]{20}$/);
 });
 
 test('normalizarProgreso rechaza payloads inválidos o excesivos', () => {
@@ -84,6 +91,7 @@ test('leerProgresoAcademy recupera el JSON guardado', async () => {
     { fetchTable: async () => ({ records: [record] }) }
   );
   assert.deepEqual(result.progress.boxeo.completed, ['Jab']);
+  assert.match(result.scope, /^[a-f0-9]{20}$/);
 });
 
 test('guardarProgresoAcademy escribe el progreso en el contacto autenticado', async () => {

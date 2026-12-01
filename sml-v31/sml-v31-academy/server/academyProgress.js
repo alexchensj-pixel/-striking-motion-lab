@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 const BASE_ID = () => String(process.env.AIRTABLE_BASE_ID || '').trim();
 const TOKEN = () => String(process.env.AIRTABLE_TOKEN || '').trim();
 const CONTACTOS = 'Contactos';
@@ -146,15 +147,19 @@ export async function resolverContactoAcademy(identity, deps = {}) {
   return record;
 }
 
+export function progressScope(sub) {
+  return createHash('sha256').update(String(sub || '')).digest('hex').slice(0, 20);
+}
+
 export async function leerProgresoAcademy(identity, deps = {}) {
   const record = await resolverContactoAcademy(identity, deps);
   const raw = record.fields && record.fields[PROGRESS_FIELD];
-  if (!raw) return { progress: emptyProgress() };
+  if (!raw) return { progress: emptyProgress(), scope: progressScope(identity.sub) };
   try {
     const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
-    return { progress: normalizarProgreso(parsed && parsed.progress || parsed) };
+    return { progress: normalizarProgreso(parsed && parsed.progress || parsed), scope: progressScope(identity.sub) };
   } catch {
-    return { progress: emptyProgress() };
+    return { progress: emptyProgress(), scope: progressScope(identity.sub) };
   }
 }
 
