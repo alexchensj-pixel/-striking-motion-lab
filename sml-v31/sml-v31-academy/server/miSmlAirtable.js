@@ -8,6 +8,7 @@ const SESIONES = 'Sesiones';
 const ANALISIS = 'SML — Movement Analysis';
 const RUTINAS = 'Rutinas Mi SML';
 const ID_CONTACTO = /^rec[A-Za-z0-9]{14}$/;
+const SESSION_REPORT_PREFIX = 'SML_SESSION_REPORT_V1:';
 const AUTH0_FIELD = () =>
   String(process.env.AIRTABLE_AUTH0_FIELD || 'Auth0 ID').trim();
 const EMAIL_FIELD = () =>
@@ -157,6 +158,7 @@ async function buildClient(
       'Precio cobrado',
       'Notas',
       'Plan asociado',
+      'Notas',
     ], get),
     listByIds(ANALISIS, analisisIds, [
       'Análisis',
@@ -215,6 +217,14 @@ async function buildClient(
     (sum, record) => sum + num(record.fields?.['Importe']),
     0
   );
+  const sessionReports = sesiones.flatMap(record => {
+    const raw = String(record.fields?.['Notas'] || '');
+    if (!raw.startsWith(SESSION_REPORT_PREFIX)) return [];
+    try {
+      const report = JSON.parse(raw.slice(SESSION_REPORT_PREFIX.length));
+      return [{ id: record.id, fecha: record.fields?.['Fecha'] || report.fecha || null, disciplina: record.fields?.['Disciplina'] || report.disciplina || null, formato: record.fields?.['Formato'] || report.formato || null, ...report }];
+    } catch { return []; }
+  }).sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')));
   const visibleAnalysis = analisis.filter(record => {
     const visible = record.fields?.['Visible al cliente'];
     return visible === true ||
@@ -263,12 +273,14 @@ async function buildClient(
       restantes,
     },
     movementAnalysis,
+    sessionReports,
     rutinas: rutinasPublicadas.map(record => {
       const fields = record.fields || {};
       return { id: record.id, titulo: fields['Rutina'] || 'Rutina semanal', semanaInicio: fields['Semana inicio'] || null, semanaFin: fields['Semana fin'] || null, objetivo: fields['Objetivo'] || null, nivel: fields['Nivel'] || null, sesionesPorSemana: fields['Sesiones por semana'] ?? null, contenido: fields['Contenido rutina'] || '', fechaPublicacion: fields['Fecha publicación'] || null, origen: fields['Origen'] || null };
     }),
   };
   if (includeAdmin) {
+    client._meta = { contactoId: contacto.id };
     client._admin = {
       telefono: cf['Teléfono'] ?? null,
       estado: cf['Estado'] ?? null,
@@ -459,8 +471,110 @@ export async function crearBorradorRutina(input, deps = {}) {
   return { estado: 'created', rutina: { id: created.id, ...fields, estado: 'Pendiente revisión', visible: false } };
 }
 
+export async function crearAnalisisMovimiento(input, deps = {}) {
+  const contactId = String(input?.contactId || '').trim();
+  if (!ID_CONTACTO.test(contactId)) return { estado: 'invalid-input' };
+  const fecha = String(input?.fecha || '').trim();
+  const disciplina = String(input?.disciplina || '').trim();
+  const observacion = String(input?.observacion || '').trim();
+  const siguiente = String(input?.siguienteObjetivo || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || !disciplina || disciplina.length > 80 || !observacion || observacion.length > 2000 || !siguiente || siguiente.length > 500) return { estado: 'invalid-input' };
+  const clean = (v, max = 1000) => String(v || '').trim().slice(0, max);
+  if (!configurado()) throw Object.assign(new Error('Airtable no configurado'), { code: 'AIRTABLE_NOT_CONFIGURED' });
+  const get = deps.fetchTable || airtableFetch;
+  const contacts = await listByIds(CONTACTOS, [contactId], ['Nombre', 'SML — Movement Analysis'], get);
+  if (!contacts.length) return { estado: 'not-found' };
+  const contact = contacts[0];
+  const fields = {
+    'Análisis': `Evaluación técnica · ${fecha}`,
+    'Cliente': [contactId],
+    'Fecha evaluación': fecha,
+    'Disciplina': disciplina,
+    'Observación': observacion,
+    'Hipótesis entrenador': clean(input.hipotesis, 1200),
+    'Prioridad': clean(input.prioridad, 120),
+    'Intervención': clean(input.intervencion, 1200),
+    'Siguiente prueba': clean(input.siguientePrueba, 500),
+    'Texto cliente — Observación': clean(input.textoObservacion, 1000),
+    'Texto cliente — Por qué importa': clean(input.porQueImporta, 1000),
+    'Texto cliente — Qué trabajamos': clean(input.queTrabajamos, 1000),
+    'Texto cliente — Evolución': clean(input.evolucion, 1000),
+    'Texto cliente — Siguiente objetivo': siguiente,
+    'Visible al cliente': false,
+  };
+  const createRecord = deps.createRecord || (async (table, payload) => {
+    const token = TOKEN(); const base = BASE_ID();
+    const response = await fetch(api(table), { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    if (!response.ok) throw Object.assign(new Error('Airtable create failed'), { code: `AIRTABLE_HTTP_${response.status}` });
+    return response.json();
+  });
+  const updateRecord = deps.updateRecord || airtableUpdate;
+  const created = await createRecord(ANALISIS, { fields });
+  const linked = [...new Set([...linkedIds(contact.fields?.['SML — Movement Analysis']), created.id])];
+  await updateRecord(CONTACTOS, contactId, { 'SML — Movement Analysis': linked });
+  return { estado: 'created', analisis: { id: created.id, ...fields } };
+}
+
+export async function publicarAnalisisMovimiento(input, deps = {}) {
+  const contactId = String(input?.contactId || '').trim();
+  const analysisId = String(input?.analysisId || '').trim();
+  if (!ID_CONTACTO.test(contactId) || !/^rec[A-Za-z0-9]{14}$/.test(analysisId)) return { estado: 'invalid-input' };
+  const clean = (v, max = 1000) => String(v || '').trim().slice(0, max);
+  const siguiente = clean(input.siguienteObjetivo, 500);
+  if (!siguiente) return { estado: 'invalid-input' };
+  if (!configurado()) throw Object.assign(new Error('Airtable no configurado'), { code: 'AIRTABLE_NOT_CONFIGURED' });
+  const get = deps.fetchTable || airtableFetch;
+  const contacts = await listByIds(CONTACTOS, [contactId], ['SML — Movement Analysis'], get);
+  if (!contacts.length) return { estado: 'not-found' };
+  const ids = linkedIds(contacts[0].fields?.['SML — Movement Analysis']);
+  if (!ids.includes(analysisId)) return { estado: 'not-found' };
+  const updateRecord = deps.updateRecord || airtableUpdate;
+  const fields = {
+    'Texto cliente — Observación': clean(input.textoObservacion),
+    'Texto cliente — Por qué importa': clean(input.porQueImporta),
+    'Texto cliente — Qué trabajamos': clean(input.queTrabajamos),
+    'Texto cliente — Evolución': clean(input.evolucion),
+    'Texto cliente — Siguiente objetivo': siguiente,
+    'Visible al cliente': true,
+  };
+  await updateRecord(ANALISIS, analysisId, fields);
+  return { estado: 'published', analisis: { id: analysisId, ...fields } };
+}
+
+export async function crearInformeSesion(input, deps = {}) {
+  const contactId = String(input?.contactId || '').trim();
+  if (!ID_CONTACTO.test(contactId)) return { estado: 'invalid-input' };
+  const fecha = String(input?.fecha || '').trim();
+  const disciplina = String(input?.disciplina || '').trim();
+  const contenido = String(input?.contenido || '').trim();
+  const siguienteObjetivo = String(input?.siguienteObjetivo || '').trim();
+  const duracionMinutos = Number(input?.duracionMinutos);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || !disciplina || disciplina.length > 80 || !contenido || contenido.length > 2000 || !siguienteObjetivo || siguienteObjetivo.length > 500 || !Number.isInteger(duracionMinutos) || duracionMinutos < 10 || duracionMinutos > 240) return { estado: 'invalid-input' };
+  const clean = (value, max = 1000) => String(value || '').trim().slice(0, max);
+  if (!configurado()) throw Object.assign(new Error('Airtable no configurado'), { code: 'AIRTABLE_NOT_CONFIGURED' });
+  const get = deps.fetchTable || airtableFetch;
+  const contacts = await listByIds(CONTACTOS, [contactId], ['Nombre', 'Sesiones'], get);
+  if (!contacts.length) return { estado: 'not-found' };
+  const contact = contacts[0];
+  const report = { version: 1, fecha, duracionMinutos, disciplina, formato: clean(input.formato, 80), contenido, tecnicas: clean(input.tecnicas, 1000), puntosFuertes: clean(input.puntosFuertes, 1000), correcciones: clean(input.correcciones, 1000), siguienteObjetivo };
+  const fields = { 'Sesión': `Informe de sesión · ${fecha}`, Fecha: fecha, Disciplina: disciplina, Formato: report.formato || 'Personalizado', Notas: SESSION_REPORT_PREFIX + JSON.stringify(report) };
+  const createRecord = deps.createRecord || (async (table, payload) => {
+    const token = TOKEN(); const base = BASE_ID();
+    if (!token || !base) throw Object.assign(new Error('Airtable no configurado'), { code: 'AIRTABLE_NOT_CONFIGURED' });
+    const response = await fetch(api(table), { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    if (!response.ok) throw Object.assign(new Error('Airtable create failed'), { code: `AIRTABLE_HTTP_${response.status}` });
+    return response.json();
+  });
+  const created = await createRecord(SESIONES, { fields });
+  const existing = linkedIds(contact.fields?.['Sesiones']);
+  const updateRecord = deps.updateRecord || airtableUpdate;
+  await updateRecord(CONTACTOS, contactId, { Sesiones: [...new Set([...existing, created.id])] });
+  return { estado: 'created', informe: { id: created.id, ...report } };
+}
+
 export const _internals = {
   airtableFetch,
   listByIds,
   buildClient,
 };
+

@@ -121,7 +121,7 @@ export default function Calendly({ fallbackHref = "https://calendly.com/alexchen
         </div>
         <div className="sml-booking__times">
           <h3>{selectedDay ? new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long", timeZone: MADRID }).format(localDate(selectedDay)) : "Selecciona un día"}</h3>
-          {!selectedDay && <p className="sml-booking__muted">Las horas disponibles aparecerán aquí.</p>}
+          {!selectedDay && <p className="sml-booking__muted">Elige un día disponible para consultar sus horas.</p>}
           {selectedDay && daySlots.length === 0 && <p className="sml-booking__muted">No quedan horas para este día.</p>}
           <div className="sml-booking__time-list">
             {daySlots.map(slot => <button key={slot.start_time} type="button" className={selectedSlot === slot.start_time ? "is-picked" : ""} onClick={() => { setSelectedSlot(slot.start_time); setSuccess(""); }}>{timeLabel(slot.start_time)}</button>)}

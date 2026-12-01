@@ -1,0 +1,29 @@
+/* Lightweight first-paint navigation while the immersive homepage module loads. */
+.initial-shell {
+  position: fixed; inset: 0 0 auto; z-index: 10000;
+  min-height: 70px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 22px; padding: 14px clamp(16px, 5vw, 76px);
+  color: #f1f1ee; background: rgba(7, 9, 13, .96);
+  border-bottom: 1px solid rgba(255,255,255,.13);
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+.initial-shell__brand { display:flex; align-items:center; gap:11px; color:inherit; text-decoration:none; flex:0 0 auto; }
+.initial-shell__mark { font-size:29px; line-height:1; font-weight:900; letter-spacing:-.09em; }
+.initial-shell__mark span { color:#ff5a14; }
+.initial-shell__caption { font-size:7px; line-height:1.45; letter-spacing:.13em; font-weight:700; white-space:nowrap; }
+.initial-shell__nav { display:flex; align-items:center; justify-content:center; gap:clamp(10px,1.5vw,24px); }
+.initial-shell__nav a { color:rgba(242,244,246,.78); text-decoration:none; font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; }
+.initial-shell__book { color:#fff; background:#ff5a14; text-decoration:none; padding:13px 15px; font-size:9px; font-weight:800; letter-spacing:.1em; white-space:nowrap; }
+.initial-shell__toggle { display:none; }
+@media(max-width:760px) {
+  .initial-shell { min-height:70px; padding:12px 14px; gap:9px; }
+  .initial-shell__mark { font-size:25px; }
+  .initial-shell__caption { font-size:6px; }
+  .initial-shell__nav { display:none; position:absolute; top:100%; left:12px; right:12px; padding:12px 16px; background:rgba(8,10,14,.99); border:1px solid rgba(255,255,255,.14); flex-direction:column; align-items:stretch; gap:0; }
+  .initial-shell__nav.is-open { display:flex; }
+  .initial-shell__nav a { min-height:43px; display:flex; align-items:center; border-bottom:1px solid rgba(255,255,255,.09); }
+  .initial-shell__book { margin-left:auto; padding:12px 10px; font-size:8px; }
+  .initial-shell__toggle { display:flex; flex:0 0 40px; width:40px; height:40px; flex-direction:column; align-items:center; justify-content:center; gap:5px; border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.04); }
+  .initial-shell__toggle span { width:16px; height:1px; background:#fff; }
+}

@@ -10,7 +10,7 @@ export default async (req) => {
     verify ||= crearVerificador();
     const pathname = new URL(req.url).pathname;
     let body;
-    if (req.method === 'POST' && pathname === '/api/mi-sml/admin/routines/generate') {
+    if (req.method === 'POST' && (pathname === '/api/mi-sml/admin/routines/generate' || pathname === '/api/mi-sml/admin/sessions/report' || pathname === '/api/mi-sml/admin/movement-analysis' || pathname === '/api/mi-sml/admin/movement-analysis/publish')) {
       try { body = await req.json(); } catch { return responder({ status: 400, body: { error: 'invalid-input' } }); }
     }
     return responder(await atender(
@@ -18,6 +18,9 @@ export default async (req) => {
       { verify, adminSub: process.env.ADMIN_AUTH0_SUB, fuente: {
         obtener: airtable.obtener, listarClientes: airtable.listarClientes, obtenerPorContactoId: airtable.obtenerPorContactoId,
         generarRutina: (input) => generarBorradorRutina(input, { persist: airtable.crearBorradorRutina }),
+        crearInformeSesion: (input) => airtable.crearInformeSesion(input),
+        crearAnalisisMovimiento: (input) => airtable.crearAnalisisMovimiento(input),
+        publicarAnalisisMovimiento: (input) => airtable.publicarAnalisisMovimiento(input),
       } },
     ));
   } catch (err) {
@@ -25,3 +28,4 @@ export default async (req) => {
     return responder({ status: 500, body: { error: 'internal' } });
   }
 };
+

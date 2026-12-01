@@ -1,0 +1,160 @@
+/* Mobile header refinement: clearer booking action, safer spacing and a usable dropdown. */
+.topbar-booking { display: none; }
+
+@media (max-width: 760px) {
+  .topbar {
+    position: relative;
+    box-sizing: border-box;
+    min-height: calc(70px + env(safe-area-inset-top, 0px));
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+    gap: 10px;
+    background: rgba(7, 9, 13, .94);
+    border-bottom-color: rgba(255,255,255,.12);
+    box-shadow: 0 10px 28px rgba(0,0,0,.24);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    z-index: 1000;
+  }
+
+  .brand { min-width: 0; gap: 9px; }
+  .brand-mark { font-size: 27px; }
+  .brand-caption { font-size: 7px; letter-spacing: .12em; white-space: nowrap; }
+
+  .topbar-booking {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    margin-left: auto;
+    padding: 0 12px;
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    background: var(--accent);
+    color: #fff;
+    font: 800 9px/1 'DM Sans', sans-serif;
+    letter-spacing: .1em;
+    white-space: nowrap;
+    box-shadow: 0 5px 16px rgba(241,90,36,.2);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .topbar-booking span { font-size: 13px; line-height: 1; }
+  .topbar-booking:active { transform: translateY(1px); }
+
+  .menu-toggle {
+    display: flex;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 3px;
+    border-color: rgba(255,255,255,.25);
+    background: rgba(255,255,255,.045);
+    transition: border-color .2s, background .2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .menu-toggle[aria-expanded="true"] {
+    border-color: var(--accent);
+    background: rgba(241,90,36,.12);
+  }
+
+  .menu-toggle span {
+    transition: transform .2s ease;
+    transform-origin: center;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
+
+  /* The base stylesheet can hide .nav on small screens. Override it explicitly
+     so the React open state actually reveals the dropdown on touch devices. */
+  .topbar > .nav:not(.nav-open) { display: none !important; }
+  .topbar > .nav.nav-open {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: absolute !important;
+    top: calc(100% - 1px) !important;
+    left: 14px !important;
+    right: 14px !important;
+    z-index: 1001 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 12px 17px 15px !important;
+    gap: 2px !important;
+    border: 1px solid rgba(255,255,255,.14) !important;
+    border-top: 0 !important;
+    border-radius: 0 0 7px 7px !important;
+    background: rgba(8,10,14,.985) !important;
+    box-shadow: 0 18px 34px rgba(0,0,0,.42) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    max-height: calc(100svh - 94px - env(safe-area-inset-top, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .topbar .nav button,
+  .topbar .nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 2px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+    color: rgba(245,246,248,.88);
+    font-size: 10px;
+    letter-spacing: .13em;
+    text-align: left;
+  }
+
+  .topbar .nav > :last-child { border-bottom: 0; }
+
+  .topbar-booking:focus-visible,
+  .menu-toggle:focus-visible,
+  .topbar .nav button:focus-visible,
+  .topbar .nav a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@media (max-width: 360px) {
+  .topbar { padding-left: 12px; padding-right: 12px; gap: 7px; }
+  .brand { gap: 7px; }
+  .brand-mark { font-size: 24px; }
+  .brand-caption { font-size: 6px; letter-spacing: .1em; }
+  .topbar-booking { min-height: 38px; padding: 0 9px; font-size: 8px; }
+  .menu-toggle { flex-basis: 39px; width: 39px; height: 39px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle,
+  .menu-toggle span,
+  .topbar-booking {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* Keep the standalone Method page discoverable without opening the mobile menu. */
+.topbar-method { display: none; }
+@media (max-width: 760px) {
+  .topbar-method {
+    display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 4px;
+    min-height: 40px; padding: 0 9px; color: rgba(245,246,248,.92);
+    border: 1px solid rgba(255,255,255,.22); border-radius: 3px;
+    font: 800 10px/1 'DM Sans', sans-serif; letter-spacing: .09em; text-decoration: none; white-space: nowrap;
+  }
+  .topbar-method span { color: var(--accent); font-size: 12px; }
+  .topbar-method:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+@media (max-width: 360px) {
+  .topbar-method { min-height: 38px; padding: 0 5px; font-size: 8px; }
+}

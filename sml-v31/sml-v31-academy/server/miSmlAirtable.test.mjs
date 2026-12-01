@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { obtener, obtenerPorContactoId } from './miSmlAirtable.js';
+import { obtener, obtenerPorContactoId, crearAnalisisMovimiento, publicarAnalisisMovimiento } from './miSmlAirtable.js';
 
 test('Airtable: identidad Auth0 devuelve solo sus datos y filtra análisis visibles', async () => {
   process.env.AIRTABLE_BASE_ID = 'appTest'; process.env.AIRTABLE_TOKEN = 'pat_test';
@@ -86,3 +86,61 @@ test('Airtable: campos internos del análisis solo salen por la ruta de detalle 
   assert.equal(r.client.adminMovementAnalysis[0]['Hipótesis entrenador'], 'Solo administración');
   assert.equal(r.client.movementAnalysis[0]['Hipótesis entrenador'], undefined);
 });
+
+
+test('Airtable: crea informe de sesión, lo vincula al alumno y solo expone el resumen al cliente', async () => {
+  process.env.AIRTABLE_BASE_ID = 'appTest'; process.env.AIRTABLE_TOKEN = 'pat_test';
+  const contactId = 'rec12345678901234';
+  const calls = []; let created = null; let updated = null;
+  const fake = async (table) => {
+    calls.push(table);
+    if (table === 'Contactos') return { records: [{ id: contactId, fields: { Nombre: 'Ana', Sesiones: [{id:'recOld'}] } }] };
+    if (table === 'Sesiones') return { records: [{ id:'recReport', fields: { 'Sesión':'Informe', Fecha:'2026-11-29', Disciplina:'Muay Thai', Formato:'Personalizado', Notas:'SML_SESSION_REPORT_V1:'+JSON.stringify({ version:1, fecha:'2026-11-29', duracionMinutos:60, disciplina:'Muay Thai', contenido:'Jab y cross', tecnicas:'Jab-cross', puntosFuertes:'Buena guardia', correcciones:'Volver a guardia', siguienteObjetivo:'Mejorar distancia' }) } }] };
+    return { records: [] };
+  };
+  const createRecord = async (table, payload) => { created = {table,payload}; return { id:'recReport' }; };
+  const updateRecord = async (table, id, fields) => { updated = {table,id,fields}; };
+  const { crearInformeSesion, obtenerPorContactoId } = await import('./miSmlAirtable.js');
+  const result = await crearInformeSesion({ contactId, fecha:'2026-11-29', duracionMinutos:60, disciplina:'Muay Thai', contenido:'Jab y cross', siguienteObjetivo:'Mejorar distancia' }, { fetchTable:fake, createRecord, updateRecord });
+  assert.equal(result.estado, 'created');
+  assert.equal(created.table, 'Sesiones');
+  assert.equal(created.payload.fields['Notas'].startsWith('SML_SESSION_REPORT_V1:'), true);
+  assert.deepEqual(updated, { table:'Contactos', id:contactId, fields:{ Sesiones:['recOld','recReport'] } });
+  const client = await obtenerPorContactoId(contactId, { fetchTable:fake });
+  assert.equal(client.client.sessionReports.length, 1);
+  assert.equal(client.client.sessionReports[0].contenido, 'Jab y cross');
+  assert.equal(JSON.stringify(client.client).includes('SML_SESSION_REPORT_V1:'), false);
+});
+
+test('Airtable: rechaza informes incompletos sin escribir', async () => {
+  const { crearInformeSesion } = await import('./miSmlAirtable.js');
+  let wrote = false;
+  const result = await crearInformeSesion({ contactId:'rec12345678901234', fecha:'bad', duracionMinutos:5, disciplina:'', contenido:'' }, { fetchTable:async()=>({records:[]}), createRecord:async()=>{wrote=true;} });
+  assert.equal(result.estado, 'invalid-input');
+  assert.equal(wrote, false);
+});
+
+
+test('Movement Analysis: crea borrador privado y vincula el registro al alumno', async () => {
+  process.env.AIRTABLE_BASE_ID = 'appTest'; process.env.AIRTABLE_TOKEN = 'pat_test';
+  const contactId = 'rec12345678901234'; let created = null; let linked = null;
+  const fetchTable = async (table) => table === 'Contactos' ? { records: [{ id: contactId, fields: { Nombre: 'Ana', 'SML — Movement Analysis': [{ id: 'recOld00000000001' }] } }] } : { records: [] };
+  const createRecord = async (table, payload) => { created = { table, payload }; return { id: 'recNew00000000001' }; };
+  const updateRecord = async (table, id, fields) => { linked = { table, id, fields }; };
+  const result = await crearAnalisisMovimiento({ contactId, fecha: '2026-11-29', disciplina: 'Muay Thai', observacion: 'Cae la mano al salir del jab', siguienteObjetivo: 'Mantener guardia al recuperar' }, { fetchTable, createRecord, updateRecord });
+  assert.equal(result.estado, 'created'); assert.equal(created.table, 'SML — Movement Analysis');
+  assert.equal(created.payload.fields['Visible al cliente'], false);
+  assert.deepEqual(linked.fields['SML — Movement Analysis'], ['recOld00000000001', 'recNew00000000001']);
+});
+
+test('Movement Analysis: solo publica un análisis vinculado al contacto', async () => {
+  process.env.AIRTABLE_BASE_ID = 'appTest'; process.env.AIRTABLE_TOKEN = 'pat_test';
+  const updates = [];
+  const fetchTable = async () => ({ records: [{ id: 'rec12345678901234', fields: { 'SML — Movement Analysis': [{ id: 'recAnalysis000001' }] } }] });
+  const updateRecord = async (...args) => updates.push(args);
+  const result = await publicarAnalisisMovimiento({ contactId: 'rec12345678901234', analysisId: 'recAnalysis000001', siguienteObjetivo: 'Mejorar guardia' }, { fetchTable, updateRecord });
+  assert.equal(result.estado, 'published'); assert.equal(updates[0][0], 'SML — Movement Analysis'); assert.equal(updates[0][2]['Visible al cliente'], true);
+  const denied = await publicarAnalisisMovimiento({ contactId: 'rec12345678901234', analysisId: 'recOther000000001', siguienteObjetivo: 'Objetivo' }, { fetchTable, updateRecord });
+  assert.equal(denied.estado, 'not-found'); assert.equal(updates.length, 1);
+});
+

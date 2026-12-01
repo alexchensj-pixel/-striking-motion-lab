@@ -68,7 +68,7 @@ export const entradaNarrativa = {
 export const chapters = [
   { id: 'entrada',          n: '01', label: 'Inicio',                vh: 210 },
   { id: 'character-select', n: '02', label: 'Descubrir',             vh: 165 }, // EXPLORE (V22): una sola pantalla de decisión (sin película); 65vh de meseta antes del umbral (antes 35: se entraba en el velo eligiendo)
-  { id: 'asesoria-lab',     n: '03', label: 'Método',                 vh: 250 }, // V22 · paso 4: cinco pasos densos (antes 360vh); en móvil el capítulo fluye (sin pin)
+  { id: 'asesoria-lab',     n: '03', label: 'Primera sesión',        vh: 110 }, // Tramo comercial breve; la metodología completa vive en /metodo
   { id: 'slot',             n: '04', label: 'Entrenamiento',         vh: 280 }, // cuatro pasos (Elección directa · Frecuencia · Combinación · Resultado) sobre las piezas de la máquina 3D: pantalla fija; el primero ya es una elección completa (420 vh era para seis)
   { id: 'proof-chen',       n: '05', label: 'Sobre Chen',            vh: 260 },
   { id: 'reserva',          n: '06', label: 'Reserva',               vh: 160 }, // 60vh de llegada (antes 40): el umbral 05→06 cede ese tiempo a la puerta
@@ -82,8 +82,8 @@ export const scrollChapters = chapters.filter((c) => c.id !== 'character-select'
 
 // Umbrales narrativos entre capítulos (tramo de scroll con velo + viaje de cámara).
 export const thresholdLabels = {
-  'entrada>asesoria-lab': 'De la entrada al método',
-  'asesoria-lab>slot': 'Del protocolo a la configuración',
+  'entrada>asesoria-lab': 'Tu primer paso',
+  'asesoria-lab>slot': 'De la primera sesión al entrenamiento',
   'slot>proof-chen': 'Resolución · evidencia',
   'proof-chen>reserva': 'Acceso',
 };
@@ -355,16 +355,16 @@ export const reserva = {
 
 // --- Extras (fuera de los 6 capítulos): FAQ, empresas (materia prima del recorrido B2B), cierre ---
 export const faq = [
-  { q: 'No sé qué disciplina elegir', a: 'No necesitas saberlo. Para eso existe Descubrir: explora Boxeo, K1/Kickboxing y Muay Thai antes de decidir, o pide asesoramiento directo si sigues sin tenerlo claro.' },
   { q: '¿Puedo empezar completamente desde cero?', a: 'Sí. No se presupone ninguna experiencia previa — se empieza desde tu nivel real, priorizando técnica y progresión segura.' },
   { q: '¿Tengo que estar en forma para empezar?', a: 'No. La condición física se construye entrenando, no es un requisito de entrada. La intensidad se adapta a ti desde el primer día.' },
   { q: '¿Tengo que hacer sparring?', a: 'No es obligatorio. No es para el primer día: se introduce poco a poco y se adapta a tu nivel. No es una pelea, es una forma de aprender.' },
-  { q: '¿Tengo que comprar material?', a: `${materialTexto} El Kit de Inicio (+65€: guantes + vendas + bucal) es opcional.` },
-  { q: '¿Tengo que competir?', a: 'No. El entrenamiento puede orientarse a técnica y bienestar sin ninguna intención de competir.' },
+  { q: '¿Tengo que comprar material?', a: `${materialTexto} El Kit de Inicio (55 €: guantes + vendas + bucal) es opcional.` },
   { q: '¿Qué ocurre en mi primera sesión?', a: 'Evaluamos tu nivel y tu objetivo, y empezamos a trabajar fundamentos. Solo necesitas ropa deportiva cómoda y agua — el material técnico lo llevo yo.' },
+  { q: 'No sé qué disciplina elegir', a: 'No necesitas saberlo. Para eso existe Descubrir: explora Boxeo, K1/Kickboxing y Muay Thai antes de decidir, o pide asesoramiento directo si sigues sin tenerlo claro.' },
   { q: '¿Cómo sé qué plan elegir?', a: 'No hace falta decidirlo antes de empezar. Después de tu primera sesión te oriento sobre el plan que mejor encaja contigo, y siempre puedes cambiar de plan más adelante.' },
   { q: '¿Puedo empezar antes de contratar un plan?', a: `Sí. ${evaluacionInicialTexto}` },
-  { q: '¿Cómo funciona la reserva?', a: 'Directamente desde la web: eliges día y hora disponible en el calendario y confirmas — sin tener que escribir antes para preguntar disponibilidad. El pago de la sesión se gestiona aparte, no online.' },
+  { q: '¿Cómo funciona la reserva?', a: 'Directamente desde la web: eliges día y hora disponible en el calendario y confirmas. Si no encuentras un horario que te encaje, puedes escribirme por WhatsApp para buscar una alternativa. El pago de la sesión se gestiona aparte, no online.' },
+  { q: '¿Tengo que competir?', a: 'No. El entrenamiento puede orientarse a técnica y bienestar sin ninguna intención de competir.' },
   { q: '¿Entrenáis a domicilio en toda Madrid?', a: 'Sí, con todo el material incluido. La disponibilidad concreta se confirma por WhatsApp.' },
 ];
 

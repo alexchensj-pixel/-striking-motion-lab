@@ -346,3 +346,58 @@ export async function generateAdminRoutine(payload) {
   if (body?.data !== 'routine-draft-created' || !body.routine) throw new ClientApiError('request-failed');
   return body.routine;
 }
+
+export async function createAdminSessionReport(payload) {
+  const token = await getAccessToken();
+  let res;
+  try {
+    res = await fetch(`${API_BASE}/admin/sessions/report`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload), cache: 'no-store', credentials: 'omit',
+    });
+  } catch { throw new ClientApiError('request-failed'); }
+  if (res.status === 401) throw new ClientApiError('unauthenticated');
+  if (res.status === 403) throw new ClientApiError('forbidden');
+  if (res.status === 400) throw new ClientApiError('invalid-input');
+  if (res.status === 404) throw new ClientApiError('not-found');
+  if (res.status === 503) throw new ClientApiError('session-report-unavailable');
+  if (!res.ok) throw new ClientApiError('request-failed');
+  const body = await res.json().catch(() => null);
+  if (body?.data !== 'session-report-created' || !body.report) throw new ClientApiError('request-failed');
+  return body.report;
+}
+
+
+export async function createAdminMovementAnalysis(payload) {
+  const token = await getAccessToken();
+  let res;
+  try { res = await fetch(`${API_BASE}/admin/movement-analysis`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(payload), cache: 'no-store', credentials: 'omit' }); }
+  catch { throw new ClientApiError('request-failed'); }
+  if (res.status === 401) throw new ClientApiError('unauthenticated');
+  if (res.status === 403) throw new ClientApiError('forbidden');
+  if (res.status === 400) throw new ClientApiError('invalid-input');
+  if (res.status === 404) throw new ClientApiError('not-found');
+  if (res.status === 503) throw new ClientApiError('movement-analysis-unavailable');
+  if (!res.ok) throw new ClientApiError('request-failed');
+  const body = await res.json().catch(() => null);
+  if (body?.data !== 'movement-analysis-created' || !body.analysis) throw new ClientApiError('request-failed');
+  return body.analysis;
+}
+
+export async function publishAdminMovementAnalysis(payload) {
+  const token = await getAccessToken();
+  let res;
+  try { res = await fetch(`${API_BASE}/admin/movement-analysis/publish`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(payload), cache: 'no-store', credentials: 'omit' }); }
+  catch { throw new ClientApiError('request-failed'); }
+  if (res.status === 401) throw new ClientApiError('unauthenticated');
+  if (res.status === 403) throw new ClientApiError('forbidden');
+  if (res.status === 400) throw new ClientApiError('invalid-input');
+  if (res.status === 404) throw new ClientApiError('not-found');
+  if (res.status === 503) throw new ClientApiError('movement-analysis-unavailable');
+  if (!res.ok) throw new ClientApiError('request-failed');
+  const body = await res.json().catch(() => null);
+  if (body?.data !== 'movement-analysis-published' || !body.analysis) throw new ClientApiError('request-failed');
+  return body.analysis;
+}
+

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { generateAdminRoutine, getAdminClient, getAdminClients, getCurrentClient, signOut } from './clientApi.js';
+import { createAdminMovementAnalysis, publishAdminMovementAnalysis, createAdminSessionReport, generateAdminRoutine, getAdminClient, getAdminClients, getCurrentClient, signOut } from './clientApi.js';
 
 export default function MiSMLDashboard({ onSessionEnded }) {
   const [mode, setMode] = useState('loading');
@@ -67,8 +67,20 @@ function ClientView({ client, admin = false }) {
   const [routineError, setRoutineError] = useState('');
   const [createdRoutine, setCreatedRoutine] = useState(null);
   const rutinas = Array.isArray(client.rutinas) ? client.rutinas : [];
-  const analysis = Array.isArray(client.movementAnalysis)
-    ? [...client.movementAnalysis].sort((a, b) => String(b['Fecha evaluación'] || '').localeCompare(String(a['Fecha evaluación'] || '')))
+  const sessionReports = Array.isArray(client.sessionReports) ? client.sessionReports : [];
+  const [reportForm, setReportForm] = useState({ fecha: new Date().toISOString().slice(0, 10), duracionMinutos: '60', disciplina: 'Muay Thai', formato: 'Personalizado', contenido: '', tecnicas: '', puntosFuertes: '', correcciones: '', siguienteObjetivo: '' });
+  const [reportBusy, setReportBusy] = useState(false);
+  const [reportMessage, setReportMessage] = useState('');
+  const [reportError, setReportError] = useState('');
+  const [createdReport, setCreatedReport] = useState(null);
+  const [analysisForm, setAnalysisForm] = useState({ fecha: new Date().toISOString().slice(0,10), disciplina: 'Muay Thai', observacion: '', hipotesis: '', prioridad: 'Media', intervencion: '', siguientePrueba: '', textoObservacion: '', porQueImporta: '', queTrabajamos: '', evolucion: '', siguienteObjetivo: '' });
+  const [analysisBusy, setAnalysisBusy] = useState(false);
+  const [analysisError, setAnalysisError] = useState('');
+  const [analysisMessage, setAnalysisMessage] = useState('');
+  const [draftAnalysis, setDraftAnalysis] = useState(null);
+  const analysisSource = admin && Array.isArray(client.adminMovementAnalysis) ? client.adminMovementAnalysis : client.movementAnalysis;
+  const analysis = Array.isArray(analysisSource)
+    ? [...analysisSource].sort((a, b) => String(b['Fecha evaluación'] || '').localeCompare(String(a['Fecha evaluación'] || '')))
     : [];
   return <div className="msml__data" aria-label={admin ? 'Ficha de cliente' : 'Datos de cliente'}>
     <div className="msml__client-hero"><div><span className="msml__eyebrow">{admin ? 'PERFIL DEL ALUMNO' : 'BIENVENIDO A TU ESPACIO SML'}</span><h2>{client.nombre || 'Tu entrenamiento'}</h2><p>{admin ? 'Datos, seguimiento técnico y planificación individual.' : 'Aquí se reúne tu plan, las sesiones y tu evolución técnica.'}</p></div><span className="msml__hero-emblem" aria-hidden="true">SML<span>+</span></span></div>
@@ -77,6 +89,10 @@ function ClientView({ client, admin = false }) {
       <article className="msml__metric"><span className="msml__eyebrow">SESIONES RESTANTES</span><strong>{client.clases?.restantes ?? '—'}</strong><small>{client.clases?.realizadas ?? 0} realizadas de {client.clases?.contratadas ?? '—'} contratadas</small></article>
       <article className="msml__metric"><span className="msml__eyebrow">ESTADO DEL PAGO</span><strong>{client.pago?.estado || 'Por confirmar'}</strong><small>{Number(client.pago?.importePendiente || 0) > 0 ? `Pendiente: ${Number(client.pago.importePendiente).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })}` : 'Consulta aquí cualquier actualización con tu entrenador'}</small></article>
     </div>
+    <section className="msml__section" aria-labelledby="msml-session-reports-title">
+      <div className="msml__section-heading"><div><span className="msml__eyebrow">SEGUIMIENTO DE CADA CLASE</span><h2 id="msml-session-reports-title">Informes de sesión</h2></div><span className="msml__count">{sessionReports.length} {sessionReports.length === 1 ? 'informe' : 'informes'}</span></div>
+      {sessionReports.length ? <div className="msml__analysis-list">{sessionReports.map((report) => <article className="msml__analysis-card" key={report.id}><div className="msml__analysis-meta"><span>{report.disciplina || 'Entrenamiento'}</span><time>{report.fecha ? new Date(`${report.fecha}T12:00:00`).toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }) : 'Sesión'}</time></div><div className="msml__report-summary"><p><strong>Trabajo realizado</strong>{report.contenido}</p>{report.tecnicas && <p><strong>Técnicas trabajadas</strong>{report.tecnicas}</p>}{report.puntosFuertes && <p><strong>Puntos fuertes</strong>{report.puntosFuertes}</p>}{report.correcciones && <p><strong>Correcciones</strong>{report.correcciones}</p>}<p><strong>Siguiente objetivo</strong>{report.siguienteObjetivo}</p><small>{report.duracionMinutos} min · {report.formato || 'Personalizado'}</small></div></article>)}</div> : <div className="msml__empty-state"><span className="msml__empty-mark" aria-hidden="true">+</span><h3>Aún no hay informes de sesión</h3><p>Después de cada entrenamiento, tu entrenador podrá dejar aquí qué habéis trabajado, tus puntos fuertes y el siguiente objetivo.</p></div>}
+    </section>
     <section className="msml__section" aria-labelledby="msml-analysis-title">
       <div className="msml__section-heading"><div><span className="msml__eyebrow">SEGUIMIENTO TÉCNICO</span><h2 id="msml-analysis-title">Movement Analysis</h2></div><span className="msml__count">{analysis.length} {analysis.length === 1 ? 'registro' : 'registros'}</span></div>
       {analysis.length ? <div className="msml__analysis-list">{analysis.map((entry, index) => {
@@ -107,6 +123,43 @@ function ClientView({ client, admin = false }) {
       })}</div> : <div className="msml__empty-state"><span className="msml__empty-mark" aria-hidden="true">+</span><h3>Tu próxima rutina aparecerá aquí</h3><p>Las rutinas se mostrarán cuando estén publicadas por tu entrenador. Así tendrás el trabajo semanal, su objetivo y las indicaciones en un único lugar.</p></div>}
     </section>
     {admin && client._admin && <p>Zona: {client._admin.zona || '—'} · Formato: {client._admin.formato || '—'} · Frecuencia: {client._admin.frecuencia || '—'}</p>}
+    {admin && <section className="msml__section" aria-labelledby="msml-movement-create-title">
+      <div className="msml__section-heading"><div><span className="msml__eyebrow">OBSERVAR · REGISTRAR · CORREGIR</span><h2 id="msml-movement-create-title">Nuevo Movement Analysis</h2></div></div>
+      <p className="msml__routine-help">Registra la evaluación técnica. Se guarda como borrador privado; solo se muestra al alumno cuando pulses publicar.</p>
+      <form className="msml__routine-form" onSubmit={async (event) => { event.preventDefault(); setAnalysisBusy(true); setAnalysisError(''); setAnalysisMessage(''); setDraftAnalysis(null); try { const result = await createAdminMovementAnalysis({ contactId: client._meta?.contactoId || client.id, ...analysisForm }); setDraftAnalysis(result); setAnalysisMessage('Borrador guardado. Revisa el texto para el alumno antes de publicarlo.'); } catch (e) { setAnalysisError(e?.code === 'forbidden' ? 'Tu cuenta no tiene permiso.' : e?.code === 'invalid-input' ? 'Completa fecha, observación y siguiente objetivo.' : 'No se ha podido guardar el análisis. Comprueba Airtable.'); } finally { setAnalysisBusy(false); } }}>
+        <div className="msml__routine-form-grid"><label>Fecha<input type="date" required value={analysisForm.fecha} onChange={e => setAnalysisForm(v => ({...v, fecha:e.target.value}))} /></label><label>Disciplina<select value={analysisForm.disciplina} onChange={e => setAnalysisForm(v => ({...v, disciplina:e.target.value}))}><option>Muay Thai</option><option>Boxeo</option><option>Kickboxing</option><option>K1</option></select></label><label>Prioridad<select value={analysisForm.prioridad} onChange={e => setAnalysisForm(v => ({...v, prioridad:e.target.value}))}><option>Alta</option><option>Media</option><option>Baja</option></select></label></div>
+        <label>Observación técnica<textarea required maxLength="2000" rows={3} value={analysisForm.observacion} onChange={e => setAnalysisForm(v => ({...v, observacion:e.target.value}))} placeholder="Qué has observado en el movimiento…" /></label>
+        <label>Hipótesis del entrenador<textarea maxLength="1200" rows={2} value={analysisForm.hipotesis} onChange={e => setAnalysisForm(v => ({...v, hipotesis:e.target.value}))} /></label>
+        <label>Intervención / corrección<textarea maxLength="1200" rows={2} value={analysisForm.intervencion} onChange={e => setAnalysisForm(v => ({...v, intervencion:e.target.value}))} /></label>
+        <label>Siguiente prueba<textarea maxLength="500" rows={2} value={analysisForm.siguientePrueba} onChange={e => setAnalysisForm(v => ({...v, siguientePrueba:e.target.value}))} /></label>
+        <div className="msml__analysis-card"><strong>Versión para el alumno</strong>
+          <label>Observación<textarea maxLength="1000" rows={2} value={analysisForm.textoObservacion} onChange={e => setAnalysisForm(v => ({...v, textoObservacion:e.target.value}))} /></label>
+          <label>Por qué importa<textarea maxLength="1000" rows={2} value={analysisForm.porQueImporta} onChange={e => setAnalysisForm(v => ({...v, porQueImporta:e.target.value}))} /></label>
+          <label>Qué trabajamos<textarea maxLength="1000" rows={2} value={analysisForm.queTrabajamos} onChange={e => setAnalysisForm(v => ({...v, queTrabajamos:e.target.value}))} /></label>
+          <label>Evolución<textarea maxLength="1000" rows={2} value={analysisForm.evolucion} onChange={e => setAnalysisForm(v => ({...v, evolucion:e.target.value}))} /></label>
+          <label>Siguiente objetivo<textarea required maxLength="500" rows={2} value={analysisForm.siguienteObjetivo} onChange={e => setAnalysisForm(v => ({...v, siguienteObjetivo:e.target.value}))} /></label>
+        </div>
+        <button className="msml__btn" type="submit" disabled={analysisBusy}>{analysisBusy ? 'Guardando…' : 'Guardar como borrador privado'}</button>
+      </form>
+      {analysisError && <p className="msml__note" role="alert">{analysisError}</p>}{analysisMessage && <p className="msml__routine-success" role="status">{analysisMessage}</p>}
+      {draftAnalysis && <article className="msml__analysis-card"><div className="msml__analysis-meta"><strong>Borrador guardado</strong><span>Privado</span></div><p>{draftAnalysis.Observación || draftAnalysis.observacion || analysisForm.observacion}</p><button className="msml__btn" type="button" disabled={analysisBusy} onClick={async () => { setAnalysisBusy(true); setAnalysisError(''); try { await publishAdminMovementAnalysis({ contactId: client._meta?.contactoId || client.id, analysisId: draftAnalysis.id, ...analysisForm }); setAnalysisMessage('Análisis publicado en el espacio del alumno.'); setDraftAnalysis(null); } catch { setAnalysisError('No se ha podido publicar. Revisa la ficha y vuelve a intentarlo.'); } finally { setAnalysisBusy(false); } }}>Publicar para el alumno</button></article>}
+    </section>}
+    {admin && <section className="msml__section" aria-labelledby="msml-session-report-create-title">
+      <div className="msml__section-heading"><div><span className="msml__eyebrow">REGISTRO DEL ENTRENADOR</span><h2 id="msml-session-report-create-title">Crear informe de sesión</h2></div></div>
+      <p className="msml__routine-help">Registra el valor de esta clase. El informe se vincula al alumno y aparece en su espacio privado.</p>
+      <form className="msml__routine-form" onSubmit={async (event) => { event.preventDefault(); setReportBusy(true); setReportError(''); setReportMessage(''); setCreatedReport(null); try { const report = await createAdminSessionReport({ contactId: client._meta?.contactoId || client.id, ...reportForm, duracionMinutos: Number(reportForm.duracionMinutos) }); setCreatedReport(report); setReportMessage('Informe guardado. Recarga la ficha para verlo en el historial del alumno.'); } catch (e) { setReportError(e?.code === 'forbidden' ? 'Tu cuenta no tiene permiso para crear informes.' : e?.code === 'unauthenticated' ? 'La sesión ha caducado. Vuelve a entrar.' : e?.code === 'invalid-input' ? 'Revisa la fecha, duración y los campos obligatorios.' : 'No se ha podido guardar el informe. Comprueba Airtable y vuelve a intentarlo.'); } finally { setReportBusy(false); } }}>
+        <div className="msml__routine-form-grid"><label>Fecha<input type="date" required value={reportForm.fecha} onChange={e => setReportForm(v => ({...v, fecha:e.target.value}))} /></label><label>Duración<select value={reportForm.duracionMinutos} onChange={e => setReportForm(v => ({...v, duracionMinutos:e.target.value}))}>{[30,45,60,75,90,120].map(n => <option key={n} value={n}>{n} min</option>)}</select></label><label>Disciplina<select value={reportForm.disciplina} onChange={e => setReportForm(v => ({...v, disciplina:e.target.value}))}><option>Muay Thai</option><option>Boxeo</option><option>Kickboxing</option><option>K1</option><option>Preparación física</option></select></label></div>
+        <label>Formato<input maxLength="80" value={reportForm.formato} onChange={e => setReportForm(v => ({...v, formato:e.target.value}))} /></label>
+        <label>Qué hemos trabajado<textarea required maxLength="2000" rows={3} value={reportForm.contenido} onChange={e => setReportForm(v => ({...v, contenido:e.target.value}))} placeholder="Contenido principal de la sesión…" /></label>
+        <label>Técnicas trabajadas<textarea maxLength="1000" rows={2} value={reportForm.tecnicas} onChange={e => setReportForm(v => ({...v, tecnicas:e.target.value}))} /></label>
+        <label>Puntos fuertes<textarea maxLength="1000" rows={2} value={reportForm.puntosFuertes} onChange={e => setReportForm(v => ({...v, puntosFuertes:e.target.value}))} /></label>
+        <label>Correcciones y ajustes<textarea maxLength="1000" rows={2} value={reportForm.correcciones} onChange={e => setReportForm(v => ({...v, correcciones:e.target.value}))} /></label>
+        <label>Siguiente objetivo<textarea required maxLength="500" rows={2} value={reportForm.siguienteObjetivo} onChange={e => setReportForm(v => ({...v, siguienteObjetivo:e.target.value}))} /></label>
+        <button className="msml__btn" type="submit" disabled={reportBusy}>{reportBusy ? 'Guardando informe…' : 'Guardar informe para el alumno'}</button>
+      </form>
+      {reportError && <p className="msml__note" role="alert">{reportError}</p>}{reportMessage && <p className="msml__routine-success" role="status">{reportMessage}</p>}
+      {createdReport && <article className="msml__analysis-card"><strong>Informe creado · {createdReport.fecha}</strong><p>{createdReport.contenido}</p></article>}
+    </section>}
     {admin && <section className="msml__section" aria-labelledby="msml-routine-create-title">
       <div className="msml__section-heading"><div><span className="msml__eyebrow">HERRAMIENTAS DEL ENTRENADOR</span><h2 id="msml-routine-create-title">Preparar rutina semanal</h2></div></div>
       <p className="msml__routine-help">Genera una propuesta para este alumno. Se guardará como borrador privado para revisarla antes de publicarla.</p>
@@ -142,3 +195,4 @@ function ClientView({ client, admin = false }) {
     </section>}
   </div>;
 }
+

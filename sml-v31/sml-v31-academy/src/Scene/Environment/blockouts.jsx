@@ -216,8 +216,12 @@ export function Pillars() {
 export function Room() {
   // Las aristas de la sala se apagan con la MISMA ganancia que su cuerpo (getRoomGain): fuera de la 03 no quedan marcos flotando.
   const mats = useRef([]);
+  const lastGain = useRef(null);
   useFrame(() => {
     const g = getRoomGain();
+    // Once fully faded out, stop updating hidden-room materials every frame.
+    if (g === 0 && lastGain.current === 0) return;
+    lastGain.current = g;
     // La plataforma de la máquina respira con la cámara: más viva cuando se asienta en un módulo, más tenue mientras planea al siguiente.
     const { e } = stepBlend(scrollState.segments['asesoria-lab'] ?? 0, 5);
     const pulse = 1 - 4 * e * (1 - e);
@@ -270,8 +274,12 @@ export function Archive() {
   const mats = useRef([]);
   const surf = useRef([]);
   const w = useRef(new Float32Array(ARCHIVE_N)); // énfasis suavizado de cada volumen (0..1)
+  const lastGain = useRef(null);
   useFrame(() => {
     const g = getArchiveGain();
+    // The first zero-gain frame clears opacity; subsequent hidden frames do no work.
+    if (g === 0 && lastGain.current === 0) return;
+    lastGain.current = g;
     const p = scrollState.segments['proof-chen'] ?? 0;
     const focus = ARCHIVE_FOCUS[stepOf(p, ARCHIVE_FOCUS.length)];
     for (let i = 0; i < ARCHIVE_N; i++) {

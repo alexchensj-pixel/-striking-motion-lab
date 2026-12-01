@@ -468,3 +468,14 @@
     backdrop-filter: none !important;
   }
 }
+
+
+/* MOBILE WIDTH RESTORE — spatial stages must not inherit the desktop left rail padding. */
+@media (max-width: 760px) {
+  .spatial-chapter > .stage {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
