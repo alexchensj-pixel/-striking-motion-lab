@@ -24,8 +24,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-          cache-dependency-path: sml-v31/sml-v31-academy/package-lock.json
-      - run: npm ci
+      - run: npm install
       - run: npm run test:mi-sml-all
       - run: npm run build

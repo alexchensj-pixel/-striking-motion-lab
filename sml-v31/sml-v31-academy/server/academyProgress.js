@@ -121,13 +121,13 @@ export async function resolverContactoAcademy(identity, deps = {}) {
   const get = deps.fetchTable || airtableGet;
   const update = deps.updateRecord || airtablePatch;
 
-  let records = await buscarContactos('{' + AUTH0_FIELD + '}=\\'' + esc(sub) + '\\'', get);
+  let records = await buscarContactos("{" + AUTH0_FIELD + "}='" + esc(sub) + "'", get);
   if (records.length > 1) fail('ACADEMY_ID_NOT_UNIQUE');
 
   let linkedByEmail = false;
   if (!records.length && identity.email_verified === true && identity.email) {
     const email = String(identity.email).trim().toLowerCase();
-    records = await buscarContactos('LOWER({' + EMAIL_FIELD + '})=\\'' + esc(email) + '\\'', get);
+    records = await buscarContactos("LOWER({" + EMAIL_FIELD + "})='" + esc(email) + "'", get);
     if (records.length > 1) fail('ACADEMY_EMAIL_NOT_UNIQUE');
     linkedByEmail = records.length === 1;
   }
