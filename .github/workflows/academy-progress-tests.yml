@@ -2,7 +2,7 @@ name: MI SML Academy Progress Tests
 
 on:
   push:
-    branches: [feature/mi-sml-academy-phase-1]
+    branches: [feature/mi-sml-academy-on-p0]
     paths:
       - 'sml-v31/sml-v31-academy/**'
       - '.github/workflows/academy-progress-tests.yml'
