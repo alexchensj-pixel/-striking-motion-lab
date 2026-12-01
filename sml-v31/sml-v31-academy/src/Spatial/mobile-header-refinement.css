@@ -1,5 +1,3 @@
-@import './pricing-format-cards.css';
-
 /* Mobile header refinement: clearer booking action, safer spacing and a usable dropdown. */
 .topbar-booking { display: none; }
 
