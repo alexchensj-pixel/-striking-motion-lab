@@ -8,7 +8,6 @@ import './styles/global.css';
 
 const MiSML = lazy(() => import('./Client/MiSML.jsx'));
 const Academia = lazy(() => import('./Academy/Academia.jsx'));
-const AcademiaNext = lazy(() => import('./Academy/AcademiaNext.jsx'));
 const MethodPage = lazy(() => import('./Spatial/MethodPage.jsx'));
 const SpatialApp = lazy(() => import('./Spatial/SpatialApp.jsx'));
 
@@ -17,13 +16,15 @@ function PublicHome() {
 }
 
 const ruta = window.location.pathname.replace(/\/$/, '') || '/';
+if (ruta === '/academia-next' || ruta.startsWith('/academia-next/')) {
+  window.location.replace('/academia');
+}
 const legalTipo = ruta === RUTAS.privacidad ? 'privacidad' : ruta === RUTAS.aviso ? 'aviso' : null;
 const esMiSML = ruta === '/mi-sml' || ruta.startsWith('/mi-sml/');
-const esAcademiaNext = ruta === '/academia-next' || ruta.startsWith('/academia-next/');
 const esAcademia = ruta === '/academia' || ruta.startsWith('/academia/');
 const esMetodo = ruta === '/metodo';
 
-if (!legalTipo && !esMiSML && !esAcademia && !esAcademiaNext && !esMetodo) {
+if (!legalTipo && !esMiSML && !esAcademia && !esMetodo) {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
 }
@@ -32,7 +33,6 @@ createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     {esMiSML
       ? <Suspense fallback={null}><MiSML /></Suspense>
-      : esAcademiaNext ? <Suspense fallback={null}><AcademiaNext /></Suspense>
       : esAcademia ? <Suspense fallback={null}><Academia /></Suspense>
       : esMetodo ? <Suspense fallback={null}><MethodPage /></Suspense>
       : legalTipo ? <LegalPage tipo={legalTipo} />
