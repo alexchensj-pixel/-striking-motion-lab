@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { getAcademyProgress, saveAcademyProgress, signIn } from './academyProgressApi.js';
 import { MODULES } from '../../server/academyContent.mjs';
 import { LESSON_VIDEOS } from './lessonVideos.js';
 import { DISCIPLINES, DISCIPLINE_IMAGES, STORAGE_KEY } from './academyCatalog.js';
@@ -11,6 +12,29 @@ const IMAGES = { boxeo: stillBoxeo, muay: stillMuayThai, k1: stillK1 };
 const ALL_LESSONS = MODULES.flatMap((module) => module.lessons);
 const LESSON_MAP = new Map(ALL_LESSONS.map((lesson) => [lesson.title, lesson]));
 const EMPTY_PROGRESS = { completed: [], practiced: {}, checks: {} };
+
+function mergeProgress(local, remote) {
+  const merged = {};
+  for (const id of ['boxeo', 'muay-thai', 'k1']) {
+    const a = local?.[id] || {};
+    const b = remote?.[id] || {};
+    const practiced = { ...(a.practiced || {}) };
+    for (const [title, entry] of Object.entries(b.practiced || {})) {
+      const previous = practiced[title];
+      if (!previous || Number(entry?.count || 0) >= Number(previous.count || 0)) practiced[title] = entry;
+    }
+    const checks = { ...(a.checks || {}) };
+    for (const [title, values] of Object.entries(b.checks || {})) {
+      checks[title] = [...new Set([...(checks[title] || []), ...(Array.isArray(values) ? values : [])])].sort((x, y) => x - y);
+    }
+    merged[id] = {
+      completed: [...new Set([...(a.completed || []), ...(b.completed || [])])],
+      practiced,
+      checks,
+    };
+  }
+  return merged;
+}
 
 function readProgress() {
   try {
@@ -31,6 +55,8 @@ export default function AcademiaNext() {
   const [tab, setTab] = useState('path');
   const [activeTitle, setActiveTitle] = useState(null);
   const [progress, setProgress] = useState(readProgress);
+  const [syncStatus, setSyncStatus] = useState('loading');
+  const [remoteReady, setRemoteReady] = useState(false);
   const discipline = DISCIPLINES.find((item) => item.id === disciplineId);
   const currentLesson = activeTitle ? LESSON_MAP.get(activeTitle) : null;
   const currentProgress = discipline ? disciplineProgress(progress, discipline.id) : EMPTY_PROGRESS;
@@ -42,6 +68,43 @@ export default function AcademiaNext() {
       // The academy remains usable if local storage is unavailable.
     }
   }, [progress]);
+
+  useEffect(() => {
+    let current = true;
+    getAcademyProgress()
+      .then(({ progress: remote }) => {
+        if (!current) return;
+        setProgress((local) => mergeProgress(local, remote));
+        setRemoteReady(true);
+        setSyncStatus('synced');
+      })
+      .catch((error) => {
+        if (!current) return;
+        setSyncStatus(error?.code === 'unauthenticated' ? 'guest'
+          : error?.code === 'forbidden' || error?.code === 'account-link-conflict' ? 'restricted'
+          : 'offline');
+      });
+    return () => { current = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!remoteReady) return undefined;
+    let current = true;
+    const timer = window.setTimeout(async () => {
+      if (!current) return;
+      setSyncStatus('saving');
+      try {
+        await saveAcademyProgress(progress);
+        if (current) setSyncStatus('synced');
+      } catch (error) {
+        if (current) setSyncStatus(error?.code === 'forbidden' || error?.code === 'account-link-conflict' ? 'restricted' : 'offline');
+      }
+    }, 700);
+    return () => {
+      current = false;
+      window.clearTimeout(timer);
+    };
+  }, [progress, remoteReady]);
 
   useEffect(() => {
     document.title = currentLesson
@@ -137,6 +200,15 @@ export default function AcademiaNext() {
           <button className="an-brand" onClick={() => setView('path')}><strong>MI SML</strong><span>ACADEMY</span></button>
           <button className="an-toplink" onClick={() => setView('path')}>Volver al itinerario ↗</button>
         </header>
+        <div className="an-sync-banner an-sync-${syncStatus}" role="status" aria-live="polite">
+          <span>{syncStatus === 'loading' ? 'Comprobando tu cuenta…'
+            : syncStatus === 'saving' ? 'Guardando progreso…'
+            : syncStatus === 'synced' ? 'Progreso sincronizado con tu cuenta'
+            : syncStatus === 'guest' ? 'Modo local: inicia sesión para sincronizar tu progreso'
+            : syncStatus === 'restricted' ? 'Tu cuenta no está vinculada a un cliente activo. El progreso se conserva en este dispositivo.'
+            : 'No se pudo sincronizar. Tu progreso local se conserva.'}</span>
+          {syncStatus === 'guest' && <button onClick={() => signIn('/academia-next').catch(() => setSyncStatus('offline'))}>Iniciar sesión ↗</button>}
+        </div>
         <section className="an-lesson">
           <button className="an-back" onClick={() => setView('path')}>← {discipline.name}</button>
           <p className="an-eyebrow">{discipline.name.toUpperCase()} · LECCIÓN</p>
@@ -217,6 +289,15 @@ export default function AcademiaNext() {
           <button className="an-brand" onClick={() => setView('home')}><strong>MI SML</strong><span>ACADEMY</span></button>
           <button className="an-toplink" onClick={() => setView('home')}>Cambiar disciplina ↗</button>
         </header>
+        <div className="an-sync-banner an-sync-${syncStatus}" role="status" aria-live="polite">
+          <span>{syncStatus === 'loading' ? 'Comprobando tu cuenta…'
+            : syncStatus === 'saving' ? 'Guardando progreso…'
+            : syncStatus === 'synced' ? 'Progreso sincronizado con tu cuenta'
+            : syncStatus === 'guest' ? 'Modo local: inicia sesión para sincronizar tu progreso'
+            : syncStatus === 'restricted' ? 'Tu cuenta no está vinculada a un cliente activo. El progreso se conserva en este dispositivo.'
+            : 'No se pudo sincronizar. Tu progreso local se conserva.'}</span>
+          {syncStatus === 'guest' && <button onClick={() => signIn('/academia-next').catch(() => setSyncStatus('offline'))}>Iniciar sesión ↗</button>}
+        </div>
         <section className="an-path">
           <button className="an-back" onClick={() => setView('home')}>← Disciplinas</button>
           <div className="an-path-hero">
@@ -273,7 +354,7 @@ export default function AcademiaNext() {
           )}
           <div className="an-context-note"><strong>Contexto de la disciplina</strong><p>{discipline.context}</p></div>
           <button className="an-button an-button--primary an-continue" onClick={continueLearning}>{completedCount ? 'Continuar aprendiendo' : 'Empezar el itinerario'} ↗</button>
-          <p className="an-local-note">Tu progreso se guarda en este dispositivo. La sincronización entre dispositivos y el progreso asociado a tu cuenta se incorporarán en una fase posterior.</p>
+          <p className="an-local-note">{syncStatus === 'synced' ? 'Tu progreso queda asociado a tu cuenta y se sincroniza entre dispositivos.' : 'Mientras no inicies sesión o no tengas acceso activo, el progreso se conserva localmente en este dispositivo.'}</p>
         </section>
       </main>
     );
@@ -285,6 +366,15 @@ export default function AcademiaNext() {
         <a className="an-brand" href="/"><strong>MI SML</strong><span>ACADEMY</span></a>
         <a className="an-toplink" href="/mi-sml">Mi espacio ↗</a>
       </header>
+      <div className="an-sync-banner an-sync-${syncStatus}" role="status" aria-live="polite">
+        <span>{syncStatus === 'loading' ? 'Comprobando tu cuenta…'
+          : syncStatus === 'saving' ? 'Guardando progreso…'
+          : syncStatus === 'synced' ? 'Progreso sincronizado con tu cuenta'
+          : syncStatus === 'guest' ? 'Modo local: inicia sesión para sincronizar tu progreso'
+          : syncStatus === 'restricted' ? 'Tu cuenta no está vinculada a un cliente activo. El progreso se conserva en este dispositivo.'
+          : 'No se pudo sincronizar. Tu progreso local se conserva.'}</span>
+        {syncStatus === 'guest' && <button onClick={() => signIn('/academia-next').catch(() => setSyncStatus('offline'))}>Iniciar sesión ↗</button>}
+      </div>
       <section className="an-home">
         <div className="an-home-hero">
           <p className="an-eyebrow">STRIKING MOTION LAB · LEARNING PLATFORM</p>
