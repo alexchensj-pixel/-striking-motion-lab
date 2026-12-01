@@ -40,7 +40,7 @@ export const hero = {
   // Ruta secundaria (no compite con las dos anteriores).
   ctaB2B: 'Empresas · Hoteles · Eventos →',
   // Recorrido C (prueba): rutas rápidas, modalidades y confianza en el primer pantallazo.
-  ctaPrecios: 'Precios →',
+  ctaPrecios: 'Ver modalidades y precios →',
   ctaGrupos: 'Parejas y grupos →',
   modalidades: 'Individual · Parejas · Grupos reducidos',
   confianza: `${ratingTexto} · 3.º en K1 −57 kg, Copa de España 2025`,
