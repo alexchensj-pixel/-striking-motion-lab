@@ -1,80 +1,61 @@
-import { useEffect, useMemo, useState } from 'react';
-import { getStudentCoachPlan, generateStudentCoachPlan } from './clientApi.js';
+import { useEffect, useRef, useState } from 'react';
+import { getStudentCoach, sendStudentCoachMessage } from './clientApi.js';
 import './learner-experience.css';
 
-const dateLabel = (value) => value ? new Date(value).toLocaleString('es-ES',{dateStyle:'medium',timeStyle:'short'}) : '';
-const profileFromStorage = () => { try { return JSON.parse(localStorage.getItem('sml-mi-sml-learner-profile-v1') || 'null'); } catch { return null; } };
-function buildContext(client, profile) {
-  const reports = Array.isArray(client.sessionReports) ? client.sessionReports : [];
-  const routines = Array.isArray(client.rutinas) ? client.rutinas : [];
-  const analysis = Array.isArray(client.movementAnalysis) ? client.movementAnalysis : [];
-  const admin = client._admin || {};
-  return {
-    student: client.nombre || 'Alumno',
-    discipline: profile?.discipline || admin.disciplina || client.disciplina || 'No especificada',
-    level: profile?.experience || admin.nivel || client.nivel || 'No registrado',
-    goals: Array.isArray(profile?.goals) ? profile.goals : [],
-    plan: client.plan?.tipo || '', frequency: client.plan?.frecuencia || admin.frecuencia || '',
-    sessions: { contracted:client.clases?.contratadas, completed:client.clases?.realizadas, remaining:client.clases?.restantes },
-    reports: reports.slice(0,8).map(r=>({date:r.fecha,discipline:r.disciplina,work:r.contenido,strengths:r.puntosFuertes,corrections:r.correcciones,next:r.siguienteObjetivo})),
-    routines: routines.slice(0,5).map(r=>({title:r.titulo,objective:r.objetivo,content:r.contenido})),
-    analysis: analysis.slice(0,8).map(a=>({date:a['Fecha evaluación'],discipline:a.Disciplina,observation:a['Texto cliente — Observación'],evolution:a['Texto cliente — Evolución'],next:a['Texto cliente — Siguiente objetivo']})),
-  };
-}
-const signature = (context) => JSON.stringify({discipline:context.discipline,level:context.level,goals:context.goals,plan:context.plan,frequency:context.frequency,sessions:context.sessions,reports:context.reports,analysis:context.analysis,routines:context.routines});
-export default function LearnerExperience({client}) {
-  const [profile,setProfile] = useState(profileFromStorage);
-  const [record,setRecord] = useState(null);
+const initialProfile = (client = {}) => ({
+  discipline: ['Muay Thai','Boxeo','K1'].includes(client.disciplina) ? client.disciplina : 'Muay Thai',
+  level: ['Principiante','Intermedio','Avanzado'].includes(client.nivel) ? client.nivel : 'Principiante',
+  goal: 'Mejorar técnica, táctica y condición física', frequency: '2', sessionMinutes: '60',
+  equipment: 'Saco, comba y espacio para sombra', constraints: 'Ninguna indicada',
+});
+const starters = ['¿Qué entreno hoy?','Créame un plan semanal para mejorar','Enséñame a combinar y salir de la distancia','Quiero mejorar mi defensa y mis contraataques'];
+export default function LearnerExperience({ client = {} }) {
+  const [profile,setProfile] = useState(initialProfile(client));
+  const [messages,setMessages] = useState([]);
+  const [draft,setDraft] = useState('');
   const [status,setStatus] = useState('loading');
   const [error,setError] = useState('');
-  const [refreshing,setRefreshing] = useState(false);
-  const context = useMemo(()=>buildContext(client,profile),[client,profile]);
-  const currentSignature = useMemo(()=>signature(context),[context]);
-
-  const generate = async () => {
-    setRefreshing(true); setError(''); setStatus('generating');
-    try { const result = await generateStudentCoachPlan(context); setRecord({...result,sourceSignature:currentSignature}); setStatus('ready'); }
-    catch (e) { setError(e?.code === 'gemini-not-configured' ? 'El motor de IA todavía no está configurado en el servidor.' : 'No se ha podido generar tu plan ahora. Volveremos a intentarlo cuando se actualicen tus datos.'); setStatus('error'); }
-    finally { setRefreshing(false); }
+  const [editing,setEditing] = useState(false);
+  const [busy,setBusy] = useState(false);
+  const endRef = useRef(null);
+  useEffect(() => { let live=true; getStudentCoach().then(data => { if(!live)return; if(data.profile)setProfile({...initialProfile(client),...data.profile}); setMessages(data.messages || []); setStatus('ready'); }).catch(() => { if(live){setStatus('ready');setError('No se pudo recuperar la conversación anterior. Puedes iniciar una nueva.');} }); return () => {live=false}; }, []);
+  useEffect(() => { endRef.current?.scrollIntoView({behavior:'smooth',block:'end'}); }, [messages,busy]);
+  const send = async (value = draft) => {
+    const message = String(value || '').trim(); if(!message || busy)return;
+    setBusy(true);setError('');setDraft('');
+    setMessages(old => [...old,{role:'user',text:message,at:new Date().toISOString()}]);
+    try { const result=await sendStudentCoachMessage({message,profile}); setMessages(result.messages || []);setProfile(result.profile || profile); }
+    catch(e){ setMessages(old => old.filter((m,i)=>!(i===old.length-1 && m.role==='user' && m.text===message))); setDraft(message); setError(e?.code==='gemini-not-configured'?'El motor de IA no está configurado todavía en el servidor.':'No se ha podido generar la respuesta. Inténtalo de nuevo.'); }
+    finally {setBusy(false);}
   };
-  useEffect(()=>{
-    let live=true;
-    (async()=>{
-      try {
-        const existing=await getStudentCoachPlan(); if(!live)return;
-        const plan=existing?.plan;
-        if(plan){setRecord(existing);setStatus('ready');
-          const generatedAt=Date.parse(plan.generatedAt||existing.updatedAt||'');
-          const stale=!generatedAt || Date.now()-generatedAt>24*60*60*1000;
-          const dataChanged=Number(plan.basedOn?.reports||0)!==context.reports.length || Number(plan.basedOn?.analyses||0)!==context.analysis.length || Number(plan.basedOn?.routines||0)!==context.routines.length;
-          if(stale||dataChanged){try{const next=await generateStudentCoachPlan(context);if(live){setRecord(next);setStatus('ready')}}catch{ /* Keep the last valid plan visible. */ }}
-        } else {
-          try { const next=await generateStudentCoachPlan(context); if(live){setRecord(next);setStatus('ready')} }
-          catch(e){if(live){setError(e?.code==='gemini-not-configured'?'El motor de IA todavía no está configurado en el servidor.':'No se ha podido activar el entrenador IA.');setStatus('error')}}
-        }
-      } catch { if(live){setError('No se ha podido conectar con el entrenador IA.');setStatus('error')} }
-    })();
-    return ()=>{live=false};
-  },[]);
-
-  const plan=record?.plan;
-  return <section className="msml-learn msml-learn--coach" aria-label="Entrenador IA personal">
-    <div className="msml-learn__top"><div><p className="msml-learn__eyebrow">MI SML · ENTRENADOR IA</p><h2>Tu entrenamiento, adaptado a ti.</h2><p>Planificación individual basada en tus objetivos, sesiones y evolución disponible.</p></div><span className="msml-learn__ai-mark">AI</span></div>
-    {status==='loading' && <p className="msml-learn__state">Conectando con tu entrenador IA…</p>}
-    {status==='generating' && !plan && <div className="msml-learn__state"><span className="msml-learn__pulse"/> Analizando tu perfil y preparando tu trabajo individual…</div>}
-    {error && <p className="msml-learn__error" role="status">{error}</p>}
-    {plan && <>
-      <article className="msml-learn__coach-intro"><span className="msml-learn__tag">TU FOCO ACTUAL</span><h3>{plan.currentFocus || 'Construir tu siguiente mejora'}</h3><p>{plan.coachMessage || plan.whyThisFocus}</p>{plan.whyThisFocus && <small>{plan.whyThisFocus}</small>}</article>
-      <section className="msml-learn__coach-section"><div className="msml-learn__coach-heading"><div><p className="msml-learn__eyebrow">PLAN INDIVIDUAL</p><h3>Tu trabajo programado</h3></div><span>{plan.weeklyPlan?.length || 0} sesiones</span></div>
-        {Array.isArray(plan.weeklyPlan)&&plan.weeklyPlan.length ? <div className="msml-learn__coach-days">{plan.weeklyPlan.map((day,i)=><article className="msml-learn__coach-day" key={`${day.day}-${i}`}><div className="msml-learn__coach-dayhead"><strong>{day.day || `Sesión ${i+1}`}</strong><span>{day.objective}</span></div>{(day.work||[]).map((work,j)=><div className="msml-learn__coach-work" key={`${work.exercise}-${j}`}><span>{work.block}</span><div><strong>{work.exercise}</strong><p>{work.purpose || ''}</p><small>{work.dose}{work.quality?` · ${work.quality}`:''}</small></div></div>)}</article>)}</div> : <p className="msml-learn__muted">El entrenador IA necesita más información de entrenamiento para concretar la planificación.</p>}
-      </section>
-      {plan.nextSession && <article className="msml-learn__next"><div><span className="msml-learn__tag">PRÓXIMA SESIÓN</span><h3>{plan.nextSession.objective}</h3><ol>{(plan.nextSession.sequence||[]).map((item,i)=><li key={i}>{item}</li>)}</ol>{plan.nextSession.coachCue&&<p>{plan.nextSession.coachCue}</p>}</div></article>}
-      {Array.isArray(plan.progressSignals)&&plan.progressSignals.length>0&&<section className="msml-learn__coach-section"><p className="msml-learn__eyebrow">EVOLUCIÓN DETECTADA</p><ul>{plan.progressSignals.map((item,i)=><li key={i}>{item}</li>)}</ul></section>}
-      {Array.isArray(plan.dataGaps)&&plan.dataGaps.length>0&&<p className="msml-learn__muted">Para afinar el plan: {plan.dataGaps.join(' · ')}</p>}
-      {Array.isArray(plan.safetyNotes)&&plan.safetyNotes.length>0&&<p className="msml-learn__muted">{plan.safetyNotes.join(' · ')}</p>}
-      <div className="msml-learn__coach-footer"><small>Actualizado {dateLabel(plan.generatedAt)} · {plan.modelVersion || 'IA'}</small><button className="msml-learn__edit" onClick={generate} disabled={refreshing}>{refreshing?'Actualizando…':'Actualizar mi plan ↻'}</button></div>
-    </>}
-    {!plan && status!=='loading' && <button className="msml-learn__primary" onClick={generate} disabled={refreshing}>{refreshing?'Preparando…':'Reintentar entrenador IA'}</button>}
+  const update = (key,value) => setProfile(p=>({...p,[key]:value}));
+  return <section className="msml-learn msml-learn--coach msml-ai-coach" aria-label="Entrenador IA personal">
+    <div className="msml-learn__top"><div><p className="msml-learn__eyebrow">MI SML · ENTRENADOR PERSONAL IA</p><h2>Tu entrenador. Disponible cuando lo necesites.</h2><p>Diseña tus sesiones, te enseña cómo ejecutarlas y adapta el entrenamiento a tus objetivos.</p></div><span className="msml-learn__ai-mark">AI</span></div>
+    <div className="msml-ai-profile"><div><div><span className="msml-learn__tag">TU PERFIL DE ENTRENAMIENTO</span><p>{profile.discipline} · {profile.level} · {profile.frequency} días/semana</p></div><button type="button" className="msml-learn__edit" onClick={()=>setEditing(v=>!v)}>{editing?'Cerrar':'Personalizar'}</button></div>
+      {editing && <div className="msml-ai-profile-grid">
+        <label>Disciplina<select value={profile.discipline} onChange={e=>update('discipline',e.target.value)}><option>Muay Thai</option><option>Boxeo</option><option>K1</option></select></label>
+        <label>Nivel<select value={profile.level} onChange={e=>update('level',e.target.value)}><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select></label>
+        <label>Entrenamientos por semana<select value={profile.frequency} onChange={e=>update('frequency',e.target.value)}>{[1,2,3,4,5,6].map(n=><option key={n} value={String(n)}>{n} días</option>)}</select></label>
+        <label>Duración<select value={profile.sessionMinutes} onChange={e=>update('sessionMinutes',e.target.value)}>{[30,45,60,75,90].map(n=><option key={n} value={String(n)}>{n} min</option>)}</select></label>
+        <label className="msml-ai-wide">Objetivo<input value={profile.goal} onChange={e=>update('goal',e.target.value)} maxLength={180}/></label>
+        <label className="msml-ai-wide">Material disponible<input value={profile.equipment} onChange={e=>update('equipment',e.target.value)} maxLength={180}/></label>
+        <label className="msml-ai-wide">Limitaciones o molestias que quieras indicar<input value={profile.constraints} onChange={e=>update('constraints',e.target.value)} maxLength={300}/></label>
+        <p className="msml-ai-profile-note">No necesitas rellenar informes ni subir vídeos. Con este perfil el entrenador ya puede crear tus sesiones.</p>
+      </div>}
+    </div>
+    <div className="msml-ai-chat" aria-live="polite">
+      <div className="msml-ai-chat-head"><div><span className="msml-learn__eyebrow">ENTRENADOR IA</span><strong>¿En qué vamos a trabajar?</strong></div><span className="msml-ai-online"><i/> ACTIVO</span></div>
+      <div className="msml-ai-messages">
+        {status==='loading' && <p className="msml-learn__state">Recuperando tu entrenador…</p>}
+        {!messages.length && status==='ready' && <div className="msml-ai-welcome"><span className="msml-learn__ai-mark">AI</span><h3>Vamos a entrenar.</h3><p>Puedo prepararte una sesión completa, diseñar un ciclo de mejora, enseñarte combinaciones y explicarte cómo trabajar cada detalle.</p><div className="msml-ai-starters">{starters.map(item=><button type="button" key={item} onClick={()=>send(item)} disabled={busy}>{item}</button>)}</div></div>}
+        {messages.map((m,i)=><article className={`msml-ai-message ${m.role==='user'?'is-user':'is-coach'}`} key={`${m.at||i}-${i}`}><span>{m.role==='user'?'TÚ':'ENTRENADOR IA'}</span><div>{m.text}</div></article>)}
+        {busy && <div className="msml-ai-message is-coach"><span>ENTRENADOR IA</span><div className="msml-ai-thinking">Preparando tu entrenamiento…</div></div>}
+        <div ref={endRef}/>
+      </div>
+      {error && <p className="msml-learn__error" role="status">{error}</p>}
+      <form className="msml-ai-composer" onSubmit={e=>{e.preventDefault();send();}}><textarea value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Pregúntame qué entrenar, cómo ejecutar un ejercicio o cómo mejorar…" rows={2} maxLength={4000} disabled={busy}/><button type="submit" disabled={busy||!draft.trim()}>{busy?'…':'Enviar ↑'}</button></form>
+      <p className="msml-ai-disclaimer">El entrenador genera propuestas de entrenamiento. No puede evaluar tu técnica real sin observarla ni sustituye la supervisión presencial.</p>
+    </div>
     <a className="msml-learn__academy-link" href="/academia">Consultar biblioteca de fundamentos (opcional) ↗</a>
   </section>;
 }
