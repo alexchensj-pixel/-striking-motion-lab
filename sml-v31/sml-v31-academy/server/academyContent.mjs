@@ -39,5 +39,241 @@ export const MODULES = [
       { title: 'Transferencia de fuerza y escalera avanzada', short: 'Cadena cinética, estabilidad y desplazamientos integrados',
         objective: "Desarrollar coordinación y estabilidad como complemento técnico, sin asumir que un ejercicio transfiere automáticamente potencia al golpe.", practice: "Calienta primero. Practica cada ejercicio durante 2 series breves, con descanso suficiente; empieza sin salto ni cambio rápido de guardia y aumenta dificultad solo si controlas el aterrizaje.", advanceWhen: "Avanza cuando controles apoyos y aterrizajes sin dolor, deslizamientos ni pérdida de postura. Omite saltos si no tienes experiencia o espacio seguro.", integrate: "Tras el bloque físico, realiza una técnica básica a baja intensidad y observa si puedes mantener la misma precisión; no fuerces potencia.", commonErrors: [{"error": "Aumentas velocidad, carga o salto antes de controlar la postura.", "correction": "Reduce carga y amplitud, usa una alternativa sin impacto y prioriza estabilidad y técnica limpia."}], foundation: ['Esta sesión combina potencia, estabilidad y desplazamientos. Los ejercicios físicos pueden complementar la técnica, pero no garantizan por sí solos que la fuerza se transfiera a un golpe. Aprende primero cada movimiento por separado y usa una variante sin impacto si aún no dominas aterrizajes o cambios de dirección.', 'La escalera puede servir para practicar ritmo y coordinación de pies; no reproduce por sí sola las decisiones ni las distancias de un combate.'], steps: [{title:'Bloque de potencia · Balón medicinal',text:'Solo si tienes un balón medicinal adecuado, espacio despejado y sabes recogerlo sin riesgo: realiza lanzamientos controlados siguiendo la demostración. No gires bruscamente la zona lumbar. Alternativa sin material: practica una sentadilla parcial y extensión de brazos sin lanzar objetos.'},{title:'Tren inferior y estabilidad',text:'Las zancadas con salto son una variante de impacto. Hazlas solo si puedes realizar zancadas normales y aterrizar sin dolor ni pérdida de equilibrio; si no, sustituye por zancadas alternas sin salto y con apoyo estable.'},{title:'Paso lateral + uppercut',text:'Da un paso lateral corto y añade un uppercut lento, sin cruzar los pies ni dejar caer la mano contraria. Practica el paso y el golpe por separado antes de enlazarlos.'},{title:'Cambio de guardia + pivote',text:'Practica el cambio de guardia y el pivote sin salto al principio. Mantén los pies bajo control y evita girar sobre una rodilla fija; añade el salto solo si la versión básica es estable y sin dolor.'},{title:'Paso lateral + jab',text:'Desplázate un paso lateral y lanza un jab suave, volviendo a la guardia. Mantén la vista al frente y el espacio libre alrededor.'}], check:['El espacio y el material son adecuados y están despejados','Puedes frenar y recuperar la guardia después de cada desplazamiento','Usas una variante sin salto si no controlas el aterrizaje'], test:'Practica primero el paso lateral + jab y el cambio de guardia sin salto, 3–5 veces cada uno. Añade ejercicios explosivos solo si tienes experiencia previa, no hay dolor y controlas el aterrizaje; el balón medicinal requiere un espacio seguro.', key:'El objetivo es practicar potencia y coordinación de forma segura, no demostrar potencia máxima. Antes de cada ejercicio comprueba el espacio y el material; si no tienes balón medicinal o no dominas los saltos, usa las alternativas sin impacto. La calidad de la técnica prima sobre la velocidad.' }
     ]
+  },
+  {
+    "id": "04",
+    "title": "Defensa",
+    "description": "Aprende a cubrirte, esquivar, desviar y defender patadas, y a responder con control desde una guardia estable.",
+    "duration": "5 lecciones",
+    "lessons": [
+      {
+        "title": "Bloqueo con la guardia",
+        "short": "Cubrir sin cerrar los ojos",
+        "objective": "Proteger cabeza y cuerpo con las manos y los antebrazos manteniendo la base y la vista en el rival.",
+        "practice": "Haz 3 rondas de 30 segundos de guardia activa: con una pareja o con sombra, sube y baja los antebrazos para cubrir cabeza y costillas sin cerrar los ojos. Descansa 20 segundos entre rondas.",
+        "advanceWhen": "Avanza cuando cubras sin encogerte, sin bajar la barbilla de forma exagerada y sin perder el equilibrio.",
+        "integrate": "Desde la guardia, cubre alto, cubre bajo y vuelve a la posición inicial con respiración tranquila.",
+        "commonErrors": [
+          {
+            "error": "Cierras los ojos o te encoges al cubrir.",
+            "correction": "Mantén la vista al frente y practica despacio hasta que la guardia sea un movimiento, no un reflejo de miedo."
+          },
+          {
+            "error": "Los codos se abren y dejan hueco en las costillas.",
+            "correction": "Acerca los codos al cuerpo y comprueba que los antebrazos cubren sin apretar los hombros."
+          }
+        ],
+        "foundation": [
+          "Bloquear es colocar las manos y los antebrazos para que el golpe llegue a una zona protegida. Funciona mejor cuando la guardia ya está montada y relajada, no cuando se reacciona tarde.",
+          "La base importa tanto como los brazos: si te desequilibras al cubrir, perderás la capacidad de moverte o responder después."
+        ],
+        "steps": [
+          {
+            "title": "Cubrir alto",
+            "text": "Sube las manos hacia las sienes y la barbilla, con los codos cerca del cuerpo. Mira por encima de los guantes, sin esconder la cabeza."
+          },
+          {
+            "title": "Cubrir bajo",
+            "text": "Baja los codos hacia las costillas y mantén las manos cerca de la cara. Evita inclinar el tronco hacia delante."
+          },
+          {
+            "title": "Absorber con la base",
+            "text": "Dobla ligeramente las rodillas y mantén el peso repartido; no retrocedas a trompicones ni bloquees las piernas."
+          },
+          {
+            "title": "Regreso",
+            "text": "Vuelve a la guardia inicial antes de pensar en la siguiente acción."
+          }
+        ],
+        "check": [
+          "Mantienes los ojos abiertos al cubrir",
+          "Los codos protegen las costillas sin apretar los hombros",
+          "Conservas el equilibrio y la respiración",
+          "Vuelves a la guardia sin pausas largas"
+        ],
+        "test": "Haz 10 repeticiones lentas alternando cubrir alto y cubrir bajo. Después de cada una, comprueba la vista, los codos y el equilibrio. Reduce la velocidad si pierdes alguno.",
+        "key": "Primero cubre con calma y la vista abierta; la velocidad llega cuando la guardia es estable."
+      },
+      {
+        "title": "Esquivas: slip y cabeceo",
+        "short": "Quitar la cabeza de la línea",
+        "objective": "Mover la cabeza fuera de la línea de un golpe directo con un desplazamiento pequeño y controlado.",
+        "practice": "Haz 3 rondas de 8 esquivas lentas por lado, con sombra o frente a un espejo. Usa un movimiento corto y vuelve al centro entre repeticiones.",
+        "advanceWhen": "Avanza cuando muevas la cabeza sin inclinar el tronco de golpe, sin cruzar los pies y manteniendo las manos arriba.",
+        "integrate": "Haz una esquiva, vuelve al centro y lanza un jab suave; busca fluidez, no velocidad.",
+        "commonErrors": [
+          {
+            "error": "Te inclinas mucho y pierdes la base.",
+            "correction": "Reduce el recorrido: el movimiento nace de las rodillas y el tronco, no de dejarte caer."
+          },
+          {
+            "error": "Bajas las manos al esquivar.",
+            "correction": "Mantén ambas manos cerca de la cara y repite despacio hasta que la guardia no se mueva."
+          }
+        ],
+        "foundation": [
+          "Esquivar un golpe directo exige poco movimiento: unos centímetros suelen bastar. Un desplazamiento pequeño permite volver rápido al centro y seguir activo.",
+          "Las esquivas funcionan mejor cuando se combinan con una base estable y con la mirada puesta en el rival."
+        ],
+        "steps": [
+          {
+            "title": "Slip hacia fuera",
+            "text": "Dobla ligeramente las rodillas y gira un poco el tronco para que la cabeza salga de la línea del golpe. Mantén las manos arriba."
+          },
+          {
+            "title": "Slip hacia dentro",
+            "text": "Repite hacia el otro lado con el mismo recorrido corto. No te dejes caer ni cruces los pies."
+          },
+          {
+            "title": "Cabeceo",
+            "text": "Baja un poco la cabeza flexionando las rodillas, sin inclinar el tronco hacia delante. Vuelve al centro con el mismo control."
+          },
+          {
+            "title": "Regreso",
+            "text": "Termina siempre en la guardia inicial, con la vista al frente."
+          }
+        ],
+        "check": [
+          "La cabeza sale de la línea con un movimiento corto",
+          "Las manos permanecen cerca de la cara",
+          "No cruzas los pies ni pierdes el equilibrio",
+          "Vuelves al centro con control"
+        ],
+        "test": "Haz 6 slips a cada lado y 6 cabeceos lentos. Tras cada repetición comprueba manos, pies y regreso al centro. Acorta el movimiento si pierdes la base.",
+        "key": "Esquiva poco y vuelve rápido al centro; el recorrido corto mantiene la guardia y la base."
+      },
+      {
+        "title": "Paradas y control de distancia",
+        "short": "Desviar y medir",
+        "objective": "Desviar un golpe directo con la mano y usar el desplazamiento para ganar o perder distancia con control.",
+        "practice": "Haz 3 rondas de 30 segundos: con una pareja o con sombra, practica una parada corta con la mano trasera y un paso atrás. Mantén el movimiento pequeño.",
+        "advanceWhen": "Avanza cuando desvíes sin cerrar el puño con tensión, sin bajar el codo y manteniendo la base tras el paso.",
+        "integrate": "Combina parada, paso atrás corto y vuelta a la guardia; después añade un jab suave como respuesta.",
+        "commonErrors": [
+          {
+            "error": "Persigues el golpe con el brazo y te abres.",
+            "correction": "Haz una parada corta y vuelve; el brazo no debe alejarse de la cara."
+          },
+          {
+            "error": "Retrocedes con pasos largos y pierdes el equilibrio.",
+            "correction": "Usa pasos cortos y vuelve a apoyar la base antes de la siguiente acción."
+          }
+        ],
+        "foundation": [
+          "Una parada desvía el golpe unos centímetros; no hace falta empujarlo con fuerza. Si la mano vuelve rápido a la guardia, se mantiene la protección.",
+          "La distancia es una forma de defensa: un paso corto atrás o lateral puede dejar el golpe sin alcance, siempre que la base siga estable."
+        ],
+        "steps": [
+          {
+            "title": "Parada corta",
+            "text": "Desvía el golpe con la palma o el dorso de la mano hacia un lado, con un movimiento breve y relajado."
+          },
+          {
+            "title": "Paso atrás corto",
+            "text": "Mueve primero el pie más cercano a la dirección y sigue con el otro; mantén la anchura de la base."
+          },
+          {
+            "title": "Regreso",
+            "text": "Vuelve a la guardia y comprueba que las manos protegen antes de la siguiente repetición."
+          }
+        ],
+        "check": [
+          "La parada es corta y la mano vuelve a la cara",
+          "El codo no se aleja del cuerpo",
+          "El paso es corto y no cruzas los pies",
+          "Recuperas la base antes de la siguiente acción"
+        ],
+        "test": "Haz 8 paradas lentas con paso atrás corto. Después de cada una, comprueba mano, codo, pies y equilibrio. Reduce el recorrido si pierdes la base.",
+        "key": "Desvía con un movimiento pequeño y recupera la base; la distancia también defiende."
+      },
+      {
+        "title": "Defensa de patadas",
+        "short": "Check y bloqueo",
+        "objective": "Proteger piernas y costillas ante una patada con el check de espinilla y el bloqueo con el antebrazo y el codo.",
+        "practice": "Haz 3 rondas de 30 segundos de práctica con sombra o con pareja a baja intensidad: levanta la pierna adelantada en check y cubre el costado con el codo. Descansa 20 segundos entre rondas.",
+        "advanceWhen": "Avanza cuando levantes la pierna sin perder el equilibrio, cubras el costado sin encogerte y vuelvas a la guardia con control.",
+        "integrate": "Haz un check, apoya la pierna y responde con un jab suave; después prueba con el bloqueo de patada media.",
+        "commonErrors": [
+          {
+            "error": "Levantas la pierna demasiado alta o con tensión.",
+            "correction": "Eleva la rodilla solo lo necesario para que la espinilla cubra; mantén el equilibrio y la vista al frente."
+          },
+          {
+            "error": "Bajas el codo y dejas la costilla expuesta.",
+            "correction": "Acerca el codo al cuerpo y comprueba que el antebrazo cubre sin apretar el hombro."
+          }
+        ],
+        "foundation": [
+          "El check consiste en levantar la rodilla para que la espinilla reciba o desvíe una patada baja. Se practica despacio y con control antes de hacerlo con impacto.",
+          "El bloqueo de una patada media se hace cubriendo el costado con el codo y el antebrazo, con las piernas flexionadas para absorber. Practica siempre sin impacto fuerte al principio."
+        ],
+        "steps": [
+          {
+            "title": "Check de espinilla",
+            "text": "Levanta la rodilla de la pierna adelantada con el pie relajado y la espinilla orientada hacia fuera. Mantén el equilibrio y las manos arriba."
+          },
+          {
+            "title": "Bloqueo de patada media",
+            "text": "Acerca el codo y el antebrazo al costado, flexiona las rodillas y mantén la vista al frente. No te encojas."
+          },
+          {
+            "title": "Apoyo y regreso",
+            "text": "Apoya la pierna con control y vuelve a la guardia antes de seguir."
+          }
+        ],
+        "check": [
+          "Levantas la rodilla con equilibrio",
+          "El codo cubre el costado sin tensión",
+          "Mantienes la vista al frente",
+          "Vuelves a la guardia con control"
+        ],
+        "test": "Haz 6 checks lentos por pierna y 6 bloqueos de costado sin impacto. Tras cada repetición comprueba equilibrio, codo y regreso. Reduce el ritmo si pierdes la base.",
+        "key": "Practica el check y el bloqueo despacio y sin impacto; el equilibrio es lo primero."
+      },
+      {
+        "title": "Defender y contraatacar",
+        "short": "De la defensa a la respuesta",
+        "objective": "Encadenar una defensa simple con una respuesta controlada y volver a la guardia sin perder la base.",
+        "practice": "Haz 3 rondas de 40 segundos de sombra: defiende (bloqueo, esquiva o parada), responde con un jab o un 1-2 suave y vuelve a la guardia. Descansa 20 segundos entre rondas.",
+        "advanceWhen": "Avanza cuando la respuesta salga después de recuperar la base y sin descubrir la guardia.",
+        "integrate": "Combina defensa, respuesta y paso lateral; busca ritmo constante y respiración tranquila.",
+        "commonErrors": [
+          {
+            "error": "Respondes con prisa y sin base.",
+            "correction": "Primero recupera la guardia y luego responde; la calidad pesa más que la velocidad."
+          },
+          {
+            "error": "Te quedas extendido tras responder.",
+            "correction": "Practica la vuelta rápida de la mano y comprueba que la guardia queda cerrada."
+          }
+        ],
+        "foundation": [
+          "Contraatacar es responder justo después de defender, con la guardia y la base recuperadas. Una respuesta limpia y corta suele ser más útil que varios golpes sin control.",
+          "Combinar defensa y respuesta ayuda a que los movimientos sean reflejos y no pasos separados."
+        ],
+        "steps": [
+          {
+            "title": "Defiende",
+            "text": "Elige una defensa sencilla: bloqueo, esquiva o parada. Hazla corta y con la vista al frente."
+          },
+          {
+            "title": "Responde",
+            "text": "Lanza un jab o un 1-2 suave con la base estable. No sacrifiques el equilibrio por alcanzar."
+          },
+          {
+            "title": "Regreso y salida",
+            "text": "Vuelve a la guardia y, si quieres, da un paso lateral corto para cambiar el ángulo."
+          }
+        ],
+        "check": [
+          "La defensa es corta y controlada",
+          "La respuesta sale con la base estable",
+          "La guardia vuelve a cerrarse tras responder",
+          "Mantienes la respiración tranquila"
+        ],
+        "test": "Haz 8 secuencias lentas de defensa más respuesta y vuelve siempre a la guardia. Comprueba base, mano de guardia y regreso en cada una. Reduce el ritmo si algo falla.",
+        "key": "Defiende, recupera la base y responde con calma; la técnica limpia va antes que la velocidad."
+      }
+    ]
   }
 ];
