@@ -3,9 +3,9 @@ import { configurado as authConfigurado, crearVerificador } from '../../server/m
 
 const STORE_NAME = 'mi-sml-movement-analysis-videos';
 const store = () => getStore({ name: STORE_NAME, region: 'eu-central-1' });
-const json = (body, status = 200) => new Response(JSON.stringify(body), {
+const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body), {
   status,
-  headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
+  headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...extra },
 });
 const tokenFrom = (header) => /^Bearer\\s+([A-Za-z0-9._~+/-]+=*)$/i.exec(String(header || '').trim())?.[1] || null;
 let verify;
@@ -26,12 +26,10 @@ async function identity(req) {
   }
 }
 const env = (key) => globalThis.Netlify?.env?.get?.(key) || process.env[key] || '';
-const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function loadRecord(id) {
   const db = store();
-  const prefix = `production/`;
-  const { blobs } = await db.list({ prefix });
+  const { blobs } = await db.list();
   for (const blob of blobs) {
     if (!blob.key.endsWith(`/${id}.json`)) continue;
     const raw = await db.get(blob.key, { type: 'text' });
@@ -78,7 +76,7 @@ async function generateDraft(record, coachNotes) {
   if (!response.ok) throw new Error(`gemini-request-failed-${response.status}`);
   const raw = payload.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join('').trim();
   if (!raw) throw new Error('empty-agent-response');
-  const draft = JSON.parse(raw.replace(/^\`\`\`(?:json)?\\s*/i, '').replace(/\\s*\`\`\`$/, ''));
+  const draft = JSON.parse(raw.replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/, ''));
   return { ...draft, modelVersion: model, generatedAt: new Date().toISOString() };
 }
 
