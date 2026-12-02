@@ -45,7 +45,11 @@ async function ask(profile, history, message) {
   const contents = [...history.slice(-20).map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.text }] })), { role: 'user', parts: [{ text: message }] }];
   const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ systemInstruction:{parts:[{text:systemPrompt(profile)}]}, contents, generationConfig:{temperature:0.65, maxOutputTokens:5000} }) });
   const payload = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(`gemini-request-failed-${response.status}`);
+  if (!response.ok) {
+    const providerMessage = String(payload?.error?.message || response.statusText || 'Unknown Gemini API error').slice(0, 400);
+    console.error('[mi-sml-coach] Gemini API rejected request', { status: response.status, statusText: response.statusText, providerMessage, model });
+    throw new Error(`gemini-request-failed-${response.status}: ${providerMessage}`);
+  }
   const answer = payload.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('').trim();
   if (!answer) throw new Error('empty-agent-response');
   return { answer, model };
@@ -68,7 +72,8 @@ export default async function handler(req) {
     await store.set(key, JSON.stringify({profile,messages,updatedAt:now}));
     return json({profile,messages,reply:result.answer,model:result.model,updatedAt:now},200);
   } catch (error) {
-    const reason = String(error?.message || 'coach-generation-failed').slice(0,120);
+    const reason = String(error?.message || 'coach-generation-failed').slice(0,500);
+    console.error('[mi-sml-coach] Request failed', { reason });
     return json({error:reason},reason === 'gemini-not-configured' ? 503 : 502);
   }
 }
