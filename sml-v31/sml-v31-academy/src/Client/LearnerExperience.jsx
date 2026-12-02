@@ -25,7 +25,7 @@ export default function LearnerExperience({ client = {} }) {
     setBusy(true);setError('');setDraft('');
     setMessages(old => [...old,{role:'user',text:message,at:new Date().toISOString()}]);
     try { const result=await sendStudentCoachMessage({message,profile}); setMessages(result.messages || []);setProfile(result.profile || profile); }
-    catch(e){ setMessages(old => old.filter((m,i)=>!(i===old.length-1 && m.role==='user' && m.text===message))); setDraft(message); setError(e?.code==='gemini-not-configured'?'El motor de IA no está configurado todavía en el servidor.':'No se ha podido generar la respuesta. Inténtalo de nuevo.'); }
+    catch(e){ setMessages(old => old.filter((m,i)=>!(i===old.length-1 && m.role==='user' && m.text===message))); setDraft(message); setError(e?.code==='gemini-not-configured'?'El motor de IA no está configurado todavía en el servidor.':e?.code==='daily-limit'?'Has alcanzado el límite de mensajes de hoy. Mañana podrás seguir entrenando con tu entrenador IA.':'No se ha podido generar la respuesta. Inténtalo de nuevo.'); }
     finally {setBusy(false);}
   };
   const update = (key,value) => setProfile(p=>({...p,[key]:value}));
