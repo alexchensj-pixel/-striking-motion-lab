@@ -29,6 +29,11 @@
   status = 200
 
 [[redirects]]
+  from = "/api/mi-sml/coach"
+  to = "/.netlify/functions/mi-sml-coach"
+  status = 200
+
+[[redirects]]
   from = "/api/mi-sml/*"
   to = "/.netlify/functions/mi-sml-me"
   status = 200

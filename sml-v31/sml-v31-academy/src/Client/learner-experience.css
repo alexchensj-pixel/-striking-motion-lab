@@ -72,3 +72,36 @@
 .msml__student-progress span{display:block;height:100%;border-radius:inherit;background:#e05a2b;transition:width .25s ease}
 .msml__student-focus>small{color:#a6a8ad;font-size:.78rem}
 @media(max-width:600px){.msml__student-focus{padding:16px}.msml__student-focus-head{gap:10px}.msml__student-focus p{font-size:.9rem}}
+
+
+/* AI coach: individualized programming, not a fixed Academy syllabus. */
+.msml-learn--coach{gap:20px}
+.msml-learn__ai-mark{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border:1px solid rgba(224,90,43,.5);border-radius:14px;color:#f09a78;font-weight:800;letter-spacing:-.05em;background:rgba(224,90,43,.1)}
+.msml-learn__state,.msml-learn__error{margin:0;padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;color:#c5c7cc;background:rgba(255,255,255,.035);line-height:1.55}
+.msml-learn__error{border-color:rgba(224,90,43,.4);color:#f2b49d}
+.msml-learn__pulse{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#e87952;box-shadow:0 0 0 5px rgba(224,90,43,.14)}
+.msml-learn__coach-intro{display:grid;gap:10px;padding:22px;border:1px solid rgba(224,90,43,.4);border-radius:15px;background:radial-gradient(80% 130% at 100% 0,rgba(224,90,43,.17),transparent 65%),#121518}
+.msml-learn__coach-intro h3{margin:0;font-size:clamp(1.35rem,3vw,1.9rem);letter-spacing:-.035em}
+.msml-learn__coach-intro p{margin:0;color:#e3e3e5;line-height:1.6}
+.msml-learn__coach-intro small,.msml-learn__muted{color:#a6a8ad;line-height:1.55}
+.msml-learn__coach-section{display:grid;gap:12px}
+.msml-learn__coach-heading{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.msml-learn__coach-heading h3{margin:0;font-size:1.35rem}
+.msml-learn__coach-heading>span{color:#a6a8ad;font-size:.8rem}
+.msml-learn__coach-days{display:grid;gap:10px}
+.msml-learn__coach-day{display:grid;gap:12px;padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.025)}
+.msml-learn__coach-dayhead{display:grid;gap:4px}
+.msml-learn__coach-dayhead strong{color:#f09a78}
+.msml-learn__coach-dayhead span{color:#e7e7e9;font-weight:600}
+.msml-learn__coach-work{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+.msml-learn__coach-work>span{color:#e87952;font-size:.67rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.msml-learn__coach-work strong{font-size:.92rem}
+.msml-learn__coach-work p{margin:4px 0;color:#a6a8ad;font-size:.84rem}
+.msml-learn__coach-work small{color:#c2c4c9;font-size:.78rem;line-height:1.5}
+.msml-learn__next ol{margin:10px 0;padding-left:20px;color:#dedfe2;line-height:1.7}
+.msml-learn__next p{color:#b4b6bb;line-height:1.5}
+.msml-learn__coach-section ul{margin:0;padding-left:20px;color:#d4d5d8;line-height:1.7}
+.msml-learn__coach-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.msml-learn__coach-footer small{color:#8f9299}
+.msml-learn__academy-link{justify-self:start;color:#b8bbc0;font-size:.8rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:3px}
+@media(max-width:600px){.msml-learn__coach-work{grid-template-columns:1fr;gap:5px}.msml-learn__coach-intro{padding:17px}}

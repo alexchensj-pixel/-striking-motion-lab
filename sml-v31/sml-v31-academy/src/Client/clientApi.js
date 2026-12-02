@@ -417,3 +417,18 @@ export async function publishAdminMovementAnalysis(payload) {
   return body.analysis;
 }
 
+
+
+export async function getStudentCoachPlan() {
+  const token = await getAccessToken();
+  const res = await fetch(`${API_BASE}/coach`, { headers:{ Authorization:`Bearer ${token}`, Accept:'application/json' }, cache:'no-store', credentials:'omit' });
+  if (!res.ok) throw new ClientApiError(res.status === 401 ? 'unauthenticated' : 'request-failed');
+  return res.json();
+}
+export async function generateStudentCoachPlan(context) {
+  const token = await getAccessToken();
+  const res = await fetch(`${API_BASE}/coach`, { method:'POST', headers:{ Authorization:`Bearer ${token}`, Accept:'application/json', 'Content-Type':'application/json' }, body:JSON.stringify({context}), cache:'no-store', credentials:'omit' });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new ClientApiError(body.error || 'coach-generation-failed');
+  return body;
+}
