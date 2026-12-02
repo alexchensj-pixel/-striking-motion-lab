@@ -7,7 +7,7 @@ const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(bod
   status,
   headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...extra },
 });
-const tokenFrom = (header) => /^Bearer\\s+([A-Za-z0-9._~+/-]+=*)$/i.exec(String(header || '').trim())?.[1] || null;
+const tokenFrom = (header) => /^Bearer\s+([A-Za-z0-9._~+/-]+=*)$/i.exec(String(header || '').trim())?.[1] || null;
 let verify;
 async function identity(req) {
   if (!authConfigurado()) return { error: json({ error: 'auth-not-configured' }, 503) };
@@ -57,7 +57,7 @@ function promptFor(record, coachNotes) {
     `Archivo: ${record.fileName || 'no indicado'}`,
     `Análisis JAB AI: ${JSON.stringify(record.analysis || {})}`,
     `Notas opcionales del entrenador: ${coachNotes || 'ninguna'}`,
-  ].join('\\n');
+  ].join('\n');
 }
 
 async function generateDraft(record, coachNotes) {
@@ -76,7 +76,7 @@ async function generateDraft(record, coachNotes) {
   if (!response.ok) throw new Error(`gemini-request-failed-${response.status}`);
   const raw = payload.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join('').trim();
   if (!raw) throw new Error('empty-agent-response');
-  const draft = JSON.parse(raw.replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/, ''));
+  const draft = JSON.parse(raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
   return { ...draft, modelVersion: model, generatedAt: new Date().toISOString() };
 }
 
