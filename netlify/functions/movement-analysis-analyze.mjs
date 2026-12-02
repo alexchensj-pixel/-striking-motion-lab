@@ -127,6 +127,7 @@ export default async (req, context) => {
   const found = await findVideo(uploads, sub, id);
   if (!found) return json({ error: 'not-found' }, 404);
   const metadata = found.metadata || {};
+  if (metadata.status !== 'uploaded') return json({ error: 'upload-not-complete' }, 409);
   if (metadata.analysisStatus === 'processing') return json({ data: 'analysis-already-running', id }, 202);
   const key = apiKey();
   if (!key) {

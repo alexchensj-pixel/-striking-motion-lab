@@ -5,6 +5,7 @@ const labelDiscipline = (v) => ({ boxeo: 'Boxeo', 'muay-thai': 'Muay Thai', k1: 
 const dateLabel = (v) => v && !Number.isNaN(Date.parse(v)) ? new Date(v).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }) : 'Fecha no disponible';
 const sizeLabel = (n) => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
 const statusLabel = (status) => ({
+  uploading: 'Subiendo vídeo a tu espacio privado…',
   uploaded: 'Vídeo guardado · pendiente de análisis',
   'engine-not-connected': 'Motor IA pendiente de conexión',
   'engine-not-configured': 'Falta configurar GEMINI_API_KEY en Netlify',
