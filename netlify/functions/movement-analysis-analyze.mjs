@@ -1,10 +1,9 @@
 import { createHash } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
+import { presign, prefixFor } from './lib/r2.js';
 import { configurado as authConfigurado, crearVerificador } from '../../server/miSmlAuth.js';
 
 const STORE_NAME = 'mi-sml-movement-analysis-videos';
-const contextName = () => String(process.env.CONTEXT || 'production').toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 40) || 'production';
-const ownerKey = (sub) => createHash('sha256').update(sub).digest('hex').slice(0, 32);
 const store = () => getStore({ name: STORE_NAME, region: 'eu-central-1' });
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 const tokenFrom = (header) => /^Bearer\s+([A-Za-z0-9._~+/-]+=*)$/i.exec(String(header || '').trim())?.[1] || null;
@@ -22,18 +21,17 @@ async function identity(req) {
     return { error: json({ error: 'unauthenticated' }, 401) };
   }
 }
-const prefixFor = (sub) => contextName() + '/' + ownerKey(sub) + '/';
 const findVideo = async (uploads, sub, id) => {
-  const { blobs } = await uploads.list({ prefix: prefixFor(sub) });
-  const match = blobs.find((blob) => blob.key.includes('/' + id + '.'));
-  if (!match) return null;
-  const entry = await uploads.getWithMetadata(match.key, { type: 'blob' });
-  if (!entry || entry.metadata?.ownerSub !== sub || entry.metadata?.id !== id) return null;
-  return { key: match.key, entry };
+  const key = prefixFor(sub) + id + '.json';
+  const meta = await uploads.getMetadata(key);
+  if (meta?.metadata?.ownerSub !== sub) return null;
+  const raw = await uploads.get(key, { type: 'text' });
+  if (!raw) return null;
+  try { const metadata = JSON.parse(raw); return metadata.ownerSub === sub && metadata.id === id ? { key, metadata } : null; } catch { return null; }
 };
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const apiKey = () => globalThis.Netlify?.env?.get?.('GEMINI_API_KEY') || process.env.GEMINI_API_KEY || '';
-const modelName = () => globalThis.Netlify?.env?.get?.('JAB_AI_MODEL') || process.env.JAB_AI_MODEL || 'gemini-3.8-flash';
+const modelName = () => globalThis.Netlify?.env?.get?.('JAB_AI_MODEL') || process.env.JAB_AI_MODEL || 'gemini-2.5-flash';
 
 async function uploadToGemini(bytes, mimeType, fileName, key) {
   const start = await fetch('https://generativelanguage.googleapis.com/upload/v1beta/files?key=' + encodeURIComponent(key), {
@@ -80,7 +78,7 @@ const promptFor = (discipline) => [
   'Si no hay evidencia suficiente para un apartado, devuelve un array vacío. No incluyas puntuaciones numéricas ni clasificaciones del alumno.'
 ].join('\n');
 
-async function analyzeVideo(video, mimeType, key) {
+async function analyzeVideo(video, mimeType, key, discipline) {
   const bytes = new Uint8Array(await video.arrayBuffer());
   const file = await uploadToGemini(bytes, mimeType, video.name || 'training-video', key);
   try {
@@ -100,7 +98,7 @@ async function analyzeVideo(video, mimeType, key) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        contents: [{ parts: [{ file_data: { mime_type: mimeType, file_uri: activeFile.uri } }, { text: promptFor(video.discipline) }] }],
+        contents: [{ parts: [{ file_data: { mime_type: mimeType, file_uri: activeFile.uri } }, { text: promptFor(discipline) }] }],
         generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
       }),
     });
@@ -128,28 +126,30 @@ export default async (req, context) => {
   const uploads = store();
   const found = await findVideo(uploads, sub, id);
   if (!found) return json({ error: 'not-found' }, 404);
-  const metadata = found.entry.metadata || {};
+  const metadata = found.metadata || {};
   if (metadata.analysisStatus === 'processing') return json({ data: 'analysis-already-running', id }, 202);
   const key = apiKey();
   if (!key) {
-    await uploads.setMetadata(found.key, { ...metadata, analysisStatus: 'engine-not-configured', analysisError: null });
+    await uploads.set(found.key, JSON.stringify({ ...metadata, analysisStatus: 'engine-not-configured', analysisError: null }), { metadata: { ownerSub: sub, id } });
     return json({ error: 'engine-not-configured', requiredEnv: 'GEMINI_API_KEY' }, 503);
   }
-  await uploads.setMetadata(found.key, { ...metadata, analysisStatus: 'processing', analysisError: null, analysisStartedAt: new Date().toISOString() });
+  await uploads.set(found.key, JSON.stringify({ ...metadata, analysisStatus: 'processing', analysisError: null, analysisStartedAt: new Date().toISOString() }), { metadata: { ownerSub: sub, id } });
   try {
-    const video = found.entry.data;
-    const analysis = await analyzeVideo(video, metadata.mimeType || 'video/mp4', key);
-    await uploads.setMetadata(found.key, {
+    const source = await fetch(presign('GET', metadata.key, 900));
+    if (!source.ok) throw new Error('r2-download-' + source.status);
+    const video = new File([await source.arrayBuffer()], metadata.fileName || 'training-video', { type: metadata.mimeType || 'video/mp4' });
+    const analysis = await analyzeVideo(video, metadata.mimeType || 'video/mp4', key, metadata.discipline);
+    await uploads.set(found.key, JSON.stringify({
       ...metadata,
       analysisStatus: 'completed',
       analysisError: null,
       modelVersion: analysis.modelVersion,
       analysis,
       analysisCompletedAt: new Date().toISOString(),
-    });
+    }), { metadata: { ownerSub: sub, id } });
   } catch (error) {
     const message = String(error?.message || 'analysis-failed').slice(0, 180);
-    await uploads.setMetadata(found.key, { ...metadata, analysisStatus: 'failed', analysisError: message });
+    await uploads.set(found.key, JSON.stringify({ ...metadata, analysisStatus: 'failed', analysisError: message }), { metadata: { ownerSub: sub, id } });
     console.error('JAB AI analysis failed:', message);
   }
   return json({ data: 'analysis-finished' }, 202);
