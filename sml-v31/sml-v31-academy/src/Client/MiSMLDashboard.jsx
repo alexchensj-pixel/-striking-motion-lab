@@ -73,6 +73,10 @@ function ClientView({ client, admin = false, onDataRefresh }) {
   const [refreshError, setRefreshError] = useState('');
   const rutinas = Array.isArray(client.rutinas) ? client.rutinas : [];
   const sessionReports = Array.isArray(client.sessionReports) ? client.sessionReports : [];
+  const totalClases = Number(client.clases?.contratadas || 0);
+  const realizadas = Number(client.clases?.realizadas || 0);
+  const progressPct = totalClases > 0 ? Math.max(0, Math.min(100, Math.round((realizadas / totalClases) * 100))) : 0;
+  const nextObjective = rutinas.find(r => r?.objetivo)?.objetivo || sessionReports.find(r => r?.siguienteObjetivo)?.siguienteObjetivo || ''; 
   const [reportForm, setReportForm] = useState({ fecha: new Date().toISOString().slice(0, 10), duracionMinutos: '60', disciplina: 'Muay Thai', formato: 'Personalizado', contenido: '', tecnicas: '', puntosFuertes: '', correcciones: '', siguienteObjetivo: '' });
   const [reportBusy, setReportBusy] = useState(false);
   const [reportMessage, setReportMessage] = useState('');
@@ -97,8 +101,12 @@ function ClientView({ client, admin = false, onDataRefresh }) {
     finally { setRefreshBusy(false); }
   };
   return <div className="msml__data" aria-label={admin ? 'Ficha de cliente' : 'Datos de cliente'}>
-    {!admin && <LearnerExperience client={client} />}
     <div className="msml__client-hero"><div><span className="msml__eyebrow">{admin ? 'PERFIL DEL ALUMNO' : 'BIENVENIDO A TU ESPACIO SML'}</span><h2>{client.nombre || 'Tu entrenamiento'}</h2><p>{admin ? 'Datos, seguimiento técnico y planificación individual.' : 'Aquí se reúne tu plan, las sesiones y tu evolución técnica.'}</p><button type="button" className="msml__btn msml__btn--ghost msml__refresh" onClick={refreshDashboard} disabled={refreshBusy}>{refreshBusy ? 'Actualizando…' : '↻ Actualizar seguimiento'}</button>{refreshMessage && <small className="msml__refresh-status" role="status">{refreshMessage}</small>}{refreshError && <small className="msml__note" role="alert">{refreshError}</small>}</div><span className="msml__hero-emblem" aria-hidden="true">SML<span>+</span></span></div>
+    {!admin && <section className="msml__student-focus" aria-label="Tu progreso de entrenamiento">
+      <div className="msml__student-focus-head"><div><span className="msml__eyebrow">TU ENTRENAMIENTO</span><h3>Progreso y continuidad</h3><p>{nextObjective || 'Tu seguimiento se irá actualizando con los informes y las rutinas que prepare tu entrenador.'}</p></div><span className="msml__student-focus-value">{totalClases > 0 ? `${progressPct}%` : '—'}</span></div>
+      <div className="msml__student-progress" role="progressbar" aria-label="Sesiones realizadas del bono" aria-valuemin={0} aria-valuemax={totalClases || 1} aria-valuenow={Math.min(realizadas, totalClases || realizadas)}><span style={{ width: `${progressPct}%` }} /></div>
+      <small>{totalClases > 0 ? `${realizadas} de ${totalClases} sesiones realizadas` : 'El progreso de sesiones aparecerá cuando haya un bono registrado.'}</small>
+    </section>}
     <div className="msml__overview">
       <article className="msml__metric"><span className="msml__eyebrow">PLAN ACTUAL</span><strong>{client.plan?.tipo || 'Plan por confirmar'}</strong><small>{client.plan?.frecuencia ? `${client.plan.frecuencia} · ` : ''}{client.plan?.precio != null ? `${client.plan.precio} €` : 'Consulta los detalles con tu entrenador'}</small></article>
       <article className="msml__metric"><span className="msml__eyebrow">SESIONES RESTANTES</span><strong>{client.clases?.restantes ?? '—'}</strong><small>{client.clases?.realizadas ?? 0} realizadas de {client.clases?.contratadas ?? '—'} contratadas</small></article>
@@ -208,6 +216,7 @@ function ClientView({ client, admin = false, onDataRefresh }) {
       {routineMessage && <p className="msml__routine-success" role="status">{routineMessage}</p>}
       {createdRoutine && <article className="msml__routine-card"><div className="msml__analysis-meta"><span>BORRADOR PRIVADO</span><span>{createdRoutine.estado || 'Pendiente revisión'}</span></div><h3>{createdRoutine.titulo || 'Rutina semanal SML'}</h3>{createdRoutine.objetivo && <p><strong>Objetivo:</strong> {createdRoutine.objetivo}</p>}<div className="msml__routine-content">{createdRoutine.contenido}</div><button className="msml__btn" type="button" disabled={routinePublishBusy || !createdRoutine.id} onClick={async () => { setRoutinePublishBusy(true); setRoutineError(''); setRoutineMessage(''); try { await publishAdminRoutine({ contactId: client._meta?.contactoId || client.id, routineId: createdRoutine.id }); const fresh = await getAdminClient(client._meta?.contactoId || client.id); onDataRefresh?.(fresh); setRoutineMessage('Rutina publicada y visible en el espacio del alumno.'); setCreatedRoutine(null); } catch (e) { setRoutineError(e?.code === 'forbidden' ? 'Tu cuenta no tiene permiso para publicar rutinas.' : e?.code === 'not-found' ? 'No se ha encontrado la rutina vinculada a este alumno.' : 'No se ha podido publicar la rutina. Comprueba la conexión e inténtalo de nuevo.'); } finally { setRoutinePublishBusy(false); } }}>{routinePublishBusy ? 'Publicando…' : 'Publicar rutina para el alumno'}</button></article>}
     </section>}
+    {!admin && <LearnerExperience client={client} />}
   </div>;
 }
 

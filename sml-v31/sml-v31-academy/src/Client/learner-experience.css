@@ -60,3 +60,15 @@
   .msml-learn__choices,.msml-learn__choices--goals { grid-template-columns:1fr; }
   .msml-learn__days { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
+
+
+/* MI SML: prioridad al progreso individual; Academy queda como recurso complementario. */
+.msml__student-focus{display:grid;gap:12px;margin:0 0 4px;padding:20px 22px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:linear-gradient(115deg,rgba(224,90,43,.12),rgba(17,19,22,.94) 58%),#111316;color:#f5f5f5}
+.msml__student-focus-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.msml__student-focus h3{margin:0;font-size:clamp(1.15rem,2.4vw,1.5rem);letter-spacing:-.03em}
+.msml__student-focus p{max-width:680px;margin:7px 0 0;color:#b8bbc0;line-height:1.55}
+.msml__student-focus-value{color:#f09a78;font-size:clamp(1.5rem,4vw,2.1rem);font-weight:750;letter-spacing:-.05em}
+.msml__student-progress{height:8px;overflow:hidden;border-radius:20px;background:#303236}
+.msml__student-progress span{display:block;height:100%;border-radius:inherit;background:#e05a2b;transition:width .25s ease}
+.msml__student-focus>small{color:#a6a8ad;font-size:.78rem}
+@media(max-width:600px){.msml__student-focus{padding:16px}.msml__student-focus-head{gap:10px}.msml__student-focus p{font-size:.9rem}}
