@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getAdminClient, getAdminClients, getCurrentClient, signOut } from './clientApi.js';
+import MovementAnalysisUpload from './MovementAnalysisUpload.jsx';
 
 export default function MiSMLDashboard({ onSessionEnded }) {
   const [mode, setMode] = useState('loading');
@@ -64,6 +65,7 @@ function ClientView({ client, admin = false }) {
       <article className="msml__metric"><span className="msml__eyebrow">SESIONES RESTANTES</span><strong>{client.clases?.restantes ?? '—'}</strong><small>{client.clases?.realizadas ?? 0} realizadas de {client.clases?.contratadas ?? '—'} contratadas</small></article>
       <article className="msml__metric"><span className="msml__eyebrow">ESTADO DEL PAGO</span><strong>{client.pago?.estado || 'Por confirmar'}</strong><small>{Number(client.pago?.importePendiente || 0) > 0 ? `Pendiente: ${Number(client.pago.importePendiente).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })}` : 'Consulta aquí cualquier actualización con tu entrenador'}</small></article>
     </div>
+    {!admin && <MovementAnalysisUpload />}
     <section className="msml__section" aria-labelledby="msml-analysis-title">
       <div className="msml__section-heading"><div><span className="msml__eyebrow">SEGUIMIENTO TÉCNICO</span><h2 id="msml-analysis-title">Movement Analysis</h2></div><span className="msml__count">{analysis.length} {analysis.length === 1 ? 'registro' : 'registros'}</span></div>
       {analysis.length ? <div className="msml__analysis-list">{analysis.map((entry, index) => {
