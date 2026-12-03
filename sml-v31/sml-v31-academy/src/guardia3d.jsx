@@ -128,6 +128,22 @@ const TECHNIQUE_NOTES={
  slip:{title:'Esquiva',focus:'Desplazamiento defensivo de cabeza y tronco',watch:['Mantener visión del oponente','Desplazamiento compacto y equilibrado','Preparar la salida o respuesta'],errors:['Inclinarse excesivamente','Cruzar los pies','Perder la referencia visual'],coach:'La dirección y amplitud dependen del golpe que se evita y de la distancia.'},
  lowkick:{title:'Low kick',focus:'Patada baja',watch:['Distancia y colocación del apoyo','Coordinación de cadera y pierna','Recuperar la base después del contacto'],errors:['Perder equilibrio','Golpear sin preparar distancia','Quedarse sin recuperación defensiva'],coach:'Especificar pierna, objetivo, superficie de contacto y variante antes de validar.'}
 };
+const ACADEMY_LESSONS=[
+ {module:'01 · Fundamentos de boxeo y Muay Thai',title:'La guardia',detail:'Base, equilibrio y protección'},
+ {module:'01 · Fundamentos de boxeo y Muay Thai',title:'Los desplazamientos',detail:'Moverse sin perder la base'},
+ {module:'01 · Fundamentos de boxeo y Muay Thai',title:'Jab (puño adelantado)',detail:'Velocidad, distancia y retorno'},
+ {module:'01 · Fundamentos de boxeo y Muay Thai',title:'Cross (directo trasero)',detail:'Impulso y rotación coordinada'},
+ {module:'01 · Fundamentos de boxeo y Muay Thai',title:'Crochet (hook)',detail:'Trayectoria curva y pivote'},
+ {module:'01 · Fundamentos de boxeo y Muay Thai',title:'Low kick (patada baja)',detail:'Tibia, cadera y trayectoria'},
+ {module:'01 · Fundamentos de boxeo y Muay Thai',title:'Middle kick (patada media)',detail:'Rotación y contrapeso'},
+ {module:'01 · Fundamentos de boxeo y Muay Thai',title:'Rodillas',detail:'Proyección de cadera y entrada'},
+ {module:'01 · Fundamentos de boxeo y Muay Thai',title:'Frontales / Teep',detail:'Control de distancia y empuje'},
+ {module:'02 · Movilidad para patear',title:'Movilidad de cadera para patear',detail:'Movilidad específica de cadera'},
+ {module:'03 · Práctica e integración técnica',title:'Sincronización de apoyos y rotación',detail:'Coordinar apoyos y rotación'},
+ {module:'03 · Práctica e integración técnica',title:'Rutina técnica en solitario',detail:'Integración de práctica individual'},
+ {module:'03 · Práctica e integración técnica',title:'Transferencia de fuerza y escalera avanzada',detail:'Transferencia de fuerza y progresión'}
+];
+
 function App(){
   const [yaw,setYaw]=useState(0),[move,setMove]=useState('guard'),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1),[phaseProgress,setPhaseProgress]=useState(0);
   const choose=(v)=>{setMove(v);setPhaseProgress(0);setPlaying(v!=='guard')};
@@ -139,6 +155,7 @@ function App(){
     {move!=='guard'&&<section className="phaseguide"><strong>SECUENCIA DEL MOVIMIENTO</strong><div className="phasegrid">{['Preparación','Ejecución','Punto clave','Recuperación'].map((name,i)=><button key={name} className={!playing&&Math.min(3,Math.floor(phaseProgress*4))===i?'phaseactive':''} onClick={()=>{setPlaying(false);setPhaseProgress([.08,.32,.58,.82][i])}}>{`0${i+1} · ${name}`}</button>)}</div><label className="phase-scrub">Fase <strong>{['Preparación','Ejecución','Punto clave','Recuperación'][Math.min(3,Math.floor(phaseProgress*4))]}</strong><input aria-label="Posición del movimiento" type="range" min="0" max="0.999" step="0.005" value={phaseProgress} onChange={e=>{setPlaying(false);setPhaseProgress(Number(e.target.value))}}/></label><p>Selecciona una fase o desplaza el control para inspeccionar la pose. Reproduce para recorrer el ciclo.</p></section>}
     <section className="speedcontrol"><label htmlFor="speed">Velocidad <strong>{speed.toFixed(1)}×</strong></label><input id="speed" type="range" min="0.25" max="1.5" step="0.05" value={speed} onChange={e=>setSpeed(Number(e.target.value))}/></section>
     <section className="technique-card"><div className="technique-head"><span>FICHA TÉCNICA · BORRADOR DE ENTRENADOR</span><strong>{TECHNIQUE_NOTES[move].title}</strong></div><h2>{TECHNIQUE_NOTES[move].focus}</h2><div className="technique-columns"><div><h3>Qué observar</h3><ul>{TECHNIQUE_NOTES[move].watch.map(x=><li key={x}>{x}</li>)}</ul></div><div><h3>Errores a vigilar</h3><ul>{TECHNIQUE_NOTES[move].errors.map(x=><li key={x}>{x}</li>)}</ul></div></div><p className="coach-review"><strong>Revisión del entrenador:</strong> {TECHNIQUE_NOTES[move].coach}</p><small>Contenido orientativo pendiente de validación técnica. No es una prescripción biomecánica universal.</small></section>
+    <section className="academy-links"><div className="academy-links-head"><div><span>MI SML ACADEMY · TEMARIO REAL</span><h2>Continúa aprendiendo</h2><p>Accede directamente a las lecciones que alimentan este laboratorio. El contenido se conserva en Academy y el laboratorio funciona como apoyo visual.</p></div><a href="/academia?view=program">Ver Academy ↗</a></div><div className="academy-lesson-grid">{ACADEMY_LESSONS.map((item,index)=><a className="academy-lesson" key={item.title} href={`/academia?lesson=${encodeURIComponent(item.title)}`}><span>{String(index+1).padStart(2,'0')} · {item.module}</span><strong>{item.title}</strong><small>{item.detail}</small><em>Abrir lección ↗</em></a>)}</div><p className="academy-links-note">La esquiva no figura como lección independiente en el temario actual; su referencia más cercana es «Los desplazamientos». No se presenta como si el curso ya incluyera una lección específica.</p></section>
     <section className="labnote"><strong>Personaje base · Fighter 01</strong><p>Modelo estilizado sin rostro, anatomía simplificada, guantes y pantalón rojos. Los movimientos actuales son poses articuladas de demostración; no representan todavía una ejecución biomecánica validada ni sustituyen un rig profesional con deformación de piel.</p></section>
     <footer>MI SML · ACADEMY <span>PROTOTIPO EN DESARROLLO</span></footer></main>;
 }
