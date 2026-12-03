@@ -87,19 +87,7 @@ function Fighter({ yaw, move, playing, speed, phaseProgress }) {
     headShell.castShadow = true;
     clone.add(headShell);
 
-    // Red Muay Thai shorts: waistband and two shaped legs.
-    const red = new THREE.MeshStandardMaterial({ color: '#c91632', roughness: .42, metalness: .02 });
-    const trim = new THREE.MeshStandardMaterial({ color: '#f04a5e', roughness: .38, metalness: .02 });
-    const waistband = new THREE.Mesh(new THREE.CylinderGeometry(.235, .255, .105, 40), trim);
-    waistband.position.set(0, .91, 0); waistband.castShadow = true; clone.add(waistband);
-    const shortsBody = new THREE.Mesh(new THREE.CylinderGeometry(.25, .31, .31, 40, 1, false), red);
-    shortsBody.position.set(0, .755, 0); shortsBody.castShadow = true; clone.add(shortsBody);
-    for (const side of [-1, 1]) {
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(.145, .175, .29, 28), red);
-      leg.position.set(side * .145, .625, 0); leg.castShadow = true; clone.add(leg);
-      const cuff = new THREE.Mesh(new THREE.TorusGeometry(.155, .012, 8, 28), trim);
-      cuff.rotation.x = Math.PI / 2; cuff.position.set(side * .145, .48, 0); clone.add(cuff);
-    }
+    // Keep the imported anatomical pelvis and legs visible; no fake geometric shorts.
 
     // Boxing gloves are attached to the actual wrist bones.
     for (const side of ['L', 'R']) {
@@ -210,7 +198,7 @@ function App(){
     <section className="speedcontrol"><label htmlFor="speed">Velocidad <strong>{speed.toFixed(1)}×</strong></label><input id="speed" type="range" min="0.25" max="1.5" step="0.05" value={speed} onChange={e=>setSpeed(Number(e.target.value))}/></section>
     <section className="technique-card"><div className="technique-head"><span>FICHA TÉCNICA · BORRADOR DE ENTRENADOR</span><strong>{TECHNIQUE_NOTES[move].title}</strong></div><h2>{TECHNIQUE_NOTES[move].focus}</h2><div className="technique-columns"><div><h3>Qué observar</h3><ul>{TECHNIQUE_NOTES[move].watch.map(x=><li key={x}>{x}</li>)}</ul></div><div><h3>Errores a vigilar</h3><ul>{TECHNIQUE_NOTES[move].errors.map(x=><li key={x}>{x}</li>)}</ul></div></div><p className="coach-review"><strong>Revisión del entrenador:</strong> {TECHNIQUE_NOTES[move].coach}</p><small>Contenido orientativo pendiente de validación técnica. No es una prescripción biomecánica universal.</small></section>
     <section className="academy-links"><div className="academy-links-head"><div><span>MI SML ACADEMY · TEMARIO REAL</span><h2>Continúa aprendiendo</h2><p>Accede directamente a las lecciones que alimentan este laboratorio. El contenido se conserva en Academy y el laboratorio funciona como apoyo visual.</p></div><a href="/academia?view=program">Ver Academy ↗</a></div><div className="academy-lesson-grid">{ACADEMY_LESSONS.map((item,index)=><a className="academy-lesson" key={item.title} href={`/academia?lesson=${encodeURIComponent(item.title)}`}><span>{String(index+1).padStart(2,'0')} · {item.module}</span><strong>{item.title}</strong><small>{item.detail}</small><em>Abrir lección ↗</em></a>)}</div><p className="academy-links-note">La esquiva no figura como lección independiente en el temario actual; su referencia más cercana es «Los desplazamientos». No se presenta como si el curso ya incluyera una lección específica.</p></section>
-    <section className="labnote"><strong>Personaje base · Fighter 01</strong><p>Modelo humano riggeado de base anatómica CC0 (Innerscene / MakeHuman), con shell facial liso, guantes y pantalón rojos. Los movimientos actuales son poses articuladas de demostración; son poses iniciales sobre el esqueleto importado y todavía requieren validación técnica del entrenador.</p></section>
+    <section className="labnote"><strong>Personaje base · Fighter 01</strong><p>Modelo humano riggeado de base anatómica CC0 (Innerscene / MakeHuman), con rostro liso y guantes de boxeo; sin geometría de pantalón superpuesta. Los movimientos actuales son poses articuladas de demostración; son poses iniciales sobre el esqueleto importado y todavía requieren validación técnica del entrenador.</p></section>
     <footer>MI SML · ACADEMY <span>PROTOTIPO EN DESARROLLO</span></footer></main>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
