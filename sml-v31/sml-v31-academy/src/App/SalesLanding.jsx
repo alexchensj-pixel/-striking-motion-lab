@@ -129,18 +129,26 @@ export default function SalesLanding() {
       <section className="sml-v3__reviews sml-v3__section" id="resenas">
         <div className="sml-v3__reviews-heading">
           <SectionLabel n="08">OPINIONES REALES</SectionLabel>
-          <h2>Lo que dicen<br/><em>los alumnos.</em></h2>
-          <p>Experiencias de personas que ya entrenan conmigo.</p>
+          <h2>Progreso que<br/><em>se nota.</em></h2>
+          <p>No tienes que imaginar cómo es entrenar conmigo. Esto es lo que cuentan quienes ya han pasado por las clases.</p>
         </div>
-        <article className="sml-v3__review-card" aria-label="Reseña de Google de Fleur Scholten">
-          <div className="sml-v3__review-top">
-            <span className="sml-v3__review-avatar" aria-hidden="true">F</span>
-            <div className="sml-v3__review-author"><strong>Fleur Scholten</strong><small>Reseña publicada en Google</small></div>
-            <span className="sml-v3__review-stars" aria-label="5 de 5 estrellas">★★★★★</span>
-          </div>
-          <blockquote>“Justo de lo que estaba esperando y más! Me gusta mucho las clases son de calidad y profesionalidad real!”</blockquote>
-          <a href={site.maps} target="_blank" rel="noreferrer">Ver reseñas en Google Maps <span>↗</span></a>
-        </article>
+        <div className="sml-v3__reviews-grid">
+          <article className="sml-v3__review-card sml-v3__review-card--featured" aria-label="Reseña de Google de Juan Vara">
+            <div className="sml-v3__review-top"><span className="sml-v3__review-avatar">J</span><div className="sml-v3__review-author"><strong>Juan Vara</strong><small>Reseña de Google · Hace 6 meses</small></div><span className="sml-v3__review-stars" aria-label="5 de 5 estrellas">★★★★★</span></div>
+            <blockquote>“El mejor entrenador que he tenido. Se adapta a todos los niveles. Te anima y corrige con mucha paciencia. Siempre tiene ejercicios preparados por secciones. Te graba las clases y luego te las manda recordando lo que se puede mejorar y cómo entrenarlo sólo en casa. Llevo unos meses con él y he mejorado muchísimo física, técnica y mentalmente. Espero seguir teniéndolo como entrenador muchos años más.”</blockquote>
+            <a href={site.maps} target="_blank" rel="noreferrer">Leer reseñas en Google <span>↗</span></a>
+          </article>
+          <article className="sml-v3__review-card" aria-label="Reseña de Google de Cris">
+            <div className="sml-v3__review-top"><span className="sml-v3__review-avatar sml-v3__review-avatar--clay">C</span><div className="sml-v3__review-author"><strong>Cris</strong><small>Reseña de Google · Hace 4 meses</small></div><span className="sml-v3__review-stars" aria-label="5 de 5 estrellas">★★★★★</span></div>
+            <blockquote>“Encontrar a Chen fue todo un acierto! El gimnasio nunca fue para mí y por eso decidí empezar a entrenar Muay Thai. Tener a Chen como entrenador hace que todo sea mucho más fácil. Gracias a él no solo estoy mejorando mi condición física, sino que también estoy disfrutando muchísimo de todo el proceso de aprendizaje. Es muuuy paciente, explica las técnicas de forma clara y siempre se adapta a mis necesidades y a mi ritmo. Lo súper recomiendo!”</blockquote>
+            <a href={site.maps} target="_blank" rel="noreferrer">Leer reseñas en Google <span>↗</span></a>
+          </article>
+          <article className="sml-v3__review-card" aria-label="Reseña de Google de Guillermo">
+            <div className="sml-v3__review-top"><span className="sml-v3__review-avatar sml-v3__review-avatar--blue">G</span><div className="sml-v3__review-author"><strong>Guillermo</strong><small>Reseña de Google · Hace 7 meses</small></div><span className="sml-v3__review-stars" aria-label="5 de 5 estrellas">★★★★★</span></div>
+            <blockquote>“Alex es enormemente comprometido y formal. En clase se adapta a tus necesidades y pone todas las facilidades para que puedas aprender, además es muy didáctico. Es un gran profesional y una estupenda persona, de esas que no es fácil encontrar.”</blockquote>
+            <a href={site.maps} target="_blank" rel="noreferrer">Leer reseñas en Google <span>↗</span></a>
+          </article>
+        </div>
       </section>
 
       <section className="sml-v3__faq sml-v3__section" id="contacto">
