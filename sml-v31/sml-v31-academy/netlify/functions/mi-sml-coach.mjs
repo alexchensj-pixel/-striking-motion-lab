@@ -2,6 +2,11 @@ import { getStore } from '@netlify/blobs';
 import { configurado as authConfigurado, crearVerificador } from '../../server/miSmlAuth.js';
 import { MODULES } from '../../server/academyContent.mjs';
 import { leerProgresoAcademy } from '../../server/academyProgress.js';
+import { knowledgeContext } from '../../server/academyRetrieval.mjs';
+import { generateSession, sessionText } from '../../server/sessionGenerator.mjs';
+import { readJournal, summarizeLogs } from '../../server/trainingJournal.mjs';
+import { fromProfileLevel, fromProfileSport } from '../../server/trainingTaxonomy.mjs';
+import { trainingStore } from '../../server/academyHttp.mjs';
 
 const STORE = 'mi-sml-ai-coach';
 const db = () => getStore({ name: STORE, region: 'eu-central-1' });
@@ -33,11 +38,13 @@ function profileFrom(body, previous = {}) {
 }
 const systemPrompt = (p, ctx = '') => `Eres el entrenador personal de deportes de combate de MI SML. Eres un entrenador experto y pedagógico en ${p.discipline}, boxeo, Muay Thai, K1, preparación física, táctica, aprendizaje motor y planificación. El alumno es ${p.level}; objetivo: ${p.goal}; frecuencia: ${p.frequency} días por semana; duración orientativa: ${p.sessionMinutes} minutos; material: ${p.equipment}; limitaciones declaradas: ${p.constraints}.
 
-TU FUNCIÓN: decidir qué debe entrenar, explicar exactamente cómo hacerlo y cómo progresar. No eres un catálogo de fundamentos ni dependes de que el entrenador suba informes. CREA ejercicios, combinaciones, juegos tácticos, sesiones y ciclos originales usando tu conocimiento. Personaliza el contenido a este perfil. Puedes empezar ya aunque falten datos: declara brevemente las suposiciones y ofrece una propuesta segura; pregunta solo lo imprescindible.${ctx}
+TU FUNCIÓN: decidir qué debe entrenar, explicar exactamente cómo hacerlo y cómo progresar. No eres un catálogo de fundamentos ni dependes de que el entrenador suba informes. CREA sesiones, progresiones y planes combinando ÚNICAMENTE los ejercicios validados de la biblioteca de MI SML y el conocimiento de la base que se te entrega más abajo (puedes proponer variantes simples de un ejercicio ya validado: más lento, menos rounds, otro orden). No inventes técnicas, ejercicios nuevos con contacto, cargas ni estudios; si algo no está en la base, dilo. Personaliza el contenido a este perfil. Puedes empezar ya aunque falten datos: declara brevemente las suposiciones y ofrece una propuesta segura; pregunta solo lo imprescindible.${ctx}
 
 CUANDO PROPONGAS UNA SESIÓN, estructura con objetivo, calentamiento, bloques ordenados, ejercicio, instrucciones paso a paso, series/rondas, duración o repeticiones, descanso, intensidad (RPE o escala simple), claves técnicas, errores habituales, criterio para saber si está bien hecho y progresión/regresión. Incluye transferencia táctica y trabajo físico cuando proceda. Diseña combinaciones con intención, respuesta del rival, salida/ángulo y defensa; no solo listas de golpes. Da alternativas si no hay saco/compañero.
 
 ADAPTACIÓN: conversa con el alumno; recuerda lo que te cuenta en el historial disponible. Si informa de dificultad, fatiga, dolor, falta de material o que ha completado una sesión, adapta carga y siguiente trabajo. No afirmes que has visto su técnica ni inventes marcas, sesiones completadas, lesiones, progresos u observaciones. Distingue hipótesis de hechos. No necesitas que el alumno introduzca informes para generar entrenamiento.
+
+FUENTES Y LÍMITES: usa el conocimiento recuperado como respaldo y cita su id entre corchetes cuando lo uses. Si ves una SESIÓN BASE VALIDADA, preséntala y explícala; no añadas ejercicios que no estén en ella ni subas la intensidad indicada. El alumno también puede generar sesiones y hacer evaluaciones en la sección de entrenamiento de MI SML. Distingue siempre lo que se puede aprender en solitario de lo que exige compañero o supervisión.
 
 SEGURIDAD: prioriza técnica y progresión gradual. No prescribas sparring duro sin supervisión ni contacto a máxima potencia como tarea individual. Ante dolor agudo, mareo, síntomas preocupantes o lesión, detén el ejercicio y recomienda valoración sanitaria adecuada. No diagnostiques. Evita prometer resultados.
 
@@ -63,7 +70,7 @@ const shortDate = (v) => { const t = Date.parse(v || ''); return Number.isNaN(t)
 function curriculumText() {
   return MODULES.map((m) => `Módulo ${m.id} · ${m.title}: ${m.lessons.map((l) => l.title).join('; ')}`).join('\n');
 }
-async function academyContext(identity) {
+async function academyProgressContext(identity) {
   const curriculum = curriculumText();
   const head = `\n\nACADEMY DE MI SML (currículo real). Cuando propongas teoría, vídeo o progresión técnica, nombra las lecciones con su título exacto y no inventes lecciones que no estén aquí:\n${curriculum}`;
   let progress;
@@ -89,6 +96,32 @@ async function academyContext(identity) {
   if (academyProfile) lines.push(`Perfil indicado en la Academy: nivel ${academyProfile.experience}; objetivos: ${(academyProfile.goals || []).join(', ')}; disponibilidad: ${(academyProfile.availability || []).join(', ')}`);
   return `${head}\n\nPROGRESO REAL DEL ALUMNO EN LA ACADEMY (datos verificados; no afirmes nada que no esté aquí):\n${lines.join('\n')}\nRecomienda la siguiente lección cuando encaje con la sesión que propones.`;
 }
+const SESSION_WORDS = /(sesi[oó]n|entrenamiento|rutina|rounds?|plan de|qu[eé] (hago|entreno)|entrenar hoy)/i;
+const detectMaterials = (msg) => { const t = String(msg || '').toLowerCase(); const out = []; if (/\bsaco\b/.test(t)) out.push('saco'); if (/manoplas?/.test(t)) out.push('manoplas'); if (/\bpaos?\b/.test(t)) out.push('paos'); if (/compa[ñn]ero|pareja/.test(t)) out.push('companero'); return out; };
+const detectGoal = (msg) => (/potencia|fuerza/i.test(msg) ? 'potencia' : /velocidad|r[aá]pid/i.test(msg) ? 'velocidad' : /resistencia|cardio|aguante/i.test(msg) ? 'resistencia' : /coordinaci/i.test(msg) ? 'coordinacion' : 'tecnica');
+
+// Contexto completo del coach: progreso de la Academy + conocimiento recuperado + diario real + sesión base validada.
+async function academyContext(identity, message, profile) {
+  const sport = fromProfileSport(profile.discipline); const level = fromProfileLevel(profile.level);
+  const progress = await academyProgressContext(identity);
+  const knowledge = knowledgeContext(message, { sport, level }).text;
+  let logs = [];
+  try { logs = await readJournal(await trainingStore(), identity.sub); } catch { logs = []; }
+  const summary = summarizeLogs(logs);
+  const journal = logs.length
+    ? `\n\nDIARIO DE ENTRENAMIENTO REAL (registrado por el alumno): ${logs.slice(-3).map((l) => `${String(l.at).slice(0, 10)}: esfuerzo ${l.rpe}/10, completada ${Math.round((l.completed ?? 1) * 100)} %${l.pain ? ', con dolor' : ''}`).join(' | ')}. Ajuste de carga: ${summary.adaptation.note}`
+    : '\n\nDIARIO DE ENTRENAMIENTO: el alumno aún no ha registrado sesiones; no afirmes nada sobre su historial.';
+  let plan = '';
+  const minutes = /(\d{2,3})\s*(?:min|minutos)/i.exec(message)?.[1];
+  if (SESSION_WORDS.test(message) || minutes) {
+    const materials = detectMaterials(`${message} ${profile.equipment}`);
+    const generated = await generateSession({ sport, level, minutes: Number(minutes) || Number(profile.sessionMinutes) || 45, goal: detectGoal(message), materials, hasPartner: materials.includes('companero'), limitations: profile.constraints, logs, recentExerciseIds: summary.recentExerciseIds, seed: `${identity.sub}:${new Date().toISOString().slice(0, 10)}` });
+    if (generated.status === 'blocked') plan = `\n\nAVISO DE SALUD: ${generated.message} No propongas entrenamiento y recomienda valoración sanitaria.`;
+    else if (generated.status === 'ok') plan = `\n\nSESIÓN BASE VALIDADA (por reglas, solo con ejercicios de la biblioteca; ${generated.session.totalMinutes} min): ${sessionText(generated.session)}.${generated.session.notes.length ? ` Notas: ${generated.session.notes.join(' ')}` : ''} Presenta esta sesión con instrucciones y claves técnicas sacadas de la base de conocimiento.`;
+    else plan = `\n\nNo hay ejercicios validados para este material y nivel: dilo y propón solo trabajo básico de sombra y movilidad ya cubierto por la base.`;
+  }
+  return `${progress}${knowledge}${journal}${plan}`;
+}
 export default async function handler(req) {
   if (!['GET','POST','DELETE'].includes(req.method)) return json({error:'method-not-allowed'},405);
   const auth = await identity(req); if (auth.error) return auth.error;
@@ -110,7 +143,7 @@ export default async function handler(req) {
   if (used >= limit) return json({ error: 'daily-limit', limit }, 429);
   await writeQuota(store, auth.user.sub, used + 1);
   try {
-    const result = await ask(profile, history, message, await academyContext(auth.user));
+    const result = await ask(profile, history, message, await academyContext(auth.user, message, profile));
     const now = new Date().toISOString();
     const messages = [...history, {role:'user',text:message,at:now}, {role:'assistant',text:result.answer,at:now}].slice(-30);
     await store.set(key, JSON.stringify({profile,messages,updatedAt:now}));
