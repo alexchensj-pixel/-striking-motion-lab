@@ -84,7 +84,7 @@ function assemble(items, ctx, source, extras = {}) {
   const blocks = ordered.map(({ ex, n }) => ({
     phase: ex.phase, exerciseId: ex.id, title: ex.title, category: ex.category, rounds: n, workSec: ex.durationSec, restSec: n > 1 ? ex.restSec : 0,
     totalSec: blockSec(ex, n), rpe: Math.min(ex.rpe, ctx.rpeCap), objective: ex.objective, structure: ex.blocks, focus: ex.progressWhen[0], video: ex.video,
-    needsPartner: ex.partner, supervision: ex.supervision,
+    needsPartner: ex.partner, supervision: ex.supervision, prerequisiteLessons: ex.prerequisites.lessons,
   }));
   const totalSec = blocks.reduce((s, x) => s + x.totalSec, 0);
   const notes = [];
