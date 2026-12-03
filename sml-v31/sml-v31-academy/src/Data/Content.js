@@ -41,13 +41,13 @@ export const hero = {
   ctaB2B: 'Empresas · Hoteles · Eventos →',
   // V22 — mensaje principal de HOME (visible desde el primer fotograma; no depende de ninguna animación ni del scroll).
   marca: 'Striking Motion Lab',
-  titulo: ['Entrenamiento privado', 'de deportes de combate', 'en Madrid.'],
-  disciplinasLinea: 'Boxeo · K1 · Muay Thai',
+  titulo: ['Aprende Muay Thai', 'en 8 semanas.'],
+  disciplinasLinea: 'Muay Thai · Boxeo · Kickboxing · K1',
   ctaReservar: 'Reservar · 30 €',
-  contexto: 'Madrid · Sesiones privadas · Grupos reducidos',
+  contexto: 'Sesiones presenciales + SML + Academy · Seguimiento de tu evolución',
   kicker: 'Madrid · Muay Thai · Boxeo · Kickboxing · K1',
   // Sin uso en pantalla. Reescrito: la web no recomienda disciplina automáticamente.
-  texto: 'Entrenamiento privado de deportes de contacto en Madrid.',
+  texto: 'Aprende Muay Thai en 8 semanas con sesiones presenciales, SML y Academy. Entrenamiento adaptado a tu nivel y seguimiento de tu evolución.',
 };
 
 // Secuencia narrativa de la Escena 01 (curiosidad → entrar → descubrir). Nada de info técnica/planes/
