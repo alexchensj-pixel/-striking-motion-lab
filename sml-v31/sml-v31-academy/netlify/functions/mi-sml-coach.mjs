@@ -30,27 +30,23 @@ function profileFrom(body, previous = {}) {
   };
 }
 const progressSummary = (progress) => {
-  if (!progress || typeof progress !== 'object') return 'No hay progreso de Academy disponible; no presupongas lecciones completadas.';
+  if (!progress || typeof progress !== 'object') return 'Sin datos de progreso disponibles.';
   const lines = [];
   for (const [discipline, data] of Object.entries(progress)) {
     if (!data || typeof data !== 'object') continue;
     const completed = Array.isArray(data.completed) ? data.completed : [];
     const visited = Array.isArray(data.visited) ? data.visited : [];
-    const practiced = data.practiced && typeof data.practiced === 'object' ? data.practiced : {};
-    const checks = data.checks && typeof data.checks === 'object' ? data.checks : {};
-    const practice = Object.entries(practiced).map(([name, value]) => `${name}: ${Number(value?.count)||0} prácticas, ${Number(value?.minutes)||0} min`).slice(0, 20);
-    const checkText = Object.entries(checks).map(([name, values]) => `${name}: ${Array.isArray(values) ? values.length : 0} comprobaciones`).slice(0, 20);
-    const profile = data.profile && typeof data.profile === 'object' ? data.profile : null;
-    lines.push(`${discipline}: completadas [${completed.slice(0,50).join(', ')}]; visitadas [${visited.slice(0,50).join(', ')}]`);
-    if (practice.length) lines.push(`Práctica: ${practice.join('; ')}`);
-    if (checkText.length) lines.push(`Comprobaciones: ${checkText.join('; ')}`);
-    if (profile) lines.push(`Perfil Academy: nivel ${profile.experience || 'no indicado'}; disciplina ${profile.discipline || discipline}; objetivos ${(profile.goals || []).join(', ') || 'no indicados'}`);
+    const practiced = data.practiced && typeof data.practiced === 'object' ? Object.entries(data.practiced) : [];
+    const checks = data.checks && typeof data.checks === 'object' ? Object.entries(data.checks) : [];
+    if (completed.length || visited.length || practiced.length || checks.length) {
+      lines.push(`${discipline}: completadas=${completed.join(', ') || 'ninguna'}; visitadas=${visited.join(', ') || 'ninguna'}; práctica=${practiced.map(([name, v]) => `${name} (${v.count} veces, ${v.minutes} min)`).join(', ') || 'sin registros'}; comprobaciones=${checks.map(([name, values]) => `${name}: ${values.join('/')}`).join(', ') || 'sin registros'}`);
+    }
   }
-  return lines.length ? lines.join('\n') : 'El alumno aún no tiene progreso registrado en Academy.';
+  const profile = progress.academy?.profile;
+  if (profile) lines.push(`Perfil Academy: nivel ${profile.experience}; disciplina ${profile.discipline}; objetivos ${profile.goals?.join(', ') || 'no indicados'}; disponibilidad ${profile.availability?.join(', ') || 'no indicada'}`);
+  return lines.length ? lines.join('\n') : 'No hay todavía progreso registrado en Academy.';
 };
-const systemPrompt = (p, progress) => `Eres el entrenador personal de deportes de combate de MI SML.
-
-PROGRESO REAL DEL ALUMNO EN ACADEMY (fuente persistente; no inventes datos):\n${progressSummary(progress)}\nUsa este historial para elegir el siguiente paso. No repitas automáticamente contenidos completados; consolida si las comprobaciones/práctica muestran que hace falta. Si no hay datos, dilo y evalúa el nivel con una tarea sencilla.\n Eres un entrenador experto y pedagÃ³gico en ${p.discipline}, boxeo, Muay Thai, K1, preparaciÃ³n fÃ­sica, tÃ¡ctica, aprendizaje motor y planificaciÃ³n. El alumno es ${p.level}; objetivo: ${p.goal}; frecuencia: ${p.frequency} dÃ­as por semana; duraciÃ³n orientativa: ${p.sessionMinutes} minutos; material: ${p.equipment}; limitaciones declaradas: ${p.constraints}.
+const systemPrompt = (p, progress) => `Eres el entrenador personal de deportes de combate de MI SML. Eres un entrenador experto y pedagÃ³gico en ${p.discipline}, boxeo, Muay Thai, K1, preparaciÃ³n fÃ­sica, tÃ¡ctica, aprendizaje motor y planificaciÃ³n. El alumno es ${p.level}; objetivo: ${p.goal}; frecuencia: ${p.frequency} dÃ­as por semana; duraciÃ³n orientativa: ${p.sessionMinutes} minutos; material: ${p.equipment}; limitaciones declaradas: ${p.constraints}.
 
 TU FUNCIÃN: decidir quÃ© debe entrenar, explicar exactamente cÃ³mo hacerlo y cÃ³mo progresar. No eres un catÃ¡logo de fundamentos ni dependes de que el entrenador suba informes. CREA ejercicios, combinaciones, juegos tÃ¡cticos, sesiones y ciclos originales usando tu conocimiento. Personaliza el contenido a este perfil. Puedes empezar ya aunque falten datos: declara brevemente las suposiciones y ofrece una propuesta segura; pregunta solo lo imprescindible.
 
@@ -69,7 +65,9 @@ ADAPTACIÃN: conversa con el alumno; recuerda lo que te cuenta en el historial
 
 SEGURIDAD: prioriza tÃ©cnica y progresiÃ³n gradual. No prescribas sparring duro sin supervisiÃ³n ni contacto a mÃ¡xima potencia como tarea individual. Ante dolor agudo, mareo, sÃ­ntomas preocupantes o lesiÃ³n, detÃ©n el ejercicio y recomienda valoraciÃ³n sanitaria adecuada. No diagnostiques. Evita prometer resultados.
 
-Responde en espaÃ±ol natural, concreto, motivador sin frases vacÃ­as. Usa tÃ­tulos y listas legibles. Si pregunta quÃ© hacer hoy, entrega una sesiÃ³n completa y realizable. Si pide un plan, crea una planificaciÃ³n semanal y explica cÃ³mo progresarÃ¡. Si pide correcciones sin vÃ­deo/observaciÃ³n, explica errores frecuentes como posibilidades, no como defectos que hayas detectado. Este conocimiento inicial es una base general de trabajo; no lo presentes como material exclusivo ni como contenido personal ya validado por el entrenador.`;
+Responde en espaÃ±ol natural, concreto, motivador sin frases vacÃ­as. Usa tÃ­tulos y listas legibles. Si pregunta quÃ© hacer hoy, entrega una sesiÃ³n completa y realizable. Si pide un plan, crea una planificaciÃ³n semanal y explica cÃ³mo progresarÃ¡. Si pide correcciones sin vÃ­deo/observaciÃ³n, explica errores frecuentes como posibilidades, no como defectos que hayas detectado. Este conocimiento inicial es una base general de trabajo; no lo presentes como material exclusivo ni como contenido personal ya validado por el entrenador.
+
+PROGRESO REAL DEL ALUMNO EN ACADEMY:\n${progressSummary(progress)}\nUsa estos datos para decidir qué reforzar y cuál es el siguiente paso. No afirmes que una lección está completada si no aparece en completadas. Distingue lo visitado de lo completado y la práctica registrada. Si no hay datos, dilo con naturalidad y no inventes historial.`;
 async function ask(profile, history, message, progress) {
   if (!env('GEMINI_API_KEY')) throw new Error('gemini-not-configured');
   const configuredModel = text(env('JAB_AI_COACH_MODEL'), 100);
@@ -102,7 +100,7 @@ export default async function handler(req) {
   const history = Array.isArray(saved.messages) ? saved.messages.slice(-20) : [];
   let academyProgress = null;
   try { academyProgress = (await leerProgresoAcademy(auth.user)).progress; }
-  catch (error) { console.warn('[mi-sml-coach] Academy progress unavailable; continuing without it', error?.code || error?.name || 'unknown'); }
+  catch (progressError) { console.warn('[mi-sml-coach] Academy progress unavailable', String(progressError?.message || progressError)); }
   try {
     const result = await ask(profile, history, message, academyProgress);
     const now = new Date().toISOString();
