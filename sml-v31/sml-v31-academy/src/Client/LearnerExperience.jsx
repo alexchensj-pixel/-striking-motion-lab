@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { createElement as h, useEffect, useRef, useState } from 'react';
 import { getStudentCoach, sendStudentCoachMessage } from './clientApi.js';
 import './learner-experience.css';
 
@@ -17,6 +17,72 @@ const VISUAL_TECHNIQUES = [
   { id:'slip', label:'Esquiva', pattern:/esquiva|\bslip\b|desplazamiento defensivo/i },
   { id:'guard', label:'Guardia', pattern:/guardia|posición de guardia/i },
 ];
+
+function renderInlineMarkdown(value, keyPrefix = 'in') {
+  const source = String(value || '');
+  const output = [];
+  let cursor = 0;
+  while (cursor < source.length) {
+    let found = null;
+    for (const marker of ['**', '__', '`', '*']) {
+      const at = source.indexOf(marker, cursor);
+      if (at >= 0 && (!found || at < found.at || (at === found.at && marker.length > found.marker.length))) found = { at, marker };
+    }
+    if (!found) { output.push(source.slice(cursor)); break; }
+    if (found.at > cursor) output.push(source.slice(cursor, found.at));
+    const close = source.indexOf(found.marker, found.at + found.marker.length);
+    if (close < 0) { output.push(source.slice(found.at)); break; }
+    const content = source.slice(found.at + found.marker.length, close);
+    const tag = found.marker === '**' || found.marker === '__' ? 'strong' : found.marker === '`' ? 'code' : 'em';
+    output.push(h(tag, { key: `${keyPrefix}-${output.length}` }, content));
+    cursor = close + found.marker.length;
+  }
+  return output;
+}
+
+function CoachMessageContent({ text }) {
+  const normalized = String(text || '').split(String.fromCharCode(13)).join('');
+  const lines = normalized.split(String.fromCharCode(10));
+  const blocks = [];
+  let paragraph = [];
+  let list = null;
+  const flushParagraph = () => {
+    if (!paragraph.length) return;
+    const key = `p-${blocks.length}`;
+    blocks.push(h('p', { key }, paragraph.flatMap((line, i) => i ? [h('br', { key: `br-${i}` }), ...renderInlineMarkdown(line, `${key}-${i}`)] : renderInlineMarkdown(line, `${key}-${i}`))));
+    paragraph = [];
+  };
+  const flushList = () => {
+    if (!list) return;
+    const key = `list-${blocks.length}`;
+    blocks.push(h(list.type, { key }, list.items.map((item, i) => h('li', { key: i }, renderInlineMarkdown(item, `${key}-${i}`)))));
+    list = null;
+  };
+  lines.forEach((raw, index) => {
+    const line = raw.trim();
+    if (!line) { flushParagraph(); flushList(); return; }
+    if (line === '---' || line === '***' || line === '___') { flushParagraph(); flushList(); blocks.push(h('hr', { key: `hr-${index}` })); return; }
+    let headingLevel = 0;
+    while (headingLevel < line.length && headingLevel < 4 && line[headingLevel] === '#') headingLevel++;
+    if (headingLevel && line[headingLevel] === ' ') { flushParagraph(); flushList(); blocks.push(h(`h${headingLevel}`, { key: `h-${index}` }, renderInlineMarkdown(line.slice(headingLevel + 1), `h-${index}`))); return; }
+    const isBullet = line.startsWith('- ') || line.startsWith('* ') || line.startsWith('+ ');
+    const numberEnd = line.indexOf('. ');
+    const isNumbered = numberEnd > 0 && numberEnd < 4 && line.slice(0, numberEnd).split('').every(char => char >= '0' && char <= '9');
+    if (isBullet || isNumbered) {
+      flushParagraph();
+      const type = isNumbered ? 'ol' : 'ul';
+      if (list && list.type !== type) flushList();
+      if (!list) list = { type, items: [] };
+      list.items.push(line.slice(isNumbered ? numberEnd + 2 : 2));
+      return;
+    }
+    flushList();
+    paragraph.push(raw);
+  });
+  flushParagraph(); flushList();
+  return h('div', { className: 'msml-ai-richtext' }, blocks);
+}
+
 function CoachVisualDemo({ text }) {
   const available = VISUAL_TECHNIQUES.filter(item => item.pattern.test(String(text || ''))).slice(0, 4);
   const [selected, setSelected] = useState(available[0]?.id || 'guard');
@@ -69,7 +135,7 @@ export default function LearnerExperience({ client = {} }) {
       <div className="msml-ai-messages">
         {status==='loading' && <p className="msml-learn__state">Recuperando tu entrenador…</p>}
         {!messages.length && status==='ready' && <div className="msml-ai-welcome"><span className="msml-learn__ai-mark">AI</span><h3>Vamos a entrenar.</h3><p>Puedo prepararte una sesión completa, diseñar un ciclo de mejora, enseñarte combinaciones y explicarte cómo trabajar cada detalle.</p><div className="msml-ai-starters">{starters.map(item=><button type="button" key={item} onClick={()=>send(item)} disabled={busy}>{item}</button>)}</div></div>}
-        {messages.map((m,i)=><article className={`msml-ai-message ${m.role==='user'?'is-user':'is-coach'}`} key={`${m.at||i}-${i}`}><span>{m.role==='user'?'TÚ':'ENTRENADOR IA'}</span><div>{m.text}</div>{m.role!=='user' && <CoachVisualDemo text={m.text}/>}</article>)}
+        {messages.map((m,i)=><article className={`msml-ai-message ${m.role==='user'?'is-user':'is-coach'}`} key={`${m.at||i}-${i}`}><span>{m.role==='user'?'TÚ':'ENTRENADOR IA'}</span><div className="msml-ai-message-content"><CoachMessageContent text={m.text}/></div>{m.role!=='user' && <CoachVisualDemo text={m.text}/>}</article>)}
         {busy && <div className="msml-ai-message is-coach"><span>ENTRENADOR IA</span><div className="msml-ai-thinking">Preparando tu entrenamiento…</div></div>}
         <div ref={endRef}/>
       </div>

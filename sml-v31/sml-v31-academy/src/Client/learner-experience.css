@@ -150,3 +150,17 @@
 .msml-ai-visual-demo iframe{display:block;width:100%;height:430px;border:1px solid #252a32;border-radius:10px;background:#08090c}
 .msml-ai-visual-demo>p{margin:0;color:rgba(255,255,255,.48);font-size:10px;line-height:1.5}
 @media(max-width:600px){.msml-ai-visual-demo{padding:9px}.msml-ai-visual-demo iframe{height:365px}.msml-ai-visual-head>span:last-child{font-size:7px}}
+
+/* Accessible Markdown rendering for coach messages */
+.msml-ai-message-content{white-space:normal;overflow-wrap:anywhere}
+.msml-ai-message-content .msml-ai-richtext{display:grid;gap:12px}
+.msml-ai-message-content p{margin:0;line-height:1.72}
+.msml-ai-message-content h1,.msml-ai-message-content h2,.msml-ai-message-content h3,.msml-ai-message-content h4{margin:7px 0 0;color:#fff;line-height:1.3;letter-spacing:-.025em}
+.msml-ai-message-content h1{font-size:1.35rem}.msml-ai-message-content h2{font-size:1.2rem}.msml-ai-message-content h3{font-size:1.08rem}.msml-ai-message-content h4{font-size:1rem}
+.msml-ai-message-content strong{color:#fff;font-weight:750}
+.msml-ai-message-content ul,.msml-ai-message-content ol{display:grid;gap:7px;margin:0;padding-left:22px;line-height:1.65}
+.msml-ai-message-content li{padding-left:2px}
+.msml-ai-message-content hr{width:100%;border:0;border-top:1px solid rgba(255,255,255,.14);margin:3px 0}
+.msml-ai-message-content code{padding:2px 5px;border-radius:5px;background:rgba(255,255,255,.09);font-size:.92em}
+.msml-ai-message-content .msml-ai-richtext>p:first-child{margin-top:0}
+@media(max-width:600px){.msml-ai-message-content .msml-ai-richtext{gap:10px}.msml-ai-message-content h1{font-size:1.2rem}.msml-ai-message-content h2{font-size:1.1rem}}
