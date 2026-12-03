@@ -81,6 +81,10 @@ export default defineConfig({
     emptyOutDir: true,
     chunkSizeWarningLimit: 900,
     rollupOptions: {
+      input: {
+        main: new URL('./index.html', import.meta.url).pathname,
+        guardia3d: new URL('./guardia-3d.html', import.meta.url).pathname,
+      },
       output: {
         manualChunks: {
           three: ['three', '@react-three/fiber'],
