@@ -54,7 +54,7 @@ function Leg({ side, hip, knee }) {
     </group>
   </group>;
 }
-function Fighter({ yaw, move, playing, speed }) {
+function Fighter({ yaw, move, playing, speed, phaseProgress }) {
   const root=useRef(), torso=useRef(), leftShoulder=useRef(), rightShoulder=useRef(), leftElbow=useRef(), rightElbow=useRef(), leftWrist=useRef(), rightWrist=useRef(), leftHip=useRef(), rightHip=useRef(), leftKnee=useRef(), rightKnee=useRef();
   const smooth=(ref,axis,target,dt,k=10)=>{if(ref.current)ref.current.rotation[axis]=THREE.MathUtils.damp(ref.current.rotation[axis],target,k,dt)};
   useFrame((state,dt)=>{
@@ -65,7 +65,7 @@ function Fighter({ yaw, move, playing, speed }) {
     root.current.position.y=-1.05+(playing?Math.sin(t*5)*.018:0);
     let ls=[-.55,0,.1],rs=[-.55,0,-.1],le=[-1.05,0,0],re=[-1.05,0,0],lw=[0,0,0],rw=[0,0,0],lh=[0,0,0],rh=[0,0,0],lk=[0,0,0],rk=[0,0,0],twist=0,lean=0;
     if(playing&&(move==='jab'||move==='cross')){
-      const cycle=(t%1.35)/1.35;
+      const cycle=playing?(t%1.35)/1.35:phaseProgress;
       const phase=cycle<.18?0:cycle<.48?1:cycle<.58?2:3;
       const keys=move==='jab'?
         [{arm:-.55,elbow:-1.05,twist:0,lean:0},{arm:-.16,elbow:-.12,twist:-.12,lean:.015},{arm:-.12,elbow:-.08,twist:-.14,lean:.01},{arm:-.55,elbow:-1.05,twist:0,lean:0}]:
@@ -112,14 +112,14 @@ function Fighter({ yaw, move, playing, speed }) {
   </group>;
 }
 function App(){
-  const [yaw,setYaw]=useState(0),[move,setMove]=useState('guard'),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1);
-  const choose=(v)=>{setMove(v);setPlaying(v!=='guard')};
+  const [yaw,setYaw]=useState(0),[move,setMove]=useState('guard'),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1),[phaseProgress,setPhaseProgress]=useState(0);
+  const choose=(v)=>{setMove(v);setPhaseProgress(0);setPlaying(v!=='guard')};
   return <main className="lab3d"><header><a href="/">MI SML <span>ACADEMY</span></a><small>LABORATORIO DE MOVIMIENTO · FIGHTER 01</small></header>
     <section className="labintro"><p>01 / COMBAT SPORTS · 3D LAB</p><h1>Movement <em>Lab</em></h1><p>Un personaje 3D reutilizable para estudiar posiciones y trayectorias. Prototipo visual: valida cada gesto técnico antes de utilizarlo como referencia didáctica.</p></section>
-    <section className="viewer"><Canvas camera={{position:[0,1.1,5.25],fov:36}} dpr={[1,1.5]} shadows><color attach="background" args={['#08090c']}/><ambientLight intensity={1.45}/><directionalLight position={[3,5,4]} intensity={2.25} castShadow/><directionalLight position={[-3,2,-2]} intensity={.75} color="#aab7ca"/><pointLight position={[-2,1,2]} intensity={.55} color={RED}/><gridHelper args={[8,24,'#252a32','#15191f']} position={[0,-1.08,0]}/><Fighter yaw={yaw} move={move} playing={playing} speed={speed}/></Canvas><div className="viewerlabel">FACeless FIGHTER · INTERACTIVE 3D VIEW</div></section>
+    <section className="viewer"><Canvas camera={{position:[0,1.1,5.25],fov:36}} dpr={[1,1.5]} shadows><color attach="background" args={['#08090c']}/><ambientLight intensity={1.45}/><directionalLight position={[3,5,4]} intensity={2.25} castShadow/><directionalLight position={[-3,2,-2]} intensity={.75} color="#aab7ca"/><pointLight position={[-2,1,2]} intensity={.55} color={RED}/><gridHelper args={[8,24,'#252a32','#15191f']} position={[0,-1.08,0]}/><Fighter yaw={yaw} move={move} playing={playing} speed={speed} phaseProgress={phaseProgress}/></Canvas><div className="viewerlabel">FACeless FIGHTER · INTERACTIVE 3D VIEW</div></section>
     <nav className="labcontrols"><button onClick={()=>setYaw(0)}>Frontal</button><button onClick={()=>setYaw(Math.PI/2)}>Perfil</button><button onClick={()=>setYaw(Math.PI)}>Espalda</button><button onClick={()=>setYaw(Math.PI*1.5)}>3/4</button></nav>
     <nav className="labcontrols movecontrols">{[['guard','Guardia'],['jab','Jab'],['cross','Cross'],['hook','Hook'],['slip','Esquiva'],['lowkick','Low kick']].map(([id,label])=><button key={id} className={move===id?'accent':''} onClick={()=>choose(id)}>{label}</button>)}<button onClick={()=>setPlaying(v=>!v)}>{playing?'Pausar':'Reproducir'}</button></nav>
-    {(move==='jab'||move==='cross')&&<section className="phaseguide"><strong>SECUENCIA DEL GOLPE</strong><div className="phasegrid"><span>01 · Preparación</span><span>02 · Aceleración</span><span>03 · Impacto</span><span>04 · Recuperación</span></div><p>Reproducción cíclica para estudiar las cuatro fases. Ajusta la velocidad o pausa para observar cada transición.</p></section>}
+    {(move==='jab'||move==='cross')&&<section className="phaseguide"><strong>SECUENCIA DEL GOLPE</strong><div className="phasegrid">{['Preparación','Aceleración','Impacto','Recuperación'].map((name,i)=><button key={name} className={!playing&&Math.min(3,Math.floor(phaseProgress*4))===i?'phaseactive':''} onClick={()=>{setPlaying(false);setPhaseProgress([.08,.32,.52,.78][i])}}>{`0${i+1} · ${name}`}</button>)}</div><label className="phase-scrub">Fase <strong>{['Preparación','Aceleración','Impacto','Recuperación'][Math.min(3,Math.floor(phaseProgress*4))]}</strong><input aria-label="Posición del movimiento" type="range" min="0" max="0.999" step="0.005" value={phaseProgress} onChange={e=>{setPlaying(false);setPhaseProgress(Number(e.target.value))}}/></label><p>Pulsa una fase o desplaza el control para estudiar la posición exacta. Reproduce para ver el ciclo completo.</p></section>}
     <section className="speedcontrol"><label htmlFor="speed">Velocidad <strong>{speed.toFixed(1)}×</strong></label><input id="speed" type="range" min="0.25" max="1.5" step="0.05" value={speed} onChange={e=>setSpeed(Number(e.target.value))}/></section>
     <section className="labnote"><strong>Personaje base · Fighter 01</strong><p>Modelo estilizado sin rostro, anatomía simplificada, guantes y pantalón rojos. Los movimientos actuales son poses articuladas de demostración; no representan todavía una ejecución biomecánica validada ni sustituyen un rig profesional con deformación de piel.</p></section>
     <footer>MI SML · ACADEMY <span>PROTOTIPO EN DESARROLLO</span></footer></main>;
