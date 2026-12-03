@@ -81,3 +81,10 @@
   [headers.values]
     Cache-Control = "no-store, private"
     X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/models/fighter-base.glb"
+  [headers.values]
+    Content-Encoding = "gzip"
+    Content-Type = "model/gltf-binary"
+    Cache-Control = "public, max-age=31536000, immutable"
