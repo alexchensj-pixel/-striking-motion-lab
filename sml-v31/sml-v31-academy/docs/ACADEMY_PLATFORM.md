@@ -89,3 +89,42 @@ Objetivo: que un alumno pueda empezar desde cero y progresar hasta nivel avanzad
 - Si el acceso a biblioteca, sesiones y evaluaciones debe limitarse a clientes activos (hoy solo exige sesión válida, como el coach).
 - Umbrales de superación de nivel (por defecto: teoría 75 %, práctica completa, lecciones requeridas y sesiones mínimas).
 - Revisión del contenido técnico por el entrenador antes de publicar.
+
+## 9. Estado de la implementación (fase 1)
+
+Todo lo descrito arriba que no es interfaz está implementado en esta rama y cubierto por `npm run test:academy-platform` (20 pruebas, incluidas 1.350 combinaciones de sesión generadas y verificadas).
+
+### Archivos (en `server/` salvo indicación)
+
+| Pieza | Archivo | Contenido |
+|---|---|---|
+| Taxonomía | `trainingTaxonomy.mjs` | Deportes, niveles, material, objetivos, categorías y equivalencias con el perfil del coach. |
+| Biblioteca | `trainingLibrary.mjs` + `trainingData/{kit,solo,partner}.mjs` | 34 fichas (9 física, 6 sombra, 6 saco, 5 manoplas, 4 paos, 4 compañero) con estructura por tiempos, errores, variantes y criterios de progreso. Reglas de seguridad por nivel (`LEVEL_RULES`) y `validateLibrary`. |
+| Conocimiento | `academyKnowledge.mjs` | 35 entradas (teoría, técnica, biomecánica, táctica, física, ciencia, seguridad, psicología) con nivel de respaldo (`consenso`, `evidencia-moderada`, `practica`). |
+| Currículo | `academyCurriculum.mjs` | 3 deportes × 3 niveles con competencias (saber, comprender, ejecutar, demostrar), lecciones, ejercicios, conocimiento y contenidos `planned` aún por escribir. |
+| Evaluaciones | `academyAssessments.mjs` | 29 preguntas teóricas corregidas en servidor (opciones mezcladas con ids opacos, sin respuestas en el examen) y 12 rúbricas prácticas con modo `solo`, `companero` o `supervision`. |
+| Niveles | `academyLevels.mjs` | `evaluateLevel` y `currentLevel`: lecciones, teoría ≥ 75 %, rúbricas, sesiones mínimas (6/10/12). |
+| Generador | `sessionGenerator.mjs` | Sesión por reglas; la IA solo propone ids y rounds y `validatePlan` decide; adaptación según el diario; bloqueo por síntomas graves. |
+| Recuperación | `academyRetrieval.mjs` | Búsqueda léxica sobre conocimiento, lecciones y ejercicios (con sinónimos del alumno) para el coach. |
+| Diario y límites | `trainingJournal.mjs` | Diario (máx. 200), evaluaciones guardadas y límites diarios sobre un almacén inyectable. |
+| HTTP común | `academyHttp.mjs` | Auth0, JSON, almacén Netlify Blobs en `eu-central-1`. |
+| Funciones | `netlify/functions/academy-library.mjs`, `mi-sml-session.mjs`, `academy-assessment.mjs` | Rutas `/api/academy/library`, `/api/mi-sml/session`, `/api/academy/assessment`. |
+| Coach | `netlify/functions/mi-sml-coach.mjs` | Ahora recibe conocimiento recuperado, diario real, progreso de la Academy y, si pide una sesión, una sesión base validada. Su prompt ya no le permite inventar ejercicios. |
+
+### Variables de entorno
+
+`GEMINI_API_KEY` y `JAB_AI_COACH_MODEL` (ya existentes), `COACH_DAILY_LIMIT` (30 mensajes/día), `SESSION_AI_DAILY_LIMIT` (10 sesiones con IA/día; si se agota o no hay clave, se usa el generador por reglas).
+
+### Decisiones tomadas respecto al diseño
+
+- El sparring técnico condicionado (`COM-04`) exige supervisión **obligatoria** (más estricta que «recomendada»): solo entra si el alumno declara que hay un entrenador presente y ha registrado `COM-02` y `COM-03`; nunca con limitaciones declaradas.
+- `SAC-04` (patadas y rodillas al saco) es de nivel intermedio, y «Bloqueo con la guardia» y «Crochet» pasan al nivel inicial del itinerario; el test de coherencia del currículo evita que un ejercicio exija lecciones de un nivel posterior.
+- Dolor agudo, mareo, dolor en el pecho, falta de aire o golpe en la cabeza: no se genera sesión. Cualquier otra limitación: sesión suave, sin contacto ni impacto y con esfuerzo ≤ 5.
+
+### Límites conocidos
+
+- Las rúbricas prácticas son autoevaluación. Las que exigen supervisión no se pueden marcar desde la app y falta un flujo de confirmación del entrenador (`confirmed` va siempre vacío).
+- Los ejercicios y las lecciones de Defensa no tienen vídeo (`video: null`); las fichas funcionan sin él.
+- No hay interfaz todavía (fase 2). Las rutas ya devuelven todo lo necesario para construirla.
+- Contenido pendiente señalado en el currículo: uppercut, combinaciones largas, codos, clinch, táctica por deporte y preparación competitiva.
+- El contenido técnico y de seguridad debe revisarlo el entrenador antes de publicarlo.
