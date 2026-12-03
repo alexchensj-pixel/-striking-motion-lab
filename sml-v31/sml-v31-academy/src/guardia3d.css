@@ -9,7 +9,9 @@
 /* Compact mode for the AI coach embedded demo. */
 .lab3d.is-embed{min-height:0;padding:10px;gap:10px;overflow:hidden}
 .lab3d.is-embed>header,.lab3d.is-embed>.labintro,.lab3d.is-embed>.academy-links,.lab3d.is-embed>.labnote,.lab3d.is-embed>footer{display:none}
-.lab3d.is-embed .viewer{height:235px;min-height:235px}
+.lab3d.is-embed .phaseguide,.lab3d.is-embed .technique-card,.lab3d.is-embed .speedcontrol{display:none}
+.lab3d.is-embed,body:has(.lab3d.is-embed){overflow:hidden}
+.lab3d.is-embed .viewer{height:235px;min-height:235px;max-height:235px}
 .lab3d.is-embed .viewerlabel{font-size:8px}
 .lab3d.is-embed .labcontrols{gap:5px;flex-wrap:wrap}
 .lab3d.is-embed .labcontrols button{padding:7px 9px;font-size:10px}
@@ -21,4 +23,4 @@
 .lab3d.is-embed .technique-card h2{font-size:17px}
 .lab3d.is-embed .technique-columns{gap:10px}
 .lab3d.is-embed .technique-columns li{font-size:10px}
-@media(max-width:600px){.lab3d.is-embed{padding:8px}.lab3d.is-embed .viewer{height:175px;min-height:175px}.lab3d.is-embed .technique-columns{grid-template-columns:1fr}}
+@media(max-width:600px){.lab3d.is-embed{padding:8px}.lab3d.is-embed .viewer{height:175px;min-height:175px;max-height:175px}.lab3d.is-embed .technique-columns{grid-template-columns:1fr}}
