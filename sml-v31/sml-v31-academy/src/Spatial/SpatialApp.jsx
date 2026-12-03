@@ -31,7 +31,7 @@ const navItems = [
 ];
 const chapterTarget = { inicio: 'entrada', entrenamiento: 'slot', alex: 'proof-chen', reserva: 'reserva', empresas: 'empresas' };
 const activeNavForChapter = { entrada: 'inicio', slot: 'entrenamiento', 'proof-chen': 'alex', reserva: 'reserva' };
-const spatialHeroTitle = ['Construye tu base técnica en', '4–8 semanas.'];
+const spatialHeroTitle = ['Aprende Muay Thai', 'en 8 semanas.'];
 const spatialHeroContext = 'Observación técnica, análisis individual y entrenamiento adaptado a tu nivel y tus objetivos. Aprende a moverte, golpear y defenderte con criterio.';
 const spatialEvaluationText = 'No es una clase de prueba: es una sesión privada para analizar tu punto de partida, observar cómo te mueves y definir qué necesitas trabajar.';
 const credentialItems = [
