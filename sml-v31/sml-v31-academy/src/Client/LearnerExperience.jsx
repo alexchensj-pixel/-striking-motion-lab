@@ -113,7 +113,7 @@ function CoachVisualDemo({ text }) {
   return <section className="msml-ai-visual-demo" aria-label="Demostración visual interactiva">
     <div className="msml-ai-visual-head"><div><span>DEMOSTRACIÓN VISUAL</span><strong>{current.label}</strong></div><span>LAB 3D INTERACTIVO</span></div>
     {available.length > 1 && <div className="msml-ai-visual-tabs">{available.map(item => <button type="button" key={item.id} className={item.id===current.id?'is-active':''} onClick={()=>setSelected(item.id)}>{item.label}</button>)}</div>}
-    <iframe title={`Demostración 3D: ${current.label}`} src={`/guardia-3d.html?embed=1&move=${current.id}`} loading="lazy" allow="fullscreen" />
+    <iframe title={`Demostración 3D: ${current.label}`} src={`/guardia-3d.html?embed=1&move=${current.id === 'lowkick' ? 'low-kick' : current.id}`} loading="lazy" allow="fullscreen" scrolling="no" />
     <p>Modelo 3D interactivo de apoyo. Es un prototipo de movimiento; la ejecución técnica debe validarse con el entrenador.</p>
   </section>;
 }

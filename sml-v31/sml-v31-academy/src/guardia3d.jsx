@@ -197,8 +197,9 @@ function App(){
   const params=new URLSearchParams(window.location.search);
   const embedMode=params.get('embed')==='1';
   const requestedMove=params.get('move');
+  const normalizedMove=requestedMove==='low-kick'?'lowkick':requestedMove;
   const allowedMoves=['guard','jab','cross','hook','slip','lowkick'];
-  const [yaw,setYaw]=useState(0),[move,setMove]=useState(allowedMoves.includes(requestedMove)?requestedMove:'guard'),[playing,setPlaying]=useState(Boolean(allowedMoves.includes(requestedMove)&&requestedMove!=='guard')),[speed,setSpeed]=useState(1),[phaseProgress,setPhaseProgress]=useState(0);
+  const [yaw,setYaw]=useState(0),[move,setMove]=useState(allowedMoves.includes(normalizedMove)?normalizedMove:'guard'),[playing,setPlaying]=useState(Boolean(allowedMoves.includes(normalizedMove)&&normalizedMove!=='guard')),[speed,setSpeed]=useState(1),[phaseProgress,setPhaseProgress]=useState(0);
   const choose=(v)=>{setMove(v);setPhaseProgress(0);setPlaying(v!=='guard')};
   return <main className={`lab3d${embedMode?' is-embed':''}`}><header><a href="/">MI SML <span>ACADEMY</span></a><small>LABORATORIO DE MOVIMIENTO · FIGHTER 01</small></header>
     <section className="labintro"><p>01 / COMBAT SPORTS · 3D LAB</p><h1>Movement <em>Lab</em></h1><p>Un personaje 3D reutilizable para estudiar posiciones y trayectorias. Prototipo visual: valida cada gesto técnico antes de utilizarlo como referencia didáctica.</p></section>

@@ -21,4 +21,4 @@
 .lab3d.is-embed .technique-card h2{font-size:17px}
 .lab3d.is-embed .technique-columns{gap:10px}
 .lab3d.is-embed .technique-columns li{font-size:10px}
-@media(max-width:600px){.lab3d.is-embed .viewer{height:205px;min-height:205px}.lab3d.is-embed .technique-columns{grid-template-columns:1fr}}
+@media(max-width:600px){.lab3d.is-embed{padding:8px}.lab3d.is-embed .viewer{height:175px;min-height:175px}.lab3d.is-embed .technique-columns{grid-template-columns:1fr}}
