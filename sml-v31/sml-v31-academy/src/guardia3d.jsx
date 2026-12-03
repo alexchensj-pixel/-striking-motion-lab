@@ -62,106 +62,92 @@ function Fighter({ yaw, move, playing, speed, phaseProgress }) {
     const clone = cloneSkinned(loaded.scene);
     clone.traverse((obj) => {
       if (obj.isSkinnedMesh || obj.isMesh) {
-        obj.castShadow = true;
-        obj.receiveShadow = true;
+        obj.castShadow = true; obj.receiveShadow = true;
         if (obj.material) {
           obj.material = obj.material.clone();
-          obj.material.color = new THREE.Color('#aeb4bb');
-          obj.material.roughness = .78;
-          obj.material.metalness = 0;
+          obj.material.color = new THREE.Color('#b7bdc5');
+          obj.material.roughness = .68; obj.material.metalness = 0;
         }
       }
     });
     const bones = {};
     clone.traverse((obj) => { if (obj.isBone) bones[obj.name] = obj; });
     clone.userData.fighterBones = bones;
-
-    // Matte, featureless shell hides facial detail while preserving the rigged head silhouette.
-    const headShell = new THREE.Mesh(
-      new THREE.SphereGeometry(1, 40, 32),
-      new THREE.MeshStandardMaterial({ color: '#aeb4bb', roughness: .8, metalness: 0 })
-    );
-    headShell.name = 'faceless-head-shell';
-    headShell.position.set(0, 1.66, .018);
-    headShell.scale.set(.145, .19, .145);
-    headShell.castShadow = true;
-    clone.add(headShell);
-
-    // Keep the imported anatomical pelvis and legs visible; no fake geometric shorts.
-
-    // Boxing gloves are attached to the actual wrist bones.
-    for (const side of ['L', 'R']) {
-      const wrist = bones[`wrist.${side}`];
-      if (!wrist) continue;
+    // Gloves are attached to the rig's real wrist joints, not floating beside the hands.
+    for (const side of ['L','R']) {
+      const wrist = bones[`wrist.${side}`]; if (!wrist) continue;
       const glove = new THREE.Group();
-      const body = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 22), red);
-      body.scale.set(.105, .135, .145); body.position.set(0, -.015, .105); body.castShadow = true; glove.add(body);
-      const cuff = new THREE.Mesh(new THREE.CylinderGeometry(.072, .082, .105, 24), new THREE.MeshStandardMaterial({ color: '#8f1025', roughness: .5 }));
-      cuff.position.set(0, -.12, .005); cuff.castShadow = true; glove.add(cuff);
-      glove.name = `boxing-glove-${side}`;
-      wrist.add(glove);
+      const shell = new THREE.Mesh(new THREE.SphereGeometry(1,28,22), new THREE.MeshStandardMaterial({color:'#c91e38',roughness:.48}));
+      shell.scale.set(.105,.135,.145); shell.position.set(0,-.015,.105); shell.castShadow=true; glove.add(shell);
+      const cuff = new THREE.Mesh(new THREE.CylinderGeometry(.072,.082,.105,24),new THREE.MeshStandardMaterial({color:'#861326',roughness:.55}));
+      cuff.position.set(0,-.12,.005); glove.add(cuff); wrist.add(glove);
     }
     return clone;
   }, [loaded]);
-
   const root = useRef();
   useFrame((state, dt) => {
     if (!root.current) return;
-    root.current.rotation.y = THREE.MathUtils.damp(root.current.rotation.y, yaw, 5, dt);
-    const bones = model.userData.fighterBones || {};
-    const duration = move === 'lowkick' ? 1.8 : move === 'guard' ? 2.4 : 1.45;
-    const cycle = playing ? ((state.clock.elapsedTime * speed) % duration) / duration : THREE.MathUtils.clamp(phaseProgress, 0, .999);
-    const smooth = (a,b,t) => THREE.MathUtils.smoothstep(t,a,b);
-    const pulse = (a,b,c,d,t) => t<a ? 0 : t<b ? smooth(a,b,t) : t<c ? 1 : t<d ? 1-smooth(c,d,t) : 0;
-    const blend = (a,b,t) => THREE.MathUtils.lerp(a,b,THREE.MathUtils.clamp(t,0,1));
-    const setBone = (name, axis, target, k=13) => {
-      const bone = bones[name]; if (!bone) return;
-      if (!bone.userData.restRotation) bone.userData.restRotation = bone.rotation.clone();
-      const rest = bone.userData.restRotation;
-      bone.rotation[axis] = THREE.MathUtils.damp(bone.rotation[axis], rest[axis] + target, k, dt);
+    root.current.rotation.y = THREE.MathUtils.damp(root.current.rotation.y,yaw,5,dt);
+    const bones=model.userData.fighterBones||{};
+    const duration=move==='lowkick'?2.15:move==='guard'?2.4:1.55;
+    const t=playing?((state.clock.elapsedTime*speed)%duration)/duration:THREE.MathUtils.clamp(phaseProgress,0,.999);
+    const smooth=(a,b,x)=>THREE.MathUtils.smoothstep(x,a,b);
+    const pulse=(a,b,c,d,x)=>x<a?0:x<b?smooth(a,b,x):x<c?1:x<d?1-smooth(c,d,x):0;
+    const mix=(a,b,x)=>THREE.MathUtils.lerp(a,b,THREE.MathUtils.clamp(x,0,1));
+    const pose=(frames,x)=>{
+      if(x<=frames[0][0]) return frames[0][1];
+      for(let i=1;i<frames.length;i++) if(x<=frames[i][0]) return mix(frames[i-1][1],frames[i][1],smooth(frames[i-1][0],frames[i][0],x));
+      return frames[frames.length-1][1];
     };
-    const jab = move === 'jab', cross = move === 'cross', hook = move === 'hook', slip = move === 'slip', kick = move === 'lowkick';
-    const action = move === 'guard' ? 0 : pulse(.12,.32,.58,.82,cycle);
-    // Guard is the base pose: elbows bent, forearms raised and hands protecting the head.
-    for (const side of ['L','R']) {
-      const sign = side === 'L' ? -1 : 1;
-      setBone(`upperarm01.${side}`,'z',sign*.42);
-      setBone(`upperarm01.${side}`,'x',-.34);
-      setBone(`lowerarm01.${side}`,'x',-1.28);
-      setBone(`upperarm02.${side}`,'z',sign*.08);
-      setBone(`lowerarm02.${side}`,'x',-.12);
+    const set=(name,axis,value,k=16)=>{
+      const b=bones[name]; if(!b) return;
+      if(!b.userData.restRotation) b.userData.restRotation=b.rotation.clone();
+      b.rotation[axis]=THREE.MathUtils.damp(b.rotation[axis],b.userData.restRotation[axis]+value,k,dt);
+    };
+    const jab=move==='jab',cross=move==='cross',hook=move==='hook',slip=move==='slip',kick=move==='lowkick';
+    // Return every controlled joint to its neutral reference before applying the selected technique.
+    for(const s of ['L','R']){
+      const sign=s==='L'?-1:1;
+      set(`upperarm01.${s}`,'z',sign*.34); set(`upperarm01.${s}`,'x',-.30);
+      set(`lowerarm01.${s}`,'x',-1.18); set(`upperarm02.${s}`,'z',sign*.06);
+      set(`lowerarm02.${s}`,'x',-.10);
+      set(`upperleg01.${s}`,'x',0); set(`upperleg01.${s}`,'z',0);
+      set(`lowerleg01.${s}`,'x',0); set(`foot.${s}`,'z',0);
     }
-    setBone('spine03','y',0); setBone('spine04','y',0); setBone('spine03','z',0); setBone('spine04','z',0);
-    for (const side of ['L','R']) { setBone(`upperleg01.${side}`,'x',0); setBone(`upperleg01.${side}`,'z',0); setBone(`lowerleg01.${side}`,'x',0); }
-    if (jab || cross || hook) {
-      const lead = jab || hook ? 'L' : 'R';
-      const armAction = action;
-      const shoulderZ = jab ? -.92 : cross ? .82 : -.72;
-      const shoulderX = jab || cross ? -.48 : -.18;
-      const elbowX = hook ? -.78 : -.20;
-      setBone(`upperarm01.${lead}`,'z',(lead==='L'?-1:1)*blend(.42,shoulderZ,armAction));
-      setBone(`upperarm01.${lead}`,'x',blend(-.34,shoulderX,armAction));
-      setBone(`lowerarm01.${lead}`,'x',blend(-1.28,elbowX,armAction));
-      if (cross || hook) { setBone('spine03','y',blend(0,cross?.34:.27,action)); setBone('spine04','y',blend(0,cross?.22:.18,action)); }
+    for(const [bone,axis] of [['spine03','y'],['spine04','y'],['spine03','z'],['spine04','z'],['pelvis','y']]) set(bone,axis,0);
+    if(jab||cross||hook){
+      const lead=jab?'L':'R'; const sign=lead==='L'?-1:1;
+      const extension=pose([[0,0],[.16,0],[.34,1],[.55,1],[.76,0],[1,0]],t);
+      const shoulder=hook?-.70:(jab?-.92:.82);
+      const elbow=hook?-.72:-.16;
+      set(`upperarm01.${lead}`,'z',mix(sign*.34,sign*shoulder,extension));
+      set(`upperarm01.${lead}`,'x',mix(-.30,hook?-.22:-.52,extension));
+      set(`lowerarm01.${lead}`,'x',mix(-1.18,elbow,extension));
+      if(hook){set('spine03','y',.22*extension);set('spine04','y',.18*extension);}
+      if(cross){set('spine03','y',.36*extension);set('spine04','y',.24*extension);set('pelvis','y',.18*extension);set('upperleg01.L','z',-.10*extension);set('foot.L','z',-.12*extension);}
+      if(jab){set('spine03','y',-.06*extension);set('upperarm01.R','z',.34);}
     }
-    if (slip) {
-      const sideShift = cycle < .5 ? 1 : -1;
-      const evade = Math.sin(cycle*Math.PI*2);
-      setBone('spine03','z',.22*evade); setBone('spine04','z',.15*evade);
-      setBone('spine03','y',.16*sideShift*Math.abs(evade));
+    if(slip){
+      const evade=pose([[0,0],[.22,0],[.43,1],[.60,1],[.82,0],[1,0]],t);
+      const side=t<.5?1:-1;
+      set('spine03','z',.24*side*evade);set('spine04','z',.18*side*evade);
+      set('spine03','y',.10*side*evade);set('pelvis','y',.05*side*evade);
+      set('upperleg01.L','x',-.08*evade);set('upperleg01.R','x',-.08*evade);
     }
-    if (kick) {
-      const kickPhase = pulse(.16,.38,.56,.78,cycle);
-      setBone('upperleg01.R','x',blend(0,-1.02,kickPhase));
-      setBone('upperleg01.R','z',blend(0,-.32,kickPhase));
-      setBone('lowerleg01.R','x',blend(0,-1.12,kickPhase));
-      setBone('spine03','z',blend(0,-.16,kickPhase));
-      setBone('spine04','y',blend(0,.12,kickPhase));
+    if(kick){
+      const chamber=pose([[0,0],[.16,0],[.30,1],[.43,1],[.62,0],[1,0]],t);
+      const strike=pose([[0,0],[.30,0],[.42,1],[.55,1],[.72,0],[1,0]],t);
+      const recover=pose([[0,0],[.54,0],[.70,1],[.86,1],[1,0]],t);
+      // Rear-leg low kick: chamber, hip-driven swing/extension, then active recoil to stance.
+      set('upperleg01.R','x',-.48*chamber-.78*strike+.18*recover);
+      set('upperleg01.R','z',-.20*chamber-.38*strike);
+      set('lowerleg01.R','x',-1.02*chamber-.12*strike+.55*recover);
+      set('upperleg01.L','x',-.10*strike); set('upperleg01.L','z',-.12*strike);
+      set('foot.L','z',-.16*strike); set('spine03','z',-.14*strike);
+      set('spine04','y',.14*strike); set('pelvis','y',.16*strike);
     }
   });
-  return <group ref={root} position={[0,-.9,0]}>
-    <primitive object={model} />
-  </group>;
+  return <group ref={root} position={[0,-.9,0]}><primitive object={model}/></group>;
 }
 
 const TECHNIQUE_NOTES={
