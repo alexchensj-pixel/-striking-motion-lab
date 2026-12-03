@@ -64,7 +64,7 @@ function Fighter({ yaw, move, playing, speed, phaseProgress }) {
     const t=state.clock.elapsedTime*speed;
     root.current.position.y=-1.05+(playing?Math.sin(t*5)*.018:0);
     let ls=[-.55,0,.1],rs=[-.55,0,-.1],le=[-1.05,0,0],re=[-1.05,0,0],lw=[0,0,0],rw=[0,0,0],lh=[0,0,0],rh=[0,0,0],lk=[0,0,0],rk=[0,0,0],twist=0,lean=0;
-    if(playing&&(move==='jab'||move==='cross')){
+    if((playing||!playing)&&(move==='jab'||move==='cross')){
       const cycle=playing?(t%1.35)/1.35:phaseProgress;
       const phase=cycle<.18?0:cycle<.48?1:cycle<.58?2:3;
       const keys=move==='jab'?
@@ -78,9 +78,17 @@ function Fighter({ yaw, move, playing, speed, phaseProgress }) {
       if(move==='jab'){ls[0]=v(a.arm,b.arm);le[0]=v(a.elbow,b.elbow);lw[0]=v(-.02,-.1);twist=v(a.twist,b.twist);lean=v(a.lean,b.lean);}
       else {rs[0]=v(a.arm,b.arm);re[0]=v(a.elbow,b.elbow);rw[0]=v(-.02,-.1);twist=v(a.twist,b.twist);lean=v(a.lean,b.lean);}
     }
-    if(playing&&move==='hook'){ls[1]=-.5;le[0]=-.82;twist=-.22;}
-    if(playing&&move==='slip'){twist=-.22;lean=-.12;ls[0]=-.72;rs[0]=-.72;}
-    if(playing&&move==='lowkick'){rh[0]=-.72;rk[0]=1.05;twist=-.15;lean=-.06;}
+    if(move==='hook'||move==='slip'||move==='lowkick'){
+      const cycle=playing?(t%1.5)/1.5:phaseProgress;
+      const phase=cycle<.2?0:cycle<.55?1:cycle<.68?2:3;
+      const bounds=[0,.2,.55,.68,1],u=THREE.MathUtils.smoothstep((cycle-bounds[phase])/(bounds[phase+1]-bounds[phase]),0,1);
+      const lerp=(a,b)=>THREE.MathUtils.lerp(a,b,u);
+      const stages=move==='hook'?[[0,0,0,0],[.22,-.62,-.28,.04],[.28,-.55,-.34,.03],[0,0,0,0]]:move==='slip'?[[0,0,0,0],[-.12,-.15,-.2,-.12],[-.18,-.22,-.26,-.16],[0,0,0,0]]:[[0,0,0,0],[-.3,.28,-.1,-.04],[-.72,1.05,-.15,-.06],[0,0,0,0]];
+      const a=stages[phase],b=stages[Math.min(3,phase+1)];
+      if(move==='hook'){ls[1]=lerp(a[0],b[0]);le[0]=lerp(-1.05,-.62);twist=lerp(a[2],b[2]);lean=lerp(a[3],b[3]);}
+      if(move==='slip'){twist=lerp(a[2],b[2]);lean=lerp(a[3],b[3]);ls[0]=lerp(-.55,-.72);rs[0]=lerp(-.55,-.72);}
+      if(move==='lowkick'){rh[0]=lerp(a[0],b[0]);rk[0]=lerp(a[1],b[1]);twist=lerp(a[2],b[2]);lean=lerp(a[3],b[3]);}
+    }
     smooth(leftShoulder,'x',ls[0],step);smooth(leftShoulder,'y',ls[1],step);smooth(leftShoulder,'z',ls[2],step);
     smooth(rightShoulder,'x',rs[0],step);smooth(rightShoulder,'y',rs[1],step);smooth(rightShoulder,'z',rs[2],step);
     smooth(leftElbow,'x',le[0],step);smooth(rightElbow,'x',re[0],step);smooth(leftWrist,'x',lw[0],step);smooth(rightWrist,'x',rw[0],step);
@@ -119,7 +127,7 @@ function App(){
     <section className="viewer"><Canvas camera={{position:[0,1.1,5.25],fov:36}} dpr={[1,1.5]} shadows><color attach="background" args={['#08090c']}/><ambientLight intensity={1.45}/><directionalLight position={[3,5,4]} intensity={2.25} castShadow/><directionalLight position={[-3,2,-2]} intensity={.75} color="#aab7ca"/><pointLight position={[-2,1,2]} intensity={.55} color={RED}/><gridHelper args={[8,24,'#252a32','#15191f']} position={[0,-1.08,0]}/><Fighter yaw={yaw} move={move} playing={playing} speed={speed} phaseProgress={phaseProgress}/></Canvas><div className="viewerlabel">FACeless FIGHTER · INTERACTIVE 3D VIEW</div></section>
     <nav className="labcontrols"><button onClick={()=>setYaw(0)}>Frontal</button><button onClick={()=>setYaw(Math.PI/2)}>Perfil</button><button onClick={()=>setYaw(Math.PI)}>Espalda</button><button onClick={()=>setYaw(Math.PI*1.5)}>3/4</button></nav>
     <nav className="labcontrols movecontrols">{[['guard','Guardia'],['jab','Jab'],['cross','Cross'],['hook','Hook'],['slip','Esquiva'],['lowkick','Low kick']].map(([id,label])=><button key={id} className={move===id?'accent':''} onClick={()=>choose(id)}>{label}</button>)}<button onClick={()=>setPlaying(v=>!v)}>{playing?'Pausar':'Reproducir'}</button></nav>
-    {(move==='jab'||move==='cross')&&<section className="phaseguide"><strong>SECUENCIA DEL GOLPE</strong><div className="phasegrid">{['Preparación','Aceleración','Impacto','Recuperación'].map((name,i)=><button key={name} className={!playing&&Math.min(3,Math.floor(phaseProgress*4))===i?'phaseactive':''} onClick={()=>{setPlaying(false);setPhaseProgress([.08,.32,.52,.78][i])}}>{`0${i+1} · ${name}`}</button>)}</div><label className="phase-scrub">Fase <strong>{['Preparación','Aceleración','Impacto','Recuperación'][Math.min(3,Math.floor(phaseProgress*4))]}</strong><input aria-label="Posición del movimiento" type="range" min="0" max="0.999" step="0.005" value={phaseProgress} onChange={e=>{setPlaying(false);setPhaseProgress(Number(e.target.value))}}/></label><p>Pulsa una fase o desplaza el control para estudiar la posición exacta. Reproduce para ver el ciclo completo.</p></section>}
+    {move!=='guard'&&<section className="phaseguide"><strong>SECUENCIA DEL MOVIMIENTO</strong><div className="phasegrid">{['Preparación','Ejecución','Punto clave','Recuperación'].map((name,i)=><button key={name} className={!playing&&Math.min(3,Math.floor(phaseProgress*4))===i?'phaseactive':''} onClick={()=>{setPlaying(false);setPhaseProgress([.08,.32,.58,.82][i])}}>{`0${i+1} · ${name}`}</button>)}</div><label className="phase-scrub">Fase <strong>{['Preparación','Ejecución','Punto clave','Recuperación'][Math.min(3,Math.floor(phaseProgress*4))]}</strong><input aria-label="Posición del movimiento" type="range" min="0" max="0.999" step="0.005" value={phaseProgress} onChange={e=>{setPlaying(false);setPhaseProgress(Number(e.target.value))}}/></label><p>Selecciona una fase o desplaza el control para inspeccionar la pose. Reproduce para recorrer el ciclo.</p></section>}
     <section className="speedcontrol"><label htmlFor="speed">Velocidad <strong>{speed.toFixed(1)}×</strong></label><input id="speed" type="range" min="0.25" max="1.5" step="0.05" value={speed} onChange={e=>setSpeed(Number(e.target.value))}/></section>
     <section className="labnote"><strong>Personaje base · Fighter 01</strong><p>Modelo estilizado sin rostro, anatomía simplificada, guantes y pantalón rojos. Los movimientos actuales son poses articuladas de demostración; no representan todavía una ejecución biomecánica validada ni sustituyen un rig profesional con deformación de piel.</p></section>
     <footer>MI SML · ACADEMY <span>PROTOTIPO EN DESARROLLO</span></footer></main>;
