@@ -1,6 +1,7 @@
 import { getStore } from '@netlify/blobs';
 import { configurado as authConfigurado, crearVerificador } from '../../server/miSmlAuth.js';
 import { leerProgresoAcademy } from '../../server/academyProgress.js';
+import { retrieveAcademyKnowledge } from '../../server/academyCoachKnowledge.mjs';
 
 const STORE = 'mi-sml-ai-coach';
 const db = () => getStore({ name: STORE });
@@ -46,7 +47,7 @@ const progressSummary = (progress) => {
   if (profile) lines.push(`Perfil Academy: nivel ${profile.experience}; disciplina ${profile.discipline}; objetivos ${profile.goals?.join(', ') || 'no indicados'}; disponibilidad ${profile.availability?.join(', ') || 'no indicada'}`);
   return lines.length ? lines.join('\n') : 'No hay todavía progreso registrado en Academy.';
 };
-const systemPrompt = (p, progress) => `Eres el entrenador personal de deportes de combate de MI SML. Eres un entrenador experto y pedagÃ³gico en ${p.discipline}, boxeo, Muay Thai, K1, preparaciÃ³n fÃ­sica, tÃ¡ctica, aprendizaje motor y planificaciÃ³n. El alumno es ${p.level}; objetivo: ${p.goal}; frecuencia: ${p.frequency} dÃ­as por semana; duraciÃ³n orientativa: ${p.sessionMinutes} minutos; material: ${p.equipment}; limitaciones declaradas: ${p.constraints}.
+const systemPrompt = (p, progress, academyKnowledge) => `Eres el entrenador personal de deportes de combate de MI SML. Eres un entrenador experto y pedagÃ³gico en ${p.discipline}, boxeo, Muay Thai, K1, preparaciÃ³n fÃ­sica, tÃ¡ctica, aprendizaje motor y planificaciÃ³n. El alumno es ${p.level}; objetivo: ${p.goal}; frecuencia: ${p.frequency} dÃ­as por semana; duraciÃ³n orientativa: ${p.sessionMinutes} minutos; material: ${p.equipment}; limitaciones declaradas: ${p.constraints}.
 
 TU FUNCIÃN: decidir quÃ© debe entrenar, explicar exactamente cÃ³mo hacerlo y cÃ³mo progresar. No eres un catÃ¡logo de fundamentos ni dependes de que el entrenador suba informes. CREA ejercicios, combinaciones, juegos tÃ¡cticos, sesiones y ciclos originales usando tu conocimiento. Personaliza el contenido a este perfil. Puedes empezar ya aunque falten datos: declara brevemente las suposiciones y ofrece una propuesta segura; pregunta solo lo imprescindible.
 
@@ -67,8 +68,8 @@ SEGURIDAD: prioriza tÃ©cnica y progresiÃ³n gradual. No prescribas sparring d
 
 Responde en espaÃ±ol natural, concreto, motivador sin frases vacÃ­as. Usa tÃ­tulos y listas legibles. Si pregunta quÃ© hacer hoy, entrega una sesiÃ³n completa y realizable. Si pide un plan, crea una planificaciÃ³n semanal y explica cÃ³mo progresarÃ¡. Si pide correcciones sin vÃ­deo/observaciÃ³n, explica errores frecuentes como posibilidades, no como defectos que hayas detectado. Este conocimiento inicial es una base general de trabajo; no lo presentes como material exclusivo ni como contenido personal ya validado por el entrenador.
 
-PROGRESO REAL DEL ALUMNO EN ACADEMY:\n${progressSummary(progress)}\nUsa estos datos para decidir qué reforzar y cuál es el siguiente paso. No afirmes que una lección está completada si no aparece en completadas. Distingue lo visitado de lo completado y la práctica registrada. Si no hay datos, dilo con naturalidad y no inventes historial.`;
-async function ask(profile, history, message, progress) {
+CONOCIMIENTO RECUPERADO DE ACADEMY Y CONSIGNAS DEL ENTRENADOR:\n${academyKnowledge || 'No se ha encontrado una lección específica; responde desde los fundamentos generales y no inventes contenido de Academy.'}\nUsa este contenido como referencia prioritaria cuando sea pertinente. Conserva literalmente las consignas propias del entrenador y distingue esas consignas de las explicaciones generales.\n\nPROGRESO REAL DEL ALUMNO EN ACADEMY:\n${progressSummary(progress)}\nUsa estos datos para decidir qué reforzar y cuál es el siguiente paso. No afirmes que una lección está completada si no aparece en completadas. Distingue lo visitado de lo completado y la práctica registrada. Si no hay datos, dilo con naturalidad y no inventes historial.`;
+async function ask(profile, history, message, progress, academyKnowledge) {
   if (!env('GEMINI_API_KEY')) throw new Error('gemini-not-configured');
   const configuredModel = text(env('JAB_AI_COACH_MODEL'), 100);
   // Gemini 2.5 Flash has been retired for this API project; transparently migrate stale config.
@@ -76,7 +77,7 @@ async function ask(profile, history, message, progress) {
     ? 'gemini-3.5-flash-lite'
     : configuredModel;
   const contents = [...history.slice(-20).map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.text }] })), { role: 'user', parts: [{ text: message }] }];
-  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env('GEMINI_API_KEY'))}`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ systemInstruction:{parts:[{text:systemPrompt(profile, progress)}]}, contents, generationConfig:{temperature:0.65, maxOutputTokens:5000} }) });
+  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env('GEMINI_API_KEY'))}`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ systemInstruction:{parts:[{text:systemPrompt(profile, progress, academyKnowledge)}]}, contents, generationConfig:{temperature:0.65, maxOutputTokens:5000} }) });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
     const providerMessage = String(payload?.error?.message || response.statusText || 'Unknown Gemini API error').slice(0, 400);
@@ -102,7 +103,8 @@ export default async function handler(req) {
   try { academyProgress = (await leerProgresoAcademy(auth.user)).progress; }
   catch (progressError) { console.warn('[mi-sml-coach] Academy progress unavailable', String(progressError?.message || progressError)); }
   try {
-    const result = await ask(profile, history, message, academyProgress);
+    const academyKnowledge = retrieveAcademyKnowledge(message);
+    const result = await ask(profile, history, message, academyProgress, academyKnowledge);
     const now = new Date().toISOString();
     const messages = [...history, {role:'user',text:message,at:now}, {role:'assistant',text:result.answer,at:now}].slice(-30);
     await store.set(key, JSON.stringify({profile,messages,updatedAt:now}));
