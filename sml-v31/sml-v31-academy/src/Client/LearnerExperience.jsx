@@ -46,25 +46,47 @@ function CoachMessageContent({ text }) {
   const blocks = [];
   let paragraph = [];
   let list = null;
+  let exerciseCard = null;
+  const appendBlock = (node) => { if (exerciseCard) exerciseCard.children.push(node); else blocks.push(node); };
+  const flushExerciseCard = () => {
+    if (!exerciseCard) return;
+    blocks.push(h('section', { key: `exercise-${blocks.length}`, className: 'msml-ai-exercise-card' }, [
+      h('div', { key: 'eyebrow', className: 'msml-ai-exercise-kicker' }, 'EJERCICIO'),
+      h('h3', { key: 'title' }, renderInlineMarkdown(exerciseCard.title, `exercise-title-${blocks.length}`)),
+      h('div', { key: 'body', className: 'msml-ai-exercise-body' }, exerciseCard.children),
+    ]));
+    exerciseCard = null;
+  };
   const flushParagraph = () => {
     if (!paragraph.length) return;
-    const key = `p-${blocks.length}`;
-    blocks.push(h('p', { key }, paragraph.flatMap((line, i) => i ? [h('br', { key: `br-${i}` }), ...renderInlineMarkdown(line, `${key}-${i}`)] : renderInlineMarkdown(line, `${key}-${i}`))));
+    const key = `p-${blocks.length}-${exerciseCard?.children.length || 0}`;
+    appendBlock(h('p', { key }, paragraph.flatMap((line, i) => i ? [h('br', { key: `br-${i}` }), ...renderInlineMarkdown(line, `${key}-${i}`)] : renderInlineMarkdown(line, `${key}-${i}`))));
     paragraph = [];
   };
   const flushList = () => {
     if (!list) return;
-    const key = `list-${blocks.length}`;
-    blocks.push(h(list.type, { key }, list.items.map((item, i) => h('li', { key: i }, renderInlineMarkdown(item, `${key}-${i}`)))));
+    const key = `list-${blocks.length}-${exerciseCard?.children.length || 0}`;
+    appendBlock(h(list.type, { key }, list.items.map((item, i) => h('li', { key: i }, renderInlineMarkdown(item, `${key}-${i}`)))));
     list = null;
   };
   lines.forEach((raw, index) => {
     const line = raw.trim();
     if (!line) { flushParagraph(); flushList(); return; }
-    if (line === '---' || line === '***' || line === '___') { flushParagraph(); flushList(); blocks.push(h('hr', { key: `hr-${index}` })); return; }
+    if (line === '---' || line === '***' || line === '___') { flushParagraph(); flushList(); appendBlock(h('hr', { key: `hr-${index}` })); return; }
     let headingLevel = 0;
     while (headingLevel < line.length && headingLevel < 4 && line[headingLevel] === '#') headingLevel++;
-    if (headingLevel && line[headingLevel] === ' ') { flushParagraph(); flushList(); blocks.push(h(`h${headingLevel}`, { key: `h-${index}` }, renderInlineMarkdown(line.slice(headingLevel + 1), `h-${index}`))); return; }
+    if (headingLevel && line[headingLevel] === ' ') {
+      flushParagraph(); flushList();
+      const headingText = line.slice(headingLevel + 1).trim();
+      if (headingLevel === 2 && /^EJERCICIO\s*:/i.test(headingText)) {
+        flushExerciseCard();
+        exerciseCard = { title: headingText.replace(/^EJERCICIO\s*:\s*/i, ''), children: [] };
+      } else {
+        if (headingLevel === 2) flushExerciseCard();
+        appendBlock(h(`h${headingLevel}`, { key: `h-${index}` }, renderInlineMarkdown(headingText, `h-${index}`)));
+      }
+      return;
+    }
     const isBullet = line.startsWith('- ') || line.startsWith('* ') || line.startsWith('+ ');
     const numberEnd = line.indexOf('. ');
     const isNumbered = numberEnd > 0 && numberEnd < 4 && line.slice(0, numberEnd).split('').every(char => char >= '0' && char <= '9');
@@ -79,7 +101,7 @@ function CoachMessageContent({ text }) {
     flushList();
     paragraph.push(raw);
   });
-  flushParagraph(); flushList();
+  flushParagraph(); flushList(); flushExerciseCard();
   return h('div', { className: 'msml-ai-richtext' }, blocks);
 }
 

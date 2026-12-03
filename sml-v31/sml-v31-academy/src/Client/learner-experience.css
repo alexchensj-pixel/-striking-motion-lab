@@ -164,3 +164,15 @@
 .msml-ai-message-content code{padding:2px 5px;border-radius:5px;background:rgba(255,255,255,.09);font-size:.92em}
 .msml-ai-message-content .msml-ai-richtext>p:first-child{margin-top:0}
 @media(max-width:600px){.msml-ai-message-content .msml-ai-richtext{gap:10px}.msml-ai-message-content h1{font-size:1.2rem}.msml-ai-message-content h2{font-size:1.1rem}}
+
+/* AI Coach · mobile-first exercise cards */
+.msml-ai-exercise-card{display:grid;gap:11px;margin:5px 0 9px;padding:15px;border:1px solid rgba(224,90,43,.38);border-radius:13px;background:linear-gradient(145deg,rgba(224,90,43,.075),rgba(255,255,255,.035) 48%),#111317;box-shadow:inset 3px 0 rgba(224,90,43,.8)}
+.msml-ai-exercise-kicker{color:#f09a78;font-size:9px;font-weight:850;letter-spacing:.16em}
+.msml-ai-exercise-card>h3{margin:0;color:#fff;font-size:1.05rem;line-height:1.3;letter-spacing:-.02em}
+.msml-ai-exercise-body{display:grid;gap:10px;min-width:0}
+.msml-ai-exercise-body p{margin:0;line-height:1.55}
+.msml-ai-exercise-body strong{display:block;margin:2px 0 3px;color:#f09a78;font-size:.72rem;letter-spacing:.08em}
+.msml-ai-exercise-body ol,.msml-ai-exercise-body ul{gap:5px;padding-left:19px;line-height:1.5}
+.msml-ai-exercise-body li{padding-left:1px}
+.msml-ai-exercise-body hr{margin:0;border-color:rgba(255,255,255,.1)}
+@media(max-width:600px){.msml-ai-exercise-card{gap:9px;margin:3px 0 7px;padding:12px;border-radius:11px}.msml-ai-exercise-card>h3{font-size:1rem}.msml-ai-exercise-body{gap:8px}.msml-ai-exercise-body p{font-size:12px;line-height:1.5}.msml-ai-exercise-body ol,.msml-ai-exercise-body ul{font-size:12px;line-height:1.45}}
