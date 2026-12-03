@@ -1,0 +1,29 @@
+name: MI SML Academy Progress Tests
+
+on:
+  push:
+    branches: [feature/mi-sml-academy-on-p0]
+    paths:
+      - 'sml-v31/sml-v31-academy/**'
+      - '.github/workflows/academy-progress-tests.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'sml-v31/sml-v31-academy/**'
+      - '.github/workflows/academy-progress-tests.yml'
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sml-v31/sml-v31-academy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run test:mi-sml-all
+      - run: npm run build

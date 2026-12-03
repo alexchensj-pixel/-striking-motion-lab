@@ -19,8 +19,18 @@
   status = 200
 
 [[redirects]]
+  from = "/api/academy/progress"
+  to = "/.netlify/functions/academy-progress"
+  status = 200
+
+[[redirects]]
   from = "/api/mi-sml/me"
   to = "/.netlify/functions/mi-sml-me"
+  status = 200
+
+[[redirects]]
+  from = "/api/mi-sml/coach"
+  to = "/.netlify/functions/mi-sml-coach"
   status = 200
 
 [[redirects]]
@@ -71,3 +81,10 @@
   [headers.values]
     Cache-Control = "no-store, private"
     X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/models/fighter-base.glb"
+  [headers.values]
+    Content-Encoding = "gzip"
+    Content-Type = "model/gltf-binary"
+    Cache-Control = "public, max-age=31536000, immutable"

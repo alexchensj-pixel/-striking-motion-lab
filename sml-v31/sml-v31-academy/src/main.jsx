@@ -16,6 +16,9 @@ function PublicHome() {
 }
 
 const ruta = window.location.pathname.replace(/\/$/, '') || '/';
+if (ruta === '/academia-next' || ruta.startsWith('/academia-next/')) {
+  window.location.replace('/academia');
+}
 const legalTipo = ruta === RUTAS.privacidad ? 'privacidad' : ruta === RUTAS.aviso ? 'aviso' : null;
 const esMiSML = ruta === '/mi-sml' || ruta.startsWith('/mi-sml/');
 const esAcademia = ruta === '/academia' || ruta.startsWith('/academia/');
