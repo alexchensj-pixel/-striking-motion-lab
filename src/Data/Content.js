@@ -46,10 +46,10 @@ export const hero = {
   confianza: `${ratingTexto} · 3.º en K1 −57 kg, Copa de España 2025`,
   // V22 — mensaje principal de HOME (visible desde el primer fotograma; no depende de ninguna animación ni del scroll).
   marca: 'Striking Motion Lab',
-  titulo: ['Entrenamiento privado', 'de deportes de combate', 'en Madrid.'],
-  disciplinasLinea: 'Boxeo · K1 · Muay Thai',
+  titulo: ['Aprende Muay Thai', 'en 8 semanas.'],
+  disciplinasLinea: 'Sesiones presenciales + SML + Academy para aprender, practicar y seguir tu evolución.',
   ctaReservar: 'Reservar evaluación · 30 €',
-  contexto: 'Madrid · Sesiones privadas · Grupos reducidos',
+  contexto: 'Entrenamiento presencial en Madrid · Academy online · Seguimiento personalizado',
   kicker: 'Madrid · Muay Thai · Boxeo · Kickboxing · K1',
   // Sin uso en pantalla. Reescrito: la web no recomienda disciplina automáticamente.
   texto: 'Entrenamiento privado de deportes de contacto en Madrid.',
