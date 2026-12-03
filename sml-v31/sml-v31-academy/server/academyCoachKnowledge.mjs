@@ -62,7 +62,22 @@ function formatLesson(lesson) {
 }
 
 export function retrieveAcademyKnowledge(query, limit = 3) {
-  const queryTokens = [...new Set(normalize(query))];
+  const normalizedQuery = normalize(query);
+  const aliases = {
+    'patada baja': ['low', 'kick', 'lowkick', 'roundhouse'],
+    'low kick': ['patada', 'baja', 'pierna'],
+    'patada circular': ['roundhouse', 'kick', 'circular'],
+    'directo': ['jab', 'cross', 'recto'],
+    'desplazamiento': ['pasos', 'footwork', 'movilidad'],
+    'guardia': ['stance', 'base', 'proteccion'],
+    'rodillazo': ['rodillas', 'knee', 'clinch'],
+    'patada frontal': ['teep', 'frontal', 'frontkick'],
+  };
+  const expanded = [...normalize(query)];
+  for (const [phrase, terms] of Object.entries(aliases)) {
+    if (normalizedQuery.includes(phrase)) expanded.push(...terms);
+  }
+  const queryTokens = [...new Set(expanded)];
   const matches = LESSONS.map((lesson) => ({ lesson, score: scoreLesson(queryTokens, lesson) }))
     .filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score)
