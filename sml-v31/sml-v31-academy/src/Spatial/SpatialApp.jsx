@@ -230,7 +230,8 @@ function App() {
           <div className="hero-spatial-copy">
             <p className="hero-overline">{hero.kicker}</p>
             <h1>{spatialHeroTitle.map((line, i) => <React.Fragment key={line}>{line}{i < spatialHeroTitle.length - 1 && <br/>}</React.Fragment>)}</h1>
-            <p className="hero-context">Entrenamiento personal y en grupos reducidos para mejorar tu técnica, forma física y confianza, empieces desde cero o no.</p>
+            <p className="hero-subtitle">Técnica de competición. A tu medida.</p>
+            <p className="hero-context">Entrenamiento personal y en grupos reducidos, combinando sesiones presenciales con SML y Academy para aprender, practicar y analizar tu evolución.</p>
             <div className="hero-start-note">¿Empiezas desde cero? No necesitas experiencia previa. Entrenamos desde tu nivel y llevo el material.</div>
             <div className="hero-actions hero-actions--editorial">
               <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar evaluación · 30 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
