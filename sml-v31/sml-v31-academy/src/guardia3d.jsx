@@ -1,115 +1,114 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import './guardia3d.css';
 
-const SKIN = '#b8a18e';
-const GLOVE = '#df5a32';
-const CLOTH = '#252b34';
+const GREY = '#aeb4bb';
+const RED = '#d71935';
+const DARK = '#171a20';
 
-function Capsule({ length, radius, color = SKIN, position = [0, -0.5, 0], rotation = [0, 0, 0] }) {
-  return <mesh position={position} rotation={rotation} castShadow>
-    <capsuleGeometry args={[radius, length, 8, 16]} />
-    <meshStandardMaterial color={color} roughness={0.62} />
+function Ellipsoid({ position=[0,0,0], scale=[1,1,1], color=GREY, roughness=.72, rotation=[0,0,0] }) {
+  return <mesh position={position} scale={scale} rotation={rotation} castShadow receiveShadow>
+    <sphereGeometry args={[1, 28, 22]} /><meshStandardMaterial color={color} roughness={roughness} metalness={.02}/>
   </mesh>;
 }
-function Joint({ radius = 0.095 }) {
-  return <mesh><sphereGeometry args={[radius, 20, 16]} /><meshStandardMaterial color={SKIN} roughness={0.6} /></mesh>;
+function Segment({ a, b, radius, color=GREY }) {
+  const start = new THREE.Vector3(...a), end = new THREE.Vector3(...b);
+  const direction = end.clone().sub(start);
+  const meshRef = useRef();
+  const midpoint = start.clone().add(end).multiplyScalar(.5);
+  const quaternion = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0), direction.clone().normalize());
+  return <mesh ref={meshRef} position={midpoint.toArray()} quaternion={quaternion} castShadow>
+    <capsuleGeometry args={[radius, Math.max(.02,direction.length()-radius*2), 8, 16]}/>
+    <meshStandardMaterial color={color} roughness={.68}/>
+  </mesh>;
 }
-function Arm({ side, shoulderRef, elbowRef, wristRef }) {
-  return <group ref={shoulderRef} position={[side * 0.31, 1.28, 0]}>
-    <Joint radius={0.12} />
-    <Capsule length={0.37} radius={0.105} position={[0, -0.22, 0]} rotation={[0, 0, side * -0.12]} />
-    <group ref={elbowRef} position={[side * 0.035, -0.42, 0.015]}>
-      <Joint radius={0.09} />
-      <Capsule length={0.31} radius={0.082} position={[0, -0.17, 0.02]} />
-      <group ref={wristRef} position={[0, -0.34, 0.04]}>
-        <mesh position={[0, 0.02, 0.1]} rotation={[0.18, 0, side * 0.08]} castShadow>
-          <boxGeometry args={[0.22, 0.25, 0.22]} />
-          <meshStandardMaterial color={GLOVE} roughness={0.42} />
-        </mesh>
-      </group>
+function Glove({ side=1 }) {
+  return <group rotation={[0,0,side*.08]}>
+    <Ellipsoid position={[0,-.015,.035]} scale={[.135,.17,.16]} color={RED} roughness={.42}/>
+    <mesh position={[0,-.15,.025]} rotation={[0,0,side*.04]} castShadow><cylinderGeometry args={[.092,.105,.12,20]}/><meshStandardMaterial color="#9f1027" roughness={.48}/></mesh>
+    <Ellipsoid position={[0,.035,.15]} scale={[.095,.09,.07]} color="#ee4056"/>
+  </group>;
+}
+function Arm({ side, shoulder, elbow, wrist }) {
+  return <group ref={shoulder} position={[side*.34,1.43,0]}>
+    <Ellipsoid scale={[.17,.18,.17]}/>
+    <Segment a={[0,-.05,0]} b={[side*.035,-.37,.015]} radius={.105}/>
+    <group ref={elbow} position={[side*.035,-.39,.015]}>
+      <Ellipsoid scale={[.105,.105,.105]}/>
+      <Segment a={[0,-.04,0]} b={[side*.015,-.34,.075]} radius={.085}/>
+      <group ref={wrist} position={[side*.015,-.37,.08]}><Glove side={side}/></group>
     </group>
   </group>;
 }
-function Leg({ side, hipRef, kneeRef }) {
-  return <group ref={hipRef} position={[side * 0.17, 0.48, 0]}>
-    <Capsule length={0.43} radius={0.115} position={[0, -0.25, 0]} color="#aeb5bd" />
-    <group ref={kneeRef} position={[0, -0.49, 0.015]}>
-      <Joint radius={0.09} />
-      <Capsule length={0.42} radius={0.085} position={[0, -0.24, 0.015]} color="#aeb5bd" />
-      <mesh position={[0, -0.48, 0.09]}>
-        <capsuleGeometry args={[0.09, 0.2, 6, 12]} />
-        <meshStandardMaterial color={SKIN} roughness={0.7} />
-      </mesh>
+function Leg({ side, hip, knee }) {
+  return <group ref={hip} position={[side*.18,.55,0]}>
+    <Ellipsoid scale={[.17,.2,.17]}/>
+    <Segment a={[0,-.08,0]} b={[side*.015,-.48,.015]} radius={.125}/>
+    <group ref={knee} position={[side*.015,-.49,.015]}>
+      <Ellipsoid scale={[.105,.11,.11]}/>
+      <Segment a={[0,-.05,0]} b={[0,-.43,.035]} radius={.09}/>
+      <Ellipsoid position={[0,-.49,.13]} scale={[.105,.07,.2]} color="#969da5"/>
+      <Ellipsoid position={[0,-.49,.27]} scale={[.11,.055,.12]} color="#969da5"/>
     </group>
   </group>;
 }
-function Fighter({ yaw, playing, move }) {
-  const root = useRef();
-  const torso = useRef();
-  const leftShoulder = useRef(); const rightShoulder = useRef();
-  const leftElbow = useRef(); const rightElbow = useRef();
-  const leftWrist = useRef(); const rightWrist = useRef();
-  const leftHip = useRef(); const rightHip = useRef();
-  const leftKnee = useRef(); const rightKnee = useRef();
-  const smooth = (ref, axis, target, dt, speed = 9) => { if (ref.current) ref.current.rotation[axis] = THREE.MathUtils.damp(ref.current.rotation[axis], target, speed, dt); };
-
-  useFrame((state, dt) => {
-    if (!root.current) return;
-    root.current.rotation.y = THREE.MathUtils.damp(root.current.rotation.y, yaw, 5, dt);
-    const t = state.clock.elapsedTime;
-    const bounce = playing ? Math.sin(t * 5) * 0.018 : 0;
-    root.current.position.y = -1.05 + bounce;
-    let ls = [-0.48, 0, 0], rs = [-0.48, 0, 0];
-    let le = [-1.0, 0, 0], re = [-1.0, 0, 0];
-    let lw = [0, 0, 0], rw = [0, 0, 0];
-    let lh = [0, 0, 0], rh = [0, 0, 0];
-    let lk = [0, 0, 0], rk = [0, 0, 0];
-    let twist = 0;
-    if (playing && move === 'jab') { ls[1] = -0.18; le[0] = -0.12; lw[0] = -0.08; }
-    if (playing && move === 'cross') { rs[1] = 0.2; re[0] = -0.12; rw[0] = -0.08; twist = 0.16; }
-    if (playing && move === 'lowkick') { rh[0] = -0.72; rk[0] = 0.95; twist = -0.12; }
-    smooth(leftShoulder, 'x', ls[0], dt); smooth(leftShoulder, 'y', ls[1], dt);
-    smooth(rightShoulder, 'x', rs[0], dt); smooth(rightShoulder, 'y', rs[1], dt);
-    smooth(leftElbow, 'x', le[0], dt); smooth(rightElbow, 'x', re[0], dt);
-    smooth(leftWrist, 'x', lw[0], dt); smooth(rightWrist, 'x', rw[0], dt);
-    smooth(leftHip, 'x', lh[0], dt); smooth(rightHip, 'x', rh[0], dt);
-    smooth(leftKnee, 'x', lk[0], dt); smooth(rightKnee, 'x', rk[0], dt);
-    smooth(torso, 'y', twist, dt, 6);
+function Fighter({ yaw, move, playing, speed }) {
+  const root=useRef(), torso=useRef(), leftShoulder=useRef(), rightShoulder=useRef(), leftElbow=useRef(), rightElbow=useRef(), leftWrist=useRef(), rightWrist=useRef(), leftHip=useRef(), rightHip=useRef(), leftKnee=useRef(), rightKnee=useRef();
+  const smooth=(ref,axis,target,dt,k=10)=>{if(ref.current)ref.current.rotation[axis]=THREE.MathUtils.damp(ref.current.rotation[axis],target,k,dt)};
+  useFrame((state,dt)=>{
+    if(!root.current)return;
+    const step=dt*speed;
+    root.current.rotation.y=THREE.MathUtils.damp(root.current.rotation.y,yaw,5,dt);
+    const t=state.clock.elapsedTime*speed;
+    root.current.position.y=-1.05+(playing?Math.sin(t*5)*.018:0);
+    let ls=[-.55,0,.1],rs=[-.55,0,-.1],le=[-1.05,0,0],re=[-1.05,0,0],lw=[0,0,0],rw=[0,0,0],lh=[0,0,0],rh=[0,0,0],lk=[0,0,0],rk=[0,0,0],twist=0,lean=0;
+    if(playing&&move==='jab'){ls[1]=-.18;le[0]=-.18;lw[0]=-.08;twist=-.08;}
+    if(playing&&move==='cross'){rs[1]=.24;re[0]=-.18;rw[0]=-.08;twist=.24;}
+    if(playing&&move==='hook'){ls[1]=-.5;le[0]=-.82;twist=-.22;}
+    if(playing&&move==='slip'){twist=-.22;lean=-.12;ls[0]=-.72;rs[0]=-.72;}
+    if(playing&&move==='lowkick'){rh[0]=-.72;rk[0]=1.05;twist=-.15;lean=-.06;}
+    smooth(leftShoulder,'x',ls[0],step);smooth(leftShoulder,'y',ls[1],step);smooth(leftShoulder,'z',ls[2],step);
+    smooth(rightShoulder,'x',rs[0],step);smooth(rightShoulder,'y',rs[1],step);smooth(rightShoulder,'z',rs[2],step);
+    smooth(leftElbow,'x',le[0],step);smooth(rightElbow,'x',re[0],step);smooth(leftWrist,'x',lw[0],step);smooth(rightWrist,'x',rw[0],step);
+    smooth(leftHip,'x',lh[0],step);smooth(rightHip,'x',rh[0],step);smooth(leftKnee,'x',lk[0],step);smooth(rightKnee,'x',rk[0],step);
+    smooth(torso,'y',twist,step,6);smooth(torso,'z',lean,step,6);
   });
-
-  return <group ref={root} position={[0, -1.05, 0]}>
+  return <group ref={root} position={[0,-1.05,0]}>
     <group ref={torso}>
-      <mesh position={[0, 1.03, 0]} scale={[0.34, 0.48, 0.2]} castShadow>
-        <capsuleGeometry args={[0.55, 0.55, 8, 20]} /><meshStandardMaterial color="#aeb5bd" roughness={0.68} />
-      </mesh>
-      <mesh position={[0, 0.55, 0]} scale={[0.38, 0.22, 0.22]}>
-        <boxGeometry args={[1, 1, 1]} /><meshStandardMaterial color={CLOTH} roughness={0.85} />
-      </mesh>
-      <mesh position={[0, 1.47, 0]}><cylinderGeometry args={[0.09, 0.1, 0.18, 16]} /><meshStandardMaterial color={SKIN} /></mesh>
-      <mesh position={[0, 1.78, 0]} castShadow><sphereGeometry args={[0.235, 28, 22]} /><meshStandardMaterial color={SKIN} roughness={0.65} /></mesh>
-      <Arm side={-1} shoulderRef={leftShoulder} elbowRef={leftElbow} wristRef={leftWrist} />
-      <Arm side={1} shoulderRef={rightShoulder} elbowRef={rightElbow} wristRef={rightWrist} />
+      {/* Shorts and pelvis */}
+      <Ellipsoid position={[0,.53,0]} scale={[.34,.24,.22]} color={RED}/>
+      <mesh position={[0,.47,.005]} castShadow><boxGeometry args={[.62,.24,.39]}/><meshStandardMaterial color={RED} roughness={.78}/></mesh>
+      <mesh position={[0,.665,.006]}><boxGeometry args={[.66,.055,.42]}/><meshStandardMaterial color="#f04a5e" roughness={.7}/></mesh>
+      {/* Torso silhouette: waist, rib cage, chest, abs */}
+      <Ellipsoid position={[0,.94,0]} scale={[.245,.36,.17]}/>
+      <Ellipsoid position={[0,1.22,0]} scale={[.34,.3,.19]}/>
+      <Ellipsoid position={[-.16,1.28,.045]} scale={[.19,.15,.15]}/>
+      <Ellipsoid position={[.16,1.28,.045]} scale={[.19,.15,.15]}/>
+      <Ellipsoid position={[-.105,.94,.145]} scale={[.095,.13,.045]}/><Ellipsoid position={[.105,.94,.145]} scale={[.095,.13,.045]}/>
+      <Ellipsoid position={[-.105,.76,.14]} scale={[.09,.09,.04]}/><Ellipsoid position={[.105,.76,.14]} scale={[.09,.09,.04]}/>
+      <Ellipsoid position={[0,1.48,0]} scale={[.085,.15,.09]}/>
+      {/* Faceless head */}
+      <Ellipsoid position={[0,1.78,0]} scale={[.17,.235,.16]}/>
+      <Ellipsoid position={[0,1.61,.015]} scale={[.12,.075,.12]}/>
+      <Arm side={-1} shoulder={leftShoulder} elbow={leftElbow} wrist={leftWrist}/>
+      <Arm side={1} shoulder={rightShoulder} elbow={rightElbow} wrist={rightWrist}/>
     </group>
-    <Leg side={-1} hipRef={leftHip} kneeRef={leftKnee} />
-    <Leg side={1} hipRef={rightHip} kneeRef={rightKnee} />
-    <mesh position={[0, -1.06, 0.02]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.78, 48]} /><meshBasicMaterial color="#df5a32" transparent opacity={0.13} /></mesh>
+    <Leg side={-1} hip={leftHip} knee={leftKnee}/><Leg side={1} hip={rightHip} knee={rightKnee}/>
+    <mesh position={[0,-1.06,.02]} rotation={[-Math.PI/2,0,0]}><circleGeometry args={[.82,48]}/><meshBasicMaterial color={RED} transparent opacity={.12}/></mesh>
   </group>;
 }
-function App() {
-  const [yaw, setYaw] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [move, setMove] = useState('guard');
-  const selectMove = (value) => { setMove(value); setPlaying(value !== 'guard'); };
-  return <main className="lab3d"><header><a href="/">MI SML <span>ACADEMY</span></a><small>LABORATORIO DE MOVIMIENTO · RIG 01</small></header>
-    <section className="labintro"><p>01 / BOXEO · FUNDAMENTOS</p><h1>Personaje <em>articulado</em></h1><p>Un mismo modelo humanoide con articulaciones jerárquicas. Las animaciones son prototipos de movimiento y requieren validación técnica antes de usarse como enseñanza.</p></section>
-    <section className="viewer"><Canvas camera={{ position: [0, 1.15, 5.4], fov: 36 }} dpr={[1, 1.5]} shadows><color attach="background" args={['#0b0e12']} /><ambientLight intensity={1.35} /><directionalLight position={[3, 5, 4]} intensity={2.2} castShadow /><pointLight position={[-3, 1, 2]} intensity={0.7} color="#df5a32" /><gridHelper args={[8, 24, '#252b33', '#171c23']} position={[0, -1.08, 0]} /><Fighter yaw={yaw} playing={playing} move={move} /></Canvas><div className="viewerlabel">HUMANOIDE ARTICULADO · VISTA INTERACTIVA</div></section>
-    <nav className="labcontrols"><button onClick={() => setYaw(0)}>Frontal</button><button onClick={() => setYaw(Math.PI / 2)}>Perfil</button><button onClick={() => setYaw(Math.PI)}>Espalda</button></nav>
-    <nav className="labcontrols"><button className={move === 'guard' ? 'accent' : ''} onClick={() => selectMove('guard')}>Guardia</button><button className={move === 'jab' ? 'accent' : ''} onClick={() => selectMove('jab')}>Jab</button><button className={move === 'cross' ? 'accent' : ''} onClick={() => selectMove('cross')}>Cross</button><button className={move === 'lowkick' ? 'accent' : ''} onClick={() => selectMove('lowkick')}>Low kick</button><button onClick={() => setPlaying(v => !v)}>{playing ? 'Pausar' : 'Reproducir'}</button></nav>
-    <section className="labnote"><strong>Arquitectura del personaje</strong><p>La figura comparte una jerarquía de articulaciones: tronco, hombros, codos, muñecas, caderas y rodillas. Ahora podemos desarrollar cada técnica como una secuencia reutilizable sobre el mismo rig. Los cuatro movimientos visibles son pruebas de articulación, no una ejecución biomecánica final.</p></section>
+function App(){
+  const [yaw,setYaw]=useState(0),[move,setMove]=useState('guard'),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1);
+  const choose=(v)=>{setMove(v);setPlaying(v!=='guard')};
+  return <main className="lab3d"><header><a href="/">MI SML <span>ACADEMY</span></a><small>LABORATORIO DE MOVIMIENTO · FIGHTER 01</small></header>
+    <section className="labintro"><p>01 / COMBAT SPORTS · 3D LAB</p><h1>Movement <em>Lab</em></h1><p>Un personaje 3D reutilizable para estudiar posiciones y trayectorias. Prototipo visual: valida cada gesto técnico antes de utilizarlo como referencia didáctica.</p></section>
+    <section className="viewer"><Canvas camera={{position:[0,1.1,5.25],fov:36}} dpr={[1,1.5]} shadows><color attach="background" args={['#08090c']}/><ambientLight intensity={1.45}/><directionalLight position={[3,5,4]} intensity={2.25} castShadow/><directionalLight position={[-3,2,-2]} intensity={.75} color="#aab7ca"/><pointLight position={[-2,1,2]} intensity={.55} color={RED}/><gridHelper args={[8,24,'#252a32','#15191f']} position={[0,-1.08,0]}/><Fighter yaw={yaw} move={move} playing={playing} speed={speed}/></Canvas><div className="viewerlabel">FACeless FIGHTER · INTERACTIVE 3D VIEW</div></section>
+    <nav className="labcontrols"><button onClick={()=>setYaw(0)}>Frontal</button><button onClick={()=>setYaw(Math.PI/2)}>Perfil</button><button onClick={()=>setYaw(Math.PI)}>Espalda</button><button onClick={()=>setYaw(Math.PI*1.5)}>3/4</button></nav>
+    <nav className="labcontrols movecontrols">{[['guard','Guardia'],['jab','Jab'],['cross','Cross'],['hook','Hook'],['slip','Esquiva'],['lowkick','Low kick']].map(([id,label])=><button key={id} className={move===id?'accent':''} onClick={()=>choose(id)}>{label}</button>)}<button onClick={()=>setPlaying(v=>!v)}>{playing?'Pausar':'Reproducir'}</button></nav>
+    <section className="speedcontrol"><label htmlFor="speed">Velocidad <strong>{speed.toFixed(1)}×</strong></label><input id="speed" type="range" min="0.25" max="1.5" step="0.05" value={speed} onChange={e=>setSpeed(Number(e.target.value))}/></section>
+    <section className="labnote"><strong>Personaje base · Fighter 01</strong><p>Modelo estilizado sin rostro, anatomía simplificada, guantes y pantalón rojos. Los movimientos actuales son poses articuladas de demostración; no representan todavía una ejecución biomecánica validada ni sustituyen un rig profesional con deformación de piel.</p></section>
     <footer>MI SML · ACADEMY <span>PROTOTIPO EN DESARROLLO</span></footer></main>;
 }
-
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(<App/>);
