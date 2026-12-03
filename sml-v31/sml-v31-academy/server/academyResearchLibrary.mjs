@@ -56,9 +56,9 @@ const STUDIES = [
   ,{
     id: 'boxing-punch-performance-review-2026',
     title: 'Punching performance, physiological responses and lower-limb neuromuscular characteristics in boxing: A systematic review',
-    authors: 'Systematic review', year: 2026, journal: 'Journal of Human Sport and Exercise',
+    authors: 'Penna G, Jelaska I, Altavilla G', year: 2026, journal: 'Journal of Human Sport and Exercise', doi: '10.55860/9304ke09',
     url: 'https://www.jhse.es/index.php/jhse/article/view/components-boxing-performance',
-    tags: ['boxeo','golpeo','punch','biomecanica','rendimiento','fisiologia','pierna','neuromuscular','fuerza'],
+    tags: ['boxeo','golpeo','punch','punching','jab','cross','directo','puños','biomecanica','rendimiento','fisiologia','pierna','neuromuscular','fuerza'],
     finding: 'La revisión sintetiza 46 estudios sobre rendimiento de golpeo, respuestas fisiológicas y características neuromusculares del tren inferior. El golpeo es el ámbito más estudiado; las respuestas fisiológicas incluyen frecuencia cardiaca, consumo de oxígeno, lactato y esfuerzo percibido.',
     limits: 'Los autores describen alta heterogeneidad metodológica y evidencia fragmentada; el tren inferior está menos estudiado. No permite convertir una variable aislada en una receta universal de técnica o preparación.'
   },
@@ -89,7 +89,9 @@ export function retrieveResearchEvidence(query, limit = 3) {
   const terms = [...new Set(q.split(/[^a-z0-9]+/).filter(w => w.length > 2))];
   const ranked = STUDIES.map(study => {
     const haystack = normalizeResearch([study.title, ...study.tags, study.finding].join(' '));
-    const score = terms.reduce((n, term) => n + (haystack.includes(term) ? 1 : 0), 0);
+    const title = normalizeResearch(study.title);
+    const tags = normalizeResearch(study.tags.join(' '));
+    const score = terms.reduce((n, term) => n + (title.includes(term) ? 4 : tags.includes(term) ? 2 : haystack.includes(term) ? 1 : 0), 0);
     return { study, score };
   }).filter(x => x.score > 0).sort((a,b) => b.score-a.score).slice(0, Math.max(1, Math.min(4, limit)));
   if (!ranked.length) return '';
