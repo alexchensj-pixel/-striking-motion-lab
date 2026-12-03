@@ -9,6 +9,27 @@ const initialProfile = (client = {}) => ({
   equipment: 'Saco, comba y espacio para sombra', constraints: 'Ninguna indicada',
 });
 const starters = ['¿Qué entreno hoy?','Créame un plan semanal para mejorar','Enséñame a combinar y salir de la distancia','Quiero mejorar mi defensa y mis contraataques'];
+const VISUAL_TECHNIQUES = [
+  { id:'lowkick', label:'Low kick', pattern:/low\s?kick|patada baja/i },
+  { id:'jab', label:'Jab', pattern:/\bjab\b|puño adelantado/i },
+  { id:'cross', label:'Cross', pattern:/\bcross\b|directo trasero/i },
+  { id:'hook', label:'Crochet / Hook', pattern:/crochet|\bhook\b/i },
+  { id:'slip', label:'Esquiva', pattern:/esquiva|\bslip\b|desplazamiento defensivo/i },
+  { id:'guard', label:'Guardia', pattern:/guardia|posición de guardia/i },
+];
+function CoachVisualDemo({ text }) {
+  const available = VISUAL_TECHNIQUES.filter(item => item.pattern.test(String(text || ''))).slice(0, 4);
+  const [selected, setSelected] = useState(available[0]?.id || 'guard');
+  if (!available.length) return null;
+  const current = available.find(item => item.id === selected) || available[0];
+  return <section className="msml-ai-visual-demo" aria-label="Demostración visual interactiva">
+    <div className="msml-ai-visual-head"><div><span>DEMOSTRACIÓN VISUAL</span><strong>{current.label}</strong></div><span>LAB 3D INTERACTIVO</span></div>
+    {available.length > 1 && <div className="msml-ai-visual-tabs">{available.map(item => <button type="button" key={item.id} className={item.id===current.id?'is-active':''} onClick={()=>setSelected(item.id)}>{item.label}</button>)}</div>}
+    <iframe title={`Demostración 3D: ${current.label}`} src={`/guardia-3d.html?embed=1&move=${current.id}`} loading="lazy" allow="fullscreen" />
+    <p>Modelo 3D interactivo de apoyo. Es un prototipo de movimiento; la ejecución técnica debe validarse con el entrenador.</p>
+  </section>;
+}
+
 export default function LearnerExperience({ client = {} }) {
   const [profile,setProfile] = useState(initialProfile(client));
   const [messages,setMessages] = useState([]);
@@ -48,7 +69,7 @@ export default function LearnerExperience({ client = {} }) {
       <div className="msml-ai-messages">
         {status==='loading' && <p className="msml-learn__state">Recuperando tu entrenador…</p>}
         {!messages.length && status==='ready' && <div className="msml-ai-welcome"><span className="msml-learn__ai-mark">AI</span><h3>Vamos a entrenar.</h3><p>Puedo prepararte una sesión completa, diseñar un ciclo de mejora, enseñarte combinaciones y explicarte cómo trabajar cada detalle.</p><div className="msml-ai-starters">{starters.map(item=><button type="button" key={item} onClick={()=>send(item)} disabled={busy}>{item}</button>)}</div></div>}
-        {messages.map((m,i)=><article className={`msml-ai-message ${m.role==='user'?'is-user':'is-coach'}`} key={`${m.at||i}-${i}`}><span>{m.role==='user'?'TÚ':'ENTRENADOR IA'}</span><div>{m.text}</div></article>)}
+        {messages.map((m,i)=><article className={`msml-ai-message ${m.role==='user'?'is-user':'is-coach'}`} key={`${m.at||i}-${i}`}><span>{m.role==='user'?'TÚ':'ENTRENADOR IA'}</span><div>{m.text}</div>{m.role!=='user' && <CoachVisualDemo text={m.text}/>}</article>)}
         {busy && <div className="msml-ai-message is-coach"><span>ENTRENADOR IA</span><div className="msml-ai-thinking">Preparando tu entrenamiento…</div></div>}
         <div ref={endRef}/>
       </div>

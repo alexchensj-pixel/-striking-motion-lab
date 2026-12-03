@@ -140,3 +140,13 @@
 .msml-ai-composer button:disabled,.msml-ai-starters button:disabled{opacity:.45;cursor:not-allowed}
 .msml-ai-disclaimer{margin:0;padding:0 16px 14px;color:rgba(255,255,255,.43);font-size:10px;line-height:1.5}
 @media(max-width:600px){.msml-ai-profile-grid,.msml-ai-starters{grid-template-columns:1fr}.msml-ai-wide{grid-column:auto}.msml-ai-messages{padding:14px;min-height:280px}.msml-ai-message{max-width:96%}.msml-ai-composer{padding:10px}.msml-ai-composer button{padding:12px}}
+
+
+/* Inline 3D technique demonstrations inside the AI coach conversation. */
+.msml-ai-visual-demo{display:grid;gap:10px;margin-top:12px;padding:12px;border:1px solid rgba(224,90,43,.32);border-radius:13px;background:linear-gradient(145deg,rgba(224,90,43,.08),rgba(8,9,12,.94) 45%),#090a0d;min-width:0}
+.msml-ai-visual-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.msml-ai-visual-head>div{display:grid;gap:4px}.msml-ai-visual-head span{font-size:9px;font-weight:800;letter-spacing:.13em;color:#e87952}.msml-ai-visual-head strong{font-size:14px;color:#fff}.msml-ai-visual-head>span:last-child{color:#8f969f;font-size:8px;letter-spacing:.1em}
+.msml-ai-visual-tabs{display:flex;gap:6px;flex-wrap:wrap}.msml-ai-visual-tabs button{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 10px;background:#15171b;color:#c8cbd0;font:inherit;font-size:10px;cursor:pointer}.msml-ai-visual-tabs button.is-active{border-color:#e05a2b;background:rgba(224,90,43,.16);color:#fff}
+.msml-ai-visual-demo iframe{display:block;width:100%;height:430px;border:1px solid #252a32;border-radius:10px;background:#08090c}
+.msml-ai-visual-demo>p{margin:0;color:rgba(255,255,255,.48);font-size:10px;line-height:1.5}
+@media(max-width:600px){.msml-ai-visual-demo{padding:9px}.msml-ai-visual-demo iframe{height:365px}.msml-ai-visual-head>span:last-child{font-size:7px}}

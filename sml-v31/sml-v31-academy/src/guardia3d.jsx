@@ -145,9 +145,13 @@ const ACADEMY_LESSONS=[
 ];
 
 function App(){
-  const [yaw,setYaw]=useState(0),[move,setMove]=useState('guard'),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1),[phaseProgress,setPhaseProgress]=useState(0);
+  const params=new URLSearchParams(window.location.search);
+  const embedMode=params.get('embed')==='1';
+  const requestedMove=params.get('move');
+  const allowedMoves=['guard','jab','cross','hook','slip','lowkick'];
+  const [yaw,setYaw]=useState(0),[move,setMove]=useState(allowedMoves.includes(requestedMove)?requestedMove:'guard'),[playing,setPlaying]=useState(Boolean(allowedMoves.includes(requestedMove)&&requestedMove!=='guard')),[speed,setSpeed]=useState(1),[phaseProgress,setPhaseProgress]=useState(0);
   const choose=(v)=>{setMove(v);setPhaseProgress(0);setPlaying(v!=='guard')};
-  return <main className="lab3d"><header><a href="/">MI SML <span>ACADEMY</span></a><small>LABORATORIO DE MOVIMIENTO · FIGHTER 01</small></header>
+  return <main className={`lab3d${embedMode?' is-embed':''}`}><header><a href="/">MI SML <span>ACADEMY</span></a><small>LABORATORIO DE MOVIMIENTO · FIGHTER 01</small></header>
     <section className="labintro"><p>01 / COMBAT SPORTS · 3D LAB</p><h1>Movement <em>Lab</em></h1><p>Un personaje 3D reutilizable para estudiar posiciones y trayectorias. Prototipo visual: valida cada gesto técnico antes de utilizarlo como referencia didáctica.</p></section>
     <section className="viewer"><Canvas camera={{position:[0,1.1,5.25],fov:36}} dpr={[1,1.5]} shadows><color attach="background" args={['#08090c']}/><ambientLight intensity={1.45}/><directionalLight position={[3,5,4]} intensity={2.25} castShadow/><directionalLight position={[-3,2,-2]} intensity={.75} color="#aab7ca"/><pointLight position={[-2,1,2]} intensity={.55} color={RED}/><gridHelper args={[8,24,'#252a32','#15191f']} position={[0,-1.08,0]}/><Fighter yaw={yaw} move={move} playing={playing} speed={speed} phaseProgress={phaseProgress}/></Canvas><div className="viewerlabel">FACeless FIGHTER · INTERACTIVE 3D VIEW</div></section>
     <nav className="labcontrols"><button onClick={()=>setYaw(0)}>Frontal</button><button onClick={()=>setYaw(Math.PI/2)}>Perfil</button><button onClick={()=>setYaw(Math.PI)}>Espalda</button><button onClick={()=>setYaw(Math.PI*1.5)}>3/4</button></nav>
