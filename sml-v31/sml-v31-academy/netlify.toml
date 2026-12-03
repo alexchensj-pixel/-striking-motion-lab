@@ -24,6 +24,21 @@
   status = 200
 
 [[redirects]]
+  from = "/api/academy/library"
+  to = "/.netlify/functions/academy-library"
+  status = 200
+
+[[redirects]]
+  from = "/api/academy/assessment"
+  to = "/.netlify/functions/academy-assessment"
+  status = 200
+
+[[redirects]]
+  from = "/api/mi-sml/session"
+  to = "/.netlify/functions/mi-sml-session"
+  status = 200
+
+[[redirects]]
   from = "/api/mi-sml/me"
   to = "/.netlify/functions/mi-sml-me"
   status = 200
