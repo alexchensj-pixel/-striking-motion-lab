@@ -53,6 +53,34 @@ const STUDIES = [
     finding: 'Revisión de nueve estudios prospectivos; describe patrones de zonas lesionadas por disciplina y destaca problemas de heterogeneidad en la recogida de datos.',
     limits: 'Los datos no permiten comparar directamente incidencia o gravedad entre todos los deportes; no es una guía clínica ni sustituye evaluación individual.'
   }
+  ,{
+    id: 'boxing-punch-performance-review-2026',
+    title: 'Punching performance, physiological responses and lower-limb neuromuscular characteristics in boxing: A systematic review',
+    authors: 'Systematic review', year: 2026, journal: 'Journal of Human Sport and Exercise',
+    url: 'https://www.jhse.es/index.php/jhse/article/view/components-boxing-performance',
+    tags: ['boxeo','golpeo','punch','biomecanica','rendimiento','fisiologia','pierna','neuromuscular','fuerza'],
+    finding: 'La revisión sintetiza 46 estudios sobre rendimiento de golpeo, respuestas fisiológicas y características neuromusculares del tren inferior. El golpeo es el ámbito más estudiado; las respuestas fisiológicas incluyen frecuencia cardiaca, consumo de oxígeno, lactato y esfuerzo percibido.',
+    limits: 'Los autores describen alta heterogeneidad metodológica y evidencia fragmentada; el tren inferior está menos estudiado. No permite convertir una variable aislada en una receta universal de técnica o preparación.'
+  },
+  {
+    id: 'amateur-boxing-injury-meta-2022',
+    title: 'Epidemiology of injuries in amateur boxing: A systematic review and meta-analysis',
+    authors: 'Systematic review and meta-analysis', year: 2022,
+    url: 'https://pubmed.ncbi.nlm.nih.gov/36195527/',
+    tags: ['boxeo','lesiones','amateur','prevencion','epidemiologia','carga','entrenamiento','competicion'],
+    finding: 'Incluyó 17 estudios. Estimó tasas agrupadas de lesión diferenciando exposición en competición y horas de entrenamiento; cabeza/cuello fueron regiones frecuentes en competición y miembro superior en entrenamiento.',
+    limits: 'Las estimaciones dependen de definiciones, muestras y medidas de exposición de los estudios incluidos. No predicen el riesgo individual ni identifican por sí solas la causa de una lesión.'
+  },
+  {
+    id: 'boxing-injury-meta-2023',
+    title: 'Incidence Rates and Pathology Types of Boxing-Specific Injuries: A Systematic Review and Meta-analysis of Epidemiology Studies in the 21st Century',
+    authors: 'Systematic review and meta-analysis', year: 2023,
+    url: 'https://pubmed.ncbi.nlm.nih.gov/37025124/',
+    doi: '10.1177/23259671221127669',
+    tags: ['boxeo','lesiones','conmocion','traumatismo','prevencion','epidemiologia','profesional','amateur'],
+    finding: 'Revisión de 14 estudios. La contusión de tejidos blandos fue la categoría más frecuente en el conjunto analizado; la revisión observó diferencias entre boxeo profesional y amateur y reclamó mejores medidas de exposición.',
+    limits: 'La mayoría de estudios tenían calidad moderada y los resultados dependen del contexto y definición de lesión. Las frecuencias agrupadas no son probabilidades personales ni sustituyen protocolos médicos.'
+  }
 ];
 
 const normalizeResearch = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
