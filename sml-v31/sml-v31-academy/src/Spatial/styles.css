@@ -1763,3 +1763,69 @@ article.format-service-card::before,article.format-service-card::after{display:n
 /* HERO COPY HIERARCHY — approved 4–8 week proposition */
 .spatial-chapter--entry .hero-subtitle{position:relative;z-index:2;margin:8px 0 4px;color:#f1f2f4;font-size:clamp(16px,1.55vw,21px);font-weight:650;line-height:1.25;letter-spacing:-.015em}
 @media(max-width:760px){.spatial-chapter--entry .hero-subtitle{font-size:17px;margin:6px 0 2px}}
+
+
+/* ART DIRECTION PASS — premium editorial typography; no content or layout changes. */
+.spatial-chapter--entry .hero-spatial-copy h1,
+.spatial-chapter--entry .hero h1 {
+  font-family: 'Inter Tight', 'DM Sans', sans-serif !important;
+  font-size: clamp(44px, 8.2vw, 76px) !important;
+  font-weight: 700 !important;
+  line-height: 1.015 !important;
+  letter-spacing: -0.052em !important;
+  text-transform: none !important;
+  text-wrap: initial !important;
+  max-width: 13.5ch !important;
+  text-shadow: 0 3px 22px rgba(0,0,0,.42) !important;
+  font-stretch: normal;
+}
+.spatial-chapter--entry .hero-subtitle {
+  font-family: 'Inter Tight', 'DM Sans', sans-serif !important;
+  font-size: clamp(17px, 1.8vw, 22px) !important;
+  font-weight: 600 !important;
+  line-height: 1.32 !important;
+  letter-spacing: -0.025em !important;
+  margin-top: 13px !important;
+}
+.spatial-chapter--entry .hero-context {
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: clamp(14px, 1.22vw, 16px) !important;
+  line-height: 1.68 !important;
+  letter-spacing: -0.008em !important;
+  color: rgba(235,238,241,.86) !important;
+  max-width: 48ch !important;
+}
+.spatial-chapter--entry .hero-start-note {
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.62 !important;
+  letter-spacing: 0 !important;
+}
+.spatial-chapter--entry .hero-overline {
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: .14em !important;
+}
+@media (max-width: 760px) {
+  .spatial-chapter--entry .hero-spatial-copy h1,
+  .spatial-chapter--entry .hero h1 {
+    font-size: clamp(39px, 10.4vw, 47px) !important;
+    line-height: 1.045 !important;
+    letter-spacing: -0.048em !important;
+    max-width: 14ch !important;
+  }
+  .spatial-chapter--entry .hero-subtitle {
+    font-size: 18px !important;
+    margin-top: 12px !important;
+  }
+  .spatial-chapter--entry .hero-context {
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+    max-width: 39ch !important;
+  }
+  .spatial-chapter--entry .hero-start-note {
+    font-size: 12px !important;
+    line-height: 1.58 !important;
+  }
+}
