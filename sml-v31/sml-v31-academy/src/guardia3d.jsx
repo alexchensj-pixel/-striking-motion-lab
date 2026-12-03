@@ -64,8 +64,20 @@ function Fighter({ yaw, move, playing, speed }) {
     const t=state.clock.elapsedTime*speed;
     root.current.position.y=-1.05+(playing?Math.sin(t*5)*.018:0);
     let ls=[-.55,0,.1],rs=[-.55,0,-.1],le=[-1.05,0,0],re=[-1.05,0,0],lw=[0,0,0],rw=[0,0,0],lh=[0,0,0],rh=[0,0,0],lk=[0,0,0],rk=[0,0,0],twist=0,lean=0;
-    if(playing&&move==='jab'){ls[1]=-.18;le[0]=-.18;lw[0]=-.08;twist=-.08;}
-    if(playing&&move==='cross'){rs[1]=.24;re[0]=-.18;rw[0]=-.08;twist=.24;}
+    if(playing&&(move==='jab'||move==='cross')){
+      const cycle=(t%1.35)/1.35;
+      const phase=cycle<.18?0:cycle<.48?1:cycle<.58?2:3;
+      const keys=move==='jab'?
+        [{arm:-.55,elbow:-1.05,twist:0,lean:0},{arm:-.16,elbow:-.12,twist:-.12,lean:.015},{arm:-.12,elbow:-.08,twist:-.14,lean:.01},{arm:-.55,elbow:-1.05,twist:0,lean:0}]:
+        [{arm:-.55,elbow:-1.05,twist:0,lean:0},{arm:.20,elbow:-.12,twist:.34,lean:-.015},{arm:.24,elbow:-.08,twist:.4,lean:-.01},{arm:-.55,elbow:-1.05,twist:0,lean:0}];
+      const bounds=[0,.18,.48,.58,1];
+      const segment=Math.min(3,phase);
+      const a=keys[segment],b=keys[Math.min(3,segment+1)];
+      const u=THREE.MathUtils.smoothstep((cycle-bounds[segment])/(bounds[segment+1]-bounds[segment]),0,1);
+      const v=(x,y)=>THREE.MathUtils.lerp(x,y,u);
+      if(move==='jab'){ls[0]=v(a.arm,b.arm);le[0]=v(a.elbow,b.elbow);lw[0]=v(-.02,-.1);twist=v(a.twist,b.twist);lean=v(a.lean,b.lean);}
+      else {rs[0]=v(a.arm,b.arm);re[0]=v(a.elbow,b.elbow);rw[0]=v(-.02,-.1);twist=v(a.twist,b.twist);lean=v(a.lean,b.lean);}
+    }
     if(playing&&move==='hook'){ls[1]=-.5;le[0]=-.82;twist=-.22;}
     if(playing&&move==='slip'){twist=-.22;lean=-.12;ls[0]=-.72;rs[0]=-.72;}
     if(playing&&move==='lowkick'){rh[0]=-.72;rk[0]=1.05;twist=-.15;lean=-.06;}
@@ -107,6 +119,7 @@ function App(){
     <section className="viewer"><Canvas camera={{position:[0,1.1,5.25],fov:36}} dpr={[1,1.5]} shadows><color attach="background" args={['#08090c']}/><ambientLight intensity={1.45}/><directionalLight position={[3,5,4]} intensity={2.25} castShadow/><directionalLight position={[-3,2,-2]} intensity={.75} color="#aab7ca"/><pointLight position={[-2,1,2]} intensity={.55} color={RED}/><gridHelper args={[8,24,'#252a32','#15191f']} position={[0,-1.08,0]}/><Fighter yaw={yaw} move={move} playing={playing} speed={speed}/></Canvas><div className="viewerlabel">FACeless FIGHTER · INTERACTIVE 3D VIEW</div></section>
     <nav className="labcontrols"><button onClick={()=>setYaw(0)}>Frontal</button><button onClick={()=>setYaw(Math.PI/2)}>Perfil</button><button onClick={()=>setYaw(Math.PI)}>Espalda</button><button onClick={()=>setYaw(Math.PI*1.5)}>3/4</button></nav>
     <nav className="labcontrols movecontrols">{[['guard','Guardia'],['jab','Jab'],['cross','Cross'],['hook','Hook'],['slip','Esquiva'],['lowkick','Low kick']].map(([id,label])=><button key={id} className={move===id?'accent':''} onClick={()=>choose(id)}>{label}</button>)}<button onClick={()=>setPlaying(v=>!v)}>{playing?'Pausar':'Reproducir'}</button></nav>
+    {(move==='jab'||move==='cross')&&<section className="phaseguide"><strong>SECUENCIA DEL GOLPE</strong><div className="phasegrid"><span>01 · Preparación</span><span>02 · Aceleración</span><span>03 · Impacto</span><span>04 · Recuperación</span></div><p>Reproducción cíclica para estudiar las cuatro fases. Ajusta la velocidad o pausa para observar cada transición.</p></section>}
     <section className="speedcontrol"><label htmlFor="speed">Velocidad <strong>{speed.toFixed(1)}×</strong></label><input id="speed" type="range" min="0.25" max="1.5" step="0.05" value={speed} onChange={e=>setSpeed(Number(e.target.value))}/></section>
     <section className="labnote"><strong>Personaje base · Fighter 01</strong><p>Modelo estilizado sin rostro, anatomía simplificada, guantes y pantalón rojos. Los movimientos actuales son poses articuladas de demostración; no representan todavía una ejecución biomecánica validada ni sustituyen un rig profesional con deformación de piel.</p></section>
     <footer>MI SML · ACADEMY <span>PROTOTIPO EN DESARROLLO</span></footer></main>;
