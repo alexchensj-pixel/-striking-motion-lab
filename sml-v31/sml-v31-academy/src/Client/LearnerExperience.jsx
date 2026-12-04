@@ -6,7 +6,7 @@ const initialProfile = (client = {}) => ({
   discipline: ['Muay Thai','Boxeo','K1'].includes(client.disciplina) ? client.disciplina : 'Muay Thai',
   level: ['Principiante','Intermedio','Avanzado'].includes(client.nivel) ? client.nivel : 'Principiante',
   goal: 'Mejorar técnica, táctica y condición física', frequency: '2', sessionMinutes: '60',
-  equipment: 'Saco, comba y espacio para sombra', constraints: 'Ninguna indicada',
+  equipment: 'Espacio para sombra (sin material)', constraints: 'Ninguna indicada', readiness: 'Normal', painToday: 'No'
 });
 const starters = ['¿Qué entreno hoy?','Créame un plan semanal para mejorar','Enséñame a combinar y salir de la distancia','Quiero mejorar mi defensa y mis contraataques'];
 const VISUAL_TECHNIQUES = [
@@ -41,6 +41,8 @@ function renderInlineMarkdown(value, keyPrefix = 'in') {
 }
 
 function CoachMessageContent({ text }) {
+  const [completed, setCompleted] = useState([]);
+  const [expanded, setExpanded] = useState([]);
   const normalized = String(text || '').split(String.fromCharCode(13)).join('');
   const lines = normalized.split(String.fromCharCode(10));
   const blocks = [];
@@ -50,10 +52,17 @@ function CoachMessageContent({ text }) {
   const appendBlock = (node) => { if (exerciseCard) exerciseCard.children.push(node); else blocks.push(node); };
   const flushExerciseCard = () => {
     if (!exerciseCard) return;
-    blocks.push(h('section', { key: `exercise-${blocks.length}`, className: 'msml-ai-exercise-card' }, [
-      h('div', { key: 'eyebrow', className: 'msml-ai-exercise-kicker' }, 'EJERCICIO'),
-      h('h3', { key: 'title' }, renderInlineMarkdown(exerciseCard.title, `exercise-title-${blocks.length}`)),
-      h('div', { key: 'body', className: 'msml-ai-exercise-body' }, exerciseCard.children),
+    const id = `exercise-${blocks.length}`;
+    const isDone = completed.includes(id);
+    const isOpen = expanded.includes(id);
+    blocks.push(h('section', { key: id, className: `msml-ai-exercise-card${isDone ? ' is-complete' : ''}` }, [
+      h('div', { key: 'head', className: 'msml-ai-exercise-card-head' }, [
+        h('div', { key: 'title-wrap' }, [h('div', { key: 'eyebrow', className: 'msml-ai-exercise-kicker' }, 'EJERCICIO'), h('h3', { key: 'title' }, renderInlineMarkdown(exerciseCard.title, `exercise-title-${blocks.length}`))]),
+        h('span', { key: 'state', className: 'msml-ai-exercise-state' }, isDone ? 'COMPLETADO' : 'PENDIENTE'),
+      ]),
+      h('button', { key: 'details', type: 'button', className: 'msml-ai-exercise-details', 'aria-expanded': isOpen, onClick: () => setExpanded(old => isOpen ? old.filter(x => x !== id) : [...old, id]) }, isOpen ? 'Ocultar instrucciones −' : 'Ver instrucciones +'),
+      isOpen && h('div', { key: 'body', className: 'msml-ai-exercise-body' }, exerciseCard.children),
+      h('button', { key: 'done', type: 'button', className: 'msml-ai-exercise-done', onClick: () => setCompleted(old => isDone ? old.filter(x => x !== id) : [...old, id]) }, isDone ? '✓ Hecho · Desmarcar' : 'Marcar como completado'),
     ]));
     exerciseCard = null;
   };
@@ -102,7 +111,14 @@ function CoachMessageContent({ text }) {
     paragraph.push(raw);
   });
   flushParagraph(); flushList(); flushExerciseCard();
-  return h('div', { className: 'msml-ai-richtext' }, blocks);
+  const total = blocks.filter(node => node?.props?.className?.includes('msml-ai-exercise-card')).length;
+  return h('div', { className: 'msml-ai-richtext' }, [
+    total > 0 && h('div', { key: 'progress', className: 'msml-ai-session-progress' }, [
+      h('div', { key: 'copy' }, [h('strong', { key: 'label' }, 'Tu sesión'), h('span', { key: 'count' }, `${completed.length} de ${total} ejercicios completados`)]),
+      h('div', { key: 'track', className: 'msml-ai-session-track' }, h('span', { style: { width: `${Math.min(100, completed.length / total * 100)}%` } })),
+    ]),
+    ...blocks,
+  ]);
 }
 
 function CoachVisualDemo({ text }) {
@@ -148,6 +164,8 @@ export default function LearnerExperience({ client = {} }) {
         <label>Duración<select value={profile.sessionMinutes} onChange={e=>update('sessionMinutes',e.target.value)}>{[30,45,60,75,90].map(n=><option key={n} value={String(n)}>{n} min</option>)}</select></label>
         <label className="msml-ai-wide">Objetivo<input value={profile.goal} onChange={e=>update('goal',e.target.value)} maxLength={180}/></label>
         <label className="msml-ai-wide">Material disponible<input value={profile.equipment} onChange={e=>update('equipment',e.target.value)} maxLength={180}/></label>
+        <label>Estado de hoy<select value={profile.readiness || 'Normal'} onChange={e=>update('readiness',e.target.value)}><option>Con energía</option><option>Normal</option><option>Cansado</option><option>Con poca energía</option></select></label>
+        <label>¿Tienes dolor o molestias hoy?<select value={profile.painToday || 'No'} onChange={e=>update('painToday',e.target.value)}><option>No</option><option>Sí</option><option>No estoy seguro</option></select></label>
         <label className="msml-ai-wide">Limitaciones o molestias que quieras indicar<input value={profile.constraints} onChange={e=>update('constraints',e.target.value)} maxLength={300}/></label>
         <p className="msml-ai-profile-note">No necesitas rellenar informes ni subir vídeos. Con este perfil el entrenador ya puede crear tus sesiones.</p>
       </div>}
