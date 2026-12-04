@@ -56,16 +56,19 @@ const devMiSml = () => {
   };
 };
 
-// Fuente única del rating: site.rating en src/Data/Content.js. Se inyecta en el JSON-LD de index.html
-// (aggregateRating). Se lee el texto del archivo (Content.js importa imágenes y no se puede cargar en Node).
+// La valoración solo se añade al JSON-LD cuando existe un dato verificado en site.rating.
+// Se lee el texto del archivo porque Content.js importa imágenes y no se puede cargar directamente en Node.
 const ratingJsonLd = () => ({
   name: 'sml-rating-jsonld',
   transformIndexHtml: {
     order: 'pre',
     handler(html) {
       const src = readFileSync(new URL('./src/Data/Content.js', import.meta.url), 'utf8');
-      const m = src.match(/rating:\s*\{\s*valor:\s*'([^']+)'\s*,\s*resenas:\s*(\d+)/);
-      if (!m) throw new Error('sml-rating-jsonld: no se pudo leer site.rating (valor/resenas) en src/Data/Content.js');
+      const m = src.match(/rating:\\s*\\{\\s*valor:\\s*'([^']+)'\\s*,\\s*resenas:\\s*(\\d+)/);
+      if (!m) {
+        // Sin una valoración verificada, no publicar aggregateRating ni bloquear el build.
+        return html.replace(/,\\s*"aggregateRating"\\s*:\\s*\\{[^{}]*\\}/, '');
+      }
       return html.replace(/__SML_RATING_VALUE__/g, m[1]).replace(/__SML_RATING_COUNT__/g, m[2]);
     },
   },
