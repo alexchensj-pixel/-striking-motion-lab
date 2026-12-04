@@ -68,7 +68,7 @@ function Estacion({ item }) {
         {rol}
         <h2 className="pf__h">{item.label}</h2>
         <p className="pf__rating"><span>{fuente}</span>{valor}</p>
-        <blockquote className="pf__main"><p>{principal}</p></blockquote>
+        <blockquote className="pf__main"><p>{principal.texto}</p><cite>{principal.autor}</cite></blockquote>
         {resto.length > 0 && (
           <button type="button" className="pf__more" aria-expanded={mas} onClick={() => setMas((v) => !v)}>
             {mas ? 'Cerrar' : `+${resto.length}`} <i aria-hidden="true">{mas ? '−' : '+'}</i>
@@ -76,7 +76,7 @@ function Estacion({ item }) {
         )}
         {mas && (
           <ul className="pf__resenas">
-            {resto.map((t) => <li key={t}>{t}</li>)}
+            {resto.map((review) => <li key={review.autor}><strong>{review.autor}</strong><p>{review.texto}</p></li>)}
           </ul>
         )}
         {item.enlace && <a className="link pf__link" href={item.enlace.href} target="_blank" rel="noopener noreferrer">{item.enlace.label}</a>}
