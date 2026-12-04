@@ -15,7 +15,6 @@ export const site = {
   // Calendly (reserva directa de la Sesión Privada). Parámetros de color = los de la web anterior.
   calendlyBase: 'https://calendly.com/alexchensj',
   calendly: 'https://calendly.com/alexchensj?hide_gdpr_banner=1&background_color=0a0a0a&text_color=f2efe8&primary_color=9a1f2d',
-  rating: { valor: '5.0', resenas: 18, fuente: 'Google' },
   logro: '3.º — Copa de España 2025 · FEKM / WAKO',
 };
 
@@ -25,8 +24,6 @@ export const waLink = (msg) => `https://wa.me/${site.whatsapp}${msg ? `?text=${e
 // Frases ya aprobadas que estaban repetidas en Chen y en la FAQ. Se definen una sola vez para poder usarlas
 // en el momento en que el cliente necesita entenderlas (Scene 03, Scene 04, FAQ) sin reescribirlas.
 export const evaluacionInicialTexto = 'Empiezas con la Evaluación inicial: sesión presencial y privada (30€). Sirve para analizar tu punto de partida y construir tu plan a medida. Si después contratas un plan mensual, ese importe se descuenta del primer mes.';
-// Reseñas: solo el dato documentado (nota media y nº de reseñas en Google). Sin adjetivos ni testimonios.
-export const ratingTexto = `${site.rating.valor.replace('.', ',')} ★ · ${site.rating.resenas} reseñas ${site.rating.fuente}`;
 export const materialTexto = 'El material necesario para las sesiones lo aporta Striking Motion Lab: no necesitas comprar nada para empezar.';
 
 // --- 01 Entrada ---
@@ -302,9 +299,15 @@ export const evaluacionInicial = {
 // Método, formatos, planes, material y evaluación viven en las escenas 03/04 y NO se repiten aquí.
 // Las fotos históricas solo apoyan la trayectoria; nada de galería ni de vídeos repetidos de Descubrir.
 export const resenasGoogle = [
-  'Alex es un coach excelente, que se adapta a tus necesidades y saca lo mejor de ti en cada sesión.',
-  'Excelente profesor. Muy enfocado en la técnica.',
-  'Un entrenador con muchas ganas y muy pendiente con el alumno, sacar el mejor de cada uno.',
+  { autor: 'Juan Vara', texto: 'El mejor entrenador que he tenido. Se adapta a todos los niveles. Te anima y corrige con mucha paciencia. Siempre tiene ejercicios preparados por secciones. Te graba las clases y luego te las manda recordando lo que se puede mejorar y cómo entrenarlo sólo en casa. Llevo unos meses con él y he mejorado muchísimo física, técnica y mentalmente. Espero seguir teniéndolo como entrenador muchos años más.' },
+  { autor: 'Cris', texto: 'Encontrar a Chen fue todo un acierto! El gimnasio nunca fue para mí y por eso decidí empezar a entrenar Muay Thai. Tener a Chen como entrenador hace que todo sea mucho más fácil.\n\nGracias a él no solo estoy mejorando mi condición física, sino que también estoy disfrutando muchísimo de todo el proceso de aprendizaje. Es muuuy paciente, explica las técnicas de forma clara y siempre se adapta a mis necesidades y a mi ritmo. Lo súper recomiendo!' },
+  { autor: 'María Fernández García', texto: 'Nunca había entrenado artes marciales, y he dado con él dos clases y es una pasada todo lo que he aprendido en solo dos días, me encanta esa hora de entrenamiento con él, es genial, súper recomendado, si tienes dudas, no lo pienses y apúntate, te encantará ❤️❤️❤️' },
+  { autor: 'Guillermo', texto: 'Alex es enormemente comprometido y formal. En clase se adapta a tus necesidades y pone todas las facilidades para que puedas aprender, además es muy didáctico. Es un gran profesional y una estupenda persona, de esas que no es fácil encontrar.' },
+  { autor: 'Álvaro O.C.', texto: 'Clases de altísimo nivel. Gran capacidad para adaptar el ritmo a cada alumno, sea cual sea su base. El enfoque en los ejercicios complementarios es un plus que no encuentras en cualquier sitio. ¡De 10!' },
+  { autor: 'Matias Mc', texto: '¡El mejor sitio para aprender Muay Thai! No importa si nunca te has puesto unos guantes o si ya compites; el entrenamiento es totalmente personalizado. ¡Totalmente recomendado!' },
+  { autor: 'Nancy Coralin', texto: 'Para mí una de las experiencias más gratificante, excelente profesional y su amabilidad sin igual.....' },
+  { autor: 'Laura Bastida', texto: 'Gran profesional y gran persona. Se nota la pasión que pone en cada clase, cuidando cada detalle y adaptando los entrenamientos al nivel y las necesidades de cada…' },
+  { autor: 'José María Gárate Marquerie', texto: 'Muy buenas clases, atención 100% personalizada! Muy recomendable' },
 ];
 
 export const dossierItems = [
@@ -330,7 +333,6 @@ export const dossierItems = [
   },
   {
     id: 'resenas', label: 'Lo que dicen los alumnos',
-    datos: [['Google Maps', ratingTexto]],
     resenas: resenasGoogle,
     enlace: { href: site.maps, label: 'Ver en Google Maps' },
   },
