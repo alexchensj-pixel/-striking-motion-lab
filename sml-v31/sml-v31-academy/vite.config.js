@@ -64,10 +64,10 @@ const ratingJsonLd = () => ({
     order: 'pre',
     handler(html) {
       const src = readFileSync(new URL('./src/Data/Content.js', import.meta.url), 'utf8');
-      const m = src.match(/rating:\\s*\\{\\s*valor:\\s*'([^']+)'\\s*,\\s*resenas:\\s*(\\d+)/);
+      const m = src.match(/rating:\s*\{\s*valor:\s*'([^']+)'\s*,\s*resenas:\s*(\d+)/);
       if (!m) {
         // Sin una valoración verificada, no publicar aggregateRating ni bloquear el build.
-        return html.replace(/,\\s*"aggregateRating"\\s*:\\s*\\{[^{}]*\\}/, '');
+        return html.replace(/,\s*"aggregateRating"\s*:\s*\{[^{}]*\}/, '');
       }
       return html.replace(/__SML_RATING_VALUE__/g, m[1]).replace(/__SML_RATING_COUNT__/g, m[2]);
     },
