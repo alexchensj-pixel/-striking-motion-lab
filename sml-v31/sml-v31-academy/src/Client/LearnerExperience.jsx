@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { getStudentCoach, sendStudentCoachMessage } from './clientApi.js';
+import SessionRunner from './SessionRunner.jsx';
 import './learner-experience.css';
 
 const initialProfile = (client = {}) => ({
   discipline: ['Muay Thai','Boxeo','K1'].includes(client.disciplina) ? client.disciplina : 'Muay Thai',
   level: ['Principiante','Intermedio','Avanzado'].includes(client.nivel) ? client.nivel : 'Principiante',
   goal: 'Mejorar técnica, táctica y condición física', frequency: '2', sessionMinutes: '60',
-  equipment: 'Saco, comba y espacio para sombra', constraints: 'Ninguna indicada',
+  equipment: '', constraints: 'Ninguna indicada',
 });
 const starters = ['¿Qué entreno hoy?','Créame un plan semanal para mejorar','Enséñame a combinar y salir de la distancia','Quiero mejorar mi defensa y mis contraataques'];
 export default function LearnerExperience({ client = {} }) {
@@ -31,6 +32,7 @@ export default function LearnerExperience({ client = {} }) {
   const update = (key,value) => setProfile(p=>({...p,[key]:value}));
   return <section className="msml-learn msml-learn--coach msml-ai-coach" aria-label="Entrenador IA personal">
     <div className="msml-learn__top"><div><p className="msml-learn__eyebrow">MI SML · ENTRENADOR PERSONAL IA</p><h2>Tu entrenador. Disponible cuando lo necesites.</h2><p>Diseña tus sesiones, te enseña cómo ejecutarlas y adapta el entrenamiento a tus objetivos.</p></div><span className="msml-learn__ai-mark">AI</span></div>
+    <SessionRunner client={client} />
     <div className="msml-ai-profile"><div><div><span className="msml-learn__tag">TU PERFIL DE ENTRENAMIENTO</span><p>{profile.discipline} · {profile.level} · {profile.frequency} días/semana</p></div><button type="button" className="msml-learn__edit" onClick={()=>setEditing(v=>!v)}>{editing?'Cerrar':'Personalizar'}</button></div>
       {editing && <div className="msml-ai-profile-grid">
         <label>Disciplina<select value={profile.discipline} onChange={e=>update('discipline',e.target.value)}><option>Muay Thai</option><option>Boxeo</option><option>K1</option></select></label>

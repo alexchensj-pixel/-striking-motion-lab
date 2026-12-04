@@ -1,142 +1,67 @@
+import { useEffect, useRef, useState } from 'react';
+import { getStudentCoach, sendStudentCoachMessage } from './clientApi.js';
+import './learner-experience.css';
 
-.msml-learn{display:grid;gap:18px;padding:clamp(18px,3vw,30px);border:1px solid rgba(255,255,255,.13);border-radius:18px;background:linear-gradient(145deg,rgba(24,27,31,.98),rgba(10,12,15,.98));color:#f5f5f5}.msml-learn__eyebrow{margin:0 0 9px;color:#e87952;font:700 .68rem/1.4 var(--font-mono,monospace);letter-spacing:.18em}.msml-learn__top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.msml-learn__top h2,.msml-learn__intro h2{margin:0;font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-.04em}.msml-learn__top p:not(.msml-learn__eyebrow),.msml-learn__intro>p:last-child{margin:8px 0 0;color:#a6a8ad;line-height:1.55}.msml-learn__edit{border:1px solid rgba(255,255,255,.2);border-radius:999px;background:transparent;color:#eee;padding:9px 13px;font:inherit;font-size:.78rem;cursor:pointer}.msml-learn__next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px;padding:clamp(18px,3vw,28px);border:1px solid rgba(224,90,43,.4);border-radius:14px;background:radial-gradient(90% 150% at 100% 0,rgba(224,90,43,.18),transparent 65%),#151719}.msml-learn__tag{color:#f09a78;font:700 .66rem var(--font-mono,monospace);letter-spacing:.13em}.msml-learn__next h3{margin:10px 0 7px;font-size:clamp(1.35rem,3vw,2rem);letter-spacing:-.03em}.msml-learn__next p{margin:0 0 16px;color:#a6a8ad;line-height:1.5}.msml-learn__progress{height:7px;overflow:hidden;border-radius:20px;background:#303236;margin:13px 0 8px}.msml-learn__progress span{display:block;height:100%;border-radius:inherit;background:#e05a2b}.msml-learn__next small{color:#a6a8ad}.msml-learn__primary{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 19px;border:0;border-radius:999px;background:#e05a2b;color:#fff;text-decoration:none;font-weight:700;font-size:.88rem;font-family:inherit;cursor:pointer;white-space:nowrap}.msml-learn__actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.msml-learn__actions a{display:grid;align-content:space-between;gap:9px;min-height:110px;padding:16px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:#202225;color:#f5f5f5;text-decoration:none}.msml-learn__actions a strong{font-size:.98rem}.msml-learn__actions a span{color:#a6a8ad;font-size:.82rem}.msml-learn__actions a:hover{border-color:rgba(224,90,43,.65)}.msml-learn__week{display:grid;gap:12px}.msml-learn__weekhead{display:flex;justify-content:space-between;align-items:end;gap:12px}.msml-learn__weekhead h3{margin:0;font-size:1.35rem}.msml-learn__weekhead>span{color:#a6a8ad;font-size:.78rem}.msml-learn__week ol{display:grid;gap:7px;margin:0;padding:0;list-style:none}.msml-learn__week li{display:grid;grid-template-columns:65px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.025)}.msml-learn__day{color:#e87952;font:700 .66rem var(--font-mono,monospace);letter-spacing:.1em}.msml-learn__week li div{display:grid;gap:3px}.msml-learn__week li strong{font-size:.9rem}.msml-learn__week li small{color:#999da5;font-size:.75rem}.msml-learn__week li>a{color:#f09a78;text-decoration:none;font-size:1.1rem}.msml-learn__week li.is-done{border-color:rgba(95,190,135,.4)}.msml-learn__week li.is-done .msml-learn__day{color:#78c99b}.msml-learn__practice{color:#a6a8ad;font: .62rem var(--font-mono,monospace);letter-spacing:.1em}.msml-learn__foot{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;color:#b9bbc0;font:700 .65rem var(--font-mono,monospace);letter-spacing:.08em}.msml-learn__foot i{color:#e87952;font-style:normal}.msml-learn--setup{gap:22px}.msml-learn__form{display:grid;gap:20px}.msml-learn__form fieldset{display:grid;gap:10px;margin:0;padding:0;border:0}.msml-learn__form legend{margin-bottom:10px;font-weight:700;font-size:1rem}.msml-learn__choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.msml-learn__choices label,.msml-learn__days label{display:grid;gap:6px;align-content:center;min-height:58px;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:#1c1e21;cursor:pointer}.msml-learn__choices label.is-selected,.msml-learn__days label.is-selected{border-color:#e05a2b;background:rgba(224,90,43,.12)}.msml-learn__choices input,.msml-learn__days input{accent-color:#e05a2b}.msml-learn__choices small{color:#a6a8ad;font-size:.73rem}.msml-learn__choices--goals{grid-template-columns:repeat(2,minmax(0,1fr))}.msml-learn__days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.msml-learn__days label{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px;font-size:.8rem}.msml-learn__message{margin:0;color:#a9d8b8;font-size:.85rem}.msml-learn__form>.msml-learn__primary{justify-self:start;min-width:220px}.msml-learn__primary:disabled{opacity:.45;cursor:not-allowed}
-@media(max-width:700px){.msml-learn{padding:15px;gap:15px}.msml-learn__next{grid-template-columns:1fr;align-items:stretch}.msml-learn__actions{grid-template-columns:repeat(2,minmax(0,1fr))}.msml-learn__actions a{min-height:92px;padding:13px}.msml-learn__choices{grid-template-columns:1fr}.msml-learn__choices--goals{grid-template-columns:1fr}.msml-learn__days{grid-template-columns:repeat(4,minmax(0,1fr))}.msml-learn__top{flex-direction:column}.msml-learn__week li{grid-template-columns:52px minmax(0,1fr) auto;gap:8px;padding:10px}.msml-learn__week li strong{font-size:.82rem}}
-
-
-/* Academy inside Mi SML — cinematic training interface */
-.msml-learn {
-  position:relative; overflow:hidden; gap:22px; padding:clamp(18px,3vw,30px);
-  border:1px solid rgba(255,255,255,.14); border-radius:20px;
-  background:linear-gradient(115deg,rgba(5,7,10,.97) 0%,rgba(8,10,14,.88) 54%,rgba(8,10,14,.72) 100%),url('../Assets/Images/hero-lab.jpg') center 40%/cover,#0a0c10;
-  box-shadow:0 24px 65px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06);
+const initialProfile = (client = {}) => ({
+  discipline: ['Muay Thai','Boxeo','K1'].includes(client.disciplina) ? client.disciplina : 'Muay Thai',
+  level: ['Principiante','Intermedio','Avanzado'].includes(client.nivel) ? client.nivel : 'Principiante',
+  goal: 'Mejorar técnica, táctica y condición física', frequency: '2', sessionMinutes: '60',
+  equipment: 'Saco, comba y espacio para sombra', constraints: 'Ninguna indicada',
+});
+const starters = ['¿Qué entreno hoy?','Créame un plan semanal para mejorar','Enséñame a combinar y salir de la distancia','Quiero mejorar mi defensa y mis contraataques'];
+export default function LearnerExperience({ client = {} }) {
+  const [profile,setProfile] = useState(initialProfile(client));
+  const [messages,setMessages] = useState([]);
+  const [draft,setDraft] = useState('');
+  const [status,setStatus] = useState('loading');
+  const [error,setError] = useState('');
+  const [editing,setEditing] = useState(false);
+  const [busy,setBusy] = useState(false);
+  const endRef = useRef(null);
+  useEffect(() => { let live=true; getStudentCoach().then(data => { if(!live)return; if(data.profile)setProfile({...initialProfile(client),...data.profile}); setMessages(data.messages || []); setStatus('ready'); }).catch(() => { if(live){setStatus('ready');setError('No se pudo recuperar la conversación anterior. Puedes iniciar una nueva.');} }); return () => {live=false}; }, []);
+  useEffect(() => { endRef.current?.scrollIntoView({behavior:'smooth',block:'end'}); }, [messages,busy]);
+  const send = async (value = draft) => {
+    const message = String(value || '').trim(); if(!message || busy)return;
+    setBusy(true);setError('');setDraft('');
+    setMessages(old => [...old,{role:'user',text:message,at:new Date().toISOString()}]);
+    try { const result=await sendStudentCoachMessage({message,profile}); setMessages(result.messages || []);setProfile(result.profile || profile); }
+    catch(e){ setMessages(old => old.filter((m,i)=>!(i===old.length-1 && m.role==='user' && m.text===message))); setDraft(message); setError(e?.code==='gemini-not-configured'?'El motor de IA no está configurado todavía en el servidor.':e?.code==='daily-limit'?'Has alcanzado el límite de mensajes de hoy. Mañana podrás seguir entrenando con tu entrenador IA.':'No se ha podido generar la respuesta. Inténtalo de nuevo.'); }
+    finally {setBusy(false);}
+  };
+  const update = (key,value) => setProfile(p=>({...p,[key]:value}));
+  return <section className="msml-learn msml-learn--coach msml-ai-coach" aria-label="Entrenador IA personal">
+    <div className="msml-learn__top"><div><p className="msml-learn__eyebrow">MI SML · ENTRENADOR PERSONAL IA</p><h2>Tu entrenador. Disponible cuando lo necesites.</h2><p>Diseña tus sesiones, te enseña cómo ejecutarlas y adapta el entrenamiento a tus objetivos.</p></div><span className="msml-learn__ai-mark">AI</span></div>
+    <div className="msml-ai-profile"><div><div><span className="msml-learn__tag">TU PERFIL DE ENTRENAMIENTO</span><p>{profile.discipline} · {profile.level} · {profile.frequency} días/semana</p></div><button type="button" className="msml-learn__edit" onClick={()=>setEditing(v=>!v)}>{editing?'Cerrar':'Personalizar'}</button></div>
+      {editing && <div className="msml-ai-profile-grid">
+        <label>Disciplina<select value={profile.discipline} onChange={e=>update('discipline',e.target.value)}><option>Muay Thai</option><option>Boxeo</option><option>K1</option></select></label>
+        <label>Nivel<select value={profile.level} onChange={e=>update('level',e.target.value)}><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select></label>
+        <label>Entrenamientos por semana<select value={profile.frequency} onChange={e=>update('frequency',e.target.value)}>{[1,2,3,4,5,6].map(n=><option key={n} value={String(n)}>{n} días</option>)}</select></label>
+        <label>Duración<select value={profile.sessionMinutes} onChange={e=>update('sessionMinutes',e.target.value)}>{[30,45,60,75,90].map(n=><option key={n} value={String(n)}>{n} min</option>)}</select></label>
+        <label className="msml-ai-wide">Objetivo<input value={profile.goal} onChange={e=>update('goal',e.target.value)} maxLength={180}/></label>
+        <label className="msml-ai-wide">Material disponible<input value={profile.equipment} onChange={e=>update('equipment',e.target.value)} maxLength={180}/></label>
+        <label className="msml-ai-wide">Limitaciones o molestias que quieras indicar<input value={profile.constraints} onChange={e=>update('constraints',e.target.value)} maxLength={300}/></label>
+        <p className="msml-ai-profile-note">No necesitas rellenar informes ni subir vídeos. Con este perfil el entrenador ya puede crear tus sesiones.</p>
+      </div>}
+    </div>
+    <div className="msml-ai-chat" aria-live="polite">
+      <div className="msml-ai-chat-head"><div><span className="msml-learn__eyebrow">ENTRENADOR IA</span><strong>¿En qué vamos a trabajar?</strong></div><span className="msml-ai-online"><i/> ACTIVO</span></div>
+      <div className="msml-ai-messages">
+        {status==='loading' && <p className="msml-learn__state">Recuperando tu entrenador…</p>}
+        {!messages.length && status==='ready' && <div className="msml-ai-welcome"><span className="msml-learn__ai-mark">AI</span><h3>Vamos a entrenar.</h3><p>Puedo prepararte una sesión completa, diseñar un ciclo de mejora, enseñarte combinaciones y explicarte cómo trabajar cada detalle.</p><div className="msml-ai-starters">{starters.map(item=><button type="button" key={item} onClick={()=>send(item)} disabled={busy}>{item}</button>)}</div></div>}
+        {messages.map((m,i)=><article className={`msml-ai-message ${m.role==='user'?'is-user':'is-coach'}`} key={`${m.at||i}-${i}`}><span>{m.role==='user'?'TÚ':'ENTRENADOR IA'}</span><div>{m.text}</div></article>)}
+        {busy && <div className="msml-ai-message is-coach"><span>ENTRENADOR IA</span><div className="msml-ai-thinking">Preparando tu entrenamiento…</div></div>}
+        <div ref={endRef}/>
+      </div>
+      {error && <p className="msml-learn__error" role="status">{error}</p>}
+      <form className="msml-ai-composer" onSubmit={e=>{e.preventDefault();send();}}><textarea value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Pregúntame qué entrenar, cómo ejecutar un ejercicio o cómo mejorar…" rows={2} maxLength={4000} disabled={busy}/><button type="submit" disabled={busy||!draft.trim()}>{busy?'…':'Enviar ↑'}</button></form>
+      <p className="msml-ai-disclaimer">El entrenador genera propuestas de entrenamiento. No puede evaluar tu técnica real sin observarla ni sustituye la supervisión presencial.</p>
+    </div>
+    <a className="msml-learn__academy-link" href="/academia">Consultar biblioteca de fundamentos (opcional) ↗</a>
+  </section>;
 }
-.msml-learn::before { content:''; position:absolute; top:0; left:0; width:38%; height:2px; background:linear-gradient(90deg,#f06a34,transparent); }
-.msml-learn__eyebrow { color:#f08a62; letter-spacing:.2em; }
-.msml-learn__top h2,.msml-learn__intro h2 { font-size:clamp(1.8rem,4vw,2.8rem); font-weight:850; letter-spacing:-.06em; }
-.msml-learn__top p:not(.msml-learn__eyebrow),.msml-learn__intro>p:last-child { color:#c0c3ca; }
-.msml-learn__edit { border-color:rgba(255,255,255,.2); background:rgba(7,9,12,.55); backdrop-filter:blur(10px); }
-.msml-learn__next { min-height:220px; align-items:end; padding:clamp(20px,3vw,32px); border:1px solid rgba(232,90,36,.55); border-radius:17px; background:linear-gradient(90deg,rgba(6,8,11,.96),rgba(6,8,11,.82) 62%,rgba(6,8,11,.58)),url('../Assets/Images/academy/guardia.jpg') center 35%/cover,#111; box-shadow:0 18px 42px rgba(0,0,0,.28); }
-.msml-learn__tag { color:#ff9b72; }
-.msml-learn__next h3 { font-size:clamp(1.5rem,3.2vw,2.2rem); letter-spacing:-.045em; }
-.msml-learn__next p { color:#c0c3ca; }
-.msml-learn__progress { height:6px; background:rgba(255,255,255,.16); }
-.msml-learn__progress span { background:linear-gradient(90deg,#f47740,#d94d1d); box-shadow:0 0 14px rgba(232,90,36,.4); }
-.msml-learn__primary { border-radius:999px; background:linear-gradient(110deg,#f36a32,#d94b19); box-shadow:0 9px 24px rgba(232,90,36,.22); }
-.msml-learn__actions { gap:10px; }
-.msml-learn__actions a { min-height:104px; border:1px solid rgba(255,255,255,.13); border-radius:14px; background:linear-gradient(145deg,rgba(30,33,38,.9),rgba(12,14,18,.86)); box-shadow:inset 0 1px rgba(255,255,255,.045); transition:transform .2s,border-color .2s,background .2s; }
-.msml-learn__actions a::after { content:'↗'; justify-self:end; color:#e87952; font-size:1rem; }
-.msml-learn__actions a:hover { transform:translateY(-2px); border-color:rgba(232,90,36,.55); background:linear-gradient(145deg,rgba(48,31,25,.92),rgba(12,14,18,.9)); }
-.msml-learn__actions strong { font-size:1rem; letter-spacing:-.025em; }
-.msml-learn__actions span { color:#aeb2ba; }
-.msml-learn__week { padding:clamp(16px,2.5vw,24px); border:1px solid rgba(255,255,255,.11); border-radius:16px; background:rgba(7,9,12,.68); }
-.msml-learn__weekhead h3 { font-size:clamp(1.35rem,3vw,1.8rem); letter-spacing:-.045em; }
-.msml-learn__week li { border-color:rgba(255,255,255,.1); border-radius:12px; background:linear-gradient(110deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); }
-.msml-learn__week li:hover { border-color:rgba(232,90,36,.42); }
-.msml-learn__day { color:#f08a62; }
-.msml-learn__foot { color:#c5c7cc; }
-.msml-learn--setup { background:linear-gradient(120deg,rgba(5,7,10,.97),rgba(9,11,15,.9)),url('../Assets/Images/hero-lab.jpg') center/cover,#0a0c10; }
-.msml-learn__form { gap:22px; }
-.msml-learn__form fieldset { gap:9px; }
-.msml-learn__form legend { font-size:1.04rem; letter-spacing:-.02em; }
-.msml-learn__choices label,.msml-learn__days label { border-color:rgba(255,255,255,.13); border-radius:12px; background:linear-gradient(145deg,rgba(31,34,39,.92),rgba(15,17,21,.9)); transition:border-color .18s,background .18s,transform .18s; }
-.msml-learn__choices label:hover,.msml-learn__days label:hover { border-color:rgba(232,90,36,.48); }
-.msml-learn__choices label.is-selected,.msml-learn__days label.is-selected { border-color:#e85a24; background:linear-gradient(120deg,rgba(232,90,36,.2),rgba(232,90,36,.07)); box-shadow:inset 3px 0 #e85a24,0 6px 20px rgba(0,0,0,.12); }
-.msml-learn__choices input,.msml-learn__days input { accent-color:#e85a24; }
-.msml-learn__days { gap:8px; }
-.msml-learn__days label { min-height:50px; }
-.msml-learn__message { padding:11px 14px; border-left:2px solid #e85a24; background:rgba(232,90,36,.08); }
-@media(max-width:700px) {
-  .msml-learn { padding:16px; gap:17px; border-radius:16px; }
-  .msml-learn__next { min-height:0; background-position:center,center,62% center,#111; }
-  .msml-learn__actions a { min-height:90px; }
-  .msml-learn__choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .msml-learn__choices label { min-height:72px; padding:11px; font-size:.9rem; }
-  .msml-learn__choices--goals { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .msml-learn__days { grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; }
-  .msml-learn__days label { min-height:43px; padding:6px 2px; font-size:.7rem; }
-  .msml-learn__week li { grid-template-columns:48px minmax(0,1fr) auto; }
-}
-@media(max-width:380px) {
-  .msml-learn__choices,.msml-learn__choices--goals { grid-template-columns:1fr; }
-  .msml-learn__days { grid-template-columns:repeat(4,minmax(0,1fr)); }
-}
 
-
-/* MI SML: prioridad al progreso individual; Academy queda como recurso complementario. */
-.msml__student-focus{display:grid;gap:12px;margin:0 0 4px;padding:20px 22px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:linear-gradient(115deg,rgba(224,90,43,.12),rgba(17,19,22,.94) 58%),#111316;color:#f5f5f5}
-.msml__student-focus-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
-.msml__student-focus h3{margin:0;font-size:clamp(1.15rem,2.4vw,1.5rem);letter-spacing:-.03em}
-.msml__student-focus p{max-width:680px;margin:7px 0 0;color:#b8bbc0;line-height:1.55}
-.msml__student-focus-value{color:#f09a78;font-size:clamp(1.5rem,4vw,2.1rem);font-weight:750;letter-spacing:-.05em}
-.msml__student-progress{height:8px;overflow:hidden;border-radius:20px;background:#303236}
-.msml__student-progress span{display:block;height:100%;border-radius:inherit;background:#e05a2b;transition:width .25s ease}
-.msml__student-focus>small{color:#a6a8ad;font-size:.78rem}
-@media(max-width:600px){.msml__student-focus{padding:16px}.msml__student-focus-head{gap:10px}.msml__student-focus p{font-size:.9rem}}
-
-
-/* AI coach: individualized programming, not a fixed Academy syllabus. */
-.msml-learn--coach{gap:20px}
-.msml-learn__ai-mark{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border:1px solid rgba(224,90,43,.5);border-radius:14px;color:#f09a78;font-weight:800;letter-spacing:-.05em;background:rgba(224,90,43,.1)}
-.msml-learn__state,.msml-learn__error{margin:0;padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;color:#c5c7cc;background:rgba(255,255,255,.035);line-height:1.55}
-.msml-learn__error{border-color:rgba(224,90,43,.4);color:#f2b49d}
-.msml-learn__pulse{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#e87952;box-shadow:0 0 0 5px rgba(224,90,43,.14)}
-.msml-learn__coach-intro{display:grid;gap:10px;padding:22px;border:1px solid rgba(224,90,43,.4);border-radius:15px;background:radial-gradient(80% 130% at 100% 0,rgba(224,90,43,.17),transparent 65%),#121518}
-.msml-learn__coach-intro h3{margin:0;font-size:clamp(1.35rem,3vw,1.9rem);letter-spacing:-.035em}
-.msml-learn__coach-intro p{margin:0;color:#e3e3e5;line-height:1.6}
-.msml-learn__coach-intro small,.msml-learn__muted{color:#a6a8ad;line-height:1.55}
-.msml-learn__coach-section{display:grid;gap:12px}
-.msml-learn__coach-heading{display:flex;justify-content:space-between;align-items:end;gap:12px}
-.msml-learn__coach-heading h3{margin:0;font-size:1.35rem}
-.msml-learn__coach-heading>span{color:#a6a8ad;font-size:.8rem}
-.msml-learn__coach-days{display:grid;gap:10px}
-.msml-learn__coach-day{display:grid;gap:12px;padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.025)}
-.msml-learn__coach-dayhead{display:grid;gap:4px}
-.msml-learn__coach-dayhead strong{color:#f09a78}
-.msml-learn__coach-dayhead span{color:#e7e7e9;font-weight:600}
-.msml-learn__coach-work{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}
-.msml-learn__coach-work>span{color:#e87952;font-size:.67rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.msml-learn__coach-work strong{font-size:.92rem}
-.msml-learn__coach-work p{margin:4px 0;color:#a6a8ad;font-size:.84rem}
-.msml-learn__coach-work small{color:#c2c4c9;font-size:.78rem;line-height:1.5}
-.msml-learn__next ol{margin:10px 0;padding-left:20px;color:#dedfe2;line-height:1.7}
-.msml-learn__next p{color:#b4b6bb;line-height:1.5}
-.msml-learn__coach-section ul{margin:0;padding-left:20px;color:#d4d5d8;line-height:1.7}
-.msml-learn__coach-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.msml-learn__coach-footer small{color:#8f9299}
-.msml-learn__academy-link{justify-self:start;color:#b8bbc0;font-size:.8rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:3px}
-@media(max-width:600px){.msml-learn__coach-work{grid-template-columns:1fr;gap:5px}.msml-learn__coach-intro{padding:17px}}
-
-
-/* MI SML · Conversational AI combat-sports coach */
-.msml-ai-coach{gap:20px}
-.msml-ai-profile{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.035)}
-.msml-ai-profile>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.msml-ai-profile p{margin:7px 0 0;color:var(--msml-muted,#a8a8a8);font-size:13px}
-.msml-ai-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
-.msml-ai-profile-grid label{display:grid;gap:6px;color:rgba(255,255,255,.76);font-size:12px;font-weight:650}
-.msml-ai-profile-grid input,.msml-ai-profile-grid select{width:100%;min-width:0;border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:11px 12px;background:#17191d;color:#fff;font:inherit;font-size:13px}
-.msml-ai-wide{grid-column:1/-1}
-.msml-ai-profile-note{grid-column:1/-1;margin:0;color:rgba(255,255,255,.55);font-size:12px;line-height:1.5}
-.msml-ai-chat{overflow:hidden;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:rgba(12,13,15,.72)}
-.msml-ai-chat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 19px;border-bottom:1px solid rgba(255,255,255,.1)}
-.msml-ai-chat-head>div{display:grid;gap:5px}.msml-ai-chat-head strong{font-size:15px}
-.msml-ai-online{display:flex;align-items:center;gap:7px;color:#8fd7a6;font-size:10px;font-weight:750;letter-spacing:.08em}
-.msml-ai-online i{width:7px;height:7px;border-radius:50%;background:#76d894;box-shadow:0 0 10px #76d894}
-.msml-ai-messages{display:flex;flex-direction:column;gap:15px;min-height:320px;max-height:680px;overflow-y:auto;padding:20px}
-.msml-ai-welcome{max-width:620px;margin:auto;text-align:center;padding:22px 4px}
-.msml-ai-welcome h3{margin:12px 0 7px;font-size:23px}.msml-ai-welcome>p{margin:0 auto 20px;max-width:500px;color:rgba(255,255,255,.66);font-size:14px;line-height:1.6}
-.msml-ai-starters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.msml-ai-starters button{border:1px solid rgba(255,255,255,.15);border-radius:11px;padding:12px;background:rgba(255,255,255,.045);color:#fff;text-align:left;font:inherit;font-size:12px;line-height:1.45;cursor:pointer;transition:border-color .2s,background .2s}
-.msml-ai-starters button:hover{border-color:rgba(224,90,43,.75);background:rgba(224,90,43,.08)}
-.msml-ai-message{max-width:min(88%,760px);display:grid;gap:7px;align-self:flex-start}
-.msml-ai-message>span{font-size:9px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.43)}
-.msml-ai-message>div{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid rgba(255,255,255,.1);border-radius:4px 14px 14px 14px;padding:14px 16px;background:rgba(255,255,255,.055);color:rgba(255,255,255,.9);font-size:13px;line-height:1.7}
-.msml-ai-message.is-user{align-self:flex-end}.msml-ai-message.is-user>span{text-align:right}.msml-ai-message.is-user>div{border-color:rgba(224,90,43,.28);border-radius:14px 4px 14px 14px;background:rgba(224,90,43,.12)}
-.msml-ai-thinking{color:rgba(255,255,255,.65)}
-.msml-ai-composer{display:flex;align-items:flex-end;gap:10px;padding:14px;border-top:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025)}
-.msml-ai-composer textarea{flex:1;min-width:0;resize:vertical;min-height:48px;max-height:150px;border:1px solid rgba(255,255,255,.15);border-radius:11px;padding:12px;background:#17191d;color:#fff;font:inherit;font-size:13px;line-height:1.5}
-.msml-ai-composer textarea:focus,.msml-ai-profile-grid input:focus,.msml-ai-profile-grid select:focus{outline:2px solid rgba(224,90,43,.65);outline-offset:1px}
-.msml-ai-composer button{flex:0 0 auto;border:0;border-radius:10px;padding:13px 17px;background:#e05a2b;color:#fff;font:inherit;font-size:12px;font-weight:750;cursor:pointer}
-.msml-ai-composer button:disabled,.msml-ai-starters button:disabled{opacity:.45;cursor:not-allowed}
-.msml-ai-disclaimer{margin:0;padding:0 16px 14px;color:rgba(255,255,255,.43);font-size:10px;line-height:1.5}
-@media(max-width:600px){.msml-ai-profile-grid,.msml-ai-starters{grid-template-columns:1fr}.msml-ai-wide{grid-column:auto}.msml-ai-messages{padding:14px;min-height:280px}.msml-ai-message{max-width:96%}.msml-ai-composer{padding:10px}.msml-ai-composer button{padding:12px}}
+/* Academy · sesión guiada del alumno */
+.msml-session-runner{display:grid;gap:18px;padding:clamp(17px,3vw,26px);border:1px solid rgba(255,255,255,.14);border-radius:18px;background:linear-gradient(145deg,rgba(20,23,27,.98),rgba(9,11,14,.98));color:#f5f5f5}
+.msml-session-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}.msml-session-head h3{margin:0;font-size:clamp(1.35rem,3vw,1.9rem);letter-spacing:-.04em}.msml-session-head p:not(.msml-learn__eyebrow){margin:7px 0 0;color:#aeb2ba;line-height:1.55}.msml-session-mark{color:#f09a78;font:700 .7rem var(--font-mono,monospace);white-space:nowrap}
+.msml-session-form,.msml-session-fields{display:grid;gap:14px}.msml-session-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.msml-session-form label,.msml-session-finish label{display:grid;gap:7px;color:#d9dadd;font-size:.86rem;font-weight:650}.msml-session-form select,.msml-session-form textarea,.msml-session-finish textarea{width:100%;min-width:0;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:11px 12px;background:#17191d;color:#fff;font:inherit;font-size:.9rem}.msml-session-form fieldset{margin:0;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px}.msml-session-form legend{padding:0 6px;font-weight:700}.msml-session-hint{margin:0 0 12px;color:#9da1a9;font-size:.8rem;line-height:1.5}.msml-session-materials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.msml-session-materials label{display:flex;align-items:center;gap:7px;min-height:43px;padding:9px;border:1px solid rgba(255,255,255,.12);border-radius:9px;background:rgba(255,255,255,.035);font-size:.8rem}.msml-session-materials label.is-selected{border-color:rgba(224,90,43,.75);background:rgba(224,90,43,.12)}.msml-session-materials input,.msml-session-checks input,.msml-session-block input,.msml-session-pain input{accent-color:#e05a2b}.msml-session-checks{display:flex;flex-wrap:wrap;gap:14px}.msml-session-checks label,.msml-session-pain{display:flex!important;align-items:center;gap:8px}.msml-session-full{grid-column:1/-1}.msml-session-primary,.msml-session-secondary{min-height:46px;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:750;cursor:pointer}.msml-session-primary{background:#e05a2b;color:white}.msml-session-primary:disabled{opacity:.55;cursor:wait}.msml-session-secondary{border:1px solid rgba(255,255,255,.18);background:transparent;color:#eee}.msml-session-message{margin:0;padding:12px 14px;border-left:2px solid #e05a2b;background:rgba(224,90,43,.08);color:#e8c1b2;font-size:.86rem;line-height:1.5}.msml-session-plan{display:grid;gap:13px}.msml-session-summary{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:17px;border:1px solid rgba(224,90,43,.35);border-radius:13px;background:rgba(224,90,43,.08)}.msml-session-summary span,.msml-session-block-top>span{color:#f09a78;font-size:.67rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.msml-session-summary h4{margin:5px 0;font-size:1.3rem}.msml-session-summary p{margin:0;color:#adb0b7;font-size:.83rem}.msml-session-summary>strong{white-space:nowrap;color:#f09a78;font-size:.8rem}.msml-session-notes{margin:0;padding:12px 12px 12px 30px;border-radius:10px;background:rgba(255,255,255,.04);color:#c6c8cd;font-size:.82rem;line-height:1.55}.msml-session-block{display:grid;gap:11px;padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:rgba(255,255,255,.025)}.msml-session-block.is-done{border-color:rgba(113,190,139,.55);background:rgba(113,190,139,.06)}.msml-session-block-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.msml-session-block-top label{display:flex;align-items:center;gap:6px;color:#b9bdc4;font-size:.76rem}.msml-session-block h4{margin:0;font-size:1.12rem}.msml-session-objective{margin:0;color:#b7bbc2;font-size:.87rem;line-height:1.5}.msml-session-dose{display:flex;flex-wrap:wrap;gap:7px}.msml-session-dose span{padding:6px 8px;border-radius:7px;background:rgba(255,255,255,.07);color:#dedfe2;font-size:.73rem}.msml-session-instructions{display:grid;gap:6px}.msml-session-instructions strong,.msml-session-coach-note strong,.msml-session-focus strong{color:#f09a78;font-size:.8rem}.msml-session-instructions ol,.msml-session-block details ul{margin:0;padding-left:21px;color:#d2d4d8;font-size:.84rem;line-height:1.65}.msml-session-coach-note,.msml-session-focus{margin:0;color:#c5c8ce;font-size:.84rem;line-height:1.55}.msml-session-block details{padding-top:8px;border-top:1px solid rgba(255,255,255,.08);color:#d1d3d8;font-size:.83rem}.msml-session-block summary{cursor:pointer;color:#f09a78;font-weight:650}.msml-session-block details p{margin:8px 0 0;color:#c4c7cd;line-height:1.5}.msml-session-block>a{color:#f09a78;font-size:.82rem}.msml-session-warning{margin:0;color:#f3b19a;font-size:.8rem}.msml-session-finish{display:grid;gap:13px;padding:17px;border:1px solid rgba(255,255,255,.13);border-radius:13px;background:rgba(255,255,255,.035)}.msml-session-finish h4{margin:0;font-size:1.15rem}.msml-session-finish input[type=range]{width:100%;accent-color:#e05a2b}.msml-session-disclaimer{margin:0;color:#888e98;font-size:.73rem;line-height:1.5}
+@media(max-width:520px){.msml-session-head{display:grid}.msml-session-fields{grid-template-columns:1fr}.msml-session-materials{grid-template-columns:repeat(2,minmax(0,1fr))}.msml-session-summary{align-items:flex-start}.msml-session-dose span{font-size:.68rem}.msml-session-block{padding:13px}}
