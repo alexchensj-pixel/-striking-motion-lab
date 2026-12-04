@@ -15,7 +15,6 @@ export const site = {
   // Calendly (reserva directa de la Sesión Privada). Parámetros de color = los de la web anterior.
   calendlyBase: 'https://calendly.com/alexchensj',
   calendly: 'https://calendly.com/alexchensj?hide_gdpr_banner=1&background_color=0a0a0a&text_color=f2efe8&primary_color=9a1f2d',
-  rating: { valor: '5.0', resenas: 18, fuente: 'Google' },
   logro: '3.º — Copa de España 2025 · FEKM / WAKO',
 };
 
@@ -25,8 +24,6 @@ export const waLink = (msg) => `https://wa.me/${site.whatsapp}${msg ? `?text=${e
 // Frases ya aprobadas que estaban repetidas en Chen y en la FAQ. Se definen una sola vez para poder usarlas
 // en el momento en que el cliente necesita entenderlas (Scene 03, Scene 04, FAQ) sin reescribirlas.
 export const evaluacionInicialTexto = 'Empiezas con la Evaluación inicial: sesión presencial y privada (30€). Sirve para analizar tu punto de partida y construir tu plan a medida. Si después contratas un plan mensual, ese importe se descuenta del primer mes.';
-// Reseñas: solo el dato documentado (nota media y nº de reseñas en Google). Sin adjetivos ni testimonios.
-export const ratingTexto = `${site.rating.valor.replace('.', ',')} ★ · ${site.rating.resenas} reseñas ${site.rating.fuente}`;
 export const materialTexto = 'El material necesario para las sesiones lo aporta Striking Motion Lab: no necesitas comprar nada para empezar.';
 
 // --- 01 Entrada ---
@@ -336,7 +333,6 @@ export const dossierItems = [
   },
   {
     id: 'resenas', label: 'Lo que dicen los alumnos',
-    datos: [['Google Maps', ratingTexto]],
     resenas: resenasGoogle,
     enlace: { href: site.maps, label: 'Ver en Google Maps' },
   },
