@@ -36,7 +36,6 @@ const pad = (n) => String(n).padStart(2, '0');
 const ROL = { chen: 'EVIDENCIA', trayectoria: 'ARCHIVO', resenas: 'PRUEBA SOCIAL', siguiente: 'RESULTADO' };
 
 function Estacion({ item }) {
-  const [mas, setMas] = useState(false); // reseñas secundarias: nivel 3, solo si se piden
   const rol = <p className="pf__role">{ROL[item.id]}</p>;
   if (item.id === 'chen') {
     return (
@@ -60,25 +59,18 @@ function Estacion({ item }) {
     );
   }
   if (item.id === 'resenas') {
-    const [fuente, valor] = item.datos[0];
-    const principal = item.resenas[MAIN_REVIEW];
-    const resto = item.resenas.filter((_, i) => i !== MAIN_REVIEW);
     return (
       <>
         {rol}
         <h2 className="pf__h">{item.label}</h2>
-        <p className="pf__rating"><span>{fuente}</span>{valor}</p>
-        <blockquote className="pf__main"><p>{principal}</p></blockquote>
-        {resto.length > 0 && (
-          <button type="button" className="pf__more" aria-expanded={mas} onClick={() => setMas((v) => !v)}>
-            {mas ? 'Cerrar' : `+${resto.length}`} <i aria-hidden="true">{mas ? '−' : '+'}</i>
-          </button>
-        )}
-        {mas && (
-          <ul className="pf__resenas">
-            {resto.map((t) => <li key={t}>{t}</li>)}
-          </ul>
-        )}
+        <ul className="pf__resenas">
+          {item.resenas.slice(0, 3).map((review) => (
+            <li key={review.autor}>
+              <p>{review.texto}</p>
+              <strong>{review.autor}</strong>
+            </li>
+          ))}
+        </ul>
         {item.enlace && <a className="link pf__link" href={item.enlace.href} target="_blank" rel="noopener noreferrer">{item.enlace.label}</a>}
       </>
     );
