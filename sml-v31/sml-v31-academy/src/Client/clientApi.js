@@ -432,3 +432,19 @@ export async function sendStudentCoachMessage(payload) {
   if (!res.ok) throw new ClientApiError(body.error || 'coach-generation-failed');
   return body;
 }
+
+
+// Sesiones del alumno: generador validado y diario privado.
+const SESSION_API = '/api/mi-sml/session';
+async function sessionRequest(method = 'GET', payload) {
+  const token = await getAccessToken();
+  let res;
+  try { res = await fetch(SESSION_API, { method, headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', ...(payload ? { 'Content-Type': 'application/json' } : {}) }, ...(payload ? { body: JSON.stringify(payload) } : {}), cache: 'no-store', credentials: 'omit' }); }
+  catch { throw new ClientApiError('request-failed'); }
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new ClientApiError(body.error || (res.status === 401 ? 'unauthenticated' : 'request-failed'));
+  return body;
+}
+export const getStudentSessionJournal = () => sessionRequest('GET');
+export const generateStudentSession = (payload) => sessionRequest('POST', { action: 'generate', ...payload });
+export const saveStudentSessionLog = (payload) => sessionRequest('POST', { action: 'log', ...payload });
