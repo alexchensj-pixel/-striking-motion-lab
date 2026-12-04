@@ -1,0 +1,44 @@
+import { useState } from 'react';
+import { fotosSesion } from '../../Data/Media.js';
+import './session-journey.css';
+
+const stages = [
+  { time: '00–05', minutes: '5 MIN', title: 'Bienvenida y evaluación', short: 'Primero, te conozco.', detail: 'Hablamos de tu experiencia, tus objetivos y tu condición actual. Compruebo tu movilidad y te explico qué vamos a trabajar para que sepas qué esperar.', learn: 'Sales con una dirección clara y una sesión adaptada a ti.' },
+  { time: '05–12', minutes: '7 MIN', title: 'Activación y movimiento', short: 'Preparamos el cuerpo.', detail: 'Movilidad articular, activación general y movimientos básicos de coordinación y equilibrio. La idea es prepararte, no agotarte antes de empezar.', learn: 'Reconoces cómo colocarte y moverte con más control.' },
+  { time: '12–22', minutes: '10 MIN', title: 'Base técnica', short: 'Construimos los fundamentos.', detail: 'Trabajamos la posición de combate, la guardia, el reparto del peso, los desplazamientos y los primeros golpes. Te lo muestro, lo explico y lo practicas con correcciones.', learn: 'Entiendes la postura, la guardia y cómo empezar a moverte.' },
+  { time: '22–34', minutes: '12 MIN', title: 'Desarrollo técnico', short: 'Una habilidad cada vez.', detail: 'Profundizamos en una técnica concreta. Por ejemplo, jab y cross: colocación del cuerpo, origen de la fuerza, coordinación de brazos y pies y vuelta a la guardia. Sin acumular técnicas por acumular.', learn: 'Comprendes qué haces, por qué lo haces y qué debes corregir.' },
+  { time: '34–46', minutes: '12 MIN', title: 'Trabajo con manoplas', short: 'Aplicamos la técnica contigo.', detail: 'Trabajamos con objetivos reales, distancia, escucha de indicaciones y coordinación de combinaciones. Voy ajustando y corrigiendo mientras entrenamos.', learn: 'Empiezas a conectar técnica, distancia y respuesta.' },
+  { time: '46–54', minutes: '8 MIN', title: 'Aplicación y repetición', short: 'Consolidamos lo aprendido.', detail: 'Repetimos los movimientos y combinaciones trabajados para afianzar la ejecución, la distancia y la guardia. Priorizamos la calidad técnica, no golpear más fuerte.', learn: 'Repites con intención y entiendes qué hace que el movimiento funcione.' },
+  { time: '54–60', minutes: '6 MIN', title: 'Vuelta a la calma y feedback', short: 'Cerramos con un plan claro.', detail: 'Bajamos el ritmo, revisamos lo aprendido, identificamos errores y elegimos una corrección prioritaria. Definimos el siguiente objetivo y registro tu evolución.', learn: 'Te vas sabiendo qué has mejorado y qué toca trabajar después.' },
+];
+
+export default function SessionJourney() {
+  const [active, setActive] = useState(0);
+  const stage = stages[active];
+  const photo = fotosSesion.individual?.[0]?.src;
+  return (
+    <section className="sj" aria-labelledby="sj-title">
+      <div className="sj__intro">
+        <p className="sj__eyebrow">ENTRENAMIENTO 1:1 · 60 MINUTOS</p>
+        <h3 id="sj-title">Una sesión. <em>Siete momentos.</em></h3>
+        <p>Así es una sesión privada conmigo: te explico, te acompaño y corrijo cada paso. No necesitas experiencia previa; adapto el trabajo a tu punto de partida.</p>
+      </div>
+      {photo && <div className="sj__visual"><img src={photo} alt="Sesión de entrenamiento individual" loading="lazy"/><span>ATENCIÓN INDIVIDUAL · A TU RITMO</span></div>}
+      <div className="sj__track" role="tablist" aria-label="Momentos de una sesión">
+        {stages.map((item, index) => (
+          <button key={item.time} type="button" role="tab" aria-selected={active === index} aria-controls="sj-detail" onClick={() => setActive(index)} className="sj__card" data-active={active === index}>
+            <span className="sj__number">{String(index + 1).padStart(2, '0')}</span>
+            <span className="sj__time">{item.time} MIN</span>
+            <strong>{item.title}</strong>
+            <small>{item.short}</small>
+          </button>
+        ))}
+      </div>
+      <article className="sj__detail" id="sj-detail" role="tabpanel" aria-live="polite">
+        <div><span className="sj__detail-time">{stage.time} MIN · {stage.minutes}</span><h4>{stage.title}</h4><p>{stage.detail}</p></div>
+        <aside><span>QUÉ TE LLEVAS</span><p>{stage.learn}</p></aside>
+      </article>
+      <p className="sj__note">Los tiempos son orientativos. Ajusto cada sesión a tu nivel, objetivos y cómo llegas ese día. El trabajo de combate con otra persona no forma parte de una primera sesión para principiantes.</p>
+    </section>
+  );
+}
