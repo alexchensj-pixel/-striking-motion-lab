@@ -64,7 +64,7 @@ export default function Navigation() {
           </li>
         ))}
         <li className="nav__method-entry" data-on="false" data-id="method">
-          <a href="/metodo" onClick={() => setOpen(false)}>Conoce el método</a>
+          <a href="/metodo" onClick={() => setOpen(false)}>Descubrir método</a>
         </li>
         <li data-on={isOn('book')} data-id={ACTION.id}>
           <button type="button" aria-current={isOn('book') ? 'true' : undefined} onClick={() => { setOpen(false); irAReservar(); }}>
