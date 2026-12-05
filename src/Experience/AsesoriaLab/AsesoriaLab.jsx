@@ -184,6 +184,7 @@ export default function AsesoriaLab() {
 
         {/* Profundización (no es un paso del método): abre el overlay de Estudio, igual que desde Descubrir. */}
         <button type="button" className="al__estudio" onClick={() => goToSection('estudio')}>{estudio.marca} →</button>
+        <button type="button" className="al__estudio" onClick={() => window.dispatchEvent(new Event('sml:open-sesion'))}>UNA SESIÓN POR DENTRO →</button>
 
         {(!flow || current === STEPS[N - 1].id) && (
           <p className="al__cierre">{metodoCierre.map((l) => <span key={l}>{l}</span>)}</p>
