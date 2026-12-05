@@ -1,96 +1,93 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { site, advisorySubstages, evaluacionInicial } from '../Data/Content.js';
-import './method-page.css';
+import './MethodPage.css';
 
-const spatialEvaluationText = 'No es una clase de prueba: es una sesión privada para analizar tu punto de partida, observar cómo te mueves y definir qué necesitas trabajar.';
-const methodStepMedia = [null, { video: '/method-movement.mp4', poster: '/method-movement-poster.webp', src: '/method-movement-poster.webp', width: 512, height: 848 }, null, null];
+const STEPS = [
+  {
+    number: '01',
+    title: 'Observar',
+    lead: 'Antes de corregir, necesitamos entender cómo te mueves.',
+    body: 'Observamos tu postura, guardia, equilibrio, desplazamientos, coordinación y ejecución. No partimos de una plantilla: partimos de lo que haces hoy.',
+    tags: ['Técnica', 'Movimiento', 'Punto de partida'],
+  },
+  {
+    number: '02',
+    title: 'Registrar',
+    lead: 'Lo que ocurre en el entrenamiento no se queda en una impresión.',
+    body: 'Recogemos observaciones, referencias y fragmentos de vídeo para construir un historial útil. Así podemos volver sobre un detalle y comprobar qué ha cambiado.',
+    tags: ['Sesiones', 'Vídeo', 'Evolución'],
+  },
+  {
+    number: '03',
+    title: 'Analizar',
+    lead: 'Convertimos los datos en decisiones de entrenamiento.',
+    body: 'Relacionamos lo observado con tus objetivos, detectamos patrones y priorizamos lo que más puede mejorar tu rendimiento. No se trata de corregirlo todo a la vez.',
+    tags: ['Patrones', 'Criterio', 'Prioridades'],
+  },
+  {
+    number: '04',
+    title: 'Corregir',
+    lead: 'El análisis solo tiene valor cuando cambia lo que haces.',
+    body: 'Aplicamos una corrección concreta, la practicamos y volvemos a observar. El ciclo se repite para que cada ajuste tenga continuidad y puedas medir tu progreso.',
+    tags: ['Feedback', 'Repetición', 'Progreso'],
+  },
+];
 
-function DeferredMethodVideo({ media }) {
-  const videoRef = useRef(null);
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return undefined;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
-    let requested = false;
-    const loadVideo = () => {
-      if (requested) return;
-      requested = true;
-      video.src = media.video;
-      video.load();
-      const playback = video.play();
-      if (playback && typeof playback.catch === 'function') playback.catch(() => {});
-    };
-    if (!('IntersectionObserver' in window)) { loadVideo(); return undefined; }
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) { loadVideo(); observer.disconnect(); }
-    }, { rootMargin: '240px 0px' });
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, [media.video]);
-  return <video ref={videoRef} poster={media.poster} width={media.width} height={media.height} autoPlay muted loop playsInline preload="none" aria-label="Análisis biomecánico de un movimiento de combate con referencias articulares y mediciones técnicas" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: media.width + ' / ' + media.height, objectFit: 'contain', background: '#07090c' }} />;
+function returnToJourney() {
+  const sameSite = document.referrer && (() => {
+    try { return new URL(document.referrer).origin === window.location.origin; }
+    catch { return false; }
+  })();
+
+  if (sameSite && window.history.length > 1) window.history.back();
+  else window.location.assign('/');
 }
 
 export default function MethodPage() {
-  const [activeMethodIndex, setActiveMethodIndex] = useState(0);
-  return <>
-    <a className="skip-link" href="#metodo">Saltar al método</a>
-    <header className="topbar method-page-topbar">
-      <a className="brand" href="/" aria-label="Volver al inicio">
-        <span className="brand-mark">S<span>/</span>ML</span>
-        <span className="brand-caption">STRIKING MOTION LAB<br/>MADRID</span>
-      </a>
-      <nav className="nav" aria-label="Navegación">
-        <a href="/">Inicio</a><a href="/#entrenamiento">Entrenamiento</a><a href="/#reserva">Reservar</a>
-      </nav>
-    </header>
-    <main className="method-page-main">
-      <section className="spatial-chapter spatial-chapter--method">
-          <div id="metodo" className="method-section journey-section">
-            <div className="method-stage">
-              <header className="method-intro">
-                <div className="method-intro-copy">
-                  <p className="eyebrow">EL MÉTODO <span>— CICLO DE APRENDIZAJE</span></p>
-                  <h2>UN ENTRENAMIENTO QUE <em>EVOLUCIONA CONTIGO.</em></h2>
-                  <p className="method-lead">Técnica, análisis y progreso real. Un proceso estructurado para que aprendas, mejores tu técnica y desarrolles tus capacidades.</p>
-                </div>
-                <div className="method-pillars" aria-label="Pilares del método">
-                  <div><span className="method-pillar-icon">⌁</span><strong>Multidisciplinar</strong><small>Boxeo · K1 · Muay Thai</small></div>
-                  <div><span className="method-pillar-icon">⌖</span><strong>Análisis</strong><small>Del movimiento</small></div>
-                  <div><span className="method-pillar-icon">◇</span><strong>Corrección</strong><small>Personalizada</small></div>
-                  <div><span className="method-pillar-icon">↗︎</span><strong>Progreso</strong><small>Medible</small></div>
-                </div>
-              </header>
+  return (
+    <main className="method-page">
+      <header className="method-page__top">
+        <a className="method-page__mark" href="/" aria-label="Volver al inicio">SML<span> / MÉTODO</span></a>
+        <button className="method-page__back" type="button" onClick={returnToJourney}>← Volver al recorrido</button>
+      </header>
 
-              <div className="method-journey-heading"><span>01 — 04</span><p>EL CICLO DE APRENDIZAJE</p><span>STRIKING MOTION LAB / MADRID</span></div>
-              <div className="method-journey">
-                {advisorySubstages.slice(1, 5).map((step, i) => {
-                  const media = methodStepMedia[i];
-                  return <article className={`method-step ${media ? 'has-media' : 'no-media'} ${activeMethodIndex === i ? 'is-active' : ''}`} key={step.id}>
-                    <button className="method-step-copy" type="button" aria-expanded={activeMethodIndex === i} onClick={() => setActiveMethodIndex(i)}>
-                      <span className="method-step-number">{step.num}</span>
-                      <span className="method-step-text"><strong>{step.n}</strong><span>{step.texto}</span></span>
-                      <span className="method-step-mark" aria-hidden="true">{activeMethodIndex === i ? '−' : '+'}</span>
-                    </button>
-                    {media && <figure className="method-step-visual">{media.video ? <DeferredMethodVideo media={media} /> : <img src={media.src} width={media.width} height={media.height} alt="Análisis biomecánico de un movimiento de combate con referencias articulares y mediciones técnicas" loading="lazy" decoding="async"/>}<span className="method-image-index">SML / MOVEMENT ANALYSIS</span></figure>}
-                  </article>;
-                })}
-              </div>
+      <section className="method-page__intro" aria-labelledby="method-title">
+        <p className="method-page__eyebrow"><span /> SISTEMA DE APRENDIZAJE</p>
+        <h1 id="method-title">La técnica no se improvisa.<br /><em>Se observa y se construye.</em></h1>
+        <p className="method-page__summary">
+          Cada entrenamiento deja información. La utilizamos para entender tu movimiento,
+          decidir qué trabajar y comprobar si estás evolucionando.
+        </p>
+        <div className="method-page__cycle" aria-label="Ciclo del método">
+          <span>Observar</span><i>→</i><span>Registrar</span><i>→</i><span>Analizar</span><i>→</i><span>Corregir</span>
+        </div>
+      </section>
 
-              <div className="method-closing-panel"><p>MUCHO MÁS QUE ENTRENAR</p><h3>No solo entrenas. <span>Entiendes qué estás desarrollando.</span></h3><small>Aprende, comprende tu movimiento y construye tu propia evolución.</small></div>
-
-              <section className="method-booking" aria-label="Reserva de evaluación inicial">
-                <div className="method-booking-copy"><span>{evaluacionInicial.kickerMetodo}</span><h3>EVALUACIÓN<br/>INICIAL</h3><p>{spatialEvaluationText}</p></div>
-                <div className="method-booking-details"><strong>Primera sesión privada · {evaluacionInicial.precio}</strong><ul><li>Valoración de tu nivel y experiencia</li><li>Observación técnica y objetivos</li><li>{evaluacionInicial.nota}</li></ul><p>No necesitas comprar material. Si no tienes, lo llevo yo.</p></div>
-                <div className="method-booking-action"><a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>RESERVAR EVALUACIÓN · 30 € ↗</span></a><small>Sin permanencia · Primera sesión privada</small></div>
-              </section>
-              <span className="method-coordinate">SML / METHOD — {String(activeMethodIndex + 1).padStart(2, '0')} : 04</span>
+      <section className="method-page__steps" aria-label="Las cuatro fases del método">
+        {STEPS.map((step) => (
+          <article className="method-step" key={step.number} id={`metodo-${step.number}`}>
+            <div className="method-step__meta">
+              <span className="method-step__number">{step.number}</span>
+              <span className="method-step__line" />
             </div>
-          </div>
-</section>
+            <div className="method-step__content">
+              <h2>{step.title}</h2>
+              <p className="method-step__lead">{step.lead}</p>
+              <p className="method-step__body">{step.body}</p>
+              <ul className="method-step__tags">
+                {step.tags.map((tag) => <li key={tag}>{tag}</li>)}
+              </ul>
+            </div>
+            <span className="method-step__ghost" aria-hidden="true">{step.number}</span>
+          </article>
+        ))}
+      </section>
 
+      <footer className="method-page__footer">
+        <p>UN CICLO CONTINUO. UNA MEJORA QUE PUEDES COMPROBAR.</p>
+        <div>
+          <button type="button" onClick={returnToJourney}>← Volver al recorrido</button>
+          <a href="/#reservar">Reservar evaluación <span>↗</span></a>
+        </div>
+      </footer>
     </main>
-    <footer className="site-footer method-page-footer">
-      <a href="/">← Volver al inicio</a>
-    </footer>
-  </>;
+  );
 }
