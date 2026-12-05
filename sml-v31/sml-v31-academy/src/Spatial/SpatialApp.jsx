@@ -196,7 +196,7 @@ function App() {
               <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar evaluación · 30 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
             <p className="hero-cta-note">Sesión privada de evaluación. Si contratas un plan mensual, descontamos los 30 € del primer mes.</p>
-
+            <div className="hero-method-discovery"><a className="hero-method-link" href="/metodo">Descubrir metodologías <span aria-hidden="true">↗</span></a></div>
           </div>
           <aside className="hero-spatial-console" aria-label="Elige cómo quieres entrenar">
             <div className="hero-benefits" aria-label="Qué incluye el entrenamiento">
@@ -217,7 +217,6 @@ function App() {
         <div className="scroll-cue">DESLIZA PARA EXPLORAR ↓</div>
         </div>
       </Chapter>
-      <div className="hero-method-discovery"><a className="hero-method-link" href="/metodo">Descubrir metodologías <span aria-hidden="true">↗</span></a></div>
       <Chapter id="slot" className="spatial-chapter spatial-chapter--pricing">
       <div id="entrenamiento" className="journey-section content-section pricing-section">
         <div className="pricing-format-chooser">

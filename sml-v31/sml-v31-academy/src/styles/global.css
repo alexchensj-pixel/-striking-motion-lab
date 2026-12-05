@@ -603,9 +603,3 @@ h3.al__stepHead { cursor: default; }
 ... (output truncated, full output saved to: /mnt/files/.composio/output/exec_mine_stdout.txt)
 To view the full output, run code: open('/mnt/files/.composio/output/exec_mine_stdout.txt').read()
 Or use COMPOSIO_BASH_TOOL: 'cat /mnt/files/.composio/output/exec_mine_stdout.txt' / 'head -n 100 /mnt/files/.composio/output/exec_mine_stdout.txt' / 'tail -n 100 /mnt/files/.composio/output/exec_mine_stdout.txt'
-/* Optional methodology discovery below the homepage hero */
-.hero-method-discovery{position:relative;z-index:2;display:flex;justify-content:center;padding:18px 24px 24px;background:#080a0d}
-.hero-method-link{display:inline-flex;align-items:center;gap:12px;padding:12px 18px;border:1px solid rgba(255,255,255,.2);color:#e8e5df;text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:border-color .2s,color .2s}
-.hero-method-link span{color:#e36a42;font-size:16px}
-.hero-method-link:hover,.hero-method-link:focus-visible{border-color:#e36a42;color:#fff}
-@media(max-width:700px){.hero-method-discovery{padding:12px 18px 18px}}

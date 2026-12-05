@@ -1829,3 +1829,10 @@ article.format-service-card::before,article.format-service-card::after{display:n
     line-height: 1.58 !important;
   }
 }
+
+/* Optional methodology discovery link: directly below the hero message */
+.hero-method-discovery{display:flex;justify-content:flex-start;margin:18px 0 0}
+.hero-method-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:11px 15px;border:1px solid rgba(227,106,66,.72);background:rgba(8,10,13,.72);color:#f0ede8;text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,border-color .2s,color .2s}
+.hero-method-link span{color:#e36a42;font-size:16px;line-height:1}
+.hero-method-link:hover,.hero-method-link:focus-visible{background:rgba(227,106,66,.12);border-color:#e36a42;color:#fff;outline-offset:3px}
+@media(max-width:760px){.hero-method-discovery{margin-top:14px}.hero-method-link{min-height:42px;padding:10px 13px;font-size:9px}}
