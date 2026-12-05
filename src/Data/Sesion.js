@@ -54,5 +54,27 @@ export const sesion = {
       ['q', ['NO USAMOS EL TIEMPO PARA LO QUE PUEDES HACER POR TU CUENTA.']],
       ['p', 'Las rutinas individuales pueden complementar las sesiones presenciales, pero no sustituirlas. El tiempo conmigo es para lo que necesita supervisión, corrección y respuesta directa.'],
     ] },
+    { id: 'evolucion', n: '09', k: 'TU ENTRENAMIENTO EVOLUCIONA', bloques: [
+      ['h', ['LA FRECUENCIA DETERMINA', 'HASTA DÓNDE PODEMOS LLEGAR.']],
+      ['p', 'No es solo tener más sesiones: es poder distribuir los contenidos y construir una progresión que sería difícil conseguir con una única sesión a la semana.'],
+    ] },
+    { id: 'arsenal', n: '10', k: 'ARSENAL · 1 SESIÓN/SEMANA', bloques: [
+      ['h', ['CONSTRUIR LA BASE.']],
+      ['p', 'Una primera toma de contacto y un desarrollo progresivo:'],
+      ['l', ['Fundamentos técnicos.', 'Mecánica de golpes y patadas.', 'Coordinación y combinaciones.', 'Corrección de postura y ejecución.', 'Trabajo con paos y manoplas.']],
+      ['p', 'El objetivo es una base sólida, sin introducir demasiada información de golpe.'],
+    ] },
+    { id: 'striker', n: '11', k: 'STRIKER · 2 SESIONES/SEMANA', bloques: [
+      ['h', ['DESARROLLAR MÁS HABILIDADES.']],
+      ['p', 'Distribuyo el trabajo entre diferentes aspectos del combate:'],
+      ['l', ['Una sesión más enfocada a paos, combinaciones y aplicación técnica.', 'Otra centrada en técnica, defensas, tibiales y ejercicios por parejas que simulan situaciones de combate.']],
+      ['p', 'Así trabajamos distintas habilidades con más continuidad y profundidad.'],
+    ] },
+    { id: 'fight-iq', n: '12', k: 'FIGHT IQ · 3 SESIONES/SEMANA', bloques: [
+      ['h', ['UNA PREPARACIÓN MÁS COMPLETA.']],
+      ['l', ['Trabajo técnico más específico.', 'Ataques, defensas y contraataques.', 'Ejercicios de timing y distancia.', 'Situaciones de combate más complejas.', 'Sparring progresivo, cuando el nivel y la preparación lo permiten.']],
+      ['p', 'Además, el entrenamiento no termina con la sesión presencial: puedo complementarlo con rutinas individuales de resistencia cardiovascular, explosividad, fuerza y transferencia de fuerza, resistencia muscular y acondicionamiento.'],
+      ['p', 'Es una vía de preparación que puede acercarte a un nivel amateur principiante, según tu evolución, constancia y condiciones. No es una promesa automática.'],
+    ] },
   ],
 };
