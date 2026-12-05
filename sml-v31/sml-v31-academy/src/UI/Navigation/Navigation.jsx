@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useStore } from '../../App/store.js';
 import { goToSection, irAReservar } from '../../Scene/Transitions/navigation.js';
 
-// NAVEGACIÓN = destinos principales de la web. Método es una página pública accesible desde el menú.
+// NAVEGACI\u00d3N = destinos principales de la web. M\u00e9todo es una p\u00e1gina p\u00fablica accesible desde el men\u00fa.
 const MAIN = [
   { id: 'training', label: 'Entrenamiento', target: 'training' },
   { id: 'founder', label: 'Sobre Chen', target: 'founder' },
@@ -41,9 +41,9 @@ export default function Navigation() {
   const go = (target) => { setOpen(false); goToSection(target); };
 
   return (
-    <nav className="nav" aria-label="Navegación principal" data-open={open}>
+    <nav className="nav" aria-label="Navegaci\u00f3n principal" data-open={open}>
       <button type="button" className="nav__toggle" aria-expanded={open} aria-controls="nav-list" onClick={() => setOpen((o) => !o)}>
-        {open ? 'Cerrar' : 'Menú'}
+        {open ? 'Cerrar' : 'Men\u00fa'}
       </button>
       <ul id="nav-list" className="nav__list">
         {MAIN.map((it) => (
@@ -55,7 +55,7 @@ export default function Navigation() {
         ))}
         <li data-id="method">
           <button type="button" onClick={() => { setOpen(false); window.location.assign('/metodo'); }}>
-            Método
+            MÉTODO
           </button>
         </li>
         <li data-id="academy">

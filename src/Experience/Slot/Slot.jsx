@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Chapter from '../Chapter.jsx';
+import SessionJourney from './SessionJourney.jsx';
 import GrupoFinder from './GrupoFinder.jsx';
 import { slotState, reflectDrum, pingMachine, pullLever } from './slotState.js';
 import {
@@ -361,6 +362,7 @@ export default function Slot() {
           )}
         </Placa>
       </div>
+      <SessionJourney />
     </Chapter>
   );
 }

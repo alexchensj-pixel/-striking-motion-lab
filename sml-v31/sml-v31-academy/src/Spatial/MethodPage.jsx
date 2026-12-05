@@ -1,6 +1,6 @@
+import './method-page.css';
 import React, { useEffect, useRef, useState } from 'react';
 import { site, advisorySubstages, evaluacionInicial } from '../Data/Content.js';
-import './method-page.css';
 
 const spatialEvaluationText = 'No es una clase de prueba: es una sesión privada para analizar tu punto de partida, observar cómo te mueves y definir qué necesitas trabajar.';
 const methodStepMedia = [null, { video: '/method-movement.mp4', poster: '/method-movement-poster.webp', src: '/method-movement-poster.webp', width: 512, height: 848 }, null, null];
@@ -10,7 +10,6 @@ function DeferredMethodVideo({ media }) {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return undefined;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
     let requested = false;
     const loadVideo = () => {
       if (requested) return;
@@ -32,6 +31,14 @@ function DeferredMethodVideo({ media }) {
 
 export default function MethodPage() {
   const [activeMethodIndex, setActiveMethodIndex] = useState(0);
+  const selectMethodTab = (event, index) => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      const next = (index + (event.key === 'ArrowRight' ? 1 : 3)) % 4;
+      setActiveMethodIndex(next);
+      document.getElementById(`method-tab-${next}`)?.focus();
+    }
+  };
   return <>
     <a className="skip-link" href="#metodo">Saltar al método</a>
     <header className="topbar method-page-topbar">
@@ -62,19 +69,17 @@ export default function MethodPage() {
               </header>
 
               <div className="method-journey-heading"><span>01 — 04</span><p>EL CICLO DE APRENDIZAJE</p><span>STRIKING MOTION LAB / MADRID</span></div>
-              <div className="method-journey">
-                {advisorySubstages.slice(1, 5).map((step, i) => {
-                  const media = methodStepMedia[i];
-                  return <article className={`method-step ${media ? 'has-media' : 'no-media'} ${activeMethodIndex === i ? 'is-active' : ''}`} key={step.id}>
-                    <button className="method-step-copy" type="button" aria-expanded={activeMethodIndex === i} onClick={() => setActiveMethodIndex(i)}>
-                      <span className="method-step-number">{step.num}</span>
-                      <span className="method-step-text"><strong>{step.n}</strong><span>{step.texto}</span></span>
-                      <span className="method-step-mark" aria-hidden="true">{activeMethodIndex === i ? '−' : '+'}</span>
-                    </button>
-                    {media && <figure className="method-step-visual">{media.video ? <DeferredMethodVideo media={media} /> : <img src={media.src} width={media.width} height={media.height} alt="Análisis biomecánico de un movimiento de combate con referencias articulares y mediciones técnicas" loading="lazy" decoding="async"/>}<span className="method-image-index">SML / MOVEMENT ANALYSIS</span></figure>}
-                  </article>;
-                })}
+              <div className="method-tabs" role="tablist" aria-label="Etapas del ciclo de aprendizaje">
+                {advisorySubstages.slice(1, 5).map((step, i) => <button key={step.id} id={`method-tab-${i}`} className={`method-tab ${activeMethodIndex === i ? 'is-active' : ''}`} type="button" role="tab" aria-selected={activeMethodIndex === i} aria-controls="method-panel" tabIndex={activeMethodIndex === i ? 0 : -1} onClick={() => setActiveMethodIndex(i)} onKeyDown={(event) => selectMethodTab(event, i)}><span>{step.num}</span><strong>{step.n}</strong></button>)}
               </div>
+              {(() => {
+                const step = advisorySubstages.slice(1, 5)[activeMethodIndex];
+                const media = methodStepMedia[activeMethodIndex];
+                return <article className={`method-step method-tab-panel ${media ? 'has-media' : 'no-media'}`} id="method-panel" role="tabpanel" aria-labelledby={`method-tab-${activeMethodIndex}`}>
+                  <div className="method-step-copy"><span className="method-step-number">{step.num}</span><span className="method-step-text"><strong>{step.n}</strong><span>{step.texto}</span></span></div>
+                  {media && <figure className="method-step-visual">{media.video ? <DeferredMethodVideo media={media} /> : <img src={media.src} width={media.width} height={media.height} alt="Análisis biomecánico de un movimiento de combate con referencias articulares y mediciones técnicas" loading="lazy" decoding="async"/>}<span className="method-image-index">SML / MOVEMENT ANALYSIS</span></figure>}
+                </article>;
+              })()}
 
               <div className="method-closing-panel"><p>MUCHO MÁS QUE ENTRENAR</p><h3>No solo entrenas. <span>Entiendes qué estás desarrollando.</span></h3><small>Aprende, comprende tu movimiento y construye tu propia evolución.</small></div>
 

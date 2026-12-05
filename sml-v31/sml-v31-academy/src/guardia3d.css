@@ -9,9 +9,16 @@
 /* Compact mode for the AI coach embedded demo. */
 .lab3d.is-embed{min-height:0;padding:10px;gap:10px;overflow:hidden}
 .lab3d.is-embed>header,.lab3d.is-embed>.labintro,.lab3d.is-embed>.academy-links,.lab3d.is-embed>.labnote,.lab3d.is-embed>footer{display:none}
-.lab3d.is-embed .phaseguide,.lab3d.is-embed .technique-card,.lab3d.is-embed .speedcontrol{display:none}
+.lab3d.is-embed .technique-card,.lab3d.is-embed .speedcontrol{display:none}
+.lab3d.is-embed .phaseguide{display:block;margin:8px 0 10px;padding:10px;border-color:#343b46}
+.lab3d.is-embed .phaseguide>strong{font-size:9px}
+.lab3d.is-embed .phaseguide p{font-size:10px}
+.lab3d.is-embed .phasegrid button{background:#171c22;border:1px solid #343c46;border-radius:6px;color:#e8ebef;padding:8px 6px;font-size:9px}
+.lab3d.is-embed .phasegrid button.phaseactive{border-color:#d71935;background:#3a1720;color:#fff}
+.lab3d.is-embed .phase-scrub{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;color:#aab2bc;font-size:10px}
+.lab3d.is-embed .phase-scrub input{grid-column:1/-1;width:100%;accent-color:#d71935}
 .lab3d.is-embed,body:has(.lab3d.is-embed){overflow:hidden}
-.lab3d.is-embed .viewer{height:235px;min-height:235px;max-height:235px}
+.lab3d.is-embed .viewer{height:190px;min-height:190px;max-height:190px}
 .lab3d.is-embed .viewerlabel{font-size:8px}
 .lab3d.is-embed .labcontrols{gap:5px;flex-wrap:wrap}
 .lab3d.is-embed .labcontrols button{padding:7px 9px;font-size:10px}
@@ -23,4 +30,4 @@
 .lab3d.is-embed .technique-card h2{font-size:17px}
 .lab3d.is-embed .technique-columns{gap:10px}
 .lab3d.is-embed .technique-columns li{font-size:10px}
-@media(max-width:600px){.lab3d.is-embed{padding:8px}.lab3d.is-embed .viewer{height:175px;min-height:175px;max-height:175px}.lab3d.is-embed .technique-columns{grid-template-columns:1fr}}
+@media(max-width:600px){.lab3d.is-embed{padding:8px}.lab3d.is-embed .viewer{height:165px;min-height:165px;max-height:165px}.lab3d.is-embed .technique-columns{grid-template-columns:1fr}}
