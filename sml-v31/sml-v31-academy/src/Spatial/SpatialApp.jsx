@@ -3,7 +3,7 @@ import LegacyWorld from './LegacyWorld.jsx';
 import Chapter from '../Experience/Chapter.jsx';
 import Threshold from '../Scene/Transitions/Threshold.jsx';
 import {
-  site, hero, advisorySubstages, evaluacionInicial,
+  site, hero,
   dossierItems, reserva, faq, empresas, cierre, waLink
 } from '../Data/Content.js';
 import { image, eci, entrenamientoMedia, fotosSesion } from '../Data/Media.js';
@@ -40,42 +40,6 @@ const credentialItems = [
 ];
 const SessionPhoto = ({ photo, alt, caption, framing = 'portrait' }) => <figure className={`service-media service-media--portrait ${framing === 'wide' ? 'service-media--wide' : ''}`}><img src={photo.src} width={photo.width} height={photo.height} alt={alt} loading="eager" decoding="async"/><figcaption>{caption}</figcaption></figure>;
 
-function DeferredMethodVideo({ media }) {
-  const videoRef = useRef(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return undefined;
-
-    let requested = false;
-    const loadVideo = () => {
-      if (requested) return;
-      requested = true;
-      video.src = media.video;
-      video.load();
-      const playback = video.play();
-      if (playback && typeof playback.catch === 'function') playback.catch(() => {});
-    };
-
-    if (!('IntersectionObserver' in window)) {
-      loadVideo();
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        loadVideo();
-        observer.disconnect();
-      }
-    }, { rootMargin: '240px 0px' });
-
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, [media.video]);
-
-  return <video ref={videoRef} poster={media.poster} width={media.width} height={media.height} autoPlay muted loop playsInline preload="none" aria-label="Análisis biomecánico de un movimiento de combate con referencias articulares y mediciones técnicas" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: `${media.width} / ${media.height}`, objectFit: 'contain', background: '#07090c' }} />;
-}
-const methodStepMedia = [null, { video: '/method-movement.mp4', poster: '/method-movement-poster.webp', src: '/method-movement-poster.webp', width: 512, height: 848 }, null, null];
 const money = (value) => `${Number(value).toLocaleString('es-ES', { maximumFractionDigits: 2 })} €`;
 
 const monthlyPlanCopy = {
@@ -120,11 +84,6 @@ function App() {
   const [activeService, setActiveService] = useState('grupos');
   const [kitGloveColor, setKitGloveColor] = useState('black');
   const kitGloveImages = { black: '/images/kit/venum-black.webp', blue: '/images/kit/venum-blue.webp' };
-  const [activeMethodIndex, setActiveMethodIndex] = useState(0);
-  const handleMethodProgress = (progress) => {
-    const nextStep = Math.min(3, Math.floor(Math.max(0, Math.min(0.999, progress)) * 4));
-    setActiveMethodIndex((current) => current === nextStep ? current : nextStep);
-  };
   const [bookingVisible, setBookingVisible] = useState(false);
   const [worldReady, setWorldReady] = useState(false);
 
@@ -237,6 +196,7 @@ function App() {
               <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar evaluación · 30 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
             <p className="hero-cta-note">Sesión privada de evaluación. Si contratas un plan mensual, descontamos los 30 € del primer mes.</p>
+
           </div>
           <aside className="hero-spatial-console" aria-label="Elige cómo quieres entrenar">
             <div className="hero-benefits" aria-label="Qué incluye el entrenamiento">
@@ -257,51 +217,7 @@ function App() {
         <div className="scroll-cue">DESLIZA PARA EXPLORAR ↓</div>
         </div>
       </Chapter>
-      <Threshold from="entrada" to="asesoria-lab" />
-        <Chapter id="asesoria-lab" className="spatial-chapter spatial-chapter--method" onProgress={handleMethodProgress}>
-          <div id="metodo" className="method-section journey-section">
-            <div className="method-stage">
-              <header className="method-intro">
-                <div className="method-intro-copy">
-                  <p className="eyebrow">EL MÉTODO <span>— CICLO DE APRENDIZAJE</span></p>
-                  <h2>UN ENTRENAMIENTO QUE <em>EVOLUCIONA CONTIGO.</em></h2>
-                  <p className="method-lead">Técnica, análisis y progreso real. Un proceso estructurado para que aprendas, mejores tu técnica y desarrolles tus capacidades.</p>
-                </div>
-                <div className="method-pillars" aria-label="Pilares del método">
-                  <div><span className="method-pillar-icon">⌁</span><strong>Multidisciplinar</strong><small>Boxeo · K1 · Muay Thai</small></div>
-                  <div><span className="method-pillar-icon">⌖</span><strong>Análisis</strong><small>Del movimiento</small></div>
-                  <div><span className="method-pillar-icon">◇</span><strong>Corrección</strong><small>Personalizada</small></div>
-                  <div><span className="method-pillar-icon">↗︎</span><strong>Progreso</strong><small>Medible</small></div>
-                </div>
-              </header>
-
-              <div className="method-journey-heading"><span>01 — 04</span><p>EL CICLO DE APRENDIZAJE</p><span>STRIKING MOTION LAB / MADRID</span></div>
-              <div className="method-journey">
-                {advisorySubstages.slice(1, 5).map((step, i) => {
-                  const media = methodStepMedia[i];
-                  return <article className={`method-step ${media ? 'has-media' : 'no-media'} ${activeMethodIndex === i ? 'is-active' : ''}`} key={step.id}>
-                    <button className="method-step-copy" type="button" aria-expanded={activeMethodIndex === i} onClick={() => setActiveMethodIndex(i)}>
-                      <span className="method-step-number">{step.num}</span>
-                      <span className="method-step-text"><strong>{step.n}</strong><span>{step.texto}</span></span>
-                      <span className="method-step-mark" aria-hidden="true">{activeMethodIndex === i ? '−' : '+'}</span>
-                    </button>
-                    {media && <figure className="method-step-visual">{media.video ? <DeferredMethodVideo media={media} /> : <img src={media.src} width={media.width} height={media.height} alt="Análisis biomecánico de un movimiento de combate con referencias articulares y mediciones técnicas" loading="lazy" decoding="async"/>}<span className="method-image-index">SML / MOVEMENT ANALYSIS</span></figure>}
-                  </article>;
-                })}
-              </div>
-
-              <div className="method-closing-panel"><p>MUCHO MÁS QUE ENTRENAR</p><h3>No solo entrenas. <span>Entiendes qué estás desarrollando.</span></h3><small>Aprende, comprende tu movimiento y construye tu propia evolución.</small></div>
-
-              <section className="method-booking" aria-label="Reserva de evaluación inicial">
-                <div className="method-booking-copy"><span>{evaluacionInicial.kickerMetodo}</span><h3>EVALUACIÓN<br/>INICIAL</h3><p>{spatialEvaluationText}</p></div>
-                <div className="method-booking-details"><strong>Primera sesión privada · {evaluacionInicial.precio}</strong><ul><li>Valoración de tu nivel y experiencia</li><li>Observación técnica y objetivos</li><li>{evaluacionInicial.nota}</li></ul><p>No necesitas comprar material. Si no tienes, lo llevo yo.</p></div>
-                <div className="method-booking-action"><a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>RESERVAR EVALUACIÓN · 30 € ↗</span></a><small>Sin permanencia · Primera sesión privada</small></div>
-              </section>
-              <span className="method-coordinate">SML / METHOD — {String(activeMethodIndex + 1).padStart(2, '0')} : 04</span>
-            </div>
-          </div>
-        </Chapter>
-      <Threshold from="asesoria-lab" to="slot" />
+      <div className="hero-method-discovery"><a className="hero-method-link" href="/metodo">Descubrir metodologías <span aria-hidden="true">↗</span></a></div>
       <Chapter id="slot" className="spatial-chapter spatial-chapter--pricing">
       <div id="entrenamiento" className="journey-section content-section pricing-section">
         <div className="pricing-format-chooser">
