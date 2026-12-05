@@ -55,7 +55,7 @@ export default function Navigation() {
         ))}
         <li data-id="method">
           <button type="button" onClick={() => { setOpen(false); window.location.assign('/metodo'); }}>
-            Descubrir m\u00e9todo
+            MÉTODO
           </button>
         </li>
         <li data-id="academy">
