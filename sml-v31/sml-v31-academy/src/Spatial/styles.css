@@ -1983,3 +1983,15 @@ article.format-service-card::before,article.format-service-card::after{display:n
   .training-step-number { margin: 0; }
   .training-step-top { margin-top: 0; padding-top: 0; }
 }
+/* Swipe-first controls for the main-site training carousel. */
+.training-swipe-hint{margin-left:auto;margin-right:14px;color:rgba(231,237,242,.58);font-size:.78rem;letter-spacing:.025em}
+.training-swipe-hint span{padding-left:5px;color:#e36a42;font-size:1.15rem}
+.training-experience-grid{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;cursor:grab}
+.training-experience-arrows button{width:58px;height:50px;border-radius:999px;font-size:1.35rem;touch-action:manipulation}
+@media(max-width:700px){
+ .training-swipe-hint{display:inline-flex;align-items:center;margin-right:10px;font-size:.7rem;white-space:nowrap}
+ .training-experience-arrows{gap:8px}
+ .training-experience-arrows button{width:54px;height:48px;font-size:1.3rem}
+ .training-experience-grid{scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+ .training-step{scroll-snap-align:center;scroll-snap-stop:always}
+}
