@@ -370,7 +370,7 @@ function App() {
             <p className="lead">De cero a aprender a golpear. Una sesión guiada, adaptada a tu nivel y a tus objetivos. Estos son los momentos que pueden formar parte del entrenamiento.</p>
           </div>
           <div className="training-experience-navigation">
-            <span className="training-experience-count" aria-live="polite"><strong>{String(trainingStepIndex + 1).padStart(2, '0')}</strong><span> / 06</span></span>
+            <span className="training-experience-count" aria-live="polite"><strong>{String(trainingStepIndex + 1).padStart(2, '0')}</strong><span> / 07</span></span>
             <span className="training-swipe-hint">Desliza para descubrir las fases <span aria-hidden="true">↔</span></span>
 
           </div>
@@ -380,10 +380,11 @@ function App() {
             <article className={`training-step ${trainingStepIndex === 2 ? 'is-active' : ''}`} data-index="03"><span className="training-step-number">03</span><div className="training-step-top"><h3>Desarrollo de golpes y movimientos</h3><span>10–15 min aprox.</span></div><p>Incorporamos progresivamente golpes de puño, patadas y combinaciones que conectan el tren superior y el inferior.</p></article>
             <article className={`training-step ${trainingStepIndex === 3 ? 'is-active' : ''}`} data-index="04"><span className="training-step-number">04</span><div className="training-step-top"><h3>Trabajo técnico y correcciones</h3><span>10–15 min aprox.</span></div><p>Trabajamos postura, mecánica, rotación corporal, combinaciones, defensas y respuestas según lo que necesites mejorar.</p></article>
             <article className={`training-step ${trainingStepIndex === 4 ? 'is-active' : ''}`} data-index="05"><span className="training-step-number">05</span><div className="training-step-top"><h3>Trabajo con paos</h3><span>15–25 min aprox.</span></div><p>Me equipo contigo y trabajamos directamente. Marco las acciones, recibo tus golpes y adapto el ritmo y el contacto a tus capacidades. Habitualmente realizamos entre 3 y 5 rounds.</p></article>
-            <article className={`training-step training-step--resistance ${trainingStepIndex === 5 ? 'is-active' : ''}`} data-index="06"><span className="training-step-number">06</span><div className="training-step-top"><h3>Bloque final de resistencia</h3><span>3–5 min aprox.</span></div><p>Una secuencia para trabajar ritmo, velocidad y potencia:</p><ul><li>10 patadas con cada pierna</li><li>20 golpes rectos (1-2)</li><li>20 crochets</li><li>5 patadas con cada pierna</li></ul><p>Primero buscamos velocidad y ritmo, con poca fuerza. En las patadas finales aumentamos la intensidad y buscamos potencia.</p></article>
+            <article className={`training-step ${trainingStepIndex === 5 ? 'is-active' : ''}`} data-index="06"><span className="training-step-number">06</span><div className="training-step-top"><h3>Clinch y combate a corta distancia</h3><span>Según nivel y objetivos</span></div><p>Una de las señas de identidad del Muay Thai. Aprendemos a controlar la posición, trabajar los agarres, mantener o romper el equilibrio, enlazar rodillas y salir de la distancia corta con criterio técnico.</p></article>
+            <article className={`training-step training-step--resistance ${trainingStepIndex === 6 ? 'is-active' : ''}`} data-index="07"><span className="training-step-number">07</span><div className="training-step-top"><h3>Bloque final de resistencia</h3><span>3–5 min aprox.</span></div><p>Una secuencia para trabajar ritmo, velocidad y potencia:</p><ul><li>10 patadas con cada pierna</li><li>20 golpes rectos (1-2)</li><li>20 crochets</li><li>5 patadas con cada pierna</li></ul><p>Primero buscamos velocidad y ritmo, con poca fuerza. En las patadas finales aumentamos la intensidad y buscamos potencia.</p></article>
           </div>
           <div className="training-experience-dots" role="group" aria-label="Elegir fase del entrenamiento">
-            {Array.from({ length: 6 }, (_, index) => (
+            {Array.from({ length: 7 }, (_, index) => (
               <button key={index} type="button" className={trainingStepIndex === index ? 'is-active' : ''} onClick={() => goToTrainingStep(index)} aria-label={`Ir a la fase ${index + 1}`} aria-current={trainingStepIndex === index ? 'step' : undefined} />
             ))}
           </div>
