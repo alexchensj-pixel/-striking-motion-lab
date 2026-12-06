@@ -126,8 +126,33 @@ export default function SalesLanding() {
         <div className="sml-v3__groups-visual"><div className="sml-v3__map"><span className="sml-v3__map-label">MADRID</span><i className="pin pin--one">01</i><i className="pin pin--two">02</i><b>ESTADIO<br/>METROPOLITANO</b><small>PARQUE DE ROMA</small></div><img src="/IMG_3492.webp" alt="Sesión de entrenamiento en grupo" loading="lazy"/></div>
       </section>
 
+      <section className="sml-v3__reviews sml-v3__section" id="resenas">
+        <div className="sml-v3__reviews-heading">
+          <SectionLabel n="08">OPINIONES REALES</SectionLabel>
+          <h2>Progreso que<br/><em>se nota.</em></h2>
+          <p>No tienes que imaginar cómo es entrenar conmigo. Esto es lo que cuentan quienes ya han pasado por las clases.</p>
+        </div>
+        <div className="sml-v3__reviews-grid">
+          <article className="sml-v3__review-card sml-v3__review-card--featured" aria-label="Reseña de Google de Juan Vara">
+            <div className="sml-v3__review-top"><span className="sml-v3__review-avatar">J</span><div className="sml-v3__review-author"><strong>Juan Vara</strong><small>Reseña de Google · Hace 6 meses</small></div><span className="sml-v3__review-stars" aria-label="5 de 5 estrellas">★★★★★</span></div>
+            <blockquote>“El mejor entrenador que he tenido. Se adapta a todos los niveles. Te anima y corrige con mucha paciencia. Siempre tiene ejercicios preparados por secciones. Te graba las clases y luego te las manda recordando lo que se puede mejorar y cómo entrenarlo sólo en casa. Llevo unos meses con él y he mejorado muchísimo física, técnica y mentalmente. Espero seguir teniéndolo como entrenador muchos años más.”</blockquote>
+            <a href={site.maps} target="_blank" rel="noreferrer">Leer reseñas en Google <span>↗</span></a>
+          </article>
+          <article className="sml-v3__review-card" aria-label="Reseña de Google de Cris">
+            <div className="sml-v3__review-top"><span className="sml-v3__review-avatar sml-v3__review-avatar--clay">C</span><div className="sml-v3__review-author"><strong>Cris</strong><small>Reseña de Google · Hace 4 meses</small></div><span className="sml-v3__review-stars" aria-label="5 de 5 estrellas">★★★★★</span></div>
+            <blockquote>“Encontrar a Chen fue todo un acierto! El gimnasio nunca fue para mí y por eso decidí empezar a entrenar Muay Thai. Tener a Chen como entrenador hace que todo sea mucho más fácil. Gracias a él no solo estoy mejorando mi condición física, sino que también estoy disfrutando muchísimo de todo el proceso de aprendizaje. Es muuuy paciente, explica las técnicas de forma clara y siempre se adapta a mis necesidades y a mi ritmo. Lo súper recomiendo!”</blockquote>
+            <a href={site.maps} target="_blank" rel="noreferrer">Leer reseñas en Google <span>↗</span></a>
+          </article>
+          <article className="sml-v3__review-card" aria-label="Reseña de Google de Guillermo">
+            <div className="sml-v3__review-top"><span className="sml-v3__review-avatar sml-v3__review-avatar--blue">G</span><div className="sml-v3__review-author"><strong>Guillermo</strong><small>Reseña de Google · Hace 7 meses</small></div><span className="sml-v3__review-stars" aria-label="5 de 5 estrellas">★★★★★</span></div>
+            <blockquote>“Alex es enormemente comprometido y formal. En clase se adapta a tus necesidades y pone todas las facilidades para que puedas aprender, además es muy didáctico. Es un gran profesional y una estupenda persona, de esas que no es fácil encontrar.”</blockquote>
+            <a href={site.maps} target="_blank" rel="noreferrer">Leer reseñas en Google <span>↗</span></a>
+          </article>
+        </div>
+      </section>
+
       <section className="sml-v3__faq sml-v3__section" id="contacto">
-        <div className="sml-v3__faq-side"><SectionLabel n="08">FAQ Y CONTACTO</SectionLabel><h2>Preguntas<br/><em>frecuentes.</em></h2><p>Resolvemos las dudas más habituales antes de empezar.</p><img src="/IMG_3495.webp" alt="Guantes de entrenamiento" loading="lazy"/></div>
+        <div className="sml-v3__faq-side"><SectionLabel n="09">FAQ Y CONTACTO</SectionLabel><h2>Preguntas<br/><em>frecuentes.</em></h2><p>Resolvemos las dudas más habituales antes de empezar.</p><img src="/IMG_3495.webp" alt="Guantes de entrenamiento" loading="lazy"/></div>
         <div className="sml-v3__faq-content"><div className="sml-v3__accordions">{faqs.map(([q,a],i)=><details key={q} open={i===0}><summary>{q}<span>＋</span></summary><p>{a}</p></details>)}</div>
           <div className="sml-v3__ready"><h3>¿Listo para empezar?</h3><p>Reserva tu evaluación, resuelve tus dudas o cuéntame tus objetivos. Te responderé personalmente.</p><a className="sml-v3__button" href="#reserva">Reservar evaluación · 30 € ↗</a></div>
           <div className="sml-v3__contact-links"><a href={waLink('Hola, quiero información sobre los entrenamientos.')}><b>◉</b>WhatsApp<small>Respuesta rápida</small></a><a href={site.instagram.url}><b>◎</b>Instagram<small>Contacto directo</small></a><a href={site.maps}><b>⌖</b>Madrid<small>Entrenamiento en tu zona</small></a></div>
@@ -135,7 +160,7 @@ export default function SalesLanding() {
       </section>
 
       <section className="sml-v3__booking sml-v3__section" id="reserva">
-        <div className="sml-v3__booking-heading"><SectionLabel n="09">PRIMER PASO</SectionLabel><h2>Empieza con una<br/><em>evaluación inicial.</em></h2><p>Sesión privada · 60 minutos · 30 €</p><small>Si después contratas un plan mensual, los 30 € se descuentan del primer pago.</small></div>
+        <div className="sml-v3__booking-heading"><SectionLabel n="10">PRIMER PASO</SectionLabel><h2>Empieza con una<br/><em>evaluación inicial.</em></h2><p>Sesión privada · 60 minutos · 30 €</p><small>Si después contratas un plan mensual, los 30 € se descuentan del primer pago.</small></div>
         <Calendly/>
       </section>
       <footer className="sml-v3__footer"><a className="sml-v3__logo" href="#inicio"><b>S<span>M</span>L</b><small>STRIKING MOTION LAB<br/>MADRID</small></a><p>Muay Thai · Boxeo · Kickboxing · K1</p><div><a href={waLink('Hola, quiero información sobre los entrenamientos.')}>WhatsApp</a><a href={site.instagram.url}>Instagram</a><a href={site.maps}>Ubicación</a></div><small>© {new Date().getFullYear()} Striking Motion Lab</small></footer>

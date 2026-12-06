@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { obtener, obtenerPorContactoId, crearAnalisisMovimiento, publicarAnalisisMovimiento } from './miSmlAirtable.js';
+import { obtener, obtenerPorContactoId, crearAnalisisMovimiento, publicarAnalisisMovimiento, publicarRutina } from './miSmlAirtable.js';
 
 test('Airtable: identidad Auth0 devuelve solo sus datos y filtra análisis visibles', async () => {
   process.env.AIRTABLE_BASE_ID = 'appTest'; process.env.AIRTABLE_TOKEN = 'pat_test';
@@ -144,3 +144,27 @@ test('Movement Analysis: solo publica un análisis vinculado al contacto', async
   assert.equal(denied.estado, 'not-found'); assert.equal(updates.length, 1);
 });
 
+
+
+test('Rutinas: publica solo si la rutina está vinculada al contacto', async () => {
+  process.env.AIRTABLE_BASE_ID = 'appTest'; process.env.AIRTABLE_TOKEN = 'pat_test';
+  const contactId = 'rec12345678901234';
+  const routineId = 'recABCDEFGHIJKLMN';
+  const updates = [];
+  const fetchTable = async (table) => {
+    if (table === 'Contactos') return { records: [{ id: contactId, fields: { 'Rutinas Mi SML': [{ id: routineId }] } }] };
+    if (table === 'Rutinas Mi SML') return { records: [{ id: routineId, fields: { Cliente: [{ id: contactId }] } }] };
+    return { records: [] };
+  };
+  const updateRecord = async (...args) => updates.push(args);
+  const result = await publicarRutina({ contactId, routineId }, { fetchTable, updateRecord });
+  assert.equal(result.estado, 'published');
+  assert.equal(updates.length, 1);
+  assert.equal(updates[0][0], 'Rutinas Mi SML');
+  assert.equal(updates[0][1], routineId);
+  assert.equal(updates[0][2].Estado, 'Publicada');
+  assert.equal(updates[0][2]['Visible al cliente'], true);
+  const denied = await publicarRutina({ contactId, routineId: 'recOTHERABCDEFGHI' }, { fetchTable, updateRecord });
+  assert.equal(denied.estado, 'not-found');
+  assert.equal(updates.length, 1);
+});

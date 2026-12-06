@@ -471,6 +471,23 @@ export async function crearBorradorRutina(input, deps = {}) {
   return { estado: 'created', rutina: { id: created.id, ...fields, estado: 'Pendiente revisión', visible: false } };
 }
 
+export async function publicarRutina(input, deps = {}) {
+  const contactId = String(input?.contactId || '').trim();
+  const routineId = String(input?.routineId || '').trim();
+  if (!ID_CONTACTO.test(contactId) || !/^rec[A-Za-z0-9]{14}$/.test(routineId)) return { estado: 'invalid-input' };
+  if (!configurado()) throw Object.assign(new Error('Airtable no configurado'), { code: 'AIRTABLE_NOT_CONFIGURED' });
+  const get = deps.fetchTable || airtableFetch;
+  const contacts = await listByIds(CONTACTOS, [contactId], ['Rutinas Mi SML'], get);
+  if (!contacts.length || !linkedIds(contacts[0].fields?.['Rutinas Mi SML']).includes(routineId)) return { estado: 'not-found' };
+  const routines = await listByIds(RUTINAS, [routineId], ['Cliente'], get);
+  if (!routines.length || !linkedIds(routines[0].fields?.['Cliente']).includes(contactId)) return { estado: 'not-found' };
+  const updateRecord = deps.updateRecord || airtableUpdate;
+  const fechaPublicacion = new Date().toISOString().slice(0, 10);
+  const fields = { 'Estado': 'Publicada', 'Visible al cliente': true, 'Fecha publicación': fechaPublicacion };
+  await updateRecord(RUTINAS, routineId, fields);
+  return { estado: 'published', rutina: { id: routineId, ...fields } };
+}
+
 export async function crearAnalisisMovimiento(input, deps = {}) {
   const contactId = String(input?.contactId || '').trim();
   if (!ID_CONTACTO.test(contactId)) return { estado: 'invalid-input' };

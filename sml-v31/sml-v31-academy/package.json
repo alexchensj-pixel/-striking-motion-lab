@@ -1,4 +1,3 @@
-
 {
   "name": "@workspace/striking-motion-lab",
   "private": true,
@@ -11,8 +10,9 @@
     "test:mi-sml": "node --test server/miSml.test.mjs",
     "test:mi-sml-auth": "node --test server/miSmlAuth.test.mjs",
     "test:mi-sml-airtable": "node --test server/miSmlAirtable.test.mjs",
-    "test:mi-sml-all": "npm run test:mi-sml && npm run test:mi-sml-auth && npm run test:mi-sml-airtable && npm run test:mi-sml-routines",
-    "test:mi-sml-routines": "node --test server/miSmlRutinas.test.mjs"
+    "test:mi-sml-all": "npm run test:mi-sml && npm run test:mi-sml-auth && npm run test:mi-sml-airtable && npm run test:mi-sml-routines && npm run test:academy-progress",
+    "test:mi-sml-routines": "node --test server/miSmlRutinas.test.mjs",
+    "test:academy-progress": "node --test server/academyProgress.test.mjs"
   },
   "dependencies": {
     "@auth0/auth0-spa-js": "^2.1.3",

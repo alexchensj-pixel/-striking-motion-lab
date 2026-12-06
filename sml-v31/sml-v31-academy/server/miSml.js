@@ -2,6 +2,7 @@
 export const RUTA_ME = '/api/mi-sml/me';
 export const RUTA_ADMIN_CLIENTES = '/api/mi-sml/admin/clients';
 export const RUTA_ADMIN_GENERAR_RUTINA = '/api/mi-sml/admin/routines/generate';
+export const RUTA_ADMIN_PUBLICAR_RUTINA = '/api/mi-sml/admin/routines/publish';
 export const RUTA_ADMIN_INFORME_SESION = '/api/mi-sml/admin/sessions/report';
 export const RUTA_ADMIN_ANALISIS = '/api/mi-sml/admin/movement-analysis';
 export const RUTA_ADMIN_PUBLICAR_ANALISIS = '/api/mi-sml/admin/movement-analysis/publish';
@@ -17,10 +18,11 @@ const NO_AUTH = { 'www-authenticate': 'Bearer' };
 
 export async function atender({ method, pathname, authorization, body }, { verify, fuente = sinFuenteDeDatos, log = console.error, adminSub = '' }) {
   const generarRutinaPost = method === 'POST' && pathname === RUTA_ADMIN_GENERAR_RUTINA;
+  const publicarRutinaPost = method === 'POST' && pathname === RUTA_ADMIN_PUBLICAR_RUTINA;
   const informeSesionPost = method === 'POST' && pathname === RUTA_ADMIN_INFORME_SESION;
   const analisisPost = method === 'POST' && pathname === RUTA_ADMIN_ANALISIS;
   const publicarAnalisisPost = method === 'POST' && pathname === RUTA_ADMIN_PUBLICAR_ANALISIS;
-  if (method !== 'GET' && !generarRutinaPost && !informeSesionPost && !analisisPost && !publicarAnalisisPost) return cuerpo(405, { error: 'method-not-allowed' }, { allow: [RUTA_ADMIN_GENERAR_RUTINA, RUTA_ADMIN_INFORME_SESION, RUTA_ADMIN_ANALISIS, RUTA_ADMIN_PUBLICAR_ANALISIS].includes(pathname) ? 'POST' : 'GET' });
+  if (method !== 'GET' && !generarRutinaPost && !publicarRutinaPost && !informeSesionPost && !analisisPost && !publicarAnalisisPost) return cuerpo(405, { error: 'method-not-allowed' }, { allow: [RUTA_ADMIN_GENERAR_RUTINA, RUTA_ADMIN_PUBLICAR_RUTINA, RUTA_ADMIN_INFORME_SESION, RUTA_ADMIN_ANALISIS, RUTA_ADMIN_PUBLICAR_ANALISIS].includes(pathname) ? 'POST' : 'GET' });
   const token = tokenDe(authorization);
   if (!token) return cuerpo(401, { error: 'unauthenticated' }, NO_AUTH);
 
@@ -38,6 +40,17 @@ export async function atender({ method, pathname, authorization, body }, { verif
 
   const isAdmin = Boolean(String(adminSub || '').trim()) && identidad.sub === String(adminSub).trim();
   try {
+    if (publicarRutinaPost) {
+      if (!isAdmin) return cuerpo(403, { error: 'forbidden' });
+      if (!body || typeof body !== 'object' || Array.isArray(body)) return cuerpo(400, { error: 'invalid-input' });
+      if (typeof fuente.publicarRutina !== 'function') return cuerpo(503, { error: 'routine-publish-unavailable' });
+      const r = await fuente.publicarRutina(body);
+      if (r?.estado === 'invalid-input') return cuerpo(400, { error: 'invalid-input' });
+      if (r?.estado === 'not-found') return cuerpo(404, { error: 'not-found' });
+      if (r?.estado === 'published' && r.rutina) return cuerpo(200, { session: 'valid', data: 'routine-published', routine: r.rutina });
+      return cuerpo(500, { error: 'internal' });
+    }
+
     if (analisisPost || publicarAnalisisPost) {
       if (!isAdmin) return cuerpo(403, { error: 'forbidden' });
       if (!body || typeof body !== 'object' || Array.isArray(body)) return cuerpo(400, { error: 'invalid-input' });

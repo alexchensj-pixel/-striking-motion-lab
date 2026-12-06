@@ -142,3 +142,18 @@ test('Movement Analysis POST: solo admin puede crear y publicar análisis', asyn
   assert.equal(denied.status, 403); assert.equal(calls, 2);
 });
 
+
+
+test('PUBLICAR RUTINA: solo admin y únicamente una rutina vinculada al alumno', async () => {
+  const { atender, RUTA_ADMIN_PUBLICAR_RUTINA } = await import('./miSml.js');
+  let calls = 0;
+  const admin = { verify: async () => ({ sub: 'auth0|admin' }), adminSub: 'auth0|admin', fuente: {
+    publicarRutina: async (body) => { calls++; return { estado: 'published', rutina: { id: body.routineId } }; }
+  } };
+  const ok = await atender({ method: 'POST', pathname: RUTA_ADMIN_PUBLICAR_RUTINA, authorization: 'Bearer token', body: { contactId: 'rec12345678901234', routineId: 'recABCDEFGHIJKLMN' } }, admin);
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.data, 'routine-published');
+  const denied = await atender({ method: 'POST', pathname: RUTA_ADMIN_PUBLICAR_RUTINA, authorization: 'Bearer token', body: { contactId: 'rec12345678901234', routineId: 'recABCDEFGHIJKLMN' } }, { ...admin, verify: async () => ({ sub: 'auth0|student' }) });
+  assert.equal(denied.status, 403);
+  assert.equal(calls, 1);
+});
