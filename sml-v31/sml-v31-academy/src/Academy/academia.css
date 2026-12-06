@@ -497,3 +497,116 @@
 }
 
 @media(max-width:760px){.academy__discipline{padding:54px 22px}.academy__disciplinehead{grid-template-columns:1fr;gap:8px;margin-bottom:26px}.academy__disciplinegrid{grid-template-columns:1fr}.academy__disciplinegrid article{padding:24px 20px}.academy__disciplinegrid h3{margin:15px 0 10px}.academy__hero h1{font-size:clamp(48px,12vw,76px);line-height:.91;overflow-wrap:normal}.academy__heroactions{flex-wrap:wrap}.academy__heroactions .academy__button{gap:16px}}
+
+/* Responsive repair — iPhone, tablet and desktop */
+.academy,
+.academy__program,
+.academy__lessonpage,
+.academy__lessonlayout,
+.academy__lessonmain,
+.academy__module,
+.academy__moduleintro,
+.academy__lessons,
+.academy__lessonboard,
+.academy__passport,
+.academy__passportgrid,
+.academy__lessonvisual,
+.academy__videoSection,
+.academy__videogrid,
+.academy__videoplace {
+  min-width: 0;
+  max-width: 100%;
+}
+.academy img,
+.academy video,
+.academy svg,
+.academy canvas,
+.academy iframe {
+  max-width: 100%;
+}
+.academy h1,
+.academy h2,
+.academy h3,
+.academy p,
+.academy li,
+.academy button,
+.academy a,
+.academy small,
+.academy strong {
+  overflow-wrap: anywhere;
+}
+.academy__moduleintro,
+.academy__lessonrow,
+.academy__passportrow,
+.academy__lessonstage,
+.academy__boardgrid,
+.academy__boardillustration {
+  min-width: 0;
+}
+.academy__lessonrow {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+}
+.academy__lessonmeta { white-space: normal; text-align: right; }
+.academy__programhero > *,
+.academy__moduleshead > *,
+.academy__passporthead > *,
+.academy__lessonbottom > * { min-width: 0; }
+
+/* The previous full-bleed 100vw video breakout caused the page to exceed the iPhone viewport. */
+@media (max-width: 760px) {
+  .academy { width: 100%; max-width: 100%; overflow-x: clip; }
+  .academy__program,
+  .academy__lessonpage { width: 100%; max-width: 100%; padding-inline: 16px; }
+  .academy__videoSection--featured {
+    position: static;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 0;
+  }
+  .academy__videoSection--featured .academy__lessonstage { padding-inline: 0; }
+  .academy__videoSection--featured .academy__videoplace {
+    width: 100%; max-width: 100%; border-inline: 1px solid var(--ac-line);
+  }
+  .academy__module { width: 100%; padding: 16px; gap: 12px; }
+  .academy__moduleintro { grid-template-columns: 28px minmax(0, 1fr); gap: 9px; }
+  .academy__moduleintro h3 { font-size: clamp(20px, 6vw, 25px); line-height: 1.15; }
+  .academy__moduleintro p { line-height: 1.55; }
+  .academy__lessonrow { grid-template-columns: 28px minmax(0,1fr); gap: 9px; padding: 12px 0; }
+  .academy__lessonrow .academy__lessonmeta { grid-column: 2; text-align: left; font-size: 8px; }
+  .academy__lessonheading h1 { font-size: clamp(36px, 10vw, 58px); line-height: .98; }
+  .academy__lessonheading > p:last-child { font-size: 15px; line-height: 1.55; }
+  .academy__moduleshead h2 { font-size: clamp(28px, 8vw, 38px); line-height: 1; }
+  .academy__lessonboard { width: 100%; padding: 18px 14px; margin-inline: 0; }
+  .academy__boardtag { overflow-wrap: anywhere; }
+  .academy__boardtitle h2 { font-size: clamp(24px, 7vw, 34px); }
+  .academy__boardgrid { grid-template-columns: minmax(0,1fr); }
+  .academy__boardillustration { grid-template-columns: minmax(0,1fr); }
+  .academy__passportrow { grid-template-columns: 24px minmax(0,1fr); }
+  .academy__passportstatus { grid-column: 2; justify-self: start; }
+  .academy__lessonbottom { display: grid; grid-template-columns: minmax(0,1fr); }
+  .academy__lessonbottom .academy__button { width: 100%; min-width: 0; }
+  .academy__footer,
+  .academy__bottomline { flex-wrap: wrap; }
+}
+
+@media (min-width: 761px) and (max-width: 1024px) {
+  .academy__program,
+  .academy__lessonpage { padding-inline: 24px; }
+  .academy__lessonlayout { grid-template-columns: minmax(0,1fr) 220px; gap: 20px; }
+  .academy__modules { grid-template-columns: minmax(0,1fr); }
+  .academy__module { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); }
+  .academy__lessonboard { padding-inline: 22px; }
+}
+
+@media (max-width: 390px) {
+  .academy__topright { gap: 7px; font-size: 8px; }
+  .academy__brand strong { font-size: 21px; }
+  .academy__program,
+  .academy__lessonpage { padding-inline: 13px; }
+  .academy__module { padding: 13px; }
+  .academy__lessonboard { padding-inline: 11px; }
+}
