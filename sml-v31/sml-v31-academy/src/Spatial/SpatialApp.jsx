@@ -96,6 +96,11 @@ function App() {
     const card = cards[target];
     if (card) track.scrollTo({ left: card.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft, behavior: 'smooth' });
   };
+  const goToTrainingStep = (index) => {
+    const track = trainingTrackRef.current;
+    const card = track?.children?.[index];
+    if (track && card) track.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
+  };
   const syncTrainingStep = () => {
     const track = trainingTrackRef.current;
     if (!track) return;
@@ -374,12 +379,17 @@ function App() {
             </div>
           </div>
           <div className="training-experience-grid" ref={trainingTrackRef} onScroll={syncTrainingStep}>
-            <article className="training-step" data-index="01"><span className="training-step-number">01</span><div className="training-step-top"><h3>Calentamiento y movilidad</h3><span>3–5 min aprox.</span></div><p>Movilidad y preparación física general para comenzar el entrenamiento.</p></article>
-            <article className="training-step" data-index="02"><span className="training-step-number">02</span><div className="training-step-top"><h3>Activación técnica con boxeo</h3><span>8–12 min aprox.</span></div><p>Primer contacto con los guantes. Normalmente comenzamos con el uno-dos. Los rounds suelen durar entre 2 y 3 minutos, según tu condición física.</p></article>
-            <article className="training-step" data-index="03"><span className="training-step-number">03</span><div className="training-step-top"><h3>Desarrollo de golpes y movimientos</h3><span>10–15 min aprox.</span></div><p>Incorporamos progresivamente golpes de puño, patadas y combinaciones que conectan el tren superior y el inferior.</p></article>
-            <article className="training-step" data-index="04"><span className="training-step-number">04</span><div className="training-step-top"><h3>Trabajo técnico y correcciones</h3><span>10–15 min aprox.</span></div><p>Trabajamos postura, mecánica, rotación corporal, combinaciones, defensas y respuestas según lo que necesites mejorar.</p></article>
-            <article className="training-step" data-index="05"><span className="training-step-number">05</span><div className="training-step-top"><h3>Trabajo con paos</h3><span>15–25 min aprox.</span></div><p>Me equipo contigo y trabajamos directamente. Marco las acciones, recibo tus golpes y adapto el ritmo y el contacto a tus capacidades. Habitualmente realizamos entre 3 y 5 rounds.</p></article>
-            <article className="training-step training-step--resistance" data-index="06"><span className="training-step-number">06</span><div className="training-step-top"><h3>Bloque final de resistencia</h3><span>3–5 min aprox.</span></div><p>Una secuencia para trabajar ritmo, velocidad y potencia:</p><ul><li>10 patadas con cada pierna</li><li>20 golpes rectos (1-2)</li><li>20 crochets</li><li>5 patadas con cada pierna</li></ul><p>Primero buscamos velocidad y ritmo, con poca fuerza. En las patadas finales aumentamos la intensidad y buscamos potencia.</p></article>
+            <article className={`training-step ${trainingStepIndex === 0 ? 'is-active' : ''}`} data-index="01"><span className="training-step-number">01</span><div className="training-step-top"><h3>Calentamiento y movilidad</h3><span>3–5 min aprox.</span></div><p>Movilidad y preparación física general para comenzar el entrenamiento.</p></article>
+            <article className={`training-step ${trainingStepIndex === 1 ? 'is-active' : ''}`} data-index="02"><span className="training-step-number">02</span><div className="training-step-top"><h3>Activación técnica con boxeo</h3><span>8–12 min aprox.</span></div><p>Primer contacto con los guantes. Normalmente comenzamos con el uno-dos. Los rounds suelen durar entre 2 y 3 minutos, según tu condición física.</p></article>
+            <article className={`training-step ${trainingStepIndex === 2 ? 'is-active' : ''}`} data-index="03"><span className="training-step-number">03</span><div className="training-step-top"><h3>Desarrollo de golpes y movimientos</h3><span>10–15 min aprox.</span></div><p>Incorporamos progresivamente golpes de puño, patadas y combinaciones que conectan el tren superior y el inferior.</p></article>
+            <article className={`training-step ${trainingStepIndex === 3 ? 'is-active' : ''}`} data-index="04"><span className="training-step-number">04</span><div className="training-step-top"><h3>Trabajo técnico y correcciones</h3><span>10–15 min aprox.</span></div><p>Trabajamos postura, mecánica, rotación corporal, combinaciones, defensas y respuestas según lo que necesites mejorar.</p></article>
+            <article className={`training-step ${trainingStepIndex === 4 ? 'is-active' : ''}`} data-index="05"><span className="training-step-number">05</span><div className="training-step-top"><h3>Trabajo con paos</h3><span>15–25 min aprox.</span></div><p>Me equipo contigo y trabajamos directamente. Marco las acciones, recibo tus golpes y adapto el ritmo y el contacto a tus capacidades. Habitualmente realizamos entre 3 y 5 rounds.</p></article>
+            <article className={`training-step training-step--resistance ${trainingStepIndex === 5 ? 'is-active' : ''}`} data-index="06"><span className="training-step-number">06</span><div className="training-step-top"><h3>Bloque final de resistencia</h3><span>3–5 min aprox.</span></div><p>Una secuencia para trabajar ritmo, velocidad y potencia:</p><ul><li>10 patadas con cada pierna</li><li>20 golpes rectos (1-2)</li><li>20 crochets</li><li>5 patadas con cada pierna</li></ul><p>Primero buscamos velocidad y ritmo, con poca fuerza. En las patadas finales aumentamos la intensidad y buscamos potencia.</p></article>
+          </div>
+          <div className="training-experience-dots" role="group" aria-label="Elegir fase del entrenamiento">
+            {Array.from({ length: 6 }, (_, index) => (
+              <button key={index} type="button" className={trainingStepIndex === index ? 'is-active' : ''} onClick={() => goToTrainingStep(index)} aria-label={`Ir a la fase ${index + 1}`} aria-current={trainingStepIndex === index ? 'step' : undefined} />
+            ))}
           </div>
           <p className="training-experience-note">Los tiempos son estimaciones orientativas, no bloques cerrados. La distribución y el contenido cambian según tu nivel, condición física y objetivos.</p>
           <div className="training-experience-levels"><div><h3>Si empiezas desde cero</h3><p>Construimos la base progresivamente. Aprendes a colocarte, mantener la guardia y ejecutar los primeros movimientos antes de incorporar técnicas más complejas.</p></div><div><h3>Si ya tienes experiencia</h3><p>Podemos profundizar en combinaciones, defensas, esquivas, bloqueos, contraataques, distancia y situaciones técnicas más complejas.</p></div></div>
