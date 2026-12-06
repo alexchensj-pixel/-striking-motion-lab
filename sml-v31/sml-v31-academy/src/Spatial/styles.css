@@ -2015,3 +2015,8 @@ article.format-service-card::before,article.format-service-card::after{display:n
 .training-experience,
 .training-experience .training-experience-grid,
 .training-experience .training-step { pointer-events: auto !important; }
+
+/* The immersive layout disables pointer events on main and only re-enables controls. The training carousel is a div/article, so iOS never receives its swipe. */
+.training-experience,
+.training-experience .training-experience-grid,
+.training-experience .training-step { pointer-events:auto !important; }
