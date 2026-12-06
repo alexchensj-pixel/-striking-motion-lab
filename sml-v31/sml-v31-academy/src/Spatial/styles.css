@@ -2010,3 +2010,8 @@ article.format-service-card::before,article.format-service-card::after{display:n
   .training-experience-dots button{width:10px;height:10px;min-width:10px}
 }
 @media(prefers-reduced-motion:reduce){.training-experience-grid{scroll-behavior:auto}}
+
+/* The global spatial shell disables pointer events on main; re-enable them for this touch carousel. */
+.training-experience,
+.training-experience .training-experience-grid,
+.training-experience .training-step { pointer-events: auto !important; }
