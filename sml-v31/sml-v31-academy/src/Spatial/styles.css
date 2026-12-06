@@ -1937,3 +1937,49 @@ article.format-service-card::before,article.format-service-card::after{display:n
   .training-step-top span { white-space: normal; }
   .training-step p { margin-top: 12px; font-size: .93rem; line-height: 1.6; }
 }
+
+/* Final mobile polish — main-site training experience only. */
+.training-experience { margin-top: clamp(42px, 6vw, 76px); }
+.training-experience-grid { align-items: flex-start; }
+.training-step { align-self: flex-start; height: auto; }
+@media (max-width: 700px) {
+  .training-experience { margin-top: 40px; padding-top: 22px; }
+  .training-experience-heading { margin-bottom: 18px; }
+  .training-experience-heading h2 { margin: 8px 0 12px; }
+  .training-experience-heading .lead { line-height: 1.5; }
+  .training-experience-navigation { align-items: center; margin: 0 0 8px; }
+  .training-experience-count { gap: 6px; }
+  .training-experience-count strong { font-size: 1.3rem; }
+  .training-experience-arrows { gap: 10px; }
+  .training-experience-arrows button { width: 44px; height: 44px; font-size: 1.15rem; }
+  .training-experience-grid {
+    align-items: flex-start; gap: 12px;
+    margin-right: calc(-1 * clamp(18px,5vw,76px));
+    padding: 0 clamp(18px,5vw,76px) 10px 0;
+    scroll-padding-left: 0;
+  }
+  .training-step {
+    flex: 0 0 86%; width: 86%; min-height: 292px; height: auto;
+    padding: 20px 19px 22px; gap: 15px;
+    justify-content: flex-start; align-self: flex-start;
+  }
+  .training-step-number { margin: 0; font-size: 1.15rem; }
+  .training-step-top { margin: 0; padding: 0; gap: 10px; }
+  .training-step h3 { max-width: 100%; font-size: clamp(1.9rem,8vw,2.65rem); line-height: 1; }
+  .training-step-top span { min-height: 28px; padding: 5px 9px; font-size: .72rem; white-space: normal; }
+  .training-step p { margin: 0; font-size: .9rem; line-height: 1.52; }
+  .training-step--resistance ul { grid-template-columns: 1fr; gap: 0; margin: 2px 0 0; }
+  .training-step--resistance li { padding: 6px 0; font-size: .86rem; }
+  .training-experience-note { margin: 8px 0 0; font-size: .76rem; line-height: 1.55; }
+  .training-experience-levels { margin-top: 22px; gap: 10px; }
+  .training-experience-levels>div { min-height: 0; padding: 22px 19px; }
+  .training-experience-levels h3 { margin-bottom: 8px; font-size: 1.65rem; }
+  .training-experience-levels p { font-size: .9rem; line-height: 1.55; }
+}
+@media (min-width: 701px) and (max-width: 1024px) {
+  .training-experience { margin-top: 64px; }
+  .training-experience-heading { margin-bottom: 24px; }
+  .training-step { flex-basis: 84%; min-height: 340px; padding: 28px; }
+  .training-step-number { margin: 0; }
+  .training-step-top { margin-top: 0; padding-top: 0; }
+}
