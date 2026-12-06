@@ -16,6 +16,18 @@ import './styles.css';
 import './mobile-refinement.css';
 import './mobile-header-refinement.css';
 import './inline-group-map.css';
+import './training-step-visuals.css';
+import { trainingStepVisual } from './trainingVisuals.js';
+
+function TrainingStepVisual({ index }) {
+  const visual = trainingStepVisual(index);
+  return (
+    <figure className="training-step-visual">
+      <img src={visual.src} alt={visual.alt} loading="lazy" decoding="async" draggable="false" />
+      <figcaption>{visual.caption}</figcaption>
+    </figure>
+  );
+}
 
 class SpatialBoundary extends React.Component {
   constructor(props) { super(props); this.state = { failed: false }; }
@@ -375,13 +387,13 @@ function App() {
 
           </div>
           <div className="training-experience-grid" ref={trainingTrackRef} onScroll={syncTrainingStep}>
-            <article className={`training-step ${trainingStepIndex === 0 ? 'is-active' : ''}`} data-index="01"><span className="training-step-number">01</span><div className="training-step-top"><h3>Calentamiento y movilidad</h3><span>3–5 min aprox.</span></div><p>Movilidad y preparación física general para comenzar el entrenamiento.</p></article>
-            <article className={`training-step ${trainingStepIndex === 1 ? 'is-active' : ''}`} data-index="02"><span className="training-step-number">02</span><div className="training-step-top"><h3>Activación técnica con boxeo</h3><span>8–12 min aprox.</span></div><p>Primer contacto con los guantes. Normalmente comenzamos con el uno-dos. Los rounds suelen durar entre 2 y 3 minutos, según tu condición física.</p></article>
-            <article className={`training-step ${trainingStepIndex === 2 ? 'is-active' : ''}`} data-index="03"><span className="training-step-number">03</span><div className="training-step-top"><h3>Desarrollo de golpes y movimientos</h3><span>10–15 min aprox.</span></div><p>Incorporamos progresivamente golpes de puño, patadas y combinaciones que conectan el tren superior y el inferior.</p></article>
-            <article className={`training-step ${trainingStepIndex === 3 ? 'is-active' : ''}`} data-index="04"><span className="training-step-number">04</span><div className="training-step-top"><h3>Trabajo técnico y correcciones</h3><span>10–15 min aprox.</span></div><p>Trabajamos postura, mecánica, rotación corporal, combinaciones, defensas y respuestas según lo que necesites mejorar.</p></article>
-            <article className={`training-step ${trainingStepIndex === 4 ? 'is-active' : ''}`} data-index="05"><span className="training-step-number">05</span><div className="training-step-top"><h3>Trabajo con paos</h3><span>15–25 min aprox.</span></div><p>Me equipo contigo y trabajamos directamente. Marco las acciones, recibo tus golpes y adapto el ritmo y el contacto a tus capacidades. Habitualmente realizamos entre 3 y 5 rounds.</p></article>
-            <article className={`training-step ${trainingStepIndex === 5 ? 'is-active' : ''}`} data-index="06"><span className="training-step-number">06</span><div className="training-step-top"><h3>Clinch y combate a corta distancia</h3><span>Según nivel y objetivos</span></div><p>Una de las señas de identidad del Muay Thai. Aprendemos a controlar la posición, trabajar los agarres, mantener o romper el equilibrio, enlazar rodillas y salir de la distancia corta con criterio técnico.</p></article>
-            <article className={`training-step training-step--resistance ${trainingStepIndex === 6 ? 'is-active' : ''}`} data-index="07"><span className="training-step-number">07</span><div className="training-step-top"><h3>Bloque final de resistencia</h3><span>3–5 min aprox.</span></div><p>Una secuencia para trabajar ritmo, velocidad y potencia:</p><ul><li>10 patadas con cada pierna</li><li>20 golpes rectos (1-2)</li><li>20 crochets</li><li>5 patadas con cada pierna</li></ul><p>Primero buscamos velocidad y ritmo, con poca fuerza. En las patadas finales aumentamos la intensidad y buscamos potencia.</p></article>
+            <article className={`training-step ${trainingStepIndex === 0 ? 'is-active' : ''}`} data-index="01"><span className="training-step-number">01</span><div className="training-step-top"><h3>Calentamiento y movilidad</h3><span>3–5 min aprox.</span></div><p>Movilidad y preparación física general para comenzar el entrenamiento.</p><TrainingStepVisual index={0} /></article>
+            <article className={`training-step ${trainingStepIndex === 1 ? 'is-active' : ''}`} data-index="02"><span className="training-step-number">02</span><div className="training-step-top"><h3>Activación técnica con boxeo</h3><span>8–12 min aprox.</span></div><p>Primer contacto con los guantes. Normalmente comenzamos con el uno-dos. Los rounds suelen durar entre 2 y 3 minutos, según tu condición física.</p><TrainingStepVisual index={1} /></article>
+            <article className={`training-step ${trainingStepIndex === 2 ? 'is-active' : ''}`} data-index="03"><span className="training-step-number">03</span><div className="training-step-top"><h3>Desarrollo de golpes y movimientos</h3><span>10–15 min aprox.</span></div><p>Incorporamos progresivamente golpes de puño, patadas y combinaciones que conectan el tren superior y el inferior.</p><TrainingStepVisual index={2} /></article>
+            <article className={`training-step ${trainingStepIndex === 3 ? 'is-active' : ''}`} data-index="04"><span className="training-step-number">04</span><div className="training-step-top"><h3>Trabajo técnico y correcciones</h3><span>10–15 min aprox.</span></div><p>Trabajamos postura, mecánica, rotación corporal, combinaciones, defensas y respuestas según lo que necesites mejorar.</p><TrainingStepVisual index={3} /></article>
+            <article className={`training-step ${trainingStepIndex === 4 ? 'is-active' : ''}`} data-index="05"><span className="training-step-number">05</span><div className="training-step-top"><h3>Trabajo con paos</h3><span>15–25 min aprox.</span></div><p>Me equipo contigo y trabajamos directamente. Marco las acciones, recibo tus golpes y adapto el ritmo y el contacto a tus capacidades. Habitualmente realizamos entre 3 y 5 rounds.</p><TrainingStepVisual index={4} /></article>
+            <article className={`training-step ${trainingStepIndex === 5 ? 'is-active' : ''}`} data-index="06"><span className="training-step-number">06</span><div className="training-step-top"><h3>Clinch y combate a corta distancia</h3><span>Según nivel y objetivos</span></div><p>Una de las señas de identidad del Muay Thai. Aprendemos a controlar la posición, trabajar los agarres, mantener o romper el equilibrio, enlazar rodillas y salir de la distancia corta con criterio técnico.</p><TrainingStepVisual index={5} /></article>
+            <article className={`training-step training-step--resistance ${trainingStepIndex === 6 ? 'is-active' : ''}`} data-index="07"><span className="training-step-number">07</span><div className="training-step-top"><h3>Bloque final de resistencia</h3><span>3–5 min aprox.</span></div><p>Una secuencia para trabajar ritmo, velocidad y potencia:</p><ul><li>10 patadas con cada pierna</li><li>20 golpes rectos (1-2)</li><li>20 crochets</li><li>5 patadas con cada pierna</li></ul><p>Primero buscamos velocidad y ritmo, con poca fuerza. En las patadas finales aumentamos la intensidad y buscamos potencia.</p><TrainingStepVisual index={6} /></article>
           </div>
           <div className="training-experience-dots" role="group" aria-label="Elegir fase del entrenamiento">
             {Array.from({ length: 7 }, (_, index) => (
