@@ -1983,43 +1983,30 @@ article.format-service-card::before,article.format-service-card::after{display:n
   .training-step-number { margin: 0; }
   .training-step-top { margin-top: 0; padding-top: 0; }
 }
-/* Swipe-first controls for the main-site training carousel. */
+/* Main-site training experience carousel: native touch scrolling, no pointer interception. */
 .training-swipe-hint{margin-left:auto;margin-right:14px;color:rgba(231,237,242,.58);font-size:.78rem;letter-spacing:.025em}
 .training-swipe-hint span{padding-left:5px;color:#e36a42;font-size:1.15rem}
-.training-experience-grid{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;cursor:grab}
-.training-experience-arrows button{width:58px;height:50px;border-radius:999px;font-size:1.35rem;touch-action:manipulation}
-@media(max-width:700px){
- .training-swipe-hint{display:inline-flex;align-items:center;margin-right:10px;font-size:.7rem;white-space:nowrap}
- .training-experience-arrows{gap:8px}
- .training-experience-arrows button{width:54px;height:48px;font-size:1.3rem}
- .training-experience-grid{scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
- .training-step{scroll-snap-align:center;scroll-snap-stop:always}
+.training-experience-arrows{display:none!important}
+.training-experience-grid{
+  display:flex!important;position:relative;flex:0 0 100%!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+  gap:16px;overflow-x:auto!important;overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain;
+  touch-action:pan-x pan-y!important;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  scrollbar-width:none;cursor:grab;
 }
-
-/* Approved editorial visual treatment for the main-site training experience. */
+.training-experience-grid::-webkit-scrollbar{display:none}
+.training-step{flex:0 0 min(86%,900px)!important;min-width:0!important;scroll-snap-align:start!important;scroll-snap-stop:always;-webkit-user-drag:none}
 .training-experience-dots{display:flex;justify-content:center;align-items:center;gap:12px;margin:12px auto 4px}
 .training-experience-dots button{width:11px;height:11px;min-width:11px;padding:0;border:0;border-radius:50%;background:rgba(235,240,244,.32);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
 .training-experience-dots button.is-active{background:var(--training-accent);transform:scale(1.22);box-shadow:0 0 16px rgba(227,106,66,.42)}
-.training-step.is-active{border:2px solid var(--training-accent);box-shadow:0 12px 42px rgba(227,106,66,.12);background-image:linear-gradient(115deg,rgba(227,106,66,.14),rgba(8,10,13,.92) 58%,rgba(8,10,13,.65));}
+.training-step.is-active{border:2px solid var(--training-accent);box-shadow:0 12px 42px rgba(227,106,66,.12);background-image:linear-gradient(115deg,rgba(227,106,66,.14),rgba(8,10,13,.92) 58%,rgba(8,10,13,.65))}
 .training-step.is-active .training-step-number{color:var(--training-accent)}
-@media(max-width:700px){.training-experience-dots{gap:11px;margin:10px auto 3px}.training-experience-dots button{width:10px;height:10px;min-width:10px}}
-/* Explicit iPhone horizontal swipe handling for the main-site training carousel. */
-.training-experience-grid{display:flex!important;overflow-x:scroll!important;overflow-y:hidden!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;}
-.training-step{flex-shrink:0!important;}
-@media(max-width:700px){.training-experience-grid{width:100%;max-width:100%;touch-action:pan-y!important;scroll-snap-type:x mandatory;}.training-step{scroll-snap-align:start;}}
-/* Swipe-first carousel: pointer drag works on iOS Safari and desktop. */
-.training-experience-arrows{display:none!important}
-.training-experience-grid{display:flex!important;overflow-x:auto!important;overflow-y:hidden!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;scroll-snap-type:x mandatory;cursor:grab;user-select:none;-webkit-user-select:none}
-.training-experience-grid:active{cursor:grabbing}
-.training-step{flex:0 0 min(78%,900px)!important;scroll-snap-align:start!important}
-@media(max-width:700px){.training-experience-grid{width:100%;max-width:100%;touch-action:pan-y!important;scroll-snap-type:x mandatory}.training-step{flex:0 0 86%!important;scroll-snap-align:start!important}}
-/* iPhone fix: constrain the track to the viewport so native horizontal touch scroll can occur. */
-.training-experience-grid{display:flex!important;position:relative;flex:0 0 100%!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow-x:scroll!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important;}
-.training-step{flex:0 0 min(86%,900px)!important;min-width:0!important;}
-.training-experience-arrows{display:none!important}
-@media(max-width:700px){.training-experience-grid{flex:0 0 100%!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow-x:scroll!important;touch-action:pan-x pan-y!important;-webkit-overflow-scrolling:touch!important}.training-step{flex:0 0 86%!important;scroll-snap-align:start!important}}
-
-/* Final touch-drag rule: vertical page scroll stays native; horizontal carousel drag is handled by pointer events. */
-.training-experience-grid{touch-action:pan-y!important;overflow-x:hidden!important;overflow-y:hidden!important;cursor:grab;user-select:none;-webkit-user-select:none}
-.training-experience-grid:active{cursor:grabbing}
-.training-step{-webkit-user-drag:none}
+@media(max-width:700px){
+  .training-experience-grid{width:100%!important;max-width:100%!important;min-width:0!important;flex:0 0 100%!important;gap:12px;margin:0!important;padding:0 0 10px!important;touch-action:pan-x pan-y!important;-webkit-overflow-scrolling:touch!important;}
+  .training-step{flex:0 0 86%!important;width:86%;min-height:292px;padding:20px 19px 22px;gap:15px;scroll-snap-align:start!important}
+  .training-swipe-hint{display:inline-flex;align-items:center;margin-right:10px;font-size:.7rem;white-space:nowrap}
+  .training-experience-dots{gap:11px;margin:10px auto 3px}
+  .training-experience-dots button{width:10px;height:10px;min-width:10px}
+}
+@media(prefers-reduced-motion:reduce){.training-experience-grid{scroll-behavior:auto}}
