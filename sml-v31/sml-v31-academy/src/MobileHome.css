@@ -33,3 +33,43 @@
 .mh__sticky{position:fixed;z-index:40;bottom:0;left:0;right:0;padding:16px 18px calc(16px + env(safe-area-inset-bottom));background:rgba(224,90,43,.97);text-align:center;color:#fff!important;font-size:11px;font-weight:900;letter-spacing:.08em;box-shadow:0 -8px 30px rgba(0,0,0,.3)}
 @media(min-width:600px) and (max-width:760px){.mh__cards{grid-template-columns:repeat(2,minmax(0,1fr))}.mh__format:last-child{grid-column:1/-1}.mh__hero-content{padding-left:38px}.mh__section{padding-left:38px;padding-right:38px}}
 @media(min-width:761px){.mh{display:none}}
+
+/* Responsive corrections — keep the current MobileHome design and every section/CTA. */
+.mh, .mh * { min-width: 0; }
+.mh { width: 100%; max-width: 100%; overflow-x: clip; }
+.mh img, .mh video, .mh iframe { max-width: 100%; }
+.mh h1, .mh h2, .mh h3, .mh p, .mh small, .mh strong, .mh a { overflow-wrap: anywhere; }
+.mh__nav, .mh__hero, .mh__hero-content, .mh__section, .mh__booking, .mh__footer { max-width: 100%; }
+.mh__cards { grid-template-columns: minmax(0, 1fr); }
+.mh__format { width: 100%; min-width: 0; }
+.mh__format-copy { left: 16px; right: 16px; }
+.mh__cta { width: 100%; max-width: 100%; text-align: center; white-space: normal; }
+.mh__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mh__gallery img { width: 100%; min-width: 0; }
+
+@media (max-width: 390px) {
+  .mh__nav { padding-inline: 14px; gap: 10px; }
+  .mh__brand { gap: 8px; }
+  .mh__brand b { font-size: 23px; }
+  .mh__hero-content { padding: 34px 16px 30px; }
+  .mh h1 { font-size: clamp(36px, 11vw, 46px); max-width: 100%; }
+  .mh__section { padding: 42px 16px 48px; }
+  .mh__section h2, .mh__booking h2 { font-size: clamp(29px, 8.5vw, 38px); }
+  .mh__booking { padding: 42px 16px 58px; }
+  .mh__footer { padding-inline: 16px; }
+  .mh__tunnel { margin-inline: -16px; }
+}
+
+@media (min-width: 391px) and (max-width: 760px) {
+  .mh__hero-content { padding-inline: 22px; }
+  .mh__section { padding-inline: 22px; }
+  .mh__booking { padding-inline: 22px; }
+}
+
+@media (min-width: 761px) and (max-width: 1024px) {
+  .mh { display: block; }
+  .mh__hero-content { max-width: 720px; padding-inline: 36px; }
+  .mh__section, .mh__booking { padding-inline: 36px; }
+  .mh__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mh__format:last-child { grid-column: 1 / -1; }
+}

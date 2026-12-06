@@ -3,7 +3,7 @@ import LegacyWorld from './LegacyWorld.jsx';
 import Chapter from '../Experience/Chapter.jsx';
 import Threshold from '../Scene/Transitions/Threshold.jsx';
 import {
-  site, hero, advisorySubstages, evaluacionInicial,
+  site, hero,
   dossierItems, reserva, faq, empresas, cierre, waLink
 } from '../Data/Content.js';
 import { image, eci, entrenamientoMedia, fotosSesion } from '../Data/Media.js';
@@ -31,7 +31,7 @@ const navItems = [
 ];
 const chapterTarget = { inicio: 'entrada', entrenamiento: 'slot', alex: 'proof-chen', reserva: 'reserva', empresas: 'empresas' };
 const activeNavForChapter = { entrada: 'inicio', slot: 'entrenamiento', 'proof-chen': 'alex', reserva: 'reserva' };
-const spatialHeroTitle = ['Técnica de competición.', 'A tu medida.'];
+const spatialHeroTitle = ['Aprende Muay Thai', 'en 8 semanas.'];
 const spatialHeroContext = 'Observación técnica, análisis individual y entrenamiento adaptado a tu nivel y tus objetivos. Aprende a moverte, golpear y defenderte con criterio.';
 const spatialEvaluationText = 'No es una clase de prueba: es una sesión privada para analizar tu punto de partida, observar cómo te mueves y definir qué necesitas trabajar.';
 const credentialItems = [
@@ -40,42 +40,6 @@ const credentialItems = [
 ];
 const SessionPhoto = ({ photo, alt, caption, framing = 'portrait' }) => <figure className={`service-media service-media--portrait ${framing === 'wide' ? 'service-media--wide' : ''}`}><img src={photo.src} width={photo.width} height={photo.height} alt={alt} loading="eager" decoding="async"/><figcaption>{caption}</figcaption></figure>;
 
-function DeferredMethodVideo({ media }) {
-  const videoRef = useRef(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return undefined;
-
-    let requested = false;
-    const loadVideo = () => {
-      if (requested) return;
-      requested = true;
-      video.src = media.video;
-      video.load();
-      const playback = video.play();
-      if (playback && typeof playback.catch === 'function') playback.catch(() => {});
-    };
-
-    if (!('IntersectionObserver' in window)) {
-      loadVideo();
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        loadVideo();
-        observer.disconnect();
-      }
-    }, { rootMargin: '240px 0px' });
-
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, [media.video]);
-
-  return <video ref={videoRef} poster={media.poster} width={media.width} height={media.height} autoPlay muted loop playsInline preload="none" aria-label="Análisis biomecánico de un movimiento de combate con referencias articulares y mediciones técnicas" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: `${media.width} / ${media.height}`, objectFit: 'contain', background: '#07090c' }} />;
-}
-const methodStepMedia = [null, { video: '/method-movement.mp4', poster: '/method-movement-poster.webp', src: '/method-movement-poster.webp', width: 512, height: 848 }, null, null];
 const money = (value) => `${Number(value).toLocaleString('es-ES', { maximumFractionDigits: 2 })} €`;
 
 const monthlyPlanCopy = {
@@ -120,13 +84,30 @@ function App() {
   const [activeService, setActiveService] = useState('grupos');
   const [kitGloveColor, setKitGloveColor] = useState('black');
   const kitGloveImages = { black: '/images/kit/venum-black.webp', blue: '/images/kit/venum-blue.webp' };
-  const [activeMethodIndex, setActiveMethodIndex] = useState(0);
-  const handleMethodProgress = (progress) => {
-    const nextStep = Math.min(3, Math.floor(Math.max(0, Math.min(0.999, progress)) * 4));
-    setActiveMethodIndex((current) => current === nextStep ? current : nextStep);
-  };
   const [bookingVisible, setBookingVisible] = useState(false);
   const [worldReady, setWorldReady] = useState(false);
+  const trainingTrackRef = useRef(null);
+  const [trainingStepIndex, setTrainingStepIndex] = useState(0);
+  const moveTrainingStep = (direction) => {
+    const track = trainingTrackRef.current;
+    if (!track) return;
+    const cards = Array.from(track.children);
+    const target = Math.max(0, Math.min(cards.length - 1, trainingStepIndex + direction));
+    const card = cards[target];
+    if (card) track.scrollTo({ left: card.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft, behavior: 'smooth' });
+  };
+  const syncTrainingStep = () => {
+    const track = trainingTrackRef.current;
+    if (!track) return;
+    const cards = Array.from(track.children);
+    let nearest = 0;
+    let distance = Infinity;
+    cards.forEach((card, index) => {
+      const nextDistance = Math.abs(card.offsetLeft - track.scrollLeft);
+      if (nextDistance < distance) { distance = nextDistance; nearest = index; }
+    });
+    setTrainingStepIndex(nearest);
+  };
 
   // Defer the Three.js chunk until the page has had a chance to paint its content.
   useEffect(() => {
@@ -230,12 +211,14 @@ function App() {
           <div className="hero-spatial-copy">
             <p className="hero-overline">{hero.kicker}</p>
             <h1>{spatialHeroTitle.map((line, i) => <React.Fragment key={line}>{line}{i < spatialHeroTitle.length - 1 && <br/>}</React.Fragment>)}</h1>
-            <p className="hero-context">Entrenamiento personal y en grupos reducidos para mejorar tu técnica, forma física y confianza, empieces desde cero o no.</p>
+            <p className="hero-subtitle">Técnica de competición. A tu medida.</p>
+            <p className="hero-context">Entrenamiento personal y en grupos reducidos, combinando sesiones presenciales con SML y Academy para aprender, practicar y analizar tu evolución.</p>
             <div className="hero-start-note">¿Empiezas desde cero? No necesitas experiencia previa. Entrenamos desde tu nivel y llevo el material.</div>
             <div className="hero-actions hero-actions--editorial">
               <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar evaluación · 30 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
             <p className="hero-cta-note">Sesión privada de evaluación. Si contratas un plan mensual, descontamos los 30 € del primer mes.</p>
+            <div className="hero-method-discovery"><a className="hero-method-link" href="/metodo">Descubrir metodologías <span aria-hidden="true">↗</span></a></div>
           </div>
           <aside className="hero-spatial-console" aria-label="Elige cómo quieres entrenar">
             <div className="hero-benefits" aria-label="Qué incluye el entrenamiento">
@@ -256,7 +239,6 @@ function App() {
         <div className="scroll-cue">DESLIZA PARA EXPLORAR ↓</div>
         </div>
       </Chapter>
-      <Threshold from="asesoria-lab" to="slot" />
       <Chapter id="slot" className="spatial-chapter spatial-chapter--pricing">
       <div id="entrenamiento" className="journey-section content-section pricing-section">
         <div className="pricing-format-chooser">
@@ -376,6 +358,31 @@ function App() {
           <div><strong>¿Quieres empezar?</strong><p>Reserva tu evaluación privada inicial por 30 €. Si contratas un plan mensual, descontamos los 30 € del primer mes.</p></div>
           <a className="primary-cta" href="#reserva">Reservar evaluación · 30 € <span aria-hidden="true">↗</span></a>
         </div>
+
+        <section className="training-experience" aria-labelledby="training-experience-title">
+          <div className="training-experience-heading">
+            <p className="eyebrow">ENTRENAMIENTO INDIVIDUAL · DURACIÓN HABITUAL APROXIMADA: 60 MINUTOS</p>
+            <h2 id="training-experience-title">La experiencia de entrenamiento</h2>
+            <p className="lead">De cero a aprender a golpear. Una sesión guiada, adaptada a tu nivel y a tus objetivos. Estos son los momentos que pueden formar parte del entrenamiento.</p>
+          </div>
+          <div className="training-experience-navigation">
+            <span className="training-experience-count" aria-live="polite"><strong>{String(trainingStepIndex + 1).padStart(2, '0')}</strong><span> / 06</span></span>
+            <div className="training-experience-arrows" aria-label="Navegar por las fases del entrenamiento">
+              <button type="button" onClick={() => moveTrainingStep(-1)} disabled={trainingStepIndex === 0} aria-label="Fase anterior">←</button>
+              <button type="button" onClick={() => moveTrainingStep(1)} disabled={trainingStepIndex === 5} aria-label="Fase siguiente">→</button>
+            </div>
+          </div>
+          <div className="training-experience-grid" ref={trainingTrackRef} onScroll={syncTrainingStep}>
+            <article className="training-step" data-index="01"><span className="training-step-number">01</span><div className="training-step-top"><h3>Calentamiento y movilidad</h3><span>3–5 min aprox.</span></div><p>Movilidad y preparación física general para comenzar el entrenamiento.</p></article>
+            <article className="training-step" data-index="02"><span className="training-step-number">02</span><div className="training-step-top"><h3>Activación técnica con boxeo</h3><span>8–12 min aprox.</span></div><p>Primer contacto con los guantes. Normalmente comenzamos con el uno-dos. Los rounds suelen durar entre 2 y 3 minutos, según tu condición física.</p></article>
+            <article className="training-step" data-index="03"><span className="training-step-number">03</span><div className="training-step-top"><h3>Desarrollo de golpes y movimientos</h3><span>10–15 min aprox.</span></div><p>Incorporamos progresivamente golpes de puño, patadas y combinaciones que conectan el tren superior y el inferior.</p></article>
+            <article className="training-step" data-index="04"><span className="training-step-number">04</span><div className="training-step-top"><h3>Trabajo técnico y correcciones</h3><span>10–15 min aprox.</span></div><p>Trabajamos postura, mecánica, rotación corporal, combinaciones, defensas y respuestas según lo que necesites mejorar.</p></article>
+            <article className="training-step" data-index="05"><span className="training-step-number">05</span><div className="training-step-top"><h3>Trabajo con paos</h3><span>15–25 min aprox.</span></div><p>Me equipo contigo y trabajamos directamente. Marco las acciones, recibo tus golpes y adapto el ritmo y el contacto a tus capacidades. Habitualmente realizamos entre 3 y 5 rounds.</p></article>
+            <article className="training-step training-step--resistance" data-index="06"><span className="training-step-number">06</span><div className="training-step-top"><h3>Bloque final de resistencia</h3><span>3–5 min aprox.</span></div><p>Una secuencia para trabajar ritmo, velocidad y potencia:</p><ul><li>10 patadas con cada pierna</li><li>20 golpes rectos (1-2)</li><li>20 crochets</li><li>5 patadas con cada pierna</li></ul><p>Primero buscamos velocidad y ritmo, con poca fuerza. En las patadas finales aumentamos la intensidad y buscamos potencia.</p></article>
+          </div>
+          <p className="training-experience-note">Los tiempos son estimaciones orientativas, no bloques cerrados. La distribución y el contenido cambian según tu nivel, condición física y objetivos.</p>
+          <div className="training-experience-levels"><div><h3>Si empiezas desde cero</h3><p>Construimos la base progresivamente. Aprendes a colocarte, mantener la guardia y ejecutar los primeros movimientos antes de incorporar técnicas más complejas.</p></div><div><h3>Si ya tienes experiencia</h3><p>Podemos profundizar en combinaciones, defensas, esquivas, bloqueos, contraataques, distancia y situaciones técnicas más complejas.</p></div></div>
+        </section>
       </div>
       </Chapter>
       <Threshold from="slot" to="proof-chen" />
@@ -387,7 +394,7 @@ function App() {
         <CredentialGallery items={credentialItems} />
         <div className="founder-human"><figure><img src={image.chenAzotea} alt="Alex, entrenador de Striking Motion Lab" loading="lazy"/><figcaption>Alex · Entrenador</figcaption></figure><figure><img src={image.chenRing} alt="Alex compitiendo en el ring" loading="lazy"/><figcaption>Experiencia en competición · FEKM / WAKO</figcaption></figure></div>
         <div className="founder-human founder-human--portrait"><figure><img src={fotosSesion.competicion[0].src} width={fotosSesion.competicion[0].width} height={fotosSesion.competicion[0].height} alt="Competición: imagen de apoyo visual de la trayectoria deportiva" loading="lazy" decoding="async"/><figcaption>Competición · Trayectoria</figcaption></figure><figure><img src={fotosSesion.competicion[1].src} width={fotosSesion.competicion[1].width} height={fotosSesion.competicion[1].height} alt="Apoyo visual de la experiencia en competición" loading="lazy" decoding="async"/><figcaption>Apoyo visual · Competición</figcaption></figure></div>
-        {dossierItems.filter((item) => item.id !== 'metodo').map((item) => <article className="proof-card" key={item.id}><small>{item.label}</small>{item.titulo && <h3>{item.titulo}</h3>}{item.datos?.map(([a, b]) => <p key={a}><b>{a}:</b> {b}</p>)}{item.texto?.map((line, i) => <p key={i}>{line}</p>)}{item.resenas?.map((review, i) => <blockquote key={i}>“{review}”</blockquote>)}{item.enlace && <a href={item.enlace.href} target="_blank" rel="noopener noreferrer">{item.enlace.label} ↗</a>}</article>)}
+        {dossierItems.filter((item) => item.id !== 'metodo').map((item) => <article className="proof-card" key={item.id}><small>{item.label}</small>{item.titulo && <h3>{item.titulo}</h3>}{item.datos?.map(([a, b]) => <p key={a}><b>{a}:</b> {b}</p>)}{item.texto?.map((line, i) => <p key={i}>{line}</p>)}{item.resenas?.map((review, i) => <blockquote key={review.autor || i}>“{typeof review === 'string' ? review : review.texto}”{review.autor && <cite>— {review.autor}</cite>}</blockquote>)}{item.enlace && <a href={item.enlace.href} target="_blank" rel="noopener noreferrer">{item.enlace.label} ↗</a>}</article>)}
         </div>
       </Chapter>
 

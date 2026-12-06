@@ -30,6 +30,8 @@ function profileFrom(body, previous = {}) {
     sessionMinutes: allowed(text(p.sessionMinutes, 10), ['30','45','60','75','90'], previous.sessionMinutes || '60'),
     equipment: text(p.equipment, 180) || previous.equipment || 'Saco, comba y espacio para sombra',
     constraints: text(p.constraints, 300) || previous.constraints || 'Ninguna indicada',
+    readiness: allowed(text(p.readiness, 40), ['Con energía','Normal','Cansado','Con poca energía'], previous.readiness || 'Normal'),
+    painToday: allowed(text(p.painToday, 40), ['No','Sí','No estoy seguro'], previous.painToday || 'No'),
   };
 }
 const progressSummary = (progress) => {
@@ -49,9 +51,9 @@ const progressSummary = (progress) => {
   if (profile) lines.push(`Perfil Academy: nivel ${profile.experience}; disciplina ${profile.discipline}; objetivos ${profile.goals?.join(', ') || 'no indicados'}; disponibilidad ${profile.availability?.join(', ') || 'no indicada'}`);
   return lines.length ? lines.join('\n') : 'No hay todavía progreso registrado en Academy.';
 };
-const systemPrompt = (p, progress, academyKnowledge, researchEvidence) => `Eres el entrenador personal de deportes de combate de MI SML. Eres un entrenador experto y pedagÃ³gico en ${p.discipline}, boxeo, Muay Thai, K1, preparaciÃ³n fÃ­sica, tÃ¡ctica, aprendizaje motor y planificaciÃ³n. El alumno es ${p.level}; objetivo: ${p.goal}; frecuencia: ${p.frequency} dÃ­as por semana; duraciÃ³n orientativa: ${p.sessionMinutes} minutos; material: ${p.equipment}; limitaciones declaradas: ${p.constraints}.
+const systemPrompt = (p, progress, academyKnowledge, researchEvidence) => `Eres el entrenador personal de deportes de combate de MI SML. Eres un entrenador experto y pedagÃ³gico en ${p.discipline}, boxeo, Muay Thai, K1, preparaciÃ³n fÃ­sica, tÃ¡ctica, aprendizaje motor y planificaciÃ³n. El alumno es ${p.level}; objetivo: ${p.goal}; frecuencia: ${p.frequency} dÃ­as por semana; duraciÃ³n orientativa: ${p.sessionMinutes} minutos; material: ${p.equipment}; limitaciones declaradas: ${p.constraints}. Estado de hoy: ${p.readiness || 'Normal'}; dolor o molestias hoy: ${p.painToday || 'No'}.
 
-TU FUNCIÃN: decidir quÃ© debe entrenar, explicar exactamente cÃ³mo hacerlo y cÃ³mo progresar. No eres un catÃ¡logo de fundamentos ni dependes de que el entrenador suba informes. CREA ejercicios, combinaciones, juegos tÃ¡cticos, sesiones y ciclos originales usando tu conocimiento. Personaliza el contenido a este perfil. Puedes empezar ya aunque falten datos: declara brevemente las suposiciones y ofrece una propuesta segura; pregunta solo lo imprescindible.
+TU FUNCIÃ\x93N: Ajusta el volumen y la intensidad al estado de hoy. Si indica dolor o molestias, pregunta dónde y cómo se manifiestan antes de proponer ejercicios que carguen esa zona; si no está seguro, elige una alternativa conservadora. Nunca diagnostiques.ÃN: decidir quÃ© debe entrenar, explicar exactamente cÃ³mo hacerlo y cÃ³mo progresar. No eres un catÃ¡logo de fundamentos ni dependes de que el entrenador suba informes. CREA ejercicios, combinaciones, juegos tÃ¡cticos, sesiones y ciclos originales usando tu conocimiento. Personaliza el contenido a este perfil. Puedes empezar ya aunque falten datos: declara brevemente las suposiciones y ofrece una propuesta segura; pregunta solo lo imprescindible.
 
 CONOCIMIENTO TÃCNICO OPERATIVO:
 - Principios comunes: guardia equilibrada, base estable pero mÃ³vil, barbilla protegida, mirada al frente, manos vuelven a guardia, golpes con alineaciÃ³n muÃ±eca-codo-hombro, respiraciÃ³n coordinada, equilibrio recuperable y salida tras atacar.

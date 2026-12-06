@@ -604,3 +604,44 @@ h3.al__stepHead { cursor: default; }
 ... (output truncated, full output saved to: /mnt/files/.composio/output/exec_next_stdout.txt)
 To view the full output, run code: open('/mnt/files/.composio/output/exec_next_stdout.txt').read()
 Or use COMPOSIO_BASH_TOOL: 'cat /mnt/files/.composio/output/exec_next_stdout.txt' / 'head -n 100 /mnt/files/.composio/output/exec_next_stdout.txt' / 'tail -n 100 /mnt/files/.composio/output/exec_next_stdout.txt'
+
+/* RESPONSIVE GUARDRAILS — preserve the existing P0 composition and section order. */
+img, video, canvas, svg, iframe { max-width: 100%; }
+.ex__panel, .ex__scroll, .al__wrap, .al__head, .al__steps, .al__stepBody, .al__eval { min-width: 0; }
+.ex__title, .ex__intro, .ex__text, .ex__modeName, .ex__modeLine,
+.ex__discName, .ex__discLine, .ex__gloss dd,
+.al__titular, .al__name, .al__tag, .al__stepText, .al__stepHl,
+.al__evalTitle, .al__evalText, .al__evalNote {
+  overflow-wrap: anywhere;
+}
+
+/* Phones: use the real viewport width, keep every existing CTA and section in place. */
+@media (max-width: 700px) {
+  .stage { max-width: 100vw; }
+  .ent, .bridge, .experience, .chapter { max-width: 100%; }
+  .ex__panel { min-width: 0; width: 100%; max-width: 100%; }
+  .ex__scroll { width: 100%; max-width: 100%; padding-left: 1rem; padding-right: 1rem; }
+  .ex__title { max-width: 100%; text-wrap: balance; }
+  .ex__intro, .ex__text, .ex__modeLine, .ex__discLine, .ex__gloss dd { max-width: 100%; }
+  #asesoria-lab .stage { height: auto; min-height: 100svh; overflow: visible; }
+  .al__wrap {
+    width: 100%; max-width: 100%; height: auto; min-height: 100svh;
+    grid-template-columns: minmax(0, 1fr); align-content: start;
+    gap: 1.25rem; padding: 5.5rem 1rem 3rem; overflow: visible;
+  }
+  .al__steps { width: 100%; max-width: 100%; }
+  .al__stepBody { padding-left: 1.8rem; }
+  .al__eval { width: 100%; max-width: 100%; }
+  .al__evalHead { flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; }
+  .al__evalPrice { white-space: normal; }
+  .al__evalCtas { min-width: 0; }
+  .al__cta { max-width: 100%; white-space: normal; }
+}
+
+/* Tablets: reduce side gutters without changing the established desktop layout. */
+@media (min-width: 701px) and (max-width: 1024px) {
+  :root { --pad-l: clamp(2rem, 5vw, 3.75rem); }
+  .stage { padding-right: 1.5rem; }
+  .ex__scroll { padding-right: 1.75rem; }
+  .al__wrap { grid-template-columns: minmax(0, 1fr); padding-right: 1.75rem; }
+}
