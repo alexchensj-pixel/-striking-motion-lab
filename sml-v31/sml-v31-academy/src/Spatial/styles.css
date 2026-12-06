@@ -2018,3 +2018,8 @@ article.format-service-card::before,article.format-service-card::after{display:n
 .training-step{flex:0 0 min(86%,900px)!important;min-width:0!important;}
 .training-experience-arrows{display:none!important}
 @media(max-width:700px){.training-experience-grid{flex:0 0 100%!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow-x:scroll!important;touch-action:pan-x pan-y!important;-webkit-overflow-scrolling:touch!important}.training-step{flex:0 0 86%!important;scroll-snap-align:start!important}}
+
+/* Final touch-drag rule: vertical page scroll stays native; horizontal carousel drag is handled by pointer events. */
+.training-experience-grid{touch-action:pan-y!important;overflow-x:hidden!important;overflow-y:hidden!important;cursor:grab;user-select:none;-webkit-user-select:none}
+.training-experience-grid:active{cursor:grabbing}
+.training-step{-webkit-user-drag:none}
