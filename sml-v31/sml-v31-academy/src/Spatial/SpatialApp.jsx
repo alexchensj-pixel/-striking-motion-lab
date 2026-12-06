@@ -113,34 +113,6 @@ function App() {
     });
     setTrainingStepIndex(nearest);
   };
-  const trainingDrag = useRef(null);
-  const trainingPointerDown = (event) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
-    const track = trainingTrackRef.current;
-    if (!track) return;
-    trainingDrag.current = { x: event.clientX, scrollLeft: track.scrollLeft, moved: false };
-    try { track.setPointerCapture(event.pointerId); } catch (_) {}
-  };
-  const trainingPointerMove = (event) => {
-    const drag = trainingDrag.current;
-    const track = trainingTrackRef.current;
-    if (!drag || !track) return;
-    const dx = event.clientX - drag.x;
-    if (Math.abs(dx) > 4) drag.moved = true;
-    if (drag.moved) track.scrollLeft = drag.scrollLeft - dx;
-  };
-  const trainingPointerUp = () => {
-    const drag = trainingDrag.current;
-    const track = trainingTrackRef.current;
-    trainingDrag.current = null;
-    if (!drag || !track || !drag.moved) return;
-    const cards = Array.from(track.children);
-    let nearest = 0, distance = Infinity;
-    cards.forEach((card, index) => { const d = Math.abs(card.offsetLeft - track.scrollLeft); if (d < distance) { distance = d; nearest = index; } });
-    if (cards[nearest]) track.scrollTo({ left: cards[nearest].offsetLeft, behavior: 'smooth' });
-  };
-
-
   // Defer the Three.js chunk until the page has had a chance to paint its content.
   useEffect(() => {
     let cancelled = false;
@@ -402,9 +374,7 @@ function App() {
             <span className="training-swipe-hint">Desliza para descubrir las fases <span aria-hidden="true">↔</span></span>
 
           </div>
-          <div className="training-experience-grid" ref={trainingTrackRef} onScroll={syncTrainingStep}
-            onPointerDown={trainingPointerDown} onPointerMove={trainingPointerMove}
-            onPointerUp={trainingPointerUp} onPointerCancel={trainingPointerUp}>
+          <div className="training-experience-grid" ref={trainingTrackRef} onScroll={syncTrainingStep}>
             <article className={`training-step ${trainingStepIndex === 0 ? 'is-active' : ''}`} data-index="01"><span className="training-step-number">01</span><div className="training-step-top"><h3>Calentamiento y movilidad</h3><span>3–5 min aprox.</span></div><p>Movilidad y preparación física general para comenzar el entrenamiento.</p></article>
             <article className={`training-step ${trainingStepIndex === 1 ? 'is-active' : ''}`} data-index="02"><span className="training-step-number">02</span><div className="training-step-top"><h3>Activación técnica con boxeo</h3><span>8–12 min aprox.</span></div><p>Primer contacto con los guantes. Normalmente comenzamos con el uno-dos. Los rounds suelen durar entre 2 y 3 minutos, según tu condición física.</p></article>
             <article className={`training-step ${trainingStepIndex === 2 ? 'is-active' : ''}`} data-index="03"><span className="training-step-number">03</span><div className="training-step-top"><h3>Desarrollo de golpes y movimientos</h3><span>10–15 min aprox.</span></div><p>Incorporamos progresivamente golpes de puño, patadas y combinaciones que conectan el tren superior y el inferior.</p></article>
