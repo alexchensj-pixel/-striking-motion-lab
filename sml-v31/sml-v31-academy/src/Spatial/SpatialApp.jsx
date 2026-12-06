@@ -367,6 +367,7 @@ function App() {
           </div>
           <div className="training-experience-navigation">
             <span className="training-experience-count" aria-live="polite"><strong>{String(trainingStepIndex + 1).padStart(2, '0')}</strong><span> / 06</span></span>
+            <span className="training-swipe-hint">Desliza para descubrir las fases <span aria-hidden="true">↔</span></span>
             <div className="training-experience-arrows" aria-label="Navegar por las fases del entrenamiento">
               <button type="button" onClick={() => moveTrainingStep(-1)} disabled={trainingStepIndex === 0} aria-label="Fase anterior">←</button>
               <button type="button" onClick={() => moveTrainingStep(1)} disabled={trainingStepIndex === 5} aria-label="Fase siguiente">→</button>
