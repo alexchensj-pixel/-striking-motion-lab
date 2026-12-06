@@ -2013,3 +2013,8 @@ article.format-service-card::before,article.format-service-card::after{display:n
 .training-experience-grid:active{cursor:grabbing}
 .training-step{flex:0 0 min(78%,900px)!important;scroll-snap-align:start!important}
 @media(max-width:700px){.training-experience-grid{width:100%;max-width:100%;touch-action:pan-y!important;scroll-snap-type:x mandatory}.training-step{flex:0 0 86%!important;scroll-snap-align:start!important}}
+/* iPhone fix: constrain the track to the viewport so native horizontal touch scroll can occur. */
+.training-experience-grid{display:flex!important;position:relative;flex:0 0 100%!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow-x:scroll!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important;}
+.training-step{flex:0 0 min(86%,900px)!important;min-width:0!important;}
+.training-experience-arrows{display:none!important}
+@media(max-width:700px){.training-experience-grid{flex:0 0 100%!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow-x:scroll!important;touch-action:pan-x pan-y!important;-webkit-overflow-scrolling:touch!important}.training-step{flex:0 0 86%!important;scroll-snap-align:start!important}}
