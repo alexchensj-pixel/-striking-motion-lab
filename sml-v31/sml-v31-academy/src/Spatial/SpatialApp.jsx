@@ -113,6 +113,30 @@ function App() {
     });
     setTrainingStepIndex(nearest);
   };
+  const trainingTouchStart = useRef(null);
+  const trainingTouchMove = (event) => {
+    const start = trainingTouchStart.current;
+    if (!start || !event.touches?.length) return;
+    const dx = event.touches[0].clientX - start.x;
+    const dy = event.touches[0].clientY - start.y;
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+      start.horizontal = true;
+      event.preventDefault();
+    }
+  };
+  const trainingTouchEnd = (event) => {
+    const start = trainingTouchStart.current;
+    trainingTouchStart.current = null;
+    if (!start || !start.horizontal) return;
+    const endX = event.changedTouches?.[0]?.clientX ?? start.x;
+    const dx = endX - start.x;
+    if (Math.abs(dx) < 35) return;
+    const track = trainingTrackRef.current;
+    const cards = track ? Array.from(track.children) : [];
+    const next = Math.max(0, Math.min(cards.length - 1, trainingStepIndex + (dx < 0 ? 1 : -1)));
+    const card = cards[next];
+    if (track && card) track.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
+  };
 
   // Defer the Three.js chunk until the page has had a chance to paint its content.
   useEffect(() => {
@@ -378,7 +402,9 @@ function App() {
               <button type="button" onClick={() => moveTrainingStep(1)} disabled={trainingStepIndex === 5} aria-label="Fase siguiente">→</button>
             </div>
           </div>
-          <div className="training-experience-grid" ref={trainingTrackRef} onScroll={syncTrainingStep}>
+          <div className="training-experience-grid" ref={trainingTrackRef} onScroll={syncTrainingStep}
+            onTouchStart={(event) => { const t = event.touches?.[0]; if (t) trainingTouchStart.current = { x: t.clientX, y: t.clientY, horizontal: false }; }}
+            onTouchMove={trainingTouchMove} onTouchEnd={trainingTouchEnd} onTouchCancel={() => { trainingTouchStart.current = null; }}>
             <article className={`training-step ${trainingStepIndex === 0 ? 'is-active' : ''}`} data-index="01"><span className="training-step-number">01</span><div className="training-step-top"><h3>Calentamiento y movilidad</h3><span>3–5 min aprox.</span></div><p>Movilidad y preparación física general para comenzar el entrenamiento.</p></article>
             <article className={`training-step ${trainingStepIndex === 1 ? 'is-active' : ''}`} data-index="02"><span className="training-step-number">02</span><div className="training-step-top"><h3>Activación técnica con boxeo</h3><span>8–12 min aprox.</span></div><p>Primer contacto con los guantes. Normalmente comenzamos con el uno-dos. Los rounds suelen durar entre 2 y 3 minutos, según tu condición física.</p></article>
             <article className={`training-step ${trainingStepIndex === 2 ? 'is-active' : ''}`} data-index="03"><span className="training-step-number">03</span><div className="training-step-top"><h3>Desarrollo de golpes y movimientos</h3><span>10–15 min aprox.</span></div><p>Incorporamos progresivamente golpes de puño, patadas y combinaciones que conectan el tren superior y el inferior.</p></article>
