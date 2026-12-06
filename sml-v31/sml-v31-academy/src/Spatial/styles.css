@@ -2016,7 +2016,46 @@ article.format-service-card::before,article.format-service-card::after{display:n
 .training-experience .training-experience-grid,
 .training-experience .training-step { pointer-events: auto !important; }
 
-/* The immersive layout disables pointer events on main and only re-enables controls. The training carousel is a div/article, so iOS never receives its swipe. */
-.training-experience,
-.training-experience .training-experience-grid,
-.training-experience .training-step { pointer-events:auto !important; }
+/* Photo-led cards for the main-site training experience (not Academy). */
+.training-experience-grid .training-step {
+  position:relative!important; isolation:isolate; overflow:hidden;
+  min-height:clamp(360px,42vw,520px)!important;
+  flex:0 0 min(86%,900px)!important;
+  justify-content:flex-end!important;
+  gap:12px!important;
+  padding:clamp(24px,4vw,46px)!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  border-radius:8px!important;
+  background-color:#101317!important;
+  background-size:cover!important;
+  background-position:center 42%!important;
+  background-repeat:no-repeat!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.24);
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+}
+.training-experience-grid .training-step::before { content:none!important; display:none!important; }
+.training-experience-grid .training-step::after {
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,8,12,.06) 0%,rgba(5,8,12,.12) 28%,rgba(5,8,12,.76) 68%,rgba(5,8,12,.94) 100%),linear-gradient(90deg,rgba(5,8,12,.30),transparent 80%);
+}
+.training-experience-grid .training-step > * { position:relative; z-index:1; }
+.training-experience-grid .training-step-number { margin:0 0 auto!important; font-size:1.05rem!important; font-weight:800; letter-spacing:.12em; color:#f0784d!important; text-shadow:0 2px 12px rgba(0,0,0,.45); }
+.training-experience-grid .training-step-top { margin-top:auto!important; padding:0!important; gap:12px!important; align-items:flex-start; flex-direction:column; }
+.training-experience-grid .training-step h3 { max-width:15ch; font-size:clamp(2rem,5vw,3.8rem)!important; line-height:.98!important; text-wrap:balance; color:#fff; text-shadow:0 2px 18px rgba(0,0,0,.45); }
+.training-experience-grid .training-step-top span { width:max-content; max-width:100%; padding:7px 11px; border:1px solid rgba(240,120,77,.55); border-radius:3px; background:rgba(8,10,13,.58); color:#ffd0bd; font-size:.78rem; }
+.training-experience-grid .training-step p,
+.training-experience-grid .training-step li { max-width:58ch; color:rgba(255,255,255,.91)!important; text-shadow:0 1px 8px rgba(0,0,0,.6); }
+.training-experience-grid .training-step ul { margin:0; }
+.training-experience-grid .training-step.is-active { border:2px solid #e36a42!important; box-shadow:0 18px 54px rgba(227,106,66,.2); }
+.training-experience-grid .training-step:nth-child(1) { background-image:url('/images/IMG_4697.webp')!important; background-position:center 55%!important; }
+.training-experience-grid .training-step:nth-child(2) { background-image:url('/images/IMG_4695.webp')!important; }
+.training-experience-grid .training-step:nth-child(3) { background-image:url('/images/IMG_4698.webp')!important; }
+.training-experience-grid .training-step:nth-child(4) { background-image:url('/images/IMG_4696.webp')!important; }
+.training-experience-grid .training-step:nth-child(5) { background-image:url('/images/IMG_4699.webp')!important; }
+.training-experience-grid .training-step:nth-child(6) { background-image:url('/images/IMG_4696.webp')!important; background-position:center 38%!important; }
+.training-experience-grid .training-step:nth-child(7) { background-image:url('/images/IMG_4698.webp')!important; background-position:center 55%!important; }
+@media(max-width:700px){
+ .training-experience-grid .training-step { flex:0 0 86%!important; width:86%!important; min-height:420px!important; padding:22px 20px 24px!important; }
+ .training-experience-grid .training-step h3 { font-size:clamp(2rem,8vw,2.8rem)!important; }
+ .training-experience-grid .training-step p { font-size:.9rem!important; line-height:1.55!important; }
+}
