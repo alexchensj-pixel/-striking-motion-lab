@@ -19,6 +19,16 @@ import './inline-group-map.css';
 import './training-step-visuals.css';
 import { trainingStepVisual } from './trainingVisuals.js';
 
+const trainingSteps = [
+  { time: '03–05', minutes: '3–5 MIN APROX.', title: 'Calentamiento y movilidad', short: 'Preparamos el cuerpo.', detail: 'Movilidad y preparación física general para comenzar el entrenamiento.' },
+  { time: '08–12', minutes: '8–12 MIN APROX.', title: 'Activación técnica con boxeo', short: 'Primer contacto con los guantes.', detail: 'Primer contacto con los guantes. Normalmente comenzamos con el uno-dos. Los rounds suelen durar entre 2 y 3 minutos, según tu condición física.' },
+  { time: '10–15', minutes: '10–15 MIN APROX.', title: 'Desarrollo de golpes y movimientos', short: 'Ampliamos el repertorio técnico.', detail: 'Incorporamos progresivamente golpes de puño, patadas y combinaciones que conectan el tren superior y el inferior.' },
+  { time: '10–15', minutes: '10–15 MIN APROX.', title: 'Trabajo técnico y correcciones', short: 'Afinamos cada movimiento.', detail: 'Trabajamos postura, mecánica, rotación corporal, combinaciones, defensas y respuestas según lo que necesites mejorar.' },
+  { time: '15–25', minutes: '15–25 MIN APROX.', title: 'Trabajo con paos', short: 'Aplicamos la técnica contigo.', detail: 'Me equipo contigo y trabajamos directamente. Marco las acciones, recibo tus golpes y adapto el ritmo y el contacto a tus capacidades. Habitualmente realizamos entre 3 y 5 rounds.' },
+  { time: 'VARIABLE', minutes: 'SEGÚN NIVEL Y OBJETIVOS', title: 'Clinch y combate a corta distancia', short: 'Trabajamos la distancia corta.', detail: 'Una de las señas de identidad del Muay Thai. Aprendemos a controlar la posición, trabajar los agarres, mantener o romper el equilibrio, enlazar rodillas y salir de la distancia corta con criterio técnico.' },
+  { time: '03–05', minutes: '3–5 MIN APROX.', title: 'Bloque final de resistencia', short: 'Cerramos con ritmo y potencia.', detail: 'Una secuencia para trabajar ritmo, velocidad y potencia:', exercises: ['10 patadas con cada pierna', '20 golpes rectos (1-2)', '20 crochets', '5 patadas con cada pierna'], closing: 'Primero buscamos velocidad y ritmo, con poca fuerza. En las patadas finales aumentamos la intensidad y buscamos potencia.' },
+];
+
 function TrainingStepVisual({ index }) {
   const visual = trainingStepVisual(index);
   return (
@@ -98,33 +108,9 @@ function App() {
   const kitGloveImages = { black: '/images/kit/venum-black.webp', blue: '/images/kit/venum-blue.webp' };
   const [bookingVisible, setBookingVisible] = useState(false);
   const [worldReady, setWorldReady] = useState(false);
-  const trainingTrackRef = useRef(null);
   const [trainingStepIndex, setTrainingStepIndex] = useState(0);
-  const moveTrainingStep = (direction) => {
-    const track = trainingTrackRef.current;
-    if (!track) return;
-    const cards = Array.from(track.children);
-    const target = Math.max(0, Math.min(cards.length - 1, trainingStepIndex + direction));
-    const card = cards[target];
-    if (card) track.scrollTo({ left: card.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft, behavior: 'smooth' });
-  };
-  const goToTrainingStep = (index) => {
-    const track = trainingTrackRef.current;
-    const card = track?.children?.[index];
-    if (track && card) track.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
-  };
-  const syncTrainingStep = () => {
-    const track = trainingTrackRef.current;
-    if (!track) return;
-    const cards = Array.from(track.children);
-    let nearest = 0;
-    let distance = Infinity;
-    cards.forEach((card, index) => {
-      const nextDistance = Math.abs(card.offsetLeft - track.scrollLeft);
-      if (nextDistance < distance) { distance = nextDistance; nearest = index; }
-    });
-    setTrainingStepIndex(nearest);
-  };
+  const selectedTrainingStep = trainingSteps[trainingStepIndex];
+
   // Defer the Three.js chunk until the page has had a chance to paint its content.
   useEffect(() => {
     let cancelled = false;
@@ -381,25 +367,38 @@ function App() {
             <h2 id="training-experience-title">La experiencia de entrenamiento</h2>
             <p className="lead">De cero a aprender a golpear. Una sesión guiada, adaptada a tu nivel y a tus objetivos. Estos son los momentos que pueden formar parte del entrenamiento.</p>
           </div>
-          <div className="training-experience-navigation">
-            <span className="training-experience-count" aria-live="polite"><strong>{String(trainingStepIndex + 1).padStart(2, '0')}</strong><span> / 07</span></span>
-            <span className="training-swipe-hint">Desliza para descubrir las fases <span aria-hidden="true">↔</span></span>
-
+          <div className="training-experience-visual" aria-live="polite">
+            <TrainingStepVisual index={trainingStepIndex} />
           </div>
-          <div className="training-experience-grid" ref={trainingTrackRef} onScroll={syncTrainingStep}>
-            <article className={`training-step ${trainingStepIndex === 0 ? 'is-active' : ''}`} data-index="01"><div className="training-step-media"><img className="training-step-image" src="/images/IMG_4702.svg" alt="" aria-hidden="true" /><span className="training-step-number">01</span></div><div className="training-step-content"><div className="training-step-top"><h3>Calentamiento y movilidad</h3><span>3–5 min aprox.</span></div><p>Movilidad y preparación física general para comenzar el entrenamiento.</p></div><TrainingStepVisual index={0} /></article>
-            <article className={`training-step ${trainingStepIndex === 1 ? 'is-active' : ''}`} data-index="02"><div className="training-step-media"><img className="training-step-image" src="/images/IMG_4695.webp" alt="" aria-hidden="true" /><span className="training-step-number">02</span></div><div className="training-step-content"><div className="training-step-top"><h3>Activación técnica con boxeo</h3><span>8–12 min aprox.</span></div><p>Primer contacto con los guantes. Normalmente comenzamos con el uno-dos. Los rounds suelen durar entre 2 y 3 minutos, según tu condición física.</p></div><TrainingStepVisual index={1} /></article>
-            <article className={`training-step ${trainingStepIndex === 2 ? 'is-active' : ''}`} data-index="03"><div className="training-step-media"><img className="training-step-image" src="/images/IMG_4698.webp" alt="" aria-hidden="true" /><span className="training-step-number">03</span></div><div className="training-step-content"><div className="training-step-top"><h3>Desarrollo de golpes y movimientos</h3><span>10–15 min aprox.</span></div><p>Incorporamos progresivamente golpes de puño, patadas y combinaciones que conectan el tren superior y el inferior.</p></div><TrainingStepVisual index={2} /></article>
-            <article className={`training-step ${trainingStepIndex === 3 ? 'is-active' : ''}`} data-index="04"><div className="training-step-media"><img className="training-step-image" src="/images/IMG_4696.webp" alt="" aria-hidden="true" /><span className="training-step-number">04</span></div><div className="training-step-content"><div className="training-step-top"><h3>Trabajo técnico y correcciones</h3><span>10–15 min aprox.</span></div><p>Trabajamos postura, mecánica, rotación corporal, combinaciones, defensas y respuestas según lo que necesites mejorar.</p></div><TrainingStepVisual index={3} /></article>
-            <article className={`training-step ${trainingStepIndex === 4 ? 'is-active' : ''}`} data-index="05"><div className="training-step-media"><img className="training-step-image" src="/images/IMG_4699.webp" alt="" aria-hidden="true" /><span className="training-step-number">05</span></div><div className="training-step-content"><div className="training-step-top"><h3>Trabajo con paos</h3><span>15–25 min aprox.</span></div><p>Me equipo contigo y trabajamos directamente. Marco las acciones, recibo tus golpes y adapto el ritmo y el contacto a tus capacidades. Habitualmente realizamos entre 3 y 5 rounds.</p></div><TrainingStepVisual index={4} /></article>
-            <article className={`training-step ${trainingStepIndex === 5 ? 'is-active' : ''}`} data-index="06"><div className="training-step-media"><img className="training-step-image" src="/images/IMG_4700.jpeg" alt="" aria-hidden="true" /><span className="training-step-number">06</span></div><div className="training-step-content"><div className="training-step-top"><h3>Clinch y combate a corta distancia</h3><span>Según nivel y objetivos</span></div><p>Una de las señas de identidad del Muay Thai. Aprendemos a controlar la posición, trabajar los agarres, mantener o romper el equilibrio, enlazar rodillas y salir de la distancia corta con criterio técnico.</p></div><TrainingStepVisual index={5} /></article>
-            <article className={`training-step training-step--resistance ${trainingStepIndex === 6 ? 'is-active' : ''}`} data-index="07"><div className="training-step-media"><img className="training-step-image" src="/images/IMG_4697.webp" alt="" aria-hidden="true" /><span className="training-step-number">07</span></div><div className="training-step-content"><div className="training-step-top"><h3>Bloque final de resistencia</h3><span>3–5 min aprox.</span></div><p>Una secuencia para trabajar ritmo, velocidad y potencia:</p><ul><li>10 patadas con cada pierna</li><li>20 golpes rectos (1-2)</li><li>20 crochets</li><li>5 patadas con cada pierna</li></ul><p>Primero buscamos velocidad y ritmo, con poca fuerza. En las patadas finales aumentamos la intensidad y buscamos potencia.</p></div><TrainingStepVisual index={6} /></article>
-          </div>
-          <div className="training-experience-dots" role="group" aria-label="Elegir fase del entrenamiento">
-            {Array.from({ length: 7 }, (_, index) => (
-              <button key={index} type="button" className={trainingStepIndex === index ? 'is-active' : ''} onClick={() => goToTrainingStep(index)} aria-label={`Ir a la fase ${index + 1}`} aria-current={trainingStepIndex === index ? 'step' : undefined} />
+          <div className="training-experience-track" role="tablist" aria-label="Momentos de una sesión">
+            {trainingSteps.map((step, index) => (
+              <button
+                key={step.time + step.title}
+                type="button"
+                role="tab"
+                id={`training-tab-${index}`}
+                aria-selected={trainingStepIndex === index}
+                aria-controls="training-step-detail"
+                onClick={() => setTrainingStepIndex(index)}
+                className="training-experience-tab"
+                data-active={trainingStepIndex === index}
+              >
+                <span className="training-tab-number">{String(index + 1).padStart(2, '0')}</span>
+                <span className="training-tab-time">{step.time} MIN</span>
+                <strong>{step.title}</strong>
+                <small>{step.short}</small>
+              </button>
             ))}
           </div>
+          <article className="training-experience-detail" id="training-step-detail" role="tabpanel" aria-labelledby={`training-tab-${trainingStepIndex}`} aria-live="polite">
+            <div>
+              <span className="training-detail-time">{selectedTrainingStep.time} MIN · {selectedTrainingStep.minutes}</span>
+              <h3>{selectedTrainingStep.title}</h3>
+              <p>{selectedTrainingStep.detail}</p>
+              {selectedTrainingStep.exercises && <ul>{selectedTrainingStep.exercises.map((exercise) => <li key={exercise}>{exercise}</li>)}</ul>}
+              {selectedTrainingStep.closing && <p>{selectedTrainingStep.closing}</p>}
+            </div>
+          </article>
           <p className="training-experience-note">Los tiempos son estimaciones orientativas, no bloques cerrados. La distribución y el contenido cambian según tu nivel, condición física y objetivos.</p>
           <div className="training-experience-levels"><div><h3>Si empiezas desde cero</h3><p>Construimos la base progresivamente. Aprendes a colocarte, mantener la guardia y ejecutar los primeros movimientos antes de incorporar técnicas más complejas.</p></div><div><h3>Si ya tienes experiencia</h3><p>Podemos profundizar en combinaciones, defensas, esquivas, bloqueos, contraataques, distancia y situaciones técnicas más complejas.</p></div></div>
         </section>
