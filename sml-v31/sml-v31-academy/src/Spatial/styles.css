@@ -2058,3 +2058,94 @@ article.format-service-card::before,article.format-service-card::after{display:n
 .training-experience-grid .training-step-image{position:absolute!important;inset:0!important;z-index:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 42%!important;pointer-events:none!important}
 .training-experience-grid .training-step::after{z-index:1!important}
 .training-experience-grid .training-step>*:not(.training-step-image){position:relative!important;z-index:2!important}
+
+
+/* PREMIUM EDITORIAL TRAINING CARDS — 2026 */
+.training-experience-grid .training-step {
+  display:flex!important; flex-direction:column!important; justify-content:flex-start!important;
+  flex:0 0 min(78%,560px)!important; width:min(78%,560px)!important; min-height:0!important; height:auto!important;
+  padding:0!important; gap:0!important; overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.13)!important; border-radius:14px!important;
+  background:#151719!important; box-shadow:0 18px 48px rgba(0,0,0,.28)!important;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease!important;
+}
+.training-experience-grid .training-step.is-active {
+  border:1px solid rgba(224,90,43,.78)!important;
+  box-shadow:0 22px 58px rgba(0,0,0,.38),0 0 0 1px rgba(224,90,43,.12)!important;
+}
+.training-experience-grid .training-step-media {
+  position:relative!important; display:block!important; width:100%!important; aspect-ratio:1.62/1!important;
+  overflow:hidden!important; background:#202326!important; flex:none!important;
+}
+.training-experience-grid .training-step-image {
+  position:absolute!important; inset:0!important; display:block!important; width:100%!important; height:100%!important;
+  object-fit:cover!important; object-position:center 42%!important; filter:saturate(.72) contrast(1.04)!important;
+  transform:scale(1.001); transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s ease!important;
+}
+.training-experience-grid .training-step:hover .training-step-image { transform:scale(1.035); filter:saturate(.88) contrast(1.05)!important; }
+.training-experience-grid .training-step-media::after {
+  content:""; position:absolute; inset:45% 0 0; pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(8,10,12,.48));
+}
+.training-experience-grid .training-step-number {
+  position:absolute!important; left:22px!important; bottom:-.12em!important; z-index:2!important;
+  display:block!important; margin:0!important; color:#E05A2B!important;
+  font-family:'Manrope','Avenir Next',sans-serif!important; font-size:clamp(3.2rem,7vw,5.2rem)!important;
+  font-weight:800!important; line-height:.9!important; letter-spacing:-.085em!important;
+  text-shadow:0 3px 22px rgba(0,0,0,.28)!important;
+}
+.training-experience-grid .training-step-content {
+  display:flex!important; flex-direction:column!important; align-items:flex-start!important;
+  gap:14px!important; padding:clamp(22px,3vw,32px)!important;
+  background:linear-gradient(145deg,#191c1f,#121416)!important;
+}
+.training-experience-grid .training-step-top {
+  display:flex!important; flex-direction:column!important; align-items:flex-start!important;
+  gap:10px!important; margin:0!important; padding:0!important;
+}
+.training-experience-grid .training-step h3 {
+  max-width:17ch!important; margin:0!important; color:#F4F2EF!important;
+  font-family:'Manrope','Avenir Next',sans-serif!important; font-size:clamp(1.55rem,3.2vw,2.25rem)!important;
+  font-weight:800!important; line-height:1.04!important; letter-spacing:-.055em!important;
+  text-transform:uppercase!important; text-wrap:balance!important; text-shadow:none!important;
+}
+.training-experience-grid .training-step-top span {
+  display:inline-flex!important; width:auto!important; max-width:100%!important; min-height:0!important;
+  padding:0!important; border:0!important; border-radius:0!important; background:transparent!important;
+  color:#E58A68!important; font-family:'Manrope','Avenir Next',sans-serif!important;
+  font-size:.68rem!important; font-weight:700!important; letter-spacing:.105em!important; text-transform:uppercase!important;
+}
+.training-experience-grid .training-step-content p,
+.training-experience-grid .training-step-content li {
+  max-width:58ch!important; margin:0!important; color:rgba(239,239,236,.76)!important;
+  font-family:'Manrope','Avenir Next',sans-serif!important; font-size:.91rem!important;
+  font-weight:400!important; line-height:1.68!important; text-shadow:none!important;
+}
+.training-experience-grid .training-step-content ul {
+  display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:0 22px!important; width:100%!important; margin:0!important; padding:0!important; list-style:none!important;
+}
+.training-experience-grid .training-step-content li {
+  padding:10px 0!important; border-bottom:1px solid rgba(255,255,255,.11)!important;
+  font-size:.84rem!important;
+}
+.training-experience-grid .training-step::before { content:none!important; display:none!important; }
+.training-experience-grid .training-step::after { content:none!important; display:none!important; }
+.training-experience-grid .training-step > * { position:static; z-index:auto; }
+.training-experience-grid .training-step-media > * { position:absolute!important; }
+.training-experience-grid .training-step-media .training-step-number { position:absolute!important; }
+.training-experience-grid .training-step-content > * { position:static!important; }
+.training-experience-grid .training-step-content .training-step-top { position:static!important; }
+.training-experience-grid .training-step-content .training-step-top > * { position:static!important; }
+@media(max-width:700px){
+  .training-experience-grid { gap:13px!important; }
+  .training-experience-grid .training-step { flex:0 0 86%!important; width:86%!important; min-height:0!important; }
+  .training-experience-grid .training-step-media { aspect-ratio:1.48/1!important; }
+  .training-experience-grid .training-step-number { left:17px!important; font-size:4.15rem!important; }
+  .training-experience-grid .training-step-content { gap:12px!important; padding:19px 19px 22px!important; }
+  .training-experience-grid .training-step h3 { max-width:100%!important; font-size:clamp(1.55rem,7vw,2.05rem)!important; line-height:1.04!important; }
+  .training-experience-grid .training-step-top span { font-size:.64rem!important; }
+  .training-experience-grid .training-step-content p { font-size:.86rem!important; line-height:1.58!important; }
+  .training-experience-grid .training-step-content ul { grid-template-columns:1fr!important; }
+  .training-experience-grid .training-step-content li { padding:7px 0!important; font-size:.82rem!important; }
+}
