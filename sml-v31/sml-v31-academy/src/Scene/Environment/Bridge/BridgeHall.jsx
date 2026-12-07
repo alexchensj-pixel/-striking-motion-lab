@@ -1,14 +1,14 @@
 import { useMemo, useRef } from 'react';
 import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import {
-  AdditiveBlending, Color, DoubleSide, LinearFilter, MathUtils, MeshBasicMaterial, MeshStandardMaterial,
-  ShaderMaterial, SRGBColorSpace, TextureLoader, Vector3, VideoTexture,
+  Color, DoubleSide, LinearFilter, MathUtils, MeshBasicMaterial, MeshStandardMaterial,
+  SRGBColorSpace, TextureLoader, Vector3,
 } from 'three';
 import { anchorZ, chapterOrder } from '../../Camera/waypoints.js';
 import { ENTRADA_END_Z } from '../Entrada/constants.js';
 import { scrollState, BRIDGE_END, REVEAL_START, isCoarsePointer } from '../../Transitions/scrollState.js';
 import { smoothstep } from '../Entrada/geo.js';
-import { image as mediaImage, video as mediaVideo } from '../../../Data/Media.js';
+import { image as mediaImage } from '../../../Data/Media.js';
 
 // HUD de depuración en pantalla, SOLO con ?debug=1 en la URL — sin esto, cero coste y cero cambio visual.
 // Pensado para verificar en el propio móvil (sin Mac/inspector remoto) qué de las tres causas posibles es:
@@ -248,130 +248,7 @@ function Podium({ x, z, ringMat, bodyMat, lightRef }) {
   );
 }
 
-// PODIUM_FIGHTER_VERT/FRAG: mismo shader mínimo que Fighter.jsx (Environment/Fighter.jsx) — vídeo sobre negro
-// puro sumado a la escena (blending aditivo): el negro no aporta nada = "transparente", sin canal alfa, así
-// que funciona en iPhone. Aquí no hace falta el cruce still↔vídeo ni el reflejo de Fighter.jsx: cada figura
-// del podio hace un loop continuo y discreto (ambiental), no una animación disparada por foco/selección.
-const PODIUM_FIGHTER_VERT = `varying vec2 vUv;
-void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-const PODIUM_FIGHTER_FRAG = `uniform sampler2D uVideo;
-uniform float uGain;
-varying vec2 vUv;
-void main() { gl_FragColor = vec4(texture2D(uVideo, vUv).rgb * uGain, 1.0); }`;
-
-// Altura de figura sobre el podio — registro similar a CELL.fighterHeight (Character Select), algo más
-// discreta porque aquí es un elemento ambiental del Bridge, no el protagonista de la escena.
-// Bajada de 2.7 a 2.0 junto con el alejamiento de PODIUM_Z (ver comentario de más arriba): a la distancia
-// real disponible en este tramo (~3-4.8 m), 2.7 m de alto seguía siendo demasiado grande — ocupaba la
-// mayor parte del encuadre vertical y se veía como un borrón, no como una figura con proporciones legibles.
-const PODIUM_FIGHTER_H = 2.0;
-
-// Sin prop `active` propio a propósito: el <mesh> vive dentro de <group ref={groupRef} visible={active}>
-// (ver return de BridgeHall) — cuando esa `visible` es false, three.js ya no renderiza este subárbol, así
-// que no hace falta duplicar aquí el cálculo de `active` del Bridge.
-//
-// CORRECCIÓN (sept 2026, "el vídeo no se ve"): tenía DOS fallos reales, no de import/asset:
-//
-// 1) `play()` estaba encadenado a `el.readyState >= 2`. Con `preload = 'metadata'` el navegador (sobre
-//    todo Safari/iOS) NO baja frames reales hasta que se intenta reproducir — readyState se queda en 0/1
-//    indefinidamente. Resultado: nunca se cumplía la condición para llamar a play(), nunca se pedían
-//    frames, readyState nunca subía → bucle cerrado sobre sí mismo, el <video> jamás abandonaba el pausa.
-//    Fix: se llama a play() igual que en Fighter.jsx/RosterGroup.jsx (los vídeos que sí funcionan) —
-//    intento con backoff de 3 s si el navegador lo rechaza (autoplay bloqueado), SIN esperar a readyState.
-//    readyState solo se usa (vía VideoTexture, internamente en three) para decidir cuándo hay frame que
-//    subir a la textura; ya no decide si se intenta reproducir.
-// 2) `uGain` se amortiguaba siempre hacia 1 en cuanto el componente estaba montado — es decir, en cuanto
-//    el Bridge estaba activo (todo el tramo, no solo el momento Tyson/McGregor). No había ninguna conexión
-//    con el progreso del Bridge. Fix: recibe `gainRef` — cada PodiumFighter el SUYO propio (ver
-//    podiumFighterGainA/B en el useFrame principal de BridgeHall: dos ventanas de progreso local
-//    independientes y excluyentes, una por personaje, no una única ventana compartida) — el objetivo de
-//    la amortiguación pasa a ser `gainRef.current` en vez de la constante `1`, así el vídeo de CADA
-//    figura entra y sale de escena exactamente cuando el Bridge presenta SU propio instante, nunca el
-//    del otro personaje. Los podios (geometría) siguen intactos; solo la FIGURA en vídeo de cada uno
-//    queda atada a su propio tramo, independiente del otro podio.
-function PodiumFighter({ x, z, src, aspect, gainRef, statusRef }) {
-  const mesh = useRef(null);
-  const st = useRef({ pending: false, blockedAt: -1e9 });
-
-  const media = useMemo(() => {
-    const el = document.createElement('video');
-    el.src = src;
-    el.loop = true;
-    el.muted = true;
-    el.defaultMuted = true;
-    el.playsInline = true;
-    el.setAttribute('playsinline', '');
-    el.setAttribute('webkit-playsinline', '');
-    // 'auto' (antes 'metadata'): es una instrucción real al navegador para que empiece a descargar y
-    // decodificar el vídeo completo desde YA, no solo la cabecera — y arranca en cuanto se crea este
-    // <video>, que es exactamente cuando se monta <BridgeHall> (Environment/index.jsx la renderiza sin
-    // condición alguna, desde el primer frame de toda la experiencia) — es decir, antes de que el usuario
-    // haya podido hacer ni un solo scroll. Es la ÚNICA de las dos figuras del Bridge con 'auto': Fighter.jsx
-    // sigue en 'metadata' a propósito porque a él SÍ le sobra tiempo real (Character Select llega mucho
-    // más tarde en el recorrido) y no conviene gastar datos de más ahí.
-    el.preload = 'auto';
-    el.load();
-    const vtex = new VideoTexture(el);
-    vtex.minFilter = LinearFilter;
-    vtex.magFilter = LinearFilter;
-    vtex.generateMipmaps = false;
-    const mat = new ShaderMaterial({
-      uniforms: { uVideo: { value: vtex }, uGain: { value: 0 } },
-      vertexShader: PODIUM_FIGHTER_VERT,
-      fragmentShader: PODIUM_FIGHTER_FRAG,
-      transparent: true,
-      depthWrite: false,
-      blending: AdditiveBlending,
-      side: DoubleSide,
-      toneMapped: false,
-    });
-    return { el, mat };
-  }, [src]);
-
-  useFrame((_, dt) => {
-    const { el, mat } = media;
-    const s = st.current;
-    const now = performance.now();
-    // Mismo mecanismo de intento/backoff que Fighter.jsx y RosterGroup.jsx: se llama a play()
-    // en cuanto el vídeo está en pausa (sin esperar a readyState), con reintento cada 3 s si el
-    // navegador lo rechaza (autoplay bloqueado) — así readyState SÍ puede llegar a subir con datos reales.
-    if (el.paused && !s.pending && now - s.blockedAt > 3000) {
-      s.pending = true;
-      const p = el.play();
-      if (p && p.then) {
-        p.then(() => { s.pending = false; }).catch(() => { s.pending = false; s.blockedAt = now; });
-      } else {
-        s.pending = false;
-      }
-    }
-    // Si el móvil bloquea el autoplay, el vídeo se queda en su primer fotograma (sin audio, sin control
-    // visible) — mismo comportamiento aceptado ya en Fighter.jsx para el mismo caso.
-    const target = gainRef?.current ?? 0;
-    // GATE de readiness (protección, no sustituye al preload de arriba): mismo umbral que ya usa y prueba
-    // Fighter.jsx (readyState>=2 = HAVE_CURRENT_DATA, el navegador confirma que existe ya un frame real
-    // decodificado). Pase lo que pase con el scroll, uGain nunca sube de 0 hasta que esto es cierto — así
-    // que aunque la red vaya más lenta de lo normal y el 'auto' de arriba no llegue a tiempo, el resultado
-    // determinista es "se queda invisible un poco más y aparece en cuanto esté listo", nunca un frame roto
-    // o a medio decodificar. En cuanto readyState pasa a ≥2, el damp normal hace que suba hacia el target
-    // real del scroll en el mismo frame siguiente — no hay espera añadida una vez que el vídeo está listo.
-    const ready = el.readyState >= 2;
-    mat.uniforms.uGain.value = MathUtils.damp(mat.uniforms.uGain.value, ready ? target : 0, 4, dt);
-    if (statusRef) {
-      statusRef.current = {
-        src: el.currentSrc || el.src, paused: el.paused, readyState: el.readyState,
-        networkState: el.networkState, error: el.error ? `${el.error.code}:${el.error.message || ''}` : null,
-        gain: mat.uniforms.uGain.value, target,
-      };
-    }
-  });
-
-  const w = PODIUM_FIGHTER_H * aspect;
-  return (
-    <mesh ref={mesh} position={[x, PODIUM_R * 0.14 + PODIUM_FIGHTER_H / 2, z]} material={media.mat}>
-      <planeGeometry args={[w, PODIUM_FIGHTER_H]} />
-    </mesh>
-  );
-}
+// Los podios se conservan como geometría estática, sin reproductores de vídeo.
 
 export default function BridgeHall({ transitionOnly = false }) {
   // Materiales compartidos: instancias REALES de three (no props sueltas) para poder reutilizarlas
@@ -451,13 +328,6 @@ export default function BridgeHall({ transitionOnly = false }) {
   const convergeRef = useRef(null);
   const backdropRef = useRef(null);
   const groupRef = useRef(null);
-  // Dos estados de gain INDEPENDIENTES (antes uno solo, compartido → ese era el bug): cada PodiumFighter
-  // lee únicamente el suyo, así el vídeo de cada personaje solo gana presencia mientras el Bridge
-  // presenta SU propio instante del momento C — nunca el del otro. Ver ventanas TYSON_*/MCGREGOR_* arriba.
-  const podiumFighterGainA = useRef(0); // Tyson (tysonBridge)
-  const podiumFighterGainB = useRef(0); // McGregor (mcgregorBridge)
-  const podiumStatusA = useRef({});
-  const podiumStatusB = useRef({});
   const debugHud = useDebugHud();
   const { camera, size } = useThree();
 
@@ -488,22 +358,9 @@ export default function BridgeHall({ transitionOnly = false }) {
     // gobierna intensidades de luz — determinista, reversible, sin estado propio que pueda desincronizarse).
     const local = Math.min(p / BRIDGE_END, 1);
 
-    // Bloque 1: dos ventanas EXCLUYENTES (Tyson termina en TYSON_OUT=0.295 antes de que McGregor suba en
-    // MCGREGOR_IN=0.30). Bloque 2: ambas presentes a la vez. Cada una gobierna solo el vídeo de SU podio. Ver comentario de las constantes TYSON_*/MCGREGOR_* más arriba.
-    const casesTyson = Math.max(
-      smoothstep(local, TYSON_IN, TYSON_PLATEAU_IN) * (1 - smoothstep(local, TYSON_PLATEAU_OUT, TYSON_OUT)),
-      smoothstep(local, TYSON2_IN, TYSON2_PLATEAU_IN) * (1 - smoothstep(local, TYSON2_PLATEAU_OUT, TYSON2_OUT)),
-    );
-    const casesMcgregor = smoothstep(local, MCGREGOR_IN, MCGREGOR_PLATEAU_IN) * (1 - smoothstep(local, MCGREGOR_PLATEAU_OUT, MCGREGOR_OUT));
-    podiumFighterGainA.current = casesTyson;
-    podiumFighterGainB.current = casesMcgregor;
-
-    // Luz cenital de cada podio: sigue el pulso de SU propio personaje (antes las dos luces compartían
-    // una única ventana `cases`) — así el podio de Tyson se enciende/apaga con Tyson y el de McGregor con
-    // McGregor, en vez de que ambos pulsen a la vez aunque solo uno de los dos tenga figura visible. Los
-    // dos podios (geometría + posiciones) siguen intactos: esto solo cambia CUÁNDO pulsa cada luz.
-    if (podiumRefA.current) podiumRefA.current.intensity = 12 + 46 * casesTyson;
-    if (podiumRefB.current) podiumRefB.current.intensity = 12 + 46 * casesMcgregor;
+    // Los podios conservan iluminación ambiental sin vídeos ni decodificación.
+    if (podiumRefA.current) podiumRefA.current.intensity = 12;
+    if (podiumRefB.current) podiumRefB.current.intensity = 12;
 
     // Por qué PODIUM_X no puede ser un número fijo (pedido explícito: "que se vea"): con el fov vertical
     // fijo del proyecto (LENSES.nav = 50°) y la distancia real cámara↔podio en este tramo (1-3 m, el
@@ -531,15 +388,9 @@ export default function BridgeHall({ transitionOnly = false }) {
     if (podiumGroupB.current) podiumGroupB.current.position.x = podiumXNow;
 
     if (DEBUG && debugHud.current) {
-      const sA = podiumStatusA.current, sB = podiumStatusB.current;
-      const fmtV = (s) => `paused=${s.paused} readyState=${s.readyState} network=${s.networkState} `
-        + `gain=${(s.gain ?? 0).toFixed(2)}/${(s.target ?? 0).toFixed(2)} err=${s.error ?? '-'}\n    src=${s.src ?? '-'}`;
-      debugHud.current.textContent =
-        `[bridge] active=true local=${local.toFixed(3)} casesTyson=${casesTyson.toFixed(3)} casesMcgregor=${casesMcgregor.toFixed(3)}\n`
+      debugHud.current.textContent = `[bridge] active=true local=${local.toFixed(3)}\n`
         + `[camera] z=${camera.position.z.toFixed(2)} fov=${camera.fov.toFixed(1)} aspect=${aspect.toFixed(3)}\n`
-        + `[podium] Z=${PODIUM_Z.toFixed(2)} dist=${distToPodium.toFixed(2)} X=${podiumXNow.toFixed(2)} (base=${PODIUM_X_BASE})\n`
-        + `[tyson]    ${fmtV(sA)}\n`
-        + `[mcgregor] ${fmtV(sB)}`;
+        + `[podium] Z=${PODIUM_Z.toFixed(2)} dist=${distToPodium.toFixed(2)} X=${podiumXNow.toFixed(2)}`;
     }
 
     // Eco del "Cierre": la nave se apaga hacia un único punto de luz sobre Character Select — mismo
@@ -650,14 +501,12 @@ export default function BridgeHall({ transitionOnly = false }) {
         </group>
       ))}
 
-      {/* Dos podios — cada uno con su figura en vídeo (PodiumFighter) además del podio y su luz. */}
+      {/* Dos podios estáticos, sin figuras de vídeo. */}
       <group ref={podiumGroupA} position={[-PODIUM_X_BASE, 0, 0]}>
         <Podium x={0} z={PODIUM_Z} ringMat={ringMat} bodyMat={podiumBodyMat} lightRef={podiumRefA} />
-        <PodiumFighter x={0} z={PODIUM_Z} src={mediaVideo.tysonBridge} aspect={512 / 778} gainRef={podiumFighterGainA} statusRef={podiumStatusA} />
       </group>
       <group ref={podiumGroupB} position={[PODIUM_X_BASE, 0, 0]}>
         <Podium x={0} z={PODIUM_Z} ringMat={ringMat} bodyMat={podiumBodyMat} lightRef={podiumRefB} />
-        <PodiumFighter x={0} z={PODIUM_Z} src={mediaVideo.mcgregorBridge} aspect={736 / 400} gainRef={podiumFighterGainB} statusRef={podiumStatusB} />
       </group>
 
       {/* Punto de convergencia del Cierre, justo delante de Character Select. */}
