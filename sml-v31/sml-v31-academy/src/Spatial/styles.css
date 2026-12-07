@@ -1759,3 +1759,20 @@ article.format-service-card::before,article.format-service-card::after{display:n
 .kit-included{display:flex;flex-direction:column;gap:12px;padding:17px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.18)}.kit-included-item{display:flex;align-items:center;gap:13px;min-height:104px}.kit-included-item img{width:112px;height:96px;object-fit:contain;background:#f0f0f0}.kit-included-item span{font-size:13px;color:#f1f1ee}.kit-included-item b{color:#e9825e;font-size:10px;margin-right:7px}.kit-included-note{padding-top:12px;border-top:1px solid rgba(255,255,255,.12);color:#aeb5bf;font-size:11px;line-height:1.5}
 .kit-upsell-offer{display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}.kit-upsell-offer>div{display:flex;flex-direction:column;gap:5px}.kit-upsell-price{font-size:clamp(34px,4vw,44px);line-height:1;color:#f1f1ee;font-weight:700;letter-spacing:-.04em}.kit-upsell-offer>div>span{font-size:12px;color:#aeb5bf}.kit-upsell-offer>a{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:13px 18px;background:#e05a2b;color:#fff;text-decoration:none;font-size:13px;font-weight:700}.kit-upsell-offer>a:hover{background:#f06a3c}.kit-upsell-offer>a span{font-size:17px}.kit-upsell-offer>small{grid-column:1/-1;margin-top:2px;color:#aeb5bf;font-size:10px;line-height:1.45}
 @media(max-width:640px){.kit-upsell{margin:24px 0;padding:16px}.kit-product-layout{grid-template-columns:1fr;gap:18px}.kit-product-main-image{height:260px}.kit-included{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}.kit-included>.kit-picker-label,.kit-included-note{grid-column:1/-1}.kit-included-item{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:0}.kit-included-item img{width:100%;height:112px}.kit-included-item span{font-size:12px}.kit-upsell-offer{grid-template-columns:1fr;gap:13px}.kit-upsell-offer>a{width:100%;box-sizing:border-box}.kit-upsell-offer>small{grid-column:auto}}
+
+
+/* METHODOLOGY DISCOVERY — clear secondary action below the primary booking CTA. */
+.spatial-chapter--entry .hero-method-discovery { position:relative; z-index:2; width:min(100%,520px); margin:10px 0 0; }
+.spatial-chapter--entry .hero-method-link { display:flex; align-items:center; justify-content:space-between; gap:16px; width:100%; min-height:62px; padding:12px 15px; border:1px solid rgba(224,90,43,.42); border-left:3px solid #e05a2b; border-radius:3px; background:linear-gradient(105deg,rgba(224,90,43,.10),rgba(17,20,25,.58) 52%,rgba(17,20,25,.36)); color:#f3f1ed; text-decoration:none; transition:border-color .2s ease,background .2s ease,transform .2s ease; }
+.spatial-chapter--entry .hero-method-link:hover { border-color:rgba(255,120,72,.82); background:linear-gradient(105deg,rgba(224,90,43,.16),rgba(17,20,25,.7)); transform:translateY(-1px); }
+.spatial-chapter--entry .hero-method-copy { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.spatial-chapter--entry .hero-method-copy strong { color:#f4f1ed; font-size:10px; font-weight:750; line-height:1.35; letter-spacing:.13em; }
+.spatial-chapter--entry .hero-method-copy small { color:rgba(222,226,231,.72); font-size:11px; line-height:1.4; }
+.spatial-chapter--entry .hero-method-arrow { display:grid; flex:0 0 30px; width:30px; height:30px; place-items:center; border:1px solid rgba(224,90,43,.58); border-radius:50%; color:#f0784f; font-size:17px; line-height:1; }
+@media(max-width:760px) {
+  .spatial-chapter--entry .hero-method-discovery { width:100%; max-width:420px; margin-top:9px; }
+  .spatial-chapter--entry .hero-method-link { min-height:60px; padding:11px 13px; }
+  .spatial-chapter--entry .hero-method-copy strong { font-size:9px; letter-spacing:.105em; }
+  .spatial-chapter--entry .hero-method-copy small { font-size:10px; }
+}
+@media(prefers-reduced-motion:reduce) { .spatial-chapter--entry .hero-method-link { transition:none; } }
