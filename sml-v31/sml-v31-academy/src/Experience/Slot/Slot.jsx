@@ -87,7 +87,7 @@ const precioSesion = (f) => { const x = sesionesPrecios.find((y) => y.formato ==
 const trainingOpacity = (seg) => smoothstep(seg['asesoria-lab>slot'] ?? 0, 0.55, 0.9);
 
 export default function Slot() {
-  useThresholdFade('slot', trainingOpacity);
+  useThresholdFade('slot', trainingOpacity, { targetSelector: ':scope > .tr' });
   const format = useStore((s) => s.selectedFormat);
   const frequency = useStore((s) => s.selectedFrequency);
   const selectFormat = useStore((s) => s.selectFormat);
