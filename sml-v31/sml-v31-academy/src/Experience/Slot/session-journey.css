@@ -95,3 +95,14 @@
 .sj .sj__audience-card h4 { max-width:18ch; margin:0 0 .8rem; color:#fff; font-size:clamp(1.7rem,6vw,2.4rem); font-weight:800; letter-spacing:-.035em; line-height:1.02; text-transform:uppercase; }
 .sj .sj__audience-card p { max-width:54ch; margin:0; color:rgba(255,255,255,.92); font-size:clamp(.95rem,2.8vw,1.08rem); line-height:1.5; }
 @media (min-width:701px) { .sj .sj__audience { grid-template-columns:repeat(2,minmax(0,1fr)); } .sj .sj__audience-card { min-height:300px; } }
+
+
+/* Reference-matched audience cards: real photography, no numbering or labels. */
+.sj .sj__audience { display:grid !important; grid-template-columns:1fr !important; gap:14px !important; width:100%; max-width:980px; margin:clamp(1.25rem,3vw,2rem) auto 0; }
+.sj .sj__audience-card { position:relative; isolation:isolate; overflow:hidden; min-height:220px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:clamp(1.25rem,4vw,2rem); border:1px solid rgba(255,255,255,.34); border-radius:12px; background-color:#08090b !important; background-size:cover !important; background-position:center !important; box-shadow:none; }
+.sj .sj__audience-card--beginner { border-color:#e05a2b !important; background-image:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.58) 58%,rgba(0,0,0,.18) 100%),url('/IMG_3493.webp') !important; }
+.sj .sj__audience-card--experienced { border-color:rgba(255,255,255,.42) !important; background-image:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.58) 58%,rgba(0,0,0,.18) 100%),url('/IMG_3495.webp') !important; }
+.sj .sj__audience-rule { display:block; width:70px; height:7px; flex:none; margin:0 0 1rem; background:#e05a2b; }
+.sj .sj__audience-card h4 { max-width:18ch; margin:0 0 .8rem; color:#fff; font-size:clamp(1.7rem,6vw,2.4rem); font-weight:800; letter-spacing:-.035em; line-height:1.02; text-transform:uppercase; }
+.sj .sj__audience-card p { max-width:54ch; margin:0; color:rgba(255,255,255,.94); font-size:clamp(.95rem,2.8vw,1.08rem); line-height:1.5; }
+@media (min-width:701px) { .sj .sj__audience { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } .sj .sj__audience-card { min-height:300px; } }

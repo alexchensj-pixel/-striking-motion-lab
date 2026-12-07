@@ -40,12 +40,12 @@ export default function SessionJourney() {
       </article>
       <p className="sj__note">Los tiempos son orientativos. Ajusto cada sesión a tu nivel, objetivos y cómo llegas ese día. El trabajo de combate con otra persona no forma parte de una primera sesión para principiantes.</p>
       <div className="sj__audience" aria-label="Adaptación según tu experiencia">
-        <article className="sj__audience-card sj__audience-card--beginner" style={{backgroundImage: "linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.48) 58%, rgba(0,0,0,.12) 100%), url('/IMG_3493.webp')"}}>
+        <article className="sj__audience-card sj__audience-card--beginner">
           <span className="sj__audience-rule" />
           <h4>SI EMPIEZAS<br/>DESDE CERO</h4>
           <p>Construimos la base progresivamente. Aprendes a colocarte, mantener la guardia y ejecutar los primeros movimientos antes de incorporar técnicas más complejas.</p>
         </article>
-        <article className="sj__audience-card sj__audience-card--experienced" style={{backgroundImage: "linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.48) 58%, rgba(0,0,0,.12) 100%), url('/IMG_3495.webp')"}}>
+        <article className="sj__audience-card sj__audience-card--experienced">
           <span className="sj__audience-rule" />
           <h4>SI YA TIENES<br/>EXPERIENCIA</h4>
           <p>Podemos profundizar en combinaciones, defensas, esquivas, bloqueos, contraataques, distancia y situaciones técnicas más complejas.</p>
