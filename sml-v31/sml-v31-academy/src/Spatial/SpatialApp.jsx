@@ -13,10 +13,10 @@ import GrupoFinder from '../Experience/Slot/GrupoFinder.jsx';
 import CredentialGallery from './CredentialGallery.jsx';
 import Calendly from '../Experience/Reserva/Calendly.jsx';
 import './styles.css';
-import './mobile-refinement.css';
 import './mobile-header-refinement.css';
 import './inline-group-map.css';
 import './training-step-visuals.css';
+import './mobile-refinement.css';
 import { trainingStepVisual } from './trainingVisuals.js';
 
 const trainingSteps = [
