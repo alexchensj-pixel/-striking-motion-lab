@@ -3,4 +3,4 @@
 .training-experience-levels>div:first-child::after{background-image:url('/images/audience-beginner.jpg');}
 .training-experience-levels>div:last-child::after{background-image:url('/images/audience-experienced.jpg');}
 .training-experience-levels>div{background:linear-gradient(90deg,#101113 0%,rgba(16,17,19,.97) 35%,rgba(16,17,19,.35) 100%),#101113;}
-@media(max-width:700px){.training-experience-levels>div::after{width:48%;hheight:100%;top:0;right:0;opacity:.38;}}
+@media(max-width:700px){.training-experience-levels>div::after{width:48%;height:100%;top:0;right:0;opacity:.38;}}
