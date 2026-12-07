@@ -1,19 +1,7 @@
-import { useState } from 'react';
-import { useFrame } from '@react-three/fiber';
 import { anchorZ } from '../Camera/waypoints.js';
-import { scrollState } from '../Transitions/scrollState.js';
 import { chapters } from '../../Data/Content.js';
 import { Pillars, Room, Reels, Archive, Door } from './blockouts.jsx';
 import EntradaWorld from './Entrada/EntradaWorld.jsx';
-import BridgeHall from './Bridge/BridgeHall.jsx';
-
-function DeferredBridgeHall() {
-  const [shouldMount, setShouldMount] = useState(false);
-  useFrame(() => {
-    if (!shouldMount && (scrollState.segments['entrada'] ?? 0) >= 0.9) setShouldMount(true);
-  });
-  return shouldMount ? <BridgeHall transitionOnly /> : null;
-}
 
 const blockouts = {
   'entrada': EntradaWorld, // Escena 01 real (corredor, portales, título 3D…) — ver Environment/Entrada/
@@ -34,11 +22,10 @@ export default function Environment() {
         <planeGeometry args={[300, 300]} />
         <meshStandardMaterial color="#07090d" roughness={1} />
       </mesh>
-      <DeferredBridgeHall />
       {chapters.map((c, i) => {
         const B = blockouts[c.id];
         return (
-          <group key={c.id} position={[0, 0, anchorZ(i)]}>
+          <group key={c.id} position={[0, 0, anchorZ(i)}>
             <B />
           </group>
         );
