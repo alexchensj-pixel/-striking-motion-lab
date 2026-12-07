@@ -23,3 +23,18 @@
 .sj .sj__audience-card h4 { max-width:18ch; margin:0 0 .8rem; color:#fff; font-size:clamp(1.7rem,6vw,2.4rem); font-weight:800; letter-spacing:-.035em; line-height:1.02; text-transform:uppercase; }
 .sj .sj__audience-card p { max-width:54ch; margin:0; color:rgba(255,255,255,.94); font-size:clamp(.95rem,2.8vw,1.08rem); line-height:1.5; }
 @media (min-width:701px) { .sj .sj__audience { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } .sj .sj__audience-card { min-height:300px; } }
+
+
+/* Definitive photo-card rendering: real img layers and no legacy numeral pseudo-elements. */
+.sj .sj__audience { display:grid !important; grid-template-columns:1fr !important; gap:14px !important; width:100%; max-width:980px; margin:clamp(1.25rem,3vw,2rem) auto 0; }
+.sj .sj__audience-card { position:relative !important; isolation:isolate !important; overflow:hidden !important; min-height:250px !important; display:flex !important; align-items:stretch !important; padding:0 !important; background:#08090b !important; }
+.sj .sj__audience-card::before, .sj .sj__audience-card::after { content:none !important; display:none !important; }
+.sj .sj__audience-photo { position:absolute !important; z-index:0 !important; inset:0 !important; display:block !important; width:100% !important; height:100% !important; max-width:none !important; object-fit:cover !important; object-position:center 42% !important; opacity:.72 !important; filter:none !important; }
+.sj .sj__audience-shade { position:absolute !important; z-index:1 !important; inset:0 !important; background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.68) 52%,rgba(0,0,0,.26) 100%) !important; }
+.sj .sj__audience-copy { position:relative !important; z-index:2 !important; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; width:100%; padding:clamp(1.35rem,4vw,2rem); }
+.sj .sj__audience-card--beginner { border:1px solid #e05a2b !important; }
+.sj .sj__audience-card--experienced { border:1px solid rgba(255,255,255,.42) !important; }
+.sj .sj__audience-rule { display:block !important; width:70px !important; height:7px !important; flex:none !important; margin:0 0 1rem !important; background:#e05a2b !important; }
+.sj .sj__audience-card h4 { max-width:18ch !important; margin:0 0 .8rem !important; color:#fff !important; font-size:clamp(1.7rem,6vw,2.4rem) !important; font-weight:800 !important; letter-spacing:-.035em !important; line-height:1.02 !important; text-transform:uppercase !important; }
+.sj .sj__audience-card p { max-width:54ch !important; margin:0 !important; color:rgba(255,255,255,.96) !important; font-size:clamp(.95rem,2.8vw,1.08rem) !important; line-height:1.5 !important; }
+@media (min-width:701px) { .sj .sj__audience { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } .sj .sj__audience-card { min-height:300px !important; } }
