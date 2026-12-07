@@ -60,7 +60,7 @@ function useDebugHud() {
 // tratamiento que los luchadores de Character Select: vídeo sobre negro puro, blending aditivo, sin
 // canal alfa → válido en iPhone), ver PodiumFighter más abajo y Data/Media.js#tysonBridge/mcgregorBridge.
 
-const CS_Z = anchorZ(chapterOrder.indexOf('character-select')); // -40: ancla real de Character Select
+const LAB_Z = anchorZ(chapterOrder.indexOf('asesoria-lab')); // destino de la transición tras retirar Character Select
 
 // El Bridge ocupa solo el corredor espacial entre el final de Entrada y la entrada de Character Select.
 // No se adelanta dentro de Escena 01 ni se prolonga hasta la sala de Character Select.
@@ -345,7 +345,7 @@ export default function BridgeHall({ transitionOnly = false }) {
     // que arranque la luz/reveal de Character Select — sin ese hueco intermedio quedaría un instante sin
     // ninguna de las dos escenografías activas (ver CharacterSelectLighting.jsx, atada al mismo reveal).
     const introProgress = scrollState.segments['entrada'] ?? 0;
-    const p = scrollState.segments['entrada>character-select'] ?? 0;
+    const p = scrollState.segments['entrada>asesoria-lab'] ?? 0;
     const active = transitionOnly && introProgress >= 1 && p > 0 && p < REVEAL_START;
     if (groupRef.current) groupRef.current.visible = active;
     if (DEBUG && debugHud.current) {
@@ -509,8 +509,8 @@ export default function BridgeHall({ transitionOnly = false }) {
         <Podium x={0} z={PODIUM_Z} ringMat={ringMat} bodyMat={podiumBodyMat} lightRef={podiumRefB} />
       </group>
 
-      {/* Punto de convergencia del Cierre, justo delante de Character Select. */}
-      <pointLight ref={convergeRef} position={[0, 2.6, CS_Z + 1.5]} color="#e7ecf8" distance={14} decay={2} intensity={0} />
+      {/* Punto de convergencia del Cierre, justo antes de entrar al laboratorio. */}
+      <pointLight ref={convergeRef} position={[0, 2.6, LAB_Z + 1.5]} color="#e7ecf8" distance={14} decay={2} intensity={0} />
     </group>
   );
 }
