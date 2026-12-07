@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { anchorZ } from '../Scene/Camera/waypoints.js';
 import { chapters } from '../Data/Content.js';
 import {
-  Pillars,
   Room,
   Reels,
   Archive,
@@ -18,7 +17,6 @@ import SpatialSpine from './SpatialSpine.jsx';
 // The original SML environment keeps these rooms alive so transitions never expose empty stretches.
 const blockouts = {
   entrada: EntradaWorld,
-  'character-select': Pillars,
   'asesoria-lab': Room,
   slot: Reels,
   'proof-chen': Archive,
@@ -54,11 +52,11 @@ export default function MemoryEnvironment() {
         <planeGeometry args={[300, 300]} />
         <meshStandardMaterial color="#07090d" roughness={1} />
       </mesh>
-      {/* Monumental industrial hall: Entrada → Character Select. */}
+      {/* Monumental industrial hall: Entrada â Character Select. */}
       <BridgeHall transitionOnly />
-      {/* A real architectural connector now closes the former empty gap: Character Select → training lab. */}
+      {/* A real architectural connector now closes the former empty gap: Character Select â training lab. */}
       <TransitionSpine />
-      {/* Nave estructural continua: conecta físicamente todas las estancias del recorrido. */}
+      {/* Nave estructural continua: conecta fÃ­sicamente todas las estancias del recorrido. */}
       <SpatialSpine />
       {chapters.map(({ id }, index) => {
         if (Math.abs(index - centerChapter) > 1) return null;
