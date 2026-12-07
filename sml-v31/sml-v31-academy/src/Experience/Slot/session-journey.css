@@ -110,3 +110,37 @@
 .sj .sj__audience-card h4 { max-width:18ch !important; margin:0 0 .8rem !important; color:#fff !important; font-size:clamp(1.7rem,6vw,2.4rem) !important; font-weight:800 !important; letter-spacing:-.035em !important; line-height:1.02 !important; text-transform:uppercase !important; }
 .sj .sj__audience-card p { max-width:54ch !important; margin:0 !important; color:rgba(255,255,255,.96) !important; font-size:clamp(.95rem,2.8vw,1.08rem) !important; line-height:1.5 !important; }
 @media (min-width:701px) { .sj .sj__audience { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } .sj .sj__audience-card { min-height:300px !important; } }
+
+/* Definitive iPhone/Safari session carousel fix. Keep cards in one horizontal rail. */
+@media (max-width: 700px) {
+  .sj__track {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    padding: 3px 16px 12px;
+    scrollbar-width: none;
+  }
+  .sj__track::-webkit-scrollbar { display: none; }
+  .sj__card {
+    flex: 0 0 min(78vw, 520px) !important;
+    width: min(78vw, 520px);
+    min-width: 0;
+    max-width: none;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    touch-action: pan-x pan-y;
+  }
+  /* The selected-stage detail repeats the card's title and description. */
+  .sj__detail { display: none !important; }
+}
