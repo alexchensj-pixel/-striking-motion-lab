@@ -1,1 +1,1 @@
-Preview deployment trigger only. No application code or production configuration changed.
+Preview deployment trigger only. Netlify branch deploy requested for feat/aprende-muay-thai-8-semanas-on-p0. No application code or production configuration changed.
