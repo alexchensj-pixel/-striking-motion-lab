@@ -182,6 +182,9 @@
   .training-card-image img { transition: none; }
 }
 
+/* The global main layer disables pointer events; re-enable them on this scroll container so iOS can start native horizontal touch scrolling. */
+.training-experience-track { pointer-events: auto !important; }
+
 /* iPhone Safari touch carousel and no repeated detail heading. */
 .training-experience-detail h3 { display: none; }
 .training-experience-track { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scroll-behavior: smooth; touch-action: pan-x; }
