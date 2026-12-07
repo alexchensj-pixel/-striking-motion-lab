@@ -1,7 +1,8 @@
 import { useThree } from '@react-three/fiber';
 import { anchorZ, chapterOrder } from '../Camera/waypoints.js';
 
-const FROM_Z = anchorZ(chapterOrder.indexOf('character-select')) - 2;
+// Continúa desde el final de BridgeHall hasta la entrada del laboratorio.
+const FROM_Z = -26;
 const TO_Z = anchorZ(chapterOrder.indexOf('asesoria-lab')) + 3;
 const LENGTH = FROM_Z - TO_Z;
 const FRAME_COUNT = 7;
