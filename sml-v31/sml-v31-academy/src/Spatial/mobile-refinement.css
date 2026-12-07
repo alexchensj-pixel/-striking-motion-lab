@@ -2,3 +2,20 @@ THlvZ1UwMU1JRzF2WW1sc1pTQnlaV1pwYm1WdFpXNTBJT0tBbENCd2NtVnpaWEoyWlNCMGFHVWdVM0Jo
 ... (output truncated, full output saved to: /mnt/files/.composio/output/exec_word_stdout.txt)
 To view the full output, run code: open('/mnt/files/.composio/output/exec_word_stdout.txt').read()
 Or use COMPOSIO_BASH_TOOL: 'cat /mnt/files/.composio/output/exec_word_stdout.txt' / 'head -n 100 /mnt/files/.composio/output/exec_word_stdout.txt' / 'tail -n 100 /mnt/files/.composio/output/exec_word_stdout.txt
+
+/* MOBILE SPATIAL CONTINUITY — remove the large post-hero section slab, not the cards. */
+@media (max-width: 760px) {
+  .spatial-chapter--pricing .pricing-section,
+  .spatial-chapter--founder .founder-section,
+  .spatial-chapter--booking .booking-section,
+  .spatial-chapter--booking .business-section {
+    background: transparent !important; background-image: none !important;
+    box-shadow: none !important; border: 0 !important;
+  }
+  .spatial-chapter--pricing .pricing-section::before,
+  .spatial-chapter--founder .founder-section::before,
+  .spatial-chapter--booking .booking-section::before,
+  .spatial-chapter--booking .business-section::before {
+    content: none !important; display: none !important; background: none !important;
+  }
+}
