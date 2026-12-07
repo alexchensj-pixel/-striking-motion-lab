@@ -153,3 +153,59 @@ Or use COMPOSIO_BASH_TOOL: 'cat /mnt/files/.composio/output/exec_word_stdout.txt
     box-shadow: 0 14px 36px rgba(0,0,0,.18) !important;
   }
 }
+
+
+/* FINAL MOBILE INTERACTION + WIDTH FIX. The fixed 3D canvas must not steal swipe gestures. */
+@media (max-width: 760px) {
+  .world, .world canvas { pointer-events: none !important; touch-action: auto !important; }
+
+  /* Hero: use nearly the full viewport width; remove narrow character-count limits. */
+  .spatial-chapter--entry .hero {
+    width: 100% !important; max-width: none !important;
+    padding-left: 18px !important; padding-right: 18px !important;
+    box-sizing: border-box !important;
+  }
+  .spatial-chapter--entry .hero-spatial-layout,
+  .spatial-chapter--entry .hero-spatial-copy {
+    width: 100% !important; max-width: none !important; min-width: 0 !important;
+    margin-left: 0 !important; margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .spatial-chapter--entry .hero-spatial-copy h1 {
+    width: 100% !important; max-width: none !important;
+    font-size: clamp(42px, 11.5vw, 58px) !important;
+    line-height: .94 !important; text-wrap: balance;
+  }
+  .spatial-chapter--entry .hero-spatial-copy .hero-context,
+  .spatial-chapter--entry .hero-spatial-copy .hero-start-note,
+  .spatial-chapter--entry .hero-spatial-copy .hero-cta-note {
+    width: 100% !important; max-width: none !important;
+  }
+  .spatial-chapter--entry .hero-actions--editorial,
+  .spatial-chapter--entry .hero-method-discovery {
+    width: 100% !important; max-width: none !important;
+  }
+
+  /* Real horizontal touch rail for the monthly plan cards. */
+  .spatial-chapter--pricing .pricing-tab-panel {
+    overflow: visible !important; min-width: 0 !important;
+  }
+  .spatial-chapter--pricing .pricing-tab-panel .training-grid.monthly-grid.plan-grid {
+    display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+    width: calc(100% + 18px) !important; max-width: none !important;
+    overflow-x: scroll !important; overflow-y: hidden !important;
+    touch-action: pan-x pan-y !important; pointer-events: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-x: contain !important;
+    scroll-snap-type: x mandatory !important; scroll-behavior: smooth !important;
+    gap: 12px !important; padding: 2px 18px 22px 2px !important;
+    margin: 20px -18px 24px 0 !important;
+    scrollbar-width: none !important;
+  }
+  .spatial-chapter--pricing .pricing-tab-panel .training-grid.monthly-grid.plan-grid::-webkit-scrollbar { display:none !important; }
+  .spatial-chapter--pricing .pricing-tab-panel .training-grid.monthly-grid.plan-grid > .plan-card {
+    flex: 0 0 84% !important; width:84% !important; min-width:84% !important; max-width:84% !important;
+    scroll-snap-align: start !important; scroll-snap-stop: always !important;
+    transform: none !important; box-sizing: border-box !important;
+  }
+}
