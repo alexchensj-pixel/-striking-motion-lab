@@ -1,4 +1,5 @@
-import { useThree } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
+import { useState } from 'react';
 import { anchorZ } from '../Scene/Camera/waypoints.js';
 import { chapters } from '../Data/Content.js';
 import {
@@ -25,7 +26,25 @@ const blockouts = {
 };
 
 export default function MemoryEnvironment() {
-  const { size } = useThree();
+  const { size, camera } = useThree();
+  const [centerChapter, setCenterChapter] = useState(0);
+
+  // Keep the current room and its neighbors mounted so transitions overlap,
+  // instead of constructing all six chapter environments at the first frame.
+  useFrame(() => {
+    const z = camera.position.z;
+    let nearest = 0;
+    let nearestDistance = Infinity;
+    for (let i = 0; i < chapters.length; i += 1) {
+      const distance = Math.abs(z - anchorZ(i));
+      if (distance < nearestDistance) {
+        nearest = i;
+        nearestDistance = distance;
+      }
+    }
+    setCenterChapter((current) => current === nearest ? current : nearest);
+  });
+
   const portrait = size.width / Math.max(1, size.height) < 0.8;
   const backdropFloorY = portrait ? -0.9 : 0;
   return (
@@ -42,6 +61,7 @@ export default function MemoryEnvironment() {
       {/* Nave estructural continua: conecta físicamente todas las estancias del recorrido. */}
       <SpatialSpine />
       {chapters.map(({ id }, index) => {
+        if (Math.abs(index - centerChapter) > 1) return null;
         const Blockout = blockouts[id];
         if (!Blockout) return null;
         return (
