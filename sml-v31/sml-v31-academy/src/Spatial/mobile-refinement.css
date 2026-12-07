@@ -47,3 +47,39 @@ Or use COMPOSIO_BASH_TOOL: 'cat /mnt/files/.composio/output/exec_word_stdout.txt
     box-sizing: border-box !important;
   }
 }
+
+
+/* MOBILE HERO WIDTH — use the available viewport instead of a narrow centered copy column. */
+@media (max-width: 760px) {
+  .spatial-chapter--entry .hero {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  .spatial-chapter--entry .hero-spatial-layout,
+  .spatial-chapter--entry .hero-spatial-copy {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .spatial-chapter--entry .hero-spatial-copy h1,
+  .spatial-chapter--entry .hero-spatial-copy .hero-context,
+  .spatial-chapter--entry .hero-spatial-copy .hero-offer,
+  .spatial-chapter--entry .hero-spatial-copy .hero-start-note,
+  .spatial-chapter--entry .hero-spatial-copy .hero-cta-note {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+  .spatial-chapter--entry .hero-spatial-copy .hero-actions,
+  .spatial-chapter--entry .hero-method-discovery {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+}
