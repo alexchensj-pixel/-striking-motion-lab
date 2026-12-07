@@ -181,3 +181,8 @@
   .training-experience-card,
   .training-card-image img { transition: none; }
 }
+
+/* iPhone Safari touch carousel and no repeated detail heading. */
+.training-experience-detail h3 { display: none; }
+.training-experience-track { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scroll-behavior: smooth; touch-action: pan-x; }
+.training-experience-track > * { scroll-snap-stop: always; }
