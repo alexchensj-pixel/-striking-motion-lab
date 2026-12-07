@@ -180,3 +180,28 @@
   .training-experience-tab small { display: block; width: 100%; font-size: .78rem; line-height: 1.45; overflow-wrap: break-word; }
   .training-experience-detail { padding: 1rem; }
 }
+
+/* iOS Safari: permitir el gesto de desplazamiento horizontal sobre la navegación. */
+@media (max-width: 900px) {
+  .training-experience-track {
+    position: relative !important;
+    z-index: 5 !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: scroll !important;
+    overflow-y: hidden !important;
+    touch-action: pan-x !important;
+    pointer-events: auto !important;
+    overscroll-behavior-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-snap-type: x proximity !important;
+  }
+  .training-experience-track > .training-experience-tab {
+    flex: 0 0 78vw !important;
+    width: 78vw !important;
+    min-width: 78vw !important;
+    max-width: 300px !important;
+    touch-action: pan-x !important;
+    pointer-events: auto !important;
+  }
+}

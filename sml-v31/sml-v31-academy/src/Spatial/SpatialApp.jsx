@@ -384,15 +384,15 @@ function App() {
                 data-active={trainingStepIndex === index}
               >
                 <span className="training-tab-number">{String(index + 1).padStart(2, '0')}</span>
-                <span className="training-tab-time">{step.time} MIN</span>
+                <span className="training-tab-time">{step.time === 'VARIABLE' ? 'VARIABLE' : `${step.time} MIN`}</span>
                 <strong>{step.title}</strong>
-                <small>{step.short}</small>
+                <small>{step.detail}</small>
               </button>
             ))}
           </div>
           <article className="training-experience-detail" id="training-step-detail" role="tabpanel" aria-labelledby={`training-tab-${trainingStepIndex}`} aria-live="polite">
             <div>
-              <span className="training-detail-time">{selectedTrainingStep.time} MIN · {selectedTrainingStep.minutes}</span>
+              <span className="training-detail-time">{selectedTrainingStep.time === 'VARIABLE' ? 'VARIABLE' : `${selectedTrainingStep.time} MIN`} · {selectedTrainingStep.minutes}</span>
               <h3>{selectedTrainingStep.title}</h3>
               <p>{selectedTrainingStep.detail}</p>
               {selectedTrainingStep.exercises && <ul>{selectedTrainingStep.exercises.map((exercise) => <li key={exercise}>{exercise}</li>)}</ul>}
