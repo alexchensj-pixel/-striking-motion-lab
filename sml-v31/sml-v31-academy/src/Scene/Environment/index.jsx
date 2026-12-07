@@ -25,7 +25,7 @@ export default function Environment() {
       {chapters.map((c, i) => {
         const B = blockouts[c.id];
         return (
-          <group key={c.id} position={[0, 0, anchorZ(i)}>
+          <group key={c.id} position={[0, 0, anchorZ(i)]}>
             <B />
           </group>
         );
