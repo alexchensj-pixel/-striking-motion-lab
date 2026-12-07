@@ -27,7 +27,6 @@ export default function SessionJourney() {
       <div className="sj__track" role="tablist" aria-label="Momentos de una sesión">
         {stages.map((item, index) => (
           <button key={item.time} type="button" role="tab" aria-selected={active === index} aria-controls="sj-detail" onClick={() => setActive(index)} className="sj__card" data-active={active === index}>
-            <span className="sj__number">{String(index + 1).padStart(2, '0')}</span>
             <span className="sj__time">{item.time} MIN</span>
             <strong>{item.title}</strong>
             <small>{item.short}</small>
