@@ -29,13 +29,29 @@ const trainingSteps = [
   { time: '03–05', minutes: '3–5 MIN APROX.', title: 'Bloque final de resistencia', short: 'Cerramos con ritmo y potencia.', detail: 'Una secuencia para trabajar ritmo, velocidad y potencia:', exercises: ['10 patadas con cada pierna', '20 golpes rectos (1-2)', '20 crochets', '5 patadas con cada pierna'], closing: 'Primero buscamos velocidad y ritmo, con poca fuerza. En las patadas finales aumentamos la intensidad y buscamos potencia.' },
 ];
 
-function TrainingStepVisual({ index }) {
+function TrainingStepCard({ step, index, active, onSelect }) {
   const visual = trainingStepVisual(index);
   return (
-    <figure className="training-step-visual">
-      <img src={visual.src} alt={visual.alt} loading="lazy" decoding="async" draggable="false" />
-      <figcaption>{visual.caption}</figcaption>
-    </figure>
+    <button
+      type="button"
+      role="tab"
+      id={"training-tab-" + index}
+      aria-selected={active}
+      aria-controls="training-step-detail"
+      onClick={onSelect}
+      className="training-experience-card"
+      data-active={active}
+    >
+      <span className="training-card-image">
+        <img src={visual.src} alt={visual.alt} loading="lazy" decoding="async" draggable="false" />
+        <span className="training-card-number">{String(index + 1).padStart(2, '0')}</span>
+      </span>
+      <span className="training-card-copy">
+        <span className="training-card-time">{step.time === 'VARIABLE' ? 'VARIABLE' : step.time + ' MIN'}</span>
+        <strong>{step.title}</strong>
+        <span className="training-card-short">{step.short}</span>
+      </span>
+    </button>
   );
 }
 
@@ -367,27 +383,15 @@ function App() {
             <h2 id="training-experience-title">La experiencia de entrenamiento</h2>
             <p className="lead">De cero a aprender a golpear. Una sesión guiada, adaptada a tu nivel y a tus objetivos. Estos son los momentos que pueden formar parte del entrenamiento.</p>
           </div>
-          <div className="training-experience-visual" aria-live="polite">
-            <TrainingStepVisual key={trainingStepIndex} index={trainingStepIndex} />
-          </div>
           <div className="training-experience-track" role="tablist" aria-label="Momentos de una sesión">
             {trainingSteps.map((step, index) => (
-              <button
+              <TrainingStepCard
                 key={step.time + step.title}
-                type="button"
-                role="tab"
-                id={`training-tab-${index}`}
-                aria-selected={trainingStepIndex === index}
-                aria-controls="training-step-detail"
-                onClick={() => setTrainingStepIndex(index)}
-                className="training-experience-tab"
-                data-active={trainingStepIndex === index}
-              >
-                <span className="training-tab-number">{String(index + 1).padStart(2, '0')}</span>
-                <span className="training-tab-time">{step.time === 'VARIABLE' ? 'VARIABLE' : `${step.time} MIN`}</span>
-                <strong>{step.title}</strong>
-                <small>{step.detail}</small>
-              </button>
+                step={step}
+                index={index}
+                active={trainingStepIndex === index}
+                onSelect={() => setTrainingStepIndex(index)}
+              />
             ))}
           </div>
           <article className="training-experience-detail" id="training-step-detail" role="tabpanel" aria-labelledby={`training-tab-${trainingStepIndex}`} aria-live="polite">
