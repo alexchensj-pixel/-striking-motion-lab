@@ -547,3 +547,40 @@
     transform: none !important;
   }
 }
+
+
+/* Compact monthly plan cards on phones without hiding or removing any features. */
+@media screen and (max-width: 760px) {
+  .pricing-tab-panel .plan-grid > .plan-card {
+    padding: 18px !important;
+  }
+  .pricing-tab-panel .plan-card-top { margin-bottom: 8px !important; }
+  .pricing-tab-panel .plan-card h3 { margin: 4px 0 2px !important; font-size: clamp(30px, 8vw, 38px) !important; line-height: 1 !important; }
+  .pricing-tab-panel .plan-card-identity { margin: 6px 0 14px !important; line-height: 1.4 !important; }
+  .pricing-tab-panel .plan-skill-panel {
+    display: grid !important;
+    grid-template-columns: 92px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 12px !important;
+    margin: 0 0 16px !important;
+  }
+  .pricing-tab-panel .plan-skill-visual { gap: 5px !important; padding: 0 !important; }
+  .pricing-tab-panel .plan-skill-emblem { width: 62px !important; height: 62px !important; font-size: 30px !important; }
+  .pricing-tab-panel .plan-skill-rank { margin-top: 5px !important; font-size: 9px !important; }
+  .pricing-tab-panel .plan-skill-xp { font-size: 8px !important; line-height: 1.2 !important; }
+  .pricing-tab-panel .plan-skill-stats { gap: 8px 10px !important; }
+  .pricing-tab-panel .plan-stat { gap: 4px !important; }
+  .pricing-tab-panel .plan-stat > span { font-size: 9px !important; }
+  .pricing-tab-panel .plan-card-price { margin: 10px 0 0 !important; }
+  .pricing-tab-panel .plan-card-per-session,
+  .pricing-tab-panel .plan-card-frequency { margin: 4px 0 !important; line-height: 1.3 !important; }
+  .pricing-tab-panel .plan-card-content { margin-top: 14px !important; }
+  .pricing-tab-panel .plan-card-intro { margin: 0 0 10px !important; line-height: 1.4 !important; }
+  .pricing-tab-panel .plan-feature-grid { gap: 8px !important; }
+  .pricing-tab-panel .plan-feature-tile { padding: 10px !important; min-height: 0 !important; gap: 8px !important; }
+  .pricing-tab-panel .plan-feature-copy strong { font-size: 13px !important; line-height: 1.2 !important; }
+  .pricing-tab-panel .plan-feature-copy p { margin: 3px 0 0 !important; font-size: 11px !important; line-height: 1.3 !important; }
+  .pricing-tab-panel .plan-card-action { margin-top: 14px !important; }
+  .pricing-tab-panel .plan-card-footnote { margin: 8px 0 0 !important; font-size: 10px !important; line-height: 1.35 !important; }
+}
