@@ -1,29 +1,20 @@
-// Fotografías de las siete fases de «La experiencia de entrenamiento».
-// Los archivos fase-01…fase-07 en Assets/Images/entrenamiento pueden sustituir las imágenes de reserva.
+// Reutiliza exclusivamente fotografías reales que ya forman parte de la web.
 import { entrenamientoMedia, fotosSesion } from '../Data/Media.js';
 
-const dropped = Object.fromEntries(
-  Object.entries(import.meta.glob('../Assets/Images/entrenamiento/fase-*.{jpg,jpeg,webp}', { eager: true, query: '?url', import: 'default' }))
-    .map(([path, url]) => [path.split('/').pop().replace(/\.[^.]+$/, ''), url]),
-);
-
-const notebook = (file) => `/images/lesson-notebook/${file}`;
-const sesionReal = entrenamientoMedia.sala?.poster
-  ? { src: entrenamientoMedia.sala.poster, alt: entrenamientoMedia.sala.alt }
-  : { src: fotosSesion.individual[0].src, alt: 'Sesión individual de entrenamiento' };
-
-const FALLBACK = [
-  { src: notebook('movilidad.jpg'), alt: 'Movilidad de cadera y hombros antes de entrenar', caption: 'Movilidad' },
-  { src: notebook('jab.jpg'), alt: 'Primer contacto con los guantes y el uno-dos', caption: 'Uno-dos' },
-  { src: notebook('combos.jpg'), alt: 'Combinaciones de golpes de tren superior e inferior', caption: 'Combinaciones' },
-  { src: notebook('sincronizacion.jpg'), alt: 'Rotación y sincronización corporal al golpear', caption: 'Mecánica y rotación' },
-  { ...sesionReal, caption: 'Trabajo con paos' },
-  { src: notebook('clinch.jpg'), alt: 'Control de posición a corta distancia en Muay Thai', caption: 'Clinch' },
-  { src: notebook('lowkick.jpg'), alt: 'Patada baja en el bloque final de resistencia', caption: 'Bloque final' },
+const existingPhotos = [
+  { ...fotosSesion.individual[1], alt: 'Entrenamiento individual: preparación y movilidad' },
+  { ...fotosSesion.individual[0], alt: 'Sesión individual de boxeo y primer contacto con los guantes' },
+  { ...fotosSesion.grupos[0], alt: 'Entrenamiento en grupo reducido: desarrollo técnico' },
+  { ...fotosSesion.grupos[1], alt: 'Entrenamiento en grupo: trabajo técnico y correcciones' },
+  { ...fotosSesion.parejas[0], alt: 'Entrenamiento en pareja: trabajo con paos' },
+  {
+    src: entrenamientoMedia.sala?.poster || fotosSesion.individual[0].src,
+    alt: entrenamientoMedia.sala?.alt || 'Entrenamiento técnico en sala',
+  },
+  {
+    src: entrenamientoMedia.exterior?.poster || fotosSesion.grupos[0].src,
+    alt: entrenamientoMedia.exterior?.alt || 'Entrenamiento al aire libre',
+  },
 ];
 
-export const trainingStepVisual = (index) => {
-  const base = FALLBACK[index] || FALLBACK[0];
-  const url = dropped[`fase-${String(index + 1).padStart(2, '0')}`];
-  return url ? { ...base, src: url } : base;
-};
+export const trainingStepVisual = (index) => existingPhotos[index] || existingPhotos[0];

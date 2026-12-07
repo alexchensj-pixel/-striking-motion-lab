@@ -1,145 +1,31 @@
-/* La foto activa cambia al seleccionar una fase; se reutilizan las siete imágenes existentes. */
-.training-experience-visual {
-  position: relative;
-  width: 100%;
-  height: clamp(180px, 30vw, 320px);
-  overflow: hidden;
-  border-radius: 10px;
-  margin: 1.2rem 0;
-  background: linear-gradient(145deg, #24272b, #101215);
-}
-.training-experience-visual .training-step-visual {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  margin: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: inherit;
-  background: transparent;
-}
-.training-experience-visual .training-step-visual img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
-  filter: brightness(.78) saturate(.96);
-}
-.training-experience-visual .training-step-visual::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(8,10,13,0) 48%, rgba(8,10,13,.5) 100%);
-}
-.training-experience-visual .training-step-visual figcaption {
-  position: absolute;
-  left: 1rem;
-  bottom: 1rem;
-  z-index: 1;
-  color: #fff;
-  font-size: .62rem;
-  font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-.training-experience-track,
-.training-experience-track * { box-sizing: border-box; }
-.training-experience-track {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 8px;
-  width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 3px 2px 12px;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(224,90,43,.65) rgba(255,255,255,.08);
-}
-.training-experience-tab {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-  min-height: 145px;
-  gap: .45rem;
-  padding: 13px 12px;
-  border: 1px solid rgba(255,255,255,.14);
-  border-radius: 10px;
-  background: rgba(255,255,255,.035);
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-  scroll-snap-align: start;
-  transition: border-color .2s, background .2s;
-}
-.training-experience-tab[data-active="true"] {
-  border-color: rgba(224,90,43,.9);
-  background: rgba(224,90,43,.11);
-}
-.training-tab-number { font-size: .66rem; letter-spacing: .12em; opacity: .55; }
-.training-tab-time { font-size: .58rem; letter-spacing: .12em; color: #e98560; }
-.training-experience-tab strong { font-size: .86rem; line-height: 1.2; }
-.training-experience-tab small { font-size: .72rem; line-height: 1.4; opacity: .65; }
-.training-experience-detail {
-  width: 100%;
-  padding: 1.2rem 1.25rem;
-  margin-top: .4rem;
-  border: 1px solid rgba(255,255,255,.14);
-  border-radius: 10px;
-  background: rgba(255,255,255,.045);
-}
-.training-detail-time {
-  font-size: .6rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: #e98560;
-}
-.training-experience-detail h3 { margin: .45rem 0; font-size: 1.1rem; }
-.training-experience-detail p,
-.training-experience-detail li { margin: 0; font-size: .84rem; line-height: 1.6; opacity: .78; }
-.training-experience-detail ul { margin: .7rem 0; padding-left: 1.2rem; }
-.training-experience-note {
-  max-width: 820px;
-  margin: 14px auto 28px;
-  color: rgba(241,241,238,.58);
-  font-size: .78rem;
-  line-height: 1.65;
-}
-.training-experience-levels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: 14px;
-}
-.training-experience-levels > div {
-  padding: 20px;
-  border: 1px solid rgba(255,255,255,.13);
-  background: rgba(255,255,255,.025);
-}
-.training-experience-levels h3 { margin: 0 0 8px; font-size: 1.15rem; }
-.training-experience-levels p { margin: 0; color: rgba(241,241,238,.72); font-size: .86rem; line-height: 1.7; }
-@media (max-width: 700px) {
-  .training-experience-visual { height: clamp(170px, 55vw, 240px); margin: 1rem 0; }
+
+/* En móviles y webviews que escalan el viewport, mantener las fases como carrusel horizontal. */
+@media (max-width: 900px) {
   .training-experience-track {
+    display: grid;
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 78vw);
     width: calc(100% + 16px);
     max-width: calc(100% + 16px);
     overflow-x: auto;
+    overflow-y: hidden;
     padding: 3px 16px 12px 0;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
   }
-  .training-experience-tab { min-height: 124px; padding: 12px; }
+  .training-experience-tab {
+    width: 100%;
+    min-width: 0;
+    min-height: 124px;
+    padding: 12px;
+    scroll-snap-align: start;
+  }
+  .training-experience-tab strong,
+  .training-experience-tab small {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
   .training-experience-detail { padding: 1rem; }
-  .training-experience-levels { grid-template-columns: 1fr; gap: 10px; }
-  .training-experience-levels > div { padding: 16px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .training-experience-tab { transition: none; }
 }
