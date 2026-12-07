@@ -1,6 +1,15 @@
-/* Replace the placeholder pictograms with generated photographic card imagery. */
-.training-experience-levels>div::after{background-size:cover;background-position:center;filter:grayscale(1);opacity:.48;}
-.training-experience-levels>div:first-child::after{background-image:url('/images/audience-beginner.jpg');}
-.training-experience-levels>div:last-child::after{background-image:url('/images/audience-experienced.jpg');}
-.training-experience-levels>div{background:linear-gradient(90deg,#101113 0%,rgba(16,17,19,.97) 35%,rgba(16,17,19,.35) 100%),#101113;}
-@media(max-width:700px){.training-experience-levels>div::after{width:48%;height:100%;top:0;right:0;opacity:.38;}}
+Ci8qIFJlcGxhY2UgdGhlIHBsYWNlaG9sZGVyIHBpY3RvZ3JhbXMgd2l0aCBn
+ZW5lcmF0ZWQgcGhvdG9ncmFwaGljIGNhcmQgaW1hZ2VyeS4gKi8KLnRyYWlu
+aW5nLWV4cGVyaWVuY2UtbGV2ZWxzPmRpdjo6YWZ0ZXJ7YmFja2dyb3VuZC1z
+aXplOmNvdmVyO2JhY2tncm91bmQtcG9zaXRpb246Y2VudGVyO2ZpbHRlcjpn
+cmF5c2NhbGUoMSk7b3BhY2l0eTouNDg7fQoudHJhaW5pbmctZXhwZXJpZW5j
+ZS1sZXZlbHM+ZGl2OmZpcnN0LWNoaWxkOjphZnRlcntiYWNrZ3JvdW5kLWlt
+YWdlOnVybCgnL2ltYWdlcy9hdWRpZW5jZS1iZWdpbm5lci5qcGcnKTt9Ci50
+cmFpbmluZy1leHBlcmllbmNlLWxldmVscz5kaXY6bGFzdC1jaGlsZDo6YWZ0
+ZXJ7YmFja2dyb3VuZC1pbWFnZTp1cmwoJy9pbWFnZXMvYXVkaWVuY2UtZXhw
+ZXJpZW5jZWQuanBnJyk7fQoudHJhaW5pbmctZXhwZXJpZW5jZS1sZXZlbHM+
+ZGl2e2JhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDkwZGVnLCMxMDExMTMg
+MCUscmdiYSgxNiwxNywxOSwuOTcpIDM1JSxyZ2JhKDE2LDE3LDE5LC4zNSkg
+MTAwJSksIzEwMTExMzt9CkBtZWRpYShtYXgtd2lkdGg6NzAwcHgpey50cmFp
+bmluZy1leHBlcmllbmNlLWxldmVscz5kaXY6OmFmdGVye3dpZHRoOjQ4JTto
+ZWlnaHQ6MTAwJTt0b3A6MDtyaWdodDowO29wYWNpdHk6LjM4O319Cg==
