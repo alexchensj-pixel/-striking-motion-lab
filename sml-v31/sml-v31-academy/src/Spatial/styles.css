@@ -1776,3 +1776,63 @@ article.format-service-card::before,article.format-service-card::after{display:n
   .spatial-chapter--entry .hero-method-copy small { font-size:10px; }
 }
 @media(prefers-reduced-motion:reduce) { .spatial-chapter--entry .hero-method-link { transition:none; } }
+
+
+/* TRUE VIEWPORT-WIDTH HERO — break out of the constrained spatial stage on phones. */
+@media (max-width: 760px) {
+  .spatial-chapter--entry {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  .spatial-chapter--entry > .stage {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  .spatial-chapter--entry .hero.journey-section {
+    display: block !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    padding: calc(env(safe-area-inset-top) + 100px) 20px 56px !important;
+    box-sizing: border-box !important;
+  }
+  .spatial-chapter--entry .hero-spatial-layout,
+  .spatial-chapter--entry .hero-spatial-copy {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .spatial-chapter--entry .hero-spatial-copy > *,
+  .spatial-chapter--entry .hero-spatial-copy h1,
+  .spatial-chapter--entry .hero-spatial-copy .hero-context,
+  .spatial-chapter--entry .hero-spatial-copy .hero-start-note,
+  .spatial-chapter--entry .hero-spatial-copy .hero-cta-note,
+  .spatial-chapter--entry .hero-spatial-copy .hero-actions,
+  .spatial-chapter--entry .hero-spatial-copy .hero-method-discovery {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+  .spatial-chapter--entry .hero-spatial-copy h1 {
+    font-size: clamp(40px, 10.5vw, 56px) !important;
+    line-height: .98 !important;
+    letter-spacing: -.045em !important;
+  }
+  .spatial-chapter--entry .hero-spatial-console {
+    width: 100% !important;
+    max-width: none !important;
+    margin-top: 24px !important;
+    box-sizing: border-box !important;
+  }
+}
