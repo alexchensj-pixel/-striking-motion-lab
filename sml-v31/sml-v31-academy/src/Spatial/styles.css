@@ -2149,3 +2149,114 @@ article.format-service-card::before,article.format-service-card::after{display:n
   .training-experience-grid .training-step-content ul { grid-template-columns:1fr!important; }
   .training-experience-grid .training-step-content li { padding:7px 0!important; font-size:.82rem!important; }
 }
+
+
+/* Audience cards — minimalist vector treatment, no photography or numbering. */
+.training-experience-levels {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin-top:clamp(28px,4vw,48px);
+}
+.training-experience-levels>div {
+  position:relative;
+  isolation:isolate;
+  box-sizing:border-box;
+  min-height:250px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  overflow:hidden;
+  padding:clamp(26px,3vw,38px);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 72%),#101113;
+  box-shadow:0 16px 42px rgba(0,0,0,.22);
+}
+.training-experience-levels>div:first-child { border-color:#E05A2B; }
+.training-experience-levels>div::before {
+  content:none!important;
+  display:none!important;
+}
+.training-experience-levels>div::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:20px;
+  right:18px;
+  width:clamp(104px,17vw,174px);
+  aspect-ratio:1;
+  opacity:.72;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  pointer-events:none;
+}
+.training-experience-levels>div:first-child::after {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180' fill='none'%3E%3Cpath d='M53 105V65c0-8 12-10 15-2l5 17V45c0-10 15-10 15 0v31-40c0-10 15-10 15 0v40-32c0-10 15-10 15 0v40l5-19c3-10 17-7 15 4l-7 47c-4 27-22 43-49 43H77c-16 0-24-9-24-24v-30Z' stroke='%23E05A2B' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M53 105c16-8 32-8 49 0M73 80l-1 24m16-25v23m15-22v21' stroke='%23F4F1ED' stroke-opacity='.8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.training-experience-levels>div:last-child::after {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180' fill='none'%3E%3Ccircle cx='91' cy='38' r='17' stroke='%23E8E6E2' stroke-width='3'/%3E%3Cpath d='M61 151V119c0-18 12-31 30-31s30 13 30 31v32M61 111 38 88c-7-7 3-18 11-11l22 18m48 16 24-29c7-8 18 2 11 10l-27 36M77 91 63 68c-5-9 8-17 14-8l15 21m11 10 16-23c6-9 20-1 14 8l-17 26' stroke='%23E05A2B' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M76 151v-20m30 20v-20' stroke='%23E8E6E2' stroke-opacity='.7' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.training-experience-levels h3 {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:17px;
+  max-width:15ch;
+  margin:0 0 13px;
+  color:#F7F6F3;
+  font-family:'Manrope','Avenir Next',sans-serif;
+  font-size:clamp(1.45rem,2.5vw,2.2rem);
+  font-weight:800;
+  line-height:1.04;
+  letter-spacing:-.045em;
+  text-transform:uppercase;
+}
+.training-experience-levels h3::before {
+  content:"";
+  display:block;
+  width:58px;
+  height:5px;
+  border-radius:0;
+  background:#E05A2B;
+}
+.training-experience-levels p {
+  position:relative;
+  max-width:48ch;
+  margin:0;
+  color:rgba(242,241,238,.78);
+  font-family:'Manrope','Avenir Next',sans-serif;
+  font-size:.94rem;
+  line-height:1.62;
+}
+@media(max-width:700px) {
+  .training-experience-levels {
+    grid-template-columns:1fr;
+    gap:12px;
+    margin-top:22px;
+  }
+  .training-experience-levels>div {
+    min-height:210px;
+    padding:25px 22px 24px;
+    border-radius:13px;
+  }
+  .training-experience-levels>div::after {
+    top:13px;
+    right:10px;
+    width:116px;
+    opacity:.62;
+  }
+  .training-experience-levels h3 {
+    max-width:13ch;
+    gap:14px;
+    margin-bottom:10px;
+    font-size:clamp(1.55rem,7vw,2rem);
+  }
+  .training-experience-levels p {
+    max-width:42ch;
+    font-size:.9rem;
+    line-height:1.58;
+  }
+}
