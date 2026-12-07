@@ -1,20 +1,13 @@
-// Reutiliza exclusivamente fotografías reales que ya forman parte de la web.
-import { entrenamientoMedia, fotosSesion } from '../Data/Media.js';
-
-const existingPhotos = [
-  { ...fotosSesion.individual[1], alt: 'Entrenamiento individual: preparación y movilidad' },
-  { ...fotosSesion.individual[0], alt: 'Sesión individual de boxeo y primer contacto con los guantes' },
-  { ...fotosSesion.grupos[0], alt: 'Entrenamiento en grupo reducido: desarrollo técnico' },
-  { ...fotosSesion.grupos[1], alt: 'Entrenamiento en grupo: trabajo técnico y correcciones' },
-  { ...fotosSesion.parejas[0], alt: 'Entrenamiento en pareja: trabajo con paos' },
-  {
-    src: entrenamientoMedia.sala?.poster || fotosSesion.individual[0].src,
-    alt: entrenamientoMedia.sala?.alt || 'Entrenamiento técnico en sala',
-  },
-  {
-    src: entrenamientoMedia.exterior?.poster || fotosSesion.grupos[0].src,
-    alt: entrenamientoMedia.exterior?.alt || 'Entrenamiento al aire libre',
-  },
+// Siete fotografías reales del material de entrenamiento enviado por el usuario.
+// Una imagen distinta por fase; se reutilizan assets ya presentes en public/.
+const phasePhotos = [
+  { src: '/images/IMG_4695.webp', alt: 'Preparación del material y ajuste de guantes antes de entrenar', caption: 'Preparación y movilidad' },
+  { src: '/images/IMG_4696.webp', alt: 'Trabajo de boxeo con compañero y manoplas al aire libre', caption: 'Primer contacto con el boxeo' },
+  { src: '/IMG_3492.webp', alt: 'Práctica de patada de Muay Thai con compañero', caption: 'Golpes y movimientos' },
+  { src: '/images/IMG_4698.webp', alt: 'Corrección técnica de golpes en una sesión de entrenamiento', caption: 'Trabajo técnico y correcciones' },
+  { src: '/images/IMG_4699.webp', alt: 'Trabajo de patadas sobre paos en exterior', caption: 'Trabajo con paos' },
+  { src: '/images/IMG_4700.jpeg', alt: 'Práctica de clinch y rodilla en sesión de Muay Thai', caption: 'Clinch y corta distancia' },
+  { src: '/images/IMG_4702.svg', alt: 'Trabajo de desplazamientos y coordinación con escalera de agilidad', caption: 'Resistencia y coordinación' },
 ];
 
-export const trainingStepVisual = (index) => existingPhotos[index] || existingPhotos[0];
+export const trainingStepVisual = (index) => phasePhotos[index] || phasePhotos[0];
