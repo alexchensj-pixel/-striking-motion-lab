@@ -1,11 +1,10 @@
 import { anchorZ } from '../Camera/waypoints.js';
 import { chapters } from '../../Data/Content.js';
-import { Pillars, Room, Reels, Archive, Door } from './blockouts.jsx';
+import { Room, Reels, Archive, Door } from './blockouts.jsx';
 import EntradaWorld from './Entrada/EntradaWorld.jsx';
 
 const blockouts = {
   'entrada': EntradaWorld, // Escena 01 real (corredor, portales, título 3D…) — ver Environment/Entrada/
-  'character-select': Pillars,
   'asesoria-lab': Room,
   'slot': Reels,
   'proof-chen': Archive,
