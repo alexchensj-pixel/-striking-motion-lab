@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import LegacyWorld from './LegacyWorld.jsx';
+const LegacyWorld = React.lazy(() => import('./LegacyWorld.jsx'));
 import Chapter from '../Experience/Chapter.jsx';
 import Threshold from '../Scene/Transitions/Threshold.jsx';
 import {
@@ -120,8 +120,10 @@ function App() {
     let timeoutId;
     const startWorld = () => { if (!cancelled) setWorldReady(true); };
     const mobile = window.matchMedia('(max-width: 767px)').matches;
-    // Preserve the full spatial background on mobile; defer its startup slightly
-    // so the first screen and primary controls become interactive first.
+    // Mobile uses the existing CSS spatial backdrop. Do not download or mount
+    // the Three.js world on phones: this avoids GPU/texture memory pressure.
+    if (mobile) return undefined;
+    // Desktop keeps the full spatial world, deferred until the page is interactive.
     if ('requestIdleCallback' in window) {
       idleId = window.requestIdleCallback(startWorld, { timeout: mobile ? 1400 : 650 });
     } else {
