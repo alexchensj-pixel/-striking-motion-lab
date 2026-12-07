@@ -2260,3 +2260,20 @@ article.format-service-card::before,article.format-service-card::after{display:n
     line-height:1.58;
   }
 }
+
+
+/* Refined fighter illustrations and editorial card proportions. */
+.training-experience-levels>div { min-height:228px; padding:28px 30px 26px; border-radius:12px; background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.008)),#101113; box-shadow:none; }
+.training-experience-levels>div::after { top:12px; right:12px; width:clamp(112px,15vw,150px); opacity:.78; background-image:none; }
+.training-experience-levels>div:first-child::after { background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgMTkwIiBmaWxsPSJub25lIj48ZyBzdHJva2U9IiNFMDVBMkIiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExMSIgY3k9IjMwIiByPSIxNyIvPjxwYXRoIGQ9Ik05NCA1NWMtMTAgNS0xNyAxNi0xOCAyOWwtNCAzNSAyNSA3IDEyLTM3IDEzIDM3IDI1LTgtOC0zN2MtMi0xMy0xMC0yMy0yMS0yNyIvPjxwYXRoIGQ9Ik04MyA3MiA1NiA5MSAzOSA3M2MtNy04LTE5IDItMTIgMTFsMjIgMjhjNSA2IDEzIDcgMjAgMmwxNi0xMk0xMzcgNzJsMjMgMTggMTctMTdjOC04IDE5IDMgMTEgMTFsLTIzIDI3Yy01IDYtMTMgNy0yMCAybC0xNS0xMCIvPjxwYXRoIGQ9Im05NCAxMjQtNyAzNS0yMCAxN202NS01MiAxMCAzNCAyMCAxNyIvPjwvZz48ZyBzdHJva2U9IiNGMkYwRUMiIHN0cm9rZS1vcGFjaXR5PSIuNzIiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Im05NSA1OSAxNiAxNyAxNi0xN00xMTAgNzhsLTggMjVtOS0yNSA5IDI1TTg4IDE1OWwtMjMgNW05Ny01IDIxIDUiLz48L2c+PC9zdmc+"); }
+.training-experience-levels>div:last-child::after { background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgMTkwIiBmaWxsPSJub25lIj48ZyBzdHJva2U9IiNFMDVBMkIiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjExOSIgY3k9IjI5IiByPSIxNyIvPjxwYXRoIGQ9Ik0xMDMgNTRjLTEzIDgtMjAgMjAtMjAgMzZsMSAzMSAzMCA4IDE5LTM4IDE3IDM3IDI2LTExLTE1LTQwYy01LTEzLTE1LTIxLTI4LTI1Ii8+PHBhdGggZD0ibTkyIDY5LTI2LTE4LTE3IDE5Yy03IDgtMTktMi0xMi0xMGwyMi0yN2M1LTYgMTMtNyAyMC0ybDI4IDIwbTQyIDAgMjAtMjJjNy04IDE5IDIgMTIgMTBsLTIzIDI4Yy01IDYtMTMgNy0yMCAybC0xMi05Ii8+PHBhdGggZD0ibTExMSAxMjYtMjQgMjgtMjkgMTJtNzYtNDIgMjAgMjkgMjggMTAiLz48L2c+PGcgc3Ryb2tlPSIjRjJGMEVDIiBzdHJva2Utb3BhY2l0eT0iLjcyIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJtMTA0IDU5IDE1IDEzIDE1LTE0bS0xOCAxNy04IDI1bTktMjUgMTAgMjRNODUgMTU0bC0xOSA0bTkzLTEgMjAgNSIvPjwvZz48cGF0aCBkPSJNMTggMTQ2YzIwLTEyIDM2LTE0IDU0LTEwTTE1MyAxOGwzNC0xMiIgc3Ryb2tlPSIjRTA1QTJCIiBzdHJva2Utb3BhY2l0eT0iLjYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="); }
+.training-experience-levels h3 { max-width:14ch; gap:13px; margin-bottom:10px; font-size:clamp(1.42rem,2.25vw,2rem); letter-spacing:-.04em; }
+.training-experience-levels h3::before { width:48px; height:4px; }
+.training-experience-levels p { max-width:44ch; font-size:.9rem; line-height:1.55; }
+@media(max-width:700px) {
+ .training-experience-levels>div { min-height:0; padding:24px 21px 23px; }
+ .training-experience-levels>div::after { top:10px; right:7px; width:112px; opacity:.72; }
+ .training-experience-levels h3 { max-width:12ch; gap:12px; margin-bottom:9px; font-size:clamp(1.48rem,6.6vw,1.85rem); }
+ .training-experience-levels h3::before { width:46px; height:4px; }
+ .training-experience-levels p { max-width:38ch; font-size:.88rem; line-height:1.52; }
+}
