@@ -19,3 +19,31 @@ Or use COMPOSIO_BASH_TOOL: 'cat /mnt/files/.composio/output/exec_word_stdout.txt
     content: none !important; display: none !important; background: none !important;
   }
 }
+
+
+/* MOBILE FULL-WIDTH REPAIR — reset the legacy .stage left gutter on every post-hero chapter.
+   Each section keeps its own internal padding; the Hero is deliberately excluded. */
+@media (max-width: 760px) {
+  .spatial-chapter:not(.spatial-chapter--entry) {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .spatial-chapter:not(.spatial-chapter--entry) > .stage {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .spatial-chapter:not(.spatial-chapter--entry) .journey-section,
+  .spatial-chapter:not(.spatial-chapter--entry) .method-section,
+  .spatial-chapter:not(.spatial-chapter--entry) .method-stage {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+}
