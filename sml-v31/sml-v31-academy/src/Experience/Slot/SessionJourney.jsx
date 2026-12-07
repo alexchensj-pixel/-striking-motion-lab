@@ -40,19 +40,15 @@ export default function SessionJourney() {
       </article>
       <p className="sj__note">Los tiempos son orientativos. Ajusto cada sesión a tu nivel, objetivos y cómo llegas ese día. El trabajo de combate con otra persona no forma parte de una primera sesión para principiantes.</p>
       <div className="sj__audience" aria-label="Adaptación según tu experiencia">
-        <article className="sj__audience-card sj__audience-card--beginner" style={{position:'relative',zIndex:20,isolation:'isolate',backgroundColor:'#090a0c',backgroundImage:'linear-gradient(145deg,#19110e 0%,#090a0c 72%)',opacity:1}}>
-          <div className="sj__audience-topline"><span className="sj__audience-index">01 / INICIO</span><span className="sj__audience-rule" /></div>
-          <div className="sj__audience-label" style={{display:'block',position:'relative',zIndex:2,color:'#ef815b',opacity:1,visibility:'visible'}}>TU PUNTO DE PARTIDA</div>
-          <h4>Empieza desde cero.<br/><em>Con una base sólida.</em></h4>
+        <article className="sj__audience-card sj__audience-card--beginner" style={{backgroundImage: "linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.48) 58%, rgba(0,0,0,.12) 100%), url('/IMG_3493.webp')"}}>
+          <span className="sj__audience-rule" />
+          <h4>SI EMPIEZAS<br/>DESDE CERO</h4>
           <p>Construimos la base progresivamente. Aprendes a colocarte, mantener la guardia y ejecutar los primeros movimientos antes de incorporar técnicas más complejas.</p>
-          <span className="sj__audience-foot">SIN EXPERIENCIA PREVIA · PROGRESIÓN GUIADA</span>
         </article>
-        <article className="sj__audience-card sj__audience-card--experienced" style={{position:'relative',zIndex:20,isolation:'isolate',backgroundColor:'#090a0c',backgroundImage:'linear-gradient(145deg,#151719 0%,#090a0c 72%)',opacity:1}}>
-          <div className="sj__audience-topline"><span className="sj__audience-index">02 / EVOLUCIÓN</span><span className="sj__audience-rule" /></div>
-          <div className="sj__audience-label" style={{display:'block',position:'relative',zIndex:2,color:'#ef815b',opacity:1,visibility:'visible'}}>PARA QUIEN YA ENTRENA</div>
-          <h4>Perfecciona tu técnica.<br/><em>Amplía tus recursos.</em></h4>
-          <p>Profundizamos en combinaciones, defensas, esquivas, bloqueos, contraataques, distancia y situaciones técnicas más complejas.</p>
-          <span className="sj__audience-foot">TÉCNICA · LECTURA · PRECISIÓN</span>
+        <article className="sj__audience-card sj__audience-card--experienced" style={{backgroundImage: "linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.48) 58%, rgba(0,0,0,.12) 100%), url('/IMG_3495.webp')"}}>
+          <span className="sj__audience-rule" />
+          <h4>SI YA TIENES<br/>EXPERIENCIA</h4>
+          <p>Podemos profundizar en combinaciones, defensas, esquivas, bloqueos, contraataques, distancia y situaciones técnicas más complejas.</p>
         </article>
       </div>
     </section>

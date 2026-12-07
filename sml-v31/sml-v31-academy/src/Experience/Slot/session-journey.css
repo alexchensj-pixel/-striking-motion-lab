@@ -84,3 +84,14 @@
 .sj__audience-card p{max-width:60ch;margin:0;color:rgba(255,255,255,.76);font-size:clamp(.9rem,2.8vw,1rem);line-height:1.65}
 .sj__audience-foot{display:block;margin-top:1.2rem;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.43);font-size:.57rem;font-weight:700;letter-spacing:.13em}
 @media(min-width:701px){.sj__audience{grid-template-columns:repeat(2,minmax(0,1fr))}.sj__audience-card{min-height:270px}}
+
+
+/* Audience cards — photo-led reference layout; intentionally no numbering. */
+.sj .sj__audience { display:grid; grid-template-columns:1fr; gap:14px; width:100%; max-width:980px; margin:clamp(1.25rem,3vw,2rem) auto 0; }
+.sj .sj__audience-card { position:relative; isolation:isolate; overflow:hidden; min-height:220px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:clamp(1.25rem,4vw,2rem); border:1px solid rgba(255,255,255,.34); border-radius:12px; background-size:cover; background-position:center; box-shadow:none; }
+.sj .sj__audience-card--beginner { border-color:#e05a2b; }
+.sj .sj__audience-card--experienced { border-color:rgba(255,255,255,.42); }
+.sj .sj__audience-rule { display:block; width:70px; height:7px; flex:none; margin:0 0 1rem; background:#e05a2b; }
+.sj .sj__audience-card h4 { max-width:18ch; margin:0 0 .8rem; color:#fff; font-size:clamp(1.7rem,6vw,2.4rem); font-weight:800; letter-spacing:-.035em; line-height:1.02; text-transform:uppercase; }
+.sj .sj__audience-card p { max-width:54ch; margin:0; color:rgba(255,255,255,.92); font-size:clamp(.95rem,2.8vw,1.08rem); line-height:1.5; }
+@media (min-width:701px) { .sj .sj__audience { grid-template-columns:repeat(2,minmax(0,1fr)); } .sj .sj__audience-card { min-height:300px; } }
