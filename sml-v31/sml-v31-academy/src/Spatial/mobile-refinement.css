@@ -123,3 +123,33 @@ Or use COMPOSIO_BASH_TOOL: 'cat /mnt/files/.composio/output/exec_word_stdout.txt
     box-sizing: border-box !important;
   }
 }
+
+
+/* MOBILE VISUAL CLEANUP — remove the dead black slab behind pricing content.
+   Keep the individual plan/session cards opaque and readable. */
+@media (max-width: 760px) {
+  .spatial-chapter--pricing .pricing-section,
+  .spatial-chapter--pricing .pricing-section.content-section,
+  .spatial-chapter--pricing .pricing-section.journey-section {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+  .spatial-chapter--pricing .pricing-section::before,
+  .spatial-chapter--pricing .pricing-section::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  .spatial-chapter--pricing .pricing-tab-panel,
+  .spatial-chapter--pricing .single-session-card,
+  .spatial-chapter--pricing .plan-comparison-control {
+    background-color: transparent;
+  }
+  .spatial-chapter--pricing .single-session-card {
+    background: linear-gradient(145deg, rgba(24,28,34,.88), rgba(13,16,20,.82)) !important;
+    border: 1px solid rgba(255,255,255,.18) !important;
+    box-shadow: 0 14px 36px rgba(0,0,0,.18) !important;
+  }
+}
