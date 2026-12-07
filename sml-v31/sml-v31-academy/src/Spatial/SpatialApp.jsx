@@ -34,10 +34,6 @@ function TrainingStepCard({ step, index, active, onSelect }) {
   return (
     <button
       type="button"
-      role="tab"
-      id={"training-tab-" + index}
-      aria-selected={active}
-      aria-controls="training-step-detail"
       onClick={onSelect}
       className="training-experience-card"
       data-active={active}
@@ -125,7 +121,6 @@ function App() {
   const [bookingVisible, setBookingVisible] = useState(false);
   const [worldReady, setWorldReady] = useState(false);
   const [trainingStepIndex, setTrainingStepIndex] = useState(0);
-  const selectedTrainingStep = trainingSteps[trainingStepIndex];
 
   // Defer the Three.js chunk until the page has had a chance to paint its content.
   useEffect(() => {
@@ -383,7 +378,7 @@ function App() {
             <h2 id="training-experience-title">La experiencia de entrenamiento</h2>
             <p className="lead">De cero a aprender a golpear. Una sesión guiada, adaptada a tu nivel y a tus objetivos. Estos son los momentos que pueden formar parte del entrenamiento.</p>
           </div>
-          <div className="training-experience-track" role="tablist" aria-label="Momentos de una sesión">
+          <div className="training-experience-track" role="group" aria-label="Momentos de una sesión">
             {trainingSteps.map((step, index) => (
               <TrainingStepCard
                 key={step.time + step.title}
@@ -394,15 +389,6 @@ function App() {
               />
             ))}
           </div>
-          <article className="training-experience-detail" id="training-step-detail" role="tabpanel" aria-labelledby={`training-tab-${trainingStepIndex}`} aria-live="polite">
-            <div>
-              <span className="training-detail-time">{selectedTrainingStep.time === 'VARIABLE' ? 'VARIABLE' : `${selectedTrainingStep.time} MIN`} · {selectedTrainingStep.minutes}</span>
-              <h3>{selectedTrainingStep.title}</h3>
-              <p>{selectedTrainingStep.detail}</p>
-              {selectedTrainingStep.exercises && <ul>{selectedTrainingStep.exercises.map((exercise) => <li key={exercise}>{exercise}</li>)}</ul>}
-              {selectedTrainingStep.closing && <p>{selectedTrainingStep.closing}</p>}
-            </div>
-          </article>
           <p className="training-experience-note">Los tiempos son estimaciones orientativas, no bloques cerrados. La distribución y el contenido cambian según tu nivel, condición física y objetivos.</p>
           <div className="training-experience-levels"><div><h3>Si empiezas desde cero</h3><p>Construimos la base progresivamente. Aprendes a colocarte, mantener la guardia y ejecutar los primeros movimientos antes de incorporar técnicas más complejas.</p></div><div><h3>Si ya tienes experiencia</h3><p>Podemos profundizar en combinaciones, defensas, esquivas, bloqueos, contraataques, distancia y situaciones técnicas más complejas.</p></div></div>
         </section>
