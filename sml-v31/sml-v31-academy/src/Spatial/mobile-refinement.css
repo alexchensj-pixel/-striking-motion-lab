@@ -512,3 +512,38 @@
   .pricing-tab-panel .plan-grid > .plan-card-striker { transform: none; }
   .pricing-tab-panel .plan-grid > .plan-card-fight-iq { grid-column: auto; }
 }
+
+
+/* Mobile pricing carousel: override legacy three-column grid explicitly. */
+@media screen and (max-width: 760px) {
+  .pricing-section .plan-grid,
+  .pricing-tab-panel .plan-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 2px 18px 22px 2px !important;
+    margin: 24px -18px 8px 0 !important;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 2px;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pricing-section .plan-grid > .plan-card,
+  .pricing-tab-panel .plan-grid > .plan-card {
+    flex: 0 0 86% !important;
+    width: 86% !important;
+    min-width: 86% !important;
+    max-width: 86% !important;
+    box-sizing: border-box !important;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    transform: none !important;
+  }
+}
