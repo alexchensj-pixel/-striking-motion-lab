@@ -209,3 +209,64 @@ Or use COMPOSIO_BASH_TOOL: 'cat /mnt/files/.composio/output/exec_word_stdout.txt
     transform: none !important; box-sizing: border-box !important;
   }
 }
+
+
+/* FINAL HERO MOBILE WIDTH — remove narrow headline measure and 3D perspective scaling. */
+@media (max-width: 760px) {
+  .spatial-chapter--entry,
+  .spatial-chapter--entry > .stage {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .spatial-chapter--entry .hero {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  .spatial-chapter--entry .hero-spatial-layout,
+  .spatial-chapter--entry .hero-spatial-copy {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .spatial-chapter--entry .hero-spatial-copy h1 {
+    width: 100% !important;
+    max-width: none !important;
+    font-size: clamp(42px, 9.2vw, 58px) !important;
+    line-height: .98 !important;
+    letter-spacing: -.045em !important;
+    text-wrap: balance !important;
+  }
+  .spatial-chapter--entry .hero-spatial-copy .hero-context,
+  .spatial-chapter--entry .hero-spatial-copy .hero-start-note,
+  .spatial-chapter--entry .hero-spatial-copy .hero-cta-note {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+  .spatial-chapter--entry .hero-spatial-copy h1,
+  .spatial-chapter--entry .hero-overline,
+  .spatial-chapter--entry .hero-context,
+  .spatial-chapter--entry .hero-start-note,
+  .spatial-chapter--entry .hero-actions,
+  .spatial-chapter--entry .hero-cta-note,
+  .spatial-chapter--entry .hero-method-discovery {
+    transform: none !important;
+  }
+  .spatial-chapter--entry .hero-actions--editorial,
+  .spatial-chapter--entry .hero-method-discovery {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
