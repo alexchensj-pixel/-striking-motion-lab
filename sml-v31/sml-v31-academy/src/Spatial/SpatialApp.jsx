@@ -368,7 +368,7 @@ function App() {
             <p className="lead">De cero a aprender a golpear. Una sesión guiada, adaptada a tu nivel y a tus objetivos. Estos son los momentos que pueden formar parte del entrenamiento.</p>
           </div>
           <div className="training-experience-visual" aria-live="polite">
-            <TrainingStepVisual index={trainingStepIndex} />
+            <TrainingStepVisual key={trainingStepIndex} index={trainingStepIndex} />
           </div>
           <div className="training-experience-track" role="tablist" aria-label="Momentos de una sesión">
             {trainingSteps.map((step, index) => (
