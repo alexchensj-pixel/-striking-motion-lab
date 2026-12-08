@@ -184,7 +184,7 @@ export default function LearnerExperience({ client = {} }) {
         {status==='loading' && <p className="msml-learn__state">Recuperando tu entrenador…</p>}
         {!messages.length && status==='ready' && <div className="msml-ai-welcome"><span className="msml-learn__ai-mark">AI</span><h3>Vamos a entrenar.</h3><p>Puedo prepararte una sesión completa, diseñar un ciclo de mejora, enseñarte combinaciones y explicarte cómo trabajar cada detalle.</p><div className="msml-ai-starters">{starters.map(item=><button type="button" key={item} onClick={()=>send(item)} disabled={busy}>{item}</button>)}</div></div>}
         {messages.map((m,i)=><article className={`msml-ai-message ${m.role==='user'?'is-user':'is-coach'}`} key={`${m.at||i}-${i}`}><span>{m.role==='user'?'TÚ':'ENTRENADOR IA'}</span><div className="msml-ai-message-content"><CoachMessageContent text={m.text}/></div>{m.role!=='user' && <CoachVisualDemo text={m.text}/>}</article>)}
-        {busy && <div className=\"msml-ai-message is-coach\"><span>ENTRENADOR IA</span><div className=\"msml-ai-thinking\">{progress || 'Preparando tu entrenamiento…'}</div></div>}
+        {busy && <div className="msml-ai-message is-coach"><span>ENTRENADOR IA</span><div className="msml-ai-thinking">{progress || 'Preparando tu entrenamiento…'}</div></div>}
         <div ref={endRef}/>
       </div>
       {error && <p className="msml-learn__error" role="status">{error}</p>}
