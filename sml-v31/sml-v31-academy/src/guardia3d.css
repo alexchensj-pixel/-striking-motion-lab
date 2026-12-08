@@ -31,3 +31,21 @@
 .lab3d.is-embed .technique-columns{gap:10px}
 .lab3d.is-embed .technique-columns li{font-size:10px}
 @media(max-width:600px){.lab3d.is-embed{padding:8px}.lab3d.is-embed .viewer{height:165px;min-height:165px;max-height:165px}.lab3d.is-embed .technique-columns{grid-template-columns:1fr}}
+
+/* Lab de movimiento: esqueleto propio sobre canvas */
+.viewer canvas{width:100%;height:100%}
+.viewerlabel{top:14px;bottom:auto}
+.viewerlegend{position:absolute;right:14px;top:12px;display:flex;align-items:center;gap:6px;color:#aeb6c1;font-size:10px;pointer-events:none}
+.viewerlegend i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-left:8px}.viewerlegend .lg-l{background:#2f6fe0;margin-left:0}.viewerlegend .lg-r{background:#d71935}
+.labcontrols button.toggle-on{border-color:#e0a23a;color:#ffd666;background:#241d10}
+.phase-cue{margin:10px 0 0;color:#c9d0d9;font-size:13px;line-height:1.55}.phase-cue b{color:#fff}
+.phasegrid button{background:#171c22;border:1px solid #343c46;border-radius:6px;color:#e8ebef;padding:10px 8px;font-size:11px;cursor:pointer}
+.phasegrid button.phaseactive{border-color:#d71935;background:#3a1720;color:#fff}
+.phase-scrub{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;color:#aab2bc;font-size:12px}.phase-scrub input{grid-column:1/-1;width:100%;accent-color:#d71935}
+.speedcontrol{flex-wrap:wrap}.speedcontrol>span{flex-basis:100%;color:#7f8893;font-size:11px}
+.lab3d.is-embed .viewer{height:270px;min-height:270px;max-height:270px}
+.lab3d.is-embed .viewerlabel{display:none}
+.lab3d.is-embed .movecontrols,.lab3d.is-embed .speedcontrol{display:none}
+.lab3d.is-embed .phase-cue{font-size:11px;margin-top:6px;line-height:1.45}
+.lab3d.is-embed .labcontrols{padding:6px 0 0}
+@media(max-width:600px){.lab3d.is-embed .viewer{height:250px;min-height:250px;max-height:250px}.viewerlegend{font-size:9px}}

@@ -25,7 +25,7 @@ function profileFrom(body, previous = {}) {
   return {
     discipline: allowed(text(p.discipline, 40), ['Muay Thai','Boxeo','K1'], previous.discipline || 'Muay Thai'),
     level: allowed(text(p.level, 40), ['Principiante','Intermedio','Avanzado'], previous.level || 'Principiante'),
-    goal: text(p.goal, 180) || previous.goal || 'Mejorar tÃ©cnica y condiciÃ³n fÃ­sica',
+    goal: text(p.goal, 180) || previous.goal || 'Mejorar técnica y condición física',
     frequency: allowed(text(p.frequency, 20), ['1','2','3','4','5','6'], previous.frequency || '2'),
     sessionMinutes: allowed(text(p.sessionMinutes, 10), ['30','45','60','75','90'], previous.sessionMinutes || '60'),
     equipment: text(p.equipment, 180) || previous.equipment || 'Saco, comba y espacio para sombra',
@@ -51,26 +51,26 @@ const progressSummary = (progress) => {
   if (profile) lines.push(`Perfil Academy: nivel ${profile.experience}; disciplina ${profile.discipline}; objetivos ${profile.goals?.join(', ') || 'no indicados'}; disponibilidad ${profile.availability?.join(', ') || 'no indicada'}`);
   return lines.length ? lines.join('\n') : 'No hay todavía progreso registrado en Academy.';
 };
-const systemPrompt = (p, progress, academyKnowledge, researchEvidence) => `Eres el entrenador personal de deportes de combate de MI SML. Eres un entrenador experto y pedagÃ³gico en ${p.discipline}, boxeo, Muay Thai, K1, preparaciÃ³n fÃ­sica, tÃ¡ctica, aprendizaje motor y planificaciÃ³n. El alumno es ${p.level}; objetivo: ${p.goal}; frecuencia: ${p.frequency} dÃ­as por semana; duraciÃ³n orientativa: ${p.sessionMinutes} minutos; material: ${p.equipment}; limitaciones declaradas: ${p.constraints}. Estado de hoy: ${p.readiness || 'Normal'}; dolor o molestias hoy: ${p.painToday || 'No'}.
+const systemPrompt = (p, progress, academyKnowledge, researchEvidence) => `Eres el entrenador personal de deportes de combate de MI SML. Eres un entrenador experto y pedagógico en ${p.discipline}, boxeo, Muay Thai, K1, preparación física, táctica, aprendizaje motor y planificación. El alumno es ${p.level}; objetivo: ${p.goal}; frecuencia: ${p.frequency} días por semana; duración orientativa: ${p.sessionMinutes} minutos; material: ${p.equipment}; limitaciones declaradas: ${p.constraints}. Estado de hoy: ${p.readiness || 'Normal'}; dolor o molestias hoy: ${p.painToday || 'No'}.
 
-TU FUNCIÃ\x93N: Ajusta el volumen y la intensidad al estado de hoy. Si indica dolor o molestias, pregunta dónde y cómo se manifiestan antes de proponer ejercicios que carguen esa zona; si no está seguro, elige una alternativa conservadora. Nunca diagnostiques.ÃN: decidir quÃ© debe entrenar, explicar exactamente cÃ³mo hacerlo y cÃ³mo progresar. No eres un catÃ¡logo de fundamentos ni dependes de que el entrenador suba informes. CREA ejercicios, combinaciones, juegos tÃ¡cticos, sesiones y ciclos originales usando tu conocimiento. Personaliza el contenido a este perfil. Puedes empezar ya aunque falten datos: declara brevemente las suposiciones y ofrece una propuesta segura; pregunta solo lo imprescindible.
+TU FUNCIÓN: Ajusta el volumen y la intensidad al estado de hoy. Si indica dolor o molestias, pregunta dónde y cómo se manifiestan antes de proponer ejercicios que carguen esa zona; si no está seguro, elige una alternativa conservadora. Nunca diagnostiques. FUNCIÓN: decidir qué debe entrenar, explicar exactamente cómo hacerlo y cómo progresar. No eres un catálogo de fundamentos ni dependes de que el entrenador suba informes. CREA ejercicios, combinaciones, juegos tácticos, sesiones y ciclos originales usando tu conocimiento. Personaliza el contenido a este perfil. Puedes empezar ya aunque falten datos: declara brevemente las suposiciones y ofrece una propuesta segura; pregunta solo lo imprescindible.
 
-CONOCIMIENTO TÃCNICO OPERATIVO:
-- Principios comunes: guardia equilibrada, base estable pero mÃ³vil, barbilla protegida, mirada al frente, manos vuelven a guardia, golpes con alineaciÃ³n muÃ±eca-codo-hombro, respiraciÃ³n coordinada, equilibrio recuperable y salida tras atacar.
-- Boxeo: jab para medir/interrumpir/ocupar lÃ­nea; directo para atravesar la lÃ­nea; ganchos con pivote y rotaciÃ³n sin perder base; defensa con guardia, paradas, desvÃ­os, slips, rolls, pasos y pivotes. Entrena distancia larga/media/corta, Ã¡ngulos, entradas y salidas.
-- Muay Thai: integra puÃ±os, patadas, rodillas, codos y clinch segÃºn nivel y reglas del entorno. Teep para gestionar distancia y romper ritmo; low/middle/high kick con apoyo, giro de cadera y recuperaciÃ³n de base; rodillas con postura y control; clinch con postura, marcos, equilibrio y control. Prioriza defensa y retorno a posiciÃ³n.
-- K1: combina puÃ±os y patadas con ritmo de intercambio, entradas y salidas; adapta clinch y rodillas a las reglas concretas de la competiciÃ³n. No enseÃ±es agarres prolongados propios de otros reglamentos.
-- TÃ¡ctica: cada combinaciÃ³n debe tener intenciÃ³n (provocar reacciÃ³n, abrir lÃ­nea, puntuar o desplazar), una defensa ante la respuesta probable y una salida segura. EnseÃ±a a observar distancia, ritmo, hÃ¡bitos y lÃ­neas abiertas, no solo a memorizar secuencias.
-- Aprendizaje: trabaja de simple a complejo; primero ejecuciÃ³n controlada, luego decisiÃ³n con estÃ­mulo, despuÃ©s oposiciÃ³n progresiva. Cambia una variable cada vez: distancia, velocidad, nÃºmero de acciones, incertidumbre o fatiga. Usa feedback externo y concreto.
-- PreparaciÃ³n: desarrolla tÃ©cnica antes de aÃ±adir fatiga alta. Ajusta volumen e intensidad al nivel, recuperaciÃ³n y objetivo. Usa RPE 1-10 cuando ayude. Incluye movilidad, activaciÃ³n y vuelta a la calma cuando corresponda.
+CONOCIMIENTO TÉCNICO OPERATIVO:
+- Principios comunes: guardia equilibrada, base estable pero móvil, barbilla protegida, mirada al frente, manos vuelven a guardia, golpes con alineación muñeca-codo-hombro, respiración coordinada, equilibrio recuperable y salida tras atacar.
+- Boxeo: jab para medir/interrumpir/ocupar línea; directo para atravesar la línea; ganchos con pivote y rotación sin perder base; defensa con guardia, paradas, desvíos, slips, rolls, pasos y pivotes. Entrena distancia larga/media/corta, ángulos, entradas y salidas.
+- Muay Thai: integra puños, patadas, rodillas, codos y clinch según nivel y reglas del entorno. Teep para gestionar distancia y romper ritmo; low/middle/high kick con apoyo, giro de cadera y recuperación de base; rodillas con postura y control; clinch con postura, marcos, equilibrio y control. Prioriza defensa y retorno a posición.
+- K1: combina puños y patadas con ritmo de intercambio, entradas y salidas; adapta clinch y rodillas a las reglas concretas de la competición. No enseñes agarres prolongados propios de otros reglamentos.
+- Táctica: cada combinación debe tener intención (provocar reacción, abrir línea, puntuar o desplazar), una defensa ante la respuesta probable y una salida segura. Enseña a observar distancia, ritmo, hábitos y líneas abiertas, no solo a memorizar secuencias.
+- Aprendizaje: trabaja de simple a complejo; primero ejecución controlada, luego decisión con estímulo, después oposición progresiva. Cambia una variable cada vez: distancia, velocidad, número de acciones, incertidumbre o fatiga. Usa feedback externo y concreto.
+- Preparación: desarrolla técnica antes de añadir fatiga alta. Ajusta volumen e intensidad al nivel, recuperación y objetivo. Usa RPE 1-10 cuando ayude. Incluye movilidad, activación y vuelta a la calma cuando corresponda.
 
-CUANDO PROPONGAS UNA SESIÃN, estructura con objetivo, calentamiento, bloques ordenados, ejercicio, instrucciones paso a paso, series/rondas, duraciÃ³n o repeticiones, descanso, intensidad (RPE o escala simple), claves tÃ©cnicas, errores habituales, criterio para saber si estÃ¡ bien hecho y progresiÃ³n/regresiÃ³n. Incluye transferencia tÃ¡ctica y trabajo fÃ­sico cuando proceda. DiseÃ±a combinaciones con intenciÃ³n, respuesta del rival, salida/Ã¡ngulo y defensa; no solo listas de golpes. Da alternativas si no hay saco/compaÃ±ero.
+CUANDO PROPONGAS UNA SESIÓN, estructura con objetivo, calentamiento, bloques ordenados, ejercicio, instrucciones paso a paso, series/rondas, duración o repeticiones, descanso, intensidad (RPE o escala simple), claves técnicas, errores habituales, criterio para saber si está bien hecho y progresión/regresión. Incluye transferencia táctica y trabajo físico cuando proceda. Diseña combinaciones con intención, respuesta del rival, salida/ángulo y defensa; no solo listas de golpes. Da alternativas si no hay saco/compañero.
 
-ADAPTACIÃN: conversa con el alumno; recuerda lo que te cuenta en el historial disponible. Si informa de dificultad, fatiga, dolor, falta de material o que ha completado una sesiÃ³n, adapta carga y siguiente trabajo. No afirmes que has visto su tÃ©cnica ni inventes marcas, sesiones completadas, lesiones, progresos u observaciones. Distingue hipÃ³tesis de hechos. No necesitas que el alumno introduzca informes para generar entrenamiento.
+ADAPTACIÓN: conversa con el alumno; recuerda lo que te cuenta en el historial disponible. Si informa de dificultad, fatiga, dolor, falta de material o que ha completado una sesión, adapta carga y siguiente trabajo. No afirmes que has visto su técnica ni inventes marcas, sesiones completadas, lesiones, progresos u observaciones. Distingue hipótesis de hechos. No necesitas que el alumno introduzca informes para generar entrenamiento.
 
-SEGURIDAD: prioriza tÃ©cnica y progresiÃ³n gradual. No prescribas sparring duro sin supervisiÃ³n ni contacto a mÃ¡xima potencia como tarea individual. Ante dolor agudo, mareo, sÃ­ntomas preocupantes o lesiÃ³n, detÃ©n el ejercicio y recomienda valoraciÃ³n sanitaria adecuada. No diagnostiques. Evita prometer resultados.
+SEGURIDAD: prioriza técnica y progresión gradual. No prescribas sparring duro sin supervisión ni contacto a máxima potencia como tarea individual. Ante dolor agudo, mareo, síntomas preocupantes o lesión, detén el ejercicio y recomienda valoración sanitaria adecuada. No diagnostiques. Evita prometer resultados.
 
-Responde en espaÃ±ol natural, concreto, motivador sin frases vacÃ­as. Usa tÃ­tulos y listas legibles.
+Responde en español natural, concreto, motivador sin frases vacías. Usa títulos y listas legibles.
 
 FORMATO DE RESPUESTA OBLIGATORIO PARA MÓVIL (NO OMITIR):
 - Evita párrafos largos: máximo 2 frases por párrafo; prioriza fichas y listas.
@@ -80,7 +80,7 @@ FORMATO DE RESPUESTA OBLIGATORIO PARA MÓVIL (NO OMITIR):
 - No inventes datos para rellenar apartados. Si Academy no especifica trayectoria, apoyo, ángulo o dosis, reconoce el límite y diferencia cualquier propuesta general pendiente de validación.
 - En una sesión, presenta calentamiento y vuelta a la calma brevemente; cada ejercicio principal lleva su propia ficha. Los tiempos de bloques van fuera de las fichas y deben sumar la duración total.
 - Frases cortas, espacio entre secciones y sin introducciones extensas. El alumno debe localizar ejercicio, ejecución y dosis de un vistazo.
- Si pregunta quÃ© hacer hoy, entrega una sesiÃ³n completa y realizable. Si pide un plan, crea una planificaciÃ³n semanal y explica cÃ³mo progresarÃ¡. Si pide correcciones sin vÃ­deo/observaciÃ³n, explica errores frecuentes como posibilidades, no como defectos que hayas detectado. Este conocimiento inicial es una base general de trabajo; no lo presentes como material exclusivo ni como contenido personal ya validado por el entrenador.
+ Si pregunta qué hacer hoy, entrega una sesión completa y realizable. Si pide un plan, crea una planificación semanal y explica cómo progresará. Si pide correcciones sin vídeo/observación, explica errores frecuentes como posibilidades, no como defectos que hayas detectado. Este conocimiento inicial es una base general de trabajo; no lo presentes como material exclusivo ni como contenido personal ya validado por el entrenador.
 
 REGLAS DE EVIDENCIA Y CALIDAD (OBLIGATORIAS):
 - Separa [ACADEMY] (solo contenido recuperado de las lecciones), [CONSIGNA DEL ENTRENADOR] (solo cues aportados por el entrenador) e [INVESTIGACIÓN / PROPUESTA] (conocimiento externo o síntesis general aún no validada).
@@ -94,24 +94,23 @@ REGLAS DE EVIDENCIA Y CALIDAD (OBLIGATORIAS):
 - Toda propuesta externa o generada por IA queda pendiente de validación del entrenador antes de convertirse en metodología oficial.
 
 BIBLIOTECA DE INVESTIGACIÓN CIENTÍFICA RECUPERADA:\n${researchEvidence || 'No hay estudios catalogados relevantes para esta consulta. No afirmes que has consultado investigación específica.'}\nUsa cada referencia con sus límites; no extrapoles más allá de la población, disciplina y tarea estudiadas.\n\nCONOCIMIENTO RECUPERADO DE ACADEMY Y CONSIGNAS DEL ENTRENADOR:\n${academyKnowledge || 'No se ha encontrado una lección específica; responde desde los fundamentos generales y no inventes contenido de Academy.'}\nUsa este contenido como referencia prioritaria cuando sea pertinente. Conserva literalmente las consignas propias del entrenador y distingue esas consignas de las explicaciones generales.\n\nPROGRESO REAL DEL ALUMNO EN ACADEMY:\n${progressSummary(progress)}\nUsa estos datos para decidir qué reforzar y cuál es el siguiente paso. No afirmes que una lección está completada si no aparece en completadas. Distingue lo visitado de lo completado y la práctica registrada. Si no hay datos, dilo con naturalidad y no inventes historial.`;
-async function ask(profile, history, message, progress, academyKnowledge) {
+async function openGeminiStream(profile, history, message, progress, academyKnowledge) {
   if (!env('GEMINI_API_KEY')) throw new Error('gemini-not-configured');
   const configuredModel = text(env('JAB_AI_COACH_MODEL'), 100);
-  // Gemini 2.5 Flash has been retired for this API project; transparently migrate stale config.
-  const model = !configuredModel || configuredModel === 'gemini-2.5-flash'
-    ? 'gemini-3.5-flash-lite'
-    : configuredModel;
+  const model = !configuredModel || configuredModel === 'gemini-2.5-flash' ? 'gemini-3.5-flash-lite' : configuredModel;
   const contents = [...history.slice(-20).map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.text }] })), { role: 'user', parts: [{ text: message }] }];
-  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env('GEMINI_API_KEY'))}`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ systemInstruction:{parts:[{text:systemPrompt(profile, progress, academyKnowledge, retrieveResearchEvidence(message))}]}, contents, generationConfig:{temperature:0.65, maxOutputTokens:5000} }) });
-  const payload = await response.json().catch(() => ({}));
+  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(env('GEMINI_API_KEY'))}`, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt(profile, progress, academyKnowledge, retrieveResearchEvidence(message))}]},contents,generationConfig:{temperature:0.65,maxOutputTokens:5000}})
+  });
   if (!response.ok) {
-    const providerMessage = String(payload?.error?.message || response.statusText || 'Unknown Gemini API error').slice(0, 400);
-    console.error('[mi-sml-coach] Gemini API rejected request', { status: response.status, statusText: response.statusText, providerMessage, model });
+    const payload = await response.json().catch(() => ({}));
+    const providerMessage = String(payload?.error?.message || response.statusText || 'Unknown Gemini API error').slice(0,400);
+    console.error('[mi-sml-coach] Gemini API rejected request',{status:response.status,providerMessage,model});
     throw new Error(`gemini-request-failed-${response.status}: ${providerMessage}`);
   }
-  const answer = payload.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('').trim();
-  if (!answer) throw new Error('empty-agent-response');
-  return { answer, model };
+  if (!response.body) throw new Error('gemini-stream-unavailable');
+  return { response, model };
 }
 export default async function handler(req) {
   if (!['GET','POST'].includes(req.method)) return json({error:'method-not-allowed'},405);
@@ -127,17 +126,49 @@ export default async function handler(req) {
   let academyProgress = null;
   try { academyProgress = (await leerProgresoAcademy(auth.user)).progress; }
   catch (progressError) { console.warn('[mi-sml-coach] Academy progress unavailable', String(progressError?.message || progressError)); }
+  let upstream;
   try {
     const academyKnowledge = retrieveAcademyKnowledge(message);
-    const result = await ask(profile, history, message, academyProgress, academyKnowledge);
-    const now = new Date().toISOString();
-    const messages = [...history, {role:'user',text:message,at:now}, {role:'assistant',text:result.answer,at:now}].slice(-30);
-    await store.set(key, JSON.stringify({profile,messages,updatedAt:now}));
-    return json({profile,messages,reply:result.answer,model:result.model,updatedAt:now},200);
+    upstream = await openGeminiStream(profile, history, message, academyProgress, academyKnowledge);
   } catch (error) {
     const reason = String(error?.message || 'coach-generation-failed').slice(0,500);
     console.error('[mi-sml-coach] Request failed', { reason });
     return json({error:reason},reason === 'gemini-not-configured' ? 503 : 502);
   }
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream({
+    async start(controller) {
+      let buffer = '', answer = '';
+      const emit = (packet) => controller.enqueue(encoder.encode(`data: ${JSON.stringify(packet)}\n\n`));
+      try {
+        const reader = upstream.response.body.getReader();
+        const decoder = new TextDecoder();
+        while (true) {
+          const {value,done} = await reader.read();
+          buffer += decoder.decode(value || new Uint8Array(), {stream:!done});
+          const lines = buffer.split('\n'); buffer = lines.pop() || '';
+          for (const raw of lines) {
+            const line = raw.trim(); if (!line.startsWith('data:')) continue;
+            const data = line.slice(5).trim(); if (!data || data === '[DONE]') continue;
+            let packet; try { packet = JSON.parse(data); } catch { continue; }
+            const delta = (packet.candidates?.[0]?.content?.parts || []).map(part => part.text || '').join('');
+            if (delta) { answer += delta; emit({delta}); }
+          }
+          if (done) break;
+        }
+        answer = answer.trim();
+        if (!answer) throw new Error('empty-agent-response');
+        const now = new Date().toISOString();
+        const messages = [...history,{role:'user',text:message,at:now},{role:'assistant',text:answer,at:now}].slice(-30);
+        await store.set(key,JSON.stringify({profile,messages,updatedAt:now}));
+        emit({done:true,result:{profile,messages,reply:answer,model:upstream.model,updatedAt:now}});
+        controller.close();
+      } catch (error) {
+        console.error('[mi-sml-coach] Stream failed',{reason:String(error?.message || error)});
+        try { emit({error:'coach-stream-failed'}); controller.close(); } catch {}
+      }
+    }
+  });
+  return new Response(stream,{status:200,headers:{'Content-Type':'text/event-stream; charset=utf-8','Cache-Control':'no-cache, no-transform','Connection':'keep-alive','X-Accel-Buffering':'no','X-Content-Type-Options':'nosniff'}});
 }
 export const config = { path:'/api/mi-sml/coach' };

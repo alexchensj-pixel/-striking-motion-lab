@@ -6,7 +6,7 @@ export default function MiSMLDashboard({ onSessionEnded }) {
   const [mode, setMode] = useState('loading');
   const [clients, setClients] = useState([]);
   const [selected, setSelected] = useState(null);
-  const [error, setError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   const [search, setSearch] = useState('');
 
   useEffect(() => {
@@ -18,18 +18,18 @@ export default function MiSMLDashboard({ onSessionEnded }) {
       } catch (e) {
         if (e?.code === 'forbidden') {
           try { const client = await getCurrentClient(); if (vivo) { setMode('client'); setSelected(client); } }
-          catch (inner) { if (inner?.code === 'unauthenticated') onSessionEnded?.(); else if (vivo) setError(true); }
+          catch (inner) { if (inner?.code === 'unauthenticated') onSessionEnded?.(); else if (vivo) { setMode('error'); setErrorMessage(inner?.code === 'not-connected' ? 'Tu cuenta todavía no está vinculada a un perfil de alumno. Contacta conmigo para completar el acceso.' : 'No hemos podido cargar tu espacio. Inténtalo de nuevo más tarde.'); } }
         } else if (e?.code === 'unauthenticated') onSessionEnded?.();
-        else if (vivo) setError(true);
+        else if (vivo) { setMode('error'); setErrorMessage('No hemos podido cargar el panel. Comprueba tu conexión e inténtalo de nuevo.'); }
       }
     })();
     return () => { vivo = false; };
   }, [onSessionEnded]);
 
   const abrir = async (id) => {
-    setSelected(null); setMode('admin-loading'); setError(false);
+    setSelected(null); setMode('admin-loading'); setErrorMessage('');
     try { setSelected(await getAdminClient(id)); setMode('admin-detail'); }
-    catch (e) { if (e?.code === 'unauthenticated') onSessionEnded?.(); else { setError(true); setMode('admin'); } }
+    catch (e) { if (e?.code === 'unauthenticated') onSessionEnded?.(); else { setErrorMessage('No se ha podido abrir la ficha del alumno. Vuelve a intentarlo.'); setMode('admin'); } }
   };
   const salir = async () => { try { await signOut(); } catch {} };
 
@@ -39,7 +39,8 @@ export default function MiSMLDashboard({ onSessionEnded }) {
   return <section className="msml__panel msml__dashboard" aria-label="Mi SML">
     <div className="msml__dashboard-top"><div><p className="msml__kicker">STRIKING MOTION LAB · ESPACIO PRIVADO</p><h1 className="msml__dashboard-title">{mode === 'admin' ? 'Panel de control' : mode === 'client' ? 'Tu progreso' : mode === 'admin-detail' ? 'Ficha del alumno' : 'Mi SML'}</h1><p className="msml__dashboard-subtitle">{mode === 'admin' ? 'Todo el seguimiento de tus alumnos, en un solo lugar.' : mode === 'client' ? 'Tu entrenamiento. Tu evolución. Tu sistema.' : 'Seguimiento técnico y planificación.'}</p></div><button type="button" className="msml__btn msml__btn--ghost msml__logout" onClick={salir}>Salir ↗</button></div>
     {mode === 'loading' && <p className="msml__status">Cargando…</p>}
-    {error && <p className="msml__note" role="alert">No hemos podido cargar tus datos.</p>}
+    {errorMessage && <p className="msml__note" role="alert">{errorMessage}</p>}
+    {mode === 'error' && <button type="button" className="msml__btn msml__btn--ghost" onClick={() => window.location.reload()}>Volver a intentar</button>}
     {mode === 'admin' && <>
       <div className="msml__admin-welcome"><div><span className="msml__eyebrow">VISTA GENERAL</span><h2>Tu equipo, de un vistazo.</h2><p>Selecciona un alumno para abrir su ficha, revisar su evolución y preparar su rutina semanal.</p></div><div className="msml__welcome-mark" aria-hidden="true">SML<span> / 01</span></div></div>
       <div className="msml__overview msml__admin-overview">
@@ -55,7 +56,7 @@ export default function MiSMLDashboard({ onSessionEnded }) {
     {(mode === 'admin-loading' || mode === 'admin-detail') && <>
       {mode === 'admin-loading' && <p className="msml__status">Cargando cliente…</p>}
       {mode === 'admin-detail' && selected && <ClientView client={selected} admin onDataRefresh={setSelected} />}
-      <button type="button" className="msml__btn msml__btn--ghost" onClick={() => { setSelected(null); setError(false); setMode('admin'); }}>Volver a clientes</button>
+      <button type="button" className="msml__btn msml__btn--ghost" onClick={() => { setSelected(null); setErrorMessage(''); setMode('admin'); }}>Volver a clientes</button>
     </>}
     {mode === 'client' && selected && <ClientView client={selected} onDataRefresh={setSelected} />}
   </section>;
