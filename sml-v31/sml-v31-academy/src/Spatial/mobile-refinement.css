@@ -492,3 +492,42 @@ export default App;
   .spatial-chapter--entry .hero-start-note { color: #eef1f5 !important; text-shadow: 0 1px 10px rgba(0, 0, 0, .9); line-height: 1.5; }
   .spatial-chapter--entry .hero-cta-note { color: #d4dae3 !important; text-shadow: 0 1px 8px rgba(0, 0, 0, .9); }
 }
+
+/* TIPOGRAFÍA MÓVIL PREMIUM — jerarquía clara: eyebrow > titular > subtítulo > cuerpo > nota. Solo móvil. */
+@media (max-width: 760px) {
+  .spatial-chapter--entry .hero-spatial-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+  .spatial-chapter--entry .hero-overline {
+    font-size: 11px !important; line-height: 1.45 !important; letter-spacing: .16em !important;
+    text-transform: uppercase; margin: 0 0 14px !important;
+  }
+  .spatial-chapter--entry .hero-spatial-copy h1 {
+    font-size: clamp(46px, 13vw, 56px) !important; line-height: .98 !important; letter-spacing: .005em !important;
+    margin: 0 0 16px !important; text-wrap: balance;
+  }
+  .spatial-chapter--entry .hero-subtitle {
+    font-size: 19px !important; line-height: 1.3 !important; font-weight: 700 !important; letter-spacing: 0 !important;
+    margin: 0 0 14px !important; max-width: 34ch; text-wrap: balance;
+  }
+  .spatial-chapter--entry .hero-context {
+    font-size: 16px !important; line-height: 1.55 !important; letter-spacing: 0 !important; font-weight: 400 !important;
+    max-width: 36ch !important; margin: 0 0 14px !important;
+  }
+  .spatial-chapter--entry .hero-start-note {
+    font-size: 15px !important; line-height: 1.5 !important; letter-spacing: 0 !important; max-width: 36ch; margin: 0 0 18px !important;
+    padding-left: 12px; border-left: 2px solid #ff9a6c;
+  }
+  .spatial-chapter--entry .hero-cta-note {
+    font-size: 13px !important; line-height: 1.5 !important; letter-spacing: 0 !important; max-width: 38ch; margin: 10px 0 0 !important;
+  }
+
+  /* Sesión suelta 1:1 */
+  .single-session-card { display: flex !important; flex-wrap: wrap; align-items: flex-start; gap: 12px 16px; }
+  .single-session-card > div { flex: 1 1 100%; min-width: 0; }
+  .single-session-card small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 8px; }
+  .single-session-card h3 { font-size: clamp(30px, 9vw, 36px) !important; line-height: 1.02 !important; letter-spacing: .01em !important; margin: 0 0 10px !important; }
+  .single-session-card p { font-size: 15px !important; line-height: 1.55 !important; letter-spacing: 0 !important; max-width: 38ch; margin: 0; }
+  .single-session-card > strong { flex: 0 0 auto; font-size: 34px; line-height: 1; letter-spacing: 0; font-weight: 800; }
+  .single-session-card > strong span { font-size: 14px; font-weight: 600; letter-spacing: 0; opacity: .8; margin-left: 4px; }
+  .single-session-card > a { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; letter-spacing: .01em; }
+  .single-session-card .format-risk-note { flex: 1 1 100%; font-size: 12.5px !important; line-height: 1.5 !important; letter-spacing: 0 !important; margin: 0; opacity: .85; }
+}
