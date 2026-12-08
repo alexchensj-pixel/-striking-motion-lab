@@ -66,7 +66,7 @@ export default function Corridor() {
 
   return (
     <group>
-      <mesh rotation-x={-Math.PI / 2} position={[0, 0, zMid]} receiveShadow>
+      <mesh rotation-x={-Math.PI / 2} position={[0, 0, zMid]}>
         <planeGeometry args={[width, length]} />
         <meshStandardMaterial
           color="#2b3037"
