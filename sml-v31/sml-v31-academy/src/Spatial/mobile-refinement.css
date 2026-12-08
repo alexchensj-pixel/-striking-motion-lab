@@ -304,3 +304,18 @@ Or use COMPOSIO_BASH_TOOL: 'cat /mnt/files/.composio/output/exec_word_stdout.txt
     display: none !important;
   }
 }
+
+/* Legibilidad del hero en móvil: el texto compite con el fondo 3D. Velo suave detrás del bloque y sombra en el texto. */
+@media (max-width: 760px) {
+  .spatial-chapter--entry .hero-spatial-copy { position: relative; isolation: isolate; }
+  .spatial-chapter--entry .hero-spatial-copy::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -22px -18px -8px -18px;
+    background: linear-gradient(180deg, rgba(5, 6, 8, 0) 0%, rgba(5, 6, 8, .62) 16%, rgba(5, 6, 8, .66) 72%, rgba(5, 6, 8, 0) 100%);
+  }
+  .spatial-chapter--entry .hero-overline { color: #ff9a6c !important; font-weight: 800 !important; text-shadow: 0 1px 8px rgba(0, 0, 0, .9); }
+  .spatial-chapter--entry .hero-spatial-copy h1 { text-shadow: 0 2px 20px rgba(0, 0, 0, .75); }
+  .spatial-chapter--entry .hero-subtitle { color: #fff !important; text-shadow: 0 1px 12px rgba(0, 0, 0, .9); }
+  .spatial-chapter--entry .hero-context,
+  .spatial-chapter--entry .hero-start-note { color: #eef1f5 !important; text-shadow: 0 1px 10px rgba(0, 0, 0, .9); line-height: 1.5; }
+  .spatial-chapter--entry .hero-cta-note { color: #d4dae3 !important; text-shadow: 0 1px 8px rgba(0, 0, 0, .9); }
+}
