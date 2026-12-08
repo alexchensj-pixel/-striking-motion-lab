@@ -515,7 +515,7 @@ main :is(a, button, input, select, textarea, video, audio, iframe, [role="button
 .spatial-chapter--method .method-copy { transform:translateZ(58px); }
 .spatial-chapter--method .method-stations { transform:translateZ(24px) rotateY(-2deg); }
 .spatial-chapter--pricing .content-section,.spatial-chapter--founder .content-section,.spatial-chapter--booking .content-section { overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:rgba(224,90,43,.65) transparent; }
-.spatial-chapter--pricing .training-card { background:linear-gradient(145deg,rgba(24,28,34,.74),rgba(9,11,14,.58)); backdrop-filter:blur(9px); transform-style:preserve-3d; }
+.spatial-chapter--pricing .training-card { background:linear-gradient(145deg,rgba(24,28,34,.74),rgba(9,11,14,.58)); }
 .spatial-chapter--pricing .training-card:nth-child(1) { transform:translateZ(18px) rotateY(2deg); }
 .spatial-chapter--pricing .training-card:nth-child(2) { transform:translateZ(54px); }
 .spatial-chapter--pricing .training-card:nth-child(3) { transform:translateZ(18px) rotateY(-2deg); }
@@ -1894,3 +1894,5 @@ article.format-service-card::before,article.format-service-card::after{display:n
     box-sizing: border-box !important;
   }
 }
+/* Icono ↗ del enlace «Consultar sesión»: sin tamaño propio el SVG ocupaba todo el ancho y se pintaba relleno de negro (un triángulo). */
+.single-session-card a svg{display:inline-block;width:18px;height:18px;max-width:18px;max-height:18px;margin-left:6px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.8}

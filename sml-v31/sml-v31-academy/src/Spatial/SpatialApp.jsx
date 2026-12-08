@@ -18,6 +18,8 @@ import './inline-group-map.css';
 import './training-step-visuals.css';
 import './mobile-refinement.css';
 import { trainingStepVisual } from './trainingVisuals.js';
+import PlanDeck from './PlanDeck.jsx';
+import './plan-deck.css';
 
 const trainingSteps = [
   { time: '03–05', minutes: '3–5 MIN APROX.', title: 'Calentamiento y movilidad', short: 'Preparamos el cuerpo.', detail: 'Movilidad y preparación física general para comenzar el entrenamiento.' },
@@ -275,7 +277,7 @@ function App() {
               <div><p className="eyebrow">PLANES MENSUALES · 1:1</p><h3 className="subsection-title">Elige tu plan de entrenamiento.</h3></div>
               <p>Sesión suelta: 30 €. Planes mensuales desde 110 €/mes. Cada plan añade frecuencia y trabajo específico.</p>
             </div>
-            <div className="training-grid monthly-grid plan-grid">
+            <PlanDeck className="training-grid monthly-grid plan-grid">
               {monthlyPlans.map((plan) => {
                 const card = monthlyPlanCopy[plan.id];
                 const monthlySessions = plan.sesionesSemana * 4;
@@ -301,11 +303,11 @@ function App() {
                       return <div className="plan-feature-tile" key={item}><span className="plan-feature-index">0{index + 1}</span><span className="plan-feature-mark">{featureMarks[index]}</span><div className="plan-feature-copy"><strong>{featureNames[index]}</strong><p>{item}</p></div><span className="plan-feature-unlock">UNLOCKED</span></div>;
                     })}</div>
                   </div>
-                  <a className="plan-card-action" href={waLink(`Hola, quiero información sobre el plan ${plan.nombre} y consultar disponibilidad.`)} target="_blank" rel="noopener noreferrer"><span>{card.cta} · {money(plan.precio)}/mes</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                  <a className="plan-card-action" href={waLink(`Hola, quiero información sobre el plan ${plan.nombre} y consultar disponibilidad.`)} target="_blank" rel="noopener noreferrer"><span>Reservar plan {plan.nombre}</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
                   <p className="plan-card-footnote">Sin permanencia · cambios con 24 h y recuperación en el mismo mes según disponibilidad.</p>
                 </article>;
               })}
-            </div>
+            </PlanDeck>
             <div className="single-session-card">
               <div><small>SESIÓN INDIVIDUAL · 60 MIN</small><h3>Sesión suelta 1:1</h3><p>{individualFormat.texto} No incluye evaluación técnica inicial ni diseño de un plan mensual.</p></div>
               <strong>{money(individualFormat.precio)} <span>/ sesión</span></strong>
