@@ -1,0 +1,28 @@
+/* Baraja de planes (móvil). En escritorio no se aplica: se mantiene la rejilla. */
+@media (max-width: 760px) {
+  .plan-deck-wrap { position: relative; padding: 4px 0 6px; }
+  .plan-deck { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; padding-bottom: 34px; perspective: none; }
+  .plan-deck > .deck-card {
+    grid-area: 1 / 1; position: relative; width: 100%; min-height: 100%; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+    transform-origin: 50% 100%; backface-visibility: hidden;
+    transform: translateY(calc(var(--pos) * 11px)) rotate(calc(var(--pos) * 1.6deg)) scale(calc(1 - var(--pos) * 0.035));
+    z-index: calc(10 - var(--pos)); backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .45); will-change: auto;
+  }
+  .plan-deck > .deck-card.plan-card-striker { transform: translateY(calc(var(--pos) * 11px)) rotate(calc(var(--pos) * 1.6deg)) scale(calc(1 - var(--pos) * 0.035)); }
+  .plan-deck > .deck-card { pointer-events: none; background: linear-gradient(155deg, #1d2027, #090b0f 70%) !important; }
+  .plan-deck > .deck-card.plan-card-striker { background: linear-gradient(155deg, #2b221f, #0c0c0f 72%) !important; }
+  .plan-deck > .deck-card.plan-card-fight-iq { background: linear-gradient(155deg, #232021, #080a0e 72%) !important; }
+  .plan-deck > .deck-card.is-top { pointer-events: auto !important; }
+  .plan-deck > .deck-card:not(.is-top)::after { content: ""; position: absolute; inset: 0; background: rgba(5, 6, 8, .5); z-index: 5; }
+  .plan-deck > .deck-card.is-top { cursor: grab; }
+  .plan-deck-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 6px; }
+  .plan-deck-controls button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); background: rgba(10, 12, 16, .9); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+  .plan-deck-dots { display: flex; gap: 7px; }
+  .plan-deck-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .25); }
+  .plan-deck-dots i.on { background: #e05a2b; width: 20px; border-radius: 4px; }
+  .plan-deck-count { color: #aeb4be; font-size: 12px; letter-spacing: .08em; min-width: 38px; text-align: center; }
+  .plan-deck-hint { margin: 8px 0 0; text-align: center; color: #8b929c; font-size: 12px; }
+}
+@media (min-width: 761px) { .plan-deck-controls, .plan-deck-hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .plan-deck > .deck-card { transition: none !important; } }
