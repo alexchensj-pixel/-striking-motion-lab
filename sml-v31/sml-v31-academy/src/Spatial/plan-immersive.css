@@ -1,0 +1,34 @@
+/* Immersive plan cards: photo depth, glass rank panel, meta row, tile thumbs, glow CTA.
+   Keeps each plan's own accent (--skill-accent) so Arsenal stays blue, Striker orange, Fight IQ violet. */
+.plan-card{border-radius:22px;border:1px solid var(--skill-line);border-top:1px solid var(--skill-accent);background:linear-gradient(170deg,rgba(6,9,14,.98),rgba(4,6,10,.99));box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 38px color-mix(in srgb,var(--skill-accent) 12%,transparent),inset 0 1px rgba(255,255,255,.06)}
+.plan-card::before{border-radius:22px 22px 0 0}
+.plan-card-bg{position:absolute;inset:0 0 auto 0;height:58%;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,10,.2) 0%,rgba(4,6,10,.7) 62%,rgba(4,6,10,1) 100%),linear-gradient(90deg,rgba(4,6,10,.94) 0%,rgba(4,6,10,.45) 52%,color-mix(in srgb,var(--skill-accent) 14%,transparent) 100%),url('../Assets/Images/chen-ring.jpg') 72% 20%/cover no-repeat;filter:saturate(.85) contrast(1.05);opacity:.9}
+.plan-card-striker .plan-card-bg{background-position:center,center,35% 30%}
+.plan-card-fight-iq .plan-card-bg{background-position:center,center,60% 45%}
+.plan-card>h3{font-style:italic;font-weight:800;font-size:clamp(2.9rem,12vw,3.6rem);letter-spacing:.01em;line-height:.95;text-shadow:0 0 30px color-mix(in srgb,var(--skill-accent) 35%,transparent),0 2px 12px rgba(0,0,0,.6)}
+.plan-card-identity{font-size:15px;line-height:1.55;color:#e1e4e9;text-shadow:0 1px 10px rgba(0,0,0,.7);max-width:92%}
+.plan-card-price,.plan-card-content,.plan-card-intro,.plan-feature-grid,.plan-card-meta,.plan-skill-panel{width:100%;max-width:none;box-sizing:border-box}
+.plan-skill-panel{border-radius:18px;border:1px solid var(--skill-line);background:linear-gradient(135deg,color-mix(in srgb,var(--skill-accent) 12%,rgba(8,11,17,.55)),rgba(8,11,17,.42));-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 0 28px color-mix(in srgb,var(--skill-accent) 22%,transparent),inset 0 1px rgba(255,255,255,.08)}
+.plan-skill-emblem{box-shadow:0 0 26px color-mix(in srgb,var(--skill-accent) 45%,transparent),inset 0 0 18px color-mix(in srgb,var(--skill-accent) 25%,transparent)}
+.plan-stat-bars i[data-filled="true"]{background:var(--skill-accent);box-shadow:0 0 10px color-mix(in srgb,var(--skill-accent) 70%,transparent)}
+.plan-card-price{border-top:0;padding-top:6px}
+.plan-card-price strong{font-size:clamp(3.6rem,15vw,4.4rem);background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--skill-accent) 75%,#fff) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--skill-accent) 35%,transparent))}
+.plan-card-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:2px 0 18px;padding:12px 0;border-top:1px solid var(--skill-line);border-bottom:1px solid var(--skill-line)}
+.plan-card-meta p{display:inline-flex;align-items:center;gap:8px;margin:0;color:#e6e9ee;font-size:13px;letter-spacing:.01em}
+.plan-card-frequency{gap:8px 18px!important}
+.plan-card-frequency .plan-meta-freq,.plan-card-frequency .plan-meta-time{display:inline-flex;align-items:center;gap:8px;padding:0}
+.plan-meta-icon{flex:0 0 auto;width:20px;height:20px;fill:none;stroke:var(--skill-accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--skill-accent) 55%,transparent))}
+.plan-card-content{border-top:0;padding-top:4px}
+.plan-feature-grid{display:grid;gap:10px}
+.plan-feature-tile{position:relative;display:grid;grid-template-columns:22px 44px minmax(0,1fr) 68px;align-items:center;gap:12px;min-height:76px;padding:12px 12px 12px 14px;overflow:hidden;border-radius:16px;border:1px solid color-mix(in srgb,var(--skill-accent) 30%,rgba(255,255,255,.1));background:linear-gradient(120deg,rgba(255,255,255,.045),rgba(255,255,255,.012) 55%,color-mix(in srgb,var(--skill-accent) 10%,transparent));box-shadow:inset 0 1px rgba(255,255,255,.05)}
+.plan-feature-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--skill-line);background:rgba(6,9,14,.7);color:var(--skill-accent);font-size:20px;box-shadow:0 0 16px color-mix(in srgb,var(--skill-accent) 22%,transparent)}
+.plan-feature-copy strong{display:block;color:#fff;font-size:15px}
+.plan-feature-copy p{margin:3px 0 0;color:#c4c9d1;font-size:12px;line-height:1.35}
+.plan-feature-thumb{width:68px;height:42px;fill:none;stroke:var(--skill-accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--skill-accent) 50%,transparent))}
+.plan-feature-thumb circle.dot{fill:var(--skill-accent)}
+.plan-feature-unlock{position:absolute;top:7px;right:12px;writing-mode:horizontal-tb!important;transform:none!important;font-size:6px;letter-spacing:.18em;opacity:.55}
+.plan-card-action{min-height:58px;margin-top:20px;padding:14px 18px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--skill-accent),color-mix(in srgb,var(--skill-accent) 55%,#000));color:#050810;font-size:15px;font-weight:800;letter-spacing:.01em;box-shadow:0 10px 34px color-mix(in srgb,var(--skill-accent) 40%,transparent),inset 0 1px rgba(255,255,255,.35)}
+.plan-card-action:hover{background:linear-gradient(135deg,color-mix(in srgb,var(--skill-accent) 85%,#fff),var(--skill-accent));color:#050810!important;border:0;transform:translateY(-1px)}
+.plan-card-action svg path{stroke:#050810;stroke-width:2.2}
+@media (prefers-reduced-motion:no-preference){.plan-card-action{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}}
+@media (max-width:360px){.plan-feature-tile{grid-template-columns:20px 40px minmax(0,1fr)}.plan-feature-thumb{display:none}}
