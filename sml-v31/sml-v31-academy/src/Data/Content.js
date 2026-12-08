@@ -42,7 +42,7 @@ export const hero = {
   disciplinasLinea: 'Boxeo Â· K1 Â· Muay Thai',
   ctaReservar: 'Reservar Â· 30 â¬',
   contexto: 'Madrid Â· Sesiones privadas Â· Grupos reducidos',
-  kicker: 'Madrid Â· Muay Thai Â· Boxeo Â· Kickboxing Â· K1',
+  kicker: 'Madrid · Muay Thai · Boxeo · Kickboxing · K1',
   // Sin uso en pantalla. Reescrito: la web no recomienda disciplina automÃ¡ticamente.
   texto: 'Entrenamiento privado de deportes de contacto en Madrid.',
 };
