@@ -6,6 +6,7 @@ export default function MiSMLDashboard({ onSessionEnded }) {
   const [clients, setClients] = useState([]);
   const [selected, setSelected] = useState(null);
   const [error, setError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('No hemos podido cargar tus datos.');
 
   useEffect(() => {
     let vivo = true;
@@ -16,9 +17,9 @@ export default function MiSMLDashboard({ onSessionEnded }) {
       } catch (e) {
         if (e?.code === 'forbidden') {
           try { const client = await getCurrentClient(); if (vivo) { setMode('client'); setSelected(client); } }
-          catch (inner) { if (inner?.code === 'unauthenticated') onSessionEnded?.(); else if (vivo) setError(true); }
+          catch (inner) { if (inner?.code === 'unauthenticated') onSessionEnded?.(); else if (vivo) { setError(true); setErrorMessage(inner?.code === 'forbidden' ? 'Tu cuenta todavía no está vinculada a una ficha de alumno. Contacta con tu entrenador para revisarlo.' : 'No hemos podido cargar tus datos. Inténtalo de nuevo.'); setMode('error'); } }
         } else if (e?.code === 'unauthenticated') onSessionEnded?.();
-        else if (vivo) setError(true);
+        else if (vivo) { setError(true); setErrorMessage('No hemos podido cargar el panel. Inténtalo de nuevo.'); setMode('error'); }
       }
     })();
     return () => { vivo = false; };
@@ -27,14 +28,14 @@ export default function MiSMLDashboard({ onSessionEnded }) {
   const abrir = async (id) => {
     setSelected(null); setMode('admin-loading'); setError(false);
     try { setSelected(await getAdminClient(id)); setMode('admin-detail'); }
-    catch (e) { if (e?.code === 'unauthenticated') onSessionEnded?.(); else { setError(true); setMode('admin'); } }
+    catch (e) { if (e?.code === 'unauthenticated') onSessionEnded?.(); else { setError(true); setErrorMessage('No se ha podido abrir la ficha del alumno.'); setMode('admin'); } }
   };
   const salir = async () => { try { await signOut(); } catch {} };
 
   return <section className="msml__panel" aria-label="Mi SML">
     <h1 className="msml__title">Mi SML</h1>
     {mode === 'loading' && <p className="msml__status">Cargando…</p>}
-    {error && <p className="msml__note" role="alert">No hemos podido cargar tus datos.</p>}
+    {error && <p className="msml__note" role="alert">{errorMessage}</p>}
     {mode === 'admin' && <>
       <p className="msml__lead">Panel de administración</p>
       <div className="msml__admin-list">{clients.map(c => <button key={c.id} type="button" className="msml__admin-client" onClick={() => abrir(c.id)}><strong>{c.nombre || 'Sin nombre'}</strong><span>{[c.estado, c.zona].filter(Boolean).join(' · ') || '—'}</span></button>)}</div>
