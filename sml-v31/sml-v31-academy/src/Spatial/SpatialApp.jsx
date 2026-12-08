@@ -14,6 +14,17 @@ import CredentialGallery from './CredentialGallery.jsx';
 import Calendly from '../Experience/Reserva/Calendly.jsx';
 import './styles.css';
 import './inline-group-map.css';
+import './plan-immersive.css';
+
+const PlanMetaIcon = ({ d }) => <svg className="plan-meta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={d} /></svg>;
+const META_COIN = 'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6';
+const META_CAL = 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4';
+const META_CLOCK = 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4.5l3 2';
+const PlanThumb = ({ index }) => <svg className="plan-feature-thumb" viewBox="0 0 64 40" aria-hidden="true" focusable="false">
+  {index === 0 && <><circle cx="32" cy="20" r="13" /><path d="M28 13l12 7-12 7z" /></>}
+  {index === 1 && <><rect x="8" y="4" width="9" height="9" rx="2" /><path d="M23 8h32M8 17h9v9H8zM23 21.5h26M8 30h9v9H8z" /><path d="M23 34.5h30" /></>}
+  {index === 2 && <><polyline points="5,33 19,25 30,29 44,14 59,7" /><circle className="dot" cx="19" cy="25" r="2" /><circle className="dot" cx="44" cy="14" r="2" /><circle className="dot" cx="59" cy="7" r="2" /></>}
+</svg>;
 
 class SpatialBoundary extends React.Component {
   constructor(props) { super(props); this.state = { failed: false }; }
@@ -250,7 +261,7 @@ function App() {
                 const monthlySessions = plan.sesionesSemana * 4;
                 const perSession = (plan.precio / monthlySessions).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                 return <article className={`training-card monthly-card plan-card plan-card-${plan.id} ${card.popular ? 'is-popular' : ''}`} key={plan.id}>
-                  <div className="plan-card-top"><span>{card.descriptor}</span>{card.popular && <strong className="plan-popular-badge">MÁS POPULAR</strong>}</div>
+                  <div className="plan-card-bg" aria-hidden="true" /><div className="plan-card-top"><span>{card.descriptor}</span>{card.popular && <strong className="plan-popular-badge">MÁS POPULAR</strong>}</div>
                   <h3>{plan.nombre}</h3>
                   <p className="plan-card-identity">{card.identity}</p>
                   <div className="plan-skill-panel">
@@ -260,14 +271,14 @@ function App() {
                     </div>
                   </div>
                   <div className="plan-card-price"><strong>{money(plan.precio)}</strong><span>/ mes</span></div>
-                  <p className="plan-card-per-session">{perSession} € / sesión</p>
-                  <p className="plan-card-frequency">{plan.sesionesSemana} {plan.sesionesSemana === 1 ? 'sesión' : 'sesiones'} / semana <span>·</span> 60 min</p>
+                  <div className="plan-card-meta"><p className="plan-card-per-session"><PlanMetaIcon d={META_COIN} />{perSession} € / sesión</p>
+                  <p className="plan-card-frequency"><span className="plan-meta-freq"><PlanMetaIcon d={META_CAL} />{plan.sesionesSemana} {plan.sesionesSemana === 1 ? 'sesión' : 'sesiones'} / semana</span><span className="plan-meta-time"><PlanMetaIcon d={META_CLOCK} />60 min</span></p></div>
                   <div className="plan-card-content">
                     <p className="plan-card-intro"><span>{card.intro}</span><span className="plan-feature-count">{card.highlights.length} HABILIDADES</span></p>
                     <div className="plan-feature-grid">{card.highlights.map((item, index) => {
                       const featureNames = plan.id === 'arsenal' ? ['Evaluación técnica','Análisis en vídeo','Equipo de entrenamiento'] : plan.id === 'striker' ? ['Plan personalizado','Biblioteca de ejercicios','Trabajo por objetivos'] : ['Preparación de combate','Estrategia y táctica','Estilo y sparring'];
                       const featureMarks = plan.id === 'arsenal' ? ['◎','◫','↗'] : plan.id === 'striker' ? ['⌘','▤','◈'] : ['⚑','⌖','✳'];
-                      return <div className="plan-feature-tile" key={item}><span className="plan-feature-index">0{index + 1}</span><span className="plan-feature-mark">{featureMarks[index]}</span><div className="plan-feature-copy"><strong>{featureNames[index]}</strong><p>{item}</p></div><span className="plan-feature-unlock">UNLOCKED</span></div>;
+                      return <div className="plan-feature-tile" key={item}><span className="plan-feature-index">0{index + 1}</span><span className="plan-feature-mark">{featureMarks[index]}</span><div className="plan-feature-copy"><strong>{featureNames[index]}</strong><p>{item}</p></div><PlanThumb index={index} /><span className="plan-feature-unlock">UNLOCKED</span></div>;
                     })}</div>
                   </div>
                   <a className="plan-card-action" href={waLink(`Hola, quiero información sobre el plan ${plan.nombre} y consultar disponibilidad.`)} target="_blank" rel="noopener noreferrer"><span>{card.cta} · {money(plan.precio)}/mes</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
