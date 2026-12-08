@@ -1836,35 +1836,3 @@ article.format-service-card::before,article.format-service-card::after{display:n
     box-sizing: border-box !important;
   }
 }
-
-
-/* SESSION SINGLE CARD — opaque layer above the 3D scene; no phantom media area. */
-.spatial-chapter--pricing .single-session-card {
-  position: relative !important;
-  z-index: 40 !important;
-  isolation: isolate !important;
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) auto !important;
-  align-items: start !important;
-  gap: 12px 16px !important;
-  width: 100% !important;
-  min-height: 0 !important;
-  height: auto !important;
-  max-height: none !important;
-  aspect-ratio: auto !important;
-  padding: 22px !important;
-  background: #101318 !important;
-  border: 1px solid rgba(255,255,255,.16) !important;
-  box-shadow: 0 16px 40px rgba(0,0,0,.32) !important;
-  overflow: hidden !important;
-}
-.spatial-chapter--pricing .single-session-card > div { grid-column: 1 / -1 !important; min-width: 0 !important; }
-.spatial-chapter--pricing .single-session-card > strong { grid-column: 1 !important; align-self: center !important; }
-.spatial-chapter--pricing .single-session-card > a { grid-column: 2 !important; align-self: center !important; display: inline-flex !important; align-items: center !important; gap: 8px !important; white-space: nowrap !important; }
-.spatial-chapter--pricing .single-session-card > p { grid-column: 1 / -1 !important; margin: 8px 0 0 !important; }
-.spatial-chapter--pricing .single-session-card svg { width: 18px !important; height: 18px !important; flex: 0 0 18px !important; fill: none !important; }
-@media (max-width: 420px) {
-  .spatial-chapter--pricing .single-session-card { padding: 17px !important; gap: 10px 12px !important; }
-  .spatial-chapter--pricing .single-session-card > strong,
-  .spatial-chapter--pricing .single-session-card > a { font-size: 13px !important; }
-}
