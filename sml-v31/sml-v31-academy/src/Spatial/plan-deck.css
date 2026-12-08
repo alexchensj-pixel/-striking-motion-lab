@@ -52,3 +52,11 @@
   .plan-deck > .deck-card .plan-card-action { margin-top: 12px !important; min-height: 48px !important; padding: 10px 14px !important; }
   .plan-deck > .deck-card .plan-card-footnote { margin: 8px 0 0 !important; font-size: 11px !important; line-height: 1.4 !important; }
 }
+
+/* Precio por sesión y frecuencia en una sola fila, como en la referencia. */
+@media (max-width: 760px) {
+  .plan-deck > .deck-card { flex-flow: row wrap !important; align-content: flex-start; }
+  .plan-deck > .deck-card > * { flex: 0 0 100%; }
+  .plan-deck > .deck-card > .plan-card-per-session,
+  .plan-deck > .deck-card > .plan-card-frequency { flex: 0 0 auto !important; }
+}
