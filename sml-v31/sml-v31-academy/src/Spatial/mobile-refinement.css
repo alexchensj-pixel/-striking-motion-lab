@@ -272,59 +272,35 @@ Or use COMPOSIO_BASH_TOOL: 'cat /mnt/files/.composio/output/exec_word_stdout.txt
 }
 
 
-/* SINGLE SESSION CARD — compact content-only card; hide 3D geometry bleeding through. */
+/* REMOVE THE BLACK PRICING SLAB — later campaign CSS was reapplying it after prior fixes. */
 @media (max-width: 760px) {
+  .spatial-chapter--pricing .pricing-section,
+  .spatial-chapter--pricing .pricing-section.content-section,
+  .spatial-chapter--pricing .pricing-section.journey-section {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+  .spatial-chapter--pricing .pricing-section::before,
+  .spatial-chapter--pricing .pricing-section::after,
+  .spatial-chapter--pricing .pricing-section.content-section::before,
+  .spatial-chapter--pricing .pricing-section.journey-section::before {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
   .spatial-chapter--pricing .single-session-card {
-    position: relative !important;
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    align-content: start !important;
-    justify-items: start !important;
-    gap: 10px !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    width: 100% !important;
-    margin: 22px 0 0 !important;
-    padding: 22px 20px !important;
-    overflow: hidden !important;
-    background: #101419 !important;
-    background-image: linear-gradient(145deg, #171c22 0%, #101419 72%) !important;
-    border: 1px solid rgba(220,230,240,.2) !important;
-    box-shadow: 0 12px 28px rgba(0,0,0,.24) !important;
-    isolation: isolate !important;
-    box-sizing: border-box !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
   }
   .spatial-chapter--pricing .single-session-card::before,
   .spatial-chapter--pricing .single-session-card::after {
     content: none !important;
     display: none !important;
-    background: none !important;
-    clip-path: none !important;
-    box-shadow: none !important;
-  }
-  .spatial-chapter--pricing .single-session-card > div,
-  .spatial-chapter--pricing .single-session-card > strong,
-  .spatial-chapter--pricing .single-session-card > a,
-  .spatial-chapter--pricing .single-session-card > .format-risk-note {
-    position: relative !important;
-    display: block !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-    transform: none !important;
-    box-sizing: border-box !important;
-  }
-  .spatial-chapter--pricing .single-session-card > strong { margin-top: 4px !important; }
-  .spatial-chapter--pricing .single-session-card > a { margin-top: 2px !important; }
-  .spatial-chapter--pricing .single-session-card > .format-risk-note {
-    margin-top: 8px !important;
-    padding-top: 14px !important;
-    border-top: 1px solid rgba(255,255,255,.16) !important;
-    color: rgba(235,239,244,.78) !important;
-    line-height: 1.5 !important;
   }
 }
