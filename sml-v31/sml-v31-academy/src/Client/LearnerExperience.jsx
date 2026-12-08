@@ -11,6 +11,8 @@ const initialProfile = (client = {}) => ({
 const starters = ['¿Qué entreno hoy?','Créame un plan semanal para mejorar','Enséñame a combinar y salir de la distancia','Quiero mejorar mi defensa y mis contraataques'];
 const VISUAL_TECHNIQUES = [
   { id:'lowkick', label:'Low kick', pattern:/low\s?kick|patada baja/i },
+  { id:'middlekick', label:'Middle kick', pattern:/middle\s?kick|patada media/i },
+  { id:'teep', label:'Teep', pattern:/\bteep\b|patada frontal|frontales/i },
   { id:'jab', label:'Jab', pattern:/\bjab\b|puño adelantado/i },
   { id:'cross', label:'Cross', pattern:/\bcross\b|directo trasero/i },
   { id:'hook', label:'Crochet / Hook', pattern:/crochet|\bhook\b/i },
@@ -129,7 +131,7 @@ function CoachVisualDemo({ text }) {
   return <section className="msml-ai-visual-demo" aria-label="Demostración visual interactiva">
     <div className="msml-ai-visual-head"><div><span>DEMOSTRACIÓN VISUAL</span><strong>{current.label}</strong></div><span>LAB 3D INTERACTIVO</span></div>
     {available.length > 1 && <div className="msml-ai-visual-tabs">{available.map(item => <button type="button" key={item.id} className={item.id===current.id?'is-active':''} onClick={()=>setSelected(item.id)}>{item.label}</button>)}</div>}
-    <iframe title={`Demostración 3D: ${current.label}`} src={`/guardia-3d.html?embed=1&move=${current.id === 'lowkick' ? 'low-kick' : current.id}`} loading="lazy" allow="fullscreen" scrolling="no" />
+    <iframe title={`Demostración 3D: ${current.label}`} src={`/guardia-3d.html?embed=1&move=${current.id === 'lowkick' ? 'low-kick' : current.id === 'middlekick' ? 'middle-kick' : current.id}`} loading="lazy" allow="fullscreen" scrolling="no" />
     <p>Modelo 3D interactivo de apoyo. Es un prototipo de movimiento; la ejecución técnica debe validarse con el entrenador.</p>
   </section>;
 }
