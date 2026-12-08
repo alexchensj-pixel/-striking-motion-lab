@@ -142,16 +142,24 @@ export default function LearnerExperience({ client = {} }) {
   const [error,setError] = useState('');
   const [editing,setEditing] = useState(false);
   const [busy,setBusy] = useState(false);
+  const [progress,setProgress] = useState('');
   const endRef = useRef(null);
   useEffect(() => { let live=true; getStudentCoach().then(data => { if(!live)return; if(data.profile)setProfile({...initialProfile(client),...data.profile}); setMessages(data.messages || []); setStatus('ready'); }).catch(() => { if(live){setStatus('ready');setError('No se pudo recuperar la conversación anterior. Puedes iniciar una nueva.');} }); return () => {live=false}; }, []);
   useEffect(() => { endRef.current?.scrollIntoView({behavior:'smooth',block:'end'}); }, [messages,busy]);
+  useEffect(() => { if(!busy) return; const stages=['Estoy revisando tu perfil y el contexto de la conversación…','Estoy organizando la sesión y sus ejercicios…','Estoy comprobando que la propuesta encaje con tu objetivo…']; let i=0; const id=window.setInterval(()=>{i=(i+1)%stages.length;setProgress(stages[i]);},4500); return ()=>window.clearInterval(id); },[busy]);
   const send = async (value = draft) => {
     const message = String(value || '').trim(); if(!message || busy)return;
     setBusy(true);setError('');setDraft('');
-    setMessages(old => [...old,{role:'user',text:message,at:new Date().toISOString()}]);
-    try { const result=await sendStudentCoachMessage({message,profile}); setMessages(result.messages || []);setProfile(result.profile || profile); }
-    catch(e){ setMessages(old => old.filter((m,i)=>!(i===old.length-1 && m.role==='user' && m.text===message))); setDraft(message); setError(e?.code==='gemini-not-configured'?'El motor de IA no está configurado todavía en el servidor.':'No se ha podido generar la respuesta. Inténtalo de nuevo.'); }
-    finally {setBusy(false);}
+    const sentAt = new Date().toISOString();
+    setMessages(old => [...old,{role:'user',text:message,at:sentAt},{role:'assistant',text:'',at:sentAt,streaming:true}]);
+    setProgress('Estoy revisando tu perfil y preparando la respuesta…');
+    try {
+      const result=await sendStudentCoachMessage({message,profile},{onChunk:(chunk)=>setMessages(old=>old.map((m,i)=>i===old.length-1 && m.role==='assistant' ? {...m,text:m.text+chunk,streaming:true} : m))});
+      setMessages(result.messages || []);setProfile(result.profile || profile);
+    } catch(e) {
+      setMessages(old=>old.filter(m=>!(m.role==='assistant' && m.streaming)));
+      setError(e?.message==='coach-timeout' || e?.code==='coach-timeout' ? 'La respuesta está tardando demasiado. Tu mensaje sigue en la conversación; vuelve a intentarlo.' : e?.message==='gemini-not-configured' ? 'El motor de IA no está configurado todavía en el servidor.' : 'No se ha podido completar la respuesta. Tu mensaje sigue en la conversación; inténtalo de nuevo.');
+    } finally {setBusy(false);setProgress('');}
   };
   const update = (key,value) => setProfile(p=>({...p,[key]:value}));
   return <section className="msml-learn msml-learn--coach msml-ai-coach" aria-label="Entrenador IA personal">
@@ -176,7 +184,7 @@ export default function LearnerExperience({ client = {} }) {
         {status==='loading' && <p className="msml-learn__state">Recuperando tu entrenador…</p>}
         {!messages.length && status==='ready' && <div className="msml-ai-welcome"><span className="msml-learn__ai-mark">AI</span><h3>Vamos a entrenar.</h3><p>Puedo prepararte una sesión completa, diseñar un ciclo de mejora, enseñarte combinaciones y explicarte cómo trabajar cada detalle.</p><div className="msml-ai-starters">{starters.map(item=><button type="button" key={item} onClick={()=>send(item)} disabled={busy}>{item}</button>)}</div></div>}
         {messages.map((m,i)=><article className={`msml-ai-message ${m.role==='user'?'is-user':'is-coach'}`} key={`${m.at||i}-${i}`}><span>{m.role==='user'?'TÚ':'ENTRENADOR IA'}</span><div className="msml-ai-message-content"><CoachMessageContent text={m.text}/></div>{m.role!=='user' && <CoachVisualDemo text={m.text}/>}</article>)}
-        {busy && <div className="msml-ai-message is-coach"><span>ENTRENADOR IA</span><div className="msml-ai-thinking">Preparando tu entrenamiento…</div></div>}
+        {busy && <div className=\"msml-ai-message is-coach\"><span>ENTRENADOR IA</span><div className=\"msml-ai-thinking\">{progress || 'Preparando tu entrenamiento…'}</div></div>}
         <div ref={endRef}/>
       </div>
       {error && <p className="msml-learn__error" role="status">{error}</p>}

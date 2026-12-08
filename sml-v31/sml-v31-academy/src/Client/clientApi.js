@@ -425,10 +425,48 @@ export async function getStudentCoach() {
   if (!res.ok) throw new ClientApiError(res.status === 401 ? 'unauthenticated' : 'request-failed');
   return res.json();
 }
-export async function sendStudentCoachMessage(payload) {
-  const token = await getAccessToken();
-  const res = await fetch(`${API_BASE}/coach`, { method:'POST', headers:{ Authorization:`Bearer ${token}`, Accept:'application/json', 'Content-Type':'application/json' }, body:JSON.stringify(payload), cache:'no-store', credentials:'omit' });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ClientApiError(body.error || 'coach-generation-failed');
-  return body;
+export async function sendStudentCoachMessage(payload, { onChunk, timeoutMs = 60000 } = {}) {
+  const controller = new AbortController();
+  let timedOut = false;
+  const timeout = new Promise((_, reject) => {
+    window.setTimeout(() => { timedOut = true; controller.abort(); reject(new ClientApiError('coach-timeout')); }, timeoutMs);
+  });
+  try {
+    const token = await Promise.race([getAccessToken(), timeout]);
+    const res = await Promise.race([fetch(`${API_BASE}/coach`, {
+      method:'POST', headers:{ Authorization:`Bearer ${token}`, Accept:'text/event-stream, application/json', 'Content-Type':'application/json' },
+      body:JSON.stringify(payload), cache:'no-store', credentials:'omit', signal:controller.signal
+    }), timeout]);
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      throw new ClientApiError(body.error || 'coach-generation-failed');
+    }
+    if (!res.body || !res.headers.get('content-type')?.includes('text/event-stream')) return res.json();
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let finalResult = null;
+    while (true) {
+      const { value, done } = await Promise.race([reader.read(), timeout]);
+      buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
+      let boundary;
+      while ((boundary = buffer.indexOf('\n\n')) >= 0) {
+        const event = buffer.slice(0, boundary).trim(); buffer = buffer.slice(boundary + 2);
+        const data = event.split('\n').filter(line => line.startsWith('data:')).map(line => line.slice(5).trim()).join('\n');
+        if (!data) continue;
+        let packet; try { packet = JSON.parse(data); } catch { continue; }
+        if (packet.delta) onChunk?.(packet.delta);
+        if (packet.done) finalResult = packet.result;
+        if (packet.error) throw new ClientApiError(packet.error);
+      }
+      if (done) break;
+    }
+    if (!finalResult) throw new ClientApiError('coach-stream-incomplete');
+    return finalResult;
+  } catch (error) {
+    if (timedOut || error?.name === 'AbortError') throw new ClientApiError('coach-timeout');
+    throw error;
+  } finally {
+    controller.abort();
+  }
 }
