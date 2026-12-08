@@ -1836,3 +1836,6 @@ article.format-service-card::before,article.format-service-card::after{display:n
     box-sizing: border-box !important;
   }
 }
+
+/* Icono ↗ del enlace «Consultar sesión»: sin tamaño propio el SVG ocupaba todo el ancho y se pintaba relleno de negro (un triángulo). */
+.single-session-card a svg{display:inline-block;width:18px;height:18px;max-width:18px;max-height:18px;margin-left:6px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.8}
