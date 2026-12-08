@@ -17,8 +17,8 @@ export default function Environment() {
   return (
     <>
       <gridHelper args={[300, 150, '#1b2233', '#0e1320']} position={[0, 0, -200]} />
-      <mesh rotation-x={-Math.PI / 2} position={[0, -0.02, -200]}>
-        <planeGeometry args={[300, 300]} />
+      <mesh position={[0, -0.03, -200]}>
+        <boxGeometry args={[300, 0.02, 300]} />
         <meshStandardMaterial color="#07090d" roughness={1} />
       </mesh>
       {chapters.map((c, i) => {
