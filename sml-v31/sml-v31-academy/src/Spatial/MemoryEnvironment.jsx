@@ -49,7 +49,8 @@ export default function MemoryEnvironment() {
     <>
       <gridHelper args={[300, 150, '#1b2233', '#0e1320']} position={[0, backdropFloorY, -200]} />
       <mesh rotation-x={-Math.PI / 2} position={[0, backdropFloorY - 0.02, -200]}>
-        <planeGeometry args={[300, 300]} />
+        {/* Subdividido: un plano de 300 m con solo 2 triángulos que cruzan el plano cercano y el lejano de la cámara hace que algunas GPU móviles (iOS) descarten medio triángulo y dejen un hueco negro en pantalla. */}
+        <planeGeometry args={[300, 300, 60, 60]} />
         <meshStandardMaterial color="#07090d" roughness={1} />
       </mesh>
       {/* Monumental industrial hall: Entrada â Character Select. */}
