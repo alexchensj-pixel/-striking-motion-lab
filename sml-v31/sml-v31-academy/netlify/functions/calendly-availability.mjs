@@ -7,6 +7,7 @@ export default async (request) => {
     return Response.json({ error: "Método no permitido." }, { status: 405 });
   }
 
+  // Reloaded after Calendly token rotation; keep the token server-side only.
   const token = Netlify.env.get("CALENDLY_API_TOKEN");
   if (!token) {
     return Response.json(
