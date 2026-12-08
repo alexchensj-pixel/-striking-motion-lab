@@ -428,8 +428,9 @@ export async function getStudentCoach() {
 export async function sendStudentCoachMessage(payload, { onChunk, timeoutMs = 60000 } = {}) {
   const controller = new AbortController();
   let timedOut = false;
+  let timeoutId;
   const timeout = new Promise((_, reject) => {
-    window.setTimeout(() => { timedOut = true; controller.abort(); reject(new ClientApiError('coach-timeout')); }, timeoutMs);
+    timeoutId = window.setTimeout(() => { timedOut = true; controller.abort(); reject(new ClientApiError('coach-timeout')); }, timeoutMs);
   });
   try {
     const token = await Promise.race([getAccessToken(), timeout]);
@@ -467,6 +468,7 @@ export async function sendStudentCoachMessage(payload, { onChunk, timeoutMs = 60
     if (timedOut || error?.name === 'AbortError') throw new ClientApiError('coach-timeout');
     throw error;
   } finally {
+    window.clearTimeout(timeoutId);
     controller.abort();
   }
 }
