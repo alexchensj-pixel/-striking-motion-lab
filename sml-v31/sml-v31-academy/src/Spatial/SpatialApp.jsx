@@ -227,12 +227,12 @@ function App() {
             <p className="hero-overline">{hero.kicker}</p>
             <h1>{spatialHeroTitle.map((line, i) => <React.Fragment key={line}>{line}{i < spatialHeroTitle.length - 1 && <br/>}</React.Fragment>)}</h1>
             <p className="hero-subtitle">Técnica de competición. A tu medida.</p>
-            <p className="hero-context">Entrenamiento personal de Muay Thai, boxeo y kickboxing. Aprende desde cero o perfecciona tu técnica con sesiones adaptadas a tu nivel.</p>
+            <p className="hero-context">Sesiones individuales y grupos reducidos de Muay Thai, boxeo y kickboxing, con una progresión técnica adaptada a tus objetivos.</p>
             <div className="hero-start-note">¿Empiezas desde cero? No necesitas experiencia previa. Entrenamos desde tu nivel y llevo el material.</div>
             <div className="hero-actions hero-actions--editorial">
-              <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar evaluación · 30 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar sesión · 35 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
-            <p className="hero-cta-note">Sesión privada de evaluación. Si contratas un plan mensual, descontamos los 30 € del primer mes.</p>
+            <p className="hero-cta-note">Sesión privada de evaluación. Si contratas un plan mensual, descontamos los 35 € del primer mes.</p>
             <div className="hero-method-discovery"><a className="hero-method-link" href="/metodo"><span className="hero-method-copy"><strong>DESCUBRE CÓMO ENTRENAMOS</strong><small>El método detrás de cada sesión</small></span><span className="hero-method-arrow" aria-hidden="true">↓</span></a></div>
           </div>
           <aside className="hero-spatial-console" aria-label="Elige cómo quieres entrenar">
@@ -275,7 +275,7 @@ function App() {
             <div className="format-detail-media"><img src={fotosSesion.individual[0].src} alt="Sesión individual de entrenamiento en Striking Motion Lab" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>
             <div className="plan-cards-heading">
               <div><p className="eyebrow">PLANES MENSUALES · 1:1</p><h3 className="subsection-title">Elige tu plan de entrenamiento.</h3></div>
-              <p>Sesión suelta: 30 €. Planes mensuales desde 110 €/mes. Cada plan añade frecuencia y trabajo específico.</p>
+              <p>Sesión suelta: 35 €. Planes mensuales desde 110 €/mes. Cada plan añade frecuencia y trabajo específico.</p>
             </div>
             <PlanDeck className="training-grid monthly-grid plan-grid">
               {monthlyPlans.map((plan) => {
@@ -370,8 +370,8 @@ function App() {
           </div>
         </aside>
         <div className="pricing-booking-cta">
-          <div><strong>¿Quieres empezar?</strong><p>Reserva tu sesión privada por 35 €. Si contratas un plan mensual, descontamos los 30 € del primer mes.</p></div>
-          <a className="primary-cta" href="#reserva">Reservar evaluación · 30 € <span aria-hidden="true">↗</span></a>
+          <div><strong>¿Quieres empezar?</strong><p>Reserva tu sesión privada por 35 €. Si contratas un plan mensual, descontamos los 35 € del primer mes.</p></div>
+          <a className="primary-cta" href="#reserva">Reservar sesión · 35 € <span aria-hidden="true">↗</span></a>
         </div>
 
         <section className="training-experience" aria-labelledby="training-experience-title">
