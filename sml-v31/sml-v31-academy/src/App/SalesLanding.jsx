@@ -2,6 +2,7 @@ import React from 'react';
 import { site, waLink } from '../Data/Content.js';
 import { image, fotosSesion } from '../Data/Media.js';
 import Calendly from '../Experience/Reserva/Calendly.jsx';
+import { existingPlans } from '../Data/Programs.js';
 import './SalesLanding.css';
 
 const disciplines = [
@@ -14,10 +15,11 @@ const formats = [
   { n: '02', title: 'Entrenamiento en pareja', sub: 'Entrenad juntos', body: 'Compartid una sesión guiada sin perder la atención del entrenador.', img: fotosSesion.parejas[0].src, tag: 'COMPARTIDO' },
   { n: '03', title: 'Grupos reducidos', sub: 'Máximo 4 personas', body: 'Aprende y mejora en un grupo pequeño con seguimiento directo.', img: fotosSesion.grupos[0].src, tag: 'PLAZAS LIMITADAS' },
 ];
+const monthlyPrices = Object.fromEntries(existingPlans.filter((plan) => plan.tipo === 'mensual').map((plan) => [plan.id, plan.precio]));
 const plans = [
-  { name: 'ARSENAL', desc: 'Base sólida', price: '110', sessions: '1 sesión / semana', features: ['Técnica fundamental', 'Condición física', 'Seguimiento básico'] },
-  { name: 'STRIKER', desc: 'Progresión real', price: '185', sessions: '2 sesiones / semana', features: ['Técnica avanzada', 'Combinaciones y táctica', 'Análisis de movimiento', 'Seguimiento de progreso'], popular: true },
-  { name: 'FIGHT IQ', desc: 'Rendimiento total', price: '270', sessions: '3 sesiones / semana', features: ['Técnica y estrategia', 'Sparring controlado', 'Análisis en vídeo', 'Plan personalizado'] },
+  { name: 'ARSENAL', desc: 'Base sólida', price: monthlyPrices.arsenal, sessions: '1 sesión / semana', features: ['Técnica fundamental', 'Condición física', 'Seguimiento básico'] },
+  { name: 'STRIKER', desc: 'Progresión real', price: monthlyPrices.striker, sessions: '2 sesiones / semana', features: ['Técnica avanzada', 'Combinaciones y táctica', 'Análisis de movimiento', 'Seguimiento de progreso'], popular: true },
+  { name: 'FIGHT IQ', desc: 'Rendimiento total', price: monthlyPrices['fight-iq'], sessions: '3 sesiones / semana', features: ['Técnica y estrategia', 'Sparring controlado', 'Análisis en vídeo', 'Plan personalizado'] },
 ];
 const technique = [
   ['Golpes', 'Jab · Cross · Hook', '01'],
