@@ -230,9 +230,9 @@ function App() {
             <p className="hero-context">Entrenamiento personal de Muay Thai, boxeo y kickboxing. Aprende desde cero o perfecciona tu técnica con sesiones adaptadas a tu nivel.</p>
             <div className="hero-start-note">¿Empiezas desde cero? No necesitas experiencia previa. Entrenamos desde tu nivel y llevo el material.</div>
             <div className="hero-actions hero-actions--editorial">
-              <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar sesión · 35 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar evaluación · 30 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
-            <p className="hero-cta-note">Sesión privada de evaluación. Si contratas un plan mensual, descontamos los 35 € del primer mes.</p>
+            <p className="hero-cta-note">Sesión privada de evaluación. Si contratas un plan mensual, descontamos los 30 € del primer mes.</p>
             <div className="hero-method-discovery"><a className="hero-method-link" href="/metodo"><span className="hero-method-copy"><strong>DESCUBRE CÓMO ENTRENAMOS</strong><small>El método detrás de cada sesión</small></span><span className="hero-method-arrow" aria-hidden="true">↓</span></a></div>
           </div>
           <aside className="hero-spatial-console" aria-label="Elige cómo quieres entrenar">
@@ -370,8 +370,8 @@ function App() {
           </div>
         </aside>
         <div className="pricing-booking-cta">
-          <div><strong>¿Quieres empezar?</strong><p>Reserva tu evaluación privada inicial por 30 €. Si contratas un plan mensual, descontamos los 35 € del primer mes.</p></div>
-          <a className="primary-cta" href="#reserva">Reservar sesión · 35 € <span aria-hidden="true">↗</span></a>
+          <div><strong>¿Quieres empezar?</strong><p>Reserva tu sesión privada por 35 €. Si contratas un plan mensual, descontamos los 30 € del primer mes.</p></div>
+          <a className="primary-cta" href="#reserva">Reservar evaluación · 30 € <span aria-hidden="true">↗</span></a>
         </div>
 
         <section className="training-experience" aria-labelledby="training-experience-title">
