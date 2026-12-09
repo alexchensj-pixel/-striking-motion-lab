@@ -122,7 +122,7 @@ function App() {
   const kitGloveImages = { black: '/images/kit/venum-black.webp', blue: '/images/kit/venum-blue.webp' };
   const [bookingVisible, setBookingVisible] = useState(false);
   const [worldReady, setWorldReady] = useState(false);
-  const [trainingStepIndex, setTrainingStepIndex] = useState(0);
+  const [trainingStepIndex, setTrainingStepIndex] = useState(1);
   const trainingTrackRef = useRef(null);
   const goToTrainingStep = (index) => {
     const track = trainingTrackRef.current;

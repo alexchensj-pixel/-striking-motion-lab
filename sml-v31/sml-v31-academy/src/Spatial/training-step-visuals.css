@@ -382,3 +382,127 @@
   .training-experience-coach-points li { padding-right: 4px; font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) { .training-experience-reserve { transition: none; } }
+
+
+/* Mobile composition matched to the approved reference: three-up carousel and compact stacked flow. */
+@media (max-width: 700px) {
+  .training-experience-track {
+    width: calc(100% + 16px);
+    max-width: calc(100% + 16px);
+    gap: 12px;
+    padding: 6px 16px 12px 0;
+    scroll-snap-type: x mandatory;
+  }
+  .training-experience-card {
+    flex: 0 0 calc((100% - 24px) / 3);
+    width: calc((100% - 24px) / 3);
+    max-width: none;
+    min-width: 0;
+    padding: 5px;
+    border-radius: 13px;
+  }
+  .training-card-image {
+    aspect-ratio: 1.05 / 1;
+    border-radius: 9px;
+  }
+  .training-card-number {
+    left: 6px;
+    bottom: -3px;
+    font-size: clamp(1.9rem, 8vw, 2.7rem);
+  }
+  .training-card-copy {
+    gap: 5px;
+    padding: 9px 5px 8px;
+  }
+  .training-card-time {
+    font-size: 8px;
+    letter-spacing: .08em;
+  }
+  .training-card-copy strong {
+    font-size: 11px;
+    line-height: 1.14;
+    overflow-wrap: anywhere;
+  }
+  .training-card-short {
+    font-size: 9px;
+    line-height: 1.25;
+  }
+  .training-experience-controls {
+    gap: 14px;
+    margin: 3px auto 15px;
+  }
+  .training-step-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 21px;
+  }
+  .training-step-dots { gap: 6px; }
+  .training-step-dot { width: 7px; height: 7px; }
+  .training-step-dot[data-active="true"] { width: 19px; }
+  .training-experience-note { display: none; }
+  .training-experience-levels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    align-items: stretch;
+  }
+  .training-experience-levels > div {
+    min-width: 0;
+    padding: 12px 10px;
+    border-radius: 11px;
+  }
+  .training-experience-levels h3 {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  .training-experience-levels p {
+    font-size: 10px;
+    line-height: 1.38;
+  }
+  .training-experience-booking {
+    margin: 16px 0 14px;
+  }
+  .training-experience-reserve {
+    width: 78%;
+    min-height: 50px;
+    padding: 12px 10px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+  .training-experience-reserve-note {
+    margin-top: 6px;
+    font-size: 10px;
+  }
+  .training-experience-coach {
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 10px 13px;
+    margin-top: 14px;
+    padding-top: 15px;
+  }
+  .training-experience-coach-photo { border-radius: 11px; }
+  .training-experience-coach-copy .eyebrow { margin-bottom: 5px; font-size: 8px; }
+  .training-experience-coach-copy h3 { margin-bottom: 6px; font-size: 24px; }
+  .training-experience-coach-copy p { font-size: 10px; line-height: 1.4; }
+  .training-experience-coach-points li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 8px 7px;
+    font-size: 9px;
+    line-height: 1.25;
+  }
+  .training-experience-coach-points li:first-child { padding-left: 0; }
+  .training-experience-coach-points svg { width: 19px; height: 19px; flex-basis: 19px; }
+}
+@media (max-width: 380px) {
+  .training-experience-card { flex-basis: calc((100% - 20px) / 3); width: calc((100% - 20px) / 3); }
+  .training-experience-track { gap: 10px; }
+  .training-card-copy strong { font-size: 10px; }
+  .training-card-short { font-size: 8px; }
+  .training-experience-levels > div { padding: 10px 8px; }
+  .training-experience-levels h3 { font-size: 11px; }
+  .training-experience-levels p { font-size: 9px; }
+  .training-experience-coach { grid-template-columns: 104px minmax(0,1fr); }
+  .training-experience-coach-copy h3 { font-size: 21px; }
+  .training-experience-coach-copy p { font-size: 9px; }
+}
