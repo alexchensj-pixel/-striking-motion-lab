@@ -43,8 +43,8 @@ export const hybridBase = variables.find((v) => v.id === 'formato').options.filt
 //  tipo 'mensual' → plan mensual por frecuencia semanal (sesionesSemana).
 export const existingPlans = [
   {
-    id: '1-1', tipo: 'formato', nombre: '1:1', precio: 30, unidad: '€ / sesión suelta',
-    texto: 'Máxima personalización. Adaptación completa a tu nivel y objetivo, con seguimiento individual desde la primera sesión. Se descuenta del primer mes si después contratas un plan mensual.',
+    id: '1-1', tipo: 'formato', nombre: '1:1', precio: 35, unidad: '€ / sesión suelta',
+    texto: 'Una sesión individual para conocer tu nivel, trabajar la técnica y descubrir qué necesitas mejorar. Si después contratas un plan mensual, descontaré estos 35 € del primer mes.',
   },
   {
     id: 'duo', tipo: 'formato', nombre: 'Parejas', precio: 20, unidad: '€ / persona / sesión',
