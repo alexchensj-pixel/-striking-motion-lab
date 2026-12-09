@@ -2045,3 +2045,93 @@ article.format-service-card::before,article.format-service-card::after{display:n
     padding: 18px !important;
   }
 }
+
+
+/* MOBILE BOOKING PASS — calendar fits the viewport and actions remain tappable. */
+@media (max-width: 760px) {
+  .spatial-chapter--booking .booking-section {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+    padding-bottom: calc(104px + env(safe-area-inset-bottom)) !important;
+  }
+  .spatial-chapter--booking .booking-calendar {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 18px 0 28px !important;
+    padding: 14px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  .spatial-chapter--booking .booking-calendar-heading {
+    margin-bottom: 14px !important;
+  }
+  .spatial-chapter--booking .booking-calendar-heading h3 {
+    font-size: clamp(24px, 7vw, 30px) !important;
+    line-height: 1.05 !important;
+  }
+  .spatial-chapter--booking .booking-calendar-heading p {
+    max-width: 38ch !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+  .spatial-chapter--booking .booking-calendar .rs__calendly-frame,
+  .spatial-chapter--booking .booking-calendar .rs__calendly-frame iframe {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 700px !important;
+    border: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .spatial-chapter--booking .booking-grid--secondary {
+    width: 100% !important;
+    margin: 22px 0 30px !important;
+  }
+  .spatial-chapter--booking .booking-grid--secondary article {
+    padding: 18px !important;
+    background: rgba(12, 15, 20, .94) !important;
+  }
+  .spatial-chapter--booking .booking-grid--secondary .secondary-cta {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+  }
+  .spatial-chapter--booking .faq {
+    margin-top: 28px !important;
+  }
+  .spatial-chapter--booking .faq article {
+    border-bottom: 1px solid rgba(255, 255, 255, .16) !important;
+  }
+  .spatial-chapter--booking .faq article > button {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 54px !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+    padding: 14px 2px !important;
+    color: #f3f4f6 !important;
+    text-align: left !important;
+    line-height: 1.4 !important;
+  }
+  .spatial-chapter--booking .faq article > button span {
+    flex: 0 0 28px !important;
+    display: grid !important;
+    width: 28px !important;
+    height: 28px !important;
+    place-items: center !important;
+    border: 1px solid rgba(224, 90, 43, .65) !important;
+    color: #ff9a70 !important;
+  }
+  .spatial-chapter--booking .faq article > p {
+    padding: 0 30px 16px 2px !important;
+    color: #d7dce4 !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+  }
+}
