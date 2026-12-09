@@ -575,3 +575,8 @@
   .training-experience-levels .training-level-heading h3 { font-size: 10px; }
   .training-experience-levels .training-experience-level-card p { font-size: 9px; }
 }
+
+
+/* Crisp white diagonal arrow — never render an emoji glyph in the reservation CTA. */
+.training-experience-reserve .training-reserve-arrow { display:block; flex:0 0 20px; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+@media (max-width:700px) { .training-experience-reserve .training-reserve-arrow { flex-basis:18px; width:18px; height:18px; } }
