@@ -2,23 +2,45 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 const source = await readFile(join('dist', 'index.html'), 'utf8');
+
 function replaceMeta(html, expression, replacement, label) {
   const pattern = new RegExp(expression, 'i');
   if (!pattern.test(html)) throw new Error(`SEO route generation: missing ${label} in index.html`);
   return html.replace(pattern, replacement);
 }
 
-let method = source;
-method = replaceMeta(method, '<title>[^<]*</title>', '<title>El método de entrenamiento | Muay Thai, Boxeo y K1 en Madrid</title>', 'title');
-method = replaceMeta(method, '<meta name="description"[^>]*>', '<meta name="description" content="Conoce el método de entrenamiento: observación, registro, análisis y corrección técnica para desarrollar tu movimiento en Muay Thai, Boxeo y K1." />', 'description');
-method = replaceMeta(method, '<link rel="canonical"[^>]*>', '<link rel="canonical" href="https://strikingmotionlab.com/metodo" />', 'canonical');
-method = replaceMeta(method, '<meta property="og:title"[^>]*>', '<meta property="og:title" content="El método de entrenamiento | Striking Motion Lab" />', 'og:title');
-method = replaceMeta(method, '<meta property="og:description"[^>]*>', '<meta property="og:description" content="Observación, registro, análisis y corrección técnica para desarrollar tu movimiento." />', 'og:description');
-method = replaceMeta(method, '<meta property="og:url"[^>]*>', '<meta property="og:url" content="https://strikingmotionlab.com/metodo" />', 'og:url');
-method = replaceMeta(method, '<meta name="twitter:title"[^>]*>', '<meta name="twitter:title" content="El método de entrenamiento | Striking Motion Lab" />', 'twitter:title');
-method = replaceMeta(method, '<meta name="twitter:description"[^>]*>', '<meta name="twitter:description" content="Observación, registro, análisis y corrección técnica para desarrollar tu movimiento." />', 'twitter:description');
+function buildRouteHtml({ title, description, canonical, ogTitle = title }) {
+  let html = source;
+  html = replaceMeta(html, '<title>[^<]*</title>', `<title>${title}</title>`, 'title');
+  html = replaceMeta(html, '<meta name="description"[^>]*>', `<meta name="description" content="${description}" />`, 'description');
+  html = replaceMeta(html, '<link rel="canonical"[^>]*>', `<link rel="canonical" href="${canonical}" />`, 'canonical');
+  html = replaceMeta(html, '<meta property="og:title"[^>]*>', `<meta property="og:title" content="${ogTitle}" />`, 'og:title');
+  html = replaceMeta(html, '<meta property="og:description"[^>]*>', `<meta property="og:description" content="${description}" />`, 'og:description');
+  html = replaceMeta(html, '<meta property="og:url"[^>]*>', `<meta property="og:url" content="${canonical}" />`, 'og:url');
+  html = replaceMeta(html, '<meta name="twitter:title"[^>]*>', `<meta name="twitter:title" content="${ogTitle}" />`, 'twitter:title');
+  html = replaceMeta(html, '<meta name="twitter:description"[^>]*>', `<meta name="twitter:description" content="${description}" />`, 'twitter:description');
+  return html;
+}
 
-const destination = join('dist', 'metodo', 'index.html');
-await mkdir(dirname(destination), { recursive: true });
-await writeFile(destination, method);
-console.log('SEO route generated: /metodo');
+const routes = [
+  {
+    path: '/metodo',
+    file: join('dist', 'metodo', 'index.html'),
+    title: 'El método de entrenamiento | Muay Thai, Boxeo y K1 en Madrid',
+    description: 'Conoce el método de entrenamiento: observación, registro, análisis y corrección técnica para desarrollar tu movimiento en Muay Thai, Boxeo y K1.',
+    canonical: 'https://strikingmotionlab.com/metodo',
+  },
+  {
+    path: '/academia',
+    file: join('dist', 'academia', 'index.html'),
+    title: 'Academia de Boxeo y Muay Thai desde cero | SML Academy',
+    description: 'Aprende los fundamentos del boxeo y el Muay Thai desde cero con lecciones prácticas, ejercicios y seguimiento de tu progreso.',
+    canonical: 'https://strikingmotionlab.com/academia',
+  },
+];
+
+for (const route of routes) {
+  await mkdir(dirname(route.file), { recursive: true });
+  await writeFile(route.file, buildRouteHtml(route), 'utf8');
+  console.log(`SEO route generated: ${route.path}`);
+}
