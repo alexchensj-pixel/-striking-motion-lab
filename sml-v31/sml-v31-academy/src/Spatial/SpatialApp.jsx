@@ -123,6 +123,14 @@ function App() {
   const [bookingVisible, setBookingVisible] = useState(false);
   const [worldReady, setWorldReady] = useState(false);
   const [trainingStepIndex, setTrainingStepIndex] = useState(0);
+  const trainingTrackRef = useRef(null);
+  const goToTrainingStep = (index) => {
+    const track = trainingTrackRef.current;
+    const card = track?.children?.[index];
+    if (!track || !card) return;
+    setTrainingStepIndex(index);
+    track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+  };
 
   // Defer the Three.js chunk until the page has had a chance to paint its content.
   useEffect(() => {
@@ -403,23 +411,31 @@ function App() {
         </aside>
         <section className="training-experience" aria-labelledby="training-experience-title">
           <div className="training-experience-heading">
-            <p className="eyebrow">ENTRENAMIENTO INDIVIDUAL · DURACIÓN HABITUAL APROXIMADA: 60 MINUTOS</p>
+            <p className="eyebrow">ENTRENAMIENTO INDIVIDUAL · 60 MIN</p>
             <h2 id="training-experience-title">La experiencia de entrenamiento</h2>
-            <p className="lead">De cero a aprender a golpear. Una sesión guiada, adaptada a tu nivel y a tus objetivos. Estos son los momentos que pueden formar parte del entrenamiento.</p>
+            <p className="lead">De cero a aprender a golpear. Una sesión guiada que adapto a tu nivel y tus objetivos. Así puede desarrollarse el entrenamiento.</p>
           </div>
-          <div className="training-experience-track" role="group" aria-label="Momentos de una sesión">
+          <div ref={trainingTrackRef} className="training-experience-track" role="group" aria-label="Momentos de una sesión" onScroll={(event) => { const track = event.currentTarget; let nearest = 0; let distance = Infinity; Array.from(track.children).forEach((card, index) => { const nextDistance = Math.abs(card.offsetLeft - track.offsetLeft - track.scrollLeft); if (nextDistance < distance) { distance = nextDistance; nearest = index; } }); if (nearest !== trainingStepIndex) setTrainingStepIndex(nearest); }}>
             {trainingSteps.map((step, index) => (
               <TrainingStepCard
                 key={step.time + step.title}
                 step={step}
                 index={index}
                 active={trainingStepIndex === index}
-                onSelect={() => setTrainingStepIndex(index)}
+                onSelect={() => goToTrainingStep(index)}
               />
             ))}
           </div>
+          <div className="training-experience-controls" aria-label="Navegación por las fases del entrenamiento">
+            <button type="button" className="training-step-arrow" aria-label="Fase anterior" disabled={trainingStepIndex === 0} onClick={() => goToTrainingStep(Math.max(0, trainingStepIndex - 1))}>‹</button>
+            <div className="training-step-dots">
+              {trainingSteps.map((step, index) => <button key={step.time + step.title} type="button" className="training-step-dot" data-active={trainingStepIndex === index} aria-label={`Ir a fase ${index + 1}: ${step.title}`} aria-current={trainingStepIndex === index ? 'step' : undefined} onClick={() => goToTrainingStep(index)} />)}
+            </div>
+            <button type="button" className="training-step-arrow" aria-label="Fase siguiente" disabled={trainingStepIndex === trainingSteps.length - 1} onClick={() => goToTrainingStep(Math.min(trainingSteps.length - 1, trainingStepIndex + 1))}>›</button>
+          </div>
           <p className="training-experience-note">Los tiempos son estimaciones orientativas, no bloques cerrados. La distribución y el contenido cambian según tu nivel, condición física y objetivos.</p>
           <div className="training-experience-levels"><div><h3>Si empiezas desde cero</h3><p>Construimos la base progresivamente. Aprendes a colocarte, mantener la guardia y ejecutar los primeros movimientos antes de incorporar técnicas más complejas.</p></div><div><h3>Si ya tienes experiencia</h3><p>Podemos profundizar en combinaciones, defensas, esquivas, bloqueos, contraataques, distancia y situaciones técnicas más complejas.</p></div></div>
+          <div className="training-experience-booking"><div><span className="eyebrow">TU PRIMER PASO</span><h3>Empieza con una sesión individual.</h3><p>60 minutos · Adaptada a tu nivel · Sin compromiso de continuidad.</p></div><a className="primary-cta" href="#reserva">Reservar sesión · 35 € <span aria-hidden="true">↗</span></a></div>
         </section>
       </div>
       </Chapter>
