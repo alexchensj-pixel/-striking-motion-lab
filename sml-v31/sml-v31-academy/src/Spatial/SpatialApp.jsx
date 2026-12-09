@@ -381,11 +381,6 @@ function App() {
             <small>Se entrega y se abona en persona, en efectivo.</small>
           </div>
         </aside>
-        <div className="pricing-booking-cta">
-          <div><strong>¿Quieres empezar?</strong><p>Reserva tu sesión privada por 35 €. Si contratas un plan mensual, descontamos los 35 € del primer mes.</p></div>
-          <a className="primary-cta" href="#reserva">Reservar sesión · 35 € <span aria-hidden="true">↗</span></a>
-        </div>
-
         <section className="training-experience" aria-labelledby="training-experience-title">
           <div className="training-experience-heading">
             <p className="eyebrow">ENTRENAMIENTO INDIVIDUAL · DURACIÓN HABITUAL APROXIMADA: 60 MINUTOS</p>
