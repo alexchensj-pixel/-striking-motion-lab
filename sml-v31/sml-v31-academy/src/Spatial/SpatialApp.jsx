@@ -413,7 +413,7 @@ function App() {
           <div className="training-experience-heading">
             <p className="eyebrow">ENTRENAMIENTO INDIVIDUAL · 60 MIN</p>
             <h2 id="training-experience-title">La experiencia de entrenamiento</h2>
-            <p className="lead">De cero a aprender a golpear. Una sesión guiada que adapto a tu nivel y tus objetivos. Así puede desarrollarse el entrenamiento.</p>
+            <p className="lead">De cero a aprender a golpear. Una sesión guiada, adaptada a tu nivel y a tus objetivos. Estos son los momentos que pueden formar parte del entrenamiento.</p>
           </div>
           <div ref={trainingTrackRef} className="training-experience-track" role="group" aria-label="Momentos de una sesión" onScroll={(event) => { const track = event.currentTarget; let nearest = 0; let distance = Infinity; Array.from(track.children).forEach((card, index) => { const nextDistance = Math.abs(card.offsetLeft - track.offsetLeft - track.scrollLeft); if (nextDistance < distance) { distance = nextDistance; nearest = index; } }); if (nearest !== trainingStepIndex) setTrainingStepIndex(nearest); }}>
             {trainingSteps.map((step, index) => (
@@ -435,7 +435,23 @@ function App() {
           </div>
           <p className="training-experience-note">Los tiempos son estimaciones orientativas, no bloques cerrados. La distribución y el contenido cambian según tu nivel, condición física y objetivos.</p>
           <div className="training-experience-levels"><div><h3>Si empiezas desde cero</h3><p>Construimos la base progresivamente. Aprendes a colocarte, mantener la guardia y ejecutar los primeros movimientos antes de incorporar técnicas más complejas.</p></div><div><h3>Si ya tienes experiencia</h3><p>Podemos profundizar en combinaciones, defensas, esquivas, bloqueos, contraataques, distancia y situaciones técnicas más complejas.</p></div></div>
-          <div className="training-experience-booking"><div><span className="eyebrow">QUIÉN TE ACOMPAÑA</span><h3>Conoce quién guía cada sesión.</h3><p>Experiencia real en competición, técnica y correcciones adaptadas a ti.</p></div><a className="primary-cta" href="#alex">Conocer al entrenador <span aria-hidden="true">↗</span></a></div>
+          <div className="training-experience-booking">
+            <a className="training-experience-reserve" href="#reserva">Reservar sesión · 35 € <span aria-hidden="true">↗</span></a>
+            <p className="training-experience-reserve-note">Sesión privada · 60 minutos · Adaptada a tu nivel y objetivos.</p>
+          </div>
+          <div className="training-experience-coach">
+            <figure className="training-experience-coach-photo"><img src={image.chenAzotea} alt="Chen, entrenador de Muay Thai, boxeo y K1" loading="lazy" decoding="async" /></figure>
+            <div className="training-experience-coach-copy">
+              <span className="eyebrow">TU ENTRENADOR</span>
+              <h3>Soy Chen</h3>
+              <p>Entreno Muay Thai, boxeo y K1. Compito en España y entreno a personas de todos los niveles, desde cero hasta quienes buscan mejorar su rendimiento.</p>
+            </div>
+            <ul className="training-experience-coach-points" aria-label="Enfoque del entrenador">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0V4ZM8 6H5v2a4 4 0 0 0 4 4m7-6h3v2a4 4 0 0 1-4 4m-3 0v4m-4 4h8m-7-4h6" /></svg><span>Experiencia real<br/>en competición</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m10 7h-3M5 12H2m10 10v-3" /></svg><span>Entrenamiento<br/>personalizado</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 17l5-6 4 3 6-8m-4 0h4v4" /></svg><span>Progreso<br/>medible</span></li>
+            </ul>
+          </div>
         </section>
       </div>
       </Chapter>
