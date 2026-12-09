@@ -207,7 +207,7 @@ function App() {
         <span className="brand-mark">S<span>/</span>ML</span>
         <span className="brand-caption">STRIKING MOTION LAB<br/>MADRID</span>
       </a>
-      <button className="topbar-booking" type="button" onClick={() => go('reserva')} aria-label="Reservar evaluación">RESERVAR <span aria-hidden="true">↗</span></button>
+      <button className="topbar-booking" type="button" onClick={() => go('reserva')} aria-label="Ir a reservas">RESERVAR <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 5l7 7-7 7" /></svg></button>
       <a className="topbar-method" href="/metodo">MÉTODO <span aria-hidden="true">↗</span></a>
       <button className="menu-toggle" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-controls="site-navigation" aria-label={menuOpen ? 'Cerrar navegación' : 'Abrir navegación'}><span/><span/></button>
       <nav id="site-navigation" className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Navegación principal">
@@ -227,7 +227,7 @@ function App() {
             <p className="hero-overline">{hero.kicker}</p>
             <h1>{spatialHeroTitle.map((line, i) => <React.Fragment key={line}>{line}{i < spatialHeroTitle.length - 1 && <br/>}</React.Fragment>)}</h1>
             <p className="hero-subtitle">Técnica de competición. A tu medida.</p>
-            <p className="hero-context">Entrenamiento personal y en grupos reducidos, combinando sesiones presenciales con SML y Academy para aprender, practicar y analizar tu evolución.</p>
+            <p className="hero-context">Entrenamiento personal de Muay Thai, boxeo y kickboxing. Aprende desde cero o perfecciona tu técnica con sesiones adaptadas a tu nivel.</p>
             <div className="hero-start-note">¿Empiezas desde cero? No necesitas experiencia previa. Entrenamos desde tu nivel y llevo el material.</div>
             <div className="hero-actions hero-actions--editorial">
               <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar evaluación · 30 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
@@ -243,7 +243,7 @@ function App() {
             </div>
             <p className="hero-console-label">PRECIOS POR MODALIDAD</p>
             <div className="hero-format-cards" aria-label="Precios de las modalidades de entrenamiento">
-              <div className="hero-format-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="5"/><path d="M6 28v-3a10 10 0 0 1 20 0v3H6Z"/></svg><strong>30 €</strong><span>1:1 · sesión</span></div>
+              <div className="hero-format-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="5"/><path d="M6 28v-3a10 10 0 0 1 20 0v3H6Z"/></svg><strong>35 €</strong><span>1:1 · sesión</span></div>
               <div className="hero-format-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="4"/><circle cx="23" cy="12" r="3.5"/><path d="M2.5 27v-2a8.5 8.5 0 0 1 17 0v2h-17ZM19 20a7 7 0 0 1 10.5 6v1H23"/></svg><strong>20 €</strong><span>Parejas · persona</span></div>
               <div className="hero-format-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="8" r="3.5"/><circle cx="5.5" cy="12" r="3"/><circle cx="26.5" cy="12" r="3"/><path d="M9 27v-2a7 7 0 0 1 14 0v2H9ZM1 27v-2a6 6 0 0 1 5-5.9M31 27v-2a6 6 0 0 0-5-5.9"/></svg><strong>15 €</strong><span>Grupo · persona</span></div>
             </div>

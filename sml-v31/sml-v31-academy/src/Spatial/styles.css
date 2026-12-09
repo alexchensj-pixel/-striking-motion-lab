@@ -1932,3 +1932,16 @@ article.format-service-card::before,article.format-service-card::after{display:n
   .plan-deck > .deck-card .plan-card-action, .spatial-chapter--pricing .plan-card-action { font-size: 13px !important; line-height: 1.35 !important; }
   .plan-deck > .deck-card .plan-card-footnote, .spatial-chapter--pricing .plan-card-footnote { font-size: 12px !important; line-height: 1.5 !important; }
 }
+
+
+/* HERO 01 — final mobile hierarchy and compact header refinement */
+@media (max-width: 760px) {
+  .topbar { min-height: 64px; padding-top: 9px; padding-bottom: 9px; }
+  .topbar-booking { min-height: 38px; }
+  .topbar-booking svg { width: 15px; height: 15px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .spatial-chapter--entry .hero-spatial-copy .hero-context { max-width: 38ch !important; margin-top: 10px; }
+  .spatial-chapter--entry .hero-spatial-console { margin-top: 18px !important; padding: 14px 13px !important; }
+  .spatial-chapter--entry .hero-spatial-console .hero-benefits { margin-bottom: 12px !important; padding-bottom: 11px !important; }
+  .spatial-chapter--entry .hero-console-label { margin-bottom: 9px !important; }
+  .spatial-chapter--entry .hero-spatial-console .hero-format-card { min-height: 76px !important; }
+}
