@@ -91,9 +91,9 @@ function Viewer({ move, seek, playing, speed, camKey, opts, onProgress }) {
   };
   const up = () => { drag.current = null; };
   return <div className="viewer" ref={wrapRef}>
-    <canvas ref={canvasRef} role="img" aria-label={`Esqueleto 3D ejecutando ${MOVES[move].label}`} onPointerDown={down} onPointerMove={moveEv} onPointerUp={up} onPointerCancel={up} style={{ touchAction: 'pan-y', cursor: 'grab' }} />
-    <div className="viewerlabel">ESQUELETO DE REFERENCIA · ARRASTRA PARA GIRAR</div>
-    <div className="viewerlegend"><i className="lg-l" />Izq. (adelante)<i className="lg-r" />Der. (atrás)</div>
+    <canvas ref={canvasRef} role="img" aria-label={`Maniquí 3D ejecutando ${MOVES[move].label}`} onPointerDown={down} onPointerMove={moveEv} onPointerUp={up} onPointerCancel={up} style={{ touchAction: 'pan-y', cursor: 'grab' }} />
+    <div className="viewerlabel">MANIQUÍ DE REFERENCIA · ARRASTRA PARA GIRAR</div>
+    <div className="viewerlegend"><i className="lg-g" />Trayectoria</div>
   </div>;
 }
 
