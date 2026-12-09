@@ -1945,3 +1945,17 @@ article.format-service-card::before,article.format-service-card::after{display:n
   .spatial-chapter--entry .hero-console-label { margin-bottom: 9px !important; }
   .spatial-chapter--entry .hero-spatial-console .hero-format-card { min-height: 76px !important; }
 }
+
+
+/* HERO 01 — reduce mobile top dead space and keep methodology after modality pricing */
+@media (max-width: 760px) {
+  .spatial-chapter--entry .hero.journey-section {
+    padding-top: calc(env(safe-area-inset-top) + 76px) !important;
+    padding-bottom: calc(42px + env(safe-area-inset-bottom)) !important;
+  }
+  .spatial-chapter--entry .hero-spatial-console { margin-top: 14px !important; }
+  .spatial-chapter--entry .hero-spatial-console .hero-method-discovery {
+    width: 100% !important; max-width: none !important; margin: 14px 0 0 !important;
+  }
+  .spatial-chapter--entry .hero-spatial-console .hero-method-link { min-height: 54px; }
+}
