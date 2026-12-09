@@ -5,7 +5,8 @@ const MADRID = "Europe/Madrid";
 const WEEKDAYS = ["L", "M", "X", "J", "V", "S", "D"];
 const monthLabel = (date) => new Intl.DateTimeFormat("es-ES", { month: "long", year: "numeric", timeZone: MADRID }).format(date);
 const dateKey = (date) => new Intl.DateTimeFormat("en-CA", { timeZone: MADRID, year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
-const localDate = (key) => new Date(`${key}T12:00:00+01:00`);
+// Midday UTC avoids Madrid daylight-saving offsets shifting the selected day.
+const localDate = (key) => new Date(`${key}T12:00:00Z`);
 const timeLabel = (iso) => new Intl.DateTimeFormat("es-ES", { timeZone: MADRID, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(iso));
 const startOfWeek = (date) => { const d = new Date(date); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); d.setHours(12, 0, 0, 0); return d; };
 const friendlyBookingError = (message) => /scope|permission|unauthori[sz]ed|forbidden/i.test(message || "")
@@ -30,6 +31,7 @@ export default function Calendly({ fallbackHref = "https://calendly.com/alexchen
   const [success, setSuccess] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
 
   const monthDays = useMemo(() => {
     const first = new Date(month.getFullYear(), month.getMonth(), 1, 12);
@@ -80,7 +82,7 @@ export default function Calendly({ fallbackHref = "https://calendly.com/alexchen
     try {
       const response = await fetch("/api/calendly/book", {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name, email, start_time: selectedSlot })
+        body: JSON.stringify({ name, email, start_time: selectedSlot, privacyAccepted, website: new FormData(event.currentTarget).get("website") || "" })
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(friendlyBookingError(payload.error || "No se pudo completar la reserva."));
@@ -127,14 +129,16 @@ export default function Calendly({ fallbackHref = "https://calendly.com/alexchen
             {daySlots.map(slot => <button key={slot.start_time} type="button" className={selectedSlot === slot.start_time ? "is-picked" : ""} onClick={() => { setSelectedSlot(slot.start_time); setSuccess(""); }}>{timeLabel(slot.start_time)}</button>)}
           </div>
           {selectedSlot && <form className="sml-booking__form" onSubmit={book}>
+            <div className="sml-booking__honeypot" aria-hidden="true"><label htmlFor="booking-website">No rellenes este campo</label><input id="booking-website" name="website" type="text" tabIndex={-1} autoComplete="off" /></div>
             <p className="sml-booking__chosen">{new Intl.DateTimeFormat("es-ES", { weekday: "short", day: "numeric", month: "short", timeZone: MADRID }).format(new Date(selectedSlot))} · {timeLabel(selectedSlot)} · 60 min</p>
             <label>Nombre<input autoComplete="name" required maxLength="120" value={name} onChange={e => setName(e.target.value)} placeholder="Tu nombre" /></label>
             <label>Correo electrónico<input type="email" autoComplete="email" required maxLength="254" value={email} onChange={e => setEmail(e.target.value)} placeholder="tu@email.com" /></label>
+            <label className="sml-booking__privacy"><input type="checkbox" required checked={privacyAccepted} onChange={e => setPrivacyAccepted(e.target.checked)} /><span>He leído y acepto la <a href="/privacidad" target="_blank" rel="noopener noreferrer">política de privacidad</a>.</span></label>
             <button className="sml-booking__submit" type="submit" disabled={booking}>{booking ? "Confirmando…" : "Confirmar reserva"}</button>
           </form>}
         </div>
       </div>
-      {error && <div className="sml-booking__error" role="status"><a className="sml-booking__submit" href={fallbackHref} target="_blank" rel="noopener noreferrer">Reservar directamente ↗</a></div>}
+      {error && <div className="sml-booking__error" role="alert"><p>{error}</p><a className="sml-booking__submit" href={fallbackHref} target="_blank" rel="noopener noreferrer">Reservar directamente ↗</a></div>}
       <p className="sml-booking__foot">Horario de Madrid · La reserva queda confirmada al finalizar el proceso.</p>
     </section>
   );
