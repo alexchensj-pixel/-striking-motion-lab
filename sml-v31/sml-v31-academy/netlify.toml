@@ -48,16 +48,50 @@
   to = "/.netlify/functions/calendly-book"
   status = 200
 
+# Rutas de la SPA que deben conservar el enrutado de React.
 [[redirects]]
-  from = "/*"
+  from = "/mi-sml"
   to = "/index.html"
   status = 200
+
+[[redirects]]
+  from = "/mi-sml/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacidad"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacidad/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/aviso-legal"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/aviso-legal/"
+  to = "/index.html"
+  status = 200
+
+# Los archivos y directorios estáticos existentes se sirven antes de esta regla.
+# Cualquier otra URL inexistente debe devolver un 404 HTTP real.
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
 
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# MI SML: zona privada del cliente. Fuera de buscadores y sin caché.
 [[headers]]
   for = "/mi-sml"
   [headers.values]
