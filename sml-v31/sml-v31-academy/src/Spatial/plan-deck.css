@@ -367,3 +367,34 @@
   .spatial-chapter--pricing .kit-upsell-offer { gap: 9px 12px !important; }
   .spatial-chapter--pricing .kit-upsell-offer > a { min-height: 38px; padding: 8px 11px !important; }
 }
+
+
+/* Purchase path: choose a starting point, compare plans immediately, keep kit secondary. */
+.spatial-chapter--pricing .start-choice-block { margin: 22px 0 26px; }
+.spatial-chapter--pricing .start-choice-heading h3 { margin: 5px 0 14px; color: #f7f7f5; font-size: clamp(25px,4vw,34px); letter-spacing: -.035em; }
+.spatial-chapter--pricing .start-choice-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.spatial-chapter--pricing .start-choice-card { display:flex; flex-direction:column; align-items:flex-start; gap:9px; min-width:0; padding:18px; border:1px solid rgba(255,255,255,.17); border-radius:13px; background:rgba(12,14,18,.66); color:#f4f4f2; text-decoration:none; transition:border-color .2s ease,background .2s ease,transform .2s ease; }
+.spatial-chapter--pricing .start-choice-card:hover,.spatial-chapter--pricing .start-choice-card:focus-visible { border-color:rgba(239,112,62,.72); background:rgba(239,112,62,.055); transform:translateY(-2px); }
+.spatial-chapter--pricing .start-choice-card-featured { border-color:rgba(239,112,62,.55); background:linear-gradient(145deg,rgba(239,112,62,.08),rgba(12,14,18,.72)); }
+.spatial-chapter--pricing .start-choice-kicker { color:#ef7546; font-size:10px; font-weight:800; letter-spacing:.13em; }
+.spatial-chapter--pricing .start-choice-card > strong { font-size:20px; line-height:1.15; }
+.spatial-chapter--pricing .start-choice-card > span:not(.start-choice-kicker) { min-height:58px; color:rgba(230,232,236,.76); font-size:13px; line-height:1.45; }
+.spatial-chapter--pricing .start-choice-card > b { margin-top:3px; color:#f07843; font-size:26px; letter-spacing:-.04em; }
+.spatial-chapter--pricing .start-choice-card > b small { color:rgba(230,232,236,.68); font-size:12px; font-weight:500; letter-spacing:0; }
+.spatial-chapter--pricing .start-choice-card > em { display:flex; align-items:center; gap:8px; margin-top:2px; color:#f3f1ef; font-size:12px; font-style:normal; font-weight:750; }
+.spatial-chapter--pricing .monthly-plans-deck,#session-suelta { scroll-margin-top:100px; }
+.spatial-chapter--pricing .plan-comparison-placement { margin:20px 0 24px; padding:16px 0 18px; border-top:1px solid rgba(255,255,255,.13); border-bottom:1px solid rgba(255,255,255,.13); }
+.spatial-chapter--pricing .plan-comparison-control { margin:0 !important; }
+.spatial-chapter--pricing .plan-comparison-toggle { width:100%; min-height:52px; justify-content:space-between; text-align:left; }
+@media(max-width:760px) {
+ .spatial-chapter--pricing .start-choice-block { margin:16px 0 20px; }
+ .spatial-chapter--pricing .start-choice-grid { gap:9px; }
+ .spatial-chapter--pricing .start-choice-card { gap:8px; padding:13px 12px; border-radius:11px; }
+ .spatial-chapter--pricing .start-choice-card > strong { font-size:16px; }
+ .spatial-chapter--pricing .start-choice-card > span:not(.start-choice-kicker) { min-height:82px; font-size:11px; line-height:1.4; }
+ .spatial-chapter--pricing .start-choice-card > b { font-size:22px; }
+ .spatial-chapter--pricing .start-choice-card > b small { font-size:10px; }
+ .spatial-chapter--pricing .start-choice-kicker { font-size:9px; }
+ .spatial-chapter--pricing .plan-comparison-placement { margin:14px 0 18px; padding:12px 0 14px; }
+}
+@media(max-width:360px) { .spatial-chapter--pricing .start-choice-grid { grid-template-columns:1fr; } .spatial-chapter--pricing .start-choice-card > span:not(.start-choice-kicker) { min-height:0; } }

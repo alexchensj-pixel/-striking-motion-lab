@@ -273,11 +273,30 @@ function App() {
         <div id="service-pricing-panel" className="pricing-tab-panel" role="tabpanel" aria-labelledby={`tab-${activeService}`}>
           {activeService === 'individual' && <>
             <div className="format-detail-media"><img src={fotosSesion.individual[0].src} alt="Sesión individual de entrenamiento en Striking Motion Lab" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>
-            <div className="plan-cards-heading">
+            <div className="start-choice-block">
+              <div className="start-choice-heading"><p className="eyebrow">ENCUENTRA TU PUNTO DE PARTIDA</p><h3>¿Cómo quieres empezar?</h3></div>
+              <div className="start-choice-grid">
+                <a className="start-choice-card" href="#session-suelta">
+                  <span className="start-choice-kicker">SIN COMPROMISO</span>
+                  <strong>Sesión individual</strong>
+                  <span>Prueba el entrenamiento, conoce mi metodología y descubre tu punto de partida.</span>
+                  <b>35 € <small>/ sesión</small></b>
+                  <em>Ver sesión <span aria-hidden="true">↘</span></em>
+                </a>
+                <a className="start-choice-card start-choice-card-featured" href="#planes-mensuales">
+                  <span className="start-choice-kicker">PARA PROGRESAR</span>
+                  <strong>Planes mensuales</strong>
+                  <span>Entrena de forma regular, construye una base técnica y evoluciona con seguimiento.</span>
+                  <b>Desde 110 € <small>/ mes</small></b>
+                  <em>Ver planes <span aria-hidden="true">↘</span></em>
+                </a>
+              </div>
+            </div>
+            <div id="planes-mensuales" className="plan-cards-heading">
               <div><p className="eyebrow">PLANES MENSUALES · 1:1</p><h3 className="subsection-title">Elige tu plan de entrenamiento.</h3></div>
               <p>Sesión suelta: 35 €. Planes mensuales desde 110 €/mes. Cada plan añade frecuencia y trabajo específico.</p>
             </div>
-            <PlanDeck className="training-grid monthly-grid plan-grid">
+            <div className="monthly-plans-deck"><PlanDeck className="training-grid monthly-grid plan-grid">
               {monthlyPlans.map((plan) => {
                 const card = monthlyPlanCopy[plan.id];
                 const monthlySessions = plan.sesionesSemana * 4;
@@ -307,8 +326,19 @@ function App() {
                   <p className="plan-card-footnote">Sin permanencia · cambios con 24 h y recuperación en el mismo mes según disponibilidad.</p>
                 </article>;
               })}
-            </PlanDeck>
-            <div className="single-session-card">
+            </PlanDeck></div>
+            <div className="plan-comparison-placement"><div className="plan-comparison-control">
+              <button type="button" className="plan-comparison-toggle" aria-expanded={showPlanComparison} aria-controls="plan-comparison" onClick={() => setShowPlanComparison((value) => !value)}>{showPlanComparison ? 'Ocultar comparación' : 'Comparar qué incluye cada plan'} <span>{showPlanComparison ? '−' : '+'}</span></button>
+            </div>
+            {showPlanComparison && <div id="plan-comparison" className="plan-comparison-panel">
+              <div className="plan-comparison-scroll">
+                <table className="plan-comparison-table">
+                  <thead><tr><th scope="col">Atributo</th><th scope="col">Arsenal</th><th scope="col">Striker</th><th scope="col">Fight IQ</th></tr></thead>
+                  <tbody>{planComparisonRows.map((row) => <tr key={row.label}><th scope="row">{row.label}</th><td>{row.arsenal}</td><td>{row.striker}</td><td>{row.fightIq}</td></tr>)}</tbody>
+                </table>
+              </div>
+            </div>}</div>
+            <div id="session-suelta" className="single-session-card">
               <div className="session-card-heading">
                 <small>SESIÓN INDIVIDUAL · 60 MIN</small>
                 <h3>Sesión suelta 1:1</h3>
@@ -326,17 +356,7 @@ function App() {
               <div className="session-credit-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V4h9l8.6 8.6a.6.6 0 0 1 0 .8Z"/><circle cx="8" cy="9" r="1.2"/></svg><p>Si después contratas un plan mensual, <strong>descontaré estos 35 €</strong> del primer mes.</p></div>
               <p className="format-risk-note">60 min · Sin plan mensual ni permanencia · cambios con 24 h de antelación.</p>
             </div>
-            <div className="plan-comparison-control">
-              <button type="button" className="plan-comparison-toggle" aria-expanded={showPlanComparison} aria-controls="plan-comparison" onClick={() => setShowPlanComparison((value) => !value)}>{showPlanComparison ? 'Ocultar comparación' : 'Comparar qué incluye cada plan'} <span>{showPlanComparison ? '−' : '+'}</span></button>
-            </div>
-            {showPlanComparison && <div id="plan-comparison" className="plan-comparison-panel">
-              <div className="plan-comparison-scroll">
-                <table className="plan-comparison-table">
-                  <thead><tr><th scope="col">Atributo</th><th scope="col">Arsenal</th><th scope="col">Striker</th><th scope="col">Fight IQ</th></tr></thead>
-                  <tbody>{planComparisonRows.map((row) => <tr key={row.label}><th scope="row">{row.label}</th><td>{row.arsenal}</td><td>{row.striker}</td><td>{row.fightIq}</td></tr>)}</tbody>
-                </table>
-              </div>
-            </div>}
+            
           </>}
           {activeService === 'parejas' && <>
             <article className="format-detail-card">
