@@ -353,9 +353,9 @@ function App() {
         </div>
         <aside className="what-to-bring kit-upsell" aria-label="Equipamiento personal opcional">
           <div className="kit-upsell-heading">
-            <p className="eyebrow">COMPLEMENTO OPCIONAL · PAGO ÚNICO</p>
+            <p className="eyebrow">EXTRA OPCIONAL · NO NECESARIO PARA EMPEZAR</p>
             <h3>Tu propio equipo. Tu elección.</h3>
-            <p>Elige el color de tus guantes y completa tu kit personal. No necesitas comprarlo para empezar: yo llevo el material a las sesiones.</p>
+            <p>Si quieres tener tu propio material, puedes añadir este kit. Para empezar no necesitas comprar nada: yo llevo el equipo a las sesiones.</p>
           </div>
           <div className="kit-product-layout">
             <div className="kit-product-gallery">
@@ -377,7 +377,7 @@ function App() {
           </div>
           <div className="kit-upsell-offer">
             <div><strong className="kit-upsell-price">{money(kitInicio.precio)}</strong><span>Pago único · kit completo</span></div>
-            <a href={waLink(`Hola, quiero consultar el kit personal de entrenamiento de 55 €. Elijo los guantes de color ${kitGloveColor === 'black' ? 'negro' : 'azul'}.`)} target="_blank" rel="noopener noreferrer">Consultar kit {kitGloveColor === 'black' ? 'negro' : 'azul'} <span aria-hidden="true">↗</span></a>
+            <a href={waLink(`Hola, quiero consultar el kit personal de entrenamiento de 65 €. Elijo los guantes de color ${kitGloveColor === 'black' ? 'negro' : 'azul'}.`)} target="_blank" rel="noopener noreferrer">Ver disponibilidad del kit {kitGloveColor === 'black' ? 'negro' : 'azul'} <span aria-hidden="true">↗</span></a>
             <small>Se entrega y se abona en persona, en efectivo.</small>
           </div>
         </aside>
