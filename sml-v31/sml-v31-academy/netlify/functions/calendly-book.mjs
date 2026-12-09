@@ -8,6 +8,9 @@ export default async (request) => {
 
   let body;
   try { body = await request.json(); } catch { return Response.json({ error: "Solicitud no válida." }, { status: 400 }); }
+  // Honeypot: ignore automated submissions without creating a real booking.
+  if (String(body?.website || "").trim()) return Response.json({ ok: true }, { status: 202 });
+  if (body?.privacyAccepted !== true) return Response.json({ error: "Debes aceptar la política de privacidad para continuar." }, { status: 400 });
   const name = String(body?.name || "").trim();
   const email = String(body?.email || "").trim().toLowerCase();
   const start = new Date(body?.start_time || "");
