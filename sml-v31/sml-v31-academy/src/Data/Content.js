@@ -23,7 +23,7 @@ export const waLink = (msg) => `https://wa.me/${site.whatsapp}${msg ? `?text=${e
 
 // Frases ya aprobadas que estaban repetidas en Chen y en la FAQ. Se definen una sola vez para poder usarlas
 // en el momento en que el cliente necesita entenderlas (Scene 03, Scene 04, FAQ) sin reescribirlas.
-export const evaluacionInicialTexto = 'Empiezas con la Evaluación inicial: sesión presencial y privada (30€). Sirve para analizar tu punto de partida y construir tu plan a medida. Si después contratas un plan mensual, los 30 € se descuentan del primer mes.';
+export const evaluacionInicialTexto = 'Empiezas con la Evaluación inicial: sesión presencial y privada (35€). Sirve para analizar tu punto de partida y construir tu plan a medida. Si después contratas un plan mensual, los 35 € se descuentan del primer mes.';
 export const materialTexto = 'El material necesario para las sesiones lo aporta Striking Motion Lab: no necesitas comprar nada para empezar.';
 
 // --- 01 Entrada ---
@@ -273,11 +273,11 @@ export const metodoCierre = ['Mucho más que entrenar.', 'Aprende, comprende tu 
 export const evaluacionInicial = {
   kicker: 'Primera sesión',
   kickerMetodo: 'Tu primer paso', // rótulo en Método (V27 MAPA · paso 5); Chen sigue usando `kicker`
-  // La evaluación inicial cuesta 30 €; la sesión privada ordinaria cuesta 35 €.
+  // La evaluación inicial cuesta 35 €; la sesión privada ordinaria cuesta 35 €.
   titulo: 'Evaluación inicial · sesión privada',
-  precio: '30 €',
+  precio: '35 €',
   texto: 'Una primera sesión privada para conocerte, observar cómo te mueves y entender qué necesitas.',
-  nota: 'Si continúas con un plan mensual, los 30 € se descuentan del primer pago mensual.',
+  nota: 'Si continúas con un plan mensual, los 35 € se descuentan del primer pago mensual.',
   cta: 'Reservar evaluación',
   ctaMas: 'Quiero saber más',
   // Contexto que se despliega con «Quiero saber más»: los mismos pasos del método aplicados a la primera sesión.
@@ -347,7 +347,7 @@ export const reserva = {
   // Única aclaración que reduce fricción (FAQ «¿Cómo funciona la reserva?»): el resto del proceso ya se explica en 03/04.
   despuesTitulo: 'Qué pasa después de reservar',
   despues: [
-    'La sesión privada ordinaria cuesta 35 €. La evaluación inicial cuesta 30 € y se descuenta del primer pago si contratas un plan mensual. El pago se gestiona aparte, no online.',
+    'La sesión privada ordinaria cuesta 35 €. La evaluación inicial cuesta 35 € y se descuenta del primer pago si contratas un plan mensual. El pago se gestiona aparte, no online.',
   ],
 };
 

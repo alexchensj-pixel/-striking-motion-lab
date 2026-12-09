@@ -56,10 +56,10 @@ export const frecuencia = (n) => `${n} ${n === 1 ? 'sesión' : 'sesiones'}/seman
 export const precioDe = (id) => existingPlans.find((p) => p.id === id).precio;
 
 // PERFIL B — «no sé qué me conviene»: puede empezar sin configurar nada. Misma idea que la FAQ «¿Cómo sé qué plan elegir?».
-// La Evaluación inicial (Sesión privada, 30 €) es la puerta de entrada; el plan se orienta DESPUÉS de la primera sesión.
+// La Evaluación inicial (Sesión privada, 35 €) es la puerta de entrada; el plan se orienta DESPUÉS de la primera sesión.
 export const empezar = {
   titulo: 'No necesitas saber qué plan elegir antes de empezar.',
-  texto: 'Empieza con la Evaluación inicial, una sesión privada de 30 €: te conozco, te observo y entrenamos. Después de tu primera sesión te oriento sobre el plan que mejor encaja contigo.',
+  texto: 'Empieza con la Evaluación inicial, una sesión privada de 35 €: te conozco, te observo y entrenamos. Después de tu primera sesión te oriento sobre el plan que mejor encaja contigo.',
   cta: 'NO SÉ QUÉ ELEGIR · EMPEZAR CON LA EVALUACIÓN',
   ctaCorta: 'NO SÉ QUÉ ELEGIR',
   compacta: '¿Todavía no sabes cuál te conviene?',
@@ -121,7 +121,7 @@ export const planesMensuales = {
   titulo: 'PLANES MENSUALES',
   desde: PLANES_DESDE,
   desdeNota: 'En grupo reducido, con frecuencia mensual. Los planes 1:1 van debajo.',
-  nota: 'Los 30 € de la evaluación inicial se descuentan del primer pago mensual.',
+  nota: 'Los 35 € de la evaluación inicial se descuentan del primer pago mensual.',
   items: planes.map((p) => ({
     id: p.id, nombre: p.nombre.toUpperCase(), precio: p.precio, unidad: '/mes', sesionesSemana: p.sesionesSemana,
     frecuencia: frecuencia(p.sesionesSemana), lema: p.lema,

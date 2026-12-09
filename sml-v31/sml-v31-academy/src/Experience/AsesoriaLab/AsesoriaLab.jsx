@@ -19,7 +19,7 @@ import { FaqContextual } from '../Faq/Faq.jsx';
 //  MÓVIL (≤700px, Chapter `flow`): mismo modelo de estaciones que escritorio. Las cinco estaciones son siempre visibles como puntos del
 //   protocolo (número + nombre); SOLO la activa monta su cuerpo (texto corto, elementos, destacada). La activa la fija `substage`
 //   (mismo onProgress que escritorio y que la máquina 3D). La Evaluación inicial (V27 MAPA · paso 5) es un bloque propio, no un paso: cabecera siempre visible
-//   (TU PRIMER PASO · EVALUACIÓN INICIAL · 30 €) y cuerpo plegable; mientras está abierto el CTA fijo se retira (data-al-eval en <html>).
+//   (TU PRIMER PASO · EVALUACIÓN INICIAL · 35 €) y cuerpo plegable; mientras está abierto el CTA fijo se retira (data-al-eval en <html>).
 //   El stage queda fijo sobre la máquina 3D (sin panel opaco de documento); el recorrido vertical es el runway de scroll de las estaciones.
 //
 // Estado: SOLO `substage` (paso en curso, ya existente) y estado local (`mas` en la evaluación, modo flow). No toca selectedTrainingMode,
@@ -56,7 +56,7 @@ const onProgress = (p) => {
 };
 
 // EVALUACIÓN INICIAL (V27 MAPA · paso 5): producto, no nota al pie. Vive en el capítulo como bloque propio (ya no dentro de «Te observo»), visible
-// sea cual sea la estación activa: TU PRIMER PASO · EVALUACIÓN INICIAL · 30 € · texto · RESERVAR EVALUACIÓN · nota del descuento.
+// sea cual sea la estación activa: TU PRIMER PASO · EVALUACIÓN INICIAL · 35 € · texto · RESERVAR EVALUACIÓN · nota del descuento.
 // CTA principal → irAReservar() (calendario); CTA secundario → contexto aquí mismo (estado local), sin página nueva.
 // Móvil: la cabecera (kicker + título + precio) es siempre visible y es también el interruptor; el cuerpo se abre solo si la persona lo decide.
 function EvaluacionInicial({ flow = false }) {
