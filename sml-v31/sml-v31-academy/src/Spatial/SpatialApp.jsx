@@ -238,9 +238,9 @@ function App() {
             <p className="hero-context">Sesiones individuales y grupos reducidos de Muay Thai, boxeo y kickboxing, con una progresión técnica adaptada a tus objetivos.</p>
             <div className="hero-start-note">¿Empiezas desde cero? No necesitas experiencia previa. Entrenamos desde tu nivel y llevo el material.</div>
             <div className="hero-actions hero-actions--editorial">
-              <a className="primary-cta" href="#reserva"><span>Reservar evaluación · 30 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              <a className="primary-cta" href="#reserva"><span>Reservar evaluación · 35 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
-            <p className="hero-cta-note">Evaluación inicial · 60 minutos · 30 €. Si contratas un plan mensual, descontamos los 30 € del primer pago.</p>
+            <p className="hero-cta-note">Evaluación inicial · 60 minutos · 35 €. Si contratas un plan mensual, descontamos los 35 € del primer pago.</p>
           </div>
           <aside className="hero-spatial-console" aria-label="Elige cómo quieres entrenar">
             <div className="hero-benefits" aria-label="Qué incluye el entrenamiento">
@@ -361,7 +361,7 @@ function App() {
                 <div className="session-price-wrap"><strong>{money(individualFormat.precio)}</strong><span>/ sesión</span></div>
                 <a className="session-booking-cta" href={waLink('Hola, quiero reservar una sesión individual 1:1 de 60 minutos por 35 €. ¿Qué disponibilidad tienes?')} target="_blank" rel="noopener noreferrer">Reservar sesión · 35 € <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
               </div>
-              <div className="session-credit-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V4h9l8.6 8.6a.6.6 0 0 1 0 .8Z"/><circle cx="8" cy="9" r="1.2"/></svg><p>La evaluación inicial cuesta 30 € y, si contratas un plan mensual, <strong>se descuenta del primer pago</strong>.</p></div>
+              <div className="session-credit-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V4h9l8.6 8.6a.6.6 0 0 1 0 .8Z"/><circle cx="8" cy="9" r="1.2"/></svg><p>La evaluación inicial cuesta 35 € y, si contratas un plan mensual, <strong>se descuenta del primer pago</strong>.</p></div>
               <p className="format-risk-note">60 min · Sin plan mensual ni permanencia · cambios con 24 h de antelación.</p>
             </div>
             

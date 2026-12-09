@@ -33,7 +33,7 @@ const faqs = [
   ['¿Necesito experiencia previa?', 'No. Puedes empezar desde cero. Adaptamos la técnica, la intensidad y el ritmo a tu punto de partida.'],
   ['¿Qué material necesito?', 'El material necesario para las sesiones lo aporto yo. No necesitas comprar nada para empezar.'],
   ['¿Puedo entrenar solo o en grupo?', 'Sí. Puedes elegir entrenamiento individual, en pareja o grupos reducidos, según disponibilidad.'],
-  ['¿Cómo funciona la evaluación inicial?', 'Es una sesión privada presencial de 60 minutos. Cuesta 30 € y, si después contratas un plan mensual, se descuentan del primer pago.'],
+  ['¿Cómo funciona la evaluación inicial?', 'Es una sesión privada presencial de 60 minutos. Cuesta 35 € y, si después contratas un plan mensual, se descuentan del primer pago.'],
   ['¿Hay permanencia?', 'No hay permanencia. La frecuencia y el plan se adaptan a tus objetivos y disponibilidad.'],
   ['¿Dónde entrenamos?', 'Entrenamiento en distintas zonas de Madrid, en espacios exteriores y ubicaciones acordadas. Los grupos tienen horarios y puntos de encuentro definidos.'],
 ];
@@ -49,7 +49,7 @@ export default function SalesLanding() {
         <a className="sml-v3__logo" href="#inicio" aria-label="Striking Motion Lab, inicio"><b>S<span>M</span>L</b><small>STRIKING MOTION LAB<br/>MADRID</small></a>
         <nav aria-label="Navegación principal">
           <a href="#metodo">Método</a><a href="#entrenamiento">Entrenamiento</a><a href="#planes">Planes</a><a href="#grupos">Grupos</a>
-          <a className="sml-v3__nav-cta" href="#reserva">Reservar · 30 €</a>
+          <a className="sml-v3__nav-cta" href="#reserva">Reservar · 35 €</a>
         </nav>
         <a className="sml-v3__menu" href="#contacto" aria-label="Ir a contacto"><span></span><span></span><span></span></a>
       </header>
@@ -63,7 +63,7 @@ export default function SalesLanding() {
           <p className="sml-v3__hero-sub">Entrenamiento personal y en grupos reducidos para mejorar tu técnica, forma física y confianza.</p>
           <p className="sml-v3__hero-note">Empieza desde cero o sube tu nivel.</p>
           <div className="sml-v3__hero-points"><span><b>↗</b>Técnica real</span><span><b>▥</b>Forma física</span><span><b>◎</b>Confianza y control</span></div>
-          <div className="sml-v3__actions"><a className="sml-v3__button" href="#reserva">Reservar evaluación · 30 € <span>↗</span></a><a className="sml-v3__text-link" href="#metodo">Conocer el método ↓</a></div>
+          <div className="sml-v3__actions"><a className="sml-v3__button" href="#reserva">Reservar evaluación · 35 € <span>↗</span></a><a className="sml-v3__text-link" href="#metodo">Conocer el método ↓</a></div>
         </div>
         <div className="sml-v3__chapter">01 <span>—</span> 08</div>
         <div className="sml-v3__vertical">STRIKING MOTION LAB · MADRID</div>
@@ -131,17 +131,17 @@ export default function SalesLanding() {
       <section className="sml-v3__faq sml-v3__section" id="contacto">
         <div className="sml-v3__faq-side"><SectionLabel n="08">FAQ Y CONTACTO</SectionLabel><h2>Preguntas<br/><em>frecuentes.</em></h2><p>Resolvemos las dudas más habituales antes de empezar.</p><img src="/IMG_3495.webp" alt="Guantes de entrenamiento" loading="lazy"/></div>
         <div className="sml-v3__faq-content"><div className="sml-v3__accordions">{faqs.map(([q,a],i)=><details key={q} open={i===0}><summary>{q}<span>＋</span></summary><p>{a}</p></details>)}</div>
-          <div className="sml-v3__ready"><h3>¿Listo para empezar?</h3><p>Reserva tu evaluación, resuelve tus dudas o cuéntame tus objetivos. Te responderé personalmente.</p><a className="sml-v3__button" href="#reserva">Reservar evaluación · 30 € ↗</a></div>
+          <div className="sml-v3__ready"><h3>¿Listo para empezar?</h3><p>Reserva tu evaluación, resuelve tus dudas o cuéntame tus objetivos. Te responderé personalmente.</p><a className="sml-v3__button" href="#reserva">Reservar evaluación · 35 € ↗</a></div>
           <div className="sml-v3__contact-links"><a href={waLink('Hola, quiero información sobre los entrenamientos.')}><b>◉</b>WhatsApp<small>Respuesta rápida</small></a><a href={site.instagram.url}><b>◎</b>Instagram<small>Contacto directo</small></a><a href={site.maps}><b>⌖</b>Madrid<small>Entrenamiento en tu zona</small></a></div>
         </div>
       </section>
 
       <section className="sml-v3__booking sml-v3__section" id="reserva">
-        <div className="sml-v3__booking-heading"><SectionLabel n="09">PRIMER PASO</SectionLabel><h2>Empieza con una<br/><em>evaluación inicial.</em></h2><p>Sesión privada · 60 minutos · 30 €</p><small>Si después contratas un plan mensual, los 30 € se descuentan del primer pago.</small></div>
+        <div className="sml-v3__booking-heading"><SectionLabel n="09">PRIMER PASO</SectionLabel><h2>Empieza con una<br/><em>evaluación inicial.</em></h2><p>Sesión privada · 60 minutos · 35 €</p><small>Si después contratas un plan mensual, los 35 € se descuentan del primer pago.</small></div>
         <Calendly/>
       </section>
       <footer className="sml-v3__footer"><a className="sml-v3__logo" href="#inicio"><b>S<span>M</span>L</b><small>STRIKING MOTION LAB<br/>MADRID</small></a><p>Muay Thai · Boxeo · Kickboxing · K1</p><div><a href={waLink('Hola, quiero información sobre los entrenamientos.')}>WhatsApp</a><a href={site.instagram.url}>Instagram</a><a href={site.maps}>Ubicación</a></div><small>© {new Date().getFullYear()} Striking Motion Lab</small></footer>
-      <a className="sml-v3__sticky" href="#reserva">Reservar evaluación · 30 € <span>↗</span></a>
+      <a className="sml-v3__sticky" href="#reserva">Reservar evaluación · 35 € <span>↗</span></a>
     </main>
   );
 }
