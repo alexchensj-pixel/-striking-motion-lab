@@ -1959,3 +1959,89 @@ article.format-service-card::before,article.format-service-card::after{display:n
   }
   .spatial-chapter--entry .hero-spatial-console .hero-method-link { min-height: 54px; }
 }
+
+
+/* MOBILE EXPERIENCE PASS — tighten the commercial journey and protect text contrast. */
+@media (max-width: 760px) {
+  /* The pricing chapter currently starts with excessive top padding after the hero. */
+  .spatial-chapter--pricing .content-section {
+    padding-top: 52px !important;
+    padding-bottom: 28px !important;
+  }
+
+  /* Keep the founder story and reviews readable over the spatial background. */
+  .spatial-chapter--founder .proof-card {
+    position: relative;
+    isolation: isolate;
+    padding: 18px !important;
+    border-color: rgba(224, 232, 241, .2) !important;
+    background: linear-gradient(145deg, rgba(10, 13, 18, .97), rgba(13, 16, 21, .94)) !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .28) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .spatial-chapter--founder .proof-card p,
+  .spatial-chapter--founder .proof-card blockquote {
+    color: #e2e6eb !important;
+    font-size: 14px !important;
+    line-height: 1.58 !important;
+    text-shadow: none !important;
+  }
+  .spatial-chapter--founder .proof-card blockquote {
+    margin: 14px 0 !important;
+    padding: 12px 14px !important;
+    border-left: 2px solid #e05a2b !important;
+    background: rgba(255, 255, 255, .045) !important;
+  }
+  .spatial-chapter--founder .proof-card cite {
+    display: block;
+    margin-top: 8px;
+    color: #ff9a70 !important;
+    font-style: normal;
+  }
+
+  /* Make the optional kit visibly secondary and reduce its vertical footprint. */
+  .spatial-chapter--pricing .kit-upsell {
+    margin-top: 24px !important;
+    padding: 18px !important;
+  }
+  .spatial-chapter--pricing .kit-upsell-heading > p:last-child {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+  .spatial-chapter--pricing .kit-product-layout {
+    gap: 16px !important;
+    margin-top: 16px !important;
+  }
+  .spatial-chapter--pricing .kit-product-main-image {
+    max-height: 260px !important;
+    overflow: hidden !important;
+  }
+  .spatial-chapter--pricing .kit-product-main-image img {
+    width: 100% !important;
+    max-height: 260px !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+  .spatial-chapter--pricing .kit-included {
+    padding: 14px !important;
+    gap: 10px !important;
+  }
+  .spatial-chapter--pricing .kit-included-item img {
+    aspect-ratio: 1.35 / 1 !important;
+    object-fit: cover !important;
+  }
+  .spatial-chapter--pricing .kit-upsell-offer {
+    margin-top: 16px !important;
+    padding-top: 16px !important;
+  }
+
+  /* Tighten the hand-off from the plan deck to the single-session offer. */
+  .spatial-chapter--pricing .plan-deck-wrap {
+    margin-bottom: 12px !important;
+  }
+  .spatial-chapter--pricing .single-session-card {
+    margin-top: 18px !important;
+    padding: 18px !important;
+  }
+}
