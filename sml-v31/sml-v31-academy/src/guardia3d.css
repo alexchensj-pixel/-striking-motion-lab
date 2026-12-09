@@ -49,3 +49,4 @@
 .lab3d.is-embed .phase-cue{font-size:11px;margin-top:6px;line-height:1.45}
 .lab3d.is-embed .labcontrols{padding:6px 0 0}
 @media(max-width:600px){.lab3d.is-embed .viewer{height:250px;min-height:250px;max-height:250px}.viewerlegend{font-size:9px}}
+.viewerlegend .lg-g{background:#38ff63;box-shadow:0 0 8px #38ff63;margin-left:0}

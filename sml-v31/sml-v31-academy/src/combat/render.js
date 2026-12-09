@@ -11,10 +11,11 @@ export const CAMERAS = {
 };
 
 const COLORS = {
-  torso: '#7e8792', head: '#b9c0c8', face: '#e6e9ee',
-  L: '#7fb1ee', R: '#f09aa8', gloveL: '#2f6fe0', gloveR: '#d71935',
-  accent: '#ff4d5e', ink: '#08090c', grid: 'rgba(120,135,155,.16)', label: '#e9edf2',
+  accent: '#38ff63', ink: '#050506', label: '#e9edf2',
+  skin: { hi: '#eef1f5', mid: '#a9b0ba', lo: '#4b525c' },
+  red: { hi: '#ff6a62', mid: '#d3141c', lo: '#5a0509' },
 };
+const LIGHT = [-0.52, -0.85];
 
 export function makeProjector(cam, w, h) {
   const target = [0, 0.95, 0.15];
@@ -35,13 +36,20 @@ export function makeProjector(cam, w, h) {
   return { project, eye, f };
 }
 
-function capsule(list, pr, a, b, ra, rb, color) {
+function tubeFill(ctx, cx, cy, nx, ny, r, tone) {
+  const sgn = nx * LIGHT[0] + ny * LIGHT[1] >= 0 ? 1 : -1;
+  const g = ctx.createLinearGradient(cx + nx * sgn * r, cy + ny * sgn * r, cx - nx * sgn * r, cy - ny * sgn * r);
+  g.addColorStop(0, tone.mid); g.addColorStop(0.3, tone.hi); g.addColorStop(0.62, tone.mid); g.addColorStop(1, tone.lo);
+  return g;
+}
+
+function capsule(list, pr, a, b, ra, rb, tone, bias = 0) {
   const A = pr(a), B = pr(b);
-  list.push({ d: (A.d + B.d) / 2, draw(ctx) {
+  list.push({ d: (A.d + B.d) / 2 - bias, draw(ctx) {
     const ar = ra * A.s, br = rb * B.s;
     const dx = B.x - A.x, dy = B.y - A.y, l = Math.hypot(dx, dy) || 1;
     const nx = -dy / l, ny = dx / l;
-    ctx.fillStyle = color; ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = 1;
+    ctx.fillStyle = tubeFill(ctx, (A.x + B.x) / 2, (A.y + B.y) / 2, nx, ny, (ar + br) / 2, tone);
     ctx.beginPath();
     ctx.moveTo(A.x + nx * ar, A.y + ny * ar); ctx.lineTo(B.x + nx * br, B.y + ny * br);
     ctx.lineTo(B.x - nx * br, B.y - ny * br); ctx.lineTo(A.x - nx * ar, A.y - ny * ar); ctx.closePath();
@@ -50,12 +58,17 @@ function capsule(list, pr, a, b, ra, rb, color) {
   } });
 }
 
-function ball(list, pr, p, r, color, stroke) {
+function ball(list, pr, p, r, tone, gloss = 0.5) {
   const P = pr(p);
   list.push({ d: P.d, draw(ctx) {
-    ctx.beginPath(); ctx.arc(P.x, P.y, r * P.s, 0, Math.PI * 2);
-    ctx.fillStyle = color; ctx.fill();
-    ctx.strokeStyle = stroke || 'rgba(0,0,0,.5)'; ctx.lineWidth = 1; ctx.stroke();
+    const R = r * P.s;
+    const g = ctx.createRadialGradient(P.x + LIGHT[0] * R * 0.45, P.y + LIGHT[1] * R * 0.45, R * 0.05, P.x, P.y, R * 1.02);
+    g.addColorStop(0, tone.hi); g.addColorStop(0.5, tone.mid); g.addColorStop(1, tone.lo);
+    ctx.beginPath(); ctx.arc(P.x, P.y, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+    if (gloss > 0) {
+      ctx.beginPath(); ctx.ellipse(P.x + LIGHT[0] * R * 0.38, P.y + LIGHT[1] * R * 0.4, R * 0.2, R * 0.12, -0.6, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${gloss})`; ctx.fill();
+    }
   } });
 }
 
@@ -64,29 +77,48 @@ function polygon(list, pr, pts, fill, stroke, alpha = 1) {
   list.push({ d: P.reduce((s, q) => s + q.d, 0) / P.length, draw(ctx) {
     ctx.globalAlpha = alpha;
     ctx.beginPath(); P.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y))); ctx.closePath();
-    ctx.fillStyle = fill; ctx.fill();
+    ctx.fillStyle = typeof fill === 'function' ? fill(ctx, P) : fill; ctx.fill();
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.2; ctx.stroke(); }
     ctx.globalAlpha = 1;
   } });
 }
 
+const lerp3 = (a, b, k) => add(a, mul(sub(b, a), k));
+
 function drawBody(list, pr, pose) {
-  const { shoulder: S, hip: H, arms, legs, head, neck, face } = pose;
-  polygon(list, pr, [S.L, S.R, H.R, H.L], COLORS.torso, 'rgba(0,0,0,.5)');
-  capsule(list, pr, S.L, S.R, 0.055, 0.055, COLORS.torso);
-  capsule(list, pr, H.L, H.R, 0.07, 0.07, COLORS.torso);
-  capsule(list, pr, neck, add(neck, [0, 0.05, 0]), 0.045, 0.04, COLORS.head);
-  ball(list, pr, head, 0.11, COLORS.head);
-  ball(list, pr, add(head, mul(face, 0.085)), 0.045, COLORS.face);
+  const { shoulder: S, hip: H, arms, legs, head, neck, chest, pelvis } = pose;
+  const up = norm(sub(chest, pelvis));
+  const fwd = norm(cross(sub(S.L, S.R), up));
+  const waist = lerp3(pelvis, chest, 0.3);
+  const gradAcross = (P) => (ctx) => {
+    const g = ctx.createLinearGradient(P[0].x, P[0].y, P[1].x, P[1].y);
+    g.addColorStop(0, '#767e89'); g.addColorStop(0.35, '#b9c0c9'); g.addColorStop(1, '#565d67');
+    return g;
+  };
+  // Tronco: placa de pecho y abdomen con degradado, pectorales y hombros esféricos.
+  polygon(list, pr, [S.L, S.R, lerp3(H.R, S.R, 0.1), lerp3(H.L, S.L, 0.1)], (ctx, P) => gradAcross(P)(ctx), null);
+  capsule(list, pr, lerp3(S.L, H.L, 0.12), lerp3(S.R, H.R, 0.12), 0.125, 0.125, COLORS.skin);
+  capsule(list, pr, lerp3(S.L, H.L, 0.55), lerp3(S.R, H.R, 0.55), 0.11, 0.11, COLORS.skin);
   for (const s of ['L', 'R']) {
-    const c = COLORS[s], a = arms[s], l = legs[s];
-    capsule(list, pr, a.shoulder, a.elbow, 0.05, 0.043, c);
-    capsule(list, pr, a.elbow, a.wrist, 0.043, 0.036, c);
-    ball(list, pr, a.glove, 0.085, s === 'L' ? COLORS.gloveL : COLORS.gloveR, 'rgba(255,255,255,.35)');
-    capsule(list, pr, l.hip, l.knee, 0.082, 0.062, c);
-    capsule(list, pr, l.knee, l.ankle, 0.062, 0.045, c);
-    capsule(list, pr, l.heel, l.toe, 0.04, 0.034, c);
-    capsule(list, pr, l.ankle, l.heel, 0.04, 0.04, c);
+    ball(list, pr, add(lerp3(S[s], H[s], 0.2), mul(fwd, 0.055)), 0.105, COLORS.skin, 0.18);
+    ball(list, pr, S[s], 0.088, COLORS.skin, 0.2);
+  }
+  capsule(list, pr, neck, add(neck, [0, 0.06, 0]), 0.055, 0.05, COLORS.skin);
+  ball(list, pr, head, 0.125, COLORS.skin, 0.3);
+  // Pantalón rojo satinado.
+  capsule(list, pr, H.L, H.R, 0.155, 0.155, COLORS.red, 0.12);
+  capsule(list, pr, add(waist, mul(fwd, 0)), lerp3(H.L, H.R, 0.5), 0.15, 0.16, COLORS.red, 0.12);
+  for (const s of ['L', 'R']) {
+    const a = arms[s], l = legs[s];
+    capsule(list, pr, a.shoulder, a.elbow, 0.064, 0.054, COLORS.skin);
+    capsule(list, pr, a.elbow, a.wrist, 0.054, 0.044, COLORS.skin);
+    capsule(list, pr, lerp3(a.elbow, a.wrist, 0.6), a.wrist, 0.05, 0.048, COLORS.red, 0.12);
+    ball(list, pr, a.glove, 0.1, COLORS.red, 0.6);
+    capsule(list, pr, l.hip, l.knee, 0.105, 0.076, COLORS.skin);
+    capsule(list, pr, l.hip, lerp3(l.hip, l.knee, 0.66), 0.152, 0.138, COLORS.red, 0.12);
+    capsule(list, pr, l.knee, l.ankle, 0.077, 0.055, COLORS.skin);
+    capsule(list, pr, l.heel, l.toe, 0.05, 0.042, COLORS.skin);
+    capsule(list, pr, l.ankle, l.heel, 0.05, 0.05, COLORS.skin);
   }
 }
 
@@ -102,20 +134,24 @@ function drawStick(ctx, pr, pose, alpha) {
   ctx.globalAlpha = 1;
 }
 
-function drawGround(ctx, pr) {
-  ctx.strokeStyle = COLORS.grid; ctx.lineWidth = 1;
-  for (let i = -4; i <= 4; i++) {
-    const v = i * 0.5;
-    for (const [a, b] of [[[v, 0, -2], [v, 0, 2]], [[-2, 0, v], [2, 0, v]]]) {
-      const A = pr(a), B = pr(b); ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
-    }
-  }
+function drawGround(ctx, pr, w, h) {
+  // Foco de estudio: suelo oscuro con halo suave bajo el luchador.
+  const ring = (r, n = 48) => Array.from({ length: n }, (_, i) => pr([Math.cos(i / n * Math.PI * 2) * r, 0, 0.1 + Math.sin(i / n * Math.PI * 2) * r]));
+  const O = pr([0, 0, 0.1]);
+  const pts = ring(2.2);
+  const rx = Math.max(...pts.map((p) => Math.abs(p.x - O.x))), ry = Math.max(...pts.map((p) => Math.abs(p.y - O.y)));
+  ctx.save();
+  ctx.translate(O.x, O.y); ctx.scale(1, Math.max(0.05, ry / Math.max(1, rx)));
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+  g.addColorStop(0, 'rgba(120,128,140,.38)'); g.addColorStop(0.45, 'rgba(70,76,86,.2)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
 }
 
 function groundMarks(ctx, pr, pose, opts, pxFont) {
   // Sombra y base de apoyo.
   const sh = pr([pose.pelvis[0], 0, pose.pelvis[2]]);
-  ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.ellipse(sh.x, sh.y, 0.34 * sh.s, 0.34 * sh.s * 0.3, 0, 0, Math.PI * 2); ctx.fill();
+  { const R = 0.42 * sh.s, g = ctx.createRadialGradient(sh.x, sh.y, 0, sh.x, sh.y, R); g.addColorStop(0, 'rgba(0,0,0,.7)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.save(); ctx.translate(sh.x, sh.y); ctx.scale(1, 0.32); ctx.translate(-sh.x, -sh.y); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sh.x, sh.y, R, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
   if (!opts.balance) return;
   const g = (p) => pr([p[0], 0, p[2]]);
   const pts = [];
@@ -163,15 +199,13 @@ export function draw(ctx, w, h, state) {
   const small = w < 420;
   const pxFont = small ? 10 : 11;
   ctx.clearRect(0, 0, w, h);
-  const bg = ctx.createRadialGradient(w / 2, h * 0.62, 10, w / 2, h * 0.62, Math.max(w, h) * 0.75);
-  bg.addColorStop(0, '#171b22'); bg.addColorStop(1, '#08090c');
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
-  drawGround(ctx, pr);
+  ctx.fillStyle = COLORS.ink; ctx.fillRect(0, 0, w, h);
+  drawGround(ctx, pr, w, h);
 
   // Dirección al rival.
   {
     const a = pr([0, 0, 1.25]), b = pr([0, 0, 1.75]);
-    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 1.6;
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
     const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
     ctx.beginPath(); ctx.moveTo(b.x + ux * 8, b.y + uy * 8); ctx.lineTo(b.x - ux * 4 - uy * 5, b.y - uy * 4 + ux * 5); ctx.lineTo(b.x - ux * 4 + uy * 5, b.y - uy * 4 - ux * 5); ctx.closePath(); ctx.fill();
@@ -189,13 +223,28 @@ export function draw(ctx, w, h, state) {
   drawTarget(ctx, pr, sc, id, t);
 
   if (opts.trail && move.effector) {
-    const pts = trail(id, 72).map(pr);
+    const N = 72;
+    const pts = trail(id, N).map(pr);
+    const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    const ext = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+    const R = Math.max(Math.min(w, h) * 0.13, ext / 2 + 14);
+    // Mirilla de referencia.
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 1.5; ctx.shadowColor = 'rgba(255,255,255,.5)'; ctx.shadowBlur = 6;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - R * 1.4, cy); ctx.lineTo(cx + R * 1.4, cy); ctx.moveTo(cx, cy - R * 1.4); ctx.lineTo(cx, cy + R * 1.4); ctx.stroke();
+    ctx.restore();
+    // Trazo verde: recorrido completo tenue y tramo recorrido brillante.
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.strokeStyle = 'rgba(255,77,94,.28)'; ctx.lineWidth = 2; ctx.setLineDash([2, 5]);
-    ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.stroke(); ctx.setLineDash([]);
-    const upto = Math.floor(t * 72);
-    ctx.strokeStyle = COLORS.accent; ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(56,255,99,.22)'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.stroke();
+    const upto = Math.max(1, Math.floor(t * N));
+    ctx.save(); ctx.strokeStyle = COLORS.accent; ctx.lineWidth = 4.5; ctx.shadowColor = COLORS.accent; ctx.shadowBlur = 14;
     ctx.beginPath(); for (let i = 0; i <= upto; i++) (i ? ctx.lineTo(pts[i].x, pts[i].y) : ctx.moveTo(pts[i].x, pts[i].y)); ctx.stroke();
+    const tip = pts[upto];
+    ctx.fillStyle = '#eafff0'; ctx.beginPath(); ctx.arc(tip.x, tip.y, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
     if (move.impact != null) {
       const ip = pr(move.effector(poseAt(id, move.impact)));
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(ip.x, ip.y, 7, 0, Math.PI * 2); ctx.stroke();
@@ -212,7 +261,7 @@ export function draw(ctx, w, h, state) {
   // Resalta el efector que golpea.
   if (move.effector && move.dominant) {
     const p = pr(move.effector(pose));
-    ctx.strokeStyle = 'rgba(255,77,94,.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y, 9, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(56,255,99,.95)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y, 10, 0, Math.PI * 2); ctx.stroke();
   }
 
   // Etiquetas de las partes clave.
