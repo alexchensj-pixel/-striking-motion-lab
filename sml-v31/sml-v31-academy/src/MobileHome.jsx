@@ -29,7 +29,7 @@ export default function MobileHome() {
         <p className="mh__lead">Entrenamiento personal y en grupos reducidos para mejorar tu técnica, forma física y confianza. Empieza desde cero o sigue evolucionando.</p>
         <div className="mh__proofline"><span>▥</span> ANÁLISIS TÉCNICO PERSONALIZADO</div>
         <div className="mh__proofline"><span>⌖</span> ENTRENAMIENTO ADAPTADO A TU NIVEL</div>
-        <a className="mh__cta" href="#reserva">RESERVAR EVALUACIÓN · 35 € ↗</a>
+        <a className="mh__cta" href="#reserva">RESERVAR PRIMERA SESIÓN · 35 € ↗</a>
         <a className="mh__quiet" href="#metodo">CONOCER EL MÉTODO ↓</a>
       </div>
     </section>
@@ -67,16 +67,16 @@ export default function MobileHome() {
       <div className="mh__tunnel" aria-hidden="true"><span/><span/><span/><b/></div>
       <h2>Tu siguiente<br/><em>nivel.</em></h2>
       <p className="mh__lead">No es solo una sesión. Es un proceso. Entrenamiento, análisis y seguimiento para que veas una evolución real, dentro y fuera del ring.</p>
-      <ul><li>Evaluación inicial · 35 €</li><li>Plan de entrenamiento</li><li>Seguimiento y evolución</li><li>Flexibilidad de formatos</li></ul>
-      <a className="mh__cta" href="#reserva-calendario">RESERVAR EVALUACIÓN · 35 € ↗</a>
+      <ul><li>Primera sesión · 35 €</li><li>Plan de entrenamiento</li><li>Seguimiento y evolución</li><li>Flexibilidad de formatos</li></ul>
+      <a className="mh__cta" href="#reserva-calendario">RESERVAR PRIMERA SESIÓN · 35 € ↗</a>
       <a className="mh__rating" href={site.maps}><b>G</b><span>Google Maps<br/><strong>5,0 ★ · 18 reseñas</strong></span></a>
     </section>
 
     <section className="mh__booking" id="reserva-calendario">
-      <p className="mh__eyebrow">PRIMER PASO</p><h2>Reserva tu evaluación.</h2><p>Sesión privada · 60 minutos · 35 €</p>
+      <p className="mh__eyebrow">PRIMER PASO</p><h2>Reserva tu primera sesión.</h2><p>Sesión privada · 60 minutos · 35 €</p>
       <a className="mh__cta" href={site.calendly} target="_blank" rel="noreferrer">ELEGIR FECHA EN CALENDLY ↗</a>
     </section>
     <footer className="mh__footer" id="contacto"><a className="mh__brand" href="#inicio"><b>S<span>/</span>ML</b><small>STRIKING MOTION LAB<br/>MADRID</small></a><p>Muay Thai · Boxeo · Kickboxing · K1</p><a href={waLink('Hola, quiero información sobre los entrenamientos.')} target="_blank" rel="noreferrer">WHATSAPP · {site.whatsappVisible}</a><a href={site.instagram.url}>INSTAGRAM</a><small>© {new Date().getFullYear()} Striking Motion Lab · Madrid</small></footer>
-    <a className="mh__sticky" href="#reserva-calendario">RESERVAR EVALUACIÓN · 35 € ↗</a>
+    <a className="mh__sticky" href="#reserva-calendario">RESERVAR PRIMERA SESIÓN · 35 € ↗</a>
   </main>;
 }

@@ -56,11 +56,11 @@ export const frecuencia = (n) => `${n} ${n === 1 ? 'sesión' : 'sesiones'}/seman
 export const precioDe = (id) => existingPlans.find((p) => p.id === id).precio;
 
 // PERFIL B — «no sé qué me conviene»: puede empezar sin configurar nada. Misma idea que la FAQ «¿Cómo sé qué plan elegir?».
-// La Evaluación inicial (Sesión privada, 35 €) es la puerta de entrada; el plan se orienta DESPUÉS de la primera sesión.
+// La Primera sesión (entrenamiento privado, 35 €) es la puerta de entrada; el plan se orienta DESPUÉS de esa sesión.
 export const empezar = {
   titulo: 'No necesitas saber qué plan elegir antes de empezar.',
-  texto: 'Empieza con la Evaluación inicial, una sesión privada de 35 €: te conozco, te observo y entrenamos. Después de tu primera sesión te oriento sobre el plan que mejor encaja contigo.',
-  cta: 'NO SÉ QUÉ ELEGIR · EMPEZAR CON LA EVALUACIÓN',
+  texto: 'Empieza con tu Primera sesión, un entrenamiento privado de 35 €: te conozco, te observo y entrenamos. Después de tu primera sesión te oriento sobre el plan que mejor encaja contigo.',
+  cta: 'NO SÉ QUÉ ELEGIR · RESERVAR PRIMERA SESIÓN',
   ctaCorta: 'NO SÉ QUÉ ELEGIR',
   compacta: '¿Todavía no sabes cuál te conviene?',
 };
@@ -71,7 +71,7 @@ export const hibrido = {
   titulo: 'TU COMBINACIÓN',
   texto: 'Dinos cuántas veces a la semana quieres entrenar y la máquina te propone cómo repartirlas entre 1:1 y grupo reducido. Puedes ajustarla.',
   reglas: ['Mínimo 2 formatos diferentes', 'Tantas sesiones como días a la semana', 'Ejemplo: 3 días = 1 × 1:1 + 2 × grupo reducido'],
-  cta: 'RESERVAR EVALUACIÓN',
+  cta: 'RESERVAR PRIMERA SESIÓN',
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -121,7 +121,7 @@ export const planesMensuales = {
   titulo: 'PLANES MENSUALES',
   desde: PLANES_DESDE,
   desdeNota: 'En grupo reducido, con frecuencia mensual. Los planes 1:1 van debajo.',
-  nota: 'Los 35 € de la evaluación inicial se descuentan del primer pago mensual.',
+  nota: 'Los 35 € de la primera sesión se descuentan del primer pago mensual.',
   items: planes.map((p) => ({
     id: p.id, nombre: p.nombre.toUpperCase(), precio: p.precio, unidad: '/mes', sesionesSemana: p.sesionesSemana,
     frecuencia: frecuencia(p.sesionesSemana), lema: p.lema,
@@ -161,10 +161,10 @@ export const trainingUi = {
   hibridoReglas: hibrido.reglas,
   hibridoRegla: slot.combinacion.regla,
   tuCombinacion: slot.combinacion.tuCombinacion,
-  ctaSesion: 'RESERVAR SESIÓN PRIVADA',
+  ctaSesion: 'RESERVAR PRIMERA SESIÓN',
   ctaParejas: 'ESCRIBIR PARA ENTRENAR EN PAREJAS',
-  ctaPlan: 'EMPEZAR CON LA EVALUACIÓN',
-  ctaHibrido: 'RESERVAR EVALUACIÓN',
+  ctaPlan: 'EMPEZAR CON LA PRIMERA SESIÓN',
+  ctaHibrido: 'RESERVAR PRIMERA SESIÓN',
   directoTitulo: 'ELECCIÓN DIRECTA',
   directoNota: 'Sin pasos previos.',
   configurar: 'CONFIGURAR FRECUENCIA',
@@ -175,9 +175,9 @@ export const trainingUi = {
   semanaLinea: 'Privado y grupal en la misma semana.',
   unaSesion: 'Con una sesión a la semana no hay nada que combinar: una sesión privada.',
   sinFrecuencia: 'Elige cuántos días a la semana para ver tu combinación.',
-  variableTexto: 'Con frecuencia variable no fijamos una combinación. Elige directamente un formato o empieza con la Evaluación inicial.',
+  variableTexto: 'Con frecuencia variable no fijamos una combinación. Elige directamente un formato o empieza con tu Primera sesión.',
   resultadoTitulo: 'TU RESULTADO',
   referencia1a1: 'Referencia 1:1 puro',
   grupoAnclar: 'ANCLAR MI TRAMO EN GRUPO',
-  evalTitulo: empezar.titulo, evalTexto: empezar.texto, evalCta: 'RESERVAR EVALUACIÓN',
+  evalTitulo: empezar.titulo, evalTexto: empezar.texto, evalCta: 'RESERVAR PRIMERA SESIÓN',
 };

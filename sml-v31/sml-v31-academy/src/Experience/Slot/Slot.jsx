@@ -324,7 +324,7 @@ export default function Slot() {
               </aside>
             </section>
           ) : (
-            <section className="tr__eval" aria-label="Evaluación inicial">
+            <section className="tr__eval" aria-label="Primera sesión">
               <h3 className="tr__ph">{trainingUi.evalTitulo}</h3>
               <p className="tr__pt">{trainingUi.evalTexto}</p>
               <button type="button" className="tr__btn tr__btn--main" onClick={salir}>{trainingUi.evalCta}</button>
