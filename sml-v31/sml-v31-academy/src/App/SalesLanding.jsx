@@ -63,7 +63,7 @@ export default function SalesLanding() {
           <p className="sml-v3__hero-sub">Entrenamiento personal y en grupos reducidos para mejorar tu técnica, forma física y confianza.</p>
           <p className="sml-v3__hero-note">Empieza desde cero o sube tu nivel.</p>
           <div className="sml-v3__hero-points"><span><b>↗</b>Técnica real</span><span><b>▥</b>Forma física</span><span><b>◎</b>Confianza y control</span></div>
-          <div className="sml-v3__actions"><a className="sml-v3__button" href="#reserva">Reservar primera sesión · 35 € <span>↗</span></a><a className="sml-v3__text-link" href="#metodo">Conocer el método ↓</a></div><p className="sml-v3__hero-note">Madrid · En tu zona, en un parque o a domicilio. Dime tu barrio y confirmo disponibilidad.</p>
+          <div className="sml-v3__actions"><a className="sml-v3__button" href="#reserva">Reservar primera sesión · 35 € <span>↗</span></a><a className="sml-v3__text-link" href="#metodo">Conocer el método ↓</a></div><p className="sml-v3__hero-note">Madrid · Entrenamiento privado en tu espacio.</p><div className="sml-v3__hero-points"><span>En casa</span><span>Al aire libre</span><span>Atención 1:1</span></div><p className="sml-v3__hero-note">Sin matrícula · Sin permanencia</p>
         </div>
         <div className="sml-v3__chapter">01 <span>—</span> 08</div>
         <div className="sml-v3__vertical">STRIKING MOTION LAB · MADRID</div>
