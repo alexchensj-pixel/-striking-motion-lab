@@ -18,17 +18,40 @@ export default async (request) => {
     return Response.json({ error: "Revisa tu nombre, correo y hora seleccionada." }, { status: 400 });
   }
 
-  const response = await fetch(`${API}/invitees`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      event_type: EVENT_TYPE,
-      start_time: start.toISOString(),
-      invitee: { name, email, timezone: "Europe/Madrid" }
-    })
-  });
-  const payload = await response.json().catch(() => ({}));
+  let response;
+  let payload;
+  try {
+    response = await fetch(`${API}/invitees`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        event_type: EVENT_TYPE,
+        start_time: start.toISOString(),
+        invitee: { name, email, timezone: "Europe/Madrid" }
+      })
+    });
+    payload = await response.json().catch(() => ({}));
+  } catch (error) {
+    console.error("[calendly-book] Calendly request failed", {
+      error_name: typeof error?.name === "string" ? error.name.slice(0, 80) : "Error"
+    });
+    return Response.json({ error: "No se ha podido conectar con el servicio de reservas. Inténtalo de nuevo." }, { status: 502 });
+  }
+
   if (!response.ok) {
+    const diagnostic = {
+      status: response.status,
+      title: typeof payload?.title === "string" ? payload.title.slice(0, 160) : null,
+      message: typeof payload?.message === "string" ? payload.message.slice(0, 500) : null,
+      details: Array.isArray(payload?.details)
+        ? payload.details.slice(0, 5).map((item) => ({
+            code: typeof item?.code === "string" ? item.code.slice(0, 80) : null,
+            message: typeof item?.message === "string" ? item.message.slice(0, 240) : null,
+            parameter: typeof item?.parameter === "string" ? item.parameter.slice(0, 100) : null
+          }))
+        : undefined
+    };
+    console.error("[calendly-book] Calendly API rejected invitee", diagnostic);
     const message = payload?.message || payload?.title || "No se ha podido confirmar la reserva. Prueba con otra hora.";
     return Response.json({ error: message }, { status: response.status >= 500 ? 502 : response.status });
   }

@@ -23,7 +23,7 @@ export const waLink = (msg) => `https://wa.me/${site.whatsapp}${msg ? `?text=${e
 
 // Frases ya aprobadas que estaban repetidas en Chen y en la FAQ. Se definen una sola vez para poder usarlas
 // en el momento en que el cliente necesita entenderlas (Scene 03, Scene 04, FAQ) sin reescribirlas.
-export const evaluacionInicialTexto = 'Empiezas con la Evaluación inicial: sesión presencial y privada (30€). Sirve para analizar tu punto de partida y construir tu plan a medida. Si después contratas un plan mensual, los 30 € se descuentan del primer mes.';
+export const evaluacionInicialTexto = 'Empiezas con tu Primera sesión: entrenamiento presencial y privado (35 €). Conocemos tu punto de partida, trabajamos los fundamentos y orientamos tu progresión. Si después contratas un plan mensual, los 35 € se descuentan del primer mes.';
 export const materialTexto = 'El material necesario para las sesiones lo aporta Striking Motion Lab: no necesitas comprar nada para empezar.';
 
 // --- 01 Entrada ---
@@ -33,15 +33,15 @@ export const hero = {
   claimLineas: ['No elijas', 'tu entreno.', 'Descúbrelo.'],
   // Dos caminos principales, con el mismo peso: quien no sabe qué quiere descubre; quien ya lo sabe reserva sin pasar por Descubrir.
   noSe: { pre: 'No sé qué quiero', accion: 'Descubrir', aux: 'Explora el mundo del combate.' },
-  yaSe: { pre: 'Ya sé qué quiero', accion: 'Reservar', aux: 'Sesión individual · 35 €' },
+  yaSe: { pre: 'Ya sé qué quiero', accion: 'Reservar', aux: 'Primera sesión · 35 €' },
   // Ruta secundaria (no compite con las dos anteriores).
   ctaB2B: 'Empresas · Hoteles · Eventos →',
   // V22 — mensaje principal de HOME (visible desde el primer fotograma; no depende de ninguna animación ni del scroll).
   marca: 'Striking Motion Lab',
   titulo: ['Entrenamiento privado', 'de deportes de combate', 'en Madrid.'],
   disciplinasLinea: 'Boxeo · K1 · Muay Thai',
-  ctaReservar: 'Reservar sesión · 35 €',
-  contexto: 'Madrid · Sesiones privadas · Grupos reducidos',
+  ctaReservar: 'Reservar primera sesión · 35 €',
+  contexto: 'Madrid · En tu zona · En parques · A domicilio',
   kicker: 'Madrid · Muay Thai · Boxeo · Kickboxing · K1',
   // Sin uso en pantalla. Reescrito: la web no recomienda disciplina automáticamente.
   texto: 'Entrenamiento privado de deportes de contacto en Madrid.',
@@ -273,12 +273,12 @@ export const metodoCierre = ['Mucho más que entrenar.', 'Aprende, comprende tu 
 export const evaluacionInicial = {
   kicker: 'Primera sesión',
   kickerMetodo: 'Tu primer paso', // rótulo en Método (V27 MAPA · paso 5); Chen sigue usando `kicker`
-  // La evaluación inicial cuesta 30 €; la sesión privada ordinaria cuesta 35 €.
-  titulo: 'Evaluación inicial · sesión privada',
-  precio: '30 €',
+  // La primera sesión privada cuesta 35 € y se descuenta al contratar un plan mensual.
+  titulo: 'Primera sesión privada',
+  precio: '35 €',
   texto: 'Una primera sesión privada para conocerte, observar cómo te mueves y entender qué necesitas.',
-  nota: 'Si continúas con un plan mensual, los 30 € se descuentan del primer pago mensual.',
-  cta: 'Reservar evaluación',
+  nota: 'Si continúas con un plan mensual, los 35 € se descuentan del primer pago mensual.',
+  cta: 'Reservar primera sesión',
   ctaMas: 'Quiero saber más',
   // Contexto que se despliega con «Quiero saber más»: los mismos pasos del método aplicados a la primera sesión.
   mas: [
@@ -336,18 +336,18 @@ export const dossierItems = [
 
 // --- 06 Reserva ---
 export const reserva = {
-  titulo: 'Sesión individual · 35 €',
+  titulo: 'Primera sesión · 35 €',
   subtitulo: 'Reserva directa',
   texto: 'Elige día y hora. En la sesión conoceré tu nivel, trabajaremos la técnica y definiremos qué quieres mejorar.',
   // Dos caminos: reservar ya (calendario directo) o descubrir antes de decidir.
   caminos: {
-    directo: { titulo: 'YA SÉ LO QUE QUIERO', accion: 'Sesión individual · 35 € → elige día y hora.' },
+    directo: { titulo: 'YA SÉ LO QUE QUIERO', accion: 'Primera sesión · 35 € → elige día y hora.' },
     dudas: { titulo: 'TODAVÍA NO LO TENGO CLARO', accion: 'Descubre las disciplinas antes de decidir.' },
   },
   // Única aclaración que reduce fricción (FAQ «¿Cómo funciona la reserva?»): el resto del proceso ya se explica en 03/04.
   despuesTitulo: 'Qué pasa después de reservar',
   despues: [
-    'La sesión privada ordinaria cuesta 35 €. La evaluación inicial cuesta 30 € y se descuenta del primer pago si contratas un plan mensual. El pago se gestiona aparte, no online.',
+    'La primera sesión cuesta 35 € y se descuenta del primer pago si contratas un plan mensual. El pago se gestiona aparte, no online.',
   ],
 };
 
@@ -356,14 +356,14 @@ export const faq = [
   { q: '¿Puedo empezar completamente desde cero?', a: 'Sí. No se presupone ninguna experiencia previa — se empieza desde tu nivel real, priorizando técnica y progresión segura.' },
   { q: '¿Tengo que estar en forma para empezar?', a: 'No. La condición física se construye entrenando, no es un requisito de entrada. La intensidad se adapta a ti desde el primer día.' },
   { q: '¿Tengo que hacer sparring?', a: 'No es obligatorio. No es para el primer día: se introduce poco a poco y se adapta a tu nivel. No es una pelea, es una forma de aprender.' },
-  { q: '¿Tengo que comprar material?', a: `${materialTexto} El Kit de Inicio (50 €: guantes + vendas + bucal) es opcional.` },
+  { q: '¿Tengo que comprar material?', a: `${materialTexto} No necesitas comprar nada para empezar. Si después de entrenar decides continuar y quieres tener tu propio equipo, tengo un kit opcional por 65 €: guantes, vendas y protector bucal.` },
   { q: '¿Qué ocurre en mi primera sesión?', a: 'Evaluamos tu nivel y tu objetivo, y empezamos a trabajar fundamentos. Solo necesitas ropa deportiva cómoda y agua — el material técnico lo llevo yo.' },
   { q: 'No sé qué disciplina elegir', a: 'No necesitas saberlo. Para eso existe Descubrir: explora Boxeo, K1/Kickboxing y Muay Thai antes de decidir, o pide asesoramiento directo si sigues sin tenerlo claro.' },
   { q: '¿Cómo sé qué plan elegir?', a: 'No hace falta decidirlo antes de empezar. Después de tu primera sesión te oriento sobre el plan que mejor encaja contigo, y siempre puedes cambiar de plan más adelante.' },
   { q: '¿Puedo empezar antes de contratar un plan?', a: `Sí. ${evaluacionInicialTexto}` },
   { q: '¿Cómo funciona la reserva?', a: 'Directamente desde la web: eliges día y hora disponible en el calendario y confirmas. Si no encuentras un horario que te encaje, puedes escribirme por WhatsApp para buscar una alternativa. El pago de la sesión se gestiona aparte, no online.' },
   { q: '¿Tengo que competir?', a: 'No. El entrenamiento puede orientarse a técnica y bienestar sin ninguna intención de competir.' },
-  { q: '¿Entrenáis a domicilio en toda Madrid?', a: 'Sí, con todo el material incluido. La disponibilidad concreta se confirma por WhatsApp.' },
+  { q: '¿En qué zonas entrenas y dónde podemos quedar?', a: 'Entreno en distintas zonas de Madrid. Podemos quedar en un parque o entrenar a domicilio; dime tu barrio y te confirmo si llego y qué opción está disponible. El punto exacto se acuerda antes de reservar.' },
 ];
 
 export const empresas = {

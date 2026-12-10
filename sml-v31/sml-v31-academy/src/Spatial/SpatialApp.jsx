@@ -7,7 +7,7 @@ import {
   dossierItems, reserva, faq, empresas, cierre, waLink
 } from '../Data/Content.js';
 import { image, eci, entrenamientoMedia, fotosSesion } from '../Data/Media.js';
-import { existingPlans, kitInicio } from '../Data/Programs.js';
+import { existingPlans } from '../Data/Programs.js';
 import { RUTAS } from '../Data/Legal.js';
 import GrupoFinder from '../Experience/Slot/GrupoFinder.jsx';
 import CredentialGallery from './CredentialGallery.jsx';
@@ -62,7 +62,7 @@ class SpatialBoundary extends React.Component {
 
 const navItems = [
   ['inicio', 'Inicio'],
-  ['entrenamiento', 'Precios'], ['alex', 'Sobre Alex'], ['reserva', 'Reservar'],
+  ['entrenamiento', 'Precios'], ['alex', 'Sobre Chen'], ['reserva', 'Reservar'],
   ['empresas', 'Empresas'],
 ];
 const chapterTarget = { inicio: 'entrada', entrenamiento: 'slot', alex: 'proof-chen', reserva: 'reserva', empresas: 'empresas' };
@@ -238,9 +238,12 @@ function App() {
             <p className="hero-context">Sesiones individuales y grupos reducidos de Muay Thai, boxeo y kickboxing, con una progresión técnica adaptada a tus objetivos.</p>
             <div className="hero-start-note">¿Empiezas desde cero? No necesitas experiencia previa. Entrenamos desde tu nivel y llevo el material.</div>
             <div className="hero-actions hero-actions--editorial">
-              <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar sesión · 35 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              <a className="primary-cta" href="#reserva"><span>Reservar primera sesión · 35 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
-            <p className="hero-cta-note">Sesión privada de evaluación. Si contratas un plan mensual, descontamos los 35 € del primer mes.</p>
+            <p className="hero-cta-note">Madrid · Entrenamiento privado en tu espacio.</p>
+            <p className="hero-cta-note">En casa · Al aire libre · Atención 1:1</p>
+            <p className="hero-cta-note">Sin matrícula · Sin permanencia</p>
+            <p className="hero-cta-note">Primera sesión · 60 minutos · 35 €. Si contratas un plan mensual, descontamos los 35 € del primer pago.</p>
           </div>
           <aside className="hero-spatial-console" aria-label="Elige cómo quieres entrenar">
             <div className="hero-benefits" aria-label="Qué incluye el entrenamiento">
@@ -302,7 +305,7 @@ function App() {
             </div>
             <div id="planes-mensuales" className="plan-cards-heading">
               <div><p className="eyebrow">PLANES MENSUALES · 1:1</p><h3 className="subsection-title">Elige tu plan de entrenamiento.</h3></div>
-              <p>Sesión suelta: 35 €. Planes mensuales desde 110 €/mes. Cada plan añade frecuencia y trabajo específico.</p>
+              <p>Primera sesión: 35 €. Planes mensuales desde 110 €/mes. Cada plan añade frecuencia y trabajo específico.</p>
             </div>
             <div className="monthly-plans-deck"><PlanDeck className="training-grid monthly-grid plan-grid">
               {monthlyPlans.map((plan) => {
@@ -349,7 +352,7 @@ function App() {
             <div id="session-suelta" className="single-session-card">
               <div className="session-card-heading">
                 <small>SESIÓN INDIVIDUAL · 60 MIN</small>
-                <h3>Sesión suelta 1:1</h3>
+                <h3>Primera sesión</h3>
                 <p>{individualFormat.texto}</p>
               </div>
               <div className="session-benefits" aria-label="Qué trabajaremos en la sesión">
@@ -359,9 +362,9 @@ function App() {
               </div>
               <div className="session-purchase-row">
                 <div className="session-price-wrap"><strong>{money(individualFormat.precio)}</strong><span>/ sesión</span></div>
-                <a className="session-booking-cta" href={waLink('Hola, quiero reservar una sesión individual 1:1 de 60 minutos por 35 €. ¿Qué disponibilidad tienes?')} target="_blank" rel="noopener noreferrer">Reservar sesión · 35 € <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                <a className="session-booking-cta" href={waLink('Hola, quiero reservar mi primera sesión privada de 60 minutos por 35 €. ¿Qué disponibilidad tienes?')} target="_blank" rel="noopener noreferrer">Reservar primera sesión · 35 € <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
               </div>
-              <div className="session-credit-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V4h9l8.6 8.6a.6.6 0 0 1 0 .8Z"/><circle cx="8" cy="9" r="1.2"/></svg><p>Si después contratas un plan mensual, <strong>descontaré estos 35 €</strong> del primer mes.</p></div>
+              <div className="session-credit-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V4h9l8.6 8.6a.6.6 0 0 1 0 .8Z"/><circle cx="8" cy="9" r="1.2"/></svg><p>La primera sesión cuesta 35 € y, si contratas un plan mensual, <strong>se descuenta del primer pago</strong>.</p></div>
               <p className="format-risk-note">60 min · Sin plan mensual ni permanencia · cambios con 24 h de antelación.</p>
             </div>
             
@@ -379,36 +382,6 @@ function App() {
             </article>
           </>}
         </div>
-        <aside className="what-to-bring kit-upsell" aria-label="Equipamiento personal opcional">
-          <div className="kit-upsell-heading">
-            <p className="eyebrow">EXTRA OPCIONAL · NO NECESARIO PARA EMPEZAR</p>
-            <h3>Tu propio equipo. Tu elección.</h3>
-            <p>Si quieres tener tu propio material, puedes añadir este kit. Para empezar no necesitas comprar nada: yo llevo el equipo a las sesiones.</p>
-          </div>
-          <div className="kit-product-layout">
-            <div className="kit-product-gallery">
-              <div className="kit-product-main-image">
-                <img src={kitGloveImages[kitGloveColor]} alt={`Guantes de boxeo Venum ${kitGloveColor === 'black' ? 'negros' : 'azules'}`} loading="lazy" />
-              </div>
-              <div className="kit-color-picker" role="group" aria-label="Elige el color de los guantes">
-                <span className="kit-picker-label">COLOR DE LOS GUANTES</span>
-                <button type="button" className={`kit-color-option ${kitGloveColor === 'black' ? 'is-selected' : ''}`} aria-pressed={kitGloveColor === 'black'} onClick={() => setKitGloveColor('black')}><img src={kitGloveImages.black} alt="" /><span>Negro</span></button>
-                <button type="button" className={`kit-color-option ${kitGloveColor === 'blue' ? 'is-selected' : ''}`} aria-pressed={kitGloveColor === 'blue'} onClick={() => setKitGloveColor('blue')}><img src={kitGloveImages.blue} alt="" /><span>Azul</span></button>
-              </div>
-            </div>
-            <div className="kit-included">
-              <p className="kit-picker-label">EL KIT INCLUYE</p>
-              <div className="kit-included-item"><img src="/images/kit/wolon-wraps.webp" alt="Vendas de boxeo naranjas" loading="lazy" /><span><b>02</b> Vendas naranjas</span></div>
-              <div className="kit-included-item"><img src="/images/kit/skore-mouthguard.webp" alt="Protector bucal negro con caja" loading="lazy" /><span><b>03</b> Protector bucal</span></div>
-              <div className="kit-included-note">Un par de guantes + vendas + protector bucal</div>
-            </div>
-          </div>
-          <div className="kit-upsell-offer">
-            <div><strong className="kit-upsell-price">{money(kitInicio.precio)}</strong><span>Pago único · kit completo</span></div>
-            <a href={waLink(`Hola, quiero consultar el kit personal de entrenamiento de 65 €. Elijo los guantes de color ${kitGloveColor === 'black' ? 'negro' : 'azul'}.`)} target="_blank" rel="noopener noreferrer">Ver disponibilidad del kit {kitGloveColor === 'black' ? 'negro' : 'azul'} <span aria-hidden="true">↗</span></a>
-            <small>Se entrega y se abona en persona, en efectivo.</small>
-          </div>
-        </aside>
         <section className="training-experience" aria-labelledby="training-experience-title">
           <div className="training-experience-heading">
             <p className="eyebrow">ENTRENAMIENTO INDIVIDUAL · 60 MIN</p>
@@ -439,7 +412,7 @@ function App() {
             <div className="training-experience-level-card"><div className="training-level-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6h4v6M10 20V9h4v11m2 0V4h4v16"/></svg><h3>Si ya tienes experiencia</h3></div><p>Profundizamos en combinaciones, defensas, esquivas, bloqueos, contraataques y situaciones técnicas más complejas.</p></div>
           </div>
           <div className="training-experience-booking">
-            <a className="training-experience-reserve" href="#reserva">Reservar sesión · 35 € <svg className="training-reserve-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
+            <a className="training-experience-reserve" href="#reserva">Reservar primera sesión · 35 € <svg className="training-reserve-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
             <p className="training-experience-reserve-note">Sesión privada · 60 minutos · Adaptada a tu nivel y objetivos.</p>
           </div>
           <div className="training-experience-coach">
@@ -461,22 +434,22 @@ function App() {
       <Threshold from="slot" to="proof-chen" />
       <Chapter id="proof-chen" className="spatial-chapter spatial-chapter--founder">
       <div id="alex" className="journey-section content-section founder-section">
-        <div className="section-meta"><span>04 / 05</span><span>SOBRE ALEX</span></div>
+        <div className="section-meta"><span>04 / 05</span><span>SOBRE CHEN</span></div>
         <p className="eyebrow">COACH / COMPETIDOR</p><h2>Experiencia dentro y fuera del ring.</h2>
         <p className="lead founder-intro">Compito en Muay Thai y K1. Esa experiencia se traduce en sesiones adaptadas a tu nivel: fundamentos claros, correcciones técnicas y una progresión con sentido. No necesitas experiencia previa ni objetivos de competición.</p>
         <CredentialGallery items={credentialItems} />
-        <div className="founder-human"><figure><img src={image.chenAzotea} alt="Alex, entrenador de Striking Motion Lab" loading="lazy"/><figcaption>Alex · Entrenador</figcaption></figure><figure><img src={image.chenRing} alt="Alex compitiendo en el ring" loading="lazy"/><figcaption>Experiencia en competición · FEKM / WAKO</figcaption></figure></div>
+        <div className="founder-human"><figure><img src={image.chenAzotea} alt="Chen, entrenador de Striking Motion Lab" loading="lazy"/><figcaption>Chen · Entrenador</figcaption></figure><figure><img src={image.chenRing} alt="Chen compitiendo en el ring" loading="lazy"/><figcaption>Experiencia en competición · FEKM / WAKO</figcaption></figure></div>
         <div className="founder-human founder-human--portrait"><figure><img src={fotosSesion.competicion[0].src} width={fotosSesion.competicion[0].width} height={fotosSesion.competicion[0].height} alt="Competición: imagen de apoyo visual de la trayectoria deportiva" loading="lazy" decoding="async"/><figcaption>Competición · Trayectoria</figcaption></figure><figure><img src={fotosSesion.competicion[1].src} width={fotosSesion.competicion[1].width} height={fotosSesion.competicion[1].height} alt="Apoyo visual de la experiencia en competición" loading="lazy" decoding="async"/><figcaption>Apoyo visual · Competición</figcaption></figure></div>
         {dossierItems.filter((item) => item.id !== 'metodo').map((item) => <article className="proof-card" key={item.id}><small>{item.label}</small>{item.titulo && <h3>{item.titulo}</h3>}{item.datos?.map(([a, b]) => <p key={a}><b>{a}:</b> {b}</p>)}{item.texto?.map((line, i) => <p key={i}>{line}</p>)}{item.resenas?.map((review, i) => <blockquote key={review.autor || i}>“{typeof review === 'string' ? review : review.texto}”{review.autor && <cite>— {review.autor}</cite>}</blockquote>)}{item.enlace && <a href={item.enlace.href} target="_blank" rel="noopener noreferrer">{item.enlace.label} ↗</a>}</article>)}
         </div>
-        <div className="training-experience-booking founder-booking-cta"><div><span className="eyebrow">TU PRIMER PASO</span><h3>Empieza con una sesión individual.</h3><p>60 minutos · Adaptada a tu nivel · Sin compromiso de continuidad.</p></div><a className="primary-cta" href="#reserva">Reservar sesión · 35 € <span aria-hidden="true">↗</span></a></div>
+        <div className="training-experience-booking founder-booking-cta"><div><span className="eyebrow">TU PRIMER PASO</span><h3>Empieza con tu primera sesión.</h3><p>60 minutos · Adaptada a tu nivel · Sin compromiso de continuidad.</p></div><a className="primary-cta" href="#reserva">Reservar primera sesión · 35 € <span aria-hidden="true">↗</span></a></div>
       </Chapter>
 
       <Threshold from="proof-chen" to="reserva" />
       <Chapter id="reserva" className="spatial-chapter spatial-chapter--booking">
       <div id="reserva-content" className="journey-section content-section booking-section">
         <div className="section-meta"><span>05 / 05</span><span>RESERVA</span></div>
-        <p className="eyebrow">{reserva.subtitulo}</p><h2>{reserva.titulo}</h2><p className="lead">{reserva.texto} La evaluación es una sesión privada para conocer tu punto de partida, trabajar fundamentos y definir el siguiente paso. No necesitas experiencia ni traer material.</p>
+        <p className="eyebrow">{reserva.subtitulo}</p><h2>{reserva.titulo}</h2><p className="lead">{reserva.texto} La primera sesión es un entrenamiento privado para conocer tu punto de partida, trabajar fundamentos y definir el siguiente paso. No necesitas experiencia ni traer material.</p>
         <div className="booking-calendar" aria-label="Calendario de disponibilidad y reservas">
           <div className="booking-calendar-heading"><span className="eyebrow">DISPONIBILIDAD EN TIEMPO REAL</span><h3>Elige día y hora.</h3><p>Selecciona un día marcado con disponibilidad para ver las horas libres. El calendario se actualiza según mi agenda.</p></div>
           <Calendly url={site.calendly} fallbackHref={site.calendlyBase} />

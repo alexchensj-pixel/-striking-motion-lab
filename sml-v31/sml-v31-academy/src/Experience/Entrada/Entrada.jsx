@@ -15,7 +15,7 @@ export default function Entrada() {
         <p className="ent__disc">{hero.disciplinasLinea}</p>
         <p className="ent__support">Entrenamiento privado en Madrid · Análisis técnico · Seguimiento personal</p>
         <div className="ent__actions">
-          <button type="button" className="ent__reservar" onClick={() => goToSection('book')}>RESERVAR EVALUACIÓN · 30 €</button>
+          <button type="button" className="ent__reservar" onClick={() => goToSection('book')}>RESERVAR EVALUACIÓN · 35 €</button>
           <button type="button" className="ent__b2bLink" onClick={() => goToSection('experiences')}>EMPRESAS · HOTELES · EVENTOS</button>
         </div>
       </div>

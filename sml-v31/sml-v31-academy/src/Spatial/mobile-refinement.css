@@ -228,9 +228,9 @@ function App() {
             <p className="hero-context">Entrenamiento personal y en grupos reducidos, combinando sesiones presenciales con SML y Academy para aprender, practicar y analizar tu evolución.</p>
             <div className="hero-start-note">¿Empiezas desde cero? No necesitas experiencia previa. Entrenamos desde tu nivel y llevo el material.</div>
             <div className="hero-actions hero-actions--editorial">
-              <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar evaluación · 30 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar evaluación · 35 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
-            <p className="hero-cta-note">Sesión privada de evaluación. Si contratas un plan mensual, descontamos los 30 € del primer mes.</p>
+            <p className="hero-cta-note">Sesión privada de evaluación. Si contratas un plan mensual, descontamos los 35 € del primer mes.</p>
             <div className="hero-method-discovery"><a className="hero-method-link" href="/metodo"><span className="hero-method-copy"><strong>DESCUBRE CÓMO ENTRENAMOS</strong><small>El método detrás de cada sesión</small></span><span className="hero-method-arrow" aria-hidden="true">↓</span></a></div>
           </div>
           <aside className="hero-spatial-console" aria-label="Elige cómo quieres entrenar">
@@ -241,7 +241,7 @@ function App() {
             </div>
             <p className="hero-console-label">PRECIOS POR MODALIDAD</p>
             <div className="hero-format-cards" aria-label="Precios de las modalidades de entrenamiento">
-              <div className="hero-format-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="5"/><path d="M6 28v-3a10 10 0 0 1 20 0v3H6Z"/></svg><strong>30 €</strong><span>1:1 · sesión</span></div>
+              <div className="hero-format-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="5"/><path d="M6 28v-3a10 10 0 0 1 20 0v3H6Z"/></svg><strong>35 €</strong><span>1:1 · sesión</span></div>
               <div className="hero-format-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="4"/><circle cx="23" cy="12" r="3.5"/><path d="M2.5 27v-2a8.5 8.5 0 0 1 17 0v2h-17ZM19 20a7 7 0 0 1 10.5 6v1H23"/></svg><strong>20 €</strong><span>Parejas · persona</span></div>
               <div className="hero-format-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="8" r="3.5"/><circle cx="5.5" cy="12" r="3"/><circle cx="26.5" cy="12" r="3"/><path d="M9 27v-2a7 7 0 0 1 14 0v2H9ZM1 27v-2a6 6 0 0 1 5-5.9M31 27v-2a6 6 0 0 0-5-5.9"/></svg><strong>15 €</strong><span>Grupo · persona</span></div>
             </div>
@@ -273,7 +273,7 @@ function App() {
             <div className="format-detail-media"><img src={fotosSesion.individual[0].src} alt="Sesión individual de entrenamiento en Striking Motion Lab" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>
             <div className="plan-cards-heading">
               <div><p className="eyebrow">PLANES MENSUALES · 1:1</p><h3 className="subsection-title">Elige tu plan de entrenamiento.</h3></div>
-              <p>Sesión suelta: 30 €. Planes mensuales desde 110 €/mes. Cada plan añade frecuencia y trabajo específico.</p>
+              <p>Sesión suelta: 35 €. Planes mensuales desde 110 €/mes. Cada plan añade frecuencia y trabajo específico.</p>
             </div>
             <div className="training-grid monthly-grid plan-grid">
               {monthlyPlans.map((plan) => {
@@ -368,8 +368,8 @@ function App() {
           </div>
         </aside>
         <div className="pricing-booking-cta">
-          <div><strong>¿Quieres empezar?</strong><p>Reserva tu evaluación privada inicial por 30 €. Si contratas un plan mensual, descontamos los 30 € del primer mes.</p></div>
-          <a className="primary-cta" href="#reserva">Reservar evaluación · 30 € <span aria-hidden="true">↗</span></a>
+          <div><strong>¿Quieres empezar?</strong><p>Reserva tu evaluación privada inicial por 35 €. Si contratas un plan mensual, descontamos los 35 € del primer mes.</p></div>
+          <a className="primary-cta" href="#reserva">Reservar evaluación · 35 € <span aria-hidden="true">↗</span></a>
         </div>
 
         <section className="training-experience" aria-labelledby="training-experience-title">

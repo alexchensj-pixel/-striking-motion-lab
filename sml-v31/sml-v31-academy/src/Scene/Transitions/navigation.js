@@ -198,7 +198,7 @@ export function initHistoryNavigation() {
 }
 if (typeof window !== 'undefined') initHistoryNavigation();
 
-// Ruta directa a la reserva (BOOK): abre el calendario de la Sesión Privada (30 €) desde cualquier sección.
+// Ruta directa a la reserva (BOOK): abre el calendario de la Sesión Privada (35 €) desde cualquier sección.
 export function irAReservar() {
   goToSection('book');
 }

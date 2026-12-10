@@ -6,8 +6,8 @@ import { existingPlans } from '../../Data/Programs.js';
 // CTA fijo CONTEXTUAL (V27 MAPA · paso 7). Una sola acción por pantalla, la que no duplica ninguna local:
 //   home · reserva · footer            → oculto (HOME ya trae RESERVAR; Reserva ES la reserva; el footer trae sus tres caminos)
 //   disciplinas                        → DESCUBRIR MI ENTRENAMIENTO → goToSection('explore') (la puerta DESCUBRIR). descubrir → VER EL MÉTODO → goToSection('method'). Nunca se bloquea por no haber elegido disciplina o modo.
-//   método                             → RESERVAR EVALUACIÓN · 30 € → irAReservar() · entrenamiento → ELEGIR MI ENTRENAMIENTO (lleva al paso de elección de la máquina)
-//   sobre Chen · FAQ                   → RESERVAR · 30 € → irAReservar() (en la última estación de Chen, que trae su CTA propio, lo retira global.css)
+//   método                             → RESERVAR PRIMERA SESIÓN · 35 € → irAReservar() · entrenamiento → ELEGIR MI ENTRENAMIENTO (lleva al paso de elección de la máquina)
+//   sobre Chen · FAQ                   → RESERVAR · 35 € → irAReservar() (en la última estación de Chen, que trae su CTA propio, lo retira global.css)
 // El capítulo en pantalla lo marca el scroll; la FAQ no es un capítulo (cuelga después de Entrenamiento), así que se detecta por visibilidad.
 const sesion = existingPlans.find((p) => p.id === '1-1');
 const LOCAL_CTA = ['reserva']; // Reserva ES la reserva: sin CTA fijo redundante
@@ -51,7 +51,7 @@ export default function StickyCTA() {
     <div className="scta" data-chapter={chapter} data-cta={accion}>
       {/* El texto y el destino coinciden: desde DISCIPLINAS, «Descubrir mi entrenamiento» lleva a DESCUBRIR; ya dentro de DESCUBRIR, el paso siguiente es el MÉTODO. */}
       {accion === 'evaluacion' && (
-        <button type="button" className="scta__btn" onClick={() => irAReservar()}>Reservar evaluación · {sesion.precio} €</button>
+        <button type="button" className="scta__btn" onClick={() => irAReservar()}>Reservar primera sesión · {sesion.precio} €</button>
       )}
       {accion === 'entrenamiento' && (
         <button type="button" className="scta__btn" onClick={() => scrollToChapterProgress('slot', 0.5 / 4)}>Elegir mi entrenamiento</button>
