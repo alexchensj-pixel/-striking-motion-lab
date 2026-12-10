@@ -98,7 +98,7 @@ export default function Calendly({ fallbackHref = "https://calendly.com/alexchen
         <span className="sml-booking__eyebrow">SESIÓN PRIVADA · 60 MIN</span>
         <p>Elige el día y la hora que mejor te encajen.</p>
       </div>
-      {success && <div className="sml-booking__success" role="status">{success}</div>}
+      {success && <div className="sml-booking__success" role="status">{success}<p>¿Quieres tu propio equipo? Puedo llevártelo a la primera sesión · 65 €.</p></div>}
       <div className="sml-booking__layout">
         <div className="sml-booking__calendar">
           <div className="sml-booking__month">

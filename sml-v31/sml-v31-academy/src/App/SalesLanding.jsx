@@ -31,7 +31,7 @@ const technique = [
 ];
 const faqs = [
   ['¿Necesito experiencia previa?', 'No. Puedes empezar desde cero. Adaptamos la técnica, la intensidad y el ritmo a tu punto de partida.'],
-  ['¿Qué material necesito?', 'El material necesario para las sesiones lo aporto yo. No necesitas comprar nada para empezar.'],
+  ['¿Qué material necesito?', 'Yo llevo todo el material. No necesitas comprar nada para empezar. Si después de entrenar decides continuar y quieres tener tu propio equipo, tengo un kit opcional por 65 €: guantes, vendas y protector bucal.'],
   ['¿Puedo entrenar solo o en grupo?', 'Sí. Puedes elegir entrenamiento individual, en pareja o grupos reducidos, según disponibilidad.'],
   ['¿Cómo funciona la primera sesión?', 'Es una sesión privada presencial de 60 minutos. Cuesta 35 € y, si después contratas un plan mensual, se descuentan del primer pago.'],
   ['¿Hay permanencia?', 'No hay permanencia. La frecuencia y el plan se adaptan a tus objetivos y disponibilidad.'],

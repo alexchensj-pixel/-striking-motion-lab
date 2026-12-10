@@ -7,7 +7,7 @@ import {
   dossierItems, reserva, faq, empresas, cierre, waLink
 } from '../Data/Content.js';
 import { image, eci, entrenamientoMedia, fotosSesion } from '../Data/Media.js';
-import { existingPlans, kitInicio } from '../Data/Programs.js';
+import { existingPlans } from '../Data/Programs.js';
 import { RUTAS } from '../Data/Legal.js';
 import GrupoFinder from '../Experience/Slot/GrupoFinder.jsx';
 import CredentialGallery from './CredentialGallery.jsx';
@@ -380,36 +380,6 @@ function App() {
             </article>
           </>}
         </div>
-        <aside className="what-to-bring kit-upsell" aria-label="Equipamiento personal opcional">
-          <div className="kit-upsell-heading">
-            <p className="eyebrow">EXTRA OPCIONAL · NO NECESARIO PARA EMPEZAR</p>
-            <h3>Tu propio equipo. Tu elección.</h3>
-            <p>Si quieres tener tu propio material, puedes añadir este kit. Para empezar no necesitas comprar nada: yo llevo el equipo a las sesiones.</p>
-          </div>
-          <div className="kit-product-layout">
-            <div className="kit-product-gallery">
-              <div className="kit-product-main-image">
-                <img src={kitGloveImages[kitGloveColor]} alt={`Guantes de boxeo Venum ${kitGloveColor === 'black' ? 'negros' : 'azules'}`} loading="lazy" />
-              </div>
-              <div className="kit-color-picker" role="group" aria-label="Elige el color de los guantes">
-                <span className="kit-picker-label">COLOR DE LOS GUANTES</span>
-                <button type="button" className={`kit-color-option ${kitGloveColor === 'black' ? 'is-selected' : ''}`} aria-pressed={kitGloveColor === 'black'} onClick={() => setKitGloveColor('black')}><img src={kitGloveImages.black} alt="" /><span>Negro</span></button>
-                <button type="button" className={`kit-color-option ${kitGloveColor === 'blue' ? 'is-selected' : ''}`} aria-pressed={kitGloveColor === 'blue'} onClick={() => setKitGloveColor('blue')}><img src={kitGloveImages.blue} alt="" /><span>Azul</span></button>
-              </div>
-            </div>
-            <div className="kit-included">
-              <p className="kit-picker-label">EL KIT INCLUYE</p>
-              <div className="kit-included-item"><img src="/images/kit/wolon-wraps.webp" alt="Vendas de boxeo naranjas" loading="lazy" /><span><b>02</b> Vendas naranjas</span></div>
-              <div className="kit-included-item"><img src="/images/kit/skore-mouthguard.webp" alt="Protector bucal negro con caja" loading="lazy" /><span><b>03</b> Protector bucal</span></div>
-              <div className="kit-included-note">Un par de guantes + vendas + protector bucal</div>
-            </div>
-          </div>
-          <div className="kit-upsell-offer">
-            <div><strong className="kit-upsell-price">{money(kitInicio.precio)}</strong><span>Pago único · kit completo</span></div>
-            <a href={waLink(`Hola, quiero consultar el kit personal de entrenamiento de 65 €. Elijo los guantes de color ${kitGloveColor === 'black' ? 'negro' : 'azul'}.`)} target="_blank" rel="noopener noreferrer">Ver disponibilidad del kit {kitGloveColor === 'black' ? 'negro' : 'azul'} <span aria-hidden="true">↗</span></a>
-            <small>Se entrega y se abona en persona, en efectivo.</small>
-          </div>
-        </aside>
         <section className="training-experience" aria-labelledby="training-experience-title">
           <div className="training-experience-heading">
             <p className="eyebrow">ENTRENAMIENTO INDIVIDUAL · 60 MIN</p>
