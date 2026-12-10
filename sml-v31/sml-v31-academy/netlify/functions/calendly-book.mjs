@@ -54,19 +54,25 @@ export default async (request) => {
           parameter: typeof item?.parameter === "string" ? item.parameter.slice(0, 100) : null
         }))
       : [];
-    const message = redactDiagnosticText(payload?.message || payload?.title, 500)
+    const safeMessage = redactDiagnosticText(payload?.message || payload?.title, 500)
       || "No se ha podido confirmar la reserva. Prueba con otra hora.";
-
-    // Log only status and structural validation identifiers; never log free-text
-    // messages, names, email addresses, request bodies, headers, or credentials.
+    const detailSummary = details
+      .map((item) => [item.code, item.parameter, item.message].filter(Boolean).join(" / "))
+      .filter(Boolean)
+      .join(" | ");
+    // Log only status and structural identifiers; never free-text messages, names,
+    // email addresses, request bodies, headers, or credentials.
     console.error("[calendly-book] Calendly API rejected invitee", {
       status: response.status,
       detail_codes: details.map((item) => item.code).filter(Boolean),
       detail_parameters: details.map((item) => item.parameter).filter(Boolean)
     });
 
+    // Include sanitized diagnostics in the error string so the existing booking UI
+    // can display the actual Calendly rejection even if it ignores the details field.
+    const diagnosticSuffix = ` [Calendly HTTP ${response.status}${detailSummary ? `: ${detailSummary}` : ""}]`;
     return Response.json(
-      { error: message, details },
+      { error: `${safeMessage}${diagnosticSuffix}`, details, diagnostic: { provider: "Calendly", status: response.status } },
       { status: response.status >= 500 ? 502 : response.status, headers: { "Cache-Control": "no-store" } }
     );
   }
