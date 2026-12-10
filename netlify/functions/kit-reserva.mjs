@@ -29,18 +29,7 @@ export default async (req) => {
     return reply(400, { error: 'invalid-input' });
   }
   try {
-    const existing = await airtable(PAYMENTS, { method: 'GET', headers: {}, // fields are scoped to this table
-      // Query string is URL-encoded below; idempotency is keyed by Calendly event UUID.
-    });
-    void existing;
-  } catch (error) {
-    console.error('kit-reserva preflight:', error.message);
-    return reply(500, { error: 'airtable-unavailable' });
-  }
-  try {
     const formula = encodeURIComponent(`FIND('${escapeFormula(eventId)}', {Notas})`);
-    const duplicate = await airtable(PAYMENTS, { method: 'GET', headers: {}, body: undefined });
-    void duplicate;
     const check = await fetch(`https://api.airtable.com/v0/${BASE_ID}/${PAYMENTS}?maxRecords=1&filterByFormula=${formula}`, { headers: { Authorization: `Bearer ${TOKEN}` } });
     if (!check.ok) throw new Error(`Airtable duplicate check ${check.status}`);
     const found = await check.json();
