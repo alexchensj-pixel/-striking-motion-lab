@@ -77,10 +77,45 @@ export default async (request) => {
     );
   }
 
+  let kitPayment = null;
+  const kit = body?.kit;
+  const planNames = { arsenal: "Arsenal", striker: "Striker", "fight-iq": "Fight IQ" };
+  if (kit?.add === true && planNames[body?.selectedMonthlyPlan] && ["black", "blue"].includes(kit.color)) {
+    const airtableToken = Netlify.env.get("AIRTABLE_TOKEN");
+    const baseId = Netlify.env.get("AIRTABLE_BASE_ID");
+    const phone = String(body?.phone || "").trim();
+    if (!airtableToken || !baseId || phone.length < 6 || phone.length > 30) {
+      return Response.json({ error: "La reserva se ha confirmado, pero no se pudo registrar el kit. Contacta conmigo para dejarlo anotado." }, { status: 201, headers: { "Cache-Control": "no-store" } });
+    }
+    try {
+      const headers = { Authorization: `Bearer ${airtableToken}`, "Content-Type": "application/json" };
+      const contactsUrl = `https://api.airtable.com/v0/${baseId}/Contactos?filterByFormula=${encodeURIComponent(`{Teléfono}='${phone.replace(/'/g, "\\'")}'`)}&maxRecords=2`;
+      const contactResponse = await fetch(contactsUrl, { headers });
+      const contactData = await contactResponse.json();
+      if (!contactResponse.ok || contactData.records?.length > 1) throw new Error("No se pudo identificar el contacto de forma única.");
+      let contact = contactData.records?.[0];
+      if (!contact) {
+        const createContact = await fetch(`https://api.airtable.com/v0/${baseId}/Contactos`, { method: "POST", headers, body: JSON.stringify({ fields: { Nombre: name, Teléfono: phone } }) });
+        const created = await createContact.json();
+        if (!createContact.ok) throw new Error("No se pudo crear el contacto.");
+        contact = created;
+      }
+      const eventUri = payload?.resource?.event || "";
+      const payment = await fetch(`https://api.airtable.com/v0/${baseId}/Pagos`, { method: "POST", headers, body: JSON.stringify({ fields: { Importe: 55, Estado: "Pendiente", Concepto: `Kit Venum · ${kit.color === "black" ? "negro" : "azul"}`, Cliente: [contact.id], Notas: `Reserva Calendly: ${eventUri} · Plan seleccionado: ${planNames[body.selectedMonthlyPlan]} · Email: ${email}` } }) });
+      const paymentData = await payment.json();
+      if (!payment.ok) throw new Error("No se pudo registrar el pago pendiente.");
+      kitPayment = { status: "Pendiente", amount: 55 };
+    } catch (error) {
+      console.error("[calendly-book] Kit payment registration failed", { message: String(error?.message || "error").slice(0, 120) });
+      return Response.json({ ok: true, event: payload?.resource?.event || null, invitee: payload?.resource?.uri || null, kitPayment: null, message: "Tu sesión está reservada. El kit quedó pendiente de registro; te contactaré para confirmarlo." }, { status: 201, headers: { "Cache-Control": "no-store" } });
+    }
+  }
+
   return Response.json({
     ok: true,
     event: payload?.resource?.event || null,
     invitee: payload?.resource?.uri || null,
-    message: "Tu sesión está reservada. Recibirás la confirmación en tu correo."
+    kitPayment,
+    message: kitPayment ? "Tu sesión está reservada y el kit ha quedado anotado como pago pendiente." : "Tu sesión está reservada. Recibirás la confirmación en tu correo."
   }, { status: 201, headers: { "Cache-Control": "no-store" } });
 };

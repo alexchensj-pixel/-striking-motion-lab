@@ -23,6 +23,7 @@ export default function Reserva() {
   const status = useStore((s) => s.bookingState);
   const setStatus = useStore((s) => s.setBookingState);
   const openBooking = useStore((s) => s.openBooking);
+  const selectedMonthlyPlan = useStore((s) => s.selectedMonthlyPlan);
   const reserving = status !== 'idle';
   const body = useRef(null);
   useStation(body, 'puerta', { d0: 5, min: 0.55, max: 1 });
@@ -43,7 +44,7 @@ export default function Reserva() {
             <h2 className="h2">{reserva.titulo}</h2>
             <p className="ph-text">{reserva.texto}</p>
 
-            <Calendly url={site.calendly} fallbackHref={site.calendlyBase} />
+            <Calendly url={site.calendly} fallbackHref={site.calendlyBase} selectedMonthlyPlan={selectedMonthlyPlan} />
             <p className="ph-text rs__legal"><LegalLinks /></p>
             {status === 'confirmed' && <p className="rs__ok">Reserva confirmada.</p>}
           </div>
