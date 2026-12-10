@@ -30,6 +30,7 @@ export default function MobileHome() {
         <div className="mh__proofline"><span>▥</span> ANÁLISIS TÉCNICO PERSONALIZADO</div>
         <div className="mh__proofline"><span>⌖</span> ENTRENAMIENTO ADAPTADO A TU NIVEL</div>
         <a className="mh__cta" href="#reserva">RESERVAR PRIMERA SESIÓN · 35 € ↗</a>
+        <div className="mh__proofline"><span>⌖</span> MADRID · TU ZONA, PARQUE O DOMICILIO · CONSULTA TU BARRIO</div>
         <a className="mh__quiet" href="#metodo">CONOCER EL MÉTODO ↓</a>
       </div>
     </section>

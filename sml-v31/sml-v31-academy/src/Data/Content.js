@@ -41,7 +41,7 @@ export const hero = {
   titulo: ['Entrenamiento privado', 'de deportes de combate', 'en Madrid.'],
   disciplinasLinea: 'Boxeo · K1 · Muay Thai',
   ctaReservar: 'Reservar primera sesión · 35 €',
-  contexto: 'Madrid · Sesiones privadas · Grupos reducidos',
+  contexto: 'Madrid · En tu zona · En parques · A domicilio',
   kicker: 'Madrid · Muay Thai · Boxeo · Kickboxing · K1',
   // Sin uso en pantalla. Reescrito: la web no recomienda disciplina automáticamente.
   texto: 'Entrenamiento privado de deportes de contacto en Madrid.',
@@ -363,7 +363,7 @@ export const faq = [
   { q: '¿Puedo empezar antes de contratar un plan?', a: `Sí. ${evaluacionInicialTexto}` },
   { q: '¿Cómo funciona la reserva?', a: 'Directamente desde la web: eliges día y hora disponible en el calendario y confirmas. Si no encuentras un horario que te encaje, puedes escribirme por WhatsApp para buscar una alternativa. El pago de la sesión se gestiona aparte, no online.' },
   { q: '¿Tengo que competir?', a: 'No. El entrenamiento puede orientarse a técnica y bienestar sin ninguna intención de competir.' },
-  { q: '¿Entrenáis a domicilio en toda Madrid?', a: 'Sí, con todo el material incluido. La disponibilidad concreta se confirma por WhatsApp.' },
+  { q: '¿En qué zonas entrenas y dónde podemos quedar?', a: 'Entreno en distintas zonas de Madrid. Podemos quedar en un parque o entrenar a domicilio; dime tu barrio y te confirmo si llego y qué opción está disponible. El punto exacto se acuerda antes de reservar.' },
 ];
 
 export const empresas = {

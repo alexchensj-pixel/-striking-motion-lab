@@ -240,6 +240,7 @@ function App() {
             <div className="hero-actions hero-actions--editorial">
               <a className="primary-cta" href="#reserva"><span>Reservar primera sesión · 35 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
+            <p className="hero-cta-note">Madrid · En tu zona, en un parque o a domicilio. Dime tu barrio y confirmo disponibilidad.</p>
             <p className="hero-cta-note">Primera sesión · 60 minutos · 35 €. Si contratas un plan mensual, descontamos los 35 € del primer pago.</p>
           </div>
           <aside className="hero-spatial-console" aria-label="Elige cómo quieres entrenar">
