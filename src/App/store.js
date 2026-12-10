@@ -32,19 +32,12 @@ export const useStore = create((set) => ({
   setExploreFocus: (f) => set((s) => (f === 'disciplinas' || f === 'modos' ? (s.exploreFocus === f ? s : { exploreFocus: f }) : s)),
 
   // Decisiones de la persona que viajan entre secciones (se rellenan según cada sección las implemente).
-  // EXPLORE (V22 · paso 3) — dos decisiones, una detrás de otra, y las dos son la CAUSA de lo que ocurre en pantalla y en el 3D:
-  //   selectedTrainingMode = «¿cómo quieres entrenar?» → 'aprender' | 'entrenar' | 'peleador' | 'sparring' | 'competir' | null.
-  //                          Son FORMAS de entrenar, no niveles (no hay principiante / intermedio / avanzado).
-  //                          (El campo existía desde el paso 1 con el comentario «formato 1-1 | duo | grupo»; el formato de sesión
-  //                          vive en selectedFormat, más abajo, así que no se pierde ningún concepto.)
-  //   selectedDiscipline   → 'boxeo' | 'k1' | 'muay-thai' | null. Es el ÚNICO estado de disciplina: la UI, el personaje, el vídeo,
-  //                          la luz y la cámara 3D lo leen directamente (ya no existe un «focusedDiscipline» paralelo).
   selectedTrainingMode: null,
   selectTrainingMode: (id) => set({ selectedTrainingMode: id }),
-  // TRAINING (V22 · paso 5) — tres preguntas, en este orden. Ninguna toca selectedTrainingMode (que es de EXPLORE):
-  //   selectedGoal      = «¿Qué buscas?»              → 'tecnica' | 'bienestar' | 'competir' | null
-  //   selectedFormat    = «¿Cómo quieres entrenar?»   → '1-1' | 'duo' | 'grupo' | 'hibrido' | null
-  //   selectedFrequency = «¿Cuánto puedes entrenar?»  → '1-dia' | '2-dias' | '3-dias' | 'variable' | null
+  selectedDiscipline: null,
+  selectDiscipline: (id) => set({ selectedDiscipline: id }),
+
+  // TRAINING
   selectedGoal: null,
   selectGoal: (id) => set({ selectedGoal: id }),
   selectedFormat: null,
@@ -52,38 +45,29 @@ export const useStore = create((set) => ({
   selectedFrequency: null,
   selectFrequency: (v) => set({ selectedFrequency: v }),
 
-  // 02 EXPLORE — disciplina elegida: la decisión que el usuario se lleva consigo al resto del recorrido (02 → 06) y la que
-  // gobierna el 3D de EXPLORE (personaje, vídeo, luz, cámara). null = vista general de las tres.
-  selectedDiscipline: null,
-  selectDiscipline: (id) => set({ selectedDiscipline: id }),
+  // Plan mensual elegido: habilita el upsell de kit solo en el flujo de planes mensuales.
+  bookingPlan: null,
+  setBookingPlan: (id) => set({ bookingPlan: id }),
 
   // 03 Método (Asesoría + Lab): subestado de la pantalla; lo escribe AsesoriaLab y lo lee el HUD.
   substage: 'apertura',
   setSubstage: (id) => set({ substage: id }),
 
   // 04 Slot
-  // Plan híbrido fijado en la Scene 04: { total, modalidades: [{ tipo, cantidad }] } | null. Lo lee Reserva.
   planHibrido: null,
   setPlanHibrido: (plan) => set({ planHibrido: plan }),
 
-  // 06 Reserva — bookingState sustituye a los antiguos reservaOpen + reservationStatus (misma función, un solo estado):
-  //   'idle'      → calendario cerrado
-  //   'open'      → calendario abierto (lo activan BOOK, el hero, el CTA fijo y la navegación)
-  //   'pending'   → reserva en curso (reservado para la integración real)
-  //   'confirmed' → Calendly ha confirmado la cita
+  // 06 Reserva
   bookingState: 'idle',
   setBookingState: (v) => set({ bookingState: v }),
-  // Abre el calendario sin degradar una reserva ya pendiente o confirmada.
   openBooking: () => set((s) => (s.bookingState === 'idle' ? { bookingState: 'open' } : s)),
 
-  // B2B — «Quiero contratar una experiencia». Recorrido propio (Experience/B2B) que se abre como otra puerta del mismo universo:
-  // no toca capítulos, cámara ni scroll; al cerrar, la persona vuelve exactamente donde estaba.
+  // B2B
   b2bOpen: false,
   openB2B: () => set({ b2bOpen: true, estudioOpen: false, activeSection: 'experiences' }),
   closeB2B: () => set((s) => ({ b2bOpen: false, activeSection: sectionForChapter(s.activeChapter, s.exploreFocus) ?? 'home' })),
 
-  // ESTUDIO DE COMBATE — capa de profundización del método (Nivel 2). Otra puerta del mismo universo, igual que Experiences:
-  // overlay propio, no toca capítulos, cámara ni scroll; al cerrar, la persona vuelve exactamente donde estaba. Excluyente con B2B.
+  // ESTUDIO DE COMBATE
   estudioOpen: false,
   openEstudio: () => set({ estudioOpen: true, b2bOpen: false, activeSection: 'estudio' }),
   closeEstudio: () => set((s) => ({ estudioOpen: false, activeSection: sectionForChapter(s.activeChapter, s.exploreFocus) ?? 'home' })),
