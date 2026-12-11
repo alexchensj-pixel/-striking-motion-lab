@@ -120,6 +120,8 @@ function App() {
   const [showGroupFinder, setShowGroupFinder] = useState(false);
   const [activeService, setActiveService] = useState('individual');
   const [progressFrequency, setProgressFrequency] = useState(1);
+  const [showTrajectory, setShowTrajectory] = useState(false);
+  const [showMoreReviews, setShowMoreReviews] = useState(false);
   const [selectedMonthlyPlan, setSelectedMonthlyPlan] = useState(null);
   const [bookingVisible, setBookingVisible] = useState(false);
   const [worldReady, setWorldReady] = useState(false);
@@ -234,6 +236,7 @@ function App() {
         <div className="hero-spatial-layout">
           <div className="hero-spatial-copy">
             <p className="hero-overline">{hero.kicker}</p>
+            <p className="hero-emotional-line">Entrena con alguien que controla su fuerza para que puedas centrarte en aprender.</p>
             <h1>{spatialHeroTitle.map((line, i) => <React.Fragment key={line}>{line}{i < spatialHeroTitle.length - 1 && <br/>}</React.Fragment>)}</h1>
             <p className="hero-subtitle">Técnica de competición. A tu medida.</p>
             <p className="hero-context">Sesiones individuales y grupos reducidos de Muay Thai, boxeo y kickboxing, con una progresión técnica adaptada a tus objetivos.</p>
@@ -283,6 +286,7 @@ function App() {
                   { weeks: 'SEM. 7–8', title: 'Ganar continuidad', detail: 'Repites los fundamentos con más fluidez y terminas con el bloque de resistencia.' }
                 ],
                 outcome: 'Puedes llegar a ejecutar los golpes fundamentales con una técnica más clara y controlada.',
+                next: 'Y DESPUÉS · Sigue reforzando los fundamentos con Academy y las correcciones de tus vídeos. Si quieres más aplicación, puedes aumentar la frecuencia y trabajar combinaciones y defensa en Striker.',
                 note: 'Arsenal se centra en construir los fundamentos. No incluye trabajo profundo de defensa ni sparring.'
               },
               2: {
@@ -295,6 +299,7 @@ function App() {
                   { weeks: 'SEM. 7–8', title: 'Aplicar con intención', detail: 'Practicas combinaciones con intención, adaptadas a tus objetivos y al nivel que hayas alcanzado.' }
                 ],
                 outcome: 'Puedes llegar a dejar de repetir movimientos de forma aislada y empezar a aplicarlos con más criterio.',
+                next: 'Y DESPUÉS · Consolida las combinaciones y tu plan individual. Si buscas profundizar en timing, táctica y trabajo orientado al combate, puedes continuar hacia Fight IQ.',
                 note: 'La mayor frecuencia permite alternar técnica, aplicación en paos, tibiales y defensa progresiva.'
               },
               3: {
@@ -307,6 +312,7 @@ function App() {
                   { weeks: 'SEM. 7–8', title: 'Tomar decisiones', detail: 'Introducimos decisiones tácticas y, cuando corresponda por tu nivel, control técnico y confianza, sparring conmigo de forma supervisada y adaptada.' }
                 ],
                 outcome: 'Puedes llegar a desenvolverte con más autonomía dentro de un entrenamiento orientado al combate.',
+                next: 'Y DESPUÉS · El trabajo continúa según tu evolución: afinar técnica, timing y táctica, y avanzar hacia ejercicios de combate más complejos solo cuando estés preparado.',
                 note: 'El sparring no es una meta automática de la semana ocho. Si empiezas desde cero, puede que todavía no corresponda introducirlo.'
               }
             }[progressFrequency];
@@ -319,9 +325,19 @@ function App() {
                 </li>)}
               </ol>
               <div className="eight-week-outcome"><span>PUEDES LLEGAR A</span><p>{progress.outcome}</p></div>
+              <div className="eight-week-next"><span>{progress.next.split(' · ')[0]}</span><p>{progress.next.split(' · ').slice(1).join(' · ')}</p></div>
               {progress.note && <p className="eight-week-plan-note">{progress.note}</p>}
             </div>;
           })()}
+          <div className="eight-week-video-example">
+            <p className="eyebrow">EJEMPLO ORIENTATIVO · NO ES UN CASO REAL</p>
+            <h3>Qué podrías comparar en un antes y después.</h3>
+            <div className="eight-week-video-compare">
+              <article><span>AL EMPEZAR</span><p>El jab sale principalmente del brazo y cuesta coordinar la rotación del cuerpo.</p></article>
+              <article><span>CON LA PRÁCTICA</span><p>Puedes empezar a acompañar el golpe con la rotación, recuperar la guardia y mantener mejor el equilibrio.</p></article>
+            </div>
+            <small>La prueba visual adecuada será un vídeo real del mismo alumno, con su autorización, comparando la misma técnica.</small>
+          </div>
           <div className="eight-week-academy">
             <div><p className="eyebrow">MI SML + ACADEMY · EN LOS TRES PLANES</p><h3>Lo que trabajas en clase continúa entre sesiones.</h3><p>Los vídeos de tus clases te permiten revisar lo que has trabajado. En Academy puedes estudiar la ejecución técnica de cada golpe y volver a la siguiente sesión con referencias más claras para practicar y corregir.</p></div>
             <ol><li><strong>Observa</strong><span>Revisa tus propios vídeos.</span></li><li><strong>Estudia</strong><span>Consulta en Academy la técnica correcta.</span></li><li><strong>Practica</strong><span>Trabaja lo aprendido entre sesiones.</span></li><li><strong>Comprueba</strong><span>Revisamos tu evolución al volver a entrenar.</span></li></ol>
@@ -501,11 +517,27 @@ function App() {
       <div id="alex" className="journey-section content-section founder-section">
         <div className="section-meta"><span>04 / 05</span><span>SOBRE ALEX</span></div>
         <p className="eyebrow">COACH / COMPETIDOR</p><h2>Experiencia dentro y fuera del ring.</h2>
-        <p className="lead founder-intro">Compito en Muay Thai y K1. Esa experiencia se traduce en sesiones adaptadas a tu nivel: fundamentos claros, correcciones técnicas y una progresión con sentido. No necesitas experiencia previa ni objetivos de competición.</p>
-        <CredentialGallery items={credentialItems} />
-        <div className="founder-human"><figure><img src={image.chenAzotea} alt="Alex, entrenador de Striking Motion Lab" loading="lazy"/><figcaption>Alex · Entrenador</figcaption></figure><figure><img src={image.chenRing} alt="Alex compitiendo en el ring" loading="lazy"/><figcaption>Experiencia en competición · FEKM / WAKO</figcaption></figure></div>
-        <div className="founder-human founder-human--portrait"><figure><img src={fotosSesion.competicion[0].src} width={fotosSesion.competicion[0].width} height={fotosSesion.competicion[0].height} alt="Competición: imagen de apoyo visual de la trayectoria deportiva" loading="lazy" decoding="async"/><figcaption>Competición · Trayectoria</figcaption></figure><figure><img src={fotosSesion.competicion[1].src} width={fotosSesion.competicion[1].width} height={fotosSesion.competicion[1].height} alt="Apoyo visual de la experiencia en competición" loading="lazy" decoding="async"/><figcaption>Apoyo visual · Competición</figcaption></figure></div>
-        {dossierItems.filter((item) => item.id !== 'metodo').map((item) => <article className="proof-card" key={item.id}><small>{item.label}</small>{item.titulo && <h3>{item.titulo}</h3>}{item.datos?.map(([a, b]) => <p key={a}><b>{a}:</b> {b}</p>)}{item.texto?.map((line, i) => <p key={i}>{line}</p>)}{item.resenas?.map((review, i) => <blockquote key={review.autor || i}>“{typeof review === 'string' ? review : review.texto}”{review.autor && <cite>— {review.autor}</cite>}</blockquote>)}{item.enlace && <a href={item.enlace.href} target="_blank" rel="noopener noreferrer">{item.enlace.label} ↗</a>}</article>)}
+        <p className="lead founder-intro">Compito en K1 y Muay Thai. Mi trabajo es adaptar cada sesión a tu nivel y ayudarte a aprender con técnica, control y confianza.</p>
+        <ul className="founder-proof-points" aria-label="Experiencia y acreditación">
+          <li><strong>K1 · −57 kg</strong><span>Competidor</span></li>
+          <li><strong>3.º puesto</strong><span>Copa de España 2025</span></li>
+          <li><strong>FEKM</strong><span>Licencia federativa</span></li>
+        </ul>
+        <button type="button" className="founder-disclosure-toggle" aria-expanded={showTrajectory} onClick={() => setShowTrajectory((value) => !value)}>{showTrajectory ? 'Ocultar trayectoria' : 'Ver trayectoria'} <span>{showTrajectory ? '−' : '+'}</span></button>
+        {showTrajectory && <div className="founder-trajectory-details">
+          <CredentialGallery items={credentialItems} />
+          <div className="founder-human"><figure><img src={image.chenAzotea} alt="Alex, entrenador" loading="lazy"/><figcaption>Alex · Entrenador</figcaption></figure><figure><img src={image.chenRing} alt="Alex compitiendo en el ring" loading="lazy"/><figcaption>Experiencia en competición · FEKM / WAKO</figcaption></figure></div>
+          <div className="founder-human founder-human--portrait"><figure><img src={fotosSesion.competicion[0].src} width={fotosSesion.competicion[0].width} height={fotosSesion.competicion[0].height} alt="Imagen de trayectoria deportiva" loading="lazy" decoding="async"/><figcaption>Competición · Trayectoria</figcaption></figure><figure><img src={fotosSesion.competicion[1].src} width={fotosSesion.competicion[1].width} height={fotosSesion.competicion[1].height} alt="Imagen de apoyo de competición" loading="lazy" decoding="async"/><figcaption>Competición</figcaption></figure></div>
+        </div>}
+        <section className="founder-reviews" aria-labelledby="founder-reviews-title">
+          <p className="eyebrow">ALUMNOS</p><h3 id="founder-reviews-title">Lo que dicen quienes ya entrenan.</h3>
+          <blockquote className="founder-review-featured">“El gimnasio nunca fue para mí. Chen es muy paciente, explica las técnicas con claridad y se adapta a mi ritmo.”<cite>— Cris · Reseña de Google</cite></blockquote>
+          <button type="button" className="founder-disclosure-toggle" aria-expanded={showMoreReviews} onClick={() => setShowMoreReviews((value) => !value)}>{showMoreReviews ? 'Ocultar otras opiniones' : 'Ver otras opiniones'} <span>{showMoreReviews ? '−' : '+'}</span></button>
+          {showMoreReviews && <div className="founder-review-list">
+            {dossierItems.find((item) => item.id === 'resenas')?.resenas.filter((review) => review.autor !== 'Cris').map((review) => <blockquote key={review.autor}>“{review.texto}”<cite>— {review.autor}</cite></blockquote>)}
+          </div>}
+          <a className="founder-google-link" href={site.maps} target="_blank" rel="noopener noreferrer">Ver reseñas en Google Maps ↗</a>
+        </section>
         </div>
         <div className="training-experience-booking founder-booking-cta"><div><span className="eyebrow">TU PRIMER PASO</span><h3>Empieza con una sesión individual.</h3><p>60 minutos · Adaptada a tu nivel · Sin compromiso de continuidad.</p></div><a className="primary-cta" href="#reserva" onClick={() => setSelectedMonthlyPlan(null)}>Reservar sesión · 35 € <span aria-hidden="true">↗</span></a></div>
       </Chapter>

@@ -39,3 +39,41 @@
  .eight-week-stage-copy p{font-size:13px}
  .eight-week-outcome{margin-top:6px}
 }
+
+/* Conversion clarity: next step, honest proof example and compact founder section. */
+.eight-week-next{margin-top:16px;padding:14px 16px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.025)}
+.eight-week-next>span,.eight-week-video-compare article>span{font-size:10px;letter-spacing:.13em;font-weight:800;color:#e05a2b}
+.eight-week-next p{margin:6px 0 0;color:rgba(242,239,232,.76);font-size:13px;line-height:1.6}
+.eight-week-video-example{max-width:950px;margin:26px auto 0;padding:20px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.18)}
+.eight-week-video-example .eyebrow{margin:0;color:#e05a2b;font-size:10px;letter-spacing:.13em;font-weight:800}
+.eight-week-video-example h3{margin:8px 0 14px;font-size:clamp(18px,2.4vw,24px)}
+.eight-week-video-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.eight-week-video-compare article{padding:14px;border-top:1px solid rgba(255,255,255,.18)}
+.eight-week-video-compare p{margin:7px 0 0;color:rgba(242,239,232,.75);font-size:13px;line-height:1.6}
+.eight-week-video-example>small{display:block;margin-top:12px;color:rgba(242,239,232,.48);font-size:11px;line-height:1.5}
+.hero-emotional-line{max-width:520px;margin:0 0 16px;color:#f2efe8;font-size:clamp(17px,2vw,22px);font-weight:600;line-height:1.35;letter-spacing:-.02em}
+.founder-proof-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:20px 0 16px}
+.founder-proof-points li{padding:13px;border-top:2px solid #e05a2b;background:rgba(255,255,255,.035)}
+.founder-proof-points strong,.founder-proof-points span{display:block}
+.founder-proof-points strong{font-size:17px;color:#f2efe8}
+.founder-proof-points span{margin-top:4px;color:rgba(242,239,232,.6);font-size:11px;line-height:1.4}
+.founder-disclosure-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:900px;min-height:48px;padding:10px 0;border:0;border-bottom:1px solid rgba(255,255,255,.18);background:transparent;color:#f2efe8;text-align:left;font:700 13px 'DM Sans',sans-serif;cursor:pointer}
+.founder-disclosure-toggle span{color:#e05a2b;font-size:20px}
+.founder-trajectory-details{padding-top:18px}
+.founder-reviews{max-width:900px;margin:30px 0 0}
+.founder-reviews>.eyebrow{color:#e05a2b;font-size:10px;letter-spacing:.14em;font-weight:800}
+.founder-reviews h3{margin:8px 0 14px;font-size:clamp(22px,3vw,30px)}
+.founder-review-featured,.founder-review-list blockquote{margin:0;padding:18px 20px;border-left:2px solid #e05a2b;background:rgba(255,255,255,.04);color:#f2efe8;font-size:15px;line-height:1.65}
+.founder-review-featured cite,.founder-review-list cite{display:block;margin-top:10px;color:rgba(242,239,232,.58);font-size:11px;font-style:normal}
+.founder-review-list{display:grid;gap:10px;margin-top:14px}
+.founder-review-list blockquote{font-size:13px;color:rgba(242,239,232,.8)}
+.founder-google-link{display:inline-block;margin-top:16px;color:#f2efe8;text-decoration-color:#e05a2b;text-underline-offset:5px;font-size:12px;font-weight:700}
+@media(max-width:680px){
+ .eight-week-video-example{padding:16px}
+ .eight-week-video-compare{grid-template-columns:1fr;gap:6px}
+ .founder-proof-points{gap:7px}
+ .founder-proof-points li{padding:10px 8px}
+ .founder-proof-points strong{font-size:14px}
+ .founder-proof-points span{font-size:10px}
+ .founder-review-featured{padding:15px;font-size:14px}
+}
