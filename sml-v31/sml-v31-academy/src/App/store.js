@@ -48,6 +48,8 @@ export const useStore = create((set) => ({
   selectFormat: (id) => set({ selectedFormat: id }),
   selectedFrequency: null,
   selectFrequency: (v) => set({ selectedFrequency: v }),
+  selectedMonthlyPlan: null,
+  selectMonthlyPlan: (id) => set({ selectedMonthlyPlan: id }),
 
   // 02 EXPLORE — disciplina elegida: la decisión que el usuario se lleva consigo al resto del recorrido (02 → 06) y la que
   // gobierna el 3D de EXPLORE (personaje, vídeo, luz, cámara). null = vista general de las tres.

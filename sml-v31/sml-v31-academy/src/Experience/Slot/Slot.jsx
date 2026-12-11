@@ -92,6 +92,7 @@ export default function Slot() {
   const frequency = useStore((s) => s.selectedFrequency);
   const selectFormat = useStore((s) => s.selectFormat);
   const selectFrequency = useStore((s) => s.selectFrequency);
+  const selectMonthlyPlan = useStore((s) => s.selectMonthlyPlan);
   const setPlanHibrido = useStore((s) => s.setPlanHibrido);
   const [paso, setPaso] = useState(0); // paso en curso (lo fija el progreso del capítulo, igual que la cámara)
   const [via, setVia] = useState(null); // 'directo' | 'frecuencia': qué camino ha tocado la persona por último (solo local; manda en el RESULTADO del rail)
@@ -145,10 +146,10 @@ export default function Slot() {
     selectFormat(id); reflectDrum(FACE_DE_FORMATO[id]);
     if (id === 'grupo') abrirGrupo('directo'); else setBuscando(false);
   };
-  const pickFreq = (v) => { setVia('frecuencia'); setBuscando(false); selectFrequency(v); pingMachine(); };
+  const pickFreq = (v) => { setVia('frecuencia'); setBuscando(false); selectFrequency(v); selectMonthlyPlan(({ '1-dia': 'arsenal', '2-dias': 'striker', '3-dias': 'fight-iq' })[v] || null); pingMachine(); };
   const configurar = () => { setVia('frecuencia'); setBuscando(false); pingMachine(); irAPaso(PASO.frecuencia); };
   const volverDirecto = () => { setVia('directo'); setBuscando(false); irAPaso(PASO.directo); };
-  const limpiar = () => { selectFormat(null); selectFrequency(null); setBuscando(false); setVia(null); pingMachine(); };
+  const limpiar = () => { selectFormat(null); selectFrequency(null); selectMonthlyPlan(null); setBuscando(false); setVia(null); pingMachine(); };
   const picks = { frecuencia: [frequency, pickFreq] };
   const pregunta = (id) => { const q = preguntas.find((x) => x.id === id); return <Opciones pregunta={q} value={picks[id][0]} onPick={picks[id][1]} />; };
   const actual = PASOS[paso].id;

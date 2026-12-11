@@ -20,7 +20,7 @@ async function loadRange(start, end, signal) {
   return payload.collection || [];
 }
 
-export default function Calendly({ fallbackHref = "https://calendly.com/alexchensj" } = {}) {
+export default function Calendly({ fallbackHref = "https://calendly.com/alexchensj", selectedMonthlyPlan = null } = {}) {
   const [month, setMonth] = useState(() => new Date(new Date().toLocaleString("en-US", { timeZone: MADRID })));
   const [slots, setSlots] = useState([]);
   const [selectedDay, setSelectedDay] = useState("");
@@ -31,6 +31,9 @@ export default function Calendly({ fallbackHref = "https://calendly.com/alexchen
   const [success, setSuccess] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [kitChoice, setKitChoice] = useState("no");
+  const [kitColor, setKitColor] = useState("black");
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
 
   const monthDays = useMemo(() => {
@@ -82,7 +85,7 @@ export default function Calendly({ fallbackHref = "https://calendly.com/alexchen
     try {
       const response = await fetch("/api/calendly/book", {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name, email, start_time: selectedSlot, privacyAccepted, website: new FormData(event.currentTarget).get("website") || "" })
+        body: JSON.stringify({ name, email, phone, start_time: selectedSlot, privacyAccepted, selectedMonthlyPlan, kit: selectedMonthlyPlan && kitChoice === "yes" ? { add: true, color: kitColor } : null, website: new FormData(event.currentTarget).get("website") || "" })
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(friendlyBookingError(payload.error || "No se pudo completar la reserva."));
@@ -90,7 +93,7 @@ export default function Calendly({ fallbackHref = "https://calendly.com/alexchen
       setSelectedSlot(""); setSlots(current => current.filter(slot => slot.start_time !== selectedSlot));
     } catch (e) { setError(friendlyBookingError(e.message || "No se pudo completar la reserva.")); }
     finally { setBooking(false); }
-  }, [selectedSlot, booking, name, email]);
+  }, [selectedSlot, booking, name, email, phone, privacyAccepted, selectedMonthlyPlan, kitChoice, kitColor]);
 
   return (
     <section className="sml-booking" aria-label="Calendario de reserva">
@@ -133,6 +136,7 @@ export default function Calendly({ fallbackHref = "https://calendly.com/alexchen
             <p className="sml-booking__chosen">{new Intl.DateTimeFormat("es-ES", { weekday: "short", day: "numeric", month: "short", timeZone: MADRID }).format(new Date(selectedSlot))} · {timeLabel(selectedSlot)} · 60 min</p>
             <label>Nombre<input autoComplete="name" required maxLength="120" value={name} onChange={e => setName(e.target.value)} placeholder="Tu nombre" /></label>
             <label>Correo electrónico<input type="email" autoComplete="email" required maxLength="254" value={email} onChange={e => setEmail(e.target.value)} placeholder="tu@email.com" /></label>
+            {selectedMonthlyPlan && <section className="sml-kit" aria-label="Kit opcional Venum"><span className="sml-booking__eyebrow">COMPLETA TU EQUIPO DE ENTRENAMIENTO</span><p>Añade tu kit Venum por solo 55 € al contratar tu plan.</p><p className="sml-kit__detail">Si lo añades, se suman 55 € al importe de tu plan. Si continúas sin kit, no se añade ningún importe.</p><p className="sml-kit__detail">Guantes Venum nuevos, vendas, protector bucal y bolsa.</p><div className="sml-kit__choices"><button type="button" aria-pressed={kitChoice === "yes"} data-selected={kitChoice === "yes"} onClick={() => setKitChoice("yes")}>Añadir kit · +55 €</button><button type="button" aria-pressed={kitChoice === "no"} data-selected={kitChoice === "no"} onClick={() => setKitChoice("no")}>Continuar sin kit</button></div>{kitChoice === "yes" && <><div className="sml-kit__colors"><label><input type="radio" name="kit-color" checked={kitColor === "black"} onChange={() => setKitColor("black")} /> Negro</label><label><input type="radio" name="kit-color" checked={kitColor === "blue"} onChange={() => setKitColor("blue")} /> Azul</label></div><label>Teléfono<input type="tel" autoComplete="tel" required maxLength="30" value={phone} onChange={e => setPhone(e.target.value)} placeholder="Tu teléfono" /></label></>}</section>}
             <label className="sml-booking__privacy"><input type="checkbox" required checked={privacyAccepted} onChange={e => setPrivacyAccepted(e.target.checked)} /><span>He leído y acepto la <a href="/privacidad" target="_blank" rel="noopener noreferrer">política de privacidad</a>.</span></label>
             <button className="sml-booking__submit" type="submit" disabled={booking}>{booking ? "Confirmando…" : "Confirmar reserva"}</button>
           </form>}

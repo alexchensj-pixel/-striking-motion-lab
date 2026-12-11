@@ -23,7 +23,7 @@ export const waLink = (msg) => `https://wa.me/${site.whatsapp}${msg ? `?text=${e
 
 // Frases ya aprobadas que estaban repetidas en Chen y en la FAQ. Se definen una sola vez para poder usarlas
 // en el momento en que el cliente necesita entenderlas (Scene 03, Scene 04, FAQ) sin reescribirlas.
-export const evaluacionInicialTexto = 'Empiezas con la Evaluación inicial: sesión presencial y privada (30€). Sirve para analizar tu punto de partida y construir tu plan a medida. Si después contratas un plan mensual, los 30 € se descuentan del primer mes.';
+export const evaluacionInicialTexto = 'Empiezas con una sesión privada de 35 €. Sirve para analizar tu punto de partida y construir tu plan a medida. Si después contratas un plan mensual, los 35 € se descuentan del primer mes.';
 export const materialTexto = 'El material necesario para las sesiones lo aporta Striking Motion Lab: no necesitas comprar nada para empezar.';
 
 // --- 01 Entrada ---
@@ -268,17 +268,17 @@ export const advisorySubstages = [
 // Cierre integrado en el quinto paso de la metodología.
 export const metodoCierre = ['Mucho más que entrenar.', 'Aprende, comprende tu movimiento y construye tu propia evolución.'];
 
-// EVALUACIÓN INICIAL — producto concreto dentro del paso 02 · TE OBSERVO (aplicación práctica de «te observo»).
+// PRIMERA SESIÓN PRIVADA — aplicación práctica del paso 02 · TE OBSERVO.
 // CTA principal → BOOK existente (goToSection('book')). CTA secundario → información contextual en el propio paso (sin página nueva).
 export const evaluacionInicial = {
   kicker: 'Primera sesión',
   kickerMetodo: 'Tu primer paso', // rótulo en Método (V27 MAPA · paso 5); Chen sigue usando `kicker`
-  // La evaluación inicial cuesta 30 €; la sesión privada ordinaria cuesta 35 €.
-  titulo: 'Evaluación inicial · sesión privada',
-  precio: '30 €',
+  // La primera sesión privada cuesta 35 €; no es un servicio distinto.
+  titulo: 'Primera sesión privada',
+  precio: '35 €',
   texto: 'Una primera sesión privada para conocerte, observar cómo te mueves y entender qué necesitas.',
-  nota: 'Si continúas con un plan mensual, los 30 € se descuentan del primer pago mensual.',
-  cta: 'Reservar evaluación',
+  nota: 'Si después contratas un plan mensual, los 35 € se descuentan del primer pago mensual.',
+  cta: 'Reservar sesión',
   ctaMas: 'Quiero saber más',
   // Contexto que se despliega con «Quiero saber más»: los mismos pasos del método aplicados a la primera sesión.
   mas: [
@@ -336,18 +336,18 @@ export const dossierItems = [
 
 // --- 06 Reserva ---
 export const reserva = {
-  titulo: 'Sesión individual · 35 €',
+  titulo: 'Sesión privada · 35 €',
   subtitulo: 'Reserva directa',
   texto: 'Elige día y hora. En la sesión conoceré tu nivel, trabajaremos la técnica y definiremos qué quieres mejorar.',
   // Dos caminos: reservar ya (calendario directo) o descubrir antes de decidir.
   caminos: {
-    directo: { titulo: 'YA SÉ LO QUE QUIERO', accion: 'Sesión individual · 35 € → elige día y hora.' },
+    directo: { titulo: 'YA SÉ LO QUE QUIERO', accion: 'Sesión privada · 35 € → elige día y hora.' },
     dudas: { titulo: 'TODAVÍA NO LO TENGO CLARO', accion: 'Descubre las disciplinas antes de decidir.' },
   },
   // Única aclaración que reduce fricción (FAQ «¿Cómo funciona la reserva?»): el resto del proceso ya se explica en 03/04.
   despuesTitulo: 'Qué pasa después de reservar',
   despues: [
-    'La sesión privada ordinaria cuesta 35 €. La evaluación inicial cuesta 30 € y se descuenta del primer pago si contratas un plan mensual. El pago se gestiona aparte, no online.',
+    'La sesión privada cuesta 35 €. Si después contratas un plan mensual, esos 35 € se descuentan del primer pago mensual. El pago se gestiona aparte, no online.',
   ],
 };
 

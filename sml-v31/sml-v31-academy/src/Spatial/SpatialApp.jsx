@@ -7,7 +7,7 @@ import {
   dossierItems, reserva, faq, empresas, cierre, waLink
 } from '../Data/Content.js';
 import { image, eci, entrenamientoMedia, fotosSesion } from '../Data/Media.js';
-import { existingPlans, kitInicio } from '../Data/Programs.js';
+import { existingPlans } from '../Data/Programs.js';
 import { RUTAS } from '../Data/Legal.js';
 import GrupoFinder from '../Experience/Slot/GrupoFinder.jsx';
 import CredentialGallery from './CredentialGallery.jsx';
@@ -20,6 +20,7 @@ import './mobile-refinement.css';
 import { trainingStepVisual } from './trainingVisuals.js';
 import PlanDeck from './PlanDeck.jsx';
 import './plan-deck.css';
+import './eight-week-progress.css';
 
 const trainingSteps = [
   { time: '03–05', minutes: '3–5 MIN APROX.', title: 'Calentamiento y movilidad', short: 'Preparamos el cuerpo.', detail: 'Movilidad y preparación física general para comenzar el entrenamiento.' },
@@ -81,14 +82,14 @@ const money = (value) => `${Number(value).toLocaleString('es-ES', { maximumFract
 const monthlyPlanCopy = {
   arsenal: {
     descriptor: 'FUNDAMENTOS',
-    identity: 'Empiezas con evaluación y análisis en vídeo para orientar qué corregir en tus siguientes sesiones.',
-    intro: 'INCLUYE',
-    highlights: ['Evaluación técnica inicial', 'Análisis técnico en vídeo', 'Comba de entrenamiento de boxeo'],
+    identity: 'Entrenas conmigo y continúas aprendiendo con los vídeos de tus clases y Academy.',
+    intro: 'ENTRENAMIENTO + APRENDIZAJE',
+    highlights: ['Vídeos de tus clases y revisión técnica', 'Academy: estudia cómo ejecutar cada golpe', 'Comba de entrenamiento de boxeo'],
     cta: 'Empezar con Arsenal',
   },
   striker: {
     descriptor: 'DESARROLLO',
-    identity: 'Añade planificación personalizada y una biblioteca de ejercicios para dar continuidad al trabajo entre sesiones.',
+    identity: 'Además de los vídeos y Academy, incorporas una guía de entrenamiento adaptada a ti.',
     intro: 'TODO ARSENAL +',
     highlights: ['Plan de entrenamiento personalizado', 'Biblioteca personalizada de ejercicios', 'Trabajo específico según objetivos'],
     cta: 'Reservar Striker',
@@ -96,7 +97,7 @@ const monthlyPlanCopy = {
   },
   'fight-iq': {
     descriptor: 'DOMINIO',
-    identity: 'Para desarrollar estrategia, estilo y preparación específica de combate con seguimiento técnico.',
+    identity: 'Más frecuencia presencial, preparación orientada al combate y continuidad de trabajo con MI SML + Academy.',
     intro: 'TODO STRIKER +',
     highlights: ['Preparación específica para combate', 'Estrategia y táctica', 'Desarrollo del estilo de pelea y sparring supervisado, progresivo y adaptado a tu nivel técnico; no es un requisito para empezar'],
     cta: 'Reservar Fight IQ',
@@ -104,7 +105,7 @@ const monthlyPlanCopy = {
 };
 
 const planComparisonRows = [
-  { label: 'Técnica y vídeo', arsenal: 'Evaluación + análisis en vídeo', striker: 'Incluido', fightIq: 'Incluido' },
+  { label: 'Vídeos + Academy', arsenal: 'Incluido', striker: 'Incluido', fightIq: 'Incluido' },
   { label: 'Personalización', arsenal: '—', striker: 'Plan + biblioteca + objetivos', fightIq: 'Incluida' },
   { label: 'Estrategia y combate', arsenal: '—', striker: '—', fightIq: 'Táctica + estilo + sparring supervisado' },
   { label: 'Frecuencia', arsenal: '1 sesión/semana', striker: '2 sesiones/semana', fightIq: '3 sesiones/semana' },
@@ -118,8 +119,8 @@ function App() {
   const [showMore, setShowMore] = useState(false);
   const [showGroupFinder, setShowGroupFinder] = useState(false);
   const [activeService, setActiveService] = useState('individual');
-  const [kitGloveColor, setKitGloveColor] = useState('black');
-  const kitGloveImages = { black: '/images/kit/venum-black.webp', blue: '/images/kit/venum-blue.webp' };
+  const [progressFrequency, setProgressFrequency] = useState(1);
+  const [selectedMonthlyPlan, setSelectedMonthlyPlan] = useState(null);
   const [bookingVisible, setBookingVisible] = useState(false);
   const [worldReady, setWorldReady] = useState(false);
   const [trainingStepIndex, setTrainingStepIndex] = useState(1);
@@ -238,9 +239,9 @@ function App() {
             <p className="hero-context">Sesiones individuales y grupos reducidos de Muay Thai, boxeo y kickboxing, con una progresión técnica adaptada a tus objetivos.</p>
             <div className="hero-start-note">¿Empiezas desde cero? No necesitas experiencia previa. Entrenamos desde tu nivel y llevo el material.</div>
             <div className="hero-actions hero-actions--editorial">
-              <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar sesión · 35 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              <a className="primary-cta" href="#reserva" onClick={() => setSelectedMonthlyPlan(null)}><span>Reservar sesión · 35 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
-            <p className="hero-cta-note">Sesión privada de evaluación. Si contratas un plan mensual, descontamos los 35 € del primer mes.</p>
+            <p className="hero-cta-note">Sesión privada de 60 minutos. Si después contratas un plan mensual, descontaré los 35 € del primer mes.</p>
           </div>
           <aside className="hero-spatial-console" aria-label="Elige cómo quieres entrenar">
             <div className="hero-benefits" aria-label="Qué incluye el entrenamiento">
@@ -261,6 +262,37 @@ function App() {
         </div>
         <div className="scroll-cue">DESLIZA PARA EXPLORAR ↓</div>
         </div>
+        <section className="eight-week-progress" aria-labelledby="eight-week-title">
+          <div className="eight-week-heading">
+            <p className="eyebrow">CÓMO EVOLUCIONAS EN 8 SEMANAS</p>
+            <h2 id="eight-week-title">El progreso depende de la continuidad.</h2>
+            <p>Un mismo punto de partida puede llevar a resultados distintos según la frecuencia de entrenamiento.</p>
+          </div>
+          <div className="eight-week-selector" role="group" aria-label="Elige cuántas veces entrenarás por semana">
+            {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={progressFrequency === frequency ? 'is-active' : ''} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}><strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
+          </div>
+          {(() => {
+            const progress = {
+              1: { plan: 'ARSENAL · 1 SESIÓN POR SEMANA', sessions: '8 sesiones en total', result: 'Construyes una base técnica. Aprendes a colocarte, desplazarte, protegerte y ejecutar los golpes fundamentales con más control.', evolution: 'Al principio necesitas pensar cada movimiento. Con la repetición empiezas a reconocer la postura, la distancia y el recorrido correcto de cada golpe.', marker: 'Al terminar este periodo tienes referencias técnicas claras y puedes completar secuencias básicas manteniendo mejor la postura y el equilibrio.' },
+              2: { plan: 'STRIKER · 2 SESIONES POR SEMANA', sessions: '16 sesiones en total', result: 'Además de construir la base, empiezas a enlazar técnicas y a utilizarlas con mayor continuidad y criterio.', evolution: 'La mayor frecuencia permite alternar el trabajo técnico con la aplicación: combinaciones en paos, trabajo con tibiales y defensa primero aislada y después integrada con el ataque.', marker: 'Al terminar este periodo empiezas a encadenar acciones y a responder con más naturalidad, en lugar de ejecutar cada movimiento por separado.' },
+              3: { plan: 'FIGHT IQ · 3 SESIONES POR SEMANA', sessions: '24 sesiones en total', result: 'Dispones de más práctica para desarrollar coordinación, timing, condición física y comprensión de situaciones de combate.', evolution: 'La técnica se combina progresivamente con estrategia, táctica y, cuando tu nivel lo permite, sparring supervisado y adaptado. También puedes complementar las sesiones con trabajo físico específico.', marker: 'Al terminar este periodo puedes mostrar más continuidad en las combinaciones, mejor lectura de situaciones y una base más completa para seguir avanzando. No implica estar automáticamente preparado para competir.' }
+            }[progressFrequency];
+            return <div className="eight-week-detail" aria-live="polite">
+              <div className="eight-week-planline"><span>{progress.plan}</span><strong>{progress.sessions}</strong></div>
+              <div className="eight-week-outcomes">
+                <article><span>EL CAMBIO</span><p>{progress.result}</p></article>
+                <article><span>QUÉ TRABAJAS</span><p>{progress.evolution}</p></article>
+                <article><span>QUÉ PUEDES NOTAR</span><p>{progress.marker}</p></article>
+              </div>
+            </div>;
+          })()}
+          <div className="eight-week-academy">
+            <div><p className="eyebrow">MI SML + ACADEMY · EN LOS TRES PLANES</p><h3>Lo que trabajas en clase continúa entre sesiones.</h3><p>Los vídeos de tus clases te permiten revisar lo que has trabajado. En Academy puedes estudiar la ejecución técnica de cada golpe y volver a la siguiente sesión con referencias más claras para practicar y corregir.</p></div>
+            <ol><li><strong>Observa</strong><span>Revisa tus propios vídeos.</span></li><li><strong>Estudia</strong><span>Consulta en Academy la técnica correcta.</span></li><li><strong>Practica</strong><span>Trabaja lo aprendido entre sesiones.</span></li><li><strong>Comprueba</strong><span>Revisamos tu evolución al volver a entrenar.</span></li></ol>
+          </div>
+          <p className="eight-week-disclaimer">Precios calculados para dos mensualidades consecutivas. Cada persona avanza a su ritmo; esta progresión es orientativa y depende de la continuidad y evolución individual.</p>
+          
+        </section>
       </Chapter>
       <Chapter id="slot" className="spatial-chapter spatial-chapter--pricing">
       <div id="entrenamiento" className="journey-section content-section pricing-section">
@@ -330,7 +362,7 @@ function App() {
                       return <div className="plan-feature-tile" key={item}><span className="plan-feature-index">0{index + 1}</span><span className="plan-feature-mark">{featureMarks[index]}</span><div className="plan-feature-copy"><strong>{featureNames[index]}</strong><p>{item}</p></div><span className="plan-feature-unlock">UNLOCKED</span></div>;
                     })}</div>
                   </div>
-                  <a className="plan-card-action" href={waLink(`Hola, quiero información sobre el plan ${plan.nombre} y consultar disponibilidad.`)} target="_blank" rel="noopener noreferrer"><span>Reservar plan {plan.nombre}</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                  <a className="plan-card-action" href="#reserva" aria-label={`Continuar con el plan ${plan.nombre} y elegir horario`} onClick={() => setSelectedMonthlyPlan(plan.id)}><span>Reservar plan {plan.nombre}</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
                   <p className="plan-card-footnote">Sin permanencia · cambios con 24 h y recuperación en el mismo mes según disponibilidad.</p>
                 </article>;
               })}
@@ -361,7 +393,7 @@ function App() {
                 <div className="session-price-wrap"><strong>{money(individualFormat.precio)}</strong><span>/ sesión</span></div>
                 <a className="session-booking-cta" href={waLink('Hola, quiero reservar una sesión individual 1:1 de 60 minutos por 35 €. ¿Qué disponibilidad tienes?')} target="_blank" rel="noopener noreferrer">Reservar sesión · 35 € <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
               </div>
-              <div className="session-credit-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V4h9l8.6 8.6a.6.6 0 0 1 0 .8Z"/><circle cx="8" cy="9" r="1.2"/></svg><p>Si después contratas un plan mensual, <strong>descontaré estos 35 €</strong> del primer mes.</p></div>
+              <div className="session-credit-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V4h9l8.6 8.6a.6.6 0 0 1 0 .8Z"/><circle cx="8" cy="9" r="1.2"/></svg><p>Si después contratas un plan mensual, descontaré estos 35 € del primer mes.</p></div>
               <p className="format-risk-note">60 min · Sin plan mensual ni permanencia · cambios con 24 h de antelación.</p>
             </div>
             
@@ -379,36 +411,6 @@ function App() {
             </article>
           </>}
         </div>
-        <aside className="what-to-bring kit-upsell" aria-label="Equipamiento personal opcional">
-          <div className="kit-upsell-heading">
-            <p className="eyebrow">EXTRA OPCIONAL · NO NECESARIO PARA EMPEZAR</p>
-            <h3>Tu propio equipo. Tu elección.</h3>
-            <p>Si quieres tener tu propio material, puedes añadir este kit. Para empezar no necesitas comprar nada: yo llevo el equipo a las sesiones.</p>
-          </div>
-          <div className="kit-product-layout">
-            <div className="kit-product-gallery">
-              <div className="kit-product-main-image">
-                <img src={kitGloveImages[kitGloveColor]} alt={`Guantes de boxeo Venum ${kitGloveColor === 'black' ? 'negros' : 'azules'}`} loading="lazy" />
-              </div>
-              <div className="kit-color-picker" role="group" aria-label="Elige el color de los guantes">
-                <span className="kit-picker-label">COLOR DE LOS GUANTES</span>
-                <button type="button" className={`kit-color-option ${kitGloveColor === 'black' ? 'is-selected' : ''}`} aria-pressed={kitGloveColor === 'black'} onClick={() => setKitGloveColor('black')}><img src={kitGloveImages.black} alt="" /><span>Negro</span></button>
-                <button type="button" className={`kit-color-option ${kitGloveColor === 'blue' ? 'is-selected' : ''}`} aria-pressed={kitGloveColor === 'blue'} onClick={() => setKitGloveColor('blue')}><img src={kitGloveImages.blue} alt="" /><span>Azul</span></button>
-              </div>
-            </div>
-            <div className="kit-included">
-              <p className="kit-picker-label">EL KIT INCLUYE</p>
-              <div className="kit-included-item"><img src="/images/kit/wolon-wraps.webp" alt="Vendas de boxeo naranjas" loading="lazy" /><span><b>02</b> Vendas naranjas</span></div>
-              <div className="kit-included-item"><img src="/images/kit/skore-mouthguard.webp" alt="Protector bucal negro con caja" loading="lazy" /><span><b>03</b> Protector bucal</span></div>
-              <div className="kit-included-note">Un par de guantes + vendas + protector bucal</div>
-            </div>
-          </div>
-          <div className="kit-upsell-offer">
-            <div><strong className="kit-upsell-price">{money(kitInicio.precio)}</strong><span>Pago único · kit completo</span></div>
-            <a href={waLink(`Hola, quiero consultar el kit personal de entrenamiento de 65 €. Elijo los guantes de color ${kitGloveColor === 'black' ? 'negro' : 'azul'}.`)} target="_blank" rel="noopener noreferrer">Ver disponibilidad del kit {kitGloveColor === 'black' ? 'negro' : 'azul'} <span aria-hidden="true">↗</span></a>
-            <small>Se entrega y se abona en persona, en efectivo.</small>
-          </div>
-        </aside>
         <section className="training-experience" aria-labelledby="training-experience-title">
           <div className="training-experience-heading">
             <p className="eyebrow">ENTRENAMIENTO INDIVIDUAL · 60 MIN</p>
@@ -439,7 +441,7 @@ function App() {
             <div className="training-experience-level-card"><div className="training-level-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6h4v6M10 20V9h4v11m2 0V4h4v16"/></svg><h3>Si ya tienes experiencia</h3></div><p>Profundizamos en combinaciones, defensas, esquivas, bloqueos, contraataques y situaciones técnicas más complejas.</p></div>
           </div>
           <div className="training-experience-booking">
-            <a className="training-experience-reserve" href="#reserva">Reservar sesión · 35 € <svg className="training-reserve-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
+            <a className="training-experience-reserve" href="#reserva" onClick={() => setSelectedMonthlyPlan(null)}>Reservar sesión · 35 € <svg className="training-reserve-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
             <p className="training-experience-reserve-note">Sesión privada · 60 minutos · Adaptada a tu nivel y objetivos.</p>
           </div>
           <div className="training-experience-coach">
@@ -469,17 +471,17 @@ function App() {
         <div className="founder-human founder-human--portrait"><figure><img src={fotosSesion.competicion[0].src} width={fotosSesion.competicion[0].width} height={fotosSesion.competicion[0].height} alt="Competición: imagen de apoyo visual de la trayectoria deportiva" loading="lazy" decoding="async"/><figcaption>Competición · Trayectoria</figcaption></figure><figure><img src={fotosSesion.competicion[1].src} width={fotosSesion.competicion[1].width} height={fotosSesion.competicion[1].height} alt="Apoyo visual de la experiencia en competición" loading="lazy" decoding="async"/><figcaption>Apoyo visual · Competición</figcaption></figure></div>
         {dossierItems.filter((item) => item.id !== 'metodo').map((item) => <article className="proof-card" key={item.id}><small>{item.label}</small>{item.titulo && <h3>{item.titulo}</h3>}{item.datos?.map(([a, b]) => <p key={a}><b>{a}:</b> {b}</p>)}{item.texto?.map((line, i) => <p key={i}>{line}</p>)}{item.resenas?.map((review, i) => <blockquote key={review.autor || i}>“{typeof review === 'string' ? review : review.texto}”{review.autor && <cite>— {review.autor}</cite>}</blockquote>)}{item.enlace && <a href={item.enlace.href} target="_blank" rel="noopener noreferrer">{item.enlace.label} ↗</a>}</article>)}
         </div>
-        <div className="training-experience-booking founder-booking-cta"><div><span className="eyebrow">TU PRIMER PASO</span><h3>Empieza con una sesión individual.</h3><p>60 minutos · Adaptada a tu nivel · Sin compromiso de continuidad.</p></div><a className="primary-cta" href="#reserva">Reservar sesión · 35 € <span aria-hidden="true">↗</span></a></div>
+        <div className="training-experience-booking founder-booking-cta"><div><span className="eyebrow">TU PRIMER PASO</span><h3>Empieza con una sesión individual.</h3><p>60 minutos · Adaptada a tu nivel · Sin compromiso de continuidad.</p></div><a className="primary-cta" href="#reserva" onClick={() => setSelectedMonthlyPlan(null)}>Reservar sesión · 35 € <span aria-hidden="true">↗</span></a></div>
       </Chapter>
 
       <Threshold from="proof-chen" to="reserva" />
       <Chapter id="reserva" className="spatial-chapter spatial-chapter--booking">
       <div id="reserva-content" className="journey-section content-section booking-section">
         <div className="section-meta"><span>05 / 05</span><span>RESERVA</span></div>
-        <p className="eyebrow">{reserva.subtitulo}</p><h2>{reserva.titulo}</h2><p className="lead">{reserva.texto} La evaluación es una sesión privada para conocer tu punto de partida, trabajar fundamentos y definir el siguiente paso. No necesitas experiencia ni traer material.</p>
+        <p className="eyebrow">{reserva.subtitulo}</p><h2>{reserva.titulo}</h2><p className="lead">{reserva.texto} La sesión privada sirve para conocer tu punto de partida, trabajar fundamentos y definir el siguiente paso. No necesitas experiencia ni traer material.</p>
         <div className="booking-calendar" aria-label="Calendario de disponibilidad y reservas">
           <div className="booking-calendar-heading"><span className="eyebrow">DISPONIBILIDAD EN TIEMPO REAL</span><h3>Elige día y hora.</h3><p>Selecciona un día marcado con disponibilidad para ver las horas libres. El calendario se actualiza según mi agenda.</p></div>
-          <Calendly url={site.calendly} fallbackHref={site.calendlyBase} />
+          <Calendly url={site.calendly} fallbackHref={site.calendlyBase} selectedMonthlyPlan={selectedMonthlyPlan} />
         </div>
         <div className="booking-grid booking-grid--secondary"><article><h3>¿No encuentras un horario que te encaje?</h3><p>Escríbeme y buscamos una alternativa. También puedo orientarte si todavía no sabes qué modalidad elegir.</p><a className="secondary-cta" href={waLink('Hola, he visto el calendario pero no encuentro un horario que me encaje. ¿Podemos buscar una alternativa?')} target="_blank" rel="noopener noreferrer">Consultar otro horario por WhatsApp ↗</a></article></div>
         <h3 className="subsection-title">Antes, durante y después</h3><ol className="booking-steps">{reserva.despues.map((item, i) => <li key={i}>{item}</li>)}</ol>
