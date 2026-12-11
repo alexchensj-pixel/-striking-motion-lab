@@ -20,6 +20,7 @@ import './mobile-refinement.css';
 import { trainingStepVisual } from './trainingVisuals.js';
 import PlanDeck from './PlanDeck.jsx';
 import './plan-deck.css';
+import './eight-week-progress.css';
 
 const trainingSteps = [
   { time: '03–05', minutes: '3–5 MIN APROX.', title: 'Calentamiento y movilidad', short: 'Preparamos el cuerpo.', detail: 'Movilidad y preparación física general para comenzar el entrenamiento.' },
@@ -81,14 +82,14 @@ const money = (value) => `${Number(value).toLocaleString('es-ES', { maximumFract
 const monthlyPlanCopy = {
   arsenal: {
     descriptor: 'FUNDAMENTOS',
-    identity: 'Empiezas con evaluación y análisis en vídeo para orientar qué corregir en tus siguientes sesiones.',
-    intro: 'INCLUYE',
-    highlights: ['Evaluación técnica inicial', 'Análisis técnico en vídeo', 'Comba de entrenamiento de boxeo'],
+    identity: 'Entrenas conmigo y continúas aprendiendo con los vídeos de tus clases y Academy.',
+    intro: 'ENTRENAMIENTO + APRENDIZAJE',
+    highlights: ['Vídeos de tus clases y revisión técnica', 'Academy: estudia cómo ejecutar cada golpe', 'Comba de entrenamiento de boxeo'],
     cta: 'Empezar con Arsenal',
   },
   striker: {
     descriptor: 'DESARROLLO',
-    identity: 'Añade planificación personalizada y una biblioteca de ejercicios para dar continuidad al trabajo entre sesiones.',
+    identity: 'Además de los vídeos y Academy, incorporas una guía de entrenamiento adaptada a ti.',
     intro: 'TODO ARSENAL +',
     highlights: ['Plan de entrenamiento personalizado', 'Biblioteca personalizada de ejercicios', 'Trabajo específico según objetivos'],
     cta: 'Reservar Striker',
@@ -96,7 +97,7 @@ const monthlyPlanCopy = {
   },
   'fight-iq': {
     descriptor: 'DOMINIO',
-    identity: 'Para desarrollar estrategia, estilo y preparación específica de combate con seguimiento técnico.',
+    identity: 'Más frecuencia presencial, preparación orientada al combate y continuidad de trabajo con MI SML + Academy.',
     intro: 'TODO STRIKER +',
     highlights: ['Preparación específica para combate', 'Estrategia y táctica', 'Desarrollo del estilo de pelea y sparring supervisado, progresivo y adaptado a tu nivel técnico; no es un requisito para empezar'],
     cta: 'Reservar Fight IQ',
@@ -104,7 +105,7 @@ const monthlyPlanCopy = {
 };
 
 const planComparisonRows = [
-  { label: 'Técnica y vídeo', arsenal: 'Evaluación + análisis en vídeo', striker: 'Incluido', fightIq: 'Incluido' },
+  { label: 'Vídeos + Academy', arsenal: 'Incluido', striker: 'Incluido', fightIq: 'Incluido' },
   { label: 'Personalización', arsenal: '—', striker: 'Plan + biblioteca + objetivos', fightIq: 'Incluida' },
   { label: 'Estrategia y combate', arsenal: '—', striker: '—', fightIq: 'Táctica + estilo + sparring supervisado' },
   { label: 'Frecuencia', arsenal: '1 sesión/semana', striker: '2 sesiones/semana', fightIq: '3 sesiones/semana' },
@@ -118,6 +119,7 @@ function App() {
   const [showMore, setShowMore] = useState(false);
   const [showGroupFinder, setShowGroupFinder] = useState(false);
   const [activeService, setActiveService] = useState('individual');
+  const [progressFrequency, setProgressFrequency] = useState(1);
   const [selectedMonthlyPlan, setSelectedMonthlyPlan] = useState(null);
   const [bookingVisible, setBookingVisible] = useState(false);
   const [worldReady, setWorldReady] = useState(false);
@@ -260,6 +262,38 @@ function App() {
         </div>
         <div className="scroll-cue">DESLIZA PARA EXPLORAR ↓</div>
         </div>
+        <section className="eight-week-progress" aria-labelledby="eight-week-title">
+          <div className="eight-week-heading">
+            <p className="eyebrow">TU EVOLUCIÓN EN 8 SEMANAS</p>
+            <h2 id="eight-week-title">Mismo punto de partida. Tres evoluciones distintas.</h2>
+            <p>La frecuencia no solo suma horas: cambia lo que puedes aprender, practicar y aplicar.</p>
+          </div>
+          <div className="eight-week-selector" role="group" aria-label="Elige cuántas veces entrenarás por semana">
+            {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={progressFrequency === frequency ? 'is-active' : ''} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}><strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
+          </div>
+          {(() => {
+            const progress = {
+              1: { plan: 'ARSENAL · BASE SÓLIDA', sessions: 8, total: 220, monthly: 110, result: 'Aprendes a moverte, protegerte y golpear con una técnica cada vez más correcta. Dejas de sentirte perdido.', evolution: 'Partimos de la biomecánica básica de puños y patadas. Si empiezas desde cero, trabajamos primero las manos y sin guantes para asimilar los movimientos sin saturarte.', marker: 'Se nota en que puedes completar el minuto de resistencia final manteniendo la técnica.' },
+              2: { plan: 'STRIKER · TÉCNICA APLICADA', sessions: 16, total: 400, monthly: 200, result: 'Empiezas a aplicar lo aprendido en situaciones de entrenamiento, no solo a repetir movimientos.', evolution: 'Un día trabajas combinaciones en paos y otro situaciones con tibiales. La defensa se practica primero aislada y después se integra con el ataque.', marker: 'Se nota en que empiezas a reaccionar y encadenar movimientos.' },
+              3: { plan: 'FIGHT IQ · RENDIMIENTO', sessions: 24, total: 570, monthly: 285, result: 'Desarrollas timing, trabajo de combate progresivo y una preparación física más completa.', evolution: 'Añadimos sparring supervisado y adaptado cuando tu nivel lo permite, además de rutinas de explosividad, cardio y resistencia para trabajar por tu cuenta.', marker: 'Con continuidad, puedes avanzar hacia recursos propios de un amateur principiante; no es una garantía de estar preparado para competir.' }
+            }[progressFrequency];
+            return <div className="eight-week-detail" aria-live="polite">
+              <div className="eight-week-planline"><span>{progress.plan}</span><strong>{progress.sessions} sesiones</strong></div>
+              <div className="eight-week-price"><strong>{progress.total.toLocaleString('es-ES')} €</strong><span>en 8 semanas · {progress.monthly} €/mes</span></div>
+              <div className="eight-week-outcomes">
+                <article><span>LO QUE LOGRAS</span><p>{progress.result}</p></article>
+                <article><span>CÓMO EVOLUCIONAS</span><p>{progress.evolution}</p></article>
+                <article><span>EN QUÉ SE NOTA</span><p>{progress.marker}</p></article>
+              </div>
+            </div>;
+          })()}
+          <div className="eight-week-academy">
+            <div><p className="eyebrow">MI SML + ACADEMY · EN LOS TRES PLANES</p><h3>Tu aprendizaje no termina cuando acaba la clase.</h3><p>Después de entrenar te envío por WhatsApp vídeos de tu propia sesión. Puedes revisarlos, localizar conmigo qué necesitas mejorar y acudir a Academy para estudiar cómo se ejecuta correctamente cada golpe. Después lo practicas y volvemos a comprobarlo en la siguiente sesión.</p></div>
+            <ol><li><strong>Observa</strong><span>Revisa tus propios vídeos.</span></li><li><strong>Estudia</strong><span>Consulta en Academy la técnica correcta.</span></li><li><strong>Practica</strong><span>Trabaja lo aprendido entre sesiones.</span></li><li><strong>Comprueba</strong><span>Revisamos tu evolución al volver a entrenar.</span></li></ol>
+          </div>
+          <p className="eight-week-disclaimer">Precios calculados para dos mensualidades consecutivas. Cada persona avanza a su ritmo; esta progresión es orientativa y depende de la continuidad y evolución individual.</p>
+          <a className="eight-week-plans-link" href="#planes-mensuales">Ver los planes y reservar <span aria-hidden="true">↘</span></a>
+        </section>
       </Chapter>
       <Chapter id="slot" className="spatial-chapter spatial-chapter--pricing">
       <div id="entrenamiento" className="journey-section content-section pricing-section">
