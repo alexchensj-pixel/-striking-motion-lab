@@ -11,7 +11,6 @@
 .eight-week-detail{max-width:850px;margin:0 auto;padding:24px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22)}
 .eight-week-planline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#e05a2b;font-size:11px;letter-spacing:.1em;font-weight:700}
 .eight-week-planline strong{color:rgba(242,239,232,.72);letter-spacing:0}
-.eight-week-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:12px 0 22px}.eight-week-price strong{font-size:clamp(34px,5vw,52px);letter-spacing:-.04em}.eight-week-price span{font-size:14px;color:rgba(242,239,232,.62)}
 .eight-week-outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.eight-week-outcomes article{border-top:1px solid rgba(255,255,255,.2);padding-top:12px}.eight-week-outcomes article>span{font-size:10px;letter-spacing:.12em;color:#e05a2b;font-weight:700}.eight-week-outcomes p{font-size:14px;line-height:1.6;color:rgba(242,239,232,.82);margin:8px 0 0}
 .eight-week-academy{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:28px;max-width:950px;margin:28px auto 0;padding:24px 0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
 .eight-week-academy h3{font-size:clamp(22px,3vw,30px);line-height:1.12;margin:9px 0}.eight-week-academy p:not(.eyebrow){color:rgba(242,239,232,.72);font-size:14px;line-height:1.7;margin:0}

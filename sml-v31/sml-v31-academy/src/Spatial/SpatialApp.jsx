@@ -264,35 +264,34 @@ function App() {
         </div>
         <section className="eight-week-progress" aria-labelledby="eight-week-title">
           <div className="eight-week-heading">
-            <p className="eyebrow">TU EVOLUCIÓN EN 8 SEMANAS</p>
-            <h2 id="eight-week-title">Mismo punto de partida. Tres evoluciones distintas.</h2>
-            <p>La frecuencia no solo suma horas: cambia lo que puedes aprender, practicar y aplicar.</p>
+            <p className="eyebrow">CÓMO EVOLUCIONAS EN 8 SEMANAS</p>
+            <h2 id="eight-week-title">El progreso depende de la continuidad.</h2>
+            <p>Un mismo punto de partida puede llevar a resultados distintos según la frecuencia de entrenamiento.</p>
           </div>
           <div className="eight-week-selector" role="group" aria-label="Elige cuántas veces entrenarás por semana">
             {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={progressFrequency === frequency ? 'is-active' : ''} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}><strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
           </div>
           {(() => {
             const progress = {
-              1: { plan: 'ARSENAL · BASE SÓLIDA', sessions: 8, total: 220, monthly: 110, result: 'Aprendes a moverte, protegerte y golpear con una técnica cada vez más correcta. Dejas de sentirte perdido.', evolution: 'Partimos de la biomecánica básica de puños y patadas. Si empiezas desde cero, trabajamos primero las manos y sin guantes para asimilar los movimientos sin saturarte.', marker: 'Se nota en que puedes completar el minuto de resistencia final manteniendo la técnica.' },
-              2: { plan: 'STRIKER · TÉCNICA APLICADA', sessions: 16, total: 400, monthly: 200, result: 'Empiezas a aplicar lo aprendido en situaciones de entrenamiento, no solo a repetir movimientos.', evolution: 'Un día trabajas combinaciones en paos y otro situaciones con tibiales. La defensa se practica primero aislada y después se integra con el ataque.', marker: 'Se nota en que empiezas a reaccionar y encadenar movimientos.' },
-              3: { plan: 'FIGHT IQ · RENDIMIENTO', sessions: 24, total: 570, monthly: 285, result: 'Desarrollas timing, trabajo de combate progresivo y una preparación física más completa.', evolution: 'Añadimos sparring supervisado y adaptado cuando tu nivel lo permite, además de rutinas de explosividad, cardio y resistencia para trabajar por tu cuenta.', marker: 'Con continuidad, puedes avanzar hacia recursos propios de un amateur principiante; no es una garantía de estar preparado para competir.' }
+              1: { plan: 'ARSENAL · 1 SESIÓN POR SEMANA', sessions: '8 sesiones en total', result: 'Construyes una base técnica. Aprendes a colocarte, desplazarte, protegerte y ejecutar los golpes fundamentales con más control.', evolution: 'Al principio necesitas pensar cada movimiento. Con la repetición empiezas a reconocer la postura, la distancia y el recorrido correcto de cada golpe.', marker: 'Al terminar este periodo tienes referencias técnicas claras y puedes completar secuencias básicas manteniendo mejor la postura y el equilibrio.' },
+              2: { plan: 'STRIKER · 2 SESIONES POR SEMANA', sessions: '16 sesiones en total', result: 'Además de construir la base, empiezas a enlazar técnicas y a utilizarlas con mayor continuidad y criterio.', evolution: 'La mayor frecuencia permite alternar el trabajo técnico con la aplicación: combinaciones en paos, trabajo con tibiales y defensa primero aislada y después integrada con el ataque.', marker: 'Al terminar este periodo empiezas a encadenar acciones y a responder con más naturalidad, en lugar de ejecutar cada movimiento por separado.' },
+              3: { plan: 'FIGHT IQ · 3 SESIONES POR SEMANA', sessions: '24 sesiones en total', result: 'Dispones de más práctica para desarrollar coordinación, timing, condición física y comprensión de situaciones de combate.', evolution: 'La técnica se combina progresivamente con estrategia, táctica y, cuando tu nivel lo permite, sparring supervisado y adaptado. También puedes complementar las sesiones con trabajo físico específico.', marker: 'Al terminar este periodo puedes mostrar más continuidad en las combinaciones, mejor lectura de situaciones y una base más completa para seguir avanzando. No implica estar automáticamente preparado para competir.' }
             }[progressFrequency];
             return <div className="eight-week-detail" aria-live="polite">
-              <div className="eight-week-planline"><span>{progress.plan}</span><strong>{progress.sessions} sesiones</strong></div>
-              <div className="eight-week-price"><strong>{progress.total.toLocaleString('es-ES')} €</strong><span>en 8 semanas · {progress.monthly} €/mes</span></div>
+              <div className="eight-week-planline"><span>{progress.plan}</span><strong>{progress.sessions}</strong></div>
               <div className="eight-week-outcomes">
-                <article><span>LO QUE LOGRAS</span><p>{progress.result}</p></article>
-                <article><span>CÓMO EVOLUCIONAS</span><p>{progress.evolution}</p></article>
-                <article><span>EN QUÉ SE NOTA</span><p>{progress.marker}</p></article>
+                <article><span>EL CAMBIO</span><p>{progress.result}</p></article>
+                <article><span>QUÉ TRABAJAS</span><p>{progress.evolution}</p></article>
+                <article><span>QUÉ PUEDES NOTAR</span><p>{progress.marker}</p></article>
               </div>
             </div>;
           })()}
           <div className="eight-week-academy">
-            <div><p className="eyebrow">MI SML + ACADEMY · EN LOS TRES PLANES</p><h3>Tu aprendizaje no termina cuando acaba la clase.</h3><p>Después de entrenar te envío por WhatsApp vídeos de tu propia sesión. Puedes revisarlos, localizar conmigo qué necesitas mejorar y acudir a Academy para estudiar cómo se ejecuta correctamente cada golpe. Después lo practicas y volvemos a comprobarlo en la siguiente sesión.</p></div>
+            <div><p className="eyebrow">MI SML + ACADEMY · EN LOS TRES PLANES</p><h3>Lo que trabajas en clase continúa entre sesiones.</h3><p>Los vídeos de tus clases te permiten revisar lo que has trabajado. En Academy puedes estudiar la ejecución técnica de cada golpe y volver a la siguiente sesión con referencias más claras para practicar y corregir.</p></div>
             <ol><li><strong>Observa</strong><span>Revisa tus propios vídeos.</span></li><li><strong>Estudia</strong><span>Consulta en Academy la técnica correcta.</span></li><li><strong>Practica</strong><span>Trabaja lo aprendido entre sesiones.</span></li><li><strong>Comprueba</strong><span>Revisamos tu evolución al volver a entrenar.</span></li></ol>
           </div>
           <p className="eight-week-disclaimer">Precios calculados para dos mensualidades consecutivas. Cada persona avanza a su ritmo; esta progresión es orientativa y depende de la continuidad y evolución individual.</p>
-          <a className="eight-week-plans-link" href="#planes-mensuales">Ver los planes y reservar <span aria-hidden="true">↘</span></a>
+          
         </section>
       </Chapter>
       <Chapter id="slot" className="spatial-chapter spatial-chapter--pricing">
