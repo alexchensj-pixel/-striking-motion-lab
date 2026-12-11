@@ -2135,3 +2135,14 @@ article.format-service-card::before,article.format-service-card::after{display:n
     line-height: 1.55 !important;
   }
 }
+
+
+/* Mobile readability: keep the cinematic atmosphere but remove the full-screen 3D canvas, whose foreground geometry can cross text and booking controls on narrow screens. Desktop retains the complete spatial scene. */
+@media (max-width: 760px) {
+  .world {
+    background: radial-gradient(ellipse at 50% 35%, #252a31 0%, #15171b 48%, #0c0d10 100%) !important;
+  }
+  .world canvas {
+    display: none !important;
+  }
+}
