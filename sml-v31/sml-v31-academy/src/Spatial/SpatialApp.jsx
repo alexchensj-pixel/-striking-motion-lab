@@ -81,9 +81,9 @@ const money = (value) => `${Number(value).toLocaleString('es-ES', { maximumFract
 const monthlyPlanCopy = {
   arsenal: {
     descriptor: 'FUNDAMENTOS',
-    identity: 'Empiezas con evaluación y análisis en vídeo para orientar qué corregir en tus siguientes sesiones.',
+    identity: 'La evaluación y el análisis en vídeo identifican qué corregir. En las siguientes sesiones revisamos cómo evoluciona tu técnica y si estás aplicando esos ajustes.',
     intro: 'INCLUYE',
-    highlights: ['Evaluación técnica inicial', 'Análisis técnico en vídeo', 'Comba de entrenamiento de boxeo'],
+    highlights: ['Evaluación técnica inicial', 'Análisis técnico en vídeo', 'Seguimiento de las correcciones en sesiones', 'Comba de entrenamiento de boxeo'],
     cta: 'Empezar con Arsenal',
   },
   striker: {
@@ -104,8 +104,9 @@ const monthlyPlanCopy = {
 };
 
 const planComparisonRows = [
-  { label: 'Técnica y vídeo', arsenal: 'Evaluación + análisis en vídeo', striker: 'Incluido', fightIq: 'Incluido' },
-  { label: 'Personalización', arsenal: '—', striker: 'Plan + biblioteca + objetivos', fightIq: 'Incluida' },
+  { label: 'Evaluación y análisis en vídeo', arsenal: 'Evaluación inicial + análisis técnico', striker: 'Incluido', fightIq: 'Incluido' },
+  { label: 'Seguimiento técnico', arsenal: 'Revisión de correcciones en las sesiones', striker: 'Incluido + planificación individual', fightIq: 'Incluido + preparación específica' },
+  { label: 'Personalización', arsenal: 'Correcciones técnicas', striker: 'Plan + biblioteca + objetivos', fightIq: 'Plan + objetivos de combate' },
   { label: 'Estrategia y combate', arsenal: '—', striker: '—', fightIq: 'Táctica + estilo + sparring supervisado' },
   { label: 'Frecuencia', arsenal: '1 sesión/semana', striker: '2 sesiones/semana', fightIq: '3 sesiones/semana' },
 ];
@@ -325,8 +326,8 @@ function App() {
                   <div className="plan-card-content">
                     <p className="plan-card-intro"><span>{card.intro}</span><span className="plan-feature-count">{card.highlights.length} HABILIDADES</span></p>
                     <div className="plan-feature-grid">{card.highlights.map((item, index) => {
-                      const featureNames = plan.id === 'arsenal' ? ['Evaluación técnica','Análisis en vídeo','Equipo de entrenamiento'] : plan.id === 'striker' ? ['Plan personalizado','Biblioteca de ejercicios','Trabajo por objetivos'] : ['Preparación de combate','Estrategia y táctica','Estilo y sparring'];
-                      const featureMarks = plan.id === 'arsenal' ? ['◎','◫','↗'] : plan.id === 'striker' ? ['⌘','▤','◈'] : ['⚑','⌖','✳'];
+                      const featureNames = plan.id === 'arsenal' ? ['Evaluación técnica','Análisis en vídeo','Seguimiento técnico','Equipo de entrenamiento'] : plan.id === 'striker' ? ['Plan personalizado','Biblioteca de ejercicios','Trabajo por objetivos'] : ['Preparación de combate','Estrategia y táctica','Estilo y sparring'];
+                      const featureMarks = plan.id === 'arsenal' ? ['◎','◫','↻','↗'] : plan.id === 'striker' ? ['⌘','▤','◈'] : ['⚑','⌖','✳'];
                       return <div className="plan-feature-tile" key={item}><span className="plan-feature-index">0{index + 1}</span><span className="plan-feature-mark">{featureMarks[index]}</span><div className="plan-feature-copy"><strong>{featureNames[index]}</strong><p>{item}</p></div><span className="plan-feature-unlock">UNLOCKED</span></div>;
                     })}</div>
                   </div>
