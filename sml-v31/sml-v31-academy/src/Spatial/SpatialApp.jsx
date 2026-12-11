@@ -547,6 +547,12 @@ function App() {
       <div id="reserva-content" className="journey-section content-section booking-section">
         <div className="section-meta"><span>05 / 05</span><span>RESERVA</span></div>
         <p className="eyebrow">{reserva.subtitulo}</p><h2>{reserva.titulo}</h2><p className="lead">{reserva.texto} La sesión privada sirve para conocer tu punto de partida, trabajar fundamentos y definir el siguiente paso. No necesitas experiencia ni traer material.</p>
+        <div className="booking-reassurance" aria-label="Lo que necesitas saber antes de reservar">
+          <article><span>SI EMPIEZAS DESDE CERO</span><p>{faq.find((item) => item.q === '¿Puedo empezar completamente desde cero?')?.a}</p></article>
+          <article><span>NO NECESITAS ESTAR EN FORMA</span><p>{faq.find((item) => item.q === '¿Tengo que estar en forma para empezar?')?.a}</p></article>
+          <article><span>QUÉ OCURRE EL PRIMER DÍA</span><p>{faq.find((item) => item.q === '¿Qué ocurre en mi primera sesión?')?.a}</p></article>
+        </div>
+        <p className="booking-price-reminder"><strong>Sesión privada · 60 minutos · 35 €.</strong> Si después contratas un plan mensual, descontaré esos 35 € del primer mes. La reserva se confirma aquí; el pago se gestiona aparte.</p>
         <div className="booking-calendar" aria-label="Calendario de disponibilidad y reservas">
           <div className="booking-calendar-heading"><span className="eyebrow">DISPONIBILIDAD EN TIEMPO REAL</span><h3>Elige día y hora.</h3><p>Selecciona un día marcado con disponibilidad para ver las horas libres. El calendario se actualiza según mi agenda.</p></div>
           <Calendly url={site.calendly} fallbackHref={site.calendlyBase} selectedMonthlyPlan={selectedMonthlyPlan} />

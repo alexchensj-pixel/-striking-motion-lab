@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import "./Calendly.css";
+import { existingPlans } from "../../Data/Programs.js";
 
 const MADRID = "Europe/Madrid";
 const WEEKDAYS = ["L", "M", "X", "J", "V", "S", "D"];
@@ -73,6 +74,7 @@ export default function Calendly({ fallbackHref = "https://calendly.com/alexchen
     return map;
   }, [slots]);
   const daySlots = slotsByDay.get(selectedDay) || [];
+  const monthlyPlan = existingPlans.find(plan => plan.id === selectedMonthlyPlan) || null;
 
   const changeMonth = (delta) => {
     setMonth(current => new Date(current.getFullYear(), current.getMonth() + delta, 1, 12));
@@ -133,7 +135,13 @@ export default function Calendly({ fallbackHref = "https://calendly.com/alexchen
           </div>
           {selectedSlot && <form className="sml-booking__form" onSubmit={book}>
             <div className="sml-booking__honeypot" aria-hidden="true"><label htmlFor="booking-website">No rellenes este campo</label><input id="booking-website" name="website" type="text" tabIndex={-1} autoComplete="off" /></div>
-            <p className="sml-booking__chosen">{new Intl.DateTimeFormat("es-ES", { weekday: "short", day: "numeric", month: "short", timeZone: MADRID }).format(new Date(selectedSlot))} · {timeLabel(selectedSlot)} · 60 min</p>
+            <div className="sml-booking__summary" aria-live="polite">
+              <span className="sml-booking__eyebrow">RESUMEN DE TU RESERVA</span>
+              <strong>{monthlyPlan ? `Plan ${monthlyPlan.nombre}` : "Sesión privada individual"}</strong>
+              <p className="sml-booking__chosen">{new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long", timeZone: MADRID }).format(new Date(selectedSlot))} · {timeLabel(selectedSlot)} · 60 min</p>
+              {monthlyPlan ? <><p>{monthlyPlan.precio} €/mes · {monthlyPlan.sesionesSemana} {monthlyPlan.sesionesSemana === 1 ? "sesión semanal" : "sesiones semanales"}.</p><p>La primera sesión cuesta 35 €. Si después contratas este plan, descontaré esos 35 € del primer mes.</p></> : <p>35 € por sesión. Si después contratas un plan mensual, descontaré estos 35 € del primer mes.</p>}
+              <p className="sml-booking__summary-note">No se realiza ningún pago online. La reserva confirma el día y la hora.</p>
+            </div>
             <label>Nombre<input autoComplete="name" required maxLength="120" value={name} onChange={e => setName(e.target.value)} placeholder="Tu nombre" /></label>
             <label>Correo electrónico<input type="email" autoComplete="email" required maxLength="254" value={email} onChange={e => setEmail(e.target.value)} placeholder="tu@email.com" /></label>
             {selectedMonthlyPlan && <section className="sml-kit" aria-label="Kit opcional Venum"><span className="sml-booking__eyebrow">COMPLETA TU EQUIPO DE ENTRENAMIENTO</span><p>Añade tu kit Venum por solo 55 € al contratar tu plan.</p><p className="sml-kit__detail">Si lo añades, se suman 55 € al importe de tu plan. Si continúas sin kit, no se añade ningún importe.</p><p className="sml-kit__detail">Guantes Venum nuevos, vendas, protector bucal y bolsa.</p><div className="sml-kit__choices"><button type="button" aria-pressed={kitChoice === "yes"} data-selected={kitChoice === "yes"} onClick={() => setKitChoice("yes")}>Añadir kit · +55 €</button><button type="button" aria-pressed={kitChoice === "no"} data-selected={kitChoice === "no"} onClick={() => setKitChoice("no")}>Continuar sin kit</button></div>{kitChoice === "yes" && <><div className="sml-kit__colors"><label><input type="radio" name="kit-color" checked={kitColor === "black"} onChange={() => setKitColor("black")} /> Negro</label><label><input type="radio" name="kit-color" checked={kitColor === "blue"} onChange={() => setKitColor("blue")} /> Azul</label></div><label>Teléfono<input type="tel" autoComplete="tel" required maxLength="30" value={phone} onChange={e => setPhone(e.target.value)} placeholder="Tu teléfono" /></label></>}</section>}
