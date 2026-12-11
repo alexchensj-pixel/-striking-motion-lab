@@ -2137,12 +2137,19 @@ article.format-service-card::before,article.format-service-card::after{display:n
 }
 
 
-/* Mobile readability: keep the cinematic atmosphere but remove the full-screen 3D canvas, whose foreground geometry can cross text and booking controls on narrow screens. Desktop retains the complete spatial scene. */
+/* Mobile depth correction is limited to the long-form content chapters. Keep the 3D world visible behind the hero and the rest of the site. */
 @media (max-width: 760px) {
-  .world {
-    background: radial-gradient(ellipse at 50% 35%, #252a31 0%, #15171b 48%, #0c0d10 100%) !important;
+  .spatial-chapter--pricing,
+  .spatial-chapter--founder,
+  .spatial-chapter--booking {
+    perspective: none !important;
+    transform-style: flat !important;
+    isolation: isolate;
   }
-  .world canvas {
-    display: none !important;
+  .spatial-chapter--pricing > .stage,
+  .spatial-chapter--founder > .stage,
+  .spatial-chapter--booking > .stage {
+    perspective: none !important;
+    transform-style: flat !important;
   }
 }
