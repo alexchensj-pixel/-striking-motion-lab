@@ -133,24 +133,26 @@ function App() {
     track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' });
   };
 
-  // Defer the Three.js chunk until the page has had a chance to paint its content.
+  // Start the 3D world immediately after the first paint. Waiting for browser
+  // idle time made the background appear noticeably late, especially on mobile.
   useEffect(() => {
     let cancelled = false;
-    let idleId;
-    let timeoutId;
+    let firstFrame;
+    let secondFrame;
+    let fallbackTimer;
     const startWorld = () => { if (!cancelled) setWorldReady(true); };
-    const mobile = window.matchMedia('(max-width: 767px)').matches;
-    // Preserve the full spatial background on mobile; defer its startup slightly
-    // so the first screen and primary controls become interactive first.
-    if ('requestIdleCallback' in window) {
-      idleId = window.requestIdleCallback(startWorld, { timeout: mobile ? 1400 : 650 });
+    if ('requestAnimationFrame' in window) {
+      firstFrame = window.requestAnimationFrame(() => {
+        secondFrame = window.requestAnimationFrame(startWorld);
+      });
     } else {
-      timeoutId = window.setTimeout(startWorld, mobile ? 900 : 300);
+      fallbackTimer = window.setTimeout(startWorld, 50);
     }
     return () => {
       cancelled = true;
-      if (idleId !== undefined) window.cancelIdleCallback?.(idleId);
-      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+      if (firstFrame !== undefined) window.cancelAnimationFrame(firstFrame);
+      if (secondFrame !== undefined) window.cancelAnimationFrame(secondFrame);
+      if (fallbackTimer !== undefined) window.clearTimeout(fallbackTimer);
     };
   }, []);
 
