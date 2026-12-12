@@ -89,8 +89,50 @@
 @media(max-width:680px){.booking-reassurance{grid-template-columns:1fr;gap:8px;margin:20px 0 14px}.booking-reassurance article{padding:14px 15px}.booking-price-reminder{margin-bottom:22px}}
 
 
-/* Mobile-only readable surface for the eight-week timeline; the 3D world remains visible around this section. */
+/* Integrated mobile timeline: the gym skeleton remains visible through the section instead of sitting behind a boxed card. Contrast is created with local light falloff, text shadow and glowing timeline markers. */
 @media (max-width: 680px) {
-  .eight-week-progress { position: relative; isolation: isolate; background: linear-gradient(145deg, rgba(10,12,15,.94), rgba(10,12,15,.88)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-  .eight-week-detail { background: rgba(8,10,13,.88); border-color: rgba(255,255,255,.16); }
+  .eight-week-progress {
+    position: relative;
+    isolation: auto;
+    width: calc(100% - 28px);
+    padding: 22px 10px 28px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .eight-week-progress::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 100px -10px 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(7,9,12,.76), rgba(7,9,12,.52) 55%, rgba(7,9,12,.28));
+    mask-image: linear-gradient(180deg, transparent, #000 8%, #000 88%, transparent);
+  }
+  .eight-week-heading { text-align: left; margin-bottom: 24px; }
+  .eight-week-heading h2, .eight-week-heading > p:last-child { text-shadow: 0 2px 18px rgba(0,0,0,.9); }
+  .eight-week-selector { position: relative; z-index: 1; }
+  .eight-week-selector button { background: rgba(7,9,12,.58); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+  .eight-week-selector button.is-active { background: linear-gradient(145deg, rgba(224,90,43,.30), rgba(20,12,9,.82)); box-shadow: inset 0 -2px #e05a2b, 0 0 18px rgba(224,90,43,.16); }
+  .eight-week-detail {
+    position: relative;
+    z-index: 1;
+    padding: 22px 8px 18px;
+    border: 0;
+    border-top: 1px solid rgba(224,90,43,.55);
+    background: transparent;
+    box-shadow: none;
+  }
+  .eight-week-planline { padding: 0 4px 12px; border-bottom: 1px solid rgba(255,255,255,.20); text-shadow: 0 2px 12px #000; }
+  .eight-week-stage-marker {
+    border-color: #ff6a2b;
+    background: rgba(9,11,14,.86);
+    color: #ff7138;
+    box-shadow: 0 0 12px rgba(224,90,43,.26);
+  }
+  .eight-week-stage:not(:last-child)::after { background: linear-gradient(180deg, #ff6a2b, rgba(224,90,43,.26)); box-shadow: 0 0 8px rgba(224,90,43,.28); }
+  .eight-week-stage-copy h3, .eight-week-stage-copy p, .eight-week-stage-weeks { text-shadow: 0 2px 12px rgba(0,0,0,.96), 0 0 22px rgba(0,0,0,.72); }
+  .eight-week-stage-copy p { color: rgba(248,248,248,.88); }
+  .eight-week-outcome { margin: 8px 0 0; padding: 12px 0 12px 18px; border-left: 4px solid #ff6a2b; background: linear-gradient(90deg, rgba(224,90,43,.16), rgba(8,10,13,.10) 72%, transparent); }
+  .eight-week-outcome p { text-shadow: 0 2px 12px rgba(0,0,0,.92); }
 }
