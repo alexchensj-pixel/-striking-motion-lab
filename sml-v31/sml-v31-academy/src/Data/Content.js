@@ -23,7 +23,7 @@ export const waLink = (msg) => `https://wa.me/${site.whatsapp}${msg ? `?text=${e
 
 // Frases ya aprobadas que estaban repetidas en Chen y en la FAQ. Se definen una sola vez para poder usarlas
 // en el momento en que el cliente necesita entenderlas (Scene 03, Scene 04, FAQ) sin reescribirlas.
-export const evaluacionInicialTexto = 'Empiezas con la Evaluación inicial: sesión presencial y privada (30€). Sirve para analizar tu punto de partida y construir tu plan a medida. Si después contratas un plan mensual, los 30 € se descuentan del primer mes.';
+export const evaluacionInicialTexto = 'Empiezas con una primera sesión privada de 35 €. Conoceré tu punto de partida, trabajaremos fundamentos y descubrirás cómo entrenamos. Si después contratas un plan mensual, descontamos esos 35 € del primer mes.';
 export const materialTexto = 'El material necesario para las sesiones lo aporta Striking Motion Lab: no necesitas comprar nada para empezar.';
 
 // --- 01 Entrada ---
@@ -38,8 +38,8 @@ export const hero = {
   ctaB2B: 'Empresas · Hoteles · Eventos →',
   // V22 — mensaje principal de HOME (visible desde el primer fotograma; no depende de ninguna animación ni del scroll).
   marca: 'Striking Motion Lab',
-  titulo: ['Entrenamiento privado', 'de deportes de combate', 'en Madrid.'],
-  disciplinasLinea: 'Boxeo · K1 · Muay Thai',
+  titulo: ['El mundo del combate,', 'desde dentro.'],
+  disciplinasLinea: 'Muay Thai · Boxeo · K1',
   ctaReservar: 'Reservar sesión · 35 €',
   contexto: 'Madrid · Sesiones privadas · Grupos reducidos',
   kicker: 'Madrid · Muay Thai · Boxeo · Kickboxing · K1',
@@ -273,12 +273,12 @@ export const metodoCierre = ['Mucho más que entrenar.', 'Aprende, comprende tu 
 export const evaluacionInicial = {
   kicker: 'Primera sesión',
   kickerMetodo: 'Tu primer paso', // rótulo en Método (V27 MAPA · paso 5); Chen sigue usando `kicker`
-  // La evaluación inicial cuesta 30 €; la sesión privada ordinaria cuesta 35 €.
-  titulo: 'Evaluación inicial · sesión privada',
-  precio: '30 €',
-  texto: 'Una primera sesión privada para conocerte, observar cómo te mueves y entender qué necesitas.',
-  nota: 'Si continúas con un plan mensual, los 30 € se descuentan del primer pago mensual.',
-  cta: 'Reservar evaluación',
+  // La primera sesión privada cuesta 35 € y se descuenta del primer mes si contratas un plan.
+  titulo: 'Primera sesión privada',
+  precio: '35 €',
+  texto: 'Ponte las vendas, aprende los fundamentos y prueba el trabajo con paos. Te guío en cada movimiento y adapto el ritmo a tu nivel.',
+  nota: 'Si después contratas un plan mensual, descontamos los 35 € del primer mes.',
+  cta: 'Reservar primera sesión',
   ctaMas: 'Quiero saber más',
   // Contexto que se despliega con «Quiero saber más»: los mismos pasos del método aplicados a la primera sesión.
   mas: [
@@ -338,7 +338,7 @@ export const dossierItems = [
 export const reserva = {
   titulo: 'Sesión individual · 35 €',
   subtitulo: 'Reserva directa',
-  texto: 'Elige día y hora. En la sesión conoceré tu nivel, trabajaremos la técnica y definiremos qué quieres mejorar.',
+  texto: 'Elige día y hora. Te pondrás las vendas, trabajarás los fundamentos y probarás los paos conmigo. Adaptaré cada ejercicio a tu nivel y a lo que quieras aprender.',
   // Dos caminos: reservar ya (calendario directo) o descubrir antes de decidir.
   caminos: {
     directo: { titulo: 'YA SÉ LO QUE QUIERO', accion: 'Sesión individual · 35 € → elige día y hora.' },
@@ -347,7 +347,7 @@ export const reserva = {
   // Única aclaración que reduce fricción (FAQ «¿Cómo funciona la reserva?»): el resto del proceso ya se explica en 03/04.
   despuesTitulo: 'Qué pasa después de reservar',
   despues: [
-    'La sesión privada ordinaria cuesta 35 €. La evaluación inicial cuesta 30 € y se descuenta del primer pago si contratas un plan mensual. El pago se gestiona aparte, no online.',
+    'La primera sesión privada cuesta 35 €. Si después contratas un plan mensual, descontamos ese importe del primer mes. El pago se gestiona aparte, no online.',
   ],
 };
 
@@ -356,7 +356,7 @@ export const faq = [
   { q: '¿Puedo empezar completamente desde cero?', a: 'Sí. No se presupone ninguna experiencia previa — se empieza desde tu nivel real, priorizando técnica y progresión segura.' },
   { q: '¿Tengo que estar en forma para empezar?', a: 'No. La condición física se construye entrenando, no es un requisito de entrada. La intensidad se adapta a ti desde el primer día.' },
   { q: '¿Tengo que hacer sparring?', a: 'No es obligatorio. No es para el primer día: se introduce poco a poco y se adapta a tu nivel. No es una pelea, es una forma de aprender.' },
-  { q: '¿Tengo que comprar material?', a: `${materialTexto} El Kit de Inicio (50 €: guantes + vendas + bucal) es opcional.` },
+  { q: '¿Tengo que comprar material?', a: `${materialTexto} El Kit de Inicio (65 €: guantes + vendas + bucal) es opcional.` },
   { q: '¿Qué ocurre en mi primera sesión?', a: 'Evaluamos tu nivel y tu objetivo, y empezamos a trabajar fundamentos. Solo necesitas ropa deportiva cómoda y agua — el material técnico lo llevo yo.' },
   { q: 'No sé qué disciplina elegir', a: 'No necesitas saberlo. Para eso existe Descubrir: explora Boxeo, K1/Kickboxing y Muay Thai antes de decidir, o pide asesoramiento directo si sigues sin tenerlo claro.' },
   { q: '¿Cómo sé qué plan elegir?', a: 'No hace falta decidirlo antes de empezar. Después de tu primera sesión te oriento sobre el plan que mejor encaja contigo, y siempre puedes cambiar de plan más adelante.' },
