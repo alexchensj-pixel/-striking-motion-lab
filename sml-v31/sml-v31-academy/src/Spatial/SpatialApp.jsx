@@ -81,9 +81,9 @@ const money = (value) => `${Number(value).toLocaleString('es-ES', { maximumFract
 const monthlyPlanCopy = {
   arsenal: {
     descriptor: 'FUNDAMENTOS',
-    identity: 'La evaluación y el análisis en vídeo identifican qué corregir. En las siguientes sesiones revisamos cómo evoluciona tu técnica y si estás aplicando esos ajustes.',
-    intro: 'INCLUYE',
-    highlights: ['Evaluación técnica inicial', 'Análisis técnico en vídeo', 'Seguimiento de las correcciones en sesiones', 'Comba de entrenamiento de boxeo'],
+    identity: 'Una sesión individual cada semana (4 al mes) para construir tu base: diagnóstico técnico inicial, revisión en vídeo y correcciones concretas en cada entrenamiento.',
+    intro: 'QUÉ RECIBES',
+    highlights: ['Diagnóstico técnico de partida', 'Vídeo para detectar qué corregir', '4 sesiones individuales de 60 min al mes', 'Comba de entrenamiento de boxeo'],
     cta: 'Empezar con Arsenal',
   },
   striker: {
@@ -226,7 +226,7 @@ function App() {
       <span className="top-index">SPATIAL EXPERIENCE / 001</span>
     </header>
 
-    {!bookingVisible && <button className="quick-booking" type="button" onClick={() => go('reserva')}><span>VER HORARIOS</span><span aria-hidden="true">↗</span></button>}
+    {!bookingVisible && <button className="quick-booking" type="button" onClick={() => go('reserva')}><span>RESERVAR</span><span aria-hidden="true">↗</span></button>}
     <main id="contenido">
       <>
       <Chapter id="entrada" className="spatial-chapter spatial-chapter--entry">
@@ -235,13 +235,13 @@ function App() {
           <div className="hero-spatial-copy">
             <p className="hero-overline">{hero.kicker}</p>
             <h1>{spatialHeroTitle.map((line, i) => <React.Fragment key={line}>{line}{i < spatialHeroTitle.length - 1 && <br/>}</React.Fragment>)}</h1>
-            <p className="hero-subtitle">Técnica de competición. A tu medida.</p>
-            <p className="hero-context">Sesiones individuales y grupos reducidos de Muay Thai, boxeo y kickboxing, con una progresión técnica adaptada a tus objetivos.</p>
-            <div className="hero-start-note">¿Empiezas desde cero? No necesitas experiencia previa. Entrenamos desde tu nivel y llevo el material.</div>
+            <p className="hero-subtitle">Entrena como se aprende de verdad: con atención, correcciones y progresión.</p>
+            <p className="hero-context">No te pierdes en una clase masificada ni repites golpes sin saber qué corregir. Entreno contigo, adapto el ritmo y te acompaño desde los fundamentos hasta el trabajo avanzado.</p>
+            <div className="hero-start-note">Empiezas desde cero si hace falta. Sin presión por hacer sparring antes de tiempo, sin competir con el ego de nadie. Yo llevo el material.</div>
             <div className="hero-actions hero-actions--editorial">
-              <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar sesión · 35 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar primera sesión</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
-            <p className="hero-cta-note">Sesión privada de evaluación. Si contratas un plan mensual, descontamos los 35 € del primer mes.</p>
+            <p className="hero-cta-note">Primera sesión privada: analizamos tu punto de partida, corregimos los primeros detalles y definimos cómo avanzar. Si después contratas un plan mensual, se descuenta del primer mes.</p>
           </div>
           <aside className="hero-spatial-console" aria-label="Elige cómo quieres entrenar">
             <div className="hero-benefits" aria-label="Qué incluye el entrenamiento">
@@ -288,7 +288,7 @@ function App() {
                 <a className="start-choice-card" href="#session-suelta">
                   <span className="start-choice-kicker">SIN COMPROMISO</span>
                   <strong>Sesión individual</strong>
-                  <span>Prueba el entrenamiento, conoce mi metodología y descubre tu punto de partida.</span>
+                  <span>Analizo tu guardia, desplazamientos, coordinación y técnica. Te llevas prioridades claras para saber qué corregir y cómo avanzar.</span>
                   <b>35 € <small>/ sesión</small></b>
                   <em>Ver sesión <span aria-hidden="true">↘</span></em>
                 </a>
@@ -303,7 +303,7 @@ function App() {
             </div>
             <div id="planes-mensuales" className="plan-cards-heading">
               <div><p className="eyebrow">PLANES MENSUALES · 1:1</p><h3 className="subsection-title">Elige tu plan de entrenamiento.</h3></div>
-              <p>Sesión suelta: 35 €. Planes mensuales desde 110 €/mes. Cada plan añade frecuencia y trabajo específico.</p>
+              <p>Elige la frecuencia que puedas mantener. Cada nivel añade continuidad y trabajo específico.</p>
             </div>
             <div className="monthly-plans-deck"><PlanDeck className="training-grid monthly-grid plan-grid">
               {monthlyPlans.map((plan) => {
@@ -315,7 +315,7 @@ function App() {
                   <h3>{plan.nombre}</h3>
                   <p className="plan-card-identity">{card.identity}</p>
                   <div className="plan-skill-panel">
-                    <div className="plan-skill-visual"><span className="plan-skill-emblem">{plan.id === 'arsenal' ? 'A' : plan.id === 'striker' ? 'S' : 'IQ'}</span><span className="plan-skill-rank">{plan.id === 'arsenal' ? 'RANGO 01' : plan.id === 'striker' ? 'RANGO 02' : 'RANGO 03'}</span><span className="plan-skill-xp">RUTA DE DESARROLLO</span></div>
+                    <div className="plan-skill-visual"><span className="plan-skill-emblem">{plan.id === 'arsenal' ? 'A' : plan.id === 'striker' ? 'S' : 'IQ'}</span><span className="plan-skill-rank">{plan.id === 'arsenal' ? 'RANGO 01' : plan.id === 'striker' ? 'RANGO 02' : 'RANGO 03'}</span><span className="plan-skill-xp">ETAPA DE TU PROGRESIÓN</span></div>
                     <div className="plan-skill-stats">
                       {(plan.id === 'arsenal' ? [['TÉCNICA',2],['ANÁLISIS',1],['PLANIFICACIÓN',0],['TÁCTICA',0]] : plan.id === 'striker' ? [['TÉCNICA',3],['ANÁLISIS',3],['PLANIFICACIÓN',3],['TÁCTICA',1]] : [['TÉCNICA',4],['ANÁLISIS',4],['PLANIFICACIÓN',4],['TÁCTICA',4]]).map(([label,level]) => <div className="plan-stat" key={label}><span>{label}</span><div className="plan-stat-bars" aria-label={`${label}: ${level} de 4 segmentos`}>{[1,2,3,4].map((n) => <i key={n} data-filled={n <= level} />)}</div></div>)}
                     </div>
@@ -324,7 +324,7 @@ function App() {
                   <p className="plan-card-per-session">{perSession} € / sesión</p>
                   <p className="plan-card-frequency">{plan.sesionesSemana} {plan.sesionesSemana === 1 ? 'sesión' : 'sesiones'} / semana <span>·</span> 60 min</p>
                   <div className="plan-card-content">
-                    <p className="plan-card-intro"><span>{card.intro}</span><span className="plan-feature-count">{card.highlights.length} HABILIDADES</span></p>
+                    <p className="plan-card-intro"><span>{card.intro}</span><span className="plan-feature-count">{card.highlights.length} ELEMENTOS</span></p>
                     <div className="plan-feature-grid">{card.highlights.map((item, index) => {
                       const featureNames = plan.id === 'arsenal' ? ['Evaluación técnica','Análisis en vídeo','Seguimiento técnico','Equipo de entrenamiento'] : plan.id === 'striker' ? ['Plan personalizado','Biblioteca de ejercicios','Trabajo por objetivos'] : ['Preparación de combate','Estrategia y táctica','Estilo y sparring'];
                       const featureMarks = plan.id === 'arsenal' ? ['◎','◫','↻','↗'] : plan.id === 'striker' ? ['⌘','▤','◈'] : ['⚑','⌖','✳'];
@@ -336,6 +336,10 @@ function App() {
                 </article>;
               })}
             </PlanDeck></div>
+            <section className="student-proof-near-pricing" aria-labelledby="student-proof-title">
+              <div className="student-proof-heading"><p className="eyebrow">ALUMNOS REALES</p><h3 id="student-proof-title">Lo que cambia cuando entrenas con atención.</h3><a href={site.maps} target="_blank" rel="noopener noreferrer">Leer reseñas en Google Maps ↗</a></div>
+              <div className="student-proof-grid">{dossierItems.find((item) => item.id === 'resenas')?.resenas?.slice(0, 3).map((review) => <blockquote key={review.autor}><p>“{review.texto}”</p><cite>{review.autor}</cite></blockquote>)}</div>
+            </section>
             <div className="plan-comparison-placement"><div className="plan-comparison-control">
               <button type="button" className="plan-comparison-toggle" aria-expanded={showPlanComparison} aria-controls="plan-comparison" onClick={() => setShowPlanComparison((value) => !value)}>{showPlanComparison ? 'Ocultar comparación' : 'Comparar qué incluye cada plan'} <span>{showPlanComparison ? '−' : '+'}</span></button>
             </div>
@@ -354,13 +358,13 @@ function App() {
                 <p>{individualFormat.texto}</p>
               </div>
               <div className="session-benefits" aria-label="Qué trabajaremos en la sesión">
-                <div className="session-benefit"><span className="session-benefit-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><circle cx="16" cy="16" r="1.5"/><path d="M23 9 28 4"/></svg></span><span>Conoce<br/>tu nivel</span></div>
-                <div className="session-benefit"><span className="session-benefit-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M18 3 7 18h8l-1 11 11-16h-8l1-10Z"/></svg></span><span>Trabaja tu<br/>técnica</span></div>
-                <div className="session-benefit"><span className="session-benefit-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 27V18h5v9M14 27V11h5v16M23 27V4h5v23"/></svg></span><span>Identifica qué<br/>mejorar</span></div>
+                <div className="session-benefit"><span className="session-benefit-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><circle cx="16" cy="16" r="1.5"/><path d="M23 9 28 4"/></svg></span><span>Analiza<br/>tu punto de partida</span></div>
+                <div className="session-benefit"><span className="session-benefit-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M18 3 7 18h8l-1 11 11-16h-8l1-10Z"/></svg></span><span>Corrige tu<br/>técnica</span></div>
+                <div className="session-benefit"><span className="session-benefit-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 27V18h5v9M14 27V11h5v16M23 27V4h5v23"/></svg></span><span>Define cómo<br/>avanzar</span></div>
               </div>
               <div className="session-purchase-row">
                 <div className="session-price-wrap"><strong>{money(individualFormat.precio)}</strong><span>/ sesión</span></div>
-                <a className="session-booking-cta" href={waLink('Hola, quiero reservar una sesión individual 1:1 de 60 minutos por 35 €. ¿Qué disponibilidad tienes?')} target="_blank" rel="noopener noreferrer">Reservar sesión · 35 € <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                <a className="session-booking-cta" href={waLink('Hola, quiero reservar una sesión individual 1:1 de 60 minutos por 35 €. ¿Qué disponibilidad tienes?')} target="_blank" rel="noopener noreferrer">Reservar primera sesión <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
               </div>
               <div className="session-credit-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V4h9l8.6 8.6a.6.6 0 0 1 0 .8Z"/><circle cx="8" cy="9" r="1.2"/></svg><p>Si después contratas un plan mensual, <strong>descontaré estos 35 €</strong> del primer mes.</p></div>
               <p className="format-risk-note">60 min · Sin plan mensual ni permanencia · cambios con 24 h de antelación.</p>
@@ -440,7 +444,7 @@ function App() {
             <div className="training-experience-level-card"><div className="training-level-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6h4v6M10 20V9h4v11m2 0V4h4v16"/></svg><h3>Si ya tienes experiencia</h3></div><p>Profundizamos en combinaciones, defensas, esquivas, bloqueos, contraataques y situaciones técnicas más complejas.</p></div>
           </div>
           <div className="training-experience-booking">
-            <a className="training-experience-reserve" href="#reserva">Reservar sesión · 35 € <svg className="training-reserve-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
+            <a className="training-experience-reserve" href="#reserva">Reservar primera sesión <svg className="training-reserve-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
             <p className="training-experience-reserve-note">Sesión privada · 60 minutos · Adaptada a tu nivel y objetivos.</p>
           </div>
           <div className="training-experience-coach">
@@ -468,9 +472,9 @@ function App() {
         <CredentialGallery items={credentialItems} />
         <div className="founder-human"><figure><img src={image.chenAzotea} alt="Alex, entrenador de Striking Motion Lab" loading="lazy"/><figcaption>Alex · Entrenador</figcaption></figure><figure><img src={image.chenRing} alt="Alex compitiendo en el ring" loading="lazy"/><figcaption>Experiencia en competición · FEKM / WAKO</figcaption></figure></div>
         <div className="founder-human founder-human--portrait"><figure><img src={fotosSesion.competicion[0].src} width={fotosSesion.competicion[0].width} height={fotosSesion.competicion[0].height} alt="Competición: imagen de apoyo visual de la trayectoria deportiva" loading="lazy" decoding="async"/><figcaption>Competición · Trayectoria</figcaption></figure><figure><img src={fotosSesion.competicion[1].src} width={fotosSesion.competicion[1].width} height={fotosSesion.competicion[1].height} alt="Apoyo visual de la experiencia en competición" loading="lazy" decoding="async"/><figcaption>Apoyo visual · Competición</figcaption></figure></div>
-        {dossierItems.filter((item) => item.id !== 'metodo').map((item) => <article className="proof-card" key={item.id}><small>{item.label}</small>{item.titulo && <h3>{item.titulo}</h3>}{item.datos?.map(([a, b]) => <p key={a}><b>{a}:</b> {b}</p>)}{item.texto?.map((line, i) => <p key={i}>{line}</p>)}{item.resenas?.map((review, i) => <blockquote key={review.autor || i}>“{typeof review === 'string' ? review : review.texto}”{review.autor && <cite>— {review.autor}</cite>}</blockquote>)}{item.enlace && <a href={item.enlace.href} target="_blank" rel="noopener noreferrer">{item.enlace.label} ↗</a>}</article>)}
+        {dossierItems.filter((item) => item.id !== 'metodo' && item.id !== 'resenas').map((item) => <article className="proof-card" key={item.id}><small>{item.label}</small>{item.titulo && <h3>{item.titulo}</h3>}{item.datos?.map(([a, b]) => <p key={a}><b>{a}:</b> {b}</p>)}{item.texto?.map((line, i) => <p key={i}>{line}</p>)}{item.resenas?.map((review, i) => <blockquote key={review.autor || i}>“{typeof review === 'string' ? review : review.texto}”{review.autor && <cite>— {review.autor}</cite>}</blockquote>)}{item.enlace && <a href={item.enlace.href} target="_blank" rel="noopener noreferrer">{item.enlace.label} ↗</a>}</article>)}
         </div>
-        <div className="training-experience-booking founder-booking-cta"><div><span className="eyebrow">TU PRIMER PASO</span><h3>Empieza con una sesión individual.</h3><p>60 minutos · Adaptada a tu nivel · Sin compromiso de continuidad.</p></div><a className="primary-cta" href="#reserva">Reservar sesión · 35 € <span aria-hidden="true">↗</span></a></div>
+        <div className="training-experience-booking founder-booking-cta"><div><span className="eyebrow">TU PRIMER PASO</span><h3>Empieza con una sesión individual.</h3><p>60 minutos · Adaptada a tu nivel · Sin compromiso de continuidad.</p></div><a className="primary-cta" href="#reserva">Reservar primera sesión <span aria-hidden="true">↗</span></a></div>
       </Chapter>
 
       <Threshold from="proof-chen" to="reserva" />
@@ -489,15 +493,15 @@ function App() {
 
       <div id="empresas" className="journey-section content-section business-section">
         <style>{`.business-section .b2b-intro{max-width:760px;margin-bottom:34px}.business-section .b2b-offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:28px 0 46px}.business-section .b2b-offer{border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));padding:24px;min-height:190px}.business-section .b2b-offer .eyebrow{margin-bottom:14px}.business-section .b2b-offer h3{font-size:clamp(20px,2.5vw,28px);margin:0 0 10px}.business-section .b2b-offer p{color:rgba(241,241,238,.72);line-height:1.65;margin:0}.business-section .b2b-case{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);gap:28px;padding:28px 0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);margin:24px 0 34px}.business-section .b2b-facts{display:flex;gap:24px;flex-wrap:wrap;margin:22px 0}.business-section .b2b-fact strong{display:block;font-size:30px;color:#54d9e8}.business-section .b2b-fact span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(241,241,238,.65)}.business-section .b2b-proposals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 30px}.business-section .b2b-proposal{padding:20px;border:1px solid rgba(255,255,255,.12)}.business-section .b2b-proposal p{color:rgba(241,241,238,.7);line-height:1.6}.business-section .b2b-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}.business-section .b2b-process article{border-left:2px solid #54d9e8;padding:4px 14px}.business-section .b2b-process strong{display:block;margin-bottom:7px}.business-section .b2b-process span{font-size:14px;line-height:1.55;color:rgba(241,241,238,.68)}.business-section .b2b-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}@media(max-width:680px){.business-section .b2b-offers,.business-section .b2b-proposals,.business-section .b2b-case,.business-section .b2b-process{grid-template-columns:1fr}.business-section .b2b-offer{min-height:0}.business-section .b2b-case{gap:12px}.business-section .b2b-facts{gap:18px}}`}</style>
-        <div className="section-meta"><span>BUSINESS / B2B</span><span>PRIVATE EXPERIENCES · MADRID</span></div>
+        <div className="section-meta"><span>EMPRESAS Y EVENTOS</span><span>EXPERIENCIAS PRIVADAS · MADRID</span></div>
         <div className="b2b-intro">
-          <p className="eyebrow">COMBAT SPORTS, DESIGNED FOR YOUR AUDIENCE</p>
+          <p className="eyebrow">DEPORTE DE COMBATE ADAPTADO A TU PÚBLICO</p>
           <h2>Una experiencia que convierte el combate en algo que se vive.</h2>
           <p className="lead">Diseño y ejecuto experiencias de Muay Thai, boxeo y kickboxing para empresas, hoteles, eventos y marcas. Llevo entrenador, material y coordinación; el espacio y la audiencia los aporta el partner.</p>
         </div>
         <div className="b2b-offers">
-          <article className="b2b-offer"><p className="eyebrow">01 / CORPORATE</p><h3>Empresas & equipos</h3><p>Actividades participativas para team building, bienestar y encuentros internos. Adaptadas al tamaño del grupo, al espacio y al objetivo del evento.</p></article>
-          <article className="b2b-offer"><p className="eyebrow">02 / HOSPITALITY</p><h3>Hoteles & huéspedes</h3><p>Sesiones privadas individuales, en pareja o para pequeños grupos. Una experiencia premium que el hotel puede ofrecer como actividad para sus huéspedes.</p></article>
+          <article className="b2b-offer"><p className="eyebrow">01 / EMPRESAS</p><h3>Empresas & equipos</h3><p>Actividades participativas para team building, bienestar y encuentros internos. Adaptadas al tamaño del grupo, al espacio y al objetivo del evento.</p></article>
+          <article className="b2b-offer"><p className="eyebrow">02 / HOTELES</p><h3>Hoteles & huéspedes</h3><p>Sesiones privadas individuales, en pareja o para pequeños grupos. Una experiencia premium que el hotel puede ofrecer como actividad para sus huéspedes.</p></article>
           <article className="b2b-offer"><p className="eyebrow">03 / LIVE EVENTS</p><h3>Eventos & activaciones</h3><p>Demostraciones, introducciones guiadas y participación del público con tatami, material y dirección técnica.</p></article>
           <article className="b2b-offer"><p className="eyebrow">04 / BRAND PARTNERSHIPS</p><h3>Marcas & colaboraciones</h3><p>Experiencias deportivas integradas en lanzamientos, campañas y acciones de marca, diseñadas alrededor del público y del contexto.</p></article>
         </div>

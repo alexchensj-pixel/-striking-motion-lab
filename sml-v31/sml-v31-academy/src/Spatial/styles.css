@@ -2135,3 +2135,27 @@ article.format-service-card::before,article.format-service-card::after{display:n
     line-height: 1.55 !important;
   }
 }
+
+
+/* Conversion and readability refinements · active 3D homepage */
+.hero-context,.hero-start-note,.hero-cta-note,.plan-card-identity,.plan-card-footnote,.plan-card-per-session,.faq article>p,.business-section .b2b-offer p,.business-section .b2b-proposal p { color: #d7dbe2; }
+.hero-cta-note { max-width: 46ch; font-size: 13px; line-height: 1.65; }
+.quick-booking { z-index: 80; }
+.faq article { position: relative; isolation: isolate; background: rgba(13,15,19,.96); border-top: 1px solid rgba(255,255,255,.18); }
+.faq article:last-child { border-bottom: 1px solid rgba(255,255,255,.18); }
+.faq article>button { position: relative; z-index: 1; background: #15181e; color: #f7f7f4; min-height: 54px; padding: 16px 18px; font-size: 14px; line-height: 1.45; }
+.faq article>button span { flex: 0 0 auto; color: #E05A2B; font-size: 22px; font-weight: 700; }
+.faq article>p { position: relative; z-index: 1; background: #101318; padding: 4px 18px 18px; font-size: 14px; line-height: 1.75; color: #d7dbe2; }
+.student-proof-near-pricing { margin: 34px 0 42px; padding: 26px 0; border-top: 1px solid rgba(255,255,255,.18); border-bottom: 1px solid rgba(255,255,255,.18); }
+.student-proof-heading { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 8px 24px; margin-bottom: 20px; }
+.student-proof-heading .eyebrow { grid-column: 1 / -1; margin: 0; }
+.student-proof-heading h3 { margin: 0; max-width: 22ch; font-size: clamp(24px,3vw,34px); line-height: 1.05; }
+.student-proof-heading>a { color: #ff9a76; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+.student-proof-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.student-proof-grid blockquote { margin: 0; padding: 18px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.15); }
+.student-proof-grid blockquote p { margin: 0 0 14px; color: #f0f1f3; font-size: 14px; line-height: 1.65; }
+.student-proof-grid cite { color: #ff9a76; font-size: 12px; font-style: normal; }
+.plan-card-identity { font-size: 14px; line-height: 1.65; }
+.plan-card .plan-skill-rank { color: #f0f1f3; }
+.plan-card .plan-stat>span,.plan-card .plan-feature-unlock,.plan-card .plan-skill-xp { color: #cbd0d8; }
+@media(max-width:680px){ .student-proof-heading { grid-template-columns:1fr; } .student-proof-grid { grid-template-columns:1fr; } .student-proof-grid blockquote:nth-child(n+3) { display:none; } .faq article>button { font-size: 14px; } .plan-card-identity { font-size: 14px; } }
