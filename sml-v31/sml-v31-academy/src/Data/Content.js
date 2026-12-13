@@ -363,7 +363,7 @@ export const faq = [
   { q: '¿Puedo empezar antes de contratar un plan?', a: `Sí. ${evaluacionInicialTexto}` },
   { q: '¿Cómo funciona la reserva?', a: 'Directamente desde la web: eliges día y hora disponible en el calendario y confirmas. Si no encuentras un horario que te encaje, puedes escribirme por WhatsApp para buscar una alternativa. El pago de la sesión se gestiona aparte, no online.' },
   { q: '¿Tengo que competir?', a: 'No. El entrenamiento puede orientarse a técnica y bienestar sin ninguna intención de competir.' },
-  { q: '¿Entrenáis a domicilio en toda Madrid?', a: 'Sí, con todo el material incluido. La disponibilidad concreta se confirma por WhatsApp.' },
+  { q: '¿Entrenáis a domicilio en toda Madrid?', a: 'Las clases privadas son a domicilio o al aire libre, según tu zona. Escríbeme dónde estás y te confirmo. Los grupos se organizan según la demanda: si hay interesados cerca, intentamos formarlo.' },
 ];
 
 export const empresas = {

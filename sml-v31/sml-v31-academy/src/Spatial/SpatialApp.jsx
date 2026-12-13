@@ -18,6 +18,7 @@ import './inline-group-map.css';
 import './training-step-visuals.css';
 import './mobile-refinement.css';
 import './eight-week-progress.css';
+import './conversion-clarity-blocks.css';
 import { trainingStepVisual } from './trainingVisuals.js';
 import PlanDeck from './PlanDeck.jsx';
 import './plan-deck.css';
@@ -266,6 +267,17 @@ function App() {
         </div>
         <div className="scroll-cue">DESLIZA PARA EXPLORAR ↓</div>
         </div>
+        <section className='location-clarity' aria-labelledby='location-clarity-title'>
+          <div className='location-clarity-copy'>
+            <p className='eyebrow'>MADRID · ENTRENAMIENTO EN TU ZONA</p>
+            <h2 id='location-clarity-title'>Madrid · Entrenas donde te venga bien</h2>
+            <div className='location-clarity-options'>
+              <p><strong>Clases privadas</strong><span>A domicilio o al aire libre, según tu zona.</span></p>
+              <p><strong>Grupos</strong><span>Se forman según la demanda. Si hay interesados cerca y es viable, organizo el grupo en tu zona. Ya he organizado grupos en el Metropolitano y en el Parque de Roma.</span></p>
+            </div>
+          </div>
+          <a className='location-clarity-cta' href={waLink('Hola, quiero saber si puedes entrenar por mi zona. Estoy en: ')} target='_blank' rel='noopener noreferrer'>Dime tu zona <span aria-hidden='true'>↗</span></a>
+        </section>
 <section className="eight-week-progress" aria-labelledby="eight-week-title">
           <div className="eight-week-heading">
             <p className="eyebrow">TU EVOLUCIÓN · 8 SEMANAS</p>
@@ -354,6 +366,20 @@ function App() {
           </div>
           <p className="eight-week-disclaimer">La evolución depende de tu frecuencia, continuidad y punto de partida.</p>
           
+        </section>
+        <section className='audience-fit' aria-labelledby='audience-fit-title'>
+          <div className='audience-fit-heading'>
+            <p className='eyebrow'>TU PUNTO DE PARTIDA</p>
+            <h2 id='audience-fit-title'>¿Cuál es tu punto de partida?</h2>
+          </div>
+          <div className='audience-fit-grid'>
+            <article className='audience-fit-card'><span className='audience-fit-index'>01</span><h3>Empiezas desde cero</h3><p>Aprendes desde los fundamentos, sin experiencia previa y sin competir con el ego de nadie.</p><p className='audience-fit-plan'>Plan recomendado: <strong>Arsenal</strong></p></article>
+            <article className='audience-fit-card'><span className='audience-fit-index'>02</span><h3>Quieres mejorar tu forma física</h3><p>Combinas técnica, coordinación, resistencia y trabajo físico, adaptado a tu nivel.</p><p className='audience-fit-plan'>Plan recomendado: <strong>Striker</strong></p></article>
+            <article className='audience-fit-card'><span className='audience-fit-index'>03</span><h3>Necesitas desconectar del trabajo</h3><p>Una sesión que pide atención y concentración. Sales de la rutina y te centras en otra cosa.</p><p className='audience-fit-plan'>Plan recomendado: <strong>Arsenal o Striker</strong></p></article>
+            <article className='audience-fit-card'><span className='audience-fit-index'>04</span><h3>Buscas entrenar sin presión</h3><p>Atención individual, ritmo adaptado y correcciones constantes. Sin clases multitudinarias.</p><p className='audience-fit-plan'>Plan recomendado: <strong>Arsenal</strong></p></article>
+            <article className='audience-fit-card audience-fit-card--wide'><span className='audience-fit-index'>05</span><h3>Ya tienes experiencia</h3><p>Trabajamos combinaciones, defensa, timing y estrategia. Primero vemos tu nivel y tus objetivos.</p><p className='audience-fit-plan'>Plan recomendado: <strong>Fight IQ, tras la primera sesión</strong></p></article>
+          </div>
+          <p className='audience-fit-note'>Todos empezamos con una sesión individual de <strong>35 €</strong> que se descuenta del plan mensual.</p>
         </section>
       </Chapter>
       <Chapter id="slot" className="spatial-chapter spatial-chapter--pricing">
@@ -576,7 +602,7 @@ function App() {
         <div className="section-meta"><span>05 / 05</span><span>RESERVA</span></div>
         <p className="eyebrow">{reserva.subtitulo}</p><h2>{reserva.titulo}</h2><p className="lead">{reserva.texto} No necesitas experiencia ni traer material.</p>
         <div className="booking-calendar" aria-label="Calendario de disponibilidad y reservas">
-          <div className="booking-calendar-heading"><span className="eyebrow">DISPONIBILIDAD EN TIEMPO REAL</span><h3>Elige día y hora.</h3><p>Selecciona un día marcado con disponibilidad para ver las horas libres. El calendario se actualiza según mi agenda.</p></div>
+          <div className="booking-calendar-heading"><span className="eyebrow">DISPONIBILIDAD EN TIEMPO REAL</span><h3>Elige día y hora.</h3><p>Selecciona un día marcado con disponibilidad para ver las horas libres. El calendario se actualiza según mi agenda.</p><p className='booking-location-hint'>¿Prefieres entrenar cerca de ti? Las sesiones privadas son a domicilio o al aire libre, según tu zona. Los grupos se organizan según la demanda. <a href={waLink('Hola, quiero consultar entrenamiento en mi zona. Estoy en: ')} target='_blank' rel='noopener noreferrer'>Dime dónde estás ↗</a></p></div>
           <Calendly url={site.calendly} fallbackHref={site.calendlyBase} />
         </div>
         <div className="booking-grid booking-grid--secondary"><article><h3>¿No encuentras un horario que te encaje?</h3><p>Escríbeme y buscamos una alternativa. También puedo orientarte si todavía no sabes qué modalidad elegir.</p><a className="secondary-cta" href={waLink('Hola, he visto el calendario pero no encuentro un horario que me encaje. ¿Podemos buscar una alternativa?')} target="_blank" rel="noopener noreferrer">Consultar otro horario por WhatsApp ↗</a></article></div>
