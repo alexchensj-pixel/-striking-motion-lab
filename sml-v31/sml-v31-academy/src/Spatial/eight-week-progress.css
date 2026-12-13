@@ -93,3 +93,17 @@
 @media (max-width: 560px) { .eight-week-plan-action { align-items: stretch; flex-direction: column; } .eight-week-booking-cta { width: 100%; } .eight-week-recommended { font-size: 8px; } }
 
 .eight-week-student-proof p { margin: 10px 0 0; color: rgba(255,255,255,.82); font-size: 15px; line-height: 1.6; }
+
+/* Mobile readability and compact progression rhythm */
+@media (max-width: 680px) {
+  .eight-week-progress::before {
+    background: linear-gradient(180deg, rgba(7,9,12,.88), rgba(7,9,12,.72) 55%, rgba(7,9,12,.54));
+  }
+  .eight-week-stage { padding-bottom: 15px; }
+  .eight-week-stage-copy .eight-week-layer { margin-top: 8px; }
+  .eight-week-stage-copy .eight-week-layer strong { margin-bottom: 2px; }
+  .eight-week-outcome { margin-top: 4px; }
+  .eight-week-next { margin-top: 12px; }
+  .eight-week-plan-action { margin-top: 16px; padding-top: 14px; }
+}
+.eight-week-booking-cta span { color: inherit; font-family: inherit; font-size: 1.15em; line-height: 1; }

@@ -294,40 +294,40 @@ function App() {
                 plan: 'ARSENAL · 1 SESIÓN POR SEMANA',
                 sessions: '8 sesiones orientativas',
                 stages: [
-                  { weeks: 'SEM. 1–2', title: 'Construir la base', learn: 'Guardia, rotación del cuerpo, desplazamientos, jab y uno-dos.', feel: 'El primer día puedes terminar cansado y sin aire. Es normal: tu cuerpo todavía no conoce este esfuerzo. Empiezas a familiarizarte con movimientos nuevos.' },
-                  { weeks: 'SEM. 3–4', title: 'Introducir las patadas', learn: 'Giro de cadera, apoyo y primeras patadas.', feel: 'Los movimientos empiezan a resultarte menos extraños. Vas encontrando mejor el equilibrio y la coordinación entre brazos y piernas.' },
-                  { weeks: 'SEM. 5–6', title: 'Conectar manos y piernas', learn: 'Combinaciones sencillas con guantes y a un ritmo suave, adaptado a ti.', feel: 'Tu cuerpo se adapta al ritmo del deporte de contacto: esfuerzos intensos y pausas cortas. Puedes empezar a notar más resistencia, mejores reflejos y mejor coordinación entre manos y piernas.' },
-                  { weeks: 'SEM. 7–8', title: 'Ganar continuidad', learn: 'Repaso de fundamentos con más fluidez y bloque de resistencia.', feel: 'Aguantas mejor el esfuerzo y recuperas antes entre rounds. Tu cuerpo puede sentirse más firme, tu mente más enfocada y ganas seguridad en ti mismo.' }
+                  { weeks: 'SEM. 1–2', title: 'Construir la base', learn: 'Postura, guardia, desplazamientos, jab, directo y primeras nociones de equilibrio y rotación.', feel: 'Te familiarizas con la postura y el ritmo del entrenamiento. Poco a poco reconoces mejor cómo colocar el cuerpo y coordinar los primeros golpes.' },
+                  { weeks: 'SEM. 3–4', title: 'Incorporar las piernas', learn: 'Primeras patadas circulares y teep: apoyo, giro de cadera, distancia y regreso a la guardia.', feel: 'Empiezas a coordinar brazos y piernas y a recuperar la postura después de golpear.' },
+                  { weeks: 'SEM. 5–6', title: 'Conectar manos y piernas', learn: 'Combinaciones sencillas de puños y patadas en paos, manteniendo el equilibrio y la guardia al terminar.', feel: 'Te acostumbras mejor a alternar esfuerzos y pausas. Puedes notar más continuidad al combinar manos y piernas y recuperar antes entre ejercicios.' },
+                  { weeks: 'SEM. 7–8', title: 'Dar continuidad a lo aprendido', learn: 'Repaso de puños, patadas y teep en secuencias sencillas, con atención a la distancia, la guardia y la vuelta a la posición.', feel: 'Puedes notar más soltura al enlazar técnicas y gestionar mejor los rounds y las pausas, según tu punto de partida.' }
                 ],
-                outcome: 'Puedes llegar a ejecutar los golpes fundamentales con una técnica más clara y controlada.',
+                outcome: 'Puedes llegar a reconocer y ejecutar los fundamentos de puño y pierna con más coordinación, equilibrio y control.',
                 next: 'Y DESPUÉS · Sigue reforzando los fundamentos con Academy y las correcciones de tus vídeos. Si quieres trabajar más combinaciones y defensa, puedes aumentar la frecuencia con Striker.',
-                note: 'Arsenal prioriza la base técnica y la constancia. No incluye trabajo profundo de defensa ni sparring.'
+                note: 'Arsenal prioriza los fundamentos y la constancia. La progresión se adapta a tu punto de partida.'
               },
               2: {
                 plan: 'STRIKER · 2 SESIONES POR SEMANA',
                 sessions: '16 sesiones orientativas',
                 stages: [
-                  { weeks: 'SEM. 1–2', title: 'Consolidar la base', learn: 'Guardia, rotación, desplazamientos, jab y uno-dos, con más oportunidades para repetir y corregir.', feel: 'La repetición ayuda a familiarizarte antes con los movimientos. Empiezas a reconocer mejor el esfuerzo y a encontrar tu ritmo entre ejercicios.' },
-                  { weeks: 'SEM. 3–4', title: 'Combinar y mecanizar', learn: 'Combinaciones en paos y primeros ejercicios de defensa aislada.', feel: 'Empiezas a enlazar acciones con mayor coordinación. Con más práctica semanal, los movimientos pueden sentirse cada vez más naturales.' },
-                  { weeks: 'SEM. 5–6', title: 'Integrar defensa y ataque', learn: 'Trabajo con tibiales y conexión progresiva entre acciones defensivas y de ataque.', feel: 'Te adaptas mejor a los cambios de ritmo y a las pausas cortas. Puedes notar más resistencia, reflejos más rápidos y mejor coordinación al combinar manos y piernas.' },
-                  { weeks: 'SEM. 7–8', title: 'Aplicar con intención', learn: 'Combinaciones con intención, defensa y aplicación técnica adaptada a tus objetivos.', feel: 'Aguantas mejor los rounds y recuperas antes. Con la continuidad, puedes notar el cuerpo más firme, una mente más enfocada y mayor seguridad en tus recursos.' }
+                  { weeks: 'SEM. 1–2', title: 'Consolidar la base', learn: 'Postura, guardia, desplazamientos, jab, directo y coordinación de la rotación, con más oportunidades para repetir y corregir.', feel: 'La práctica frecuente te permite volver antes sobre los fundamentos y detectar qué debes ajustar en la postura, el equilibrio y la guardia.' },
+                  { weeks: 'SEM. 3–4', title: 'Combinar puños y patadas', learn: 'Combinaciones en paos con puños, patadas circulares y teep; primeras defensas y recuperación de la guardia.', feel: 'Empiezas a enlazar técnicas de brazos y piernas sin perder tanto la postura entre una acción y otra.' },
+                  { weeks: 'SEM. 5–6', title: 'Defender y responder', learn: 'Bloqueos y defensas básicas de patadas, respuestas con puños, patadas y rodillas, siempre con ejercicios adaptados y controlados.', feel: 'Practicas reconocer una acción, protegerte y responder manteniendo el equilibrio. Los rounds también te ayudan a gestionar mejor los esfuerzos y las pausas.' },
+                  { weeks: 'SEM. 7–8', title: 'Unir ataque, defensa y distancia', learn: 'Secuencias de puños, patadas, teep y rodillas; defensa, control de distancia y aplicación técnica en paos y ejercicios guiados.', feel: 'Puedes empezar a tomar decisiones técnicas con más continuidad, mantener mejor la guardia y gestionar el ritmo de cada round.' }
                 ],
-                outcome: 'Puedes llegar a pasar de practicar movimientos aislados a conectarlos y aplicarlos con más criterio.',
+                outcome: 'Puedes llegar a enlazar puños, patadas y defensas en secuencias más completas, con mejor control de la distancia y la guardia.',
                 next: 'Y DESPUÉS · Consolida las combinaciones y tu plan individual. Si quieres profundizar en timing, táctica y trabajo orientado al combate, puedes continuar hacia Fight IQ.',
-                note: 'La segunda sesión semanal permite dar más continuidad a la técnica, la aplicación en paos, el trabajo con tibiales y la defensa progresiva.'
+                note: ''
               },
               3: {
                 plan: 'FIGHT IQ · 3 SESIONES POR SEMANA',
                 sessions: '24 sesiones orientativas',
                 stages: [
-                  { weeks: 'SEM. 1–2', title: 'Evaluar y construir la base', learn: 'Fundamentos técnicos, guardia, coordinación, desplazamientos y control corporal.', feel: 'La frecuencia te da más oportunidades para practicar y recibir correcciones. Empiezas a reconocer tus puntos fuertes y aquello que necesitas mejorar.' },
-                  { weeks: 'SEM. 3–4', title: 'Aplicar y preparar el físico', learn: 'Combinaciones en paos, defensa aislada y trabajo físico complementario.', feel: 'Vas conociendo mejor el ritmo de las sesiones. La práctica frecuente te permite volver antes sobre los movimientos y trabajar la continuidad.' },
-                  { weeks: 'SEM. 5–6', title: 'Desarrollar timing y reacción', learn: 'Ejercicios progresivos de reacción, distancia, coordinación y situaciones adaptadas al combate.', feel: 'Los ejercicios de reacción y distancia te exigen estar más atento. Practicas responder con más rapidez, coordinar manos y piernas y mantener el foco bajo esfuerzo.' },
-                  { weeks: 'SEM. 7–8', title: 'Tomar decisiones', learn: 'Estrategia, táctica y ejercicios de combate adaptados a tu nivel. El sparring solo se introduce si estás preparado.', feel: 'Aguantas mejor el esfuerzo y recuperas antes entre rounds. Puedes notar el cuerpo más firme y la mente más enfocada; la práctica técnica también te ayuda a ganar seguridad en ti mismo.' }
+                  { weeks: 'SEM. 1–2', title: 'Evaluar y construir la base', learn: 'Revisión del punto de partida y trabajo técnico de postura, guardia, desplazamientos, puños, equilibrio y coordinación.', feel: 'La frecuencia permite observar con más detalle tus hábitos técnicos y volver sobre las correcciones durante la misma semana.' },
+                  { weeks: 'SEM. 3–4', title: 'Ampliar el repertorio', learn: 'Combinaciones de puños, patadas circulares y teep en paos; defensa básica, distancia y preparación física complementaria.', feel: 'Repites las técnicas con más frecuencia y empiezas a reconocer cuándo mantener la distancia, entrar o recuperar la posición.' },
+                  { weeks: 'SEM. 5–6', title: 'Defender, responder y conectar', learn: 'Defensas de patadas, bloqueos, rodillas y respuestas enlazadas; introducción al clinch corto orientado al control y al golpeo, de forma progresiva.', feel: 'Trabajas la atención a la distancia y el momento de responder. La repetición te ayuda a coordinar mejor las decisiones técnicas bajo esfuerzo.' },
+                  { weeks: 'SEM. 7–8', title: 'Aplicar con criterio', learn: 'Secuencias de ataque y defensa, control de distancia, timing y táctica en ejercicios guiados. El sparring solo se plantea si tu nivel y preparación lo permiten.', feel: 'Puedes empezar a elegir mejor cómo entrar, salir, defender y responder. La práctica frecuente también permite trabajar la concentración y la gestión del esfuerzo.' }
                 ],
-                outcome: 'Puedes llegar a desenvolverte con más autonomía dentro de un entrenamiento orientado al combate.',
+                outcome: 'Puedes llegar a conectar más recursos del Muay Thai y tomar decisiones técnicas con mayor autonomía en ejercicios adaptados a tu nivel.',
                 next: 'Y DESPUÉS · El trabajo continúa según tu evolución: afinar técnica, timing y táctica, y avanzar hacia ejercicios de combate más complejos solo cuando estés preparado.',
-                note: 'Tres sesiones ofrecen más oportunidades de práctica y corrección. El sparring no es una meta automática de la semana ocho.'
+                note: 'Tres sesiones ofrecen más oportunidades para repetir, corregir y profundizar. El clinch y cualquier ejercicio de combate se adaptan a tu nivel; el sparring no es una meta automática de la semana ocho.'
               }
             }[progressFrequency];
             return <div className="eight-week-detail" aria-live="polite">
@@ -343,7 +343,7 @@ function App() {
               {progress.note && <p className="eight-week-plan-note">{progress.note}</p>}
               <div className="eight-week-plan-action">
                 <div className="eight-week-plan-price"><span>PLAN MENSUAL</span><strong>{progressFrequency === 1 ? '110' : progressFrequency === 2 ? '200' : '285'} €<small> / mes</small></strong></div>
-                <button type="button" className="eight-week-booking-cta" onClick={() => go('reserva')}>Reservar este plan <span aria-hidden="true">↗</span></button>
+                <button type="button" className="eight-week-booking-cta" onClick={() => go('reserva')}>Reservar este plan <span aria-hidden="true">→</span></button>
               </div>
             </div>;
           })()}
@@ -355,8 +355,8 @@ function App() {
             <p className="eyebrow">EJEMPLO ORIENTATIVO · NO ES UN CASO REAL</p>
             <h3>Qué podrías comparar en un antes y después.</h3>
             <div className="eight-week-video-compare">
-              <article><span>AL EMPEZAR</span><p>El jab sale principalmente del brazo y cuesta coordinar la rotación del cuerpo.</p></article>
-              <article><span>CON LA PRÁCTICA</span><p>Puedes empezar a acompañar el golpe con la rotación, recuperar la guardia y mantener mejor el equilibrio.</p></article>
+              <article><span>AL EMPEZAR</span><p>La patada circular sale sin coordinar del todo el apoyo, el giro de cadera y la recuperación de la guardia.</p></article>
+              <article><span>CON LA PRÁCTICA</span><p>Con la práctica, coordinas mejor el apoyo y el giro, recuperas la guardia y vuelves a una posición equilibrada.</p></article>
             </div>
             <small>La prueba visual adecuada será un vídeo real del mismo alumno, con su autorización, comparando la misma técnica.</small>
           </div>
