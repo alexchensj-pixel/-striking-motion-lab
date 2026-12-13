@@ -107,3 +107,9 @@
   .eight-week-plan-action { margin-top: 16px; padding-top: 14px; }
 }
 .eight-week-booking-cta span { color: inherit; font-family: inherit; font-size: 1.15em; line-height: 1; }
+
+/* Connect the learning timeline to the corresponding monthly 1:1 plan card. */
+.eight-week-plan-price strong { color: #f2efe8; font-size: clamp(20px,2.4vw,27px); }
+.eight-week-plan-link-note { margin: 8px 0 0; color: rgba(242,239,232,.55); font-size: 11px; line-height: 1.5; }
+.plan-card.is-progression-selected { border-color: #e05a2b !important; box-shadow: 0 0 0 1px rgba(224,90,43,.24), 0 0 22px rgba(224,90,43,.14); }
+@media (max-width: 760px) { .plan-card.is-progression-selected { border-color: #e05a2b !important; } }

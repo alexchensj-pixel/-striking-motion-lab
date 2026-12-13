@@ -281,9 +281,9 @@ function App() {
         </section>
 <section className="eight-week-progress" aria-labelledby="eight-week-title">
           <div className="eight-week-heading">
-            <p className="eyebrow">TU EVOLUCIÓN · 8 SEMANAS</p>
+            <p className="eyebrow">TU EVOLUCIÓN · 8 SEMANAS · PLANES 1:1</p>
             <h2 id="eight-week-title">Cómo cambian tu cuerpo y tu cabeza en 8 semanas.</h2>
-            <p>Elige tu frecuencia y descubre qué puedes aprender y qué cambios puedes empezar a notar.</p>
+            <p>Elige la frecuencia de tu plan individual y descubre qué puedes trabajar durante las primeras ocho semanas.</p>
           </div>
           <div className="eight-week-selector" role="group" aria-label="Elige cuántas veces entrenarás por semana">
             {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={`${progressFrequency === frequency ? 'is-active' : ''} ${frequency === 2 ? 'is-recommended' : ''}`} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}>{frequency === 2 && <em className="eight-week-recommended">MÁS ELEGIDO</em>}<strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
@@ -342,15 +342,12 @@ function App() {
               <div className="eight-week-next"><span>{progress.next.split(' · ')[0]}</span><p>{progress.next.split(' · ').slice(1).join(' · ')}</p></div>
               {progress.note && <p className="eight-week-plan-note">{progress.note}</p>}
               <div className="eight-week-plan-action">
-                <div className="eight-week-plan-price"><span>PLAN MENSUAL</span><strong>{progressFrequency === 1 ? '110' : progressFrequency === 2 ? '200' : '285'} €<small> / mes</small></strong></div>
-                <button type="button" className="eight-week-booking-cta" onClick={() => go('reserva')}>Reservar este plan <span aria-hidden="true">→</span></button>
+                <div className="eight-week-plan-price"><span>PLAN INDIVIDUAL</span><strong>{progressFrequency === 1 ? 'Arsenal' : progressFrequency === 2 ? 'Striker' : 'Fight IQ'}</strong></div>
+                <button type="button" className="eight-week-booking-cta" onClick={() => { const planId = progressFrequency === 1 ? 'arsenal' : progressFrequency === 2 ? 'striker' : 'fight-iq'; chooseService('individual'); requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('monthly-plan-' + planId)?.scrollIntoView({ behavior: 'smooth', block: 'center' }))); }}>Ver plan {progressFrequency === 1 ? 'Arsenal' : progressFrequency === 2 ? 'Striker' : 'Fight IQ'} <span aria-hidden="true">→</span></button>
               </div>
+              <p className="eight-week-plan-link-note">Consulta en su ficha el precio, la frecuencia y todo lo que incluye.</p>
             </div>;
           })()}
-          <div className="eight-week-student-proof" aria-label="Continuidad del entrenamiento">
-            <span className="eight-week-student-proof-label">EL PROGRESO NO TERMINA EN LA OCTAVA SEMANA</span>
-            <p>La evolución continúa con práctica, correcciones y trabajo adaptado a tu nivel.</p>
-          </div>
           <div className="eight-week-video-example">
             <p className="eyebrow">EJEMPLO ORIENTATIVO · NO ES UN CASO REAL</p>
             <h3>Qué podrías comparar en un antes y después.</h3>
@@ -385,7 +382,7 @@ function App() {
       <Chapter id="slot" className="spatial-chapter spatial-chapter--pricing">
       <div id="entrenamiento" className="journey-section content-section pricing-section">
         <div className="pricing-format-chooser">
-          <div className="pricing-format-intro"><span className="eyebrow">ELIGE TU FORMATO</span><h3>¿Cómo quieres entrenar?</h3><p>Selecciona una opción para ver qué incluye y cuánto cuesta.</p></div>
+          <div className="pricing-format-intro"><span className="eyebrow">ELIGE TU FORMATO</span><h3>¿Cómo quieres entrenar?</h3><p>Selecciona una opción para ver qué incluye y cuánto cuesta. Arsenal, Striker y Fight IQ son planes 1:1; parejas y grupos mantienen su propio formato.</p></div>
           <nav className="pricing-tabs pricing-format-cards" role="tablist" aria-label="Tipo de entrenamiento">
             <button type="button" id="tab-individual" role="tab" aria-selected={activeService === 'individual'} aria-controls="service-pricing-panel" className={`pricing-tab pricing-format-card ${activeService === 'individual' ? 'is-active' : ''}`} onClick={() => chooseService('individual')}>
               <span className="pricing-format-image"><img src={fotosSesion.individual[0].src} alt="" loading="lazy"/></span><span className="pricing-format-copy"><strong>1:1</strong><small>Corrección y plan individual</small></span>
@@ -424,12 +421,12 @@ function App() {
               <div><p className="eyebrow">PLANES MENSUALES · 1:1</p><h3 className="subsection-title">Elige tu plan de entrenamiento.</h3></div>
               <p>Elige la frecuencia que puedas mantener. Cada nivel añade continuidad y trabajo específico.</p>
             </div>
-            <div className="monthly-plans-deck"><PlanDeck className="training-grid monthly-grid plan-grid">
+            <div className="monthly-plans-deck"><PlanDeck className="training-grid monthly-grid plan-grid" activePlanId={progressFrequency === 1 ? 'arsenal' : progressFrequency === 2 ? 'striker' : 'fight-iq'}>
               {monthlyPlans.map((plan) => {
                 const card = monthlyPlanCopy[plan.id];
                 const monthlySessions = plan.sesionesSemana * 4;
                 const perSession = (plan.precio / monthlySessions).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                return <article className={`training-card monthly-card plan-card plan-card-${plan.id} ${card.popular ? 'is-popular' : ''}`} key={plan.id}>
+                return <article id={`monthly-plan-${plan.id}`} data-plan-id={plan.id} className={`training-card monthly-card plan-card plan-card-${plan.id} ${card.popular ? 'is-popular' : ''} ${progressFrequency === (plan.id === 'arsenal' ? 1 : plan.id === 'striker' ? 2 : 3) ? 'is-progression-selected' : ''}`} key={plan.id}>
                   <div className="plan-card-top"><span>{card.descriptor}</span>{card.popular && <strong className="plan-popular-badge">MÁS POPULAR</strong>}</div>
                   <h3>{plan.nombre}</h3>
                   <p className="plan-card-identity">{card.identity}</p>
