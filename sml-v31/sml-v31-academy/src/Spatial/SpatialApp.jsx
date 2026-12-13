@@ -13,6 +13,7 @@ import GrupoFinder from '../Experience/Slot/GrupoFinder.jsx';
 import CredentialGallery from './CredentialGallery.jsx';
 import Calendly from '../Experience/Reserva/Calendly.jsx';
 import './styles.css';
+import './hero-zone-cta.css';
 import './mobile-header-refinement.css';
 import './inline-group-map.css';
 import './training-step-visuals.css';
@@ -240,13 +241,13 @@ function App() {
           <div className="hero-spatial-copy">
             <p className="hero-overline">{hero.kicker}</p>
             <h1>{spatialHeroTitle.map((line, i) => <React.Fragment key={line}>{line}{i < spatialHeroTitle.length - 1 && <br/>}</React.Fragment>)}</h1>
-            <p className="hero-subtitle">Entrena como se aprende de verdad: con atención, correcciones y progresión.</p>
-            <p className="hero-context">No te pierdes en una clase masificada ni repites golpes sin saber qué corregir. Entreno contigo, adapto el ritmo y te acompaño desde los fundamentos hasta el trabajo avanzado.</p>
-            <div className="hero-start-note">Empiezas desde cero si hace falta. Sin presión por hacer sparring antes de tiempo, sin competir con el ego de nadie. Yo llevo el material.</div>
-            <div className="hero-actions hero-actions--editorial">
-              <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar primera sesión</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+            <p className="hero-subtitle">Entrenamiento privado a domicilio o al aire libre, según tu zona. También organizo grupos reducidos en Madrid.</p>
+            <p className="hero-context">Entrenas conmigo, con atención y correcciones en cada sesión. Empiezas desde cero si hace falta.</p>
+            <div className="hero-actions hero-actions--editorial hero-zone-actions">
+              <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar primera sesión · 35 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              <a className="hero-zone-whatsapp" href={waLink('Hola, me gustaría saber si entrenas en mi zona. Estoy en: ')} target="_blank" rel="noopener noreferrer">Consultar mi zona por WhatsApp <span aria-hidden="true">↗</span></a>
             </div>
-            <p className="hero-cta-note">Primera sesión privada: analizamos tu punto de partida, corregimos los primeros detalles y definimos cómo avanzar. Si después contratas un plan mensual, se descuenta del primer mes.</p>
+            <p className="hero-location-note">Grupos desde 15 € por persona · Ya organizados en Metropolitano y Parque de Roma</p>
           </div>
           <aside className="hero-spatial-console" aria-label="Elige cómo quieres entrenar">
             <div className="hero-benefits" aria-label="Qué incluye el entrenamiento">
