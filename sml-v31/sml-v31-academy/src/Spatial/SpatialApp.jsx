@@ -120,7 +120,7 @@ function App() {
   const [showMore, setShowMore] = useState(false);
   const [showGroupFinder, setShowGroupFinder] = useState(false);
   const [activeService, setActiveService] = useState('individual');
-  const [progressFrequency, setProgressFrequency] = useState(1);
+  const [progressFrequency, setProgressFrequency] = useState(2);
   const [kitGloveColor, setKitGloveColor] = useState('black');
   const kitGloveImages = { black: '/images/kit/venum-black.webp', blue: '/images/kit/venum-blue.webp' };
   const [bookingVisible, setBookingVisible] = useState(false);
@@ -273,7 +273,7 @@ function App() {
             <p>Elige tu frecuencia y descubre qué puedes aprender y qué cambios puedes empezar a notar.</p>
           </div>
           <div className="eight-week-selector" role="group" aria-label="Elige cuántas veces entrenarás por semana">
-            {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={progressFrequency === frequency ? 'is-active' : ''} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}><strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
+            {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={`${progressFrequency === frequency ? 'is-active' : ''} ${frequency === 2 ? 'is-recommended' : ''}`} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}>{frequency === 2 && <em className="eight-week-recommended">MÁS ELEGIDO</em>}<strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
           </div>
           {(() => {
             const progress = {
@@ -328,6 +328,10 @@ function App() {
               <div className="eight-week-outcome"><span>PUEDES LLEGAR A</span><p>{progress.outcome}</p></div>
               <div className="eight-week-next"><span>{progress.next.split(' · ')[0]}</span><p>{progress.next.split(' · ').slice(1).join(' · ')}</p></div>
               {progress.note && <p className="eight-week-plan-note">{progress.note}</p>}
+              <div className="eight-week-plan-action">
+                <div className="eight-week-plan-price"><span>PLAN MENSUAL</span><strong>{progressFrequency === 1 ? '110' : progressFrequency === 2 ? '200' : '285'} €<small> / mes</small></strong></div>
+                <button type="button" className="eight-week-booking-cta" onClick={() => go('reserva')}>Reservar este plan <span aria-hidden="true">↗</span></button>
+              </div>
             </div>;
           })()}
           <figure className="eight-week-student-proof" aria-label="Testimonio de Juan Vara">

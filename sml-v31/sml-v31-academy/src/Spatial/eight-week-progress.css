@@ -78,3 +78,16 @@
 .eight-week-student-proof blockquote { margin: 10px 0 8px; font-size: clamp(18px, 2.4vw, 25px); line-height: 1.35; font-weight: 650; }
 .eight-week-student-proof figcaption { color: rgba(255,255,255,.68); font-size: 12px; }
 @media (max-width: 640px) { .eight-week-student-proof { margin-top: 20px; padding: 18px; } }
+
+/* Recommended frequency and direct plan conversion inside the eight-week selector. */
+.eight-week-selector button { position: relative; }
+.eight-week-selector button.is-recommended { border-color: rgba(224,90,43,.62); }
+.eight-week-recommended { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 4px 8px; border-radius: 999px; background: #e05a2b; color: #fff; font-size: 9px; font-style: normal; font-weight: 850; letter-spacing: .08em; }
+.eight-week-plan-action { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.16); }
+.eight-week-plan-price { display: flex; flex-direction: column; gap: 3px; }
+.eight-week-plan-price > span { color: rgba(255,255,255,.64); font-size: 10px; font-weight: 750; letter-spacing: .12em; }
+.eight-week-plan-price strong { font-size: clamp(24px,3vw,34px); line-height: 1; }
+.eight-week-plan-price small { color: rgba(255,255,255,.66); font-size: 12px; font-weight: 500; }
+.eight-week-booking-cta { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 3px; background: #e05a2b; color: #fff; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.eight-week-booking-cta:hover { background: #f06a3b; transform: translateY(-1px); }
+@media (max-width: 560px) { .eight-week-plan-action { align-items: stretch; flex-direction: column; } .eight-week-booking-cta { width: 100%; } .eight-week-recommended { font-size: 8px; } }
