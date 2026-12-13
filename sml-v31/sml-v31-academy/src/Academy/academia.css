@@ -552,3 +552,34 @@
   .academy__modules { grid-template-columns: minmax(0,1fr); }
   .academy__module { grid-template-columns: minmax(0,1fr); }
 }
+
+/* LEGIBILIDAD MÓVIL — letra mínima 12px, contraste AA y zonas de toque de 44px. Solo móvil; no cambia textos ni vídeos. */
+@media (max-width: 760px) {
+  .academy .academy__brand { min-height: 44px; }
+  .academy .academy__topbar .academy__brand span { font-size: 11px !important; max-width: 120px; letter-spacing: .1em; }
+  .academy .academy__topright { gap: 4px; letter-spacing: .08em; }
+  .academy .academy__topright :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
+  .academy :is(
+    .academy__topright a, .academy__topright span, .academy__eyebrow, .academy__muted, .academy__herofoot span, .academy__imageindex,
+    .academy__stats span, .academy__disciplinegrid article span, .academy__principles div span, .academy__footer span, .academy__footer a,
+    .academy__bottomline span, .academy__lessonstage > span, .academy__videoplace figcaption span, .academy__lessonmorebody .academy__callout strong,
+    .academy__notebookbrand small, .academy__boardtag, .academy__boardillustration figcaption strong, .academy__boardillustration figcaption span,
+    .academy__boardsectionno, .academy__boardtest strong, .academy__boardstepnum, .academy__boardsteps li div p, .academy__boardfooter span,
+    .academy__timerlabels span, .academy__timerlabels button, .academy__timeractions button, .academy__asideitem span, .academy__asideprogress span,
+    .academy__progresslabel span, .academy__progresslabel strong, .academy__passportstats span, .academy__moduleintro span, .academy__moduleintro small,
+    .academy__lessonrow .academy__check, .academy__lessonmeta, .academy__passportlocal, .academy__passportnum, .academy__passportrow small,
+    .academy__passportstatus, .academy__prototypeNote, .academy__prototypeNote a
+  ) { font-size: 12px !important; line-height: 1.5; }
+  .academy :is(.academy__eyebrow, .academy__herofoot span, .academy__bottomline span, .academy__lessonmeta) { letter-spacing: .08em; }
+  .academy .academy__button { font-size: 13px !important; letter-spacing: .06em; min-height: 52px; }
+  .academy .academy__button.academy__button--accent, .academy .academy__heroactions .academy__button:first-child { background: #b93f0e !important; border-color: #b93f0e !important; color: #fff !important; }
+  .academy .academy__back { font-size: 12px; min-height: 44px; }
+  .academy .academy__timeractions button { min-height: 44px; }
+  .academy .academy__programhero h1 { font-size: clamp(44px, 12.5vw, 56px) !important; line-height: .92 !important; margin-bottom: 18px; }
+  .academy .academy__lessonboard { --board-orange: #a8400f; --board-muted: #4f4a42; }
+  .academy .academy__timeractions button:first-child { background: #b93f0e !important; border-color: #b93f0e !important; color: #fff !important; }
+  .academy .academy__boardillustration figcaption strong { color: #a8400f; }
+  .academy :is(.academy__footer a, .academy__timerlabels button, .academy__prototypeNote a, .academy__topright a) { display: inline-flex; align-items: center; min-height: 44px; }
+  .academy a[href^="/mi-sml"]:not(.academy__topright a) { display: inline-flex; align-items: center; min-height: 44px; }
+  .academy .academy__boardchecks li { font-size: 14px !important; }
+}
