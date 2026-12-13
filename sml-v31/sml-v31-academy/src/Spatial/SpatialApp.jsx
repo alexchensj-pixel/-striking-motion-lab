@@ -268,9 +268,9 @@ function App() {
         </div>
 <section className="eight-week-progress" aria-labelledby="eight-week-title">
           <div className="eight-week-heading">
-            <p className="eyebrow">CÓMO EVOLUCIONAS EN 8 SEMANAS</p>
-            <h2 id="eight-week-title">El progreso depende de la continuidad.</h2>
-            <p>Un mismo punto de partida puede llevar a resultados distintos según la frecuencia de entrenamiento.</p>
+            <p className="eyebrow">TU EVOLUCIÓN · 8 SEMANAS</p>
+            <h2 id="eight-week-title">Cómo cambian tu cuerpo y tu cabeza en 8 semanas.</h2>
+            <p>Elige tu frecuencia y descubre qué puedes aprender y qué cambios puedes empezar a notar.</p>
           </div>
           <div className="eight-week-selector" role="group" aria-label="Elige cuántas veces entrenarás por semana">
             {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={progressFrequency === frequency ? 'is-active' : ''} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}><strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
@@ -283,8 +283,8 @@ function App() {
                 stages: [
                   { weeks: 'SEM. 1–2', title: 'Construir la base', learn: 'Guardia, rotación del cuerpo, desplazamientos, jab y uno-dos.', feel: 'El primer día puedes terminar cansado y sin aire. Es normal: tu cuerpo todavía no conoce este esfuerzo. Empiezas a familiarizarte con movimientos nuevos.' },
                   { weeks: 'SEM. 3–4', title: 'Introducir las patadas', learn: 'Giro de cadera, apoyo y primeras patadas.', feel: 'Los movimientos empiezan a resultarte menos extraños. Vas encontrando mejor el equilibrio y la coordinación entre brazos y piernas.' },
-                  { weeks: 'SEM. 5–6', title: 'Conectar manos y piernas', learn: 'Combinaciones sencillas con guantes y a un ritmo suave, adaptado a ti.', feel: 'Te familiarizas con el ritmo del deporte de contacto. Algunos movimientos empiezan a salir con más naturalidad y notas cómo tu cuerpo se adapta al esfuerzo.' },
-                  { weeks: 'SEM. 7–8', title: 'Ganar continuidad', learn: 'Repaso de fundamentos con más fluidez y bloque de resistencia.', feel: 'Reconoces mejor tus movimientos, controlas más tu cuerpo y afrontas el entrenamiento con mayor seguridad.' }
+                  { weeks: 'SEM. 5–6', title: 'Conectar manos y piernas', learn: 'Combinaciones sencillas con guantes y a un ritmo suave, adaptado a ti.', feel: 'Tu cuerpo se adapta al ritmo del deporte de contacto: esfuerzos intensos y pausas cortas. Puedes empezar a notar más resistencia, mejores reflejos y mejor coordinación entre manos y piernas.' },
+                  { weeks: 'SEM. 7–8', title: 'Ganar continuidad', learn: 'Repaso de fundamentos con más fluidez y bloque de resistencia.', feel: 'Aguantas mejor el esfuerzo y recuperas antes entre rounds. Tu cuerpo puede sentirse más firme, tu mente más enfocada y ganas seguridad en ti mismo.' }
                 ],
                 outcome: 'Puedes llegar a ejecutar los golpes fundamentales con una técnica más clara y controlada.',
                 next: 'Y DESPUÉS · Sigue reforzando los fundamentos con Academy y las correcciones de tus vídeos. Si quieres trabajar más combinaciones y defensa, puedes aumentar la frecuencia con Striker.',
@@ -296,8 +296,8 @@ function App() {
                 stages: [
                   { weeks: 'SEM. 1–2', title: 'Consolidar la base', learn: 'Guardia, rotación, desplazamientos, jab y uno-dos, con más oportunidades para repetir y corregir.', feel: 'La repetición ayuda a familiarizarte antes con los movimientos. Empiezas a reconocer mejor el esfuerzo y a encontrar tu ritmo entre ejercicios.' },
                   { weeks: 'SEM. 3–4', title: 'Combinar y mecanizar', learn: 'Combinaciones en paos y primeros ejercicios de defensa aislada.', feel: 'Empiezas a enlazar acciones con mayor coordinación. Con más práctica semanal, los movimientos pueden sentirse cada vez más naturales.' },
-                  { weeks: 'SEM. 5–6', title: 'Integrar defensa y ataque', learn: 'Trabajo con tibiales y conexión progresiva entre acciones defensivas y de ataque.', feel: 'Te familiarizas con más situaciones y distancias. Ganas recursos para mantener la atención y organizar mejor tus movimientos.' },
-                  { weeks: 'SEM. 7–8', title: 'Aplicar con intención', learn: 'Combinaciones con intención, defensa y aplicación técnica adaptada a tus objetivos.', feel: 'Empiezas a entender mejor cómo conectar los movimientos y cuándo utilizarlos. El entrenamiento deja de ser solo repetir golpes.' }
+                  { weeks: 'SEM. 5–6', title: 'Integrar defensa y ataque', learn: 'Trabajo con tibiales y conexión progresiva entre acciones defensivas y de ataque.', feel: 'Te adaptas mejor a los cambios de ritmo y a las pausas cortas. Puedes notar más resistencia, reflejos más rápidos y mejor coordinación al combinar manos y piernas.' },
+                  { weeks: 'SEM. 7–8', title: 'Aplicar con intención', learn: 'Combinaciones con intención, defensa y aplicación técnica adaptada a tus objetivos.', feel: 'Aguantas mejor los rounds y recuperas antes. Con la continuidad, puedes notar el cuerpo más firme, una mente más enfocada y mayor seguridad en tus recursos.' }
                 ],
                 outcome: 'Puedes llegar a pasar de practicar movimientos aislados a conectarlos y aplicarlos con más criterio.',
                 next: 'Y DESPUÉS · Consolida las combinaciones y tu plan individual. Si quieres profundizar en timing, táctica y trabajo orientado al combate, puedes continuar hacia Fight IQ.',
@@ -309,8 +309,8 @@ function App() {
                 stages: [
                   { weeks: 'SEM. 1–2', title: 'Evaluar y construir la base', learn: 'Fundamentos técnicos, guardia, coordinación, desplazamientos y control corporal.', feel: 'La frecuencia te da más oportunidades para practicar y recibir correcciones. Empiezas a reconocer tus puntos fuertes y aquello que necesitas mejorar.' },
                   { weeks: 'SEM. 3–4', title: 'Aplicar y preparar el físico', learn: 'Combinaciones en paos, defensa aislada y trabajo físico complementario.', feel: 'Vas conociendo mejor el ritmo de las sesiones. La práctica frecuente te permite volver antes sobre los movimientos y trabajar la continuidad.' },
-                  { weeks: 'SEM. 5–6', title: 'Desarrollar timing y reacción', learn: 'Ejercicios progresivos de reacción, distancia, coordinación y situaciones adaptadas al combate.', feel: 'Empiezas a observar mejor lo que sucede delante de ti. No solo ejecutas movimientos: practicas reconocer cuándo y cómo responder.' },
-                  { weeks: 'SEM. 7–8', title: 'Tomar decisiones', learn: 'Estrategia, táctica y ejercicios de combate adaptados a tu nivel. El sparring solo se introduce si estás preparado.', feel: 'Puedes empezar a entrenar con más criterio y autonomía. La seguridad nace de entender lo que haces, controlar tus movimientos y reconocer tu evolución.' }
+                  { weeks: 'SEM. 5–6', title: 'Desarrollar timing y reacción', learn: 'Ejercicios progresivos de reacción, distancia, coordinación y situaciones adaptadas al combate.', feel: 'Los ejercicios de reacción y distancia te exigen estar más atento. Practicas responder con más rapidez, coordinar manos y piernas y mantener el foco bajo esfuerzo.' },
+                  { weeks: 'SEM. 7–8', title: 'Tomar decisiones', learn: 'Estrategia, táctica y ejercicios de combate adaptados a tu nivel. El sparring solo se introduce si estás preparado.', feel: 'Aguantas mejor el esfuerzo y recuperas antes entre rounds. Puedes notar el cuerpo más firme y la mente más enfocada; la práctica técnica también te ayuda a ganar seguridad en ti mismo.' }
                 ],
                 outcome: 'Puedes llegar a desenvolverte con más autonomía dentro de un entrenamiento orientado al combate.',
                 next: 'Y DESPUÉS · El trabajo continúa según tu evolución: afinar técnica, timing y táctica, y avanzar hacia ejercicios de combate más complejos solo cuando estés preparado.',
@@ -322,7 +322,7 @@ function App() {
               <ol className="eight-week-timeline">
                 {progress.stages.map((stage, index) => <li className="eight-week-stage" key={stage.weeks}>
                   <div className="eight-week-stage-marker"><span>0{index + 1}</span></div>
-                  <div className="eight-week-stage-copy"><span className="eight-week-stage-weeks">{stage.weeks}</span><h3>{stage.title}</h3><p className="eight-week-layer"><strong>Aprendes</strong>{stage.learn}</p><p className="eight-week-layer"><strong>Notas</strong>{stage.feel}</p></div>
+                  <div className="eight-week-stage-copy"><span className="eight-week-stage-weeks">{stage.weeks}</span><h3>{stage.title}</h3><p className="eight-week-layer"><strong>Aprendes</strong>{stage.learn}</p><p className="eight-week-layer"><strong>Qué sentirás</strong>{stage.feel}</p></div>
                 </li>)}
               </ol>
               <div className="eight-week-outcome"><span>PUEDES LLEGAR A</span><p>{progress.outcome}</p></div>
@@ -330,6 +330,11 @@ function App() {
               {progress.note && <p className="eight-week-plan-note">{progress.note}</p>}
             </div>;
           })()}
+          <figure className="eight-week-student-proof" aria-label="Testimonio de Juan Vara">
+            <span className="eight-week-student-proof-label">LA EVOLUCIÓN, CONTADA POR UN ALUMNO</span>
+            <blockquote>«He mejorado muchísimo física, técnica y mentalmente.»</blockquote>
+            <figcaption>Juan Vara · Alumno</figcaption>
+          </figure>
           <div className="eight-week-video-example">
             <p className="eyebrow">EJEMPLO ORIENTATIVO · NO ES UN CASO REAL</p>
             <h3>Qué podrías comparar en un antes y después.</h3>
