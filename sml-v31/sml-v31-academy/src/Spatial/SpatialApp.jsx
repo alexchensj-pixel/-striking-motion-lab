@@ -347,11 +347,10 @@ function App() {
               </div>
             </div>;
           })()}
-          <figure className="eight-week-student-proof" aria-label="Testimonio de Juan Vara">
-            <span className="eight-week-student-proof-label">LA EVOLUCIÓN, CONTADA POR UN ALUMNO</span>
-            <blockquote>«He mejorado muchísimo física, técnica y mentalmente.»</blockquote>
-            <figcaption>Juan Vara · Alumno</figcaption>
-          </figure>
+          <div className="eight-week-student-proof" aria-label="Continuidad del entrenamiento">
+            <span className="eight-week-student-proof-label">EL PROGRESO NO TERMINA EN LA OCTAVA SEMANA</span>
+            <p>La evolución continúa con práctica, correcciones y trabajo adaptado a tu nivel.</p>
+          </div>
           <div className="eight-week-video-example">
             <p className="eyebrow">EJEMPLO ORIENTATIVO · NO ES UN CASO REAL</p>
             <h3>Qué podrías comparar en un antes y después.</h3>

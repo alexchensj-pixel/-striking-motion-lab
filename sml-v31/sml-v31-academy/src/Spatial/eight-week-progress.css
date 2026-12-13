@@ -91,3 +91,5 @@
 .eight-week-booking-cta { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 3px; background: #e05a2b; color: #fff; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: background .2s ease, transform .2s ease; }
 .eight-week-booking-cta:hover { background: #f06a3b; transform: translateY(-1px); }
 @media (max-width: 560px) { .eight-week-plan-action { align-items: stretch; flex-direction: column; } .eight-week-booking-cta { width: 100%; } .eight-week-recommended { font-size: 8px; } }
+
+.eight-week-student-proof p { margin: 10px 0 0; color: rgba(255,255,255,.82); font-size: 15px; line-height: 1.6; }
