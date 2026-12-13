@@ -69,3 +69,6 @@
     border-left: 2px solid #e05a2b;
     background: linear-gradient(90deg, rgba(7,9,12,.22), transparent 90%);
   }.eight-week-academy li span { color: rgba(242,239,232,.78); }}
+/* Two clear layers per stage: technical learning and personal experience. */
+.eight-week-stage-copy .eight-week-layer { margin: 10px 0 0; }
+.eight-week-stage-copy .eight-week-layer strong { display: block; margin-bottom: 3px; color: #e05a2b; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }

@@ -281,40 +281,40 @@ function App() {
                 plan: 'ARSENAL · 1 SESIÓN POR SEMANA',
                 sessions: '8 sesiones orientativas',
                 stages: [
-                  { weeks: 'SEM. 1–2', title: 'Construir la base', detail: 'Rotación del cuerpo, guardia y desplazamientos. Primeros golpes —jab y uno-dos— sin guantes para centrarte en la mecánica.' },
-                  { weeks: 'SEM. 3–4', title: 'Introducir las patadas', detail: 'Primeras patadas, aprendiendo el giro de cadera y el apoyo.' },
-                  { weeks: 'SEM. 5–6', title: 'Conectar manos y piernas', detail: 'Empiezas a enlazar golpes de mano y pierna con guantes y a un ritmo suave, adaptado a ti.' },
-                  { weeks: 'SEM. 7–8', title: 'Ganar continuidad', detail: 'Repites los fundamentos con más fluidez y terminas con el bloque de resistencia.' }
+                  { weeks: 'SEM. 1–2', title: 'Construir la base', learn: 'Guardia, rotación del cuerpo, desplazamientos, jab y uno-dos.', feel: 'El primer día puedes terminar cansado y sin aire. Es normal: tu cuerpo todavía no conoce este esfuerzo. Empiezas a familiarizarte con movimientos nuevos.' },
+                  { weeks: 'SEM. 3–4', title: 'Introducir las patadas', learn: 'Giro de cadera, apoyo y primeras patadas.', feel: 'Los movimientos empiezan a resultarte menos extraños. Vas encontrando mejor el equilibrio y la coordinación entre brazos y piernas.' },
+                  { weeks: 'SEM. 5–6', title: 'Conectar manos y piernas', learn: 'Combinaciones sencillas con guantes y a un ritmo suave, adaptado a ti.', feel: 'Te familiarizas con el ritmo del deporte de contacto. Algunos movimientos empiezan a salir con más naturalidad y notas cómo tu cuerpo se adapta al esfuerzo.' },
+                  { weeks: 'SEM. 7–8', title: 'Ganar continuidad', learn: 'Repaso de fundamentos con más fluidez y bloque de resistencia.', feel: 'Reconoces mejor tus movimientos, controlas más tu cuerpo y afrontas el entrenamiento con mayor seguridad.' }
                 ],
                 outcome: 'Puedes llegar a ejecutar los golpes fundamentales con una técnica más clara y controlada.',
-                next: 'Y DESPUÉS · Sigue reforzando los fundamentos con Academy y las correcciones de tus vídeos. Si quieres más aplicación, puedes aumentar la frecuencia y trabajar combinaciones y defensa en Striker.',
-                note: 'Arsenal se centra en construir los fundamentos. No incluye trabajo profundo de defensa ni sparring.'
+                next: 'Y DESPUÉS · Sigue reforzando los fundamentos con Academy y las correcciones de tus vídeos. Si quieres trabajar más combinaciones y defensa, puedes aumentar la frecuencia con Striker.',
+                note: 'Arsenal prioriza la base técnica y la constancia. No incluye trabajo profundo de defensa ni sparring.'
               },
               2: {
                 plan: 'STRIKER · 2 SESIONES POR SEMANA',
                 sessions: '16 sesiones orientativas',
                 stages: [
-                  { weeks: 'SEM. 1–2', title: 'Consolidar la base', detail: 'Trabajas los mismos fundamentos técnicos, con más frecuencia y continuidad para asimilar antes los movimientos.' },
-                  { weeks: 'SEM. 3–4', title: 'Combinar y mecanizar', detail: 'Introduces combinaciones en paos. La defensa se practica primero de forma aislada, hasta mecanizar el gesto.' },
-                  { weeks: 'SEM. 5–6', title: 'Integrar defensa y ataque', detail: 'Incorporas el trabajo con tibiales y situaciones más reales. Empiezas a integrar la defensa con las acciones de ataque.' },
-                  { weeks: 'SEM. 7–8', title: 'Aplicar con intención', detail: 'Practicas combinaciones con intención, adaptadas a tus objetivos y al nivel que hayas alcanzado.' }
+                  { weeks: 'SEM. 1–2', title: 'Consolidar la base', learn: 'Guardia, rotación, desplazamientos, jab y uno-dos, con más oportunidades para repetir y corregir.', feel: 'La repetición ayuda a familiarizarte antes con los movimientos. Empiezas a reconocer mejor el esfuerzo y a encontrar tu ritmo entre ejercicios.' },
+                  { weeks: 'SEM. 3–4', title: 'Combinar y mecanizar', learn: 'Combinaciones en paos y primeros ejercicios de defensa aislada.', feel: 'Empiezas a enlazar acciones con mayor coordinación. Con más práctica semanal, los movimientos pueden sentirse cada vez más naturales.' },
+                  { weeks: 'SEM. 5–6', title: 'Integrar defensa y ataque', learn: 'Trabajo con tibiales y conexión progresiva entre acciones defensivas y de ataque.', feel: 'Te familiarizas con más situaciones y distancias. Ganas recursos para mantener la atención y organizar mejor tus movimientos.' },
+                  { weeks: 'SEM. 7–8', title: 'Aplicar con intención', learn: 'Combinaciones con intención, defensa y aplicación técnica adaptada a tus objetivos.', feel: 'Empiezas a entender mejor cómo conectar los movimientos y cuándo utilizarlos. El entrenamiento deja de ser solo repetir golpes.' }
                 ],
-                outcome: 'Puedes llegar a dejar de repetir movimientos de forma aislada y empezar a aplicarlos con más criterio.',
-                next: 'Y DESPUÉS · Consolida las combinaciones y tu plan individual. Si buscas profundizar en timing, táctica y trabajo orientado al combate, puedes continuar hacia Fight IQ.',
-                note: 'La mayor frecuencia permite alternar técnica, aplicación en paos, tibiales y defensa progresiva.'
+                outcome: 'Puedes llegar a pasar de practicar movimientos aislados a conectarlos y aplicarlos con más criterio.',
+                next: 'Y DESPUÉS · Consolida las combinaciones y tu plan individual. Si quieres profundizar en timing, táctica y trabajo orientado al combate, puedes continuar hacia Fight IQ.',
+                note: 'La segunda sesión semanal permite dar más continuidad a la técnica, la aplicación en paos, el trabajo con tibiales y la defensa progresiva.'
               },
               3: {
                 plan: 'FIGHT IQ · 3 SESIONES POR SEMANA',
                 sessions: '24 sesiones orientativas',
                 stages: [
-                  { weeks: 'SEM. 1–2', title: 'Evaluar y construir la base', detail: 'Trabajas los fundamentos técnicos mientras observo tu punto de partida, coordinación y control.' },
-                  { weeks: 'SEM. 3–4', title: 'Aplicar y preparar el físico', detail: 'Combinaciones en paos, defensa aislada y rutinas físicas complementarias para trabajar por tu cuenta.' },
-                  { weeks: 'SEM. 5–6', title: 'Desarrollar timing y reacción', detail: 'Empiezas a reconocer mejor los momentos y las respuestas en ejercicios progresivos y situaciones de combate adaptadas.' },
-                  { weeks: 'SEM. 7–8', title: 'Tomar decisiones', detail: 'Introducimos decisiones tácticas y, cuando corresponda por tu nivel, control técnico y confianza, sparring conmigo de forma supervisada y adaptada.' }
+                  { weeks: 'SEM. 1–2', title: 'Evaluar y construir la base', learn: 'Fundamentos técnicos, guardia, coordinación, desplazamientos y control corporal.', feel: 'La frecuencia te da más oportunidades para practicar y recibir correcciones. Empiezas a reconocer tus puntos fuertes y aquello que necesitas mejorar.' },
+                  { weeks: 'SEM. 3–4', title: 'Aplicar y preparar el físico', learn: 'Combinaciones en paos, defensa aislada y trabajo físico complementario.', feel: 'Vas conociendo mejor el ritmo de las sesiones. La práctica frecuente te permite volver antes sobre los movimientos y trabajar la continuidad.' },
+                  { weeks: 'SEM. 5–6', title: 'Desarrollar timing y reacción', learn: 'Ejercicios progresivos de reacción, distancia, coordinación y situaciones adaptadas al combate.', feel: 'Empiezas a observar mejor lo que sucede delante de ti. No solo ejecutas movimientos: practicas reconocer cuándo y cómo responder.' },
+                  { weeks: 'SEM. 7–8', title: 'Tomar decisiones', learn: 'Estrategia, táctica y ejercicios de combate adaptados a tu nivel. El sparring solo se introduce si estás preparado.', feel: 'Puedes empezar a entrenar con más criterio y autonomía. La seguridad nace de entender lo que haces, controlar tus movimientos y reconocer tu evolución.' }
                 ],
                 outcome: 'Puedes llegar a desenvolverte con más autonomía dentro de un entrenamiento orientado al combate.',
                 next: 'Y DESPUÉS · El trabajo continúa según tu evolución: afinar técnica, timing y táctica, y avanzar hacia ejercicios de combate más complejos solo cuando estés preparado.',
-                note: 'El sparring no es una meta automática de la semana ocho. Si empiezas desde cero, puede que todavía no corresponda introducirlo.'
+                note: 'Tres sesiones ofrecen más oportunidades de práctica y corrección. El sparring no es una meta automática de la semana ocho.'
               }
             }[progressFrequency];
             return <div className="eight-week-detail" aria-live="polite">
@@ -322,7 +322,7 @@ function App() {
               <ol className="eight-week-timeline">
                 {progress.stages.map((stage, index) => <li className="eight-week-stage" key={stage.weeks}>
                   <div className="eight-week-stage-marker"><span>0{index + 1}</span></div>
-                  <div className="eight-week-stage-copy"><span className="eight-week-stage-weeks">{stage.weeks}</span><h3>{stage.title}</h3><p>{stage.detail}</p></div>
+                  <div className="eight-week-stage-copy"><span className="eight-week-stage-weeks">{stage.weeks}</span><h3>{stage.title}</h3><p className="eight-week-layer"><strong>Aprendes</strong>{stage.learn}</p><p className="eight-week-layer"><strong>Notas</strong>{stage.feel}</p></div>
                 </li>)}
               </ol>
               <div className="eight-week-outcome"><span>PUEDES LLEGAR A</span><p>{progress.outcome}</p></div>
@@ -343,7 +343,7 @@ function App() {
             <div><p className="eyebrow">MI SML + ACADEMY · EN LOS TRES PLANES</p><h3>Lo que trabajas en clase continúa entre sesiones.</h3><p>Los vídeos de tus clases te permiten revisar lo que has trabajado. En Academy puedes estudiar la ejecución técnica de cada golpe y volver a la siguiente sesión con referencias más claras para practicar y corregir.</p></div>
             <ol><li><strong>Observa</strong><span>Revisa tus propios vídeos.</span></li><li><strong>Estudia</strong><span>Consulta en Academy la técnica correcta.</span></li><li><strong>Practica</strong><span>Trabaja lo aprendido entre sesiones.</span></li><li><strong>Comprueba</strong><span>Revisamos tu evolución al volver a entrenar.</span></li></ol>
           </div>
-          <p className="eight-week-disclaimer">Cada persona avanza a su ritmo; esto es una guía orientativa.</p>
+          <p className="eight-week-disclaimer">La evolución depende de tu frecuencia, continuidad y punto de partida.</p>
           
         </section>
       </Chapter>
