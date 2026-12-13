@@ -273,11 +273,17 @@ function App() {
             <p className='eyebrow'>MADRID · ENTRENAMIENTO EN TU ZONA</p>
             <h2 id='location-clarity-title'>Madrid · Entrenas donde te venga bien</h2>
             <div className='location-clarity-options'>
-              <p><strong>Clases privadas</strong><span>A domicilio o al aire libre, según tu zona.</span></p>
-              <p><strong>Grupos</strong><span>Se forman según la demanda. Si hay interesados cerca y es viable, organizo el grupo en tu zona. Ya he organizado grupos en el Metropolitano y en el Parque de Roma.</span></p>
+              <div className='location-clarity-option'>
+                <svg viewBox='0 0 40 40' aria-hidden='true'><path d='M8 23.5 12 12a4 4 0 0 1 7.5 2.5L17 24M22 24l-2.5-9a4 4 0 0 1 7.7-2.1L32 25M7 25l2 7h22l2-7M14 32v3m12-3v3'/></svg>
+                <p><strong>Clases privadas</strong><span>A domicilio o al aire libre, según tu zona.</span></p>
+              </div>
+              <div className='location-clarity-option'>
+                <svg viewBox='0 0 40 40' aria-hidden='true'><circle cx='20' cy='11' r='5'/><circle cx='8' cy='16' r='3.5'/><circle cx='32' cy='16' r='3.5'/><path d='M10 33v-3a10 10 0 0 1 20 0v3M2 32v-2a7 7 0 0 1 6-7m30 9v-2a7 7 0 0 0-6-7'/></svg>
+                <p><strong>Grupos</strong><span>Se forman según la demanda. Si hay interesados cerca y es viable, organizo el grupo en tu zona. Ya he organizado grupos en el Metropolitano y en el Parque de Roma.</span></p>
+              </div>
             </div>
           </div>
-          <a className='location-clarity-cta' href={waLink('Hola, quiero saber si puedes entrenar por mi zona. Estoy en: ')} target='_blank' rel='noopener noreferrer'>Dime tu zona <span aria-hidden='true'>↗</span></a>
+          <a className='location-clarity-cta' href={waLink('Hola, quiero saber si puedes entrenar por mi zona. Estoy en: ')} target='_blank' rel='noopener noreferrer'><span className='location-clarity-whatsapp' aria-hidden='true'>◉</span>Dime tu zona por WhatsApp <span className='location-clarity-arrow' aria-hidden='true'>→</span></a>
         </section>
 <section className="eight-week-progress" aria-labelledby="eight-week-title">
           <div className="eight-week-heading">
