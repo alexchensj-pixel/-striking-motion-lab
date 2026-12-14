@@ -212,6 +212,8 @@ function App() {
     setActiveService(id);
     window.history.replaceState(null, '', `#${id}`);
   };
+  const selectedFormatLabel = activeService === 'individual' ? '1:1' : activeService === 'parejas' ? 'parejas' : 'grupo reducido';
+  const selectedFrequencyLabel = `${progressFrequency} ${progressFrequency === 1 ? 'día' : 'días'} por semana`;
 
   return <>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
@@ -262,7 +264,7 @@ function App() {
               <div className="hero-format-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="8" r="3.5"/><circle cx="5.5" cy="12" r="3"/><circle cx="26.5" cy="12" r="3"/><path d="M9 27v-2a7 7 0 0 1 14 0v2H9ZM1 27v-2a6 6 0 0 1 5-5.9M31 27v-2a6 6 0 0 0-5-5.9"/></svg><strong>15 €</strong><span>Grupo · persona</span></div>
             </div>
             <div className="hero-proof">{hero.confianza}</div>
-            <div className="hero-quicklinks"><button type="button" onClick={() => { chooseService('grupos'); go('entrenamiento'); }}>Grupos desde 55 €/mes</button><button type="button" onClick={() => go('empresas')}>Empresas y eventos</button></div>
+            <div className="hero-quicklinks"><button type="button" onClick={() => { setProgressFrequency(1); chooseService('grupos'); go('entrenamiento'); }}>Grupos desde 55 €/mes</button><button type="button" onClick={() => go('empresas')}>Empresas y eventos</button></div>
             <div className="hero-method-discovery"><a className="hero-method-link" href="/metodo"><span className="hero-method-copy"><strong>DESCUBRE CÓMO ENTRENAMOS</strong><small>El método detrás de cada sesión</small></span><span className="hero-method-arrow" aria-hidden="true">↓</span></a></div>
           </aside>
         </div>
@@ -285,105 +287,8 @@ function App() {
           </div>
           <a className='location-clarity-cta' href={waLink('Hola, quiero saber si puedes entrenar por mi zona. Estoy en: ')} target='_blank' rel='noopener noreferrer'><span className='location-clarity-whatsapp' aria-hidden='true'>◉</span>Dime tu zona por WhatsApp <span className='location-clarity-arrow' aria-hidden='true'>→</span></a>
         </section>
-<section className="eight-week-progress" aria-labelledby="eight-week-title">
-          <div className="eight-week-heading">
-            <p className="eyebrow">TU EVOLUCIÓN · 8 SEMANAS · PLANES 1:1</p>
-            <h2 id="eight-week-title">Cómo cambian tu cuerpo y tu cabeza en 8 semanas.</h2>
-            <p>Elige la frecuencia de tu plan individual y descubre qué puedes trabajar durante las primeras ocho semanas.</p>
-          </div>
-          <div className="eight-week-selector" role="group" aria-label="Elige cuántas veces entrenarás por semana">
-            {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={`${progressFrequency === frequency ? 'is-active' : ''} ${frequency === 2 ? 'is-recommended' : ''}`} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}>{frequency === 2 && <em className="eight-week-recommended">MÁS ELEGIDO</em>}<strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
-          </div>
-          {(() => {
-            const progress = {
-              1: {
-                plan: 'ARSENAL · 1 SESIÓN POR SEMANA',
-                sessions: '8 sesiones orientativas',
-                stages: [
-                  { weeks: 'SEM. 1–2', title: 'Construir la base', learn: 'Postura, guardia, desplazamientos, jab, directo y primeras nociones de equilibrio y rotación.', feel: 'Te familiarizas con la postura y el ritmo del entrenamiento. Poco a poco reconoces mejor cómo colocar el cuerpo y coordinar los primeros golpes.' },
-                  { weeks: 'SEM. 3–4', title: 'Incorporar las piernas', learn: 'Primeras patadas circulares y teep: apoyo, giro de cadera, distancia y regreso a la guardia.', feel: 'Empiezas a coordinar brazos y piernas y a recuperar la postura después de golpear.' },
-                  { weeks: 'SEM. 5–6', title: 'Conectar manos y piernas', learn: 'Combinaciones sencillas de puños y patadas en paos, manteniendo el equilibrio y la guardia al terminar.', feel: 'Te acostumbras mejor a alternar esfuerzos y pausas. Puedes notar más continuidad al combinar manos y piernas y recuperar antes entre ejercicios.' },
-                  { weeks: 'SEM. 7–8', title: 'Dar continuidad a lo aprendido', learn: 'Repaso de puños, patadas y teep en secuencias sencillas, con atención a la distancia, la guardia y la vuelta a la posición.', feel: 'Puedes notar más soltura al enlazar técnicas y gestionar mejor los rounds y las pausas, según tu punto de partida.' }
-                ],
-                outcome: 'Puedes llegar a reconocer y ejecutar los fundamentos de puño y pierna con más coordinación, equilibrio y control.',
-                next: 'Y DESPUÉS · Sigue reforzando los fundamentos con Academy y las correcciones de tus vídeos. Si quieres trabajar más combinaciones y defensa, puedes aumentar la frecuencia con Striker.',
-                note: 'Arsenal prioriza los fundamentos y la constancia. La progresión se adapta a tu punto de partida.'
-              },
-              2: {
-                plan: 'STRIKER · 2 SESIONES POR SEMANA',
-                sessions: '16 sesiones orientativas',
-                stages: [
-                  { weeks: 'SEM. 1–2', title: 'Consolidar la base', learn: 'Postura, guardia, desplazamientos, jab, directo y coordinación de la rotación, con más oportunidades para repetir y corregir.', feel: 'La práctica frecuente te permite volver antes sobre los fundamentos y detectar qué debes ajustar en la postura, el equilibrio y la guardia.' },
-                  { weeks: 'SEM. 3–4', title: 'Combinar puños y patadas', learn: 'Combinaciones en paos con puños, patadas circulares y teep; primeras defensas y recuperación de la guardia.', feel: 'Empiezas a enlazar técnicas de brazos y piernas sin perder tanto la postura entre una acción y otra.' },
-                  { weeks: 'SEM. 5–6', title: 'Defender y responder', learn: 'Bloqueos y defensas básicas de patadas, respuestas con puños, patadas y rodillas, siempre con ejercicios adaptados y controlados.', feel: 'Practicas reconocer una acción, protegerte y responder manteniendo el equilibrio. Los rounds también te ayudan a gestionar mejor los esfuerzos y las pausas.' },
-                  { weeks: 'SEM. 7–8', title: 'Unir ataque, defensa y distancia', learn: 'Secuencias de puños, patadas, teep y rodillas; defensa, control de distancia y aplicación técnica en paos y ejercicios guiados.', feel: 'Puedes empezar a tomar decisiones técnicas con más continuidad, mantener mejor la guardia y gestionar el ritmo de cada round.' }
-                ],
-                outcome: 'Puedes llegar a enlazar puños, patadas y defensas en secuencias más completas, con mejor control de la distancia y la guardia.',
-                next: 'Y DESPUÉS · Consolida las combinaciones y tu plan individual. Si quieres profundizar en timing, táctica y trabajo orientado al combate, puedes continuar hacia Fight IQ.',
-                note: ''
-              },
-              3: {
-                plan: 'FIGHT IQ · 3 SESIONES POR SEMANA',
-                sessions: '24 sesiones orientativas',
-                stages: [
-                  { weeks: 'SEM. 1–2', title: 'Evaluar y construir la base', learn: 'Revisión del punto de partida y trabajo técnico de postura, guardia, desplazamientos, puños, equilibrio y coordinación.', feel: 'La frecuencia permite observar con más detalle tus hábitos técnicos y volver sobre las correcciones durante la misma semana.' },
-                  { weeks: 'SEM. 3–4', title: 'Ampliar el repertorio', learn: 'Combinaciones de puños, patadas circulares y teep en paos; defensa básica, distancia y preparación física complementaria.', feel: 'Repites las técnicas con más frecuencia y empiezas a reconocer cuándo mantener la distancia, entrar o recuperar la posición.' },
-                  { weeks: 'SEM. 5–6', title: 'Defender, responder y conectar', learn: 'Defensas de patadas, bloqueos, rodillas y respuestas enlazadas; introducción al clinch corto orientado al control y al golpeo, de forma progresiva.', feel: 'Trabajas la atención a la distancia y el momento de responder. La repetición te ayuda a coordinar mejor las decisiones técnicas bajo esfuerzo.' },
-                  { weeks: 'SEM. 7–8', title: 'Aplicar con criterio', learn: 'Secuencias de ataque y defensa, control de distancia, timing y táctica en ejercicios guiados. El sparring solo se plantea si tu nivel y preparación lo permiten.', feel: 'Puedes empezar a elegir mejor cómo entrar, salir, defender y responder. La práctica frecuente también permite trabajar la concentración y la gestión del esfuerzo.' }
-                ],
-                outcome: 'Puedes llegar a conectar más recursos del Muay Thai y tomar decisiones técnicas con mayor autonomía en ejercicios adaptados a tu nivel.',
-                next: 'Y DESPUÉS · El trabajo continúa según tu evolución: afinar técnica, timing y táctica, y avanzar hacia ejercicios de combate más complejos solo cuando estés preparado.',
-                note: 'Tres sesiones ofrecen más oportunidades para repetir, corregir y profundizar. El clinch y cualquier ejercicio de combate se adaptan a tu nivel; el sparring no es una meta automática de la semana ocho.'
-              }
-            }[progressFrequency];
-            return <div className="eight-week-detail" aria-live="polite">
-              <div className="eight-week-planline"><span>{progress.plan}</span><strong>{progress.sessions}</strong></div>
-              <ol className="eight-week-timeline">
-                {progress.stages.map((stage, index) => <li className="eight-week-stage" key={stage.weeks}>
-                  <div className="eight-week-stage-marker"><span>0{index + 1}</span></div>
-                  <div className="eight-week-stage-copy"><span className="eight-week-stage-weeks">{stage.weeks}</span><h3>{stage.title}</h3><p className="eight-week-layer"><strong>Aprendes</strong>{stage.learn}</p><p className="eight-week-layer"><strong>Qué sentirás</strong>{stage.feel}</p></div>
-                </li>)}
-              </ol>
-              <div className="eight-week-outcome"><span>PUEDES LLEGAR A</span><p>{progress.outcome}</p></div>
-              <div className="eight-week-next"><span>{progress.next.split(' · ')[0]}</span><p>{progress.next.split(' · ').slice(1).join(' · ')}</p></div>
-              {progress.note && <p className="eight-week-plan-note">{progress.note}</p>}
-              <div className="eight-week-plan-action">
-                <div className="eight-week-plan-price"><span>PLAN INDIVIDUAL</span><strong>{progressFrequency === 1 ? 'Arsenal' : progressFrequency === 2 ? 'Striker' : 'Fight IQ'}</strong></div>
-                <button type="button" className="eight-week-booking-cta" onClick={() => { const planId = progressFrequency === 1 ? 'arsenal' : progressFrequency === 2 ? 'striker' : 'fight-iq'; chooseService('individual'); requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('monthly-plan-' + planId)?.scrollIntoView({ behavior: 'smooth', block: 'center' }))); }}>Ver plan {progressFrequency === 1 ? 'Arsenal' : progressFrequency === 2 ? 'Striker' : 'Fight IQ'} <span aria-hidden="true">→</span></button>
-              </div>
-              <p className="eight-week-plan-link-note">Consulta en su ficha el precio, la frecuencia y todo lo que incluye.</p>
-            </div>;
-          })()}
-          <div className="eight-week-video-example">
-            <p className="eyebrow">EJEMPLO ORIENTATIVO · NO ES UN CASO REAL</p>
-            <h3>Qué podrías comparar en un antes y después.</h3>
-            <div className="eight-week-video-compare">
-              <article><span>AL EMPEZAR</span><p>La patada circular sale sin coordinar del todo el apoyo, el giro de cadera y la recuperación de la guardia.</p></article>
-              <article><span>CON LA PRÁCTICA</span><p>Con la práctica, coordinas mejor el apoyo y el giro, recuperas la guardia y vuelves a una posición equilibrada.</p></article>
-            </div>
-            <small>La prueba visual adecuada será un vídeo real del mismo alumno, con su autorización, comparando la misma técnica.</small>
-          </div>
-          <div className="eight-week-academy">
-            <div><p className="eyebrow">MI SML + ACADEMY · EN LOS TRES PLANES</p><h3>Lo que trabajas en clase continúa entre sesiones.</h3><p>Los vídeos de tus clases te permiten revisar lo que has trabajado. En Academy puedes estudiar la ejecución técnica de cada golpe y volver a la siguiente sesión con referencias más claras para practicar y corregir.</p></div>
-            <ol><li><strong>Observa</strong><span>Revisa tus propios vídeos.</span></li><li><strong>Estudia</strong><span>Consulta en Academy la técnica correcta.</span></li><li><strong>Practica</strong><span>Trabaja lo aprendido entre sesiones.</span></li><li><strong>Comprueba</strong><span>Revisamos tu evolución al volver a entrenar.</span></li></ol>
-          </div>
-          <p className="eight-week-disclaimer">La evolución depende de tu frecuencia, continuidad y punto de partida.</p>
-          
-        </section>
-        <section className='audience-fit' aria-labelledby='audience-fit-title'>
-          <div className='audience-fit-heading'>
-            <p className='eyebrow'>TU PUNTO DE PARTIDA</p>
-            <h2 id='audience-fit-title'>¿Cuál es tu punto de partida?</h2>
-          </div>
-          <div className='audience-fit-grid'>
-            <article className='audience-fit-card'><span className='audience-fit-index'>01</span><h3>Empiezas desde cero</h3><p>Aprendes desde los fundamentos, sin experiencia previa y sin competir con el ego de nadie.</p><p className='audience-fit-plan'>Plan recomendado: <strong>Arsenal</strong></p></article>
-            <article className='audience-fit-card'><span className='audience-fit-index'>02</span><h3>Quieres mejorar tu forma física</h3><p>Combinas técnica, coordinación, resistencia y trabajo físico, adaptado a tu nivel.</p><p className='audience-fit-plan'>Plan recomendado: <strong>Striker</strong></p></article>
-            <article className='audience-fit-card'><span className='audience-fit-index'>03</span><h3>Necesitas desconectar del trabajo</h3><p>Una sesión que pide atención y concentración. Sales de la rutina y te centras en otra cosa.</p><p className='audience-fit-plan'>Plan recomendado: <strong>Arsenal o Striker</strong></p></article>
-            <article className='audience-fit-card'><span className='audience-fit-index'>04</span><h3>Buscas entrenar sin presión</h3><p>Atención individual, ritmo adaptado y correcciones constantes. Sin clases multitudinarias.</p><p className='audience-fit-plan'>Plan recomendado: <strong>Arsenal</strong></p></article>
-            <article className='audience-fit-card audience-fit-card--wide'><span className='audience-fit-index'>05</span><h3>Ya tienes experiencia</h3><p>Trabajamos combinaciones, defensa, timing y estrategia. Primero vemos tu nivel y tus objetivos.</p><p className='audience-fit-plan'>Plan recomendado: <strong>Fight IQ, tras la primera sesión</strong></p></article>
-          </div>
-          <p className='audience-fit-note'>Todos empezamos con una sesión individual de <strong>35 €</strong> que se descuenta del plan mensual.</p>
-        </section>
+
+        
       </Chapter>
       <Chapter id="slot" className="spatial-chapter spatial-chapter--pricing">
       <div id="entrenamiento" className="journey-section content-section pricing-section">
@@ -400,6 +305,12 @@ function App() {
               <span className="pricing-format-image"><img src="/Grupo_parejas_poster.jpg" alt="" loading="lazy"/></span><span className="pricing-format-copy"><strong>Grupos reducidos</strong><small>Aprende acompañado · máx. 4</small></span>
             </button>
           </nav>
+        </div>
+        <div className="format-frequency-choice">
+          <div className="format-frequency-heading"><span className="eyebrow">SEGUNDA ELECCIÓN · FRECUENCIA</span><h3>¿Cuántos días quieres entrenar?</h3><p>Elige tu ritmo. La información comercial y la evolución se adaptan a esta frecuencia.</p></div>
+          <div className="eight-week-selector format-frequency-selector" role="group" aria-label="Frecuencia de entrenamiento por semana">
+            {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={`${progressFrequency === frequency ? 'is-active' : ''} ${activeService === 'individual' && frequency === 2 ? 'is-recommended' : ''}`} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}>{activeService === 'individual' && frequency === 2 && <em className="eight-week-recommended">MÁS ELEGIDO</em>}<strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
+          </div>
         </div>
         <div id="service-pricing-panel" className="pricing-tab-panel" role="tabpanel" aria-labelledby={`tab-${activeService}`}>
           {activeService === 'individual' && <>
@@ -425,10 +336,10 @@ function App() {
             </div>
             <div id="planes-mensuales" className="plan-cards-heading">
               <div><p className="eyebrow">PLANES MENSUALES · 1:1</p><h3 className="subsection-title">Elige tu plan de entrenamiento.</h3></div>
-              <p>Elige la frecuencia que puedas mantener. Cada nivel añade continuidad y trabajo específico.</p>
+              <p>Plan correspondiente a la frecuencia seleccionada. El contenido y el seguimiento aparecen en esta ficha.</p>
             </div>
             <div className="monthly-plans-deck"><PlanDeck className="training-grid monthly-grid plan-grid" activePlanId={progressFrequency === 1 ? 'arsenal' : progressFrequency === 2 ? 'striker' : 'fight-iq'}>
-              {monthlyPlans.map((plan) => {
+              {monthlyPlans.filter((plan) => plan.sesionesSemana === progressFrequency).map((plan) => {
                 const card = monthlyPlanCopy[plan.id];
                 const monthlySessions = plan.sesionesSemana * 4;
                 const perSession = (plan.precio / monthlySessions).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -453,7 +364,7 @@ function App() {
                       return <div className="plan-feature-tile" key={item}><span className="plan-feature-index">0{index + 1}</span><span className="plan-feature-mark">{featureMarks[index]}</span><div className="plan-feature-copy"><strong>{featureNames[index]}</strong><p>{item}</p></div><span className="plan-feature-unlock">UNLOCKED</span></div>;
                     })}</div>
                   </div>
-                  <a className="plan-card-action" href={waLink(`Hola, quiero información sobre el plan ${plan.nombre} y consultar disponibilidad.`)} target="_blank" rel="noopener noreferrer"><span>Reservar plan {plan.nombre}</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                  <a className="plan-card-action" href={waLink(`Hola, quiero información sobre el formato 1:1, ${progressFrequency} ${progressFrequency === 1 ? 'día' : 'días'} por semana, plan ${plan.nombre}. Quiero consultar disponibilidad.`)} target="_blank" rel="noopener noreferrer"><span>Reservar plan {plan.nombre}</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
                   <p className="plan-card-footnote">Sin permanencia · cambios con 24 h y recuperación en el mismo mes según disponibilidad.</p>
                 </article>;
               })}
@@ -486,7 +397,7 @@ function App() {
               </div>
               <div className="session-purchase-row">
                 <div className="session-price-wrap"><strong>{money(individualFormat.precio)}</strong><span>/ sesión</span></div>
-                <a className="session-booking-cta" href={waLink('Hola, quiero reservar una sesión individual 1:1 de 60 minutos por 35 €. ¿Qué disponibilidad tienes?')} target="_blank" rel="noopener noreferrer">Reservar primera sesión <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                <a className="session-booking-cta" href={waLink(`Hola, quiero reservar una primera sesión individual 1:1 de 60 minutos por 35 €. Mi idea es entrenar ${progressFrequency} ${progressFrequency === 1 ? 'día' : 'días'} por semana. ¿Qué disponibilidad tienes?`)} target="_blank" rel="noopener noreferrer">Reservar primera sesión <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
               </div>
               <div className="session-credit-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V4h9l8.6 8.6a.6.6 0 0 1 0 .8Z"/><circle cx="8" cy="9" r="1.2"/></svg><p>Si después contratas un plan mensual, <strong>descontaré estos 35 €</strong> del primer mes.</p></div>
               <p className="format-risk-note">60 min · Sin plan mensual ni permanencia · cambios con 24 h de antelación.</p>
@@ -496,17 +407,109 @@ function App() {
           {activeService === 'parejas' && <>
             <article className="format-detail-card">
               <div className="format-detail-media"><img src={fotosSesion.parejas[0].src} alt="Sesión de entrenamiento en pareja" loading="lazy"/><span>ENTRENAMIENTO COMPARTIDO · 2 PERSONAS</span></div>
-              <div className="format-detail-copy"><p className="eyebrow">ENTRENAMIENTO COMPARTIDO</p><h3>Entrenad juntos.</h3><div className="format-service-price">{money(coupleFormat.precio)} <span>/ persona / sesión</span></div><p>{coupleFormat.texto}</p><a className="format-detail-cta" href={waLink('Hola, quiero consultar disponibilidad para entrenar en pareja.')} target="_blank" rel="noopener noreferrer">Consultar disponibilidad <span>↗</span></a><small>Sin permanencia · cambios con 24 h de antelación. La evaluación inicial no se descuenta en este formato.</small></div>
+              <div className="format-detail-copy"><p className="eyebrow">ENTRENAMIENTO COMPARTIDO</p><h3>Entrenad juntos.</h3><div className="format-service-price">{money(coupleFormat.precio)} <span>/ persona / sesión</span></div><p>{coupleFormat.texto}</p><a className="format-detail-cta" href={waLink(`Hola, quiero entrenar en pareja ${selectedFrequencyLabel}. El precio publicado es ${coupleFormat.precio} € por persona y sesión. Quiero consultar disponibilidad y condiciones para esa frecuencia.`)} target="_blank" rel="noopener noreferrer">Consultar disponibilidad <span>↗</span></a><small>Sin permanencia · cambios con 24 h de antelación. La evaluación inicial no se descuenta en este formato. No hay una tarifa mensual publicada para este formato; consulta disponibilidad y condiciones.</small></div>
             </article>
           </>}
           {activeService === 'grupos' && <>
             <article className="format-detail-card format-detail-card--group">
               <div className="format-detail-media"><video autoPlay muted loop playsInline webkit-playsinline="true" preload="metadata" poster="/Grupo_parejas_poster.jpg" aria-label="Vídeo de entrenamiento al aire libre en grupo reducido"><source src="/Grupo_parejas_12s_safari.mp4" type="video/mp4" /></video><span>ENTRENAMIENTO EN EQUIPO · MÁXIMO 4 PERSONAS</span></div>
-              <div className="format-detail-copy"><p className="eyebrow">GRUPO REDUCIDO</p><h3>Entrena en equipo.</h3><div className="format-service-price">{money(groupFormat.precio)} <span>/ persona / sesión</span></div><p>Muay Thai, boxeo y kickboxing en grupos de hasta 4 personas. Puedes empezar desde cero: adapto los ejercicios a tu nivel y corrijo tu técnica durante la sesión.</p><p className="format-bonuses">55 €/mes · 1 día por semana <span aria-hidden="true">·</span> 95 €/mes · 2 días por semana</p><p className="format-bonuses"><strong>Máximo 4 alumnos por grupo.</strong> Plazas limitadas para poder corregir y adaptar el entrenamiento a cada persona.</p><button type="button" className="format-group-toggle" aria-expanded={showGroupFinder} onClick={() => setShowGroupFinder((value) => !value)}>{showGroupFinder ? 'Cerrar mapa de grupos' : 'Consultar grupos en mi zona'} <span aria-hidden="true">{showGroupFinder ? '−' : '+'}</span></button>{showGroupFinder && <div className="format-inline-map"><GrupoFinder onClose={() => setShowGroupFinder(false)} onPlanes={() => { setShowGroupFinder(false); chooseService('individual'); }} frecuencia={1} /></div>}<small>Máximo 4 personas · sin permanencia · plazas sujetas a zona y disponibilidad. Si no existe un grupo compatible, puedes apuntarte para formarlo.</small></div>
+              <div className="format-detail-copy"><p className="eyebrow">GRUPO REDUCIDO · {progressFrequency} {progressFrequency === 1 ? 'DÍA' : 'DÍAS'} POR SEMANA</p><h3>Entrena en equipo.</h3><div className="format-service-price">{money(groupFormat.precio)} <span>/ persona / sesión</span></div><p>Muay Thai, boxeo y kickboxing en grupos de hasta 4 personas. Puedes empezar desde cero: adapto los ejercicios a tu nivel y corrijo tu técnica durante la sesión.</p><p className="format-bonuses format-frequency-price">{progressFrequency === 1 ? <>55 €/mes · 1 día por semana</> : progressFrequency === 2 ? <>95 €/mes · 2 días por semana</> : <>3 días por semana · Consulta disponibilidad</>}</p><p className="format-bonuses"><strong>Máximo 4 alumnos por grupo.</strong> Plazas limitadas para poder corregir y adaptar el entrenamiento a cada persona.</p><button type="button" className="format-group-toggle" aria-expanded={showGroupFinder} onClick={() => setShowGroupFinder((value) => !value)}>{showGroupFinder ? 'Cerrar mapa de grupos' : `Consultar grupos · ${selectedFrequencyLabel}`} <span aria-hidden="true">{showGroupFinder ? '−' : '+'}</span></button>{showGroupFinder && <div className="format-inline-map"><GrupoFinder onClose={() => setShowGroupFinder(false)} onPlanes={() => { setShowGroupFinder(false); chooseService('individual'); }} frecuencia={progressFrequency} /></div>}<small>Máximo 4 personas · sin permanencia · plazas sujetas a zona y disponibilidad. Si no existe un grupo compatible, puedes apuntarte para formarlo.</small></div>
             </article>
           </>}
         </div>
-        <aside className="what-to-bring kit-upsell" aria-label="Equipamiento personal opcional">
+<section className="eight-week-progress" aria-labelledby="eight-week-title">
+          <div className="eight-week-heading">
+            <p className="eyebrow">TU EVOLUCIÓN · 8 SEMANAS</p>
+            <h2 id="eight-week-title">Cómo cambian tu cuerpo y tu cabeza en 8 semanas.</h2>
+            <p>Descubre cómo cambia la práctica según entrenes una, dos o tres veces por semana.</p>
+          </div>
+          {(() => {
+            const progress = {
+              1: {
+                plan: 'FRECUENCIA · 1 SESIÓN POR SEMANA',
+                sessions: '8 sesiones orientativas',
+                stages: [
+                  { weeks: 'SEM. 1–2', title: 'Construir la base', learn: 'Postura, guardia, desplazamientos, jab, directo y primeras nociones de equilibrio y rotación.', feel: 'Te familiarizas con la postura y el ritmo del entrenamiento. Poco a poco reconoces mejor cómo colocar el cuerpo y coordinar los primeros golpes.' },
+                  { weeks: 'SEM. 3–4', title: 'Incorporar las piernas', learn: 'Primeras patadas circulares y teep: apoyo, giro de cadera, distancia y regreso a la guardia.', feel: 'Empiezas a coordinar brazos y piernas y a recuperar la postura después de golpear.' },
+                  { weeks: 'SEM. 5–6', title: 'Conectar manos y piernas', learn: 'Combinaciones sencillas de puños y patadas en paos, manteniendo el equilibrio y la guardia al terminar.', feel: 'Te acostumbras mejor a alternar esfuerzos y pausas. Puedes notar más continuidad al combinar manos y piernas y recuperar antes entre ejercicios.' },
+                  { weeks: 'SEM. 7–8', title: 'Dar continuidad a lo aprendido', learn: 'Repaso de puños, patadas y teep en secuencias sencillas, con atención a la distancia, la guardia y la vuelta a la posición.', feel: 'Puedes notar más soltura al enlazar técnicas y gestionar mejor los rounds y las pausas, según tu punto de partida.' }
+                ],
+                outcome: 'Puedes llegar a reconocer y ejecutar los fundamentos de puño y pierna con más coordinación, equilibrio y control.',
+                next: 'Y DESPUÉS · Sigue reforzando los fundamentos con práctica, correcciones y continuidad. Si tu objetivo cambia, puedes ajustar la frecuencia de entrenamiento.',
+                note: 'Con una sesión semanal, cada entrenamiento permite retomar y consolidar lo trabajado. El ritmo se adapta a tu punto de partida.'
+              },
+              2: {
+                plan: 'FRECUENCIA · 2 SESIONES POR SEMANA',
+                sessions: '16 sesiones orientativas',
+                stages: [
+                  { weeks: 'SEM. 1–2', title: 'Consolidar la base', learn: 'Postura, guardia, desplazamientos, jab, directo y coordinación de la rotación, con más oportunidades para repetir y corregir.', feel: 'La práctica frecuente te permite volver antes sobre los fundamentos y detectar qué debes ajustar en la postura, el equilibrio y la guardia.' },
+                  { weeks: 'SEM. 3–4', title: 'Combinar puños y patadas', learn: 'Combinaciones en paos con puños, patadas circulares y teep; primeras defensas y recuperación de la guardia.', feel: 'Empiezas a enlazar técnicas de brazos y piernas sin perder tanto la postura entre una acción y otra.' },
+                  { weeks: 'SEM. 5–6', title: 'Defender y responder', learn: 'Bloqueos y defensas básicas de patadas, respuestas con puños, patadas y rodillas, siempre con ejercicios adaptados y controlados.', feel: 'Practicas reconocer una acción, protegerte y responder manteniendo el equilibrio. Los rounds también te ayudan a gestionar mejor los esfuerzos y las pausas.' },
+                  { weeks: 'SEM. 7–8', title: 'Unir ataque, defensa y distancia', learn: 'Secuencias de puños, patadas, teep y rodillas; defensa, control de distancia y aplicación técnica en paos y ejercicios guiados.', feel: 'Puedes empezar a tomar decisiones técnicas con más continuidad, mantener mejor la guardia y gestionar el ritmo de cada round.' }
+                ],
+                outcome: 'Puedes llegar a enlazar puños, patadas y defensas en secuencias más completas, con mejor control de la distancia y la guardia.',
+                next: 'Y DESPUÉS · Consolida las combinaciones y sigue trabajando timing, táctica y distancia con ejercicios adaptados a tu nivel.',
+                note: 'Dos sesiones semanales ofrecen más oportunidades para repetir, corregir y conectar las técnicas durante la semana.'
+              },
+              3: {
+                plan: 'FRECUENCIA · 3 SESIONES POR SEMANA',
+                sessions: '24 sesiones orientativas',
+                stages: [
+                  { weeks: 'SEM. 1–2', title: 'Evaluar y construir la base', learn: 'Revisión del punto de partida y trabajo técnico de postura, guardia, desplazamientos, puños, equilibrio y coordinación.', feel: 'La frecuencia permite observar con más detalle tus hábitos técnicos y volver sobre las correcciones durante la misma semana.' },
+                  { weeks: 'SEM. 3–4', title: 'Ampliar el repertorio', learn: 'Combinaciones de puños, patadas circulares y teep en paos; defensa básica, distancia y preparación física complementaria.', feel: 'Repites las técnicas con más frecuencia y empiezas a reconocer cuándo mantener la distancia, entrar o recuperar la posición.' },
+                  { weeks: 'SEM. 5–6', title: 'Defender, responder y conectar', learn: 'Defensas de patadas, bloqueos, rodillas y respuestas enlazadas; introducción al clinch corto orientado al control y al golpeo, de forma progresiva.', feel: 'Trabajas la atención a la distancia y el momento de responder. La repetición te ayuda a coordinar mejor las decisiones técnicas bajo esfuerzo.' },
+                  { weeks: 'SEM. 7–8', title: 'Aplicar con criterio', learn: 'Secuencias de ataque y defensa, control de distancia, timing y táctica en ejercicios guiados. El sparring solo se plantea si tu nivel y preparación lo permiten.', feel: 'Puedes empezar a elegir mejor cómo entrar, salir, defender y responder. La práctica frecuente también permite trabajar la concentración y la gestión del esfuerzo.' }
+                ],
+                outcome: 'Puedes llegar a conectar más recursos del Muay Thai y tomar decisiones técnicas con mayor autonomía en ejercicios adaptados a tu nivel.',
+                next: 'Y DESPUÉS · El trabajo continúa según tu evolución: afinar técnica, timing y táctica, y avanzar hacia ejercicios de combate más complejos solo cuando estés preparado.',
+                note: 'Tres sesiones semanales permiten volver sobre las correcciones con mayor continuidad. El clinch y cualquier ejercicio de combate se adaptan a tu nivel; el sparring no es una meta automática de la semana ocho.'
+              }
+            }[progressFrequency];
+            return <div className="eight-week-detail" aria-live="polite">
+              <div className="eight-week-planline"><span>{progress.plan}</span><strong>{progress.sessions}</strong></div>
+              <ol className="eight-week-timeline">
+                {progress.stages.map((stage, index) => <li className="eight-week-stage" key={stage.weeks}>
+                  <div className="eight-week-stage-marker"><span>0{index + 1}</span></div>
+                  <div className="eight-week-stage-copy"><span className="eight-week-stage-weeks">{stage.weeks}</span><h3>{stage.title}</h3><p className="eight-week-layer"><strong>Aprendes</strong>{stage.learn}</p><p className="eight-week-layer"><strong>Qué sentirás</strong>{stage.feel}</p></div>
+                </li>)}
+              </ol>
+              <div className="eight-week-outcome"><span>PUEDES LLEGAR A</span><p>{progress.outcome}</p></div>
+              <div className="eight-week-next"><span>{progress.next.split(' · ')[0]}</span><p>{progress.next.split(' · ').slice(1).join(' · ')}</p></div>
+              {progress.note && <p className="eight-week-plan-note">{progress.note}</p>}
+              <p className="eight-week-format-context">{activeService === 'individual' ? 'Formato 1:1 · Correcciones y seguimiento individual según tu plan.' : activeService === 'parejas' ? 'Formato parejas · Compartís la sesión y el ritmo de trabajo; las correcciones se adaptan a las dos personas. No equivale al seguimiento individual 1:1.' : 'Grupo reducido · Hasta 4 personas. El trabajo técnico se adapta al nivel de cada participante dentro de la dinámica del grupo; no equivale al seguimiento individual 1:1.'}</p>
+            </div>;
+          })()}
+          <div className="eight-week-video-example">
+            <p className="eyebrow">EJEMPLO ORIENTATIVO · NO ES UN CASO REAL</p>
+            <h3>Qué podrías comparar en un antes y después.</h3>
+            <div className="eight-week-video-compare">
+              <article><span>AL EMPEZAR</span><p>La patada circular sale sin coordinar del todo el apoyo, el giro de cadera y la recuperación de la guardia.</p></article>
+              <article><span>CON LA PRÁCTICA</span><p>Con la práctica, coordinas mejor el apoyo y el giro, recuperas la guardia y vuelves a una posición equilibrada.</p></article>
+            </div>
+            <small>La prueba visual adecuada será un vídeo real del mismo alumno, con su autorización, comparando la misma técnica.</small>
+          </div>
+          {activeService === 'individual' && <div className="eight-week-academy">
+            <div><p className="eyebrow">MI SML + ACADEMY · EN LOS TRES PLANES</p><h3>Lo que trabajas en clase continúa entre sesiones.</h3><p>Los vídeos de tus clases te permiten revisar lo que has trabajado. En Academy puedes estudiar la ejecución técnica de cada golpe y volver a la siguiente sesión con referencias más claras para practicar y corregir.</p></div>
+            <ol><li><strong>Observa</strong><span>Revisa tus propios vídeos.</span></li><li><strong>Estudia</strong><span>Consulta en Academy la técnica correcta.</span></li><li><strong>Practica</strong><span>Trabaja lo aprendido entre sesiones.</span></li><li><strong>Comprueba</strong><span>Revisamos tu evolución al volver a entrenar.</span></li></ol>
+          </div>}
+          <p className="eight-week-disclaimer">La evolución depende de tu frecuencia, continuidad y punto de partida.</p>
+          
+        </section>
+        <section className='audience-fit' aria-labelledby='audience-fit-title'>
+          <div className='audience-fit-heading'>
+            <p className='eyebrow'>TU PUNTO DE PARTIDA</p>
+            <h2 id='audience-fit-title'>¿Cuál es tu punto de partida?</h2>
+          </div>
+          <div className='audience-fit-grid'>
+            <article className='audience-fit-card'><span className='audience-fit-index'>01</span><h3>Empiezas desde cero</h3><p>Aprendes desde los fundamentos, sin experiencia previa y sin competir con el ego de nadie.</p><p className='audience-fit-plan'>En 1:1: <strong>Arsenal</strong></p></article>
+            <article className='audience-fit-card'><span className='audience-fit-index'>02</span><h3>Quieres mejorar tu forma física</h3><p>Combinas técnica, coordinación, resistencia y trabajo físico, adaptado a tu nivel.</p><p className='audience-fit-plan'>En 1:1: <strong>Striker</strong></p></article>
+            <article className='audience-fit-card'><span className='audience-fit-index'>03</span><h3>Necesitas desconectar del trabajo</h3><p>Una sesión que pide atención y concentración. Sales de la rutina y te centras en otra cosa.</p><p className='audience-fit-plan'>En 1:1: <strong>Arsenal o Striker</strong></p></article>
+            <article className='audience-fit-card'><span className='audience-fit-index'>04</span><h3>Buscas entrenar sin presión</h3><p>Un entorno sin presión, con ejercicios adaptados a tu nivel y correcciones durante el entrenamiento.</p><p className='audience-fit-plan'>En 1:1: <strong>Arsenal</strong></p></article>
+            <article className='audience-fit-card audience-fit-card--wide'><span className='audience-fit-index'>05</span><h3>Ya tienes experiencia</h3><p>Trabajamos combinaciones, defensa, timing y estrategia. Primero vemos tu nivel y tus objetivos.</p><p className='audience-fit-plan'>En 1:1: <strong>Fight IQ, tras la primera sesión</strong></p></article>
+          </div>
+          <p className='audience-fit-note'>En formato 1:1, la primera sesión cuesta <strong>35 €</strong> y se descuenta del primer mes si contratas un plan mensual.</p>
+        </section>
+                <aside className="what-to-bring kit-upsell" aria-label="Equipamiento personal opcional">
           <div className="kit-upsell-heading">
             <p className="eyebrow">EXTRA OPCIONAL · NO NECESARIO PARA EMPEZAR</p>
             <h3>Tu propio equipo. Tu elección.</h3>
@@ -538,9 +541,9 @@ function App() {
         </aside>
         <section className="training-experience" aria-labelledby="training-experience-title">
           <div className="training-experience-heading">
-            <p className="eyebrow">ENTRENAMIENTO INDIVIDUAL · 60 MIN</p>
+            <p className="eyebrow">{activeService === 'individual' ? 'ENTRENAMIENTO INDIVIDUAL · 60 MIN' : activeService === 'parejas' ? 'ENTRENAMIENTO EN PAREJA' : 'GRUPO REDUCIDO · MÁXIMO 4'}</p>
             <h2 id="training-experience-title">La experiencia de entrenamiento</h2>
-            <p className="lead">De cero a aprender a golpear. Una sesión guiada, adaptada a tu nivel y a tus objetivos. Estos son los momentos que pueden formar parte del entrenamiento.</p>
+            <p className="lead">{activeService === 'individual' ? 'Una sesión guiada, adaptada a tu nivel y a tus objetivos. Estos son los momentos que pueden formar parte del entrenamiento.' : activeService === 'parejas' ? 'Compartís el entrenamiento y el ritmo de la sesión. Adapto los ejercicios y las correcciones a las dos personas.' : 'Entrenamiento en equipo, con ejercicios adaptados al nivel de cada participante y correcciones dentro de la dinámica del grupo.'}</p>
           </div>
           <div ref={trainingTrackRef} className="training-experience-track" role="group" aria-label="Momentos de una sesión" onScroll={(event) => { const track = event.currentTarget; let nearest = 0; let distance = Infinity; Array.from(track.children).forEach((card, index) => { const nextDistance = Math.abs(card.offsetLeft - track.offsetLeft - track.scrollLeft); if (nextDistance < distance) { distance = nextDistance; nearest = index; } }); if (nearest !== trainingStepIndex) setTrainingStepIndex(nearest); }}>
             {trainingSteps.map((step, index) => (
@@ -566,8 +569,8 @@ function App() {
             <div className="training-experience-level-card"><div className="training-level-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6h4v6M10 20V9h4v11m2 0V4h4v16"/></svg><h3>Si ya tienes experiencia</h3></div><p>Profundizamos en combinaciones, defensas, esquivas, bloqueos, contraataques y situaciones técnicas más complejas.</p></div>
           </div>
           <div className="training-experience-booking">
-            <a className="training-experience-reserve" href="#reserva">Reservar primera sesión <svg className="training-reserve-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
-            <p className="training-experience-reserve-note">Sesión privada · 60 minutos · Adaptada a tu nivel y objetivos.</p>
+            <a className="training-experience-reserve" href="#reserva">{activeService === 'individual' ? 'Reservar primera sesión' : 'Consultar disponibilidad'} <svg className="training-reserve-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
+            <p className="training-experience-reserve-note">{activeService === 'individual' ? 'Sesión privada · 60 minutos · Adaptada a tu nivel y objetivos.' : `${selectedFormatLabel} · ${selectedFrequencyLabel} · Consulta disponibilidad y condiciones.`}</p>
           </div>
           <div className="training-experience-coach">
             <figure className="training-experience-coach-photo"><img src={image.chenRing} alt="Chen, entrenador de Muay Thai, boxeo y K1" loading="lazy" decoding="async" /></figure>
@@ -596,7 +599,7 @@ function App() {
         <div className="founder-human founder-human--portrait"><figure><img src={fotosSesion.competicion[0].src} width={fotosSesion.competicion[0].width} height={fotosSesion.competicion[0].height} alt="Competición: imagen de apoyo visual de la trayectoria deportiva" loading="lazy" decoding="async"/><figcaption>Competición · Trayectoria</figcaption></figure><figure><img src={fotosSesion.competicion[1].src} width={fotosSesion.competicion[1].width} height={fotosSesion.competicion[1].height} alt="Apoyo visual de la experiencia en competición" loading="lazy" decoding="async"/><figcaption>Apoyo visual · Competición</figcaption></figure></div>
         {dossierItems.filter((item) => item.id !== 'metodo' && item.id !== 'resenas').map((item) => <article className="proof-card" key={item.id}><small>{item.label}</small>{item.titulo && <h3>{item.titulo}</h3>}{item.datos?.map(([a, b]) => <p key={a}><b>{a}:</b> {b}</p>)}{item.texto?.map((line, i) => <p key={i}>{line}</p>)}{item.resenas?.map((review, i) => <blockquote key={review.autor || i}>“{typeof review === 'string' ? review : review.texto}”{review.autor && <cite>— {review.autor}</cite>}</blockquote>)}{item.enlace && <a href={item.enlace.href} target="_blank" rel="noopener noreferrer">{item.enlace.label} ↗</a>}</article>)}
         </div>
-        <div className="training-experience-booking founder-booking-cta"><div><span className="eyebrow">TU PRIMER PASO</span><h3>Empieza con una sesión individual.</h3><p>60 minutos · Adaptada a tu nivel · Sin compromiso de continuidad.</p></div><a className="primary-cta" href="#reserva">Reservar primera sesión <span aria-hidden="true">↗</span></a></div>
+        <div className="training-experience-booking founder-booking-cta"><div><span className="eyebrow">TU SIGUIENTE PASO</span><h3>{activeService === 'individual' ? 'Empieza con una sesión individual.' : activeService === 'parejas' ? 'Entrenad juntos.' : 'Encuentra un grupo compatible.'}</h3><p>{selectedFormatLabel} · {selectedFrequencyLabel} · {activeService === 'individual' ? 'Primera sesión · 35 € · Sin compromiso de continuidad.' : 'Consulta disponibilidad en tu zona.'}</p></div><a className="primary-cta" href="#reserva">{activeService === 'individual' ? 'Reservar primera sesión' : 'Consultar disponibilidad'} <span aria-hidden="true">↗</span></a></div>
       </Chapter>
 
       <Threshold from="proof-chen" to="reserva" />
@@ -604,11 +607,11 @@ function App() {
       <div id="reserva-content" className="journey-section content-section booking-section">
         <div className="section-meta"><span>05 / 05</span><span>RESERVA</span></div>
         <p className="eyebrow">{reserva.subtitulo}</p><h2>{reserva.titulo}</h2><p className="lead">{reserva.texto} No necesitas experiencia ni traer material.</p>
-        <div className="booking-calendar" aria-label="Calendario de disponibilidad y reservas">
-          <div className="booking-calendar-heading"><span className="eyebrow">DISPONIBILIDAD EN TIEMPO REAL</span><h3>Elige día y hora.</h3><p>Selecciona un día marcado con disponibilidad para ver las horas libres. El calendario se actualiza según mi agenda.</p><p className='booking-location-hint'>¿Prefieres entrenar cerca de ti? Las sesiones privadas son a domicilio o al aire libre, según tu zona. Los grupos se organizan según la demanda. <a href={waLink('Hola, quiero consultar entrenamiento en mi zona. Estoy en: ')} target='_blank' rel='noopener noreferrer'>Dime dónde estás ↗</a></p></div>
-          <Calendly url={site.calendly} fallbackHref={site.calendlyBase} />
+        <div className="booking-calendar" aria-label="Disponibilidad y reserva según el formato elegido">
+          <div className="booking-calendar-heading"><span className="eyebrow">TU SELECCIÓN</span><h3>{activeService === 'individual' ? 'Entrenamiento 1:1' : activeService === 'parejas' ? 'Entrenamiento en pareja' : 'Grupo reducido'}</h3><p>Formato {selectedFormatLabel} · {selectedFrequencyLabel}. {activeService === 'individual' ? 'Puedes consultar el calendario para reservar tu primera sesión.' : 'La disponibilidad y las condiciones se confirman por WhatsApp para este formato.'}</p><p className='booking-location-hint'>¿Prefieres entrenar cerca de ti? Las sesiones privadas son a domicilio o al aire libre, según tu zona. Los grupos se organizan según la demanda. <a href={waLink('Hola, quiero consultar entrenamiento en mi zona. Estoy en: ')} target='_blank' rel='noopener noreferrer'>Dime dónde estás ↗</a></p></div>
+          {activeService === 'individual' ? <><Calendly url={site.calendly} fallbackHref={site.calendlyBase} /><a className="booking-selection-message" href={waLink(`Hola, voy a reservar una sesión inicial 1:1 de 35 €. Mi frecuencia prevista es ${selectedFrequencyLabel}. Quiero que tengas en cuenta esta preferencia para orientarme con el plan.`)} target="_blank" rel="noopener noreferrer">Enviar mi frecuencia por WhatsApp ↗</a></> : <a className="session-booking-cta" href={waLink(`Hola, quiero consultar disponibilidad para ${activeService === 'parejas' ? 'entrenar en pareja' : 'entrenar en grupo reducido'}, ${selectedFrequencyLabel}. ¿Qué opciones hay en mi zona?`)} target="_blank" rel="noopener noreferrer">Consultar disponibilidad por WhatsApp <span aria-hidden="true">↗</span></a>}
         </div>
-        <div className="booking-grid booking-grid--secondary"><article><h3>¿No encuentras un horario que te encaje?</h3><p>Escríbeme y buscamos una alternativa. También puedo orientarte si todavía no sabes qué modalidad elegir.</p><a className="secondary-cta" href={waLink('Hola, he visto el calendario pero no encuentro un horario que me encaje. ¿Podemos buscar una alternativa?')} target="_blank" rel="noopener noreferrer">Consultar otro horario por WhatsApp ↗</a></article></div>
+        <div className="booking-grid booking-grid--secondary"><article><h3>¿No encuentras un horario que te encaje?</h3><p>Escríbeme y buscamos una alternativa. También puedo orientarte si todavía no sabes qué modalidad elegir.</p><a className="secondary-cta" href={waLink(`Hola, he consultado disponibilidad para formato ${selectedFormatLabel}, ${selectedFrequencyLabel}, pero no encuentro un horario que me encaje. ¿Podemos buscar una alternativa?`)} target="_blank" rel="noopener noreferrer">Consultar otro horario por WhatsApp ↗</a></article></div>
         <h3 className="subsection-title">Antes, durante y después</h3><ol className="booking-steps">{reserva.despues.map((item, i) => <li key={i}>{item}</li>)}</ol>
         <div className="faq"><h3>Preguntas frecuentes</h3>{faq.map((item, i) => <article key={item.q}><button type="button" aria-expanded={faqOpen === i} onClick={() => setFaqOpen(faqOpen === i ? -1 : i)}>{item.q}<span>{faqOpen === i ? '−' : '+'}</span></button>{faqOpen === i && <p>{item.a}</p>}</article>)}</div>
       </div>
