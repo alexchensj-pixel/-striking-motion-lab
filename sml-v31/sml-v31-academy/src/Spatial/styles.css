@@ -2159,3 +2159,10 @@ article.format-service-card::before,article.format-service-card::after{display:n
 .plan-card .plan-skill-rank { color: #f0f1f3; }
 .plan-card .plan-stat>span,.plan-card .plan-feature-unlock,.plan-card .plan-skill-xp { color: #cbd0d8; }
 @media(max-width:680px){ .student-proof-heading { grid-template-columns:1fr; } .student-proof-grid { grid-template-columns:1fr; } .student-proof-grid blockquote:nth-child(n+3) { display:none; } .faq article>button { font-size: 14px; } .plan-card-identity { font-size: 14px; } }
+
+
+/* First-screen location clarity: keep the zone enquiry visible beside the main booking action. */
+.spatial-chapter--entry .hero-zone-actions .hero-zone-whatsapp{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 14px;border:1px solid rgba(241,242,243,.34);background:rgba(8,10,13,.48);color:#f1f2f3;text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.06em;text-align:center;transition:border-color .2s ease,background .2s ease}
+.spatial-chapter--entry .hero-zone-actions .hero-zone-whatsapp:hover,.spatial-chapter--entry .hero-zone-actions .hero-zone-whatsapp:focus-visible{border-color:var(--orange);background:rgba(224,90,43,.12);outline:none}
+.spatial-chapter--entry .hero-location-note{max-width:48ch;margin:12px 0 0;color:rgba(240,242,245,.78);font-size:11px;line-height:1.55;letter-spacing:.025em}
+@media(max-width:760px){.spatial-chapter--entry .hero-zone-actions .hero-zone-whatsapp{width:100%;min-height:46px;box-sizing:border-box;font-size:10px}.spatial-chapter--entry .hero-location-note{margin-top:10px;font-size:10px}}
