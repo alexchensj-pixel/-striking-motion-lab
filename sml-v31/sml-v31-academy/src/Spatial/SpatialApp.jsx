@@ -95,7 +95,6 @@ const monthlyPlanCopy = {
     intro: 'TODO ARSENAL +',
     highlights: ['Plan de entrenamiento personalizado', 'Biblioteca personalizada de ejercicios', 'Trabajo específico según objetivos'],
     cta: 'Reservar Striker',
-    popular: true,
   },
   'fight-iq': {
     descriptor: 'DOMINIO',
@@ -292,34 +291,16 @@ function App() {
         <div className="format-frequency-choice">
           <div className="format-frequency-heading"><span className="eyebrow">SEGUNDA ELECCIÓN · FRECUENCIA</span><h3>¿Cuántos días quieres entrenar?</h3><p>Elige tu ritmo. La información comercial y la evolución se adaptan a esta frecuencia.</p></div>
           <div className="eight-week-selector format-frequency-selector" role="group" aria-label="Frecuencia de entrenamiento por semana">
-            {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={`${progressFrequency === frequency ? 'is-active' : ''} ${activeService === 'individual' && frequency === 2 ? 'is-recommended' : ''}`} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}>{activeService === 'individual' && frequency === 2 && <em className="eight-week-recommended">MÁS ELEGIDO</em>}<strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
+            {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={progressFrequency === frequency ? 'is-active' : ''} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}><strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
           </div>
         </div>
         <div id="service-pricing-panel" className="pricing-tab-panel" role="tabpanel" aria-labelledby={`tab-${activeService}`}>
           {activeService === 'individual' && <>
             <div className="format-detail-media"><img src={fotosSesion.individual[0].src} alt="Sesión individual de entrenamiento en Striking Motion Lab" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>
-            <div className="start-choice-block">
-              <div className="start-choice-heading"><p className="eyebrow">ENCUENTRA TU PUNTO DE PARTIDA</p><h3>¿Cómo quieres empezar?</h3></div>
-              <div className="start-choice-grid">
-                <a className="start-choice-card" href="#session-suelta">
-                  <span className="start-choice-kicker">SIN COMPROMISO</span>
-                  <strong>Sesión individual</strong>
-                  <span>Analizo tu guardia, desplazamientos, coordinación y técnica. Te llevas prioridades claras para saber qué corregir y cómo avanzar.</span>
-                  <b>35 € <small>/ sesión</small></b>
-                  <em>Ver sesión <span aria-hidden="true">↘</span></em>
-                </a>
-                <a className="start-choice-card start-choice-card-featured" href="#planes-mensuales">
-                  <span className="start-choice-kicker">PARA PROGRESAR</span>
-                  <strong>Planes mensuales</strong>
-                  <span>Entrena de forma regular, construye una base técnica y evoluciona con seguimiento.</span>
-                  <b>Desde 110 € <small>/ mes</small></b>
-                  <em>Ver planes <span aria-hidden="true">↘</span></em>
-                </a>
-              </div>
-            </div>
+            <a className="booking-selection-message" href="#session-suelta">¿Prefieres empezar sin plan mensual? Reserva una sesión individual · 35 € <span aria-hidden="true">↘</span></a>
             <div id="planes-mensuales" className="plan-cards-heading">
-              <div><p className="eyebrow">PLANES MENSUALES · 1:1</p><h3 className="subsection-title">Elige tu plan de entrenamiento.</h3></div>
-              <p>Plan correspondiente a la frecuencia seleccionada. El contenido y el seguimiento aparecen en esta ficha.</p>
+              <div><p className="eyebrow">TU PLAN 1:1 · {progressFrequency} {progressFrequency === 1 ? 'DÍA' : 'DÍAS'} POR SEMANA</p><h3 className="subsection-title">Tu plan de entrenamiento.</h3></div>
+              <p>Ya has elegido la frecuencia. Aquí tienes el plan que corresponde a ese ritmo, con su precio y seguimiento.</p>
             </div>
             <div className="monthly-plans-deck"><PlanDeck className="training-grid monthly-grid plan-grid" activePlanId={progressFrequency === 1 ? 'arsenal' : progressFrequency === 2 ? 'striker' : 'fight-iq'}>
               {monthlyPlans.filter((plan) => plan.sesionesSemana === progressFrequency).map((plan) => {
