@@ -122,3 +122,10 @@
 .format-frequency-price{padding:10px 12px;border-left:2px solid #e05a2b;background:rgba(224,90,43,.07);color:#f2efe8;font-weight:700}
 .booking-selection-message{display:inline-flex;margin-top:14px;color:#e05a2b;font-size:13px;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(224,90,43,.55);padding-bottom:5px}
 @media(max-width:680px){.format-frequency-choice{margin:22px 0 24px;padding:18px 0 15px}.format-frequency-heading{text-align:left;margin-bottom:14px}.format-frequency-heading h3{font-size:21px}.format-frequency-selector{gap:6px}.format-frequency-selector button{min-height:68px;padding:8px 5px}.format-frequency-selector button strong{font-size:23px}.format-frequency-selector button span{font-size:10px}.eight-week-format-context{font-size:11px;padding:10px 12px}}
+
+
+/* Combined eight-week conversion flow: real session image between frequency and progression. */
+.eight-week-session-media{position:relative;overflow:hidden;aspect-ratio:16/9;margin:18px 0 28px;border:1px solid rgba(255,255,255,.16);background:#090909}
+.eight-week-session-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 48%;filter:saturate(.9) contrast(1.04)}
+.eight-week-session-media>span{position:absolute;left:0;right:0;bottom:0;padding:24px 18px 13px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:10px;font-weight:800;letter-spacing:.14em}
+@media(max-width:680px){.eight-week-session-media{aspect-ratio:16/9;margin:14px 0 22px}.eight-week-session-media img{object-position:64% 48%}.eight-week-session-media>span{font-size:9px;padding:20px 12px 10px}.eight-week-heading{text-align:left;margin-bottom:20px}.eight-week-heading h2{font-size:clamp(27px,7vw,36px)}}

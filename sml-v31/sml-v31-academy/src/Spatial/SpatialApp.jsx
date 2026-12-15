@@ -288,19 +288,97 @@ function App() {
             </button>
           </nav>
         </div>
+<section className="eight-week-progress" aria-labelledby="eight-week-title">
+          <div className="eight-week-heading">
+            <p className="eyebrow">TU EVOLUCIÓN · 8 SEMANAS</p>
+            <h2 id="eight-week-title">Cómo cambian tu cuerpo y tu cabeza en 8 semanas.</h2>
+            <p>Elige tu frecuencia y descubre qué puedes trabajar durante las primeras ocho semanas.</p>
+          </div>
         <div className="format-frequency-choice">
-          <div className="format-frequency-heading"><span className="eyebrow">SEGUNDA ELECCIÓN · FRECUENCIA</span><h3>¿Cuántos días quieres entrenar?</h3><p>Elige tu ritmo. La información comercial y la evolución se adaptan a esta frecuencia.</p></div>
+          <div className="format-frequency-heading"><span className="eyebrow">TU FRECUENCIA · ELIGE TU RITMO</span><h3>¿Cuántos días quieres entrenar?</h3><p>Elige tu ritmo. La información comercial y la evolución se adaptan a esta frecuencia.</p></div>
           <div className="eight-week-selector format-frequency-selector" role="group" aria-label="Frecuencia de entrenamiento por semana">
-            {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={progressFrequency === frequency ? 'is-active' : ''} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}><strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
+            {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={`${progressFrequency === frequency ? 'is-active' : ''} ${activeService === 'individual' && frequency === 2 ? 'is-recommended' : ''}`} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}>{activeService === 'individual' && frequency === 2 && <em className="eight-week-recommended">MÁS ELEGIDO</em>}<strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
           </div>
         </div>
+          {activeService === 'individual' && <div className="eight-week-session-media"><img src={fotosSesion.individual[0].src} alt="Entrenamiento individual de Muay Thai con corrección técnica" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>}
+          {(() => {
+            const progress = {
+              1: {
+                plan: 'FRECUENCIA · 1 SESIÓN POR SEMANA',
+                sessions: '8 sesiones · 1 por semana',
+                stages: [
+                  { weeks: 'SEM. 1–2', title: 'Construir la base', learn: 'Postura, guardia, desplazamientos, jab, directo y primeras nociones de equilibrio y rotación.', feel: 'Te familiarizas con la postura y el ritmo del entrenamiento. Poco a poco reconoces mejor cómo colocar el cuerpo y coordinar los primeros golpes.' },
+                  { weeks: 'SEM. 3–4', title: 'Incorporar las piernas', learn: 'Primeras patadas circulares y teep: apoyo, giro de cadera, distancia y regreso a la guardia.', feel: 'Empiezas a coordinar brazos y piernas y a recuperar la postura después de golpear.' },
+                  { weeks: 'SEM. 5–6', title: 'Conectar manos y piernas', learn: 'Combinaciones sencillas de puños y patadas en paos, manteniendo el equilibrio y la guardia al terminar.', feel: 'Te acostumbras mejor a alternar esfuerzos y pausas. Puedes notar más continuidad al combinar manos y piernas y recuperar antes entre ejercicios.' },
+                  { weeks: 'SEM. 7–8', title: 'Dar continuidad a lo aprendido', learn: 'Repaso de puños, patadas y teep en secuencias sencillas, con atención a la distancia, la guardia y la vuelta a la posición.', feel: 'Puedes notar más soltura al enlazar técnicas y gestionar mejor los rounds y las pausas, según tu punto de partida.' }
+                ],
+                outcome: 'Puedes llegar a reconocer y ejecutar los fundamentos de puño y pierna con más coordinación, equilibrio y control.',
+                next: 'Y DESPUÉS · Sigue reforzando los fundamentos con práctica, correcciones y continuidad. Si tu objetivo cambia, puedes ajustar la frecuencia de entrenamiento.',
+                note: 'Con una sesión semanal, cada entrenamiento permite retomar y consolidar lo trabajado. El ritmo se adapta a tu punto de partida.'
+              },
+              2: {
+                plan: 'FRECUENCIA · 2 SESIONES POR SEMANA',
+                sessions: '16 sesiones · 2 por semana',
+                stages: [
+                  { weeks: 'SEM. 1–2', title: 'Consolidar la base', learn: 'Postura, guardia, desplazamientos, jab, directo y coordinación de la rotación, con más oportunidades para repetir y corregir.', feel: 'La práctica frecuente te permite volver antes sobre los fundamentos y detectar qué debes ajustar en la postura, el equilibrio y la guardia.' },
+                  { weeks: 'SEM. 3–4', title: 'Combinar puños y patadas', learn: 'Combinaciones en paos con puños, patadas circulares y teep; primeras defensas y recuperación de la guardia.', feel: 'Empiezas a enlazar técnicas de brazos y piernas sin perder tanto la postura entre una acción y otra.' },
+                  { weeks: 'SEM. 5–6', title: 'Defender y responder', learn: 'Bloqueos y defensas básicas de patadas, respuestas con puños, patadas y rodillas, siempre con ejercicios adaptados y controlados.', feel: 'Practicas reconocer una acción, protegerte y responder manteniendo el equilibrio. Los rounds también te ayudan a gestionar mejor los esfuerzos y las pausas.' },
+                  { weeks: 'SEM. 7–8', title: 'Unir ataque, defensa y distancia', learn: 'Secuencias de puños, patadas, teep y rodillas; defensa, control de distancia y aplicación técnica en paos y ejercicios guiados.', feel: 'Puedes empezar a tomar decisiones técnicas con más continuidad, mantener mejor la guardia y gestionar el ritmo de cada round.' }
+                ],
+                outcome: 'Puedes llegar a enlazar puños, patadas y defensas en secuencias más completas, con mejor control de la distancia y la guardia.',
+                next: 'Y DESPUÉS · Consolida las combinaciones y sigue trabajando timing, táctica y distancia con ejercicios adaptados a tu nivel.',
+                note: 'Dos sesiones semanales ofrecen más oportunidades para repetir, corregir y conectar las técnicas durante la semana.'
+              },
+              3: {
+                plan: 'FRECUENCIA · 3 SESIONES POR SEMANA',
+                sessions: '24 sesiones · 3 por semana',
+                stages: [
+                  { weeks: 'SEM. 1–2', title: 'Evaluar y construir la base', learn: 'Revisión del punto de partida y trabajo técnico de postura, guardia, desplazamientos, puños, equilibrio y coordinación.', feel: 'La frecuencia permite observar con más detalle tus hábitos técnicos y volver sobre las correcciones durante la misma semana.' },
+                  { weeks: 'SEM. 3–4', title: 'Ampliar el repertorio', learn: 'Combinaciones de puños, patadas circulares y teep en paos; defensa básica, distancia y preparación física complementaria.', feel: 'Repites las técnicas con más frecuencia y empiezas a reconocer cuándo mantener la distancia, entrar o recuperar la posición.' },
+                  { weeks: 'SEM. 5–6', title: 'Defender, responder y conectar', learn: 'Defensas de patadas, bloqueos, rodillas y respuestas enlazadas; introducción al clinch corto orientado al control y al golpeo, de forma progresiva.', feel: 'Trabajas la atención a la distancia y el momento de responder. La repetición te ayuda a coordinar mejor las decisiones técnicas bajo esfuerzo.' },
+                  { weeks: 'SEM. 7–8', title: 'Aplicar con criterio', learn: 'Secuencias de ataque y defensa, control de distancia, timing y táctica en ejercicios guiados. El sparring solo se plantea si tu nivel y preparación lo permiten.', feel: 'Puedes empezar a elegir mejor cómo entrar, salir, defender y responder. La práctica frecuente también permite trabajar la concentración y la gestión del esfuerzo.' }
+                ],
+                outcome: 'Puedes llegar a conectar más recursos del Muay Thai y tomar decisiones técnicas con mayor autonomía en ejercicios adaptados a tu nivel.',
+                next: 'Y DESPUÉS · El trabajo continúa según tu evolución: afinar técnica, timing y táctica, y avanzar hacia ejercicios de combate más complejos solo cuando estés preparado.',
+                note: 'Tres sesiones semanales permiten volver sobre las correcciones con mayor continuidad. El clinch y cualquier ejercicio de combate se adaptan a tu nivel; el sparring no es una meta automática de la semana ocho.'
+              }
+            }[progressFrequency];
+            return <div className="eight-week-detail" aria-live="polite">
+              <div className="eight-week-planline"><span>{progress.plan}</span><strong>{progress.sessions}</strong></div>
+              <ol className="eight-week-timeline">
+                {progress.stages.map((stage, index) => <li className="eight-week-stage" key={stage.weeks}>
+                  <div className="eight-week-stage-marker"><span>0{index + 1}</span></div>
+                  <div className="eight-week-stage-copy"><span className="eight-week-stage-weeks">{stage.weeks}</span><h3>{stage.title}</h3><p className="eight-week-layer"><strong>Aprendes</strong>{stage.learn}</p><p className="eight-week-layer"><strong>Qué sentirás</strong>{stage.feel}</p></div>
+                </li>)}
+              </ol>
+              <div className="eight-week-outcome"><span>PUEDES LLEGAR A</span><p>{progress.outcome}</p></div>
+              <div className="eight-week-next"><span>{progress.next.split(' · ')[0]}</span><p>{progress.next.split(' · ').slice(1).join(' · ')}</p></div>
+              {progress.note && <p className="eight-week-plan-note">{progress.note}</p>}
+              <p className="eight-week-format-context">{activeService === 'individual' ? 'Formato 1:1 · Correcciones y seguimiento individual según tu plan.' : activeService === 'parejas' ? 'Formato parejas · Compartís la sesión y el ritmo de trabajo; las correcciones se adaptan a las dos personas. No equivale al seguimiento individual 1:1.' : 'Grupo reducido · Hasta 4 personas. El trabajo técnico se adapta al nivel de cada participante dentro de la dinámica del grupo; no equivale al seguimiento individual 1:1.'}</p>
+            </div>;
+          })()}
+          <div className="eight-week-video-example">
+            <p className="eyebrow">EJEMPLO ORIENTATIVO · NO ES UN CASO REAL</p>
+            <h3>Qué podrías comparar en un antes y después.</h3>
+            <div className="eight-week-video-compare">
+              <article><span>AL EMPEZAR</span><p>La patada circular sale sin coordinar del todo el apoyo, el giro de cadera y la recuperación de la guardia.</p></article>
+              <article><span>CON LA PRÁCTICA</span><p>Con la práctica, coordinas mejor el apoyo y el giro, recuperas la guardia y vuelves a una posición equilibrada.</p></article>
+            </div>
+            <small>La prueba visual adecuada será un vídeo real del mismo alumno, con su autorización, comparando la misma técnica.</small>
+          </div>
+          {activeService === 'individual' && <div className="eight-week-academy">
+            <div><p className="eyebrow">MI SML + ACADEMY · EN LOS TRES PLANES</p><h3>Lo que trabajas en clase continúa entre sesiones.</h3><p>Los vídeos de tus clases te permiten revisar lo que has trabajado. En Academy puedes estudiar la ejecución técnica de cada golpe y volver a la siguiente sesión con referencias más claras para practicar y corregir.</p></div>
+            <ol><li><strong>Observa</strong><span>Revisa tus propios vídeos.</span></li><li><strong>Estudia</strong><span>Consulta en Academy la técnica correcta.</span></li><li><strong>Practica</strong><span>Trabaja lo aprendido entre sesiones.</span></li><li><strong>Comprueba</strong><span>Revisamos tu evolución al volver a entrenar.</span></li></ol>
+          </div>}
+          <p className="eight-week-disclaimer">La evolución depende de tu frecuencia, continuidad y punto de partida.</p>
+          
+        </section>
         <div id="service-pricing-panel" className="pricing-tab-panel" role="tabpanel" aria-labelledby={`tab-${activeService}`}>
           {activeService === 'individual' && <>
-            <div className="format-detail-media"><img src={fotosSesion.individual[0].src} alt="Sesión individual de entrenamiento en Striking Motion Lab" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>
-            <a className="booking-selection-message" href="#session-suelta">¿Prefieres empezar sin plan mensual? Reserva una sesión individual · 35 € <span aria-hidden="true">↘</span></a>
+            
             <div id="planes-mensuales" className="plan-cards-heading">
-              <div><p className="eyebrow">TU PLAN 1:1 · {progressFrequency} {progressFrequency === 1 ? 'DÍA' : 'DÍAS'} POR SEMANA</p><h3 className="subsection-title">Tu plan de entrenamiento.</h3></div>
-              <p>Ya has elegido la frecuencia. Aquí tienes el plan que corresponde a ese ritmo, con su precio y seguimiento.</p>
+              <div><p className="eyebrow">TU PLAN 1:1 · {progressFrequency} {progressFrequency === 1 ? 'DÍA' : 'DÍAS'} POR SEMANA</p><h3 className="subsection-title">Elige cómo continuar.</h3></div>
+              <p>Tu plan, precio y seguimiento según la frecuencia que has elegido.</p>
             </div>
             <div className="monthly-plans-deck"><PlanDeck className="training-grid monthly-grid plan-grid" activePlanId={progressFrequency === 1 ? 'arsenal' : progressFrequency === 2 ? 'striker' : 'fight-iq'}>
               {monthlyPlans.filter((plan) => plan.sesionesSemana === progressFrequency).map((plan) => {
@@ -381,84 +459,7 @@ function App() {
             </article>
           </>}
         </div>
-<section className="eight-week-progress" aria-labelledby="eight-week-title">
-          <div className="eight-week-heading">
-            <p className="eyebrow">TU EVOLUCIÓN · 8 SEMANAS</p>
-            <h2 id="eight-week-title">Cómo cambian tu cuerpo y tu cabeza en 8 semanas.</h2>
-            <p>Descubre cómo cambia la práctica según entrenes una, dos o tres veces por semana.</p>
-          </div>
-          {(() => {
-            const progress = {
-              1: {
-                plan: 'FRECUENCIA · 1 SESIÓN POR SEMANA',
-                sessions: '8 sesiones orientativas',
-                stages: [
-                  { weeks: 'SEM. 1–2', title: 'Construir la base', learn: 'Postura, guardia, desplazamientos, jab, directo y primeras nociones de equilibrio y rotación.', feel: 'Te familiarizas con la postura y el ritmo del entrenamiento. Poco a poco reconoces mejor cómo colocar el cuerpo y coordinar los primeros golpes.' },
-                  { weeks: 'SEM. 3–4', title: 'Incorporar las piernas', learn: 'Primeras patadas circulares y teep: apoyo, giro de cadera, distancia y regreso a la guardia.', feel: 'Empiezas a coordinar brazos y piernas y a recuperar la postura después de golpear.' },
-                  { weeks: 'SEM. 5–6', title: 'Conectar manos y piernas', learn: 'Combinaciones sencillas de puños y patadas en paos, manteniendo el equilibrio y la guardia al terminar.', feel: 'Te acostumbras mejor a alternar esfuerzos y pausas. Puedes notar más continuidad al combinar manos y piernas y recuperar antes entre ejercicios.' },
-                  { weeks: 'SEM. 7–8', title: 'Dar continuidad a lo aprendido', learn: 'Repaso de puños, patadas y teep en secuencias sencillas, con atención a la distancia, la guardia y la vuelta a la posición.', feel: 'Puedes notar más soltura al enlazar técnicas y gestionar mejor los rounds y las pausas, según tu punto de partida.' }
-                ],
-                outcome: 'Puedes llegar a reconocer y ejecutar los fundamentos de puño y pierna con más coordinación, equilibrio y control.',
-                next: 'Y DESPUÉS · Sigue reforzando los fundamentos con práctica, correcciones y continuidad. Si tu objetivo cambia, puedes ajustar la frecuencia de entrenamiento.',
-                note: 'Con una sesión semanal, cada entrenamiento permite retomar y consolidar lo trabajado. El ritmo se adapta a tu punto de partida.'
-              },
-              2: {
-                plan: 'FRECUENCIA · 2 SESIONES POR SEMANA',
-                sessions: '16 sesiones orientativas',
-                stages: [
-                  { weeks: 'SEM. 1–2', title: 'Consolidar la base', learn: 'Postura, guardia, desplazamientos, jab, directo y coordinación de la rotación, con más oportunidades para repetir y corregir.', feel: 'La práctica frecuente te permite volver antes sobre los fundamentos y detectar qué debes ajustar en la postura, el equilibrio y la guardia.' },
-                  { weeks: 'SEM. 3–4', title: 'Combinar puños y patadas', learn: 'Combinaciones en paos con puños, patadas circulares y teep; primeras defensas y recuperación de la guardia.', feel: 'Empiezas a enlazar técnicas de brazos y piernas sin perder tanto la postura entre una acción y otra.' },
-                  { weeks: 'SEM. 5–6', title: 'Defender y responder', learn: 'Bloqueos y defensas básicas de patadas, respuestas con puños, patadas y rodillas, siempre con ejercicios adaptados y controlados.', feel: 'Practicas reconocer una acción, protegerte y responder manteniendo el equilibrio. Los rounds también te ayudan a gestionar mejor los esfuerzos y las pausas.' },
-                  { weeks: 'SEM. 7–8', title: 'Unir ataque, defensa y distancia', learn: 'Secuencias de puños, patadas, teep y rodillas; defensa, control de distancia y aplicación técnica en paos y ejercicios guiados.', feel: 'Puedes empezar a tomar decisiones técnicas con más continuidad, mantener mejor la guardia y gestionar el ritmo de cada round.' }
-                ],
-                outcome: 'Puedes llegar a enlazar puños, patadas y defensas en secuencias más completas, con mejor control de la distancia y la guardia.',
-                next: 'Y DESPUÉS · Consolida las combinaciones y sigue trabajando timing, táctica y distancia con ejercicios adaptados a tu nivel.',
-                note: 'Dos sesiones semanales ofrecen más oportunidades para repetir, corregir y conectar las técnicas durante la semana.'
-              },
-              3: {
-                plan: 'FRECUENCIA · 3 SESIONES POR SEMANA',
-                sessions: '24 sesiones orientativas',
-                stages: [
-                  { weeks: 'SEM. 1–2', title: 'Evaluar y construir la base', learn: 'Revisión del punto de partida y trabajo técnico de postura, guardia, desplazamientos, puños, equilibrio y coordinación.', feel: 'La frecuencia permite observar con más detalle tus hábitos técnicos y volver sobre las correcciones durante la misma semana.' },
-                  { weeks: 'SEM. 3–4', title: 'Ampliar el repertorio', learn: 'Combinaciones de puños, patadas circulares y teep en paos; defensa básica, distancia y preparación física complementaria.', feel: 'Repites las técnicas con más frecuencia y empiezas a reconocer cuándo mantener la distancia, entrar o recuperar la posición.' },
-                  { weeks: 'SEM. 5–6', title: 'Defender, responder y conectar', learn: 'Defensas de patadas, bloqueos, rodillas y respuestas enlazadas; introducción al clinch corto orientado al control y al golpeo, de forma progresiva.', feel: 'Trabajas la atención a la distancia y el momento de responder. La repetición te ayuda a coordinar mejor las decisiones técnicas bajo esfuerzo.' },
-                  { weeks: 'SEM. 7–8', title: 'Aplicar con criterio', learn: 'Secuencias de ataque y defensa, control de distancia, timing y táctica en ejercicios guiados. El sparring solo se plantea si tu nivel y preparación lo permiten.', feel: 'Puedes empezar a elegir mejor cómo entrar, salir, defender y responder. La práctica frecuente también permite trabajar la concentración y la gestión del esfuerzo.' }
-                ],
-                outcome: 'Puedes llegar a conectar más recursos del Muay Thai y tomar decisiones técnicas con mayor autonomía en ejercicios adaptados a tu nivel.',
-                next: 'Y DESPUÉS · El trabajo continúa según tu evolución: afinar técnica, timing y táctica, y avanzar hacia ejercicios de combate más complejos solo cuando estés preparado.',
-                note: 'Tres sesiones semanales permiten volver sobre las correcciones con mayor continuidad. El clinch y cualquier ejercicio de combate se adaptan a tu nivel; el sparring no es una meta automática de la semana ocho.'
-              }
-            }[progressFrequency];
-            return <div className="eight-week-detail" aria-live="polite">
-              <div className="eight-week-planline"><span>{progress.plan}</span><strong>{progress.sessions}</strong></div>
-              <ol className="eight-week-timeline">
-                {progress.stages.map((stage, index) => <li className="eight-week-stage" key={stage.weeks}>
-                  <div className="eight-week-stage-marker"><span>0{index + 1}</span></div>
-                  <div className="eight-week-stage-copy"><span className="eight-week-stage-weeks">{stage.weeks}</span><h3>{stage.title}</h3><p className="eight-week-layer"><strong>Aprendes</strong>{stage.learn}</p><p className="eight-week-layer"><strong>Qué sentirás</strong>{stage.feel}</p></div>
-                </li>)}
-              </ol>
-              <div className="eight-week-outcome"><span>PUEDES LLEGAR A</span><p>{progress.outcome}</p></div>
-              <div className="eight-week-next"><span>{progress.next.split(' · ')[0]}</span><p>{progress.next.split(' · ').slice(1).join(' · ')}</p></div>
-              {progress.note && <p className="eight-week-plan-note">{progress.note}</p>}
-              <p className="eight-week-format-context">{activeService === 'individual' ? 'Formato 1:1 · Correcciones y seguimiento individual según tu plan.' : activeService === 'parejas' ? 'Formato parejas · Compartís la sesión y el ritmo de trabajo; las correcciones se adaptan a las dos personas. No equivale al seguimiento individual 1:1.' : 'Grupo reducido · Hasta 4 personas. El trabajo técnico se adapta al nivel de cada participante dentro de la dinámica del grupo; no equivale al seguimiento individual 1:1.'}</p>
-            </div>;
-          })()}
-          <div className="eight-week-video-example">
-            <p className="eyebrow">EJEMPLO ORIENTATIVO · NO ES UN CASO REAL</p>
-            <h3>Qué podrías comparar en un antes y después.</h3>
-            <div className="eight-week-video-compare">
-              <article><span>AL EMPEZAR</span><p>La patada circular sale sin coordinar del todo el apoyo, el giro de cadera y la recuperación de la guardia.</p></article>
-              <article><span>CON LA PRÁCTICA</span><p>Con la práctica, coordinas mejor el apoyo y el giro, recuperas la guardia y vuelves a una posición equilibrada.</p></article>
-            </div>
-            <small>La prueba visual adecuada será un vídeo real del mismo alumno, con su autorización, comparando la misma técnica.</small>
-          </div>
-          {activeService === 'individual' && <div className="eight-week-academy">
-            <div><p className="eyebrow">MI SML + ACADEMY · EN LOS TRES PLANES</p><h3>Lo que trabajas en clase continúa entre sesiones.</h3><p>Los vídeos de tus clases te permiten revisar lo que has trabajado. En Academy puedes estudiar la ejecución técnica de cada golpe y volver a la siguiente sesión con referencias más claras para practicar y corregir.</p></div>
-            <ol><li><strong>Observa</strong><span>Revisa tus propios vídeos.</span></li><li><strong>Estudia</strong><span>Consulta en Academy la técnica correcta.</span></li><li><strong>Practica</strong><span>Trabaja lo aprendido entre sesiones.</span></li><li><strong>Comprueba</strong><span>Revisamos tu evolución al volver a entrenar.</span></li></ol>
-          </div>}
-          <p className="eight-week-disclaimer">La evolución depende de tu frecuencia, continuidad y punto de partida.</p>
-          
-        </section>
+
         <section className='audience-fit' aria-labelledby='audience-fit-title'>
           <div className='audience-fit-heading'>
             <p className='eyebrow'>TU PUNTO DE PARTIDA</p>
