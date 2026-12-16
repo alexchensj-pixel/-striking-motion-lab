@@ -10,7 +10,6 @@ import { image, eci, entrenamientoMedia, fotosSesion } from '../Data/Media.js';
 import { existingPlans, kitInicio } from '../Data/Programs.js';
 import { RUTAS } from '../Data/Legal.js';
 import GrupoFinder from '../Experience/Slot/GrupoFinder.jsx';
-import CredentialGallery from './CredentialGallery.jsx';
 import Calendly from '../Experience/Reserva/Calendly.jsx';
 import './styles.css';
 import './hero-zone-cta.css';
@@ -25,6 +24,7 @@ import PlanDeck from './PlanDeck.jsx';
 import './plan-deck.css';
 import './kit-plan-upsell.css';
 import './student-review-carousel.css';
+import './founder-proof-points.css';
 
 const trainingSteps = [
   { time: '03–05', minutes: '3–5 MIN APROX.', title: 'Calentamiento y movilidad', short: 'Preparamos el cuerpo.', detail: 'Movilidad y preparación física general para comenzar el entrenamiento.' },
@@ -75,10 +75,7 @@ const activeNavForChapter = { entrada: 'inicio', slot: 'entrenamiento', 'proof-c
 const spatialHeroTitle = ['Aprende Muay Thai', 'en 8 semanas.'];
 const spatialHeroContext = 'Observación técnica, análisis individual y entrenamiento adaptado a tu nivel y tus objetivos. Aprende a moverte, golpear y defenderte con criterio.';
 const spatialEvaluationText = 'No es una clase de prueba: es una sesión privada para analizar tu punto de partida, observar cómo te mueves y definir qué necesitas trabajar.';
-const credentialItems = [
-  { id: 'wako', src: image.credencialWako, width: 900, height: 826, alt: 'Certificado oficial WAKO a nombre de CHEN HAN: 3.º puesto en K1, categoría -57 kg, en los I Juegos de Combate 2025 · Copa de España, club GK1 Team Trust Fitness Center', caption: '3.º puesto · K1 -57 kg · Juegos de Combate 2025 · Copa de España', eyebrow: 'RESULTADO DE COMPETICIÓN', stat: '3.º', detail: 'K1 · −57 KG', note: 'Juegos de Combate 2025 · Copa de España' },
-  { id: 'fekm', src: image.credencialFekm, width: 900, height: 683, alt: 'Licencia federativa FEKM a nombre de CHEN HAN para Kickboxing y Muay Thai, con el Consejo Superior de Deportes y el club GK-1 Team Carabanchel', caption: 'Licencia FEKM · Kickboxing y Muay Thai', eyebrow: 'ACREDITACIÓN FEDERATIVA', stat: 'FEKM', detail: 'KICKBOXING + MUAY THAI', note: 'Licencia federativa · Consejo Superior de Deportes' },
-];
+
 const SessionPhoto = ({ photo, alt, caption, framing = 'portrait' }) => <figure className={`service-media service-media--portrait ${framing === 'wide' ? 'service-media--wide' : ''}`}><img src={photo.src} width={photo.width} height={photo.height} alt={alt} loading="eager" decoding="async"/><figcaption>{caption}</figcaption></figure>;
 
 const money = (value) => `${Number(value).toLocaleString('es-ES', { maximumFractionDigits: 2 })} €`;
@@ -539,12 +536,9 @@ function App() {
       <Chapter id="proof-chen" className="spatial-chapter spatial-chapter--founder">
       <div id="alex" className="journey-section content-section founder-section">
         <div className="section-meta"><span>04 / 05</span><span>SOBRE ALEX</span></div>
-        <p className="eyebrow">COACH / COMPETIDOR</p><h2>Experiencia dentro y fuera del ring.</h2>
-        <p className="lead founder-intro">Compito en Muay Thai y K1. Esa experiencia se traduce en sesiones adaptadas a tu nivel: fundamentos claros, correcciones técnicas y una progresión con sentido. No necesitas experiencia previa ni objetivos de competición.</p>
-        <CredentialGallery items={credentialItems} />
-        <div className="founder-human"><figure><img src={image.chenAzotea} alt="Alex, entrenador de Striking Motion Lab" loading="lazy"/><figcaption>Alex · Entrenador</figcaption></figure><figure><img src={image.chenRing} alt="Alex compitiendo en el ring" loading="lazy"/><figcaption>Experiencia en competición · FEKM / WAKO</figcaption></figure></div>
-        <div className="founder-human founder-human--portrait"><figure><img src={fotosSesion.competicion[0].src} width={fotosSesion.competicion[0].width} height={fotosSesion.competicion[0].height} alt="Competición: imagen de apoyo visual de la trayectoria deportiva" loading="lazy" decoding="async"/><figcaption>Competición · Trayectoria</figcaption></figure><figure><img src={fotosSesion.competicion[1].src} width={fotosSesion.competicion[1].width} height={fotosSesion.competicion[1].height} alt="Apoyo visual de la experiencia en competición" loading="lazy" decoding="async"/><figcaption>Apoyo visual · Competición</figcaption></figure></div>
-        {dossierItems.filter((item) => item.id !== 'metodo' && item.id !== 'resenas').map((item) => <article className="proof-card" key={item.id}><small>{item.label}</small>{item.titulo && <h3>{item.titulo}</h3>}{item.datos?.map(([a, b]) => <p key={a}><b>{a}:</b> {b}</p>)}{item.texto?.map((line, i) => <p key={i}>{line}</p>)}{item.resenas?.map((review, i) => <blockquote key={review.autor || i}>“{typeof review === 'string' ? review : review.texto}”{review.autor && <cite>— {review.autor}</cite>}</blockquote>)}{item.enlace && <a href={item.enlace.href} target="_blank" rel="noopener noreferrer">{item.enlace.label} ↗</a>}</article>)}
+        <p className="eyebrow">COACH / COMPETIDOR</p><h2>Mi experiencia en el ring, aplicada a tu entrenamiento.</h2>
+        <p className="lead founder-intro">Compito en Muay Thai y K1 y traslado esa experiencia a cada sesión: técnica bien explicada, correcciones individuales y una progresión adaptada a tu nivel. No necesitas experiencia previa ni objetivos de competición.</p>
+        <ul className="founder-proof-points" aria-label="Trayectoria y acreditaciones"><li><strong>3.º puesto</strong><span>Copa de España 2025 · K1 -57 kg</span></li><li><strong>FEKM</strong><span>Licencia federativa · Kickboxing y Muay Thai</span></li><li><strong>Muay Thai + K1</strong><span>Competición y experiencia práctica</span></li></ul>
         </div>
         <div className="training-experience-booking founder-booking-cta"><div><span className="eyebrow">TU SIGUIENTE PASO</span><h3>{activeService === 'individual' ? 'Empieza con una sesión individual.' : activeService === 'parejas' ? 'Entrenad juntos.' : 'Encuentra un grupo compatible.'}</h3><p>{selectedFormatLabel} · {selectedFrequencyLabel} · {activeService === 'individual' ? 'Primera sesión · 35 € · Sin compromiso de continuidad.' : 'Consulta disponibilidad en tu zona.'}</p></div><a className="primary-cta" href="#reserva">{activeService === 'individual' ? 'Reservar primera sesión' : 'Consultar disponibilidad'} <span aria-hidden="true">↗</span></a></div>
       </Chapter>
