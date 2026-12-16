@@ -13,6 +13,7 @@ import GrupoFinder from '../Experience/Slot/GrupoFinder.jsx';
 import Calendly from '../Experience/Reserva/Calendly.jsx';
 import './styles.css';
 import './hero-zone-cta.css';
+import './hero-review-proof.css';
 import './mobile-header-refinement.css';
 import './inline-group-map.css';
 import './training-step-visuals.css';
@@ -125,7 +126,11 @@ function App() {
   const [kitAdded, setKitAdded] = useState(false);
   const [reviewIndex, setReviewIndex] = useState(0);
   const [reviewExpanded, setReviewExpanded] = useState(false);
+  const [heroReviewIndex, setHeroReviewIndex] = useState(0);
   const studentReviews = dossierItems.find((item) => item.id === 'resenas')?.resenas ?? [];
+  const heroReviewAuthors = ['Héctor Prieto', 'María Fernández García', 'Juan Vara'];
+  const heroReviews = heroReviewAuthors.map((author) => studentReviews.find((review) => review.autor === author)).filter(Boolean);
+  const changeHeroReview = (direction) => setHeroReviewIndex((index) => (index + direction + heroReviews.length) % heroReviews.length);
   const changeReview = (direction) => {
     if (!studentReviews.length) return;
     setReviewIndex((index) => (index + direction + studentReviews.length) % studentReviews.length);
@@ -258,6 +263,14 @@ function App() {
               <a className="hero-zone-whatsapp" href={waLink('Hola, me gustaría saber si entrenas en mi zona. Estoy en: ')} target="_blank" rel="noopener noreferrer">¿Entrenas en mi zona? Consúltamelo por WhatsApp <span aria-hidden="true">↗</span></a>
             </div>
             <p className="hero-location-note">Grupos reducidos · Metropolitano y Parque de Roma</p>
+            {heroReviews.length > 0 && <section className="hero-review-proof" aria-label="Reseñas de Google">
+              <div className="hero-review-proof__top"><span className="hero-review-proof__rating">★★★★★ <span>Reseñas en Google</span></span><a href={site.maps} target="_blank" rel="noopener noreferrer">Ver todas ↗</a></div>
+              <div className="hero-review-proof__body" aria-live="polite" aria-atomic="true">
+                <p>“{heroReviews[heroReviewIndex].texto}”</p>
+                <span>{heroReviewAuthors[heroReviewIndex] === 'Héctor Prieto' ? 'Héctor P.' : heroReviewAuthors[heroReviewIndex] === 'María Fernández García' ? 'María F.' : 'Juan V.'} · Google</span>
+              </div>
+              <div className="hero-review-proof__controls"><button type="button" aria-label="Reseña anterior" onClick={() => changeHeroReview(-1)}>←</button><span>{heroReviewIndex + 1} / {heroReviews.length}</span><button type="button" aria-label="Siguiente reseña" onClick={() => changeHeroReview(1)}>→</button></div>
+            </section>}
           </div>
           <aside className="hero-spatial-console" aria-label="Elige cómo quieres entrenar">
             <div className="hero-benefits" aria-label="Qué incluye el entrenamiento">
