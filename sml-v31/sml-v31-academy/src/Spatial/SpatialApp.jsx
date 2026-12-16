@@ -23,6 +23,7 @@ import './conversion-clarity-blocks.css';
 import { trainingStepVisual } from './trainingVisuals.js';
 import PlanDeck from './PlanDeck.jsx';
 import './plan-deck.css';
+import './kit-plan-upsell.css';
 
 const trainingSteps = [
   { time: '03–05', minutes: '3–5 MIN APROX.', title: 'Calentamiento y movilidad', short: 'Preparamos el cuerpo.', detail: 'Movilidad y preparación física general para comenzar el entrenamiento.' },
@@ -123,6 +124,7 @@ function App() {
   const [activeService, setActiveService] = useState('individual');
   const [progressFrequency, setProgressFrequency] = useState(2);
   const [kitGloveColor, setKitGloveColor] = useState('black');
+  const [kitAdded, setKitAdded] = useState(false);
   const kitGloveImages = { black: '/images/kit/venum-black.webp', blue: '/images/kit/venum-blue.webp' };
   const [bookingVisible, setBookingVisible] = useState(false);
   const [worldReady, setWorldReady] = useState(false);
@@ -466,36 +468,7 @@ function App() {
           </div>
           <p className='audience-fit-note'>En formato 1:1, la primera sesión cuesta <strong>35 €</strong> y se descuenta del primer mes si contratas un plan mensual.</p>
         </section>
-                <aside className="what-to-bring kit-upsell" aria-label="Equipamiento personal opcional">
-          <div className="kit-upsell-heading">
-            <p className="eyebrow">EXTRA OPCIONAL · NO NECESARIO PARA EMPEZAR</p>
-            <h3>Tu propio equipo. Tu elección.</h3>
-            <p>Si quieres tener tu propio material, puedes añadir este kit. Para empezar no necesitas comprar nada: yo llevo el equipo a las sesiones.</p>
-          </div>
-          <div className="kit-product-layout">
-            <div className="kit-product-gallery">
-              <div className="kit-product-main-image">
-                <img src={kitGloveImages[kitGloveColor]} alt={`Guantes de boxeo Venum ${kitGloveColor === 'black' ? 'negros' : 'azules'}`} loading="lazy" />
-              </div>
-              <div className="kit-color-picker" role="group" aria-label="Elige el color de los guantes">
-                <span className="kit-picker-label">COLOR DE LOS GUANTES</span>
-                <button type="button" className={`kit-color-option ${kitGloveColor === 'black' ? 'is-selected' : ''}`} aria-pressed={kitGloveColor === 'black'} onClick={() => setKitGloveColor('black')}><img src={kitGloveImages.black} alt="" /><span>Negro</span></button>
-                <button type="button" className={`kit-color-option ${kitGloveColor === 'blue' ? 'is-selected' : ''}`} aria-pressed={kitGloveColor === 'blue'} onClick={() => setKitGloveColor('blue')}><img src={kitGloveImages.blue} alt="" /><span>Azul</span></button>
-              </div>
-            </div>
-            <div className="kit-included">
-              <p className="kit-picker-label">EL KIT INCLUYE</p>
-              <div className="kit-included-item"><img src="/images/kit/wolon-wraps.webp" alt="Vendas de boxeo naranjas" loading="lazy" /><span><b>02</b> Vendas naranjas</span></div>
-              <div className="kit-included-item"><img src="/images/kit/skore-mouthguard.webp" alt="Protector bucal negro con caja" loading="lazy" /><span><b>03</b> Protector bucal</span></div>
-              <div className="kit-included-note">Un par de guantes + vendas + protector bucal</div>
-            </div>
-          </div>
-          <div className="kit-upsell-offer">
-            <div><strong className="kit-upsell-price">{money(kitInicio.precio)}</strong><span>Pago único · kit completo</span></div>
-            <a href={waLink(`Hola, quiero consultar el kit personal de entrenamiento de 65 €. Elijo los guantes de color ${kitGloveColor === 'black' ? 'negro' : 'azul'}.`)} target="_blank" rel="noopener noreferrer">Ver disponibilidad del kit {kitGloveColor === 'black' ? 'negro' : 'azul'} <span aria-hidden="true">↗</span></a>
-            <small>Se entrega y se abona en persona, en efectivo.</small>
-          </div>
-        </aside>
+        
         <section className="training-experience" aria-labelledby="training-experience-title">
           <div className="training-experience-heading">
             <p className="eyebrow">{activeService === 'individual' ? 'ENTRENAMIENTO INDIVIDUAL · 60 MIN' : activeService === 'parejas' ? 'ENTRENAMIENTO EN PAREJA' : 'GRUPO REDUCIDO · MÁXIMO 4'}</p>
@@ -566,7 +539,7 @@ function App() {
         <p className="eyebrow">{reserva.subtitulo}</p><h2>{reserva.titulo}</h2><p className="lead">{reserva.texto} No necesitas experiencia ni traer material.</p>
         <div className="booking-calendar" aria-label="Disponibilidad y reserva según el formato elegido">
           <div className="booking-calendar-heading"><span className="eyebrow">TU SELECCIÓN</span><h3>{activeService === 'individual' ? 'Entrenamiento 1:1' : activeService === 'parejas' ? 'Entrenamiento en pareja' : 'Grupo reducido'}</h3><p>Formato {selectedFormatLabel} · {selectedFrequencyLabel}. {activeService === 'individual' ? 'Puedes consultar el calendario para reservar tu primera sesión.' : 'La disponibilidad y las condiciones se confirman por WhatsApp para este formato.'}</p><p className='booking-location-hint'>¿Prefieres entrenar cerca de ti? Las sesiones privadas son a domicilio o al aire libre, según tu zona. Los grupos se organizan según la demanda. <a href={waLink('Hola, quiero consultar entrenamiento en mi zona. Estoy en: ')} target='_blank' rel='noopener noreferrer'>Dime dónde estás ↗</a></p></div>
-          {activeService === 'individual' ? <><Calendly url={site.calendly} fallbackHref={site.calendlyBase} /><a className="booking-selection-message" href={waLink(`Hola, voy a reservar una sesión inicial 1:1 de 35 €. Mi frecuencia prevista es ${selectedFrequencyLabel}. Quiero que tengas en cuenta esta preferencia para orientarme con el plan.`)} target="_blank" rel="noopener noreferrer">Enviar mi frecuencia por WhatsApp ↗</a></> : <a className="session-booking-cta" href={waLink(`Hola, quiero consultar disponibilidad para ${activeService === 'parejas' ? 'entrenar en pareja' : 'entrenar en grupo reducido'}, ${selectedFrequencyLabel}. ¿Qué opciones hay en mi zona?`)} target="_blank" rel="noopener noreferrer">Consultar disponibilidad por WhatsApp <span aria-hidden="true">↗</span></a>}
+          {activeService === 'individual' ? <><Calendly url={site.calendly} fallbackHref={site.calendlyBase} /><a className="booking-selection-message" href={waLink(`Hola, voy a reservar una sesión inicial 1:1 de 35 €. Mi frecuencia prevista es ${selectedFrequencyLabel}. Quiero que tengas en cuenta esta preferencia para orientarme con el plan.`)} target="_blank" rel="noopener noreferrer">Enviar mi frecuencia por WhatsApp ↗</a><aside className="kit-plan-upsell" aria-label="Kit de inicio opcional"><div className="kit-plan-upsell__image"><img src={kitGloveImages[kitGloveColor]} alt={`Guantes Venum ${kitGloveColor === 'black' ? 'negros' : 'azules'}`} loading="lazy" /></div><div className="kit-plan-upsell__body"><p className="eyebrow">PRECIO ESPECIAL CON TU PLAN</p><h4>Kit de inicio</h4><p className="kit-plan-upsell__includes">Guantes Venum + vendas + protector bucal</p><div className="kit-plan-upsell__price"><s>{money(kitInicio.precio)}</s><strong>{money(kitInicio.precioConPlan)}</strong><span>Pago único · al contratar un plan mensual</span></div><p className="kit-plan-upsell__value">Llega a tu primera sesión con todo listo. Te lo entrego en persona, sin envíos ni esperas.</p><details className="kit-plan-upsell__details"><summary>Elegir color y ver detalles</summary><div className="kit-plan-upsell__colors"><button type="button" aria-pressed={kitGloveColor === 'black'} className={kitGloveColor === 'black' ? 'is-selected' : ''} onClick={() => setKitGloveColor('black')}>Negro</button><button type="button" aria-pressed={kitGloveColor === 'blue'} className={kitGloveColor === 'blue' ? 'is-selected' : ''} onClick={() => setKitGloveColor('blue')}>Azul</button></div><p>Un par de guantes, vendas naranjas y protector bucal. Se entrega y se abona en persona.</p></details><button type="button" className={`kit-plan-upsell__toggle ${kitAdded ? 'is-added' : ''}`} aria-pressed={kitAdded} onClick={() => setKitAdded((value) => !value)}>{kitAdded ? 'Añadido ✓ · Quitar' : `Añadir kit a mi plan · +${money(kitInicio.precioConPlan)}`}</button>{kitAdded && <a className="kit-plan-upsell__confirm" href={waLink(`Hola, quiero añadir el Kit de Inicio a mi plan mensual. Precio especial: ${kitInicio.precioConPlan} € (precio habitual ${kitInicio.precio} €). Guantes de color ${kitGloveColor === 'black' ? 'negro' : 'azul'}. Mi frecuencia prevista es ${selectedFrequencyLabel}.`)} target="_blank" rel="noopener noreferrer">Enviar mi selección por WhatsApp ↗</a>}<small>No necesitas comprar material para empezar. El kit es totalmente opcional.</small></div></aside></> : <a className="session-booking-cta" href={waLink(`Hola, quiero consultar disponibilidad para ${activeService === 'parejas' ? 'entrenar en pareja' : 'entrenar en grupo reducido'}, ${selectedFrequencyLabel}. ¿Qué opciones hay en mi zona?`)} target="_blank" rel="noopener noreferrer">Consultar disponibilidad por WhatsApp <span aria-hidden="true">↗</span></a>}
         </div>
         <div className="booking-grid booking-grid--secondary"><article><h3>¿No encuentras un horario que te encaje?</h3><p>Escríbeme y buscamos una alternativa. También puedo orientarte si todavía no sabes qué modalidad elegir.</p><a className="secondary-cta" href={waLink(`Hola, he consultado disponibilidad para formato ${selectedFormatLabel}, ${selectedFrequencyLabel}, pero no encuentro un horario que me encaje. ¿Podemos buscar una alternativa?`)} target="_blank" rel="noopener noreferrer">Consultar otro horario por WhatsApp ↗</a></article></div>
         <h3 className="subsection-title">Antes, durante y después</h3><ol className="booking-steps">{reserva.despues.map((item, i) => <li key={i}>{item}</li>)}</ol>
