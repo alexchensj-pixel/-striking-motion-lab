@@ -552,6 +552,10 @@ function App() {
         <p className="eyebrow">COACH / COMPETIDOR</p><h2>Mi experiencia en el ring, aplicada a tu entrenamiento.</h2>
         <p className="lead founder-intro">Compito en Muay Thai y K1 y traslado esa experiencia a cada sesión: técnica bien explicada, correcciones individuales y una progresión adaptada a tu nivel. No necesitas experiencia previa ni objetivos de competición.</p>
         <ul className="founder-proof-points" aria-label="Trayectoria y acreditaciones"><li><strong>3.º puesto</strong><span>Copa de España 2025 · K1 -57 kg</span></li><li><strong>FEKM</strong><span>Licencia federativa · Kickboxing y Muay Thai</span></li><li><strong>Muay Thai + K1</strong><span>Competición y experiencia práctica</span></li></ul>
+        <div className="founder-credential-photos" aria-label="Documentación acreditativa">
+          <figure><img src={image.credencialWako} alt="Certificado oficial WAKO: tercer puesto en K1 -57 kg, Juegos de Combate 2025 · Copa de España" loading="lazy" decoding="async"/><figcaption>Certificado WAKO · Copa de España 2025</figcaption></figure>
+          <figure><img src={image.credencialFekm} alt="Licencia federativa FEKM para Kickboxing y Muay Thai" loading="lazy" decoding="async"/><figcaption>Licencia federativa FEKM</figcaption></figure>
+        </div>
         </div>
         <div className="training-experience-booking founder-booking-cta"><div><span className="eyebrow">TU SIGUIENTE PASO</span><h3>{activeService === 'individual' ? 'Empieza con una sesión individual.' : activeService === 'parejas' ? 'Entrenad juntos.' : 'Encuentra un grupo compatible.'}</h3><p>{selectedFormatLabel} · {selectedFrequencyLabel} · {activeService === 'individual' ? 'Primera sesión · 35 € · Sin compromiso de continuidad.' : 'Consulta disponibilidad en tu zona.'}</p></div><a className="primary-cta" href="#reserva">{activeService === 'individual' ? 'Reservar primera sesión' : 'Consultar disponibilidad'} <span aria-hidden="true">↗</span></a></div>
       </Chapter>
