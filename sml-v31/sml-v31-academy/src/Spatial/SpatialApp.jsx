@@ -213,6 +213,7 @@ function App() {
   };
   const selectedFormatLabel = activeService === 'individual' ? '1:1' : activeService === 'parejas' ? 'parejas' : 'grupo reducido';
   const selectedFrequencyLabel = `${progressFrequency} ${progressFrequency === 1 ? 'día' : 'días'} por semana`;
+  const selectedMonthlyPlan = monthlyPlans.find((plan) => plan.sesionesSemana === progressFrequency);
 
   return <>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
@@ -245,10 +246,10 @@ function App() {
             <p className="hero-subtitle">Entrenamiento privado en Madrid: a domicilio o al aire libre, según tu zona.</p>
             <p className="hero-context">También organizo grupos reducidos. Ya he organizado grupos en Metropolitano y Parque de Roma.</p>
             <div className="hero-actions hero-actions--editorial hero-zone-actions">
-              <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar primera sesión · 35 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar primera sesión</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
               <a className="hero-zone-whatsapp" href={waLink('Hola, me gustaría saber si entrenas en mi zona. Estoy en: ')} target="_blank" rel="noopener noreferrer">¿Entrenas en mi zona? Consúltamelo por WhatsApp <span aria-hidden="true">↗</span></a>
             </div>
-            <p className="hero-location-note">Grupos reducidos · Desde 15 € por persona · Metropolitano y Parque de Roma</p>
+            <p className="hero-location-note">Grupos reducidos · Metropolitano y Parque de Roma</p>
           </div>
           <aside className="hero-spatial-console" aria-label="Elige cómo quieres entrenar">
             <div className="hero-benefits" aria-label="Qué incluye el entrenamiento">
@@ -256,14 +257,8 @@ function App() {
               <div className="hero-benefit"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6M16 12v8M12 16h8"/></svg><span>Entrenamiento<br/>adaptado a tu nivel</span></div>
               <div className="hero-benefit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 12 6-12 6L4 9 16 3ZM4 16l12 6 12-6M4 23l12 6 12-6"/></svg><span>Progreso<br/>medible</span></div>
             </div>
-            <p className="hero-console-label">PRECIOS POR MODALIDAD</p>
-            <div className="hero-format-cards" aria-label="Precios de las modalidades de entrenamiento">
-              <div className="hero-format-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="5"/><path d="M6 28v-3a10 10 0 0 1 20 0v3H6Z"/></svg><strong>35 €</strong><span>1:1 · sesión</span></div>
-              <div className="hero-format-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="4"/><circle cx="23" cy="12" r="3.5"/><path d="M2.5 27v-2a8.5 8.5 0 0 1 17 0v2h-17ZM19 20a7 7 0 0 1 10.5 6v1H23"/></svg><strong>20 €</strong><span>Parejas · persona</span></div>
-              <div className="hero-format-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="8" r="3.5"/><circle cx="5.5" cy="12" r="3"/><circle cx="26.5" cy="12" r="3"/><path d="M9 27v-2a7 7 0 0 1 14 0v2H9ZM1 27v-2a6 6 0 0 1 5-5.9M31 27v-2a6 6 0 0 0-5-5.9"/></svg><strong>15 €</strong><span>Grupo · persona</span></div>
-            </div>
             <div className="hero-proof">{hero.confianza}</div>
-            <div className="hero-quicklinks"><button type="button" onClick={() => { setProgressFrequency(1); chooseService('grupos'); go('entrenamiento'); }}>Grupos desde 55 €/mes</button><button type="button" onClick={() => go('empresas')}>Empresas y eventos</button></div>
+            <div className="hero-quicklinks"><button type="button" onClick={() => { setProgressFrequency(1); chooseService('grupos'); go('entrenamiento'); }}>Explorar grupos reducidos</button><button type="button" onClick={() => go('empresas')}>Empresas y eventos</button></div>
             <div className="hero-method-discovery"><a className="hero-method-link" href="/metodo"><span className="hero-method-copy"><strong>DESCUBRE CÓMO ENTRENAMOS</strong><small>El método detrás de cada sesión</small></span><span className="hero-method-arrow" aria-hidden="true">↓</span></a></div>
           </aside>
         </div>
@@ -275,7 +270,7 @@ function App() {
       <Chapter id="slot" className="spatial-chapter spatial-chapter--pricing">
       <div id="entrenamiento" className="journey-section content-section pricing-section">
         <div className="pricing-format-chooser">
-          <div className="pricing-format-intro"><span className="eyebrow">ELIGE TU FORMATO</span><h3>¿Cómo quieres entrenar?</h3><p>Selecciona una opción para ver qué incluye y cuánto cuesta. Arsenal, Striker y Fight IQ son planes 1:1; parejas y grupos mantienen su propio formato.</p></div>
+          <div className="pricing-format-intro"><span className="eyebrow">PASO 1 · FORMATO</span><h3>¿Cómo quieres entrenar?</h3><p>Primero eliges con quién entrenas: 1:1, en pareja o en grupo reducido. Después defines cuántos días por semana.</p></div>
           <nav className="pricing-tabs pricing-format-cards" role="tablist" aria-label="Tipo de entrenamiento">
             <button type="button" id="tab-individual" role="tab" aria-selected={activeService === 'individual'} aria-controls="service-pricing-panel" className={`pricing-tab pricing-format-card ${activeService === 'individual' ? 'is-active' : ''}`} onClick={() => chooseService('individual')}>
               <span className="pricing-format-image"><img src={fotosSesion.individual[0].src} alt="" loading="lazy"/></span><span className="pricing-format-copy"><strong>1:1</strong><small>Corrección y plan individual</small></span>
@@ -288,6 +283,10 @@ function App() {
             </button>
           </nav>
         </div>
+        {activeService === 'individual' && selectedMonthlyPlan && <div className="pricing-sticky-summary" aria-live="polite">
+          <div><span>Tu selección · 1:1</span><strong>{progressFrequency} {progressFrequency === 1 ? 'día' : 'días'} · {money(selectedMonthlyPlan.precio)}/mes</strong></div>
+          <a href={waLink(`Hola, quiero reservar el plan ${selectedMonthlyPlan.nombre}: ${progressFrequency} ${progressFrequency === 1 ? 'día' : 'días'} por semana, ${selectedMonthlyPlan.precio} € al mes. ¿Qué disponibilidad tienes?`)} target="_blank" rel="noopener noreferrer">Reservar <span aria-hidden="true">↗</span></a>
+        </div>}
 <section className="eight-week-progress" aria-labelledby="eight-week-title">
           <div className="eight-week-heading">
             <p className="eyebrow">TU EVOLUCIÓN · 8 SEMANAS</p>
@@ -295,7 +294,7 @@ function App() {
             <p>Elige tu frecuencia y descubre qué puedes trabajar durante las primeras ocho semanas.</p>
           </div>
         <div className="format-frequency-choice">
-          <div className="format-frequency-heading"><span className="eyebrow">TU FRECUENCIA · ELIGE TU RITMO</span><h3>¿Cuántos días quieres entrenar?</h3><p>Elige tu ritmo. La información comercial y la evolución se adaptan a esta frecuencia.</p></div>
+          <div className="format-frequency-heading"><span className="eyebrow">PASO 2 · FRECUENCIA</span><h3>¿Cuántos días quieres entrenar?</h3><p>Con el formato elegido, ahora defines tu ritmo semanal. El plan y el precio se actualizan con esta selección.</p></div>
           <div className="eight-week-selector format-frequency-selector" role="group" aria-label="Frecuencia de entrenamiento por semana">
             {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={`${progressFrequency === frequency ? 'is-active' : ''} ${activeService === 'individual' && frequency === 2 ? 'is-recommended' : ''}`} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}>{activeService === 'individual' && frequency === 2 && <em className="eight-week-recommended">MÁS ELEGIDO</em>}<strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
           </div>
@@ -347,8 +346,10 @@ function App() {
               <div className="eight-week-planline"><span>{progress.plan}</span><strong>{progress.sessions}</strong></div>
               <ol className="eight-week-timeline">
                 {progress.stages.map((stage, index) => <li className="eight-week-stage" key={stage.weeks}>
-                  <div className="eight-week-stage-marker"><span>0{index + 1}</span></div>
-                  <div className="eight-week-stage-copy"><span className="eight-week-stage-weeks">{stage.weeks}</span><h3>{stage.title}</h3><p className="eight-week-layer"><strong>Aprendes</strong>{stage.learn}</p><p className="eight-week-layer"><strong>Qué sentirás</strong>{stage.feel}</p></div>
+                  <details className="eight-week-stage-details" open={index === 0 || index === progress.stages.length - 1}>
+                    <summary className="eight-week-stage-summary"><span className="eight-week-stage-marker"><span>0{index + 1}</span></span><span className="eight-week-stage-copy"><span className="eight-week-stage-weeks">{stage.weeks}</span><strong>{stage.title}</strong></span><span className="eight-week-stage-toggle" aria-hidden="true">+</span></summary>
+                    <div className="eight-week-stage-content"><p className="eight-week-layer"><strong>Aprendes</strong>{stage.learn}</p><p className="eight-week-layer"><strong>Qué sentirás</strong>{stage.feel}</p></div>
+                  </details>
                 </li>)}
               </ol>
               <div className="eight-week-outcome"><span>PUEDES LLEGAR A</span><p>{progress.outcome}</p></div>
@@ -357,19 +358,6 @@ function App() {
               <p className="eight-week-format-context">{activeService === 'individual' ? 'Formato 1:1 · Correcciones y seguimiento individual según tu plan.' : activeService === 'parejas' ? 'Formato parejas · Compartís la sesión y el ritmo de trabajo; las correcciones se adaptan a las dos personas. No equivale al seguimiento individual 1:1.' : 'Grupo reducido · Hasta 4 personas. El trabajo técnico se adapta al nivel de cada participante dentro de la dinámica del grupo; no equivale al seguimiento individual 1:1.'}</p>
             </div>;
           })()}
-          <div className="eight-week-video-example">
-            <p className="eyebrow">EJEMPLO ORIENTATIVO · NO ES UN CASO REAL</p>
-            <h3>Qué podrías comparar en un antes y después.</h3>
-            <div className="eight-week-video-compare">
-              <article><span>AL EMPEZAR</span><p>La patada circular sale sin coordinar del todo el apoyo, el giro de cadera y la recuperación de la guardia.</p></article>
-              <article><span>CON LA PRÁCTICA</span><p>Con la práctica, coordinas mejor el apoyo y el giro, recuperas la guardia y vuelves a una posición equilibrada.</p></article>
-            </div>
-            <small>La prueba visual adecuada será un vídeo real del mismo alumno, con su autorización, comparando la misma técnica.</small>
-          </div>
-          {activeService === 'individual' && <div className="eight-week-academy">
-            <div><p className="eyebrow">MI SML + ACADEMY · EN LOS TRES PLANES</p><h3>Lo que trabajas en clase continúa entre sesiones.</h3><p>Los vídeos de tus clases te permiten revisar lo que has trabajado. En Academy puedes estudiar la ejecución técnica de cada golpe y volver a la siguiente sesión con referencias más claras para practicar y corregir.</p></div>
-            <ol><li><strong>Observa</strong><span>Revisa tus propios vídeos.</span></li><li><strong>Estudia</strong><span>Consulta en Academy la técnica correcta.</span></li><li><strong>Practica</strong><span>Trabaja lo aprendido entre sesiones.</span></li><li><strong>Comprueba</strong><span>Revisamos tu evolución al volver a entrenar.</span></li></ol>
-          </div>}
           <p className="eight-week-disclaimer">La evolución depende de tu frecuencia, continuidad y punto de partida.</p>
           
         </section>
@@ -411,6 +399,10 @@ function App() {
                 </article>;
               })}
             </PlanDeck></div>
+          {activeService === 'individual' && <div className="eight-week-academy">
+            <div><p className="eyebrow">MI SML + ACADEMY · EN LOS TRES PLANES</p><h3>Lo que trabajas en clase continúa entre sesiones.</h3><p>Los vídeos de tus clases te permiten revisar lo que has trabajado. En Academy puedes estudiar la ejecución técnica de cada golpe y volver a la siguiente sesión con referencias más claras para practicar y corregir.</p></div>
+            <ol><li><strong>Observa</strong><span>Revisa tus propios vídeos.</span></li><li><strong>Estudia</strong><span>Consulta en Academy la técnica correcta.</span></li><li><strong>Practica</strong><span>Trabaja lo aprendido entre sesiones.</span></li><li><strong>Comprueba</strong><span>Revisamos tu evolución al volver a entrenar.</span></li></ol>
+          </div>}
             <section className="student-proof-near-pricing" aria-labelledby="student-proof-title">
               <div className="student-proof-heading"><p className="eyebrow">ALUMNOS REALES</p><h3 id="student-proof-title">Lo que cambia cuando entrenas con atención.</h3><a href={site.maps} target="_blank" rel="noopener noreferrer">Leer reseñas en Google Maps ↗</a></div>
               <div className="student-proof-grid">{dossierItems.find((item) => item.id === 'resenas')?.resenas?.slice(0, 3).map((review) => <blockquote key={review.autor}><p>“{review.texto}”</p><cite>{review.autor}</cite></blockquote>)}</div>
