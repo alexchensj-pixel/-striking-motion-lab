@@ -129,3 +129,21 @@
 .eight-week-session-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 48%;filter:saturate(.9) contrast(1.04)}
 .eight-week-session-media>span{position:absolute;left:0;right:0;bottom:0;padding:24px 18px 13px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:10px;font-weight:800;letter-spacing:.14em}
 @media(max-width:680px){.eight-week-session-media{aspect-ratio:16/9;margin:14px 0 22px}.eight-week-session-media img{object-position:64% 48%}.eight-week-session-media>span{font-size:9px;padding:20px 12px 10px}.eight-week-heading{text-align:left;margin-bottom:20px}.eight-week-heading h2{font-size:clamp(27px,7vw,36px)}}
+
+/* Conversion flow: keep the selected plan and action visible while the user explores the progression. */
+.pricing-sticky-summary{position:sticky;bottom:12px;z-index:35;display:flex;align-items:center;justify-content:space-between;gap:14px;width:min(760px,calc(100% - 24px));margin:18px auto 22px;padding:12px 14px;border:1px solid rgba(224,90,43,.62);border-radius:8px;background:rgba(10,12,15,.96);box-shadow:0 12px 36px rgba(0,0,0,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.pricing-sticky-summary>div{display:grid;gap:3px;min-width:0}.pricing-sticky-summary>div span{color:rgba(242,239,232,.62);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.pricing-sticky-summary>div strong{color:#f2efe8;font-size:15px;line-height:1.2}.pricing-sticky-summary>a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 18px;background:#e05a2b;color:#fff;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}.pricing-sticky-summary>a:hover{background:#f06a3b}
+
+/* Accordion timeline: keep the first and final fortnight open as orientation points. */
+.eight-week-stage-details{min-width:0}.eight-week-stage-summary{display:grid;grid-template-columns:35px minmax(0,1fr) 22px;align-items:start;gap:13px;min-width:0;cursor:pointer;list-style:none}.eight-week-stage-summary::-webkit-details-marker{display:none}.eight-week-stage-summary::marker{content:""}.eight-week-stage-summary .eight-week-stage-copy{display:grid;gap:5px;min-width:0}.eight-week-stage-summary .eight-week-stage-copy strong{display:block;color:#f2efe8;font-size:16px;line-height:1.2}.eight-week-stage-toggle{color:#e05a2b;font-size:22px;line-height:1}.eight-week-stage-details[open] .eight-week-stage-toggle{transform:rotate(45deg)}.eight-week-stage-content{margin:12px 0 0 48px}.eight-week-stage-content .eight-week-layer{margin:8px 0 0}.eight-week-stage-content .eight-week-layer strong{display:block;margin-bottom:3px;color:#e05a2b;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:680px){
+  .pricing-sticky-summary{width:calc(100% - 24px);margin:12px auto 16px;padding:10px 11px;gap:8px;bottom:8px}
+  .pricing-sticky-summary>div strong{font-size:13px}
+  .pricing-sticky-summary>div span{font-size:8px}
+  .pricing-sticky-summary>a{min-height:40px;padding:0 13px;font-size:11px}
+  .eight-week-stage{display:block;padding:0 0 17px}
+  .eight-week-stage-summary{grid-template-columns:35px minmax(0,1fr) 20px;gap:12px}
+  .eight-week-stage-summary .eight-week-stage-copy strong{font-size:15px}
+  .eight-week-stage-content{margin:10px 0 0 47px}
+  .eight-week-stage-content .eight-week-layer{font-size:12px;line-height:1.55}
+}
