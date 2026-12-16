@@ -24,6 +24,7 @@ import { trainingStepVisual } from './trainingVisuals.js';
 import PlanDeck from './PlanDeck.jsx';
 import './plan-deck.css';
 import './kit-plan-upsell.css';
+import './student-review-carousel.css';
 
 const trainingSteps = [
   { time: '03–05', minutes: '3–5 MIN APROX.', title: 'Calentamiento y movilidad', short: 'Preparamos el cuerpo.', detail: 'Movilidad y preparación física general para comenzar el entrenamiento.' },
@@ -125,6 +126,14 @@ function App() {
   const [progressFrequency, setProgressFrequency] = useState(2);
   const [kitGloveColor, setKitGloveColor] = useState('black');
   const [kitAdded, setKitAdded] = useState(false);
+  const [reviewIndex, setReviewIndex] = useState(0);
+  const [reviewExpanded, setReviewExpanded] = useState(false);
+  const studentReviews = dossierItems.find((item) => item.id === 'resenas')?.resenas ?? [];
+  const changeReview = (direction) => {
+    if (!studentReviews.length) return;
+    setReviewIndex((index) => (index + direction + studentReviews.length) % studentReviews.length);
+    setReviewExpanded(false);
+  };
   const kitGloveImages = { black: '/images/kit/venum-black.webp', blue: '/images/kit/venum-blue.webp' };
   const [bookingVisible, setBookingVisible] = useState(false);
   const [worldReady, setWorldReady] = useState(false);
@@ -406,8 +415,16 @@ function App() {
             <ol><li><strong>Observa</strong><span>Revisa tus propios vídeos.</span></li><li><strong>Estudia</strong><span>Consulta en Academy la técnica correcta.</span></li><li><strong>Practica</strong><span>Trabaja lo aprendido entre sesiones.</span></li><li><strong>Comprueba</strong><span>Revisamos tu evolución al volver a entrenar.</span></li></ol>
           </div>}
             <section className="student-proof-near-pricing" aria-labelledby="student-proof-title">
-              <div className="student-proof-heading"><p className="eyebrow">ALUMNOS REALES</p><h3 id="student-proof-title">Lo que cambia cuando entrenas con atención.</h3><a href={site.maps} target="_blank" rel="noopener noreferrer">Leer reseñas en Google Maps ↗</a></div>
-              <div className="student-proof-grid">{dossierItems.find((item) => item.id === 'resenas')?.resenas?.slice(0, 3).map((review) => <blockquote key={review.autor}><p>“{review.texto}”</p><cite>{review.autor}</cite></blockquote>)}</div>
+              <div className="student-proof-heading"><p className="eyebrow">ALUMNOS REALES · GOOGLE</p><h3 id="student-proof-title">Lo que dicen quienes ya entrenan.</h3><a href={site.maps} target="_blank" rel="noopener noreferrer">Leer todas en Google Maps ↗</a></div>
+              {studentReviews.length > 0 && <div className="student-review-carousel" aria-roledescription="carrusel" aria-label="Reseñas de alumnos">
+                <div className="student-review-card" aria-live="polite" aria-atomic="true">
+                  <div className="student-review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+                  <blockquote className={reviewExpanded ? 'is-expanded' : ''}><p>“{studentReviews[reviewIndex].texto}”</p></blockquote>
+                  {studentReviews[reviewIndex].texto.length > 190 && <button type="button" className="student-review-readmore" aria-expanded={reviewExpanded} onClick={() => setReviewExpanded((value) => !value)}>{reviewExpanded ? 'Mostrar menos' : 'Leer reseña completa'}</button>}
+                  <cite>{studentReviews[reviewIndex].autor}</cite>
+                </div>
+                <div className="student-review-controls"><button type="button" aria-label="Reseña anterior" onClick={() => changeReview(-1)}>←</button><span>{reviewIndex + 1} / {studentReviews.length}</span><button type="button" aria-label="Siguiente reseña" onClick={() => changeReview(1)}>→</button></div>
+              </div>}
             </section>
             <div className="plan-comparison-placement"><div className="plan-comparison-control">
               <button type="button" className="plan-comparison-toggle" aria-expanded={showPlanComparison} aria-controls="plan-comparison" onClick={() => setShowPlanComparison((value) => !value)}>{showPlanComparison ? 'Ocultar comparación' : 'Comparar qué incluye cada plan'} <span>{showPlanComparison ? '−' : '+'}</span></button>
