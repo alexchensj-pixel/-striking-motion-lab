@@ -323,6 +323,7 @@ function App() {
             <h2 id="eight-week-title">En 8 semanas, gana fuerza, coordinación y confianza aprendiendo Muay Thai.</h2>
             <p><strong>Si nunca has entrenado, estás en el sitio correcto.</strong> Aprendes desde cero, a tu ritmo y con correcciones en cada sesión. Cada entrenamiento te plantea un reto nuevo.</p>
           </div>
+          <div className="eight-week-outcomes-timeline">
           <div className="eight-week-benefits">
             <h3>En 8 semanas puedes llegar a…</h3>
             <ul>
@@ -361,6 +362,7 @@ function App() {
               </ol>
             </div>;
           })()}
+          </div>
           <section className="eight-week-academy" aria-labelledby="eight-week-academy-title">
             <div><p className="eyebrow">CONTINUIDAD ENTRE SESIONES</p><h3 id="eight-week-academy-title">Tu progreso continúa con MI SML Academy</h3><p>No tienes que esperar a la siguiente clase para seguir mejorando.</p></div>
             <ol><li><strong>OBSERVA</strong><span>Revisa los vídeos de tus entrenamientos.</span></li><li><strong>ESTUDIA</strong><span>Entiende las explicaciones y correcciones.</span></li><li><strong>PRACTICA</strong><span>Repasa con ejercicios sencillos.</span></li><li><strong>COMPRUEBA</strong><span>Vuelve a entrenar y nota qué ha mejorado.</span></li></ol>

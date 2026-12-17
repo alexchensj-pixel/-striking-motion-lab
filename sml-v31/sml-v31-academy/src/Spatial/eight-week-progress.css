@@ -173,3 +173,14 @@
 .eight-week-first-session>a{display:inline-flex;align-items:center;gap:10px;margin-top:16px;min-height:46px;padding:0 17px;background:#e05a2b;color:#fff;text-decoration:none;font-size:12px;font-weight:800}
 .eight-week-first-session>a:hover{background:#f06a3b}
 @media(max-width:680px){.eight-week-benefits{padding:17px 15px}.eight-week-benefits ul{grid-template-columns:1fr;gap:7px;font-size:13px}.eight-week-first-session{padding:18px 15px}.eight-week-first-session>a{width:100%;justify-content:center}.eight-week-timeline-heading{margin-top:20px}}
+
+
+/* One continuous scene: outcomes and weekly progression share a single panel. */
+.eight-week-outcomes-timeline{max-width:900px;margin:0 auto;padding:24px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.20)}
+.eight-week-outcomes-timeline .eight-week-benefits{max-width:none;margin:0;padding:0 0 22px;border:0;border-bottom:1px solid rgba(255,255,255,.16);background:transparent}
+.eight-week-outcomes-timeline .eight-week-benefits>p{margin-top:13px}
+.eight-week-outcomes-timeline .eight-week-detail{max-width:none;margin:0;padding:22px 0 0;border:0;background:transparent}
+.eight-week-outcomes-timeline .eight-week-timeline-heading{margin:0}
+.eight-week-outcomes-timeline .eight-week-session-count{margin:5px 0 0;color:rgba(242,239,232,.72);font-size:14px}
+.eight-week-outcomes-timeline .eight-week-timeline{margin-top:20px}
+@media(max-width:680px){.eight-week-outcomes-timeline{padding:18px 14px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.22)}.eight-week-outcomes-timeline .eight-week-benefits{padding-bottom:18px;margin:0}.eight-week-outcomes-timeline .eight-week-benefits ul{grid-template-columns:1fr}.eight-week-outcomes-timeline .eight-week-detail{padding:18px 0 0;margin:0;border:0}.eight-week-outcomes-timeline .eight-week-timeline{margin-top:18px}.eight-week-outcomes-timeline .eight-week-timeline-heading{margin:0;font-size:21px}}
