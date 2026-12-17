@@ -316,6 +316,8 @@ function App() {
         </div>}
                   
         <section className="eight-week-progress" aria-labelledby="eight-week-title">
+          {activeService === 'individual' && <div className="eight-week-session-media"><img src={fotosSesion.individual[0].src} alt="Entrenamiento individual de Muay Thai con corrección técnica" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>}
+
           <div className="eight-week-heading">
             <p className="eyebrow">8 SEMANAS · MUAY THAI DESDE CERO</p>
             <h2 id="eight-week-title">En 8 semanas, gana fuerza, coordinación y confianza aprendiendo Muay Thai.</h2>
@@ -333,12 +335,12 @@ function App() {
             <p>El ritmo de tu progreso depende de tu punto de partida y de cuántas veces entrenes por semana.</p>
           </div>
           
-          {activeService === 'individual' && <div className="eight-week-session-media"><img src={fotosSesion.individual[0].src} alt="Entrenamiento individual de Muay Thai con corrección técnica" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>}
+
           {(() => {
             const progress = {
-              1: { plan: 'FRECUENCIA · 1 SESIÓN POR SEMANA', sessions: '8 sesiones · 1 por semana' },
-              2: { plan: 'FRECUENCIA · 2 SESIONES POR SEMANA', sessions: '16 sesiones · 2 por semana' },
-              3: { plan: 'FRECUENCIA · 3 SESIONES POR SEMANA', sessions: '24 sesiones · 3 por semana' }
+              1: { sessions: '8 sesiones · 1 por semana' },
+              2: { sessions: '16 sesiones · 2 por semana' },
+              3: { sessions: '24 sesiones · 3 por semana' }
             }[progressFrequency];
             const stages = [
               { weeks: 'SEM. 1–2', title: 'Empiezas desde cero', learn: 'Aprendes a colocarte, protegerte y lanzar tus primeros golpes. Al principio cuesta coordinarlo todo, pero empiezas a notar cómo responde tu cuerpo.', why: 'Aprendes movimientos nuevos y corriges los errores antes de convertirlos en costumbre.' },
@@ -347,8 +349,8 @@ function App() {
               { weeks: 'SEM. 7–8', title: 'Lo juntas todo', learn: 'Combinas golpes, defensas y movimientos, y empiezas a hacerlo con más control y calma. Puedes terminar pensando: «Esto no lo habría hecho antes».', why: 'La práctica constante y el descanso entre sesiones ayudan a consolidar lo aprendido.' }
             ];
             return <div className="eight-week-detail" aria-live="polite">
-              <div className="eight-week-planline"><span>{progress.plan}</span><strong>{progress.sessions}</strong></div>
-              <h3 className="eight-week-timeline-heading">Así vas a progresar, semana a semana</h3>
+              
+              <h3 className="eight-week-timeline-heading">Así vas a progresar, semana a semana</h3><p className="eight-week-session-count">{progress.sessions}</p>
               <ol className="eight-week-timeline">
                 {stages.map((stage, index) => <li className="eight-week-stage" key={stage.weeks}>
                   <details className="eight-week-stage-details">
