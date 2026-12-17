@@ -304,11 +304,18 @@ function App() {
             </button>
           </nav>
         </div>
-        {activeService === 'individual' && selectedMonthlyPlan && <div className="pricing-sticky-summary" aria-live="polite">
-          <div><span>Propuesta inicial · editable</span><strong>{progressFrequency} {progressFrequency === 1 ? 'día' : 'días'} · {money(selectedMonthlyPlan.precio)}/mes</strong><small>Puedes cambiar los días justo debajo.</small></div>
+<div className="format-frequency-choice">
+            <div className="format-frequency-heading"><span className="eyebrow">PASO 2 · FRECUENCIA</span><h3>¿Cuántos días quieres entrenar?</h3><p>Con el formato elegido, ahora defines tu ritmo semanal. El plan y el precio se actualizan con esta selección.</p></div>
+            <div className="eight-week-selector format-frequency-selector" role="group" aria-label="Frecuencia de entrenamiento por semana">
+              {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={`${progressFrequency === frequency ? 'is-active' : ''} ${activeService === 'individual' && frequency === 2 ? 'is-recommended' : ''}`} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}>{activeService === 'individual' && frequency === 2 && <em className="eight-week-recommended">MÁS ELEGIDO</em>}<strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
+            </div>
+          </div>
+                {activeService === 'individual' && selectedMonthlyPlan && <div className="pricing-sticky-summary" aria-live="polite">
+          <div><span>Propuesta inicial · editable</span><strong>{progressFrequency} {progressFrequency === 1 ? 'día' : 'días'} · {money(selectedMonthlyPlan.precio)}/mes</strong><small>Tu cuota mensual según la frecuencia elegida.</small></div>
           <a href="#planes-mensuales">Ver plan <span aria-hidden="true">↓</span></a>
         </div>}
-<section className="eight-week-progress" aria-labelledby="eight-week-title">
+                  {activeService === 'individual' && <div className="eight-week-session-media"><img src={fotosSesion.individual[0].src} alt="Entrenamiento individual de Muay Thai con corrección técnica" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>}
+        <section className="eight-week-progress" aria-labelledby="eight-week-title">
           <div className="eight-week-heading">
             <p className="eyebrow">TU EVOLUCIÓN · 8 SEMANAS</p>
             <h2 id="eight-week-title">En 8 semanas puedes sentirte más fuerte, ágil y seguro. Y no aburrirte por el camino.</h2>
@@ -325,13 +332,7 @@ function App() {
             </ul>
             <p>El ritmo de tu progreso depende de tu punto de partida y de cuántas veces entrenes por semana.</p>
           </div>
-          <div className="format-frequency-choice">
-            <div className="format-frequency-heading"><span className="eyebrow">PASO 2 · FRECUENCIA</span><h3>¿Cuántos días quieres entrenar?</h3><p>Con el formato elegido, ahora defines tu ritmo semanal. El plan y el precio se actualizan con esta selección.</p></div>
-            <div className="eight-week-selector format-frequency-selector" role="group" aria-label="Frecuencia de entrenamiento por semana">
-              {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={`${progressFrequency === frequency ? 'is-active' : ''} ${activeService === 'individual' && frequency === 2 ? 'is-recommended' : ''}`} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}>{activeService === 'individual' && frequency === 2 && <em className="eight-week-recommended">MÁS ELEGIDO</em>}<strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
-            </div>
-          </div>
-          {activeService === 'individual' && <div className="eight-week-session-media"><img src={fotosSesion.individual[0].src} alt="Entrenamiento individual de Muay Thai con corrección técnica" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>}
+          
           {(() => {
             const progress = {
               1: { plan: 'FRECUENCIA · 1 SESIÓN POR SEMANA', sessions: '8 sesiones · 1 por semana' },
