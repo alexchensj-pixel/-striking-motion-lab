@@ -314,12 +314,12 @@ function App() {
           <div><span>Propuesta inicial · editable</span><strong>{progressFrequency} {progressFrequency === 1 ? 'día' : 'días'} · {money(selectedMonthlyPlan.precio)}/mes</strong><small>Tu cuota mensual según la frecuencia elegida.</small></div>
           <a href="#planes-mensuales">Ver plan <span aria-hidden="true">↓</span></a>
         </div>}
-                  {activeService === 'individual' && <div className="eight-week-session-media"><img src={fotosSesion.individual[0].src} alt="Entrenamiento individual de Muay Thai con corrección técnica" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>}
+                  
         <section className="eight-week-progress" aria-labelledby="eight-week-title">
           <div className="eight-week-heading">
-            <p className="eyebrow">TU EVOLUCIÓN · 8 SEMANAS</p>
-            <h2 id="eight-week-title">En 8 semanas puedes sentirte más fuerte, ágil y seguro. Y no aburrirte por el camino.</h2>
-            <p><strong>Si nunca has entrenado, estás en el sitio correcto.</strong> Empiezas desde cero, a tu ritmo y con correcciones en cada sesión.</p>
+            <p className="eyebrow">8 SEMANAS · MUAY THAI DESDE CERO</p>
+            <h2 id="eight-week-title">En 8 semanas, gana fuerza, coordinación y confianza aprendiendo Muay Thai.</h2>
+            <p><strong>Si nunca has entrenado, estás en el sitio correcto.</strong> Aprendes desde cero, a tu ritmo y con correcciones en cada sesión. Cada entrenamiento te plantea un reto nuevo.</p>
           </div>
           <div className="eight-week-benefits">
             <h3>En 8 semanas puedes llegar a…</h3>
@@ -333,6 +333,7 @@ function App() {
             <p>El ritmo de tu progreso depende de tu punto de partida y de cuántas veces entrenes por semana.</p>
           </div>
           
+          {activeService === 'individual' && <div className="eight-week-session-media"><img src={fotosSesion.individual[0].src} alt="Entrenamiento individual de Muay Thai con corrección técnica" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>}
           {(() => {
             const progress = {
               1: { plan: 'FRECUENCIA · 1 SESIÓN POR SEMANA', sessions: '8 sesiones · 1 por semana' },
@@ -347,7 +348,7 @@ function App() {
             ];
             return <div className="eight-week-detail" aria-live="polite">
               <div className="eight-week-planline"><span>{progress.plan}</span><strong>{progress.sessions}</strong></div>
-              <h3 className="eight-week-timeline-heading">Tu evolución, semana a semana</h3>
+              <h3 className="eight-week-timeline-heading">Así vas a progresar, semana a semana</h3>
               <ol className="eight-week-timeline">
                 {stages.map((stage, index) => <li className="eight-week-stage" key={stage.weeks}>
                   <details className="eight-week-stage-details">
