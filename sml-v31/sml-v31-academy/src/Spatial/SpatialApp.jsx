@@ -311,74 +311,58 @@ function App() {
 <section className="eight-week-progress" aria-labelledby="eight-week-title">
           <div className="eight-week-heading">
             <p className="eyebrow">TU EVOLUCIÓN · 8 SEMANAS</p>
-            <h2 id="eight-week-title">Qué puedes mejorar en tu cuerpo, tu confianza y tu concentración en 8 semanas.</h2>
-            <p>Entrenas técnica y condición física en cada sesión. Entre entrenamientos, revisas tus vídeos y correcciones en Academy para mantener la continuidad.</p>
+            <h2 id="eight-week-title">En 8 semanas puedes sentirte más fuerte, ágil y seguro. Y no aburrirte por el camino.</h2>
+            <p><strong>Si nunca has entrenado, estás en el sitio correcto.</strong> Empiezas desde cero, a tu ritmo y con correcciones en cada sesión.</p>
           </div>
-        <div className="format-frequency-choice">
-          <div className="format-frequency-heading"><span className="eyebrow">PASO 2 · FRECUENCIA</span><h3>¿Cuántos días quieres entrenar?</h3><p>Con el formato elegido, ahora defines tu ritmo semanal. El plan y el precio se actualizan con esta selección.</p></div>
-          <div className="eight-week-selector format-frequency-selector" role="group" aria-label="Frecuencia de entrenamiento por semana">
-            {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={`${progressFrequency === frequency ? 'is-active' : ''} ${activeService === 'individual' && frequency === 2 ? 'is-recommended' : ''}`} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}>{activeService === 'individual' && frequency === 2 && <em className="eight-week-recommended">MÁS ELEGIDO</em>}<strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
+          <div className="eight-week-benefits">
+            <h3>En 8 semanas puedes llegar a…</h3>
+            <ul>
+              <li>Sentirte más fuerte y mejorar tu condición física.</li>
+              <li>Tener más coordinación, equilibrio y control de tu cuerpo.</li>
+              <li>Aguantar mejor el esfuerzo y tener más energía en el día a día.</li>
+              <li>Aprender a golpear y a protegerte en ejercicios guiados.</li>
+              <li>Ganar confianza al comprobar todo lo que eres capaz de aprender.</li>
+            </ul>
+            <p>El ritmo de tu progreso depende de tu punto de partida y de cuántas veces entrenes por semana.</p>
           </div>
-        </div>
+          <div className="format-frequency-choice">
+            <div className="format-frequency-heading"><span className="eyebrow">PASO 2 · FRECUENCIA</span><h3>¿Cuántos días quieres entrenar?</h3><p>Con el formato elegido, ahora defines tu ritmo semanal. El plan y el precio se actualizan con esta selección.</p></div>
+            <div className="eight-week-selector format-frequency-selector" role="group" aria-label="Frecuencia de entrenamiento por semana">
+              {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={`${progressFrequency === frequency ? 'is-active' : ''} ${activeService === 'individual' && frequency === 2 ? 'is-recommended' : ''}`} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}>{activeService === 'individual' && frequency === 2 && <em className="eight-week-recommended">MÁS ELEGIDO</em>}<strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
+            </div>
+          </div>
           {activeService === 'individual' && <div className="eight-week-session-media"><img src={fotosSesion.individual[0].src} alt="Entrenamiento individual de Muay Thai con corrección técnica" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>}
           {(() => {
             const progress = {
-              1: {
-                plan: 'FRECUENCIA · 1 SESIÓN POR SEMANA',
-                sessions: '8 sesiones · 1 por semana',
-                stages: [
-                  { weeks: 'SEM. 1–2', title: 'Construir la base', learn: 'Aprendes a colocarte, protegerte, desplazarte y lanzar los primeros golpes con equilibrio y control.', feel: 'Empiezas a sentirte más cómodo moviéndote, mejoras la coordinación y descubres que puedes aprender algo nuevo sin necesidad de llegar en forma.' },
-                  { weeks: 'SEM. 3–4', title: 'Incorporar las piernas', learn: 'Incorporas patadas y aprendes a mantener el equilibrio, controlar la distancia y volver a una posición estable.', feel: 'Notas más coordinación y control corporal. Poco a poco te mueves con menos rigidez y recuperas mejor la posición.' },
-                  { weeks: 'SEM. 5–6', title: 'Conectar manos y piernas', learn: 'Combinas puños y patadas con objetivos claros, usando escudos de entrenamiento y manteniendo el equilibrio.', feel: 'Empiezas a sostener mejor los esfuerzos, recuperar el aliento entre ejercicios y coordinar movimientos de todo el cuerpo.' },
-                  { weeks: 'SEM. 7–8', title: 'Dar continuidad a lo aprendido', learn: 'Repasas combinaciones sencillas de puños y patadas, cómo defenderte y cómo mantener una buena distancia.', feel: 'Te notas más suelto, con más confianza al moverte y más capacidad para mantener el esfuerzo durante cada ronda.' }
-                ],
-                outcome: 'Puedes terminar moviéndote con más coordinación, mejor control corporal y mayor confianza en lo que eres capaz de hacer.',
-                next: 'Y DESPUÉS · Mantén la continuidad, revisa tus correcciones y adapta el entrenamiento a tu siguiente objetivo.',
-                note: 'Con una sesión semanal, cada entrenamiento permite retomar y consolidar lo trabajado. El ritmo se adapta a tu punto de partida.'
-              },
-              2: {
-                plan: 'FRECUENCIA · 2 SESIONES POR SEMANA',
-                sessions: '16 sesiones · 2 por semana',
-                stages: [
-                  { weeks: 'SEM. 1–2', title: 'Consolidar la base', learn: 'Construyes una base de movimiento, defensa y golpes básicos; repetimos cada gesto para que ganes coordinación y control.', feel: 'Empiezas a notar más seguridad al moverte y más capacidad para mantener la atención durante el entrenamiento. También identificas mejor qué necesitas corregir.' },
-                  { weeks: 'SEM. 3–4', title: 'Combinar puños y patadas', learn: 'Practicas combinaciones de puños y patadas, defensas básicas y cómo recuperar una posición segura.', feel: 'Te cuesta menos enlazar movimientos y empiezas a sentir que tu cuerpo responde con más fluidez y equilibrio.' },
-                  { weeks: 'SEM. 5–6', title: 'Defender y responder', learn: 'Aprendes a bloquear y defender golpes, y a responder con combinaciones sencillas en ejercicios controlados.', feel: 'Ganas recursos para protegerte y responder con calma. Los rounds mejoran tu tolerancia al esfuerzo y te enseñan a regular la respiración y las pausas.' },
-                  { weeks: 'SEM. 7–8', title: 'Unir ataque, defensa y distancia', learn: 'Unes ataque y defensa, controlas mejor la distancia y aplicas lo aprendido con ejercicios guiados y adaptados a tu nivel.', feel: 'Puedes mantener la concentración durante más tiempo, gestionar mejor el cansancio y actuar con más confianza en ejercicios guiados.' }
-                ],
-                outcome: 'Puedes ganar una condición física más completa, moverte con soltura y confianza, y mantener la atención incluso cuando aparece el cansancio.',
-                next: 'Y DESPUÉS · Sigue desarrollando resistencia, confianza y recursos técnicos. El seguimiento de tus vídeos y correcciones te ayuda a no perder continuidad entre sesiones.',
-                note: 'Dos sesiones semanales ofrecen más oportunidades para repetir, corregir y conectar las técnicas durante la semana.'
-              },
-              3: {
-                plan: 'FRECUENCIA · 3 SESIONES POR SEMANA',
-                sessions: '24 sesiones · 3 por semana',
-                stages: [
-                  { weeks: 'SEM. 1–2', title: 'Evaluar y construir la base', learn: 'Partimos de tu nivel y trabajamos movimiento, golpes básicos, equilibrio y coordinación, junto con ejercicios físicos adaptados.', feel: 'Desde el principio trabajas con continuidad: empiezas a notar más energía, coordinación y seguridad al enfrentarte a retos nuevos.' },
-                  { weeks: 'SEM. 3–4', title: 'Ampliar el repertorio', learn: 'Amplías las combinaciones de puños y patadas, practicas defensas y añades trabajo físico para desarrollar resistencia y movilidad.', feel: 'Notas cómo mejora tu capacidad para sostener el ritmo, recuperarte y coordinarte. Empiezas a confiar más en tus decisiones.' },
-                  { weeks: 'SEM. 5–6', title: 'Defender, responder y conectar', learn: 'Practicas defensas, respuestas y trabajo a corta distancia de forma progresiva, siempre ajustado a tu experiencia.', feel: 'Aprendes a mantener la calma y la concentración cuando sube el esfuerzo, sin precipitarte al decidir cómo responder.' },
-                  { weeks: 'SEM. 7–8', title: 'Aplicar con criterio', learn: 'Integras ataque y defensa en ejercicios guiados. El sparring solo se plantea si tu nivel y preparación lo permiten.', feel: 'Puedes notar más resistencia, mejor gestión del estrés del esfuerzo y más confianza para tomar decisiones bajo presión controlada.' }
-                ],
-                outcome: 'Puedes desarrollar una condición física más sólida, mayor resistencia y concentración, y confianza para moverte y decidir con autonomía.',
-                next: 'Y DESPUÉS · Continúa progresando con nuevos objetivos físicos y técnicos. Academy mantiene el seguimiento de tus vídeos y correcciones entre entrenamientos.',
-                note: 'Tres sesiones semanales permiten volver sobre las correcciones con mayor continuidad. El clinch y cualquier ejercicio de combate se adaptan a tu nivel; el sparring no es una meta automática de la semana ocho.'
-              }
+              1: { plan: 'FRECUENCIA · 1 SESIÓN POR SEMANA', sessions: '8 sesiones · 1 por semana' },
+              2: { plan: 'FRECUENCIA · 2 SESIONES POR SEMANA', sessions: '16 sesiones · 2 por semana' },
+              3: { plan: 'FRECUENCIA · 3 SESIONES POR SEMANA', sessions: '24 sesiones · 3 por semana' }
             }[progressFrequency];
+            const stages = [
+              { weeks: 'SEM. 1–2', title: 'Empiezas desde cero', learn: 'Aprendes a colocarte, protegerte y lanzar tus primeros golpes. Al principio cuesta coordinarlo todo, pero empiezas a notar cómo responde tu cuerpo.', why: 'Aprendes movimientos nuevos y corriges los errores antes de convertirlos en costumbre.' },
+              { weeks: 'SEM. 3–4', title: 'Tu cuerpo empieza a responder', learn: 'Unes puños y patadas, giras la cadera y coordinas cada movimiento. Sudas, te esfuerzas y empiezas a disfrutar de los retos.', why: 'Al repetir cada movimiento con correcciones, tu cuerpo empieza a hacerlo cada vez con más naturalidad.' },
+              { weeks: 'SEM. 5–6', title: 'Aprendes a reaccionar', learn: 'Bloqueas, esquivas y respondes en ejercicios guiados. Ya no solo recuerdas movimientos: empiezas a reaccionar a lo que sucede.', why: 'Observar, decidir y responder exige atención y coordinación.' },
+              { weeks: 'SEM. 7–8', title: 'Lo juntas todo', learn: 'Combinas golpes, defensas y movimientos, y empiezas a hacerlo con más control y calma. Puedes terminar pensando: «Esto no lo habría hecho antes».', why: 'La práctica constante y el descanso entre sesiones ayudan a consolidar lo aprendido.' }
+            ];
             return <div className="eight-week-detail" aria-live="polite">
               <div className="eight-week-planline"><span>{progress.plan}</span><strong>{progress.sessions}</strong></div>
-              <div className="eight-week-outcome"><span>AL TERMINAR LAS 8 SEMANAS</span><p>{progress.outcome}</p><a className="eight-week-outcome-cta" href="#planes-mensuales">Elegir mi plan y empezar <span aria-hidden="true">↗</span></a></div>
+              <h3 className="eight-week-timeline-heading">Tu evolución, semana a semana</h3>
               <ol className="eight-week-timeline">
-                {progress.stages.map((stage, index) => <li className="eight-week-stage" key={stage.weeks}>
-                  <details className="eight-week-stage-details" >
+                {stages.map((stage, index) => <li className="eight-week-stage" key={stage.weeks}>
+                  <details className="eight-week-stage-details">
                     <summary className="eight-week-stage-summary"><span className="eight-week-stage-marker"><span>0{index + 1}</span></span><span className="eight-week-stage-copy"><span className="eight-week-stage-weeks">{stage.weeks}</span><strong>{stage.title}</strong></span><span className="eight-week-stage-toggle" aria-hidden="true">+</span></summary>
-                    <div className="eight-week-stage-content"><p className="eight-week-layer"><strong>Aprendes</strong>{stage.learn}</p><p className="eight-week-layer"><strong>Qué sentirás</strong>{stage.feel}</p></div>
+                    <div className="eight-week-stage-content"><p className="eight-week-layer">{stage.learn}</p><p className="eight-week-layer"><strong>Por qué funciona</strong>{stage.why}</p></div>
                   </details>
                 </li>)}
               </ol>
-
-              <div className="eight-week-next"><span>{progress.next.split(' · ')[0]}</span><p>{progress.next.split(' · ').slice(1).join(' · ')}</p></div>
             </div>;
           })()}
-          
+          <section className="eight-week-academy" aria-labelledby="eight-week-academy-title">
+            <div><p className="eyebrow">CONTINUIDAD ENTRE SESIONES</p><h3 id="eight-week-academy-title">Tu progreso continúa con MI SML Academy</h3><p>No tienes que esperar a la siguiente clase para seguir mejorando.</p></div>
+            <ol><li><strong>OBSERVA</strong><span>Revisa los vídeos de tus entrenamientos.</span></li><li><strong>ESTUDIA</strong><span>Entiende las explicaciones y correcciones.</span></li><li><strong>PRACTICA</strong><span>Repasa con ejercicios sencillos.</span></li><li><strong>COMPRUEBA</strong><span>Vuelve a entrenar y nota qué ha mejorado.</span></li></ol>
+          </section>
+          <details className="eight-week-science"><summary>¿Por qué entrenas todo el cuerpo? · Ver la ciencia detrás</summary><div><p>En un golpe, la fuerza comienza en el suelo y se transmite por las piernas, la cadera y el tronco hasta llegar al puño. Aprender a coordinar esa cadena requiere atención y práctica.</p><p>La repetición con correcciones y el descanso entre sesiones ayudan a consolidar los movimientos. Además, el ejercicio regular se asocia con mejoras en el estado de ánimo, la energía y la gestión del estrés.</p></div></details>
+          <div className="eight-week-first-session"><h3>Tu primera vez, sin compromiso</h3><p>Sin experiencia previa y a tu ritmo.</p><p>Descubre cómo entrenamos, conoce tu punto de partida y prueba una sesión individual.</p><strong>35 € · Descontables del primer mes si continúas con un plan.</strong><a href="#reserva">Reservar mi primera vez · 35 € <span aria-hidden="true">↗</span></a></div>
         </section>
         <div id="service-pricing-panel" className="pricing-tab-panel" role="tabpanel" aria-labelledby={`tab-${activeService}`}>
           {activeService === 'individual' && <>
