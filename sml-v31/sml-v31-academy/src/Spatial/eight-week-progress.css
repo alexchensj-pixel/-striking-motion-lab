@@ -235,3 +235,27 @@
  .eight-week-stage-details>.eight-week-layer{grid-template-columns:68px minmax(0,1fr);gap:8px;font-size:12px;line-height:1.58;margin-bottom:8px}
  .eight-week-stage-why{padding-left:76px}
 }
+
+
+/* Refinement pass: legibility, touch targets, and consistent editorial finish */
+.eight-week-stage-details>.eight-week-layer{font-size:14px;line-height:1.62}
+.eight-week-why-toggle{min-height:44px;padding:8px 0;font-size:13px;color:rgba(233,229,220,.82);gap:14px}
+.eight-week-why-toggle span:last-child{font-size:20px;color:#b96b4e}
+.eight-week-stage-hook{border:0!important;padding-left:0!important;margin-left:0!important}
+.eight-week-stage{padding:31px 0 32px}
+.eight-week-stage-details>.eight-week-layer{grid-template-columns:78px minmax(0,1fr);gap:12px}
+.eight-week-stage-why{font-size:13px!important}
+/* Academy and final CTA inherit the same restrained one-pixel language. */
+.eight-week-academy{border:0!important;border-top:1px solid rgba(233,229,220,.2)!important;border-bottom:1px solid rgba(233,229,220,.2)!important;border-left:0!important;background:transparent!important;box-shadow:none!important;padding:30px 0!important;margin-top:30px!important}
+.eight-week-academy ol li{border-left:0!important;padding:0!important;background:transparent!important}
+.eight-week-academy ol li strong{color:#b96b4e}
+.eight-week-first-session{border:0!important;border-top:1px solid rgba(233,229,220,.22)!important;border-bottom:1px solid rgba(233,229,220,.22)!important;border-left:0!important;background:transparent!important;box-shadow:none!important;padding:30px 0!important;margin-top:30px!important}
+.eight-week-first-session a{border:0!important;box-shadow:none!important}
+@media(max-width:680px){
+ .eight-week-stage-details>.eight-week-layer{grid-template-columns:68px minmax(0,1fr);gap:10px;font-size:14px;line-height:1.58}
+ .eight-week-why-toggle{min-height:44px;font-size:13px;padding:8px 0}
+ .eight-week-stage{padding:30px 0 31px}
+ .eight-week-stage-why{padding-left:78px;font-size:13px!important}
+ .eight-week-academy{padding:24px 0!important;margin-top:24px!important}
+ .eight-week-first-session{padding:24px 0!important;margin-top:24px!important}
+}
