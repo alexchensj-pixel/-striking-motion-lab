@@ -356,15 +356,15 @@ function App() {
               <div className="eight-week-phase-progress" aria-hidden="true">{stages.map((stage, index) => <span key={stage.weeks} />)}</div>
               <ol className="eight-week-timeline">
                 {stages.map((stage, index) => <li className="eight-week-stage" key={stage.weeks}>
-                  <article className="eight-week-stage-details">
-                    <span className="eight-week-stage-marker">0{index + 1}</span>
-                    <span className="eight-week-stage-weeks">{stage.weeks}</span>
-                    <h4 className="eight-week-stage-title">{stage.title}</h4>
-                    <p className="eight-week-stage-hook">{stage.hook}</p>
-                    <p className="eight-week-layer"><strong>HACES</strong><span>{stage.learn}</span></p>
-                    <p className="eight-week-layer eight-week-stage-feel"><strong>NOTARÁS</strong><span>{stage.feel}</span></p>
-                    <button type="button" className="eight-week-why-toggle" aria-expanded={openStageWhy === index} aria-controls={`eight-week-why-${index}`} onClick={() => setOpenStageWhy(openStageWhy === index ? -1 : index)}><span>Por qué funciona</span><span aria-hidden="true">{openStageWhy === index ? '−' : '+'}</span></button>
-                    {openStageWhy === index && <p className="eight-week-layer eight-week-stage-why" id={`eight-week-why-${index}`}>{stage.why}</p>}
+                  <article className={`eight-week-stage-details eight-week-stage-details--${index + 1}`}>
+                    <div className="eight-week-stage-visual"><span className="eight-week-stage-marker">0{index + 1}</span><svg className="eight-week-stage-art" viewBox="0 0 180 150" role="img" aria-label={['Posición de guardia','Patada y coordinación','Esquiva y respuesta','Postura final de confianza'][index]} fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                      {index === 0 && <><path d="M65 132c3-22 8-38 20-48l13-10 4-20c2-9 10-16 19-16 7 0 12 5 12 12l-3 15 13 8c8 5 12 14 12 24v35"/><path d="M87 85l-8 20 7 27m23-58-9 14 13 12 13-13 9 8m-21-26 8-8 13 6 8 13-9 8-12-8m-16-21 7-14m-7 14-13 6-7 14 11 8 12-10"/><path d="M42 139h112" opacity=".35"/></>}
+                      {index === 1 && <><circle cx="70" cy="35" r="11"/><path d="M66 47l-13 24 11 17-9 34m11-51 23 10 20-5 25-18 17 4-3 10-29 22-29 3-18-12m-27-1-18 19-5 24m29-7 14 12 13-1"/><path d="M91 80c24-35 53-41 76-29" opacity=".75"/><path d="M158 43l10 8-12 5"/><path d="M32 139h122" opacity=".35"/></>}
+                      {index === 2 && <><circle cx="83" cy="34" r="11"/><path d="M78 46 62 70l12 18-8 43m8-43 25 6 14 22m-38-46-19-3-13 12 8 10 19-4m21-30 17 3 12 13-8 9-17-7"/><path d="M106 22c23 4 41 16 53 34m-3-15 4 15-15-2"/><path d="M33 139h120" opacity=".35"/></>}
+                      {index === 3 && <><circle cx="90" cy="36" r="12"/><path d="M82 49 67 72l-4 38m35-61 16 23 5 38M67 72 43 58l-9-21 8-7 17 17m60 25 23-26 8-20 9 4-4 30-28 29m-65 1 27 16 22-16m-58 43h75"/><path d="M52 22 42 10m86 12 10-12" opacity=".7"/></>}
+                    </svg></div>
+                    <div className="eight-week-stage-story"><span className="eight-week-stage-weeks">{stage.weeks}</span><h4 className="eight-week-stage-title">{stage.title}</h4><p className="eight-week-stage-hook">{stage.hook}</p></div>
+                    <div className="eight-week-stage-copy"><p className="eight-week-layer"><strong>HACES</strong><span>{stage.learn}</span></p><p className="eight-week-layer eight-week-stage-feel"><strong>NOTARÁS</strong><span>{stage.feel}</span></p><button type="button" className="eight-week-why-toggle" aria-expanded={openStageWhy === index} aria-controls={`eight-week-why-${index}`} onClick={() => setOpenStageWhy(openStageWhy === index ? -1 : index)}><span>Por qué funciona</span><span aria-hidden="true">{openStageWhy === index ? '−' : '+'}</span></button>{openStageWhy === index && <p className="eight-week-layer eight-week-stage-why" id={`eight-week-why-${index}`}>{stage.why}</p>}</div>
                   </article>
                 </li>)}
               </ol>
