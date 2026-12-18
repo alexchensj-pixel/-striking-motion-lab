@@ -197,3 +197,41 @@
 .eight-week-stage-why{padding:0 0 8px;color:rgba(242,239,232,.72)!important;font-size:12px!important}
 .eight-week-stage-summary{cursor:default}
 @media(max-width:680px){.eight-week-stage-content{margin:10px 0 0 36px}.eight-week-stage-content .eight-week-layer{font-size:13px;line-height:1.58;margin-bottom:10px}.eight-week-why-toggle{min-height:44px;font-size:12px}.eight-week-stage-why{font-size:12px!important}}
+
+
+/* Minimal premium eight-week editorial timeline */
+.eight-week-outcomes-timeline{max-width:900px;margin:0 auto;padding:0;border:0;background:transparent;color:#e9e5dc}
+.eight-week-outcomes-timeline .eight-week-benefits{background:transparent;border:0;border-bottom:1px solid rgba(233,229,220,.16);padding:0 0 24px}
+.eight-week-outcomes-timeline .eight-week-detail{padding:24px 0 0;background:transparent;border:0}
+.eight-week-timeline-heading{margin:0;color:#e9e5dc;font-size:clamp(20px,2.6vw,25px);font-weight:550;letter-spacing:-.02em}
+.eight-week-session-count{margin:6px 0 0;color:rgba(233,229,220,.58);font-size:13px}
+.eight-week-phase-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:22px 0 0}
+.eight-week-phase-progress span{height:1px;background:rgba(233,229,220,.3)}
+.eight-week-timeline{display:block;list-style:none;padding:0;margin:0}
+.eight-week-stage{display:block;min-width:0;padding:40px 0 42px;border-bottom:1px solid rgba(233,229,220,.16)}
+.eight-week-stage:last-child{border-bottom:0}
+.eight-week-stage-details{display:grid;grid-template-columns:1fr;gap:0;min-width:0}
+.eight-week-stage-marker{display:block;width:auto;height:auto;margin:0 0 9px;border:0;background:transparent;color:#b96b4e;box-shadow:none;font-size:64px;font-weight:300;line-height:.95;letter-spacing:-.065em}
+.eight-week-stage-weeks{display:block;margin:0 0 9px;color:#b96b4e;font-size:10px;font-weight:750;letter-spacing:.2em}
+.eight-week-stage-title{margin:0;color:#e9e5dc;font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,4vw,32px);font-weight:400;line-height:1.16;letter-spacing:-.025em}
+.eight-week-stage-hook{margin:9px 0 22px;color:rgba(233,229,220,.78);font-family:Georgia,'Times New Roman',serif;font-size:16px;font-style:italic;line-height:1.5}
+.eight-week-stage-content,.eight-week-stage-summary{display:block}
+.eight-week-stage-details>.eight-week-layer{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;margin:0 0 10px;color:rgba(233,229,220,.82);font-size:13px;line-height:1.6}
+.eight-week-stage-details>.eight-week-layer strong{display:block;margin:0;color:#b96b4e;font-size:10px;font-weight:750;letter-spacing:.19em}
+.eight-week-stage-details>.eight-week-stage-feel{padding:0;border:0}
+.eight-week-why-toggle{display:inline-flex;align-items:center;justify-content:flex-start;gap:12px;width:auto;min-height:34px;margin:8px 0 0;padding:4px 0;border:0;background:transparent;color:rgba(233,229,220,.56);font-size:11px;font-weight:550;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(185,107,78,.15)}
+.eight-week-why-toggle span:last-child{color:#b96b4e;font-size:17px;font-weight:300}
+.eight-week-why-toggle:focus-visible{outline:1px solid #b96b4e;outline-offset:4px}
+.eight-week-stage-why{display:block!important;max-width:620px;margin:6px 0 0!important;padding:0 0 0 88px;color:rgba(233,229,220,.62)!important;font-size:12px!important;line-height:1.65}
+@media(max-width:680px){
+ .eight-week-outcomes-timeline{padding:0;border:0;background:transparent}
+ .eight-week-outcomes-timeline .eight-week-benefits{padding-bottom:18px}
+ .eight-week-outcomes-timeline .eight-week-detail{padding:18px 0 0}
+ .eight-week-phase-progress{gap:5px;margin-top:18px}
+ .eight-week-stage{padding:40px 0 42px}
+ .eight-week-stage-marker{font-size:64px}
+ .eight-week-stage-title{font-size:30px}
+ .eight-week-stage-hook{margin:8px 0 18px;font-size:15px}
+ .eight-week-stage-details>.eight-week-layer{grid-template-columns:68px minmax(0,1fr);gap:8px;font-size:12px;line-height:1.58;margin-bottom:8px}
+ .eight-week-stage-why{padding-left:76px}
+}

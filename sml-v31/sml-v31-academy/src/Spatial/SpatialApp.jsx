@@ -345,20 +345,27 @@ function App() {
               3: { sessions: '24 sesiones · 3 por semana' }
             }[progressFrequency];
             const stages = [
-              { weeks: 'SEM. 1–2', title: 'Tus primeros golpes', learn: 'Aprendes a colocarte, a proteger la cara con las manos y a dar tus primeros golpes. Al principio cuesta coordinarlo todo, y es normal.', feel: 'Puedes notar más equilibrio y salir con la cabeza desconectada del día.', why: 'Tu cerebro aprende un movimiento nuevo. Al corregirlo en el momento, evitas fijar errores desde el principio.' },
-              { weeks: 'SEM. 3–4', title: 'Empiezas a fluir', learn: 'Unes puños y patadas: giras la cadera, apoyas el pie y golpeas. Parece fácil hasta que lo pruebas, y cuando sale, engancha.', feel: 'Puedes notar que sudas, que trabajas tu resistencia y que la sesión se pasa rápido.', why: 'Al repetir el movimiento con correcciones, tu cuerpo va encontrando una forma cada vez más natural de hacerlo.' },
-              { weeks: 'SEM. 5–6', title: 'Reaccionas', learn: 'Bloqueas, esquivas y contraatacas con tu entrenador. Ya no solo recuerdas movimientos: decides sobre la marcha.', feel: 'Puedes notar más reflejos y más seguridad al saber cómo responder en cada ejercicio.', why: 'Tienes que reconocer una señal, elegir una respuesta y ejecutarla. Practicar esa secuencia mejora tu capacidad de decidir bajo presión.' },
-              { weeks: 'SEM. 7–8', title: 'Lo haces tú', learn: 'Combinas golpes, defensas y movimientos con más control y calma. Puedes terminar pensando: «Esto no lo habría hecho antes».', feel: 'Puedes notar más fuerza, más resistencia y más confianza en lo que tu cuerpo puede hacer.', why: 'Practicar con regularidad y descansar entre sesiones ayuda a consolidar lo aprendido.' }
+              { weeks: 'SEM. 1–2', title: 'Tus primeros golpes', hook: 'Al principio cuesta coordinarlo todo, y es normal.', learn: 'Aprendes a colocarte, a proteger la cara con las manos y a dar tus primeros golpes.', feel: 'Más equilibrio y salir con la cabeza desconectada del día.', why: 'Tu cerebro aprende un movimiento nuevo. Al corregirlo en el momento, evitas fijar errores desde el principio.' },
+              { weeks: 'SEM. 3–4', title: 'Empiezas a fluir', hook: 'Parece fácil hasta que lo pruebas, y cuando sale, engancha.', learn: 'Unes puños y patadas, giras la cadera y coordinas cada movimiento.', feel: 'Sudas, trabajas tu resistencia y la sesión se pasa rápido.', why: 'Al repetir el movimiento con correcciones, tu cuerpo va encontrando una forma cada vez más natural de hacerlo.' },
+              { weeks: 'SEM. 5–6', title: 'Reaccionas', hook: 'Ya no solo recuerdas movimientos: empiezas a reaccionar a lo que sucede.', learn: 'Bloqueas, esquivas y respondes en ejercicios guiados.', feel: 'Más reflejos y más seguridad al saber cómo responder en cada ejercicio.', why: 'Tienes que reconocer una señal, elegir una respuesta y ejecutarla. Practicar esa secuencia mejora tu capacidad de decidir bajo presión.' },
+              { weeks: 'SEM. 7–8', title: 'Lo haces tú', hook: 'Con más control y calma.', learn: 'Combinas golpes, defensas y movimientos.', feel: 'Más fuerza, más energía y más confianza en lo que tu cuerpo puede hacer. «Esto no lo habría hecho antes».', why: 'La práctica constante y el descanso entre sesiones ayudan a consolidar lo aprendido.' }
             ];
             return <div className="eight-week-detail" aria-live="polite">
               
               <h3 className="eight-week-timeline-heading">Así vas a progresar, semana a semana</h3><p className="eight-week-session-count">{progress.sessions}</p>
+              <div className="eight-week-phase-progress" aria-hidden="true">{stages.map((stage, index) => <span key={stage.weeks} />)}</div>
               <ol className="eight-week-timeline">
                 {stages.map((stage, index) => <li className="eight-week-stage" key={stage.weeks}>
-                  <div className="eight-week-stage-details">
-                    <div className="eight-week-stage-summary"><span className="eight-week-stage-marker"><span>0{index + 1}</span></span><span className="eight-week-stage-copy"><span className="eight-week-stage-weeks">{stage.weeks}</span><strong>{stage.title}</strong></span></div>
-                    <div className="eight-week-stage-content"><p className="eight-week-layer"><strong>QUÉ HACES</strong>{stage.learn}</p><p className="eight-week-layer eight-week-stage-feel"><strong>QUÉ PUEDES NOTAR</strong>{stage.feel}</p><button type="button" className="eight-week-why-toggle" aria-expanded={openStageWhy === index} aria-controls={`eight-week-why-${index}`} onClick={() => setOpenStageWhy(openStageWhy === index ? -1 : index)}><span>Por qué funciona</span><span aria-hidden="true">{openStageWhy === index ? '−' : '+'}</span></button>{openStageWhy === index && <p className="eight-week-layer eight-week-stage-why" id={`eight-week-why-${index}`}>{stage.why}</p>}</div>
-                  </div>
+                  <article className="eight-week-stage-details">
+                    <span className="eight-week-stage-marker">0{index + 1}</span>
+                    <span className="eight-week-stage-weeks">{stage.weeks}</span>
+                    <h4 className="eight-week-stage-title">{stage.title}</h4>
+                    <p className="eight-week-stage-hook">{stage.hook}</p>
+                    <p className="eight-week-layer"><strong>HACES</strong><span>{stage.learn}</span></p>
+                    <p className="eight-week-layer eight-week-stage-feel"><strong>NOTARÁS</strong><span>{stage.feel}</span></p>
+                    <button type="button" className="eight-week-why-toggle" aria-expanded={openStageWhy === index} aria-controls={`eight-week-why-${index}`} onClick={() => setOpenStageWhy(openStageWhy === index ? -1 : index)}><span>Por qué funciona</span><span aria-hidden="true">{openStageWhy === index ? '−' : '+'}</span></button>
+                    {openStageWhy === index && <p className="eight-week-layer eight-week-stage-why" id={`eight-week-why-${index}`}>{stage.why}</p>}
+                  </article>
                 </li>)}
               </ol>
             </div>;
