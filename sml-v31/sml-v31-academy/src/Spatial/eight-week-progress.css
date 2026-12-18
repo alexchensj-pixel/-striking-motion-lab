@@ -184,3 +184,16 @@
 .eight-week-outcomes-timeline .eight-week-session-count{margin:5px 0 0;color:rgba(242,239,232,.72);font-size:14px}
 .eight-week-outcomes-timeline .eight-week-timeline{margin-top:20px}
 @media(max-width:680px){.eight-week-outcomes-timeline{padding:18px 14px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.22)}.eight-week-outcomes-timeline .eight-week-benefits{padding-bottom:18px;margin:0}.eight-week-outcomes-timeline .eight-week-benefits ul{grid-template-columns:1fr}.eight-week-outcomes-timeline .eight-week-detail{padding:18px 0 0;margin:0;border:0}.eight-week-outcomes-timeline .eight-week-timeline{margin-top:18px}.eight-week-outcomes-timeline .eight-week-timeline-heading{margin:0;font-size:21px}}
+
+
+/* Phase copy: visible actions and felt benefits; only the explanation is optional. */
+.eight-week-stage-content{display:block!important;margin:12px 0 0 48px}
+.eight-week-stage-content .eight-week-layer{display:block;margin:0 0 12px;color:rgba(242,239,232,.9);font-size:13px;line-height:1.6}
+.eight-week-stage-content .eight-week-layer strong{display:block;margin:0 0 4px;color:#e05a2b;font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.eight-week-stage-feel{padding-left:12px;border-left:2px solid rgba(224,90,43,.62)}
+.eight-week-why-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:42px;margin-top:3px;padding:8px 0;border:0;border-top:1px solid rgba(255,255,255,.14);background:transparent;color:#e05a2b;font:inherit;font-size:12px;font-weight:800;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(224,90,43,.18)}
+.eight-week-why-toggle:focus-visible{outline:2px solid #e05a2b;outline-offset:3px}
+.eight-week-why-toggle span:last-child{font-size:20px;line-height:1}
+.eight-week-stage-why{padding:0 0 8px;color:rgba(242,239,232,.72)!important;font-size:12px!important}
+.eight-week-stage-summary{cursor:default}
+@media(max-width:680px){.eight-week-stage-content{margin:10px 0 0 36px}.eight-week-stage-content .eight-week-layer{font-size:13px;line-height:1.58;margin-bottom:10px}.eight-week-why-toggle{min-height:44px;font-size:12px}.eight-week-stage-why{font-size:12px!important}}
