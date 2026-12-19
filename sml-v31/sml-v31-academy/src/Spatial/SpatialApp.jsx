@@ -313,11 +313,6 @@ function App() {
               {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={`${progressFrequency === frequency ? 'is-active' : ''} ${activeService === 'individual' && frequency === 2 ? 'is-recommended' : ''}`} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}>{activeService === 'individual' && frequency === 2 && <em className="eight-week-recommended">MÁS ELEGIDO</em>}<strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
             </div>
           </div>
-                {activeService === 'individual' && selectedMonthlyPlan && <div className="pricing-sticky-summary" aria-live="polite">
-          <div><span>Propuesta inicial · editable</span><strong>{progressFrequency} {progressFrequency === 1 ? 'día' : 'días'} · {money(selectedMonthlyPlan.precio)}/mes</strong><small>Tu cuota mensual según la frecuencia elegida.</small></div>
-          <a href="#planes-mensuales">Ver plan <span aria-hidden="true">↓</span></a>
-        </div>}
-                  
         <section className="eight-week-progress" aria-labelledby="eight-week-title">
           {activeService === 'individual' && <div className="eight-week-session-media"><img src={fotosSesion.individual[0].src} alt="Entrenamiento individual de Muay Thai con corrección técnica" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>}
 
@@ -407,6 +402,12 @@ function App() {
           </section>
           <div className="eight-week-first-session"><h3>Tu primera vez, sin compromiso</h3><p>Sin experiencia previa y a tu ritmo.</p><p>Descubre cómo entrenamos, conoce tu punto de partida y prueba una sesión individual.</p><strong>35 € · Descontables del primer mes si continúas con un plan.</strong><a href="#reserva">Reservar mi primera vez · 35 € <span aria-hidden="true">↗</span></a></div>
         </section>
+
+                {activeService === 'individual' && selectedMonthlyPlan && <div className="pricing-sticky-summary" aria-live="polite">
+          <div><span>Propuesta inicial · editable</span><strong>{progressFrequency} {progressFrequency === 1 ? 'día' : 'días'} · {money(selectedMonthlyPlan.precio)}/mes</strong><small>Tu cuota mensual según la frecuencia elegida.</small></div>
+          <a href="#planes-mensuales">Ver plan <span aria-hidden="true">↓</span></a>
+        </div>}
+
         <div id="service-pricing-panel" className="pricing-tab-panel" role="tabpanel" aria-labelledby={`tab-${activeService}`}>
           {activeService === 'individual' && <>
             
