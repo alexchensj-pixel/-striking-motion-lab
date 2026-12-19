@@ -367,3 +367,13 @@
  .eight-week-benefits--active ul{grid-template-columns:1fr;gap:4px;font-size:11px;line-height:1.35}
  .eight-week-benefits--active>p{font-size:10px}
 }
+
+/* Keep the phase tab identity on one compact line. */
+.eight-week-stage-tabs button{align-items:center;justify-content:center;text-align:center;white-space:nowrap}
+.eight-week-stage-tabs button span{font-size:clamp(7px,.82vw,10px);letter-spacing:0;line-height:1.2}
+.eight-week-compact-intro .eight-week-method-intro{margin:0;font-size:12px;line-height:1.4}
+@media(max-width:680px){
+ .eight-week-stage-tabs button{padding:5px 2px}
+ .eight-week-stage-tabs button span{font-size:7px;letter-spacing:-.025em}
+ .eight-week-compact-intro .eight-week-method-intro{font-size:11px;line-height:1.35}
+}

@@ -361,12 +361,13 @@ function App() {
               
               <div className="eight-week-compact-intro">
                 <h3 className="eight-week-timeline-heading">De aprender a ejecutar a aplicar lo aprendido</h3>
+                <p className="eight-week-method-intro">La progresión combina tres niveles: control motor, biomecánica y aprendizaje táctico. Las cuatro fases orientan el trabajo; el contenido y el ritmo se adaptan a tu punto de partida y a la frecuencia que elijas.</p>
                 <div className="eight-week-coach-cycle" aria-label="Cómo interviene el entrenador"><span>OBSERVAR</span><i>→</i><span>IDENTIFICAR</span><i>→</i><span>INTERVENIR</span><i>→</i><span>PRACTICAR</span><i>→</i><span>COMPROBAR</span><i>→</i><span>TRANSFERIR</span></div>
                 <p className="eight-week-session-count">{progress.sessions}</p>
               </div>
               <div className="eight-week-stage-tabs" role="tablist" aria-label="Fases de aprendizaje">
                 {stages.map((stage, index) => <button key={stage.weeks} id={`eight-week-tab-${index}`} type="button" role="tab" aria-selected={activeProgressStage === index} aria-controls="eight-week-active-panel" tabIndex={activeProgressStage === index ? 0 : -1} className={activeProgressStage === index ? 'is-active' : ''} onClick={() => { setActiveProgressStage(index); setOpenStageWhy(-1); }}>
-                  <span>0{index + 1}</span><small>{['Sem 1–2','Sem 3–4','Sem 5–6','Sem 7–8'][index]}</small>
+                  <span>0{index + 1} · {['Sem 1–2 · Control motor','Sem 3–4 · Biomecánica','Sem 5–6 · Aprendizaje táctico','Sem 7–8 · Integración'][index]}</span>
                 </button>)}
               </div>
               {(() => {
