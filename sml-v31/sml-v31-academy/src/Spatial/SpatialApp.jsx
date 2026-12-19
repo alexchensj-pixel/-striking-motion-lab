@@ -123,6 +123,7 @@ function App() {
   const [activeService, setActiveService] = useState('individual');
   const [progressFrequency, setProgressFrequency] = useState(2);
   const [openStageWhy, setOpenStageWhy] = useState(-1);
+  const phaseTouchStartRef = useRef(null);
   const [kitGloveColor, setKitGloveColor] = useState('black');
   const [kitAdded, setKitAdded] = useState(false);
   const [reviewIndex, setReviewIndex] = useState(0);
@@ -357,7 +358,34 @@ function App() {
                 <p className="eight-week-session-count">{progress.sessions}</p>
               </div>
               <div className="eight-week-carousel-hint">DESLIZA PARA VER LAS 4 FASES <span aria-hidden="true">→</span></div>
-              <div className="eight-week-stage-carousel" aria-label="Progresión de aprendizaje. Desliza horizontalmente para ver cada fase.">
+              <div
+                className="eight-week-stage-carousel"
+                aria-label="Progresión de aprendizaje. Desliza horizontalmente para ver cada fase."
+                onTouchStart={(event) => {
+                  if (event.touches.length !== 1) return;
+                  const touch = event.touches[0];
+                  phaseTouchStartRef.current = {
+                    x: touch.clientX,
+                    y: touch.clientY,
+                    scrollLeft: event.currentTarget.scrollLeft,
+                    horizontal: false,
+                  };
+                }}
+                onTouchMove={(event) => {
+                  const start = phaseTouchStartRef.current;
+                  if (!start || event.touches.length !== 1) return;
+                  const touch = event.touches[0];
+                  const dx = touch.clientX - start.x;
+                  const dy = touch.clientY - start.y;
+                  if (!start.horizontal && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.15) start.horizontal = true;
+                  if (start.horizontal) {
+                    event.preventDefault();
+                    event.currentTarget.scrollLeft = start.scrollLeft - dx;
+                  }
+                }}
+                onTouchEnd={() => { phaseTouchStartRef.current = null; }}
+                onTouchCancel={() => { phaseTouchStartRef.current = null; }}
+              >
                 {stages.map((stage, index) => <article key={stage.weeks} className="eight-week-active-stage eight-week-stage-card">
                   <div className="eight-week-active-heading">
                     <span className="eight-week-active-number">0{index + 1}</span>
