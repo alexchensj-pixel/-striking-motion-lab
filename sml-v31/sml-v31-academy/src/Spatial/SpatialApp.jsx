@@ -123,6 +123,8 @@ function App() {
   const [activeService, setActiveService] = useState('individual');
   const [progressFrequency, setProgressFrequency] = useState(2);
   const [openStageWhy, setOpenStageWhy] = useState(-1);
+  const [activeProgressStage, setActiveProgressStage] = useState(0);
+  const progressTouchStart = useRef(null);
   const [kitGloveColor, setKitGloveColor] = useState('black');
   const [kitAdded, setKitAdded] = useState(false);
   const [reviewIndex, setReviewIndex] = useState(0);
@@ -325,15 +327,7 @@ function App() {
             <p><strong>Si nunca has entrenado, estás en el sitio correcto.</strong> Partimos de una evaluación inicial para conocer cómo te mueves, qué sabes hacer y qué necesitas trabajar. A partir de ahí, observamos, identificamos prioridades, intervenimos, practicamos y comprobamos tu evolución en cada sesión.</p>
           </div>
           <div className="eight-week-outcomes-timeline">
-          <div className="eight-week-benefits">
-            <h3>En 8 semanas puedes llegar a…</h3>
-            <ul>{({
-              1: ['Familiarizarte con los movimientos básicos y ganar equilibrio.', 'Aprender a colocar las manos y lanzar golpes rectos con control.', 'Empezar a enlazar movimientos sencillos sin perder la postura.', 'Acostumbrarte al esfuerzo y terminar con una base para seguir progresando.'],
-              2: ['Mejorar tu condición física y sentirte más fuerte.', 'Ganar coordinación, equilibrio y control corporal.', 'Enlazar puños y patadas con más continuidad.', 'Aprender a bloquear, esquivar y responder en ejercicios guiados.', 'Ganar confianza al comprobar lo que eres capaz de aprender.'],
-              3: ['Acumular más práctica y mejorar tu condición física.', 'Coordinar golpes, patadas y desplazamientos con mayor soltura.', 'Consolidar combinaciones y respuestas con más continuidad.', 'Adaptarte a ejercicios variados sin perder el control técnico.', 'Ganar confianza al aplicar lo aprendido con mayor fluidez.']
-            })[progressFrequency].map((item) => <li key={item}>{item}</li>)}</ul>
-            <p>El ritmo de tu progreso depende de tu punto de partida y de cuántas veces entrenes por semana.</p>
-          </div>
+
           
 
           {(() => {
@@ -365,25 +359,44 @@ function App() {
             const stages = progressions[progressFrequency];
             return <div className="eight-week-detail" aria-live="polite">
               
-              <h3 className="eight-week-timeline-heading">De aprender a ejecutar a aplicar lo aprendido</h3>
-              <p className="eight-week-method-intro">La progresión combina tres niveles: control motor, biomecánica y aprendizaje táctico. Las cuatro fases orientan el trabajo; el contenido y el ritmo se adaptan a tu punto de partida y a la frecuencia que elijas.</p>
-              <div className="eight-week-coach-cycle" aria-label="Cómo interviene el entrenador"><span>OBSERVAR</span><i>→</i><span>IDENTIFICAR</span><i>→</i><span>INTERVENIR</span><i>→</i><span>PRACTICAR</span><i>→</i><span>COMPROBAR</span><i>→</i><span>TRANSFERIR</span></div>
-              <p className="eight-week-session-count">{progress.sessions}</p>
-              <div className="eight-week-phase-progress" aria-hidden="true">{stages.map((stage, index) => <span key={stage.weeks} />)}</div>
-              <ol className="eight-week-timeline">
-                {stages.map((stage, index) => <li className="eight-week-stage" key={stage.weeks}>
-                  <article className={`eight-week-stage-details eight-week-stage-details--${index + 1}`}>
-                    <div className="eight-week-stage-visual"><span className="eight-week-stage-marker">0{index + 1}</span><svg className="eight-week-stage-art" viewBox="0 0 180 150" role="img" aria-label={['Posición de guardia','Patada y coordinación','Esquiva y respuesta','Postura final de confianza'][index]} fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-                      {index === 0 && <><path d="M65 132c3-22 8-38 20-48l13-10 4-20c2-9 10-16 19-16 7 0 12 5 12 12l-3 15 13 8c8 5 12 14 12 24v35"/><path d="M87 85l-8 20 7 27m23-58-9 14 13 12 13-13 9 8m-21-26 8-8 13 6 8 13-9 8-12-8m-16-21 7-14m-7 14-13 6-7 14 11 8 12-10"/><path d="M42 139h112" opacity=".35"/></>}
-                      {index === 1 && <><circle cx="70" cy="35" r="11"/><path d="M66 47l-13 24 11 17-9 34m11-51 23 10 20-5 25-18 17 4-3 10-29 22-29 3-18-12m-27-1-18 19-5 24m29-7 14 12 13-1"/><path d="M91 80c24-35 53-41 76-29" opacity=".75"/><path d="M158 43l10 8-12 5"/><path d="M32 139h122" opacity=".35"/></>}
-                      {index === 2 && <><circle cx="83" cy="34" r="11"/><path d="M78 46 62 70l12 18-8 43m8-43 25 6 14 22m-38-46-19-3-13 12 8 10 19-4m21-30 17 3 12 13-8 9-17-7"/><path d="M106 22c23 4 41 16 53 34m-3-15 4 15-15-2"/><path d="M33 139h120" opacity=".35"/></>}
-                      {index === 3 && <><circle cx="90" cy="36" r="12"/><path d="M82 49 67 72l-4 38m35-61 16 23 5 38M67 72 43 58l-9-21 8-7 17 17m60 25 23-26 8-20 9 4-4 30-28 29m-65 1 27 16 22-16m-58 43h75"/><path d="M52 22 42 10m86 12 10-12" opacity=".7"/></>}
-                    </svg></div>
-                    <div className="eight-week-stage-story"><span className="eight-week-stage-weeks">{stage.weeks}</span><span className="eight-week-stage-method">{['NIVEL 01 · CONTROL MOTOR','NIVEL 02 · BIOMECÁNICA','NIVEL 03 · APRENDIZAJE TÁCTICO','INTEGRACIÓN · TRANSFERENCIA'][index]}</span><h4 className="eight-week-stage-title">{stage.title}</h4><p className="eight-week-stage-hook">{stage.hook}</p></div>
-                    <div className="eight-week-stage-copy"><p className="eight-week-layer"><strong>HACES</strong><span>{stage.learn}</span></p><p className="eight-week-layer eight-week-stage-feel"><strong>NOTARÁS</strong><span>{stage.feel}</span></p><button type="button" className="eight-week-why-toggle" aria-expanded={openStageWhy === index} aria-controls={`eight-week-why-${index}`} onClick={() => setOpenStageWhy(openStageWhy === index ? -1 : index)}><span>Por qué funciona</span><span aria-hidden="true">{openStageWhy === index ? '−' : '+'}</span></button>{openStageWhy === index && <p className="eight-week-layer eight-week-stage-why" id={`eight-week-why-${index}`}>{stage.why}</p>}</div>
-                  </article>
-                </li>)}
-              </ol>
+              <div className="eight-week-compact-intro">
+                <h3 className="eight-week-timeline-heading">De aprender a ejecutar a aplicar lo aprendido</h3>
+                <div className="eight-week-coach-cycle" aria-label="Cómo interviene el entrenador"><span>OBSERVAR</span><i>→</i><span>IDENTIFICAR</span><i>→</i><span>INTERVENIR</span><i>→</i><span>PRACTICAR</span><i>→</i><span>COMPROBAR</span><i>→</i><span>TRANSFERIR</span></div>
+                <p className="eight-week-session-count">{progress.sessions}</p>
+              </div>
+              <div className="eight-week-stage-tabs" role="tablist" aria-label="Fases de aprendizaje">
+                {stages.map((stage, index) => <button key={stage.weeks} id={`eight-week-tab-${index}`} type="button" role="tab" aria-selected={activeProgressStage === index} aria-controls="eight-week-active-panel" tabIndex={activeProgressStage === index ? 0 : -1} className={activeProgressStage === index ? 'is-active' : ''} onClick={() => { setActiveProgressStage(index); setOpenStageWhy(-1); }}>
+                  <span>0{index + 1}</span><small>{['Sem 1–2','Sem 3–4','Sem 5–6','Sem 7–8'][index]}</small>
+                </button>)}
+              </div>
+              {(() => {
+                const index = Math.min(activeProgressStage, stages.length - 1);
+                const stage = stages[index];
+                const outcomeItems = ({
+                  1: ['Familiarizarte con los movimientos básicos y ganar equilibrio.', 'Aprender a colocar las manos y lanzar golpes rectos con control.', 'Empezar a enlazar movimientos sencillos sin perder la postura.', 'Acostumbrarte al esfuerzo y terminar con una base para seguir progresando.'],
+                  2: ['Mejorar tu condición física y sentirte más fuerte.', 'Ganar coordinación, equilibrio y control corporal.', 'Enlazar puños y patadas con más continuidad.', 'Aprender a bloquear, esquivar y responder en ejercicios guiados.', 'Ganar confianza al comprobar lo que eres capaz de aprender.'],
+                  3: ['Acumular más práctica y mejorar tu condición física.', 'Coordinar golpes, patadas y desplazamientos con mayor soltura.', 'Consolidar combinaciones y respuestas con más continuidad.', 'Adaptarte a ejercicios variados sin perder el control técnico.', 'Ganar confianza al aplicar lo aprendido con mayor fluidez.']
+                })[progressFrequency];
+                return <article id="eight-week-active-panel" className="eight-week-active-stage" role="tabpanel" aria-labelledby={`eight-week-tab-${index}`}
+                  onTouchStart={(event) => { progressTouchStart.current = event.changedTouches[0].clientX; }}
+                  onTouchEnd={(event) => { const delta = event.changedTouches[0].clientX - (progressTouchStart.current ?? event.changedTouches[0].clientX); if (Math.abs(delta) > 45) { setActiveProgressStage((current) => Math.max(0, Math.min(3, current + (delta < 0 ? 1 : -1)))); setOpenStageWhy(-1); } progressTouchStart.current = null; }}>
+                  <div className="eight-week-active-heading">
+                    <span className="eight-week-active-number">0{index + 1}</span>
+                    <div><p className="eight-week-stage-method">{['NIVEL 01 · CONTROL MOTOR','NIVEL 02 · BIOMECÁNICA','NIVEL 03 · APRENDIZAJE TÁCTICO','INTEGRACIÓN · TRANSFERENCIA'][index]}</p><h4 className="eight-week-stage-title">{stage.title}</h4><p className="eight-week-stage-hook">{stage.hook}</p></div>
+                  </div>
+                  <div className="eight-week-active-columns">
+                    <p className="eight-week-layer"><strong>HACES</strong><span>{stage.learn}</span></p>
+                    <p className="eight-week-layer eight-week-stage-feel"><strong>NOTARÁS</strong><span>{stage.feel}</span></p>
+                  </div>
+                  <div className="eight-week-benefits eight-week-benefits--active">
+                    <h3>En 8 semanas llegas a…</h3><ul>{outcomeItems.map((item) => <li key={item}>{item}</li>)}</ul>
+                    <p>El ritmo de tu progreso depende de tu punto de partida y de cuántas veces entrenes por semana.</p>
+                  </div>
+                  <button type="button" className="eight-week-why-toggle" aria-expanded={openStageWhy === index} aria-controls={`eight-week-why-${index}`} onClick={() => setOpenStageWhy(openStageWhy === index ? -1 : index)}><span>Por qué funciona</span><span aria-hidden="true">{openStageWhy === index ? '−' : '+'}</span></button>
+                  {openStageWhy === index && <p className="eight-week-stage-why" id={`eight-week-why-${index}`}>{stage.why}</p>}
+                  <div className="eight-week-stage-navigation"><button type="button" disabled={index === 0} onClick={() => { setActiveProgressStage(index - 1); setOpenStageWhy(-1); }}>← Anterior</button><span>{index + 1} / 4</span><button type="button" disabled={index === 3} onClick={() => { setActiveProgressStage(index + 1); setOpenStageWhy(-1); }}>Siguiente →</button></div>
+                </article>;
+              })()}
             </div>;
           })()}
           </div>
