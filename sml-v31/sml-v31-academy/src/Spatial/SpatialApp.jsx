@@ -374,6 +374,7 @@ function App() {
                   <details className="eight-week-card-why"><summary>Por qué funciona</summary><p>{stage.why}</p></details>
                 </article>)}
               </div>
+            </div>
           })()}
           </div>
           {activeService === 'individual' && <div className="eight-week-session-media"><img src={fotosSesion.individual[0].src} alt="Entrenamiento individual de Muay Thai con corrección técnica" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>}
