@@ -303,3 +303,17 @@
  .eight-week-academy li:nth-child(even){padding-left:12px;border-left:1px solid rgba(224,120,75,.6)}
  .eight-week-first-session{grid-template-columns:1fr;gap:8px;padding:22px 0}
 }
+
+
+/* Method integration: three learning levels and the coach's intervention cycle. */
+.eight-week-method-intro{max-width:760px;margin:12px 0 16px;color:rgba(233,229,220,.76);font-size:14px;line-height:1.65}
+.eight-week-coach-cycle{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 12px;padding:13px 15px;border-top:1px solid rgba(224,120,75,.48);border-bottom:1px solid rgba(224,120,75,.22);color:#e9e5dc}
+.eight-week-coach-cycle span{font-size:10px;font-weight:750;letter-spacing:.11em}
+.eight-week-coach-cycle i{color:#d0784f;font-style:normal;font-size:12px}
+.eight-week-stage-method{display:block;margin:0 0 10px;color:#e08a5d;font-size:9px;font-weight:750;letter-spacing:.13em;line-height:1.4}
+@media(max-width:680px){
+ .eight-week-method-intro{font-size:13px;line-height:1.6}
+ .eight-week-coach-cycle{gap:6px 7px;padding:11px 0}
+ .eight-week-coach-cycle span{font-size:9px}
+ .eight-week-stage-method{font-size:8px;letter-spacing:.09em}
+}
