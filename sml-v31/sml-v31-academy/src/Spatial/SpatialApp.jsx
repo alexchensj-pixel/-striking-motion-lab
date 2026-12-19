@@ -314,13 +314,6 @@ function App() {
             </div>
           </div>
         <section className="eight-week-progress" aria-labelledby="eight-week-title">
-          {activeService === 'individual' && <div className="eight-week-session-media"><img src={fotosSesion.individual[0].src} alt="Entrenamiento individual de Muay Thai con corrección técnica" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>}
-
-          <div className="eight-week-heading">
-            <p className="eyebrow">8 SEMANAS · MUAY THAI DESDE CERO</p>
-            <h2 id="eight-week-title">{progressFrequency === 1 ? 'En 8 semanas, construye tu base y empieza a ganar soltura aprendiendo Muay Thai.' : progressFrequency === 2 ? 'En 8 semanas, gana fuerza, coordinación y confianza aprendiendo Muay Thai.' : 'En 8 semanas, desarrolla tu técnica, condición física y soltura con más continuidad.'}</h2>
-            <p><strong>Si nunca has entrenado, estás en el sitio correcto.</strong> Partimos de una evaluación inicial para conocer cómo te mueves, qué sabes hacer y qué necesitas trabajar. A partir de ahí, observamos, identificamos prioridades, intervenimos, practicamos y comprobamos tu evolución en cada sesión.</p>
-          </div>
           <div className="eight-week-outcomes-timeline">
 
           
@@ -362,7 +355,7 @@ function App() {
               </div>
               <div className="eight-week-stage-tabs" role="tablist" aria-label="Fases de aprendizaje">
                 {stages.map((stage, index) => <button key={stage.weeks} id={`eight-week-tab-${index}`} type="button" role="tab" aria-selected={activeProgressStage === index} aria-controls="eight-week-active-panel" tabIndex={activeProgressStage === index ? 0 : -1} className={activeProgressStage === index ? 'is-active' : ''} onClick={() => { setActiveProgressStage(index); setOpenStageWhy(-1); }}>
-                  <span>0{index + 1} · {['Sem 1–2 · Control motor','Sem 3–4 · Biomecánica','Sem 5–6 · Aprendizaje táctico','Sem 7–8 · Integración'][index]}</span>
+                  <span>0{index + 1} · S{index === 0 ? '1–2' : index === 1 ? '3–4' : index === 2 ? '5–6' : '7–8'}</span>
                 </button>)}
               </div>
               {(() => {
@@ -395,6 +388,13 @@ function App() {
               })()}
             </div>;
           })()}
+          </div>
+          {activeService === 'individual' && <div className="eight-week-session-media"><img src={fotosSesion.individual[0].src} alt="Entrenamiento individual de Muay Thai con corrección técnica" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>}
+
+          <div className="eight-week-heading">
+            <p className="eyebrow">8 SEMANAS · MUAY THAI DESDE CERO</p>
+            <h2 id="eight-week-title">{progressFrequency === 1 ? 'En 8 semanas, construye tu base y empieza a ganar soltura aprendiendo Muay Thai.' : progressFrequency === 2 ? 'En 8 semanas, gana fuerza, coordinación y confianza aprendiendo Muay Thai.' : 'En 8 semanas, desarrolla tu técnica, condición física y soltura con más continuidad.'}</h2>
+            <p><strong>Si nunca has entrenado, estás en el sitio correcto.</strong> Partimos de una evaluación inicial para conocer cómo te mueves, qué sabes hacer y qué necesitas trabajar. A partir de ahí, observamos, identificamos prioridades, intervenimos, practicamos y comprobamos tu evolución en cada sesión.</p>
           </div>
           <section className="eight-week-academy" aria-labelledby="eight-week-academy-title">
             <div><p className="eyebrow">CONTINUIDAD ENTRE SESIONES</p><h3 id="eight-week-academy-title">Tu progreso continúa con MI SML Academy</h3><p>No tienes que esperar a la siguiente clase para seguir mejorando.</p></div>

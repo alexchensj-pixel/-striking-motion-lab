@@ -377,3 +377,13 @@
  .eight-week-stage-tabs button span{font-size:7px;letter-spacing:-.025em}
  .eight-week-compact-intro .eight-week-method-intro{font-size:11px;line-height:1.35}
 }
+
+/* Mobile frequency choice: tabs remain legible at narrow widths. */
+.eight-week-stage-tabs button span{font-size:clamp(10px,1vw,12px);letter-spacing:0;white-space:nowrap}
+.eight-week-stage-tabs button{padding:7px 3px}
+.eight-week-stage-tabs button small{display:none}
+@media(max-width:680px){
+ .eight-week-stage-tabs{gap:5px}
+ .eight-week-stage-tabs button{min-height:44px;padding:6px 2px}
+ .eight-week-stage-tabs button span{font-size:10px;letter-spacing:-.02em}
+}
