@@ -367,12 +367,13 @@ function App() {
                     <p className="eight-week-layer"><strong>HACES</strong><span>{stage.learn}</span></p>
                     <p className="eight-week-layer eight-week-stage-feel"><strong>NOTARÁS</strong><span>{stage.feel}</span></p>
                   </div>
-                  <div className="eight-week-benefits eight-week-benefits--active">
-                    <h3>En 8 semanas llegas a…</h3><ul>{outcomeItems.map((item) => <li key={item}>{item}</li>)}</ul>
-                    <p>El ritmo de tu progreso depende de tu punto de partida y de cuántas veces entrenes por semana.</p>
-                  </div>
+                  
                   <details className="eight-week-card-why"><summary>Por qué funciona</summary><p>{stage.why}</p></details>
                 </article>)}
+              </div>
+              <div className="eight-week-benefits eight-week-benefits--active">
+                <h3>En 8 semanas llegas a…</h3><ul>{outcomeItems.map((item) => <li key={item}>{item}</li>)}</ul>
+                <p>El ritmo de tu progreso depende de tu punto de partida y de cuántas veces entrenes por semana.</p>
               </div>
             </div>
           })()}
