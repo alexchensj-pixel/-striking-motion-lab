@@ -321,19 +321,17 @@ function App() {
 
           <div className="eight-week-heading">
             <p className="eyebrow">8 SEMANAS · MUAY THAI DESDE CERO</p>
-            <h2 id="eight-week-title">En 8 semanas, gana fuerza, coordinación y confianza aprendiendo Muay Thai.</h2>
+            <h2 id="eight-week-title">{progressFrequency === 1 ? 'En 8 semanas, construye tu base y empieza a ganar soltura aprendiendo Muay Thai.' : progressFrequency === 2 ? 'En 8 semanas, gana fuerza, coordinación y confianza aprendiendo Muay Thai.' : 'En 8 semanas, desarrolla tu técnica, condición física y soltura con más continuidad.'}</h2>
             <p><strong>Si nunca has entrenado, estás en el sitio correcto.</strong> Aprendes desde cero, a tu ritmo y con correcciones en cada sesión. Cada entrenamiento te plantea un reto nuevo.</p>
           </div>
           <div className="eight-week-outcomes-timeline">
           <div className="eight-week-benefits">
             <h3>En 8 semanas puedes llegar a…</h3>
-            <ul>
-              <li>Sentirte más fuerte y mejorar tu condición física.</li>
-              <li>Tener más coordinación, equilibrio y control de tu cuerpo.</li>
-              <li>Aguantar mejor el esfuerzo y tener más energía en el día a día.</li>
-              <li>Aprender a golpear y a protegerte en ejercicios guiados.</li>
-              <li>Ganar confianza al comprobar todo lo que eres capaz de aprender.</li>
-            </ul>
+            <ul>{({
+              1: ['Familiarizarte con los movimientos básicos y ganar equilibrio.', 'Aprender a colocar las manos y lanzar golpes rectos con control.', 'Empezar a enlazar movimientos sencillos sin perder la postura.', 'Acostumbrarte al esfuerzo y terminar con una base para seguir progresando.'],
+              2: ['Mejorar tu condición física y sentirte más fuerte.', 'Ganar coordinación, equilibrio y control corporal.', 'Enlazar puños y patadas con más continuidad.', 'Aprender a bloquear, esquivar y responder en ejercicios guiados.', 'Ganar confianza al comprobar lo que eres capaz de aprender.'],
+              3: ['Acumular más práctica y mejorar tu condición física.', 'Coordinar golpes, patadas y desplazamientos con mayor soltura.', 'Consolidar combinaciones y respuestas con más continuidad.', 'Adaptarte a ejercicios variados sin perder el control técnico.', 'Ganar confianza al aplicar lo aprendido con mayor fluidez.']
+            })[progressFrequency].map((item) => <li key={item}>{item}</li>)}</ul>
             <p>El ritmo de tu progreso depende de tu punto de partida y de cuántas veces entrenes por semana.</p>
           </div>
           
@@ -344,12 +342,27 @@ function App() {
               2: { sessions: '16 sesiones · 2 por semana' },
               3: { sessions: '24 sesiones · 3 por semana' }
             }[progressFrequency];
-            const stages = [
-              { weeks: 'SEM. 1–2', title: 'Tus primeros golpes', hook: 'Al principio cuesta coordinarlo todo, y es normal.', learn: 'Aprendes a colocarte, a proteger la cara con las manos y a dar tus primeros golpes.', feel: 'Más equilibrio y salir con la cabeza desconectada del día.', why: 'Tu cerebro aprende un movimiento nuevo. Al corregirlo en el momento, evitas fijar errores desde el principio.' },
-              { weeks: 'SEM. 3–4', title: 'Empiezas a fluir', hook: 'Parece fácil hasta que lo pruebas, y cuando sale, engancha.', learn: 'Unes puños y patadas, giras la cadera y coordinas cada movimiento.', feel: 'Sudas, trabajas tu resistencia y la sesión se pasa rápido.', why: 'Al repetir el movimiento con correcciones, tu cuerpo va encontrando una forma cada vez más natural de hacerlo.' },
-              { weeks: 'SEM. 5–6', title: 'Reaccionas', hook: 'Ya no solo recuerdas movimientos: empiezas a reaccionar a lo que sucede.', learn: 'Bloqueas, esquivas y respondes en ejercicios guiados.', feel: 'Más reflejos y más seguridad al saber cómo responder en cada ejercicio.', why: 'Tienes que reconocer una señal, elegir una respuesta y ejecutarla. Practicar esa secuencia mejora tu capacidad de decidir bajo presión.' },
-              { weeks: 'SEM. 7–8', title: 'Lo haces tú', hook: 'Con más control y calma.', learn: 'Combinas golpes, defensas y movimientos.', feel: 'Más fuerza, más energía y más confianza en lo que tu cuerpo puede hacer. «Esto no lo habría hecho antes».', why: 'La práctica constante y el descanso entre sesiones ayudan a consolidar lo aprendido.' }
-            ];
+            const progressions = {
+              1: [
+                { weeks: 'SEM. 1–2', title: 'Te familiarizas', hook: 'Cada movimiento nuevo es un pequeño reto.', learn: 'Aprendes a colocarte, proteger la cara con las manos y lanzar golpes rectos.', feel: 'Más equilibrio y confianza para empezar.', why: 'Tu cerebro aprende un movimiento nuevo. La corrección en el momento ayuda a no fijar errores.' },
+                { weeks: 'SEM. 3–4', title: 'Encuentras el ritmo', hook: 'Empiezas a reconocer los movimientos y a repetirlos con más seguridad.', learn: 'Practicas golpes rectos y añades movimientos sencillos de piernas.', feel: 'Más soltura al moverte y una mejor adaptación al esfuerzo.', why: 'Repetir una habilidad en distintas sesiones permite practicarla sin acumular toda la carga de golpe.' },
+                { weeks: 'SEM. 5–6', title: 'Añades respuestas', hook: 'Empiezas a entender que también puedes protegerte y cambiar de posición.', learn: 'Practicas bloqueos y pasos sencillos para salir de la línea de ataque.', feel: 'Más atención y seguridad en ejercicios conocidos.', why: 'Practicar una respuesta concreta ante una señal ayuda a reconocerla y ejecutarla con más claridad.' },
+                { weeks: 'SEM. 7–8', title: 'Construyes tu base', hook: 'Ya tienes referencias para seguir aprendiendo.', learn: 'Juntas los movimientos básicos en secuencias cortas y controladas.', feel: 'Más confianza, mejor coordinación y una base para continuar.', why: 'La práctica regular y el descanso entre sesiones ayudan a consolidar lo aprendido.' }
+              ],
+              2: [
+                { weeks: 'SEM. 1–2', title: 'Tus primeros golpes', hook: 'Al principio cuesta coordinarlo todo, y es normal.', learn: 'Aprendes a colocarte, a proteger la cara con las manos y a dar tus primeros golpes.', feel: 'Más equilibrio y salir con la cabeza desconectada del día.', why: 'Tu cerebro aprende un movimiento nuevo. Al corregirlo en el momento, evitas fijar errores desde el principio.' },
+                { weeks: 'SEM. 3–4', title: 'Empiezas a fluir', hook: 'Parece fácil hasta que lo pruebas, y cuando sale, engancha.', learn: 'Unes puños y patadas, giras la cadera y coordinas cada movimiento.', feel: 'Sudas, trabajas tu resistencia y la sesión se pasa rápido.', why: 'Al repetir el movimiento con correcciones, tu cuerpo va encontrando una forma cada vez más natural de hacerlo.' },
+                { weeks: 'SEM. 5–6', title: 'Reaccionas', hook: 'Ya no solo recuerdas movimientos: empiezas a reaccionar a lo que sucede.', learn: 'Bloqueas, esquivas y respondes en ejercicios guiados.', feel: 'Más reflejos y más seguridad al saber cómo responder en cada ejercicio.', why: 'Tienes que reconocer una señal, elegir una respuesta y ejecutarla. Practicar esa secuencia mejora tu capacidad de decidir bajo presión.' },
+                { weeks: 'SEM. 7–8', title: 'Lo haces tú', hook: 'Con más control y calma.', learn: 'Combinas golpes, defensas y movimientos.', feel: 'Más fuerza, más energía y más confianza en lo que tu cuerpo puede hacer. «Esto no lo habría hecho antes».', why: 'La práctica constante y el descanso entre sesiones ayudan a consolidar lo aprendido.' }
+              ],
+              3: [
+                { weeks: 'SEM. 1–2', title: 'Asientas las bases', hook: 'Más repeticiones te permiten familiarizarte antes con los movimientos.', learn: 'Practicas la posición, la protección de la cara y los golpes rectos desde distintos ejercicios.', feel: 'Más coordinación y comodidad al moverte.', why: 'La repetición distribuida en varias sesiones ofrece más oportunidades para corregir y consolidar el movimiento.' },
+                { weeks: 'SEM. 3–4', title: 'Conectas movimientos', hook: 'Los golpes empiezan a enlazarse y el cuerpo encuentra continuidad.', learn: 'Combinas puños y patadas, coordinas la cadera y trabajas entradas y salidas.', feel: 'Más ritmo, agilidad y capacidad para sostener el esfuerzo.', why: 'Practicar combinaciones en diferentes secuencias ayuda a coordinar sus partes y ejecutarlas con continuidad.' },
+                { weeks: 'SEM. 5–6', title: 'Respondes con soltura', hook: 'Ya no solo ejecutas: empiezas a elegir cómo responder.', learn: 'Alternas bloqueos, esquivas y contraataques en ejercicios guiados variados.', feel: 'Más reflejos, concentración y seguridad en los ejercicios.', why: 'Variar las señales y las respuestas entrena la atención y la selección de movimientos adecuados.' },
+                { weeks: 'SEM. 7–8', title: 'Integras lo aprendido', hook: 'Más práctica te da más oportunidades de aplicar cada corrección.', learn: 'Combinas golpes, defensas y desplazamientos en secuencias más completas.', feel: 'Más fuerza, energía, coordinación y confianza al moverte.', why: 'La práctica constante, con descanso suficiente, ayuda a afianzar habilidades y mantener la calidad del movimiento.' }
+              ]
+            };
+            const stages = progressions[progressFrequency];
             return <div className="eight-week-detail" aria-live="polite">
               
               <h3 className="eight-week-timeline-heading">Así vas a progresar, semana a semana</h3><p className="eight-week-session-count">{progress.sessions}</p>
