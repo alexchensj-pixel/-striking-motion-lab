@@ -387,3 +387,72 @@
  .eight-week-stage-tabs button{min-height:44px;padding:6px 2px}
  .eight-week-stage-tabs button span{font-size:10px;letter-spacing:-.02em}
 }
+
+
+/* Mobile-first visual correction: frequency flows directly into its progression. */
+@media(max-width:680px){
+ .eight-week-progress{
+   width:100%;
+   margin:10px auto 20px;
+   padding:10px 0 0;
+   border:0;
+   border-top:1px solid rgba(255,255,255,.12);
+   background:transparent;
+ }
+ .eight-week-progress .eight-week-outcomes-timeline{
+   max-width:none;
+   margin:0;
+   padding:0;
+   border:0;
+   background:transparent;
+ }
+ .eight-week-progress .eight-week-detail{
+   margin:0;
+   padding:0;
+   border:0;
+   background:transparent;
+ }
+ .eight-week-progress .eight-week-compact-intro{
+   gap:5px;
+   margin:0 0 12px;
+ }
+ .eight-week-progress .eight-week-timeline-heading{
+   margin:0;
+   font-size:21px;
+   line-height:1.15;
+   letter-spacing:-.02em;
+ }
+ .eight-week-progress .eight-week-method-intro{
+   margin:0;
+   font-size:12px;
+   line-height:1.4;
+ }
+ .eight-week-progress .eight-week-coach-cycle{
+   display:flex;
+   flex-wrap:wrap;
+   gap:3px 6px;
+   margin:0;
+   padding:5px 0 0;
+   border:0;
+ }
+ .eight-week-progress .eight-week-coach-cycle span{font-size:8px;letter-spacing:.06em}
+ .eight-week-progress .eight-week-coach-cycle i{font-size:9px}
+ .eight-week-progress .eight-week-session-count{margin:0;font-size:12px}
+ .eight-week-progress .eight-week-stage-tabs{gap:4px;margin:0 0 13px}
+ .eight-week-progress .eight-week-stage-tabs button{min-height:40px;padding:5px 1px}
+ .eight-week-progress .eight-week-stage-tabs button span{font-size:9px;letter-spacing:-.03em}
+ .eight-week-progress .eight-week-active-heading{grid-template-columns:30px minmax(0,1fr);gap:8px;margin:0 0 9px}
+ .eight-week-progress .eight-week-active-number{font-size:27px}
+ .eight-week-progress .eight-week-active-heading .eight-week-stage-method{font-size:8px;margin:0 0 2px}
+ .eight-week-progress .eight-week-active-heading .eight-week-stage-title{font-size:23px;line-height:1.08}
+ .eight-week-progress .eight-week-active-heading .eight-week-stage-hook{font-size:13px;line-height:1.35;margin-top:3px}
+ .eight-week-progress .eight-week-active-columns{gap:12px;margin:0 0 9px}
+ .eight-week-progress .eight-week-active-columns .eight-week-layer{font-size:12px;line-height:1.4}
+ .eight-week-progress .eight-week-benefits--active{margin:8px 0 6px;padding:9px 0;border-top:1px solid rgba(255,255,255,.13);border-bottom:1px solid rgba(255,255,255,.13)}
+ .eight-week-progress .eight-week-benefits--active h3{font-size:14px;line-height:1.25;margin:0 0 6px}
+ .eight-week-progress .eight-week-benefits--active ul{display:grid;grid-template-columns:1fr;gap:4px;margin:0;padding-left:16px;font-size:13px;line-height:1.4}
+ .eight-week-progress .eight-week-benefits--active li{padding-left:0}
+ .eight-week-progress .eight-week-benefits--active>p{margin:6px 0 0;font-size:10px;line-height:1.35}
+ .eight-week-progress .eight-week-why-toggle{min-height:38px;padding:7px 0}
+ .eight-week-progress .eight-week-stage-navigation{margin-top:5px}
+}
