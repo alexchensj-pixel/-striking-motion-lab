@@ -388,7 +388,30 @@ function App() {
             <div><p className="eyebrow">CONTINUIDAD ENTRE SESIONES</p><h3 id="eight-week-academy-title">Tu progreso continúa con MI SML Academy</h3><p>No tienes que esperar a la siguiente clase para seguir mejorando.</p></div>
             <ol><li><strong>OBSERVA</strong><span>Revisa los vídeos de tus entrenamientos.</span></li><li><strong>ESTUDIA</strong><span>Entiende las explicaciones y correcciones.</span></li><li><strong>PRACTICA</strong><span>Repasa con ejercicios sencillos.</span></li><li><strong>COMPRUEBA</strong><span>Vuelve a entrenar y nota qué ha mejorado.</span></li></ol>
           </section>
-          <details className="eight-week-science"><summary>¿Por qué entrenas todo el cuerpo? · Ver la ciencia detrás</summary><div><p>En un golpe, la fuerza comienza en el suelo y se transmite por las piernas, la cadera y el tronco hasta llegar al puño. Aprender a coordinar esa cadena requiere atención y práctica.</p><p>La repetición con correcciones y el descanso entre sesiones ayudan a consolidar los movimientos. Además, el ejercicio regular se asocia con mejoras en el estado de ánimo, la energía y la gestión del estrés.</p></div></details>
+          <section className="eight-week-science-levels" aria-labelledby="science-levels-title">
+            <header className="science-levels-heading">
+              <p className="eyebrow">EL MÉTODO DETRÁS DE TU EVOLUCIÓN</p>
+              <h3 id="science-levels-title">La ciencia detrás de tu progreso</h3>
+              <p className="science-levels-subtitle">De aprender a moverte a aplicar tus habilidades en situaciones cambiantes.</p>
+              <p>No se trata de acumular técnicas ni de repetir movimientos sin sentido. Desarrollas habilidades, comprendes cómo funciona tu cuerpo y aprendes a aplicarlas progresivamente.</p>
+              <p>Un método estructurado en tres niveles de aprendizaje. Cada etapa representa una nueva capacidad que desarrollar.</p>
+            </header>
+            <ol className="science-levels-staircase">
+              <li className="science-level science-level--one">
+                <div className="science-level-marker"><span>NIVEL</span><strong>01</strong><i>FUNDAMENTOS</i></div>
+                <div className="science-level-content"><p className="science-level-kicker">APRENDER A EJECUTAR</p><h4>Control motor</h4><p>Primero aprendes a controlar tu cuerpo y ejecutar correctamente los movimientos.</p><ul><li>Posición, guardia y estabilidad.</li><li>Mecánica del movimiento.</li><li>Coordinación neuromuscular.</li><li>Propiocepción y control postural.</li><li>Identificación y corrección de errores.</li></ul><div className="science-level-milestone"><span>TU PRIMER AVANCE</span><strong>Mayor control corporal, precisión y calidad técnica.</strong></div></div>
+              </li>
+              <li className="science-level science-level--two">
+                <div className="science-level-marker"><span>NIVEL</span><strong>02</strong><i>DESARROLLO</i></div>
+                <div className="science-level-content"><p className="science-level-kicker">APRENDER A GOLPEAR</p><h4>Biomecánica</h4><p>Aprendes a integrar los movimientos y conectar las distintas partes del cuerpo para generar fuerza de manera eficiente.</p><ul><li>Cadena cinética.</li><li>Transferencia y generación de fuerza.</li><li>Coordinación intermuscular.</li><li>Combinaciones y desplazamientos.</li><li>Equilibrio, fluidez y eficiencia mecánica.</li></ul><div className="science-level-milestone"><span>TU SEGUNDO AVANCE</span><strong>Golpes más coordinados, eficientes y potentes.</strong></div></div>
+              </li>
+              <li className="science-level science-level--three">
+                <div className="science-level-marker"><span>NIVEL</span><strong>03</strong><i>APLICACIÓN</i></div>
+                <div className="science-level-content"><p className="science-level-kicker">APRENDER A COMBATIR</p><h4>Aprendizaje táctico</h4><p>Transformas las habilidades técnicas en respuestas inteligentes ante situaciones cambiantes.</p><ul><li>Percepción y control de la distancia.</li><li>Timing y anticipación.</li><li>Lectura del oponente.</li><li>Integración de ataque y defensa.</li><li>Toma de decisiones y adaptación.</li></ul><div className="science-level-milestone"><span>TU TERCER AVANCE</span><strong>Capacidad para aplicar tus habilidades con criterio, eficacia y adaptación.</strong></div></div>
+              </li>
+            </ol>
+            <footer className="science-levels-footer"><p className="eyebrow">TU EVOLUCIÓN, NUESTRO PUNTO DE PARTIDA</p><h4>Cada persona aprende de manera diferente.</h4><p>Por eso, no seguimos una progresión rígida basada únicamente en el tiempo: adaptamos el entrenamiento a tus capacidades, dificultades y evolución.</p><p className="science-levels-process">Observamos. Analizamos. Corregimos. Adaptamos.</p><p>No intentamos corregirlo todo a la vez. Trabajamos sobre las necesidades de cada alumno para consolidar cada habilidad antes de aumentar la complejidad.</p><p className="science-levels-closing">Cada nivel te acerca a una nueva versión de ti.</p><p>Desde tus primeros movimientos hasta la capacidad de comprender, ejecutar y aplicar el combate.</p></footer>
+          </section>
           <div className="eight-week-first-session"><h3>Tu primera vez, sin compromiso</h3><p>Sin experiencia previa y a tu ritmo.</p><p>Descubre cómo entrenamos, conoce tu punto de partida y prueba una sesión individual.</p><strong>35 € · Descontables del primer mes si continúas con un plan.</strong><a href="#reserva">Reservar mi primera vez · 35 € <span aria-hidden="true">↗</span></a></div>
         </section>
         <div id="service-pricing-panel" className="pricing-tab-panel" role="tabpanel" aria-labelledby={`tab-${activeService}`}>
