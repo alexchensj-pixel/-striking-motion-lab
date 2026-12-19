@@ -343,6 +343,11 @@ function App() {
               ]
             };
             const stages = progressions[progressFrequency];
+            const outcomeItems = ({
+              1: ['Familiarizarte con los movimientos básicos y ganar equilibrio.', 'Aprender a colocar las manos y lanzar golpes rectos con control.', 'Empezar a enlazar movimientos sencillos sin perder la postura.', 'Acostumbrarte al esfuerzo y terminar con una base para seguir progresando.'],
+              2: ['Mejorar tu condición física y sentirte más fuerte.', 'Ganar coordinación, equilibrio y control corporal.', 'Enlazar puños y patadas con más continuidad.', 'Aprender a bloquear, esquivar y responder en ejercicios guiados.', 'Ganar confianza al comprobar lo que eres capaz de aprender.'],
+              3: ['Acumular más práctica y mejorar tu condición física.', 'Coordinar golpes, patadas y desplazamientos con mayor soltura.', 'Consolidar combinaciones y respuestas con más continuidad.', 'Adaptarte a ejercicios variados sin perder el control técnico.', 'Ganar confianza al aplicar lo aprendido con mayor fluidez.']
+            })[progressFrequency];
             return <div className="eight-week-detail" aria-live="polite">
               
               <div className="eight-week-compact-intro">
@@ -351,11 +356,6 @@ function App() {
                 <div className="eight-week-coach-cycle" aria-label="Cómo interviene el entrenador"><span>OBSERVAR</span><i>→</i><span>IDENTIFICAR</span><i>→</i><span>INTERVENIR</span><i>→</i><span>PRACTICAR</span><i>→</i><span>COMPROBAR</span><i>→</i><span>TRANSFERIR</span></div>
                 <p className="eight-week-session-count">{progress.sessions}</p>
               </div>
-              const outcomeItems = ({
-                  1: ['Familiarizarte con los movimientos básicos y ganar equilibrio.', 'Aprender a colocar las manos y lanzar golpes rectos con control.', 'Empezar a enlazar movimientos sencillos sin perder la postura.', 'Acostumbrarte al esfuerzo y terminar con una base para seguir progresando.'],
-                  2: ['Mejorar tu condición física y sentirte más fuerte.', 'Ganar coordinación, equilibrio y control corporal.', 'Enlazar puños y patadas con más continuidad.', 'Aprender a bloquear, esquivar y responder en ejercicios guiados.', 'Ganar confianza al comprobar lo que eres capaz de aprender.'],
-                  3: ['Acumular más práctica y mejorar tu condición física.', 'Coordinar golpes, patadas y desplazamientos con mayor soltura.', 'Consolidar combinaciones y respuestas con más continuidad.', 'Adaptarte a ejercicios variados sin perder el control técnico.', 'Ganar confianza al aplicar lo aprendido con mayor fluidez.']
-                })[progressFrequency];
               <div className="eight-week-carousel-hint">DESLIZA PARA VER LAS 4 FASES <span aria-hidden="true">→</span></div>
               <div className="eight-week-stage-carousel" aria-label="Progresión de aprendizaje. Desliza horizontalmente para ver cada fase.">
                 {stages.map((stage, index) => <article key={stage.weeks} className="eight-week-active-stage eight-week-stage-card">
