@@ -123,7 +123,16 @@ function App() {
   const [activeService, setActiveService] = useState('individual');
   const [progressFrequency, setProgressFrequency] = useState(2);
   const [openStageWhy, setOpenStageWhy] = useState(-1);
+  const [progressStageIndex, setProgressStageIndex] = useState(0);
   const phaseTouchStartRef = useRef(null);
+  const phaseCarouselRef = useRef(null);
+  const scrollToProgressStage = (index) => {
+    const track = phaseCarouselRef.current;
+    const card = track?.children?.[index];
+    if (!track || !card) return;
+    track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+    setProgressStageIndex(index);
+  };
   const [kitGloveColor, setKitGloveColor] = useState('black');
   const [kitAdded, setKitAdded] = useState(false);
   const [reviewIndex, setReviewIndex] = useState(0);
@@ -352,15 +361,25 @@ function App() {
             return <div className="eight-week-detail" aria-live="polite">
               
               <div className="eight-week-compact-intro">
-                <h3 className="eight-week-timeline-heading">De aprender a ejecutar a aplicar lo aprendido</h3>
-                <p className="eight-week-method-intro">La progresión combina tres niveles: control motor, biomecánica y aprendizaje táctico. Las cuatro fases orientan el trabajo; el contenido y el ritmo se adaptan a tu punto de partida y a la frecuencia que elijas.</p>
+                <h3 className="eight-week-timeline-heading">Tu progreso en 4 fases</h3>
+                <p className="eight-week-method-intro">De aprender a ejecutar a aplicar lo aprendido. El contenido y el ritmo se adaptan a tu punto de partida y a los días que entrenes.</p>
                 <div className="eight-week-coach-cycle" aria-label="Cómo interviene el entrenador"><span>OBSERVAR</span><i>→</i><span>IDENTIFICAR</span><i>→</i><span>INTERVENIR</span><i>→</i><span>PRACTICAR</span><i>→</i><span>COMPROBAR</span><i>→</i><span>TRANSFERIR</span></div>
                 <p className="eight-week-session-count">{progress.sessions}</p>
               </div>
               <div className="eight-week-carousel-hint">DESLIZA PARA VER LAS 4 FASES <span aria-hidden="true">→</span></div>
               <div
+                ref={phaseCarouselRef}
                 className="eight-week-stage-carousel"
                 aria-label="Progresión de aprendizaje. Desliza horizontalmente para ver cada fase."
+                onScroll={(event) => {
+                  const track = event.currentTarget;
+                  let nearest = 0; let distance = Infinity;
+                  Array.from(track.children).forEach((card, index) => {
+                    const nextDistance = Math.abs(card.offsetLeft - track.offsetLeft - track.scrollLeft);
+                    if (nextDistance < distance) { distance = nextDistance; nearest = index; }
+                  });
+                  setProgressStageIndex(nearest);
+                }}
                 onTouchStart={(event) => {
                   if (event.touches.length !== 1) return;
                   const touch = event.touches[0];
@@ -386,7 +405,7 @@ function App() {
                 onTouchEnd={() => { phaseTouchStartRef.current = null; }}
                 onTouchCancel={() => { phaseTouchStartRef.current = null; }}
               >
-                {stages.map((stage, index) => <article key={stage.weeks} className="eight-week-active-stage eight-week-stage-card">
+                {stages.map((stage, index) => <article key={stage.weeks} data-active={progressStageIndex === index} className="eight-week-active-stage eight-week-stage-card">
                   <div className="eight-week-active-heading">
                     <span className="eight-week-active-number">0{index + 1}</span>
                     <div><p className="eight-week-stage-method">{['NIVEL 01 · CONTROL MOTOR','NIVEL 02 · BIOMECÁNICA','NIVEL 03 · APRENDIZAJE TÁCTICO','INTEGRACIÓN · TRANSFERENCIA'][index]}</p><h4 className="eight-week-stage-title">{stage.title}</h4><p className="eight-week-stage-hook">{stage.hook}</p></div>
@@ -399,6 +418,11 @@ function App() {
                   <details className="eight-week-card-why"><summary>Por qué funciona</summary><p>{stage.why}</p></details>
                 </article>)}
               </div>
+              <div className="eight-week-carousel-controls" aria-label="Navegación por las cuatro fases">
+                <button type="button" aria-label="Fase anterior" disabled={progressStageIndex === 0} onClick={() => scrollToProgressStage(Math.max(0, progressStageIndex - 1))}>‹</button>
+                <div className="eight-week-carousel-dots">{stages.map((stage, index) => <button key={stage.weeks} type="button" aria-label={`Ver fase ${index + 1}`} aria-current={progressStageIndex === index ? 'step' : undefined} data-active={progressStageIndex === index} onClick={() => scrollToProgressStage(index)} />)}</div>
+                <button type="button" aria-label="Fase siguiente" disabled={progressStageIndex === stages.length - 1} onClick={() => scrollToProgressStage(Math.min(stages.length - 1, progressStageIndex + 1))}>›</button>
+              </div>
               <div className="eight-week-benefits eight-week-benefits--active">
                 <h3>En 8 semanas llegas a…</h3><ul>{outcomeItems.map((item) => <li key={item}>{item}</li>)}</ul>
                 <p>El ritmo de tu progreso depende de tu punto de partida y de cuántas veces entrenes por semana.</p>
@@ -409,8 +433,8 @@ function App() {
           {activeService === 'individual' && <div className="eight-week-session-media"><img src={fotosSesion.individual[0].src} alt="Entrenamiento individual de Muay Thai con corrección técnica" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>}
 
           <div className="eight-week-heading">
-            <p className="eyebrow">8 SEMANAS · MUAY THAI DESDE CERO</p>
-            <h2 id="eight-week-title">{progressFrequency === 1 ? 'En 8 semanas, construye tu base y empieza a ganar soltura aprendiendo Muay Thai.' : progressFrequency === 2 ? 'En 8 semanas, gana fuerza, coordinación y confianza aprendiendo Muay Thai.' : 'En 8 semanas, desarrolla tu técnica, condición física y soltura con más continuidad.'}</h2>
+            <p className="eyebrow">ENTRENAMIENTO ADAPTADO A TU NIVEL</p>
+            <h2 id="eight-week-title">Empieza desde tu nivel y construye una base sólida de Muay Thai.</h2>
             <p><strong>Si nunca has entrenado, estás en el sitio correcto.</strong> Partimos de una evaluación inicial para conocer cómo te mueves, qué sabes hacer y qué necesitas trabajar. A partir de ahí, observamos, identificamos prioridades, intervenimos, practicamos y comprobamos tu evolución en cada sesión.</p>
           </div>
           <section className="eight-week-academy" aria-labelledby="eight-week-academy-title">

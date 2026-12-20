@@ -492,3 +492,31 @@
  .eight-week-stage-card .eight-week-benefits--active>p{font-size:11px;line-height:1.45;margin-top:10px}
  .eight-week-card-why summary{font-size:14px;min-height:44px}
 }
+
+
+/* Carrusel móvil: tarjeta protagonista y navegación explícita. */
+.eight-week-carousel-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin:2px 0 18px}
+.eight-week-carousel-controls>button{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.04);color:#f2efe8;font-size:24px;line-height:1;cursor:pointer}
+.eight-week-carousel-controls>button:disabled{opacity:.28;cursor:default}
+.eight-week-carousel-dots{display:flex;align-items:center;gap:9px}
+.eight-week-carousel-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer}
+.eight-week-carousel-dots button[data-active="true"]{width:20px;border-radius:8px;background:#e05a2b;box-shadow:0 0 12px rgba(224,90,43,.4)}
+.eight-week-stage-card[data-active="true"]{border-color:rgba(224,90,43,.8);box-shadow:0 0 0 1px rgba(224,90,43,.2),0 12px 30px rgba(0,0,0,.18)}
+.eight-week-stage-carousel{scrollbar-width:none;scroll-padding-left:2px;overscroll-behavior-inline:contain}
+.eight-week-stage-carousel::-webkit-scrollbar{display:none}
+.eight-week-compact-intro .eight-week-timeline-heading{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.15}
+.eight-week-compact-intro .eight-week-method-intro{max-width:62ch;margin:0;color:rgba(242,239,232,.72);font-size:14px;line-height:1.55}
+.eight-week-benefits--active ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;list-style:none;padding:0}
+.eight-week-benefits--active li{padding:10px 12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);line-height:1.45}
+.eight-week-benefits--active li:last-child{grid-column:1/-1}
+@media(max-width:680px){
+ .eight-week-stage-carousel{gap:12px;margin-right:-18px;padding:2px 18px 12px 2px;scroll-snap-type:x mandatory;touch-action:pan-x pan-y}
+ .eight-week-stage-card{flex:0 0 84%;width:84%;scroll-snap-align:start}
+ .eight-week-carousel-controls{margin:0 0 16px}
+ .eight-week-compact-intro{gap:7px;margin-bottom:12px}
+ .eight-week-compact-intro .eight-week-timeline-heading{font-size:22px}
+ .eight-week-compact-intro .eight-week-method-intro{font-size:13px;line-height:1.5}
+ .eight-week-benefits--active ul{grid-template-columns:1fr 1fr;gap:7px}
+ .eight-week-benefits--active li{padding:9px;font-size:12px}
+ .eight-week-benefits--active li:last-child{grid-column:1/-1}
+}
