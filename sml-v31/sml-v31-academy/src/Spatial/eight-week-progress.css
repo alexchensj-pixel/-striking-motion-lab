@@ -520,3 +520,35 @@
  .eight-week-benefits--active li{padding:9px;font-size:12px}
  .eight-week-benefits--active li:last-child{grid-column:1/-1}
 }
+
+
+/* Approved mobile reference: compact phase cards, two-column preview and clean benefits block. */
+@media(max-width:680px){
+ .eight-week-progress .eight-week-coach-cycle,
+ .eight-week-progress .eight-week-session-count,
+ .eight-week-progress .eight-week-card-why{display:none!important}
+ .eight-week-progress .eight-week-compact-intro{gap:5px;margin:0 0 10px}
+ .eight-week-progress .eight-week-timeline-heading{font-size:20px;line-height:1.12}
+ .eight-week-progress .eight-week-method-intro{font-size:12px;line-height:1.35}
+ .eight-week-progress .eight-week-carousel-hint{margin:10px 0 8px;font-size:9px;letter-spacing:.08em}
+ .eight-week-progress .eight-week-stage-carousel{gap:8px;margin-right:-18px;padding:2px 18px 10px 2px;scroll-padding-left:2px}
+ .eight-week-progress .eight-week-stage-card{flex:0 0 52%;width:52%;min-width:0;padding:13px 11px 14px;border-radius:16px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading{grid-template-columns:27px minmax(0,1fr);gap:7px;margin:0 0 9px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-number{font-size:27px;line-height:1}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-method{font-size:7px;line-height:1.3;letter-spacing:.09em;margin:0 0 3px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-title{font-size:17px;line-height:1.08;letter-spacing:-.02em}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-hook{font-size:11px;line-height:1.3;margin-top:4px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns{grid-template-columns:1fr 1fr;gap:8px;margin:0}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns .eight-week-layer{font-size:10px;line-height:1.35;margin:0}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns .eight-week-layer strong{font-size:8px;letter-spacing:.1em;margin-bottom:4px}
+ .eight-week-progress .eight-week-carousel-controls{gap:12px;margin:0 0 12px}
+ .eight-week-progress .eight-week-carousel-controls>button{width:30px;height:30px;font-size:20px}
+ .eight-week-progress .eight-week-carousel-dots{gap:8px}
+ .eight-week-progress .eight-week-carousel-dots button{width:7px;height:7px}
+ .eight-week-progress .eight-week-carousel-dots button[data-active="true"]{width:16px}
+ .eight-week-progress .eight-week-benefits--active{margin:10px 0 0;padding:13px 12px;border:1px solid rgba(224,90,43,.38);border-radius:14px;background:rgba(224,90,43,.045)}
+ .eight-week-progress .eight-week-benefits--active h3{font-size:15px;line-height:1.2;margin:0 0 9px}
+ .eight-week-progress .eight-week-benefits--active ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px;padding:0;margin:0;list-style:none;font-size:10px;line-height:1.3}
+ .eight-week-progress .eight-week-benefits--active li{padding:7px 6px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025)}
+ .eight-week-progress .eight-week-benefits--active>p{font-size:9px;line-height:1.35;margin:8px 0 0}
+}
