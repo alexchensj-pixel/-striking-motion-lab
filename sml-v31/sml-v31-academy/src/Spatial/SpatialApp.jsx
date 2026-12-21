@@ -258,7 +258,7 @@ function App() {
       <span className="top-index">SPATIAL EXPERIENCE / 001</span>
     </header>
 
-    {!bookingVisible && <button className="quick-booking" type="button" onClick={() => go('reserva')}><span>RESERVAR</span><span aria-hidden="true">↗</span></button>}
+    {!bookingVisible && <button className="quick-booking" type="button" onClick={() => go('reserva')}><span>RESERVAR</span><span aria-hidden="true">⌁</span></button>}
     <main id="contenido">
       <>
       <Chapter id="entrada" className="spatial-chapter spatial-chapter--entry">
@@ -271,7 +271,7 @@ function App() {
             <p className="hero-context">También organizo grupos reducidos. Ya he organizado grupos en Metropolitano y Parque de Roma.</p>
             <div className="hero-actions hero-actions--editorial hero-zone-actions">
               <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar primera sesión</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
-              <a className="hero-zone-whatsapp" href={waLink('Hola, me gustaría saber si entrenas en mi zona. Estoy en: ')} target="_blank" rel="noopener noreferrer">¿Entrenas en mi zona? Consúltamelo por WhatsApp <span aria-hidden="true">↗</span></a>
+              <a className="hero-zone-whatsapp" href={waLink('Hola, me gustaría saber si entrenas en mi zona. Estoy en: ')} target="_blank" rel="noopener noreferrer">¿Entrenas en mi zona? Consúltamelo por WhatsApp <span aria-hidden="true">⌁</span></a>
             </div>
             <p className="hero-location-note">Grupos reducidos · Metropolitano y Parque de Roma</p>
             {heroReviews.length > 0 && <section className="hero-review-proof" aria-label="Reseñas de Google">
@@ -424,7 +424,7 @@ function App() {
                 <button type="button" aria-label="Fase siguiente" disabled={progressStageIndex === stages.length - 1} onClick={() => scrollToProgressStage(Math.min(stages.length - 1, progressStageIndex + 1))}>›</button>
               </div>
               <div className="eight-week-benefits eight-week-benefits--active">
-                <h3>En 8 semanas llegas a…</h3><ul className="eight-week-benefit-icons"><li><span aria-hidden="true">ϟ</span><strong>Mejor<br/>condición física</strong></li><li><span aria-hidden="true">◎</span><strong>Técnica sólida<br/>y más control</strong></li><li><span aria-hidden="true">⬡</span><strong>Confianza real<br/>al golpear</strong></li><li><span aria-hidden="true">↗</span><strong>Base para seguir<br/>progresando</strong></li></ul>
+                <h3>En 8 semanas llegas a…</h3><ul className="eight-week-benefit-icons"><li><span aria-hidden="true">ϟ</span><strong>Mejor<br/>condición física</strong></li><li><span aria-hidden="true">◎</span><strong>Técnica sólida<br/>y más control</strong></li><li><span aria-hidden="true">⬡</span><strong>Confianza real<br/>al golpear</strong></li><li><span aria-hidden="true">⌁</span><strong>Base para seguir<br/>progresando</strong></li></ul>
                 <p>El ritmo de tu progreso depende de tu punto de partida y de cuántas veces entrenes por semana.</p>
               </div>
             </div>
@@ -441,7 +441,7 @@ function App() {
             <div><p className="eyebrow">CONTINUIDAD ENTRE SESIONES</p><h3 id="eight-week-academy-title">Tu progreso continúa con MI SML Academy</h3><p>No tienes que esperar a la siguiente clase para seguir mejorando.</p></div>
             <ol><li><strong>OBSERVA</strong><span>Revisa los vídeos de tus entrenamientos.</span></li><li><strong>ESTUDIA</strong><span>Entiende las explicaciones y correcciones.</span></li><li><strong>PRACTICA</strong><span>Repasa con ejercicios sencillos.</span></li><li><strong>COMPRUEBA</strong><span>Vuelve a entrenar y nota qué ha mejorado.</span></li></ol>
           </section>
-          <div className="eight-week-first-session"><h3>Tu primera vez, sin compromiso</h3><p>Sin experiencia previa y a tu ritmo.</p><p>Descubre cómo entrenamos, conoce tu punto de partida y prueba una sesión individual.</p><strong>35 € · Descontables del primer mes si continúas con un plan.</strong><a href="#reserva">Reservar mi primera vez · 35 € <span aria-hidden="true">↗</span></a></div>
+          <div className="eight-week-first-session"><h3>Tu primera vez, sin compromiso</h3><p>Sin experiencia previa y a tu ritmo.</p><p>Descubre cómo entrenamos, conoce tu punto de partida y prueba una sesión individual.</p><strong>35 € · Descontables del primer mes si continúas con un plan.</strong><a href="#reserva">Reservar mi primera vez · 35 € <span aria-hidden="true">⌁</span></a></div>
         </section>
 
                 {activeService === 'individual' && selectedMonthlyPlan && <div className="pricing-sticky-summary" aria-live="polite">
@@ -621,7 +621,7 @@ function App() {
         <p className="eyebrow">{reserva.subtitulo}</p><h2>{reserva.titulo}</h2><p className="lead">{reserva.texto} No necesitas experiencia ni traer material.</p>
         <div className="booking-calendar" aria-label="Disponibilidad y reserva según el formato elegido">
           <div className="booking-calendar-heading"><span className="eyebrow">{activeService === 'individual' ? 'TU SESIÓN DE 35 €' : 'TU RESERVA'}</span><h3>{activeService === 'individual' ? 'Entrenamiento 1:1' : activeService === 'parejas' ? 'Entrenamiento en pareja' : 'Grupo reducido'}</h3><p>Formato {selectedFormatLabel} · {selectedFrequencyLabel}. {activeService === 'individual' ? 'Puedes consultar el calendario para reservar tu primera sesión.' : 'La disponibilidad y las condiciones se confirman por WhatsApp para este formato.'}</p>{activeService === 'individual' && <p className="booking-credit-highlight">Si contratas un plan mensual, <strong>descontaremos los 35 € de esta sesión del primer mes.</strong></p>}<p className='booking-location-hint'>¿Prefieres entrenar cerca de ti? Las sesiones privadas son a domicilio o al aire libre, según tu zona. Los grupos se organizan según la demanda. <a href={waLink('Hola, quiero consultar entrenamiento en mi zona. Estoy en: ')} target='_blank' rel='noopener noreferrer'>Dime dónde estás ↗</a></p></div>
-          {activeService === 'individual' ? <><Calendly url={site.calendly} fallbackHref={site.calendlyBase} /><a className="booking-selection-message" href={waLink(`Hola, voy a reservar una sesión inicial 1:1 de 35 €. Mi frecuencia prevista es ${selectedFrequencyLabel}. Quiero que tengas en cuenta esta preferencia para orientarme con el plan.`)} target="_blank" rel="noopener noreferrer">Enviar mi frecuencia por WhatsApp ↗</a></> : <a className="session-booking-cta" href={waLink(`Hola, quiero consultar disponibilidad para ${activeService === 'parejas' ? 'entrenar en pareja' : 'entrenar en grupo reducido'}, ${selectedFrequencyLabel}. ¿Qué opciones hay en mi zona?`)} target="_blank" rel="noopener noreferrer">Consultar disponibilidad por WhatsApp <span aria-hidden="true">↗</span></a>}
+          {activeService === 'individual' ? <><Calendly url={site.calendly} fallbackHref={site.calendlyBase} /><a className="booking-selection-message" href={waLink(`Hola, voy a reservar una sesión inicial 1:1 de 35 €. Mi frecuencia prevista es ${selectedFrequencyLabel}. Quiero que tengas en cuenta esta preferencia para orientarme con el plan.`)} target="_blank" rel="noopener noreferrer">Enviar mi frecuencia por WhatsApp ↗</a></> : <a className="session-booking-cta" href={waLink(`Hola, quiero consultar disponibilidad para ${activeService === 'parejas' ? 'entrenar en pareja' : 'entrenar en grupo reducido'}, ${selectedFrequencyLabel}. ¿Qué opciones hay en mi zona?`)} target="_blank" rel="noopener noreferrer">Consultar disponibilidad por WhatsApp <span aria-hidden="true">⌁</span></a>}
         </div>
         <div className="booking-grid booking-grid--secondary"><article><h3>¿No encuentras un horario que te encaje?</h3><p>Escríbeme y buscamos una alternativa. También puedo orientarte si todavía no sabes qué modalidad elegir.</p><a className="secondary-cta" href={waLink(`Hola, he consultado disponibilidad para formato ${selectedFormatLabel}, ${selectedFrequencyLabel}, pero no encuentro un horario que me encaje. ¿Podemos buscar una alternativa?`)} target="_blank" rel="noopener noreferrer">Consultar otro horario por WhatsApp ↗</a></article></div>
         <h3 className="subsection-title booking-steps-title">Antes, durante y después</h3><ol className="booking-steps">{reserva.despues.map((item, i) => <li key={i}>{item}</li>)}</ol>
