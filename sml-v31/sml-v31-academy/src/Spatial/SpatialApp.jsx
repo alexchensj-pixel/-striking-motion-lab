@@ -267,8 +267,8 @@ function App() {
           <div className="hero-spatial-copy">
             <p className="hero-overline">{hero.kicker}</p>
             <h1>{spatialHeroTitle.map((line, i) => <React.Fragment key={line}>{line}{i < spatialHeroTitle.length - 1 && <br/>}</React.Fragment>)}</h1>
-            <p className="hero-subtitle">Entrenamiento privado en Madrid: a domicilio o al aire libre, según tu zona.</p>
-            <p className="hero-context">También organizo grupos reducidos. Ya he organizado grupos en Metropolitano y Parque de Roma.</p>
+            <p className="hero-subtitle">Aprende a golpear correctamente, defenderte y mejorar tu condición física.</p>
+            <p className="hero-context">Empieza desde cero, sin experiencia previa. Entrenamiento privado a domicilio o al aire libre, según tu zona; también organizo grupos reducidos.</p>
             <div className="hero-actions hero-actions--editorial hero-zone-actions">
               <a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>Reservar primera sesión</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
               <a className="hero-zone-whatsapp" href={waLink('Hola, me gustaría saber si entrenas en mi zona. Estoy en: ')} target="_blank" rel="noopener noreferrer">¿Entrenas en mi zona? Consúltamelo por WhatsApp <span aria-hidden="true">⌁</span></a>
