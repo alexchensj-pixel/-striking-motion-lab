@@ -617,3 +617,25 @@
  .eight-week-progress .eight-week-benefits--active ul.eight-week-benefit-icons li strong{font-family:inherit;font-size:10px;font-weight:500;line-height:1.35;letter-spacing:-.012em}
  .eight-week-progress .eight-week-benefits--active>p{font-family:inherit;font-size:10px;font-weight:400;line-height:1.4;letter-spacing:-.005em}
 }
+
+
+/* Final proportional polish based on the live mobile preview. */
+@media(max-width:680px){
+ .eight-week-progress .eight-week-stage-card{padding:13px 12px 14px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading{grid-template-columns:42px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:10px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-number{font-size:25px;line-height:1;letter-spacing:-.04em}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-method{font-size:8px;line-height:1.25;letter-spacing:.065em;margin-bottom:4px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-title{font-size:16px;line-height:1.12;letter-spacing:-.025em;font-weight:720;max-width:18ch}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-hook{font-size:10.5px;line-height:1.28;margin-top:4px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns{gap:10px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns .eight-week-layer{font-size:11.5px;line-height:1.38}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns .eight-week-layer strong{font-size:9px;letter-spacing:.075em;margin-bottom:5px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns .eight-week-stage-feel{padding-left:9px}
+ .eight-week-progress .eight-week-carousel-controls{margin-bottom:8px}
+ .eight-week-progress .eight-week-benefits--active{margin-top:7px;padding:12px 10px 10px}
+ .eight-week-progress .eight-week-benefits--active h3{font-size:15px;margin-bottom:8px}
+ .eight-week-progress .eight-week-benefits--active ul.eight-week-benefit-icons li{min-height:68px;padding:0 3px}
+ .eight-week-progress .eight-week-benefit-icons li span{font-size:22px;line-height:1.05;display:block;min-height:24px}
+ .eight-week-progress .eight-week-benefit-icons li strong{font-size:9.5px;line-height:1.28}
+ .eight-week-progress .eight-week-benefits--active>p{font-size:9.5px;line-height:1.35;margin-top:7px}
+}
