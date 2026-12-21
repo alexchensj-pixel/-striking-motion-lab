@@ -341,7 +341,7 @@ function App() {
               ],
               2: [
                 { weeks: 'SEM. 1–2', title: 'Tus primeros golpes', hook: 'Al principio cuesta coordinarlo todo, y es normal.', learn: 'Aprendes a colocarte, a proteger la cara con las manos y a dar tus primeros golpes.', feel: 'Más equilibrio y salir con la cabeza desconectada del día.', why: 'Tu cerebro aprende un movimiento nuevo. Al corregirlo en el momento, evitas fijar errores desde el principio.' },
-                { weeks: 'SEM. 3–4', title: 'Empiezas a fluir', hook: 'Parece fácil hasta que lo pruebas, y cuando sale, engancha.', learn: 'Unes puños y patadas, giras la cadera y coordinas cada movimiento.', feel: 'Sudas, trabajas tu resistencia y la sesión se pasa rápido.', why: 'Al repetir el movimiento con correcciones, tu cuerpo va encontrando una forma cada vez más natural de hacerlo.' },
+                { weeks: 'SEM. 3–4', title: 'Enlaza y mejora tu técnica', hook: 'Ganas coordinación y control del movimiento.', learn: 'Unes golpes, patadas y desplazamientos con más fluidez.', feel: 'Más equilibrio y control en cada movimiento.', why: 'Al repetir el movimiento con correcciones, tu cuerpo va encontrando una forma cada vez más natural de hacerlo.' },
                 { weeks: 'SEM. 5–6', title: 'Reaccionas', hook: 'Ya no solo recuerdas movimientos: empiezas a reaccionar a lo que sucede.', learn: 'Bloqueas, esquivas y respondes en ejercicios guiados.', feel: 'Más reflejos y más seguridad al saber cómo responder en cada ejercicio.', why: 'Tienes que reconocer una señal, elegir una respuesta y ejecutarla. Practicar esa secuencia mejora tu capacidad de decidir bajo presión.' },
                 { weeks: 'SEM. 7–8', title: 'Lo haces tú', hook: 'Con más control y calma.', learn: 'Combinas golpes, defensas y movimientos.', feel: 'Más fuerza, más energía y más confianza en lo que tu cuerpo puede hacer. «Esto no lo habría hecho antes».', why: 'La práctica constante y el descanso entre sesiones ayudan a consolidar lo aprendido.' }
               ],
@@ -424,7 +424,7 @@ function App() {
                 <button type="button" aria-label="Fase siguiente" disabled={progressStageIndex === stages.length - 1} onClick={() => scrollToProgressStage(Math.min(stages.length - 1, progressStageIndex + 1))}>›</button>
               </div>
               <div className="eight-week-benefits eight-week-benefits--active">
-                <h3>En 8 semanas llegas a…</h3><ul>{outcomeItems.map((item) => <li key={item}>{item}</li>)}</ul>
+                <h3>En 8 semanas llegas a…</h3><ul className="eight-week-benefit-icons"><li><span aria-hidden="true">ϟ</span><strong>Mejor<br/>condición física</strong></li><li><span aria-hidden="true">◎</span><strong>Técnica sólida<br/>y más control</strong></li><li><span aria-hidden="true">⬡</span><strong>Confianza real<br/>al golpear</strong></li><li><span aria-hidden="true">↗</span><strong>Base para seguir<br/>progresando</strong></li></ul>
                 <p>El ritmo de tu progreso depende de tu punto de partida y de cuántas veces entrenes por semana.</p>
               </div>
             </div>
