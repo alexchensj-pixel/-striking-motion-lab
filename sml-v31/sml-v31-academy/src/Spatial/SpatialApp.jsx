@@ -19,6 +19,7 @@ import './inline-group-map.css';
 import './training-step-visuals.css';
 import './mobile-refinement.css';
 import './eight-week-progress.css';
+import './eight-week-editorial-layout.css';
 import './conversion-clarity-blocks.css';
 import { trainingStepVisual } from './trainingVisuals.js';
 import PlanDeck from './PlanDeck.jsx';
