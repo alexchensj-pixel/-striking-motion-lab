@@ -20,6 +20,7 @@ import './training-step-visuals.css';
 import './mobile-refinement.css';
 import './eight-week-progress.css';
 import './eight-week-editorial-layout.css';
+import './editorial-entry-links.css';
 import './conversion-clarity-blocks.css';
 import { trainingStepVisual } from './trainingVisuals.js';
 import PlanDeck from './PlanDeck.jsx';
@@ -314,6 +315,7 @@ function App() {
               <span className="pricing-format-image"><img src="/Grupo_parejas_poster.jpg" alt="" loading="lazy"/></span><span className="pricing-format-copy"><strong>Grupos reducidos</strong><small>Aprende acompañado · máx. 4</small></span>
             </button>
           </nav>
+          <a className="editorial-inline-link" href="/metodo#modalidades">Cómo funciona cada modalidad <span aria-hidden="true">↗</span></a>
         </div>
 <div className="format-frequency-choice">
             <div className="format-frequency-heading"><span className="eyebrow">PASO 2 · FRECUENCIA</span><h3>¿Cuántos días quieres entrenar?</h3><p>Con el formato elegido, ahora defines tu ritmo semanal. El plan y el precio se actualizan con esta selección.</p></div>
@@ -455,6 +457,7 @@ function App() {
             <div id="planes-mensuales" className="plan-cards-heading">
               <div><p className="eyebrow">TU PLAN 1:1 · {progressFrequency} {progressFrequency === 1 ? 'DÍA' : 'DÍAS'} POR SEMANA</p><h3 className="subsection-title">Elige cómo continuar.</h3></div>
               <p>Tu plan, precio y seguimiento según la frecuencia que has elegido.</p>
+              <a className="editorial-inline-link" href="/metodo#seguimiento">Qué incluye el seguimiento <span aria-hidden="true">↗</span></a>
             </div>
             <div className="monthly-plans-deck"><PlanDeck className="training-grid monthly-grid plan-grid" activePlanId={progressFrequency === 1 ? 'arsenal' : progressFrequency === 2 ? 'striker' : 'fight-iq'}>
               {monthlyPlans.filter((plan) => plan.sesionesSemana === progressFrequency).map((plan) => {
