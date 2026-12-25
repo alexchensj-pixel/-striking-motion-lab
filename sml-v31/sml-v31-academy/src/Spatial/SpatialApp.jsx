@@ -323,126 +323,13 @@ function App() {
               {[1, 2, 3].map((frequency) => <button key={frequency} type="button" className={`${progressFrequency === frequency ? 'is-active' : ''} ${activeService === 'individual' && frequency === 2 ? 'is-recommended' : ''}`} aria-pressed={progressFrequency === frequency} onClick={() => setProgressFrequency(frequency)}>{activeService === 'individual' && frequency === 2 && <em className="eight-week-recommended">MÁS ELEGIDO</em>}<strong>{frequency}</strong><span>{frequency === 1 ? 'día / semana' : 'días / semana'}</span></button>)}
             </div>
           </div>
-        <section className="eight-week-progress" aria-labelledby="eight-week-title">
-          <div className="eight-week-outcomes-timeline">
-
-          
-
-          {(() => {
-            const progress = {
-              1: { sessions: '8 sesiones · 1 por semana' },
-              2: { sessions: '16 sesiones · 2 por semana' },
-              3: { sessions: '24 sesiones · 3 por semana' }
-            }[progressFrequency];
-            const progressions = {
-              1: [
-                { weeks: 'SEM. 1–2', title: 'Te familiarizas', hook: 'Cada movimiento nuevo es un pequeño reto.', learn: 'Aprendes a colocarte, proteger la cara con las manos y lanzar golpes rectos.', feel: 'Más equilibrio y confianza para empezar.', why: 'Tu cerebro aprende un movimiento nuevo. La corrección en el momento ayuda a no fijar errores.' },
-                { weeks: 'SEM. 3–4', title: 'Encuentras el ritmo', hook: 'Empiezas a reconocer los movimientos y a repetirlos con más seguridad.', learn: 'Practicas golpes rectos y añades movimientos sencillos de piernas.', feel: 'Más soltura al moverte y una mejor adaptación al esfuerzo.', why: 'Repetir una habilidad en distintas sesiones permite practicarla sin acumular toda la carga de golpe.' },
-                { weeks: 'SEM. 5–6', title: 'Añades respuestas', hook: 'Empiezas a entender que también puedes protegerte y cambiar de posición.', learn: 'Practicas bloqueos y pasos sencillos para salir de la línea de ataque.', feel: 'Más atención y seguridad en ejercicios conocidos.', why: 'Practicar una respuesta concreta ante una señal ayuda a reconocerla y ejecutarla con más claridad.' },
-                { weeks: 'SEM. 7–8', title: 'Construyes tu base', hook: 'Ya tienes referencias para seguir aprendiendo.', learn: 'Juntas los movimientos básicos en secuencias cortas y controladas.', feel: 'Más confianza, mejor coordinación y una base para continuar.', why: 'La práctica regular y el descanso entre sesiones ayudan a consolidar lo aprendido.' }
-              ],
-              2: [
-                { weeks: 'SEM. 1–2', title: 'Tus primeros golpes', hook: 'Al principio cuesta coordinarlo todo, y es normal.', learn: 'Aprendes a colocarte, a proteger la cara con las manos y a dar tus primeros golpes.', feel: 'Más equilibrio y salir con la cabeza desconectada del día.', why: 'Tu cerebro aprende un movimiento nuevo. Al corregirlo en el momento, evitas fijar errores desde el principio.' },
-                { weeks: 'SEM. 3–4', title: 'Enlaza y mejora tu técnica', hook: 'Ganas coordinación y control del movimiento.', learn: 'Unes golpes, patadas y desplazamientos con más fluidez.', feel: 'Más equilibrio y control en cada movimiento.', why: 'Al repetir el movimiento con correcciones, tu cuerpo va encontrando una forma cada vez más natural de hacerlo.' },
-                { weeks: 'SEM. 5–6', title: 'Reaccionas', hook: 'Ya no solo recuerdas movimientos: empiezas a reaccionar a lo que sucede.', learn: 'Bloqueas, esquivas y respondes en ejercicios guiados.', feel: 'Más reflejos y más seguridad al saber cómo responder en cada ejercicio.', why: 'Tienes que reconocer una señal, elegir una respuesta y ejecutarla. Practicar esa secuencia mejora tu capacidad de decidir bajo presión.' },
-                { weeks: 'SEM. 7–8', title: 'Lo haces tú', hook: 'Con más control y calma.', learn: 'Combinas golpes, defensas y movimientos.', feel: 'Más fuerza, más energía y más confianza en lo que tu cuerpo puede hacer. «Esto no lo habría hecho antes».', why: 'La práctica constante y el descanso entre sesiones ayudan a consolidar lo aprendido.' }
-              ],
-              3: [
-                { weeks: 'SEM. 1–2', title: 'Asientas las bases', hook: 'Más repeticiones te permiten familiarizarte antes con los movimientos.', learn: 'Practicas la posición, la protección de la cara y los golpes rectos desde distintos ejercicios.', feel: 'Más coordinación y comodidad al moverte.', why: 'La repetición distribuida en varias sesiones ofrece más oportunidades para corregir y consolidar el movimiento.' },
-                { weeks: 'SEM. 3–4', title: 'Conectas movimientos', hook: 'Los golpes empiezan a enlazarse y el cuerpo encuentra continuidad.', learn: 'Combinas puños y patadas, coordinas la cadera y trabajas entradas y salidas.', feel: 'Más ritmo, agilidad y capacidad para sostener el esfuerzo.', why: 'Practicar combinaciones en diferentes secuencias ayuda a coordinar sus partes y ejecutarlas con continuidad.' },
-                { weeks: 'SEM. 5–6', title: 'Respondes con soltura', hook: 'Ya no solo ejecutas: empiezas a elegir cómo responder.', learn: 'Alternas bloqueos, esquivas y contraataques en ejercicios guiados variados.', feel: 'Más reflejos, concentración y seguridad en los ejercicios.', why: 'Variar las señales y las respuestas entrena la atención y la selección de movimientos adecuados.' },
-                { weeks: 'SEM. 7–8', title: 'Integras lo aprendido', hook: 'Más práctica te da más oportunidades de aplicar cada corrección.', learn: 'Combinas golpes, defensas y desplazamientos en secuencias más completas.', feel: 'Más fuerza, energía, coordinación y confianza al moverte.', why: 'La práctica constante, con descanso suficiente, ayuda a afianzar habilidades y mantener la calidad del movimiento.' }
-              ]
-            };
-            const stages = progressions[progressFrequency];
-            const outcomeItems = ({
-              1: ['Familiarizarte con los movimientos básicos y ganar equilibrio.', 'Aprender a colocar las manos y lanzar golpes rectos con control.', 'Empezar a enlazar movimientos sencillos sin perder la postura.', 'Acostumbrarte al esfuerzo y terminar con una base para seguir progresando.'],
-              2: ['Mejorar tu condición física y sentirte más fuerte.', 'Ganar coordinación, equilibrio y control corporal.', 'Enlazar puños y patadas con más continuidad.', 'Aprender a bloquear, esquivar y responder en ejercicios guiados.', 'Ganar confianza al comprobar lo que eres capaz de aprender.'],
-              3: ['Acumular más práctica y mejorar tu condición física.', 'Coordinar golpes, patadas y desplazamientos con mayor soltura.', 'Consolidar combinaciones y respuestas con más continuidad.', 'Adaptarte a ejercicios variados sin perder el control técnico.', 'Ganar confianza al aplicar lo aprendido con mayor fluidez.']
-            })[progressFrequency];
-            return <div className="eight-week-detail" aria-live="polite">
-              
-              <div className="eight-week-compact-intro">
-                <h3 className="eight-week-timeline-heading">Tu progreso en 4 fases</h3>
-                <p className="eight-week-method-intro">De aprender a ejecutar a aplicar lo aprendido. El contenido y el ritmo se adaptan a tu punto de partida y a los días que entrenes.</p>
-                <div className="eight-week-coach-cycle" aria-label="Cómo interviene el entrenador"><span>OBSERVAR</span><i>→</i><span>IDENTIFICAR</span><i>→</i><span>INTERVENIR</span><i>→</i><span>PRACTICAR</span><i>→</i><span>COMPROBAR</span><i>→</i><span>TRANSFERIR</span></div>
-                <p className="eight-week-session-count">{progress.sessions}</p>
-              </div>
-              <div className="eight-week-carousel-hint">DESLIZA PARA VER LAS 4 FASES <span aria-hidden="true">→</span></div>
-              <div
-                ref={phaseCarouselRef}
-                className="eight-week-stage-carousel"
-                aria-label="Progresión de aprendizaje. Desliza horizontalmente para ver cada fase."
-                onScroll={(event) => {
-                  const track = event.currentTarget;
-                  let nearest = 0; let distance = Infinity;
-                  Array.from(track.children).forEach((card, index) => {
-                    const nextDistance = Math.abs(card.offsetLeft - track.offsetLeft - track.scrollLeft);
-                    if (nextDistance < distance) { distance = nextDistance; nearest = index; }
-                  });
-                  setProgressStageIndex(nearest);
-                }}
-                onTouchStart={(event) => {
-                  if (event.touches.length !== 1) return;
-                  const touch = event.touches[0];
-                  phaseTouchStartRef.current = {
-                    x: touch.clientX,
-                    y: touch.clientY,
-                    scrollLeft: event.currentTarget.scrollLeft,
-                    horizontal: false,
-                  };
-                }}
-                onTouchMove={(event) => {
-                  const start = phaseTouchStartRef.current;
-                  if (!start || event.touches.length !== 1) return;
-                  const touch = event.touches[0];
-                  const dx = touch.clientX - start.x;
-                  const dy = touch.clientY - start.y;
-                  if (!start.horizontal && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.15) start.horizontal = true;
-                  if (start.horizontal) {
-                    event.preventDefault();
-                    event.currentTarget.scrollLeft = start.scrollLeft - dx;
-                  }
-                }}
-                onTouchEnd={() => { phaseTouchStartRef.current = null; }}
-                onTouchCancel={() => { phaseTouchStartRef.current = null; }}
-              >
-                {stages.map((stage, index) => <article key={stage.weeks} data-active={progressStageIndex === index} className="eight-week-active-stage eight-week-stage-card">
-                  <div className="eight-week-active-heading">
-                    <span className="eight-week-active-number">0{index + 1}</span>
-                    <div><p className="eight-week-stage-method">{['NIVEL 01 · CONTROL MOTOR','NIVEL 02 · BIOMECÁNICA','NIVEL 03 · APRENDIZAJE TÁCTICO','INTEGRACIÓN · TRANSFERENCIA'][index]}</p><h4 className="eight-week-stage-title">{stage.title}</h4><p className="eight-week-stage-hook">{stage.hook}</p></div>
-                  </div>
-                  <div className="eight-week-active-columns">
-                    <p className="eight-week-layer"><strong>HACES</strong><span>{stage.learn}</span></p>
-                    <p className="eight-week-layer eight-week-stage-feel"><strong>NOTARÁS</strong><span>{stage.feel}</span></p>
-                  </div>
-                  
-                  <details className="eight-week-card-why"><summary>Por qué funciona</summary><p>{stage.why}</p></details>
-                </article>)}
-              </div>
-              <div className="eight-week-carousel-controls" aria-label="Navegación por las cuatro fases">
-                <button type="button" aria-label="Fase anterior" disabled={progressStageIndex === 0} onClick={() => scrollToProgressStage(Math.max(0, progressStageIndex - 1))}>‹</button>
-                <div className="eight-week-carousel-dots">{stages.map((stage, index) => <button key={stage.weeks} type="button" aria-label={`Ver fase ${index + 1}`} aria-current={progressStageIndex === index ? 'step' : undefined} data-active={progressStageIndex === index} onClick={() => scrollToProgressStage(index)} />)}</div>
-                <button type="button" aria-label="Fase siguiente" disabled={progressStageIndex === stages.length - 1} onClick={() => scrollToProgressStage(Math.min(stages.length - 1, progressStageIndex + 1))}>›</button>
-              </div>
-              <div className="eight-week-benefits eight-week-benefits--active">
-                <h3>En 8 semanas llegas a…</h3><ul className="eight-week-benefit-icons"><li><span aria-hidden="true">ϟ</span><strong>Mejor<br/>condición física</strong></li><li><span aria-hidden="true">◎</span><strong>Técnica sólida<br/>y más control</strong></li><li><span aria-hidden="true">⬡</span><strong>Confianza real<br/>al golpear</strong></li><li><span aria-hidden="true">⌁</span><strong>Base para seguir<br/>progresando</strong></li></ul>
-                <p>El ritmo de tu progreso depende de tu punto de partida y de cuántas veces entrenes por semana.</p>
-              </div>
-            </div>
-          })()}
-          </div>
-          {activeService === 'individual' && <div className="eight-week-session-media"><img src={fotosSesion.individual[0].src} alt="Entrenamiento individual de Muay Thai con corrección técnica" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>}
-
+        <section className="eight-week-progress eight-week-progress--teaser" aria-labelledby="eight-week-title">
           <div className="eight-week-heading">
             <p className="eyebrow">ENTRENAMIENTO ADAPTADO A TU NIVEL</p>
             <h2 id="eight-week-title">Empieza desde tu nivel y construye una base sólida de Muay Thai.</h2>
-            <p><strong>Si nunca has entrenado, estás en el sitio correcto.</strong> Partimos de una evaluación inicial para conocer cómo te mueves, qué sabes hacer y qué necesitas trabajar. A partir de ahí, observamos, identificamos prioridades, intervenimos, practicamos y comprobamos tu evolución en cada sesión.</p>
+            <p><strong>Si nunca has entrenado, estás en el sitio correcto.</strong> Partimos de una evaluación inicial para conocer cómo te mueves, qué sabes hacer y qué necesitas trabajar. A partir de ahí, ajusto el entrenamiento a tu evolución.</p>
+            <a className="editorial-inline-link" href="/metodo#evolucion">Descubre cómo puedes evolucionar en 8 semanas <span aria-hidden="true">↗</span></a>
           </div>
-          <section className="eight-week-academy" aria-labelledby="eight-week-academy-title">
-            <div><p className="eyebrow">CONTINUIDAD ENTRE SESIONES</p><h3 id="eight-week-academy-title">Tu progreso continúa con MI SML Academy</h3><p>No tienes que esperar a la siguiente clase para seguir mejorando.</p></div>
-            <ol><li><strong>OBSERVA</strong><span>Revisa los vídeos de tus entrenamientos.</span></li><li><strong>ESTUDIA</strong><span>Entiende las explicaciones y correcciones.</span></li><li><strong>PRACTICA</strong><span>Repasa con ejercicios sencillos.</span></li><li><strong>COMPRUEBA</strong><span>Vuelve a entrenar y nota qué ha mejorado.</span></li></ol>
-          </section>
           <div className="eight-week-first-session"><h3>Tu primera vez, sin compromiso</h3><p>Sin experiencia previa y a tu ritmo.</p><p>Descubre cómo entrenamos, conoce tu punto de partida y prueba una sesión individual.</p><strong>35 € · Descontables del primer mes si continúas con un plan.</strong><a href="#reserva">Reservar mi primera vez · 35 € <span aria-hidden="true">⌁</span></a></div>
         </section>
 
