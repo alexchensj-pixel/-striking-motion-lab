@@ -1,10 +1,10 @@
-/* Arreglos sobre la web publicada: legibilidad, reseña en portada y calendario. Sin cambios de diseño. */
-#calendario { scroll-margin-top: 84px; }
+/* Portada: arreglos de lectura y reserva, sección «8 semanas» y bloques opcionales, sobre el diseño de siempre. */
+#calendario { scroll-margin-top: 0; }
 .hero-resena { display: grid; gap: 3px; max-width: 520px; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid rgba(255,255,255,.16); color: #f2efe8; text-decoration: none; }
 .hero-resena q { font-size: 14px; line-height: 1.45; quotes: "“" "”"; }
 .hero-resena small { font-size: 12px; color: rgba(255,255,255,.7); text-decoration: underline; text-underline-offset: 3px; }
 /* El 3D sigue en movimiento, pero ya no compite con el texto */
-.spatial-chapter--founder .founder-section, .spatial-chapter--booking .booking-section { background: rgba(5,6,8,.84) !important; }
+.spatial-chapter--founder .founder-section, .spatial-chapter--booking .booking-section, .spatial-chapter--booking .business-section { background: rgba(5,6,8,.84) !important; }
 .spatial-chapter--founder .founder-booking-cta { background: rgba(5,6,8,.84); box-sizing: border-box; }
 @media (max-width: 767px) { .spatial-chapter--founder .founder-booking-cta { padding: 24px 18px !important; } }
 
@@ -26,3 +26,60 @@
 }
 /* El aviso de deslizar pisaba la reseña */
 @media (min-width: 761px) { .spatial-chapter--entry .scroll-cue { display: none !important; } }
+
+/* 8 semanas: lo que promete la portada, explicado con fotos de sesiones reales */
+.semanas-section { background: rgba(5,6,8,.84) !important; }
+.semanas-dias { display: flex; gap: 8px; margin: 20px 0; }
+.semanas-dias button { flex: 1; max-width: 170px; min-height: 58px; padding: 8px; border: 1px solid rgba(255,255,255,.2); border-radius: 6px; background: rgba(255,255,255,.04); color: #f2efe8; cursor: pointer; }
+.semanas-dias button[aria-pressed="true"] { border-color: var(--orange); background: rgba(224,90,43,.18); }
+.semanas-dias strong, .semanas-dias small { display: block; }
+.semanas-dias strong { font-size: 17px; } .semanas-dias small { font-size: 12px; opacity: .75; }
+.semanas-fases { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.semanas-fases li { padding: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: 6px; background: rgba(12,14,18,.9); }
+.semanas-fases img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.semanas-fases li > div { padding: 14px; }
+.semanas-fases span { color: var(--orange); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+.semanas-fases h3 { margin: 5px 0; font-size: 20px; line-height: 1.15; }
+.semanas-fases p { margin: 0 !important; font-size: 15px !important; line-height: 1.45 !important; }
+.semanas-nota { margin-top: 16px !important; } .semanas-nota a { display: inline-block; color: #fff; text-decoration-color: var(--orange); text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .semanas-fases { grid-template-columns: 1fr; gap: 10px; }
+  .semanas-fases li { position: relative; padding-left: 112px; min-height: 112px; }
+  .semanas-fases img { position: absolute; top: 0; left: 0; width: 112px; height: 100%; aspect-ratio: auto; } /* la foto se adapta al texto, no al revés */
+}
+
+/* Bloques opcionales */
+.opcional { width: 100%; margin: 14px 0; box-sizing: border-box; }
+.opcional > summary { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 12px 18px; box-sizing: border-box; border: 1px solid rgba(255,255,255,.2); border-radius: 6px; background: rgba(14,16,20,.94); color: #f2efe8; cursor: pointer; list-style: none; }
+.opcional > summary::-webkit-details-marker { display: none; }
+.opcional > summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.opcional > summary strong, .opcional > summary small { display: block; }
+.opcional > summary strong { font-size: 17px; } .opcional > summary small { margin-top: 3px; font-size: 13px; line-height: 1.35; color: rgba(255,255,255,.72); }
+.opcional > summary i { flex: none; width: 14px; height: 14px; background: linear-gradient(var(--orange),var(--orange)) center/14px 2px no-repeat, linear-gradient(var(--orange),var(--orange)) center/2px 14px no-repeat; }
+.opcional[open] > summary i { background: linear-gradient(var(--orange),var(--orange)) center/14px 2px no-repeat; }
+.opcional__contenido { padding-top: 18px; }
+.spatial-chapter .business-section { min-height: 0 !important; }
+
+/* Estas secciones ya no caben en una pantalla: con la perspectiva 3D encima, algunos botones (Empresas) se veían
+   pero el toque se lo llevaba el fondo. Sin perspectiva, lo que se ve es lo que se pulsa. */
+.spatial-chapter--pricing, .spatial-chapter--founder, .spatial-chapter--booking { perspective: none; transform-style: flat; }
+:is(.spatial-chapter--pricing, .spatial-chapter--founder, .spatial-chapter--booking) :is(.stage, .journey-section) { transform-style: flat; }
+.spatial-chapter--booking .business-section > * { transform: none; }
+@media (min-width: 761px) { .spatial-chapter--pricing .training-card:nth-child(n) { transform: none; } }
+
+/* 8 semanas en ordenador: título, días y las cuatro fases caben en una pantalla */
+@media (min-width: 761px) {
+  .spatial-chapter--pricing .semanas-section { padding-top: 56px !important; padding-bottom: 40px !important; }
+  .spatial-chapter--pricing .semanas-section h2 { max-width: none; font-size: clamp(38px, 4.6vw, 64px) !important; }
+  .spatial-chapter--pricing .pricing-section { padding-top: 56px !important; }
+}
+/* Tarjetas de plan: las etiquetas se montaban unas sobre otras en portátiles */
+@media (min-width: 761px) and (max-width: 1599px) {
+  .plan-skill-panel { grid-template-columns: 84px minmax(0,1fr) !important; gap: 12px !important; padding: 12px !important; width: 100%; box-sizing: border-box; }
+  .plan-skill-stats { grid-template-columns: 1fr !important; gap: 9px !important; }
+  .plan-stat > span { margin-bottom: 4px !important; letter-spacing: .04em; }
+}
+@media (min-width: 761px) and (max-width: 1199px) {
+  .plan-skill-panel { grid-template-columns: 1fr !important; }
+  .plan-skill-visual { min-height: 0 !important; padding: 0 0 10px !important; border-right: 0 !important; }
+}
