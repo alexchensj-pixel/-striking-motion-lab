@@ -1,43 +1,718 @@
-// Contenido completo de SML Academy. Este módulo solo lo importa la función de servidor; no forma parte del bundle público.
+// Contenido de SML Academy. Única fuente de los textos: la web y el entrenador de MI SML leen de aquí.
+//
+// EL CURSO: 4 semanas × 3 días. Los días 1 y 2 traen dos lecciones; el día 3, un entrenamiento guiado con lo de la semana.
+// En total, 16 lecciones y 4 entrenamientos, más un extra de fuerza para quien va al gimnasio.
+//
+// La referencia son los rótulos que el entrenador escribe en sus vídeos. Si un texto y su vídeo no dicen lo mismo, manda el vídeo.
+//
+// - `title` es la clave de los enlaces (?lesson=…) y del progreso guardado en la ficha: no cambiarlo. Para mostrar otro nombre, `nombre`.
+// - `clave` es la del progreso guardado en el dispositivo. Las que llevan números vienen de la primera versión: no cambiarlas.
+// - `id` da nombre a su miniatura (mini-id.webp). `dia`: día de la semana en el que toca.
+// - `clips`: `id` es el archivo (id.mp4 / id.jpg). Los verticales llevan `y`, qué parte se ve (0 = arriba, 100 = abajo), y a veces
+//   `ratio`, la proporción visible, y `cerca`, el centro del cuerpo (x, y en %) y el aumento del botón «De cerca». Los que no llevan
+//   `y` ya están recortados (scripts/clips-academy.mjs). `lento`: empieza a media velocidad.
+// - `steps[].t`: segundo del vídeo en el que se ve ese paso; `clip`, en qué vídeo (0 si no se indica); `foto`, su miniatura;
+//   `quieto`: al tocarlo, el vídeo se para en esa postura.
+// - `lamina.marcas`: rótulos escritos sobre el dibujo, con el número de su paso. `x`,`y` = sitio del número; `a` = punto del
+//   cuerpo que señala (en %). El texto cae hacia fuera. `cadena`: une los puntos con una línea, en orden.
+// - `drill`: el reloj de la lección. Una ronda por cada elemento de `series`; `trabajo` y `descanso`, en segundos.
+// - Entrenamientos (`tipo: 'entreno'`): cada paso es una ronda, con el vídeo que se repite mientras dura (`clip`).
+
+export const CURSO = {
+  titular: ['Empiezas de cero.', 'Acabas entrenando por tu cuenta.'],
+  resumen: 'Boxeo y Muay Thai en casa, paso a paso. Cuatro semanas, tres días por semana, unos 15 minutos.',
+  alFinal: [
+    'Colocarte y moverte sin perder el equilibrio.',
+    'Dar cuatro golpes, tres patadas y la rodilla con todo el cuerpo.',
+    'Bloquear una patada y devolverla.',
+    'Unirlo todo y entrenar 12 minutos por tu cuenta.',
+  ],
+  paraTi: 'Si no has entrenado nunca, si te impone empezar en un gimnasio o si ya entrenas conmigo y quieres practicar entre sesiones.',
+  necesitas: 'Un hueco de dos metros y el móvil. Golpeas siempre al aire. Si tienes una lesión, consúltalo antes con un profesional.',
+  semana: [
+    { cuando: 'Días 1 y 2', que: 'Aprendes', como: 'Dos lecciones cortas cada día. Ves el movimiento, lo haces con el reloj y marcas lo que ya te sale.' },
+    { cuando: 'Día 3', que: 'Lo juntas', como: 'Un entrenamiento guiado con todo lo de la semana. Me ves en cada ronda y el reloj te avisa de los descansos.' },
+    { cuando: 'Entre medias', que: 'Descansas', como: 'Deja un día libre entre uno y otro. Si una semana no puedes, sigues donde lo dejaste.' },
+  ],
+};
+
 export const MODULES = [
   {
-    id: '01', title: 'Fundamentos de boxeo y Muay Thai', description: 'Empieza por la guardia, aprende a desplazarte y estudia los golpes y las patadas fundamentales.', duration: '9 lecciones',
+    id: '01', title: 'Semana 1',
+    cambio: 'Atreverte a empezar',
+    description: 'Te colocas, te mueves y das tus dos primeros golpes. Al principio se siente extraño. Es normal.',
+    alAcabar: 'Te mueves sin perder la guardia y te sale el 1-2.',
     lessons: [
-      { title: 'La guardia', short: 'Base, equilibrio y protección',
-        objective: "Adoptar una base estable desde la que puedas protegerte, moverte y recuperar la posición.", practice: "Practica 3 rondas de 20 segundos: adopta la guardia, descarga ligeramente el pie delantero y vuelve a apoyarlo sin inclinarte. Descansa 20 segundos.", advanceWhen: "Avanza cuando puedas mantener las manos arriba, respirar con normalidad y levantar/retirar el pie delantero sin perder claramente el equilibrio.", integrate: "Desde la guardia, haz un paso corto adelante y otro atrás; detente y recupera la misma protección.", commonErrors: [{"error": "Te tensas o te sientas demasiado sobre una pierna.", "correction": "Relaja hombros y rodillas; ajusta la base hasta poder moverte en ambas direcciones."}], foundation: ['La guardia es una posición de partida: debe permitirte protegerte, moverte y golpear sin quedarte rígido ni perder el equilibrio. La postura exacta cambia según la disciplina, la distancia y la acción que prepares.', 'Como referencia inicial, mantén el peso repartido de forma que puedas mover la pierna adelantada sin balancearte. No existe un porcentaje único válido para todas las guardias: ajusta la distribución según la técnica que vayas a realizar y la indicación del vídeo.', 'El objetivo no es quedarte rígido ni sentarte sobre la pierna trasera: busca una base estable desde la que puedas avanzar, retroceder, defender y recuperar la guardia.'], steps: [{title:'Colocación de los pies',text:'Coloca los pies en una separación cómoda y adopta la guardia que muestra el vídeo. Mantén las rodillas desbloqueadas y el tronco equilibrado; no fuerces una alineación rígida entre hombros y rodillas.'},{title:'Pierna trasera',text:'Orienta el pie trasero ligeramente hacia fuera si así puedes girar y desplazarte con comodidad. El pie delantero suele apuntar más al frente, pero la posición exacta depende de tu guardia y de la técnica.'},{title:'Centro de gravedad y brazos',text:'Flexiona ligeramente las rodillas sin agacharte en exceso. Mantén las manos cerca de las mejillas y los codos próximos al tronco, sin apretarlos contra las costillas ni perder movilidad.'},{title:'Distribución del peso',text:'Comprueba que puedes levantar o retirar el pie delantero sin inclinar el tronco. Ajusta el reparto del peso a la técnica y a la guardia que enseña el vídeo, sin perseguir un porcentaje fijo.'}], check: ['Mantienes el tronco equilibrado y las rodillas desbloqueadas, sin forzar una alineación rígida','El pie trasero queda en un ángulo cómodo que permite moverte y girar sin forzar la rodilla','Las manos protegen la cabeza y los codos permanecen cerca del tronco sin tensión excesiva','Puedes levantar la pierna adelantada sin inclinarte ni perder el equilibrio'], test:'Desde tu guardia, descarga y levanta apenas el pie delantero, sin saltar ni inclinarte de forma marcada. Repite ambos lados si practicas dos guardias. Si pierdes el equilibrio, reduce el recorrido y reajusta la base; no fuerces la prueba.', key:'Una buena guardia te permite iniciar un movimiento y volver a protegerte sin recolocar todo el cuerpo. La prueba del pie delantero es una comprobación sencilla, no la única medida de una guardia eficaz.' },
-      { title: 'Los desplazamientos', short: 'Moverse sin perder la base',
-        objective: "Moverte en varias direcciones sin cruzar los pies ni perder la guardia.", practice: "Haz 3 rondas: tres pasos cortos adelante, atrás, izquierda y derecha, con una pausa de comprobación tras cada dirección. Descansa 30 segundos.", advanceWhen: "Avanza cuando completes cada dirección sin cruzar los pies, bajar las manos ni necesitar un paso extra para recuperar el equilibrio.", integrate: "Alterna un paso adelante con uno atrás y después un paso lateral; vuelve a la guardia tras cada movimiento.", commonErrors: [{"error": "Mueves primero el pie equivocado o cruzas las piernas.", "correction": "Inicia el movimiento con el pie más cercano a la dirección y acompaña con el otro sin estrechar demasiado la base."}], foundation: ['El desplazamiento mantiene la distancia y el equilibrio para que puedas golpear y defenderte desde una base estable.', 'Los pies te permiten entrar, salir, crear ángulos y mantener la distancia. Si los cruzas o los juntas demasiado, será más difícil cambiar de dirección y conservar el equilibrio.'], steps: [{title:'Paso adelante',text:'Avanza con la pierna delantera y después acerca la trasera.'},{title:'Paso atrás',text:'Retrocede con la pierna trasera y después acerca la delantera.'},{title:'Desplazamiento lateral',text:'Mueve primero la pierna del lado hacia el que quieres desplazarte y después acerca la otra.'}], rule:'No cruces los pies ni los juntes tanto que pierdas la base. Da pasos cortos, mantén las rodillas desbloqueadas y recupera una distancia cómoda entre ambos pies antes del siguiente movimiento.', check: ['Primero se mueve el pie más cercano a la dirección hacia la que vas','Después acompaña el otro pie para recuperar la postura','Las manos no bajan y los pies no se cruzan'], test:'Haz tres pasos cortos adelante, atrás y a cada lado; pausa después de cada uno y comprueba que sigues equilibrado, con los pies sin cruzar y las manos en guardia. Practica despacio antes de enlazar direcciones.' },
-      { title: 'Jab (puño adelantado)', short: 'Velocidad, distancia y retorno',
-        objective: "Lanzar el directo adelantado con control de distancia y retorno rápido a la guardia.", practice: "Haz 2 rondas de 8 jabs lentos y 2 rondas de 8 con paso corto si el vídeo lo contempla. Reinicia la guardia entre repeticiones.", advanceWhen: "Avanza cuando el golpe salga sin perder la base y la mano vuelva a protegerte antes de la siguiente repetición.", integrate: "Haz jab, vuelve a guardia, desplázate un paso y repite; no aceleres hasta mantener el control.", commonErrors: [{"error": "Dejas la mano fuera o inclinas el tronco para alcanzar.", "correction": "Reduce la distancia del golpe, mantén la otra mano protegiendo y practica una extensión cómoda con retorno consciente."}], foundation: ['El jab es un golpe directo de la mano adelantada. Practícalo relajado y vuelve a la guardia; la velocidad llega al coordinar la salida y el retorno sin tensión innecesaria.', 'Puede servir para medir la distancia, mantener ocupado al rival o preparar otra acción. Su función cambia según el contexto; primero aprende una trayectoria directa y un retorno equilibrado.'], steps: [{title:'Salida con paso corto',text:'Si el vídeo muestra jab con paso, avanza con un paso corto coordinado con la mano adelantada. Si practicas el jab en el sitio, conserva la misma mecánica sin añadir el paso. No te inclines para alcanzar más distancia.'},{title:'Impulso',text:'El desplazamiento puede incluir una presión suave contra el suelo, pero el jab no necesita un gran empuje ni una transferencia exagerada del peso. Prioriza la rapidez, el equilibrio y el retorno.'},{title:'Pies',text:'Mantén la rodilla alineada con la dirección del pie, sin dejar que colapse hacia dentro. En el paso, evita sobrepasar tu base o bloquear la rodilla; no es necesario imponer una regla rígida de rodilla detrás del pie.'},{title:'Mano de guardia',text:'Mientras golpea la mano adelantada, mantén la mano trasera cerca de la mejilla y el codo próximo al cuerpo. No hace falta fijar los nudillos a una línea exacta del hombro.'},{title:'Impacto',text:'Alinea la muñeca con el antebrazo y cierra el puño sin doblar la muñeca. La orientación final puede variar según la escuela y el objetivo; no fuerces la rotación. En saco o paos, usa vendas y guantes adecuados.'},{title:'Regreso',text:'Vuelve inmediatamente a la guardia.'}], check: ['El paso es corto y no te hace inclinarte ni bloquear la rodilla','La mano trasera cubre la barbilla','La muñeca permanece alineada y el puño no se fuerza a una rotación dolorosa','Vuelves a la guardia sin quedarte extendido'], test: 'Haz 6 jabs lentos en el sitio y, si el vídeo enseña esa variante, 6 con paso corto. Tras cada repetición comprueba que la mano vuelve a protegerte, la muñeca sigue cómoda y no te inclinas para alcanzar. Reduce la distancia si pierdes la base.', key:'Primero busca trayectoria directa, muñeca alineada, mano trasera protegiendo y retorno rápido. Añade velocidad solo cuando puedas mantener el control.' },
-      { title: 'Cross (directo trasero)', short: 'Impulso y rotación coordinada',
-        objective: "Coordinar apoyo, giro corporal y extensión del brazo sin bloquear la articulación.", practice: "Haz 2 rondas de 6 directos traseros a velocidad lenta, descansando 30 segundos. Practica primero sin impacto y sigue la variante exacta del vídeo.", advanceWhen: "Avanza cuando el giro sea controlado, la rodilla no se fuerce y puedas regresar a la guardia sin dar pasos para recuperar el equilibrio.", integrate: "Enlaza jab-cross suave y termina cada combinación estable, con ambas manos de nuevo en guardia.", commonErrors: [{"error": "Mueves solo el brazo o bloqueas el codo al extender.", "correction": "Baja la velocidad, coordina el cuerpo sin forzar una secuencia rígida y deja la articulación sin bloqueo brusco."}], foundation: ['El cross es el golpe de potencia. El cross coordina el apoyo, la rotación del cuerpo y la extensión del brazo. No es una secuencia rígida en la que cada parte tenga que terminar antes de que empiece la siguiente: practica el movimiento como una acción fluida y equilibrada.'], steps: [{title:'1. Empuje del pie trasero',text:'Presiona el suelo con el pie trasero de forma cómoda y deja que esa acción acompañe la rotación; evita despegar el pie sin control o forzar la rodilla.'},{title:'2. Giro de cadera',text:'Deja que la cadera y el tronco roten de manera coordinada, sin retorcer la zona lumbar ni perder la orientación de la guardia.'},{title:'3. Rotación del torso',text:'El torso rota detrás de la cadera.'},{title:'4. Sale el hombro',text:'Deja que el hombro acompañe el giro sin encogerlo hacia la oreja ni perder la protección de la barbilla.'},{title:'5. Extensión del brazo',text:'Extiende el brazo de forma cómoda, sin bloquear bruscamente el codo al final del recorrido.'},{title:'6. Impacto',text:'Impacta y recoge el puño para volver a la guardia.'}], check: ['El apoyo, el giro y el puño se coordinan sin forzar la rodilla ni perder el equilibrio','La cadera y el torso acompañan el golpe de forma fluida, sin torsión forzada','No empujas el golpe solo con el brazo','Recoges el puño y vuelves a la guardia'], test: 'Haz 6 directos traseros lentos sin impacto. Termina cada uno con la guardia recuperada y los pies estables. Si necesitas un paso extra para equilibrarte, reduce el giro y repite despacio.', key:'Coordina el apoyo, la rotación del tronco y la extensión del brazo. Piensa en una acción integrada, no en una cadena rígida; termina con equilibrio y vuelve a la guardia.' },
-      { title: 'Crochet (hook)', short: 'Trayectoria curva y pivote',
-        objective: "Ejecutar un golpe curvo compacto, conservar el equilibrio y recuperar la protección.", practice: "Haz 2 rondas de 6 crochets por lado a velocidad lenta, sin impacto. Mantén el recorrido dentro de una distancia que puedas controlar.", advanceWhen: "Avanza cuando el golpe no te haga girar en exceso, el brazo conserve una posición cómoda y puedas volver a guardia inmediatamente.", integrate: "Practica un crochet aislado y después enlázalo con un paso de salida que ya controles.", commonErrors: [{"error": "Abres demasiado el brazo o exageras el giro.", "correction": "Acorta el recorrido y comprueba la variante y altura que enseña el vídeo; evita forzar hombro o muñeca."}], foundation: ['El crochet describe una trayectoria curva y compacta. Mantén el brazo organizado y la muñeca alineada; abrirlo en exceso puede reducir el control y cargar innecesariamente el hombro. La técnica concreta depende de la variante que muestra el vídeo.', 'El brazo acompaña el giro del cuerpo, pero no debe estar rígido. Busca una estructura firme y relajada, sin bloquear el codo ni forzar el hombro.'], steps: [{title:'Empuje y giro',text:'Gira desde el apoyo y la cadera de la forma que muestra el vídeo. El pivote y el reparto de peso varían según se trate de gancho delantero o trasero; no los intercambies sin confirmar la variante.'},{title:'Transferencia del peso',text:'Deja que el peso se ajuste con la rotación sin balancearte deliberadamente de un pie al otro. Conserva la base para poder volver a la guardia.'},{title:'Altura del brazo',text:'Mantén el codo flexionado y el brazo compacto, con la altura y la trayectoria que correspondan a la variante del vídeo. No fuerces el hombro para alcanzar una altura exacta.'},{title:'Regreso',text:'Recoge el golpe y vuelve inmediatamente a la guardia.'}], check: ['El giro nace del pie delantero y la cadera','Giras sin balancearte ni perder la base','El brazo queda aproximadamente a la altura de la barbilla'], test: 'Haz 5 crochets lentos por lado solo si has aprendido ambas variantes; si no, trabaja el lado y la variante del vídeo. Comprueba que el brazo no se abre en exceso, el pivote es cómodo y vuelves a guardia sin perder el equilibrio.', key:'Mantén el brazo compacto y deja que el cuerpo acompañe el golpe. No bloquees el codo ni fuerces la articulación del hombro.' },
-      { title: 'Low kick (patada baja)', short: 'Tibia, cadera y trayectoria',
-        objective: "Practicar la trayectoria de la patada baja, el apoyo y la recuperación con control.", practice: "Haz 2 rondas de 5 repeticiones por lado a baja velocidad, sin golpear superficies duras. Sigue la trayectoria mostrada en el vídeo.", advanceWhen: "Avanza cuando el pie de apoyo y la cadera giren sin dolor y puedas volver a una guardia estable sin saltos de recuperación.", integrate: "Después de cada patada, recupera la guardia y realiza un desplazamiento corto antes de repetir.", commonErrors: [{"error": "Pierdes el equilibrio o intentas generar potencia antes de controlar el giro.", "correction": "Reduce altura y velocidad; prioriza apoyo, espacio libre y retorno estable, no una cifra fija de reparto de peso."}], foundation: ['En la low kick, la tibia suele ser la superficie de contacto en la variante que enseña esta lección. La rotación y el apoyo ayudan a dirigir la pierna; aprende primero despacio y con protección adecuada.', 'La trayectoria de la low kick cambia según el objetivo, la distancia y la variante técnica. No hay una única trayectoria universal; evita probar patadas contra codos u otras superficies duras y practica primero con entrenador, paos o saco adecuados.', 'En la variante mostrada, la pierna describe una trayectoria diagonal acompañada por la cadera. No exageres el gesto de hacha ni sacrifiques equilibrio: sigue la demostración y adapta la distancia.'], steps: [{title:'Salida en diagonal',text:'Si la variante del vídeo incluye un paso de preparación, da un paso corto en diagonal que te deje estable. No cargues deliberadamente un porcentaje fijo del peso ni cruces la base; confirma la colocación exacta con la demostración.'},{title:'Giro',text:'Gira la cadera y deja que la pierna siga el movimiento.'},{title:'Golpe',text:'Entra en diagonal descendente con la tibia.'},{title:'Regreso',text:'Recoge la pierna y vuelve a la guardia.'}], check: ['El pie adelantado sale en diagonal hacia fuera','El paso de preparación te deja estable y con espacio para girar, sin cargar el peso de forma exagerada','Recoges la pierna y vuelves a la guardia sin perder el equilibrio'], test: 'Sin impacto, practica 5 repeticiones controladas por lado de la variante que muestra el vídeo. Comprueba apoyo estable, trayectoria controlada y retorno seguro. No golpees objetos duros ni fuerces la rodilla o la cadera.', key:'Respeta la trayectoria de la variante del vídeo, coordina la cadera y termina equilibrado. No pruebes la técnica contra superficies duras ni aumentes la potencia antes de controlar el retorno.' },
-      { title: 'Middle kick (patada media)', short: 'Rotación y contrapeso',
-        objective: "Coordinar apoyo, giro y trayectoria de la patada media manteniendo el control del tronco.", practice: "Haz 2 rondas de 5 repeticiones por lado a velocidad lenta, sin impacto. Detente si aparece dolor o presión en la rodilla o cadera.", advanceWhen: "Avanza cuando puedas completar la variante del vídeo y regresar a guardia con equilibrio, sin forzar la rotación del pie o la cadera.", integrate: "Alterna una patada controlada con un paso de ajuste y una recuperación completa de la guardia.", commonErrors: [{"error": "Fuerzas la rotación o inclinas el tronco sin control.", "correction": "Reduce el recorrido y adapta la posición al vídeo y a tu movilidad; no fuerces articulaciones para copiar un ángulo exacto."}], foundation: ['En la middle kick, el brazo puede ayudar al equilibrio y acompañar la rotación, pero no es la única fuente de potencia. Prioriza la coordinación entre apoyo, cadera, tronco y pierna según la variante del vídeo.', 'No fuerces un balanceo grande del brazo para elevar la pierna. Deja que el brazo acompañe el movimiento de manera natural y mantén el tronco bajo control; la patada debe poder practicarse despacio sin perder el equilibrio.'], steps: [{title:'1. Avanza',text:'Avanza con el pie adelantado.'},{title:'2. Elévate de puntillas',text:'Eleva el talón si corresponde a la variante mostrada y permite que el pie de apoyo pivote lo necesario para acompañar la cadera. No fuerces los dedos completamente hacia fuera ni retuerzas la rodilla.'},{title:'3. Cintura',text:'Coordina la rotación de la cadera y el tronco con la pierna, manteniendo el apoyo y sin arquear o retorcer la zona lumbar.'},{title:'4. Suelta la pierna',text:'Suelta la pierna y recógela para volver a la guardia.'}], check: ['El pie de apoyo pivota de forma cómoda y la rodilla sigue la dirección de los dedos, sin torsión forzada','La cintura rota hacia la dirección de la patada','Sueltas la pierna sin inclinarte'], test: 'Practica 5 middle kicks lentos por lado sin impacto y con pausa entre repeticiones. Comprueba que el pie de apoyo gira solo hasta donde resulta cómodo, que puedes recuperar la base y que no necesitas inclinarte para mantener el equilibrio.', key:'Coordina apoyo, cadera y pierna sin forzar la rodilla o la espalda. La altura y el objetivo se trabajan de forma progresiva, no a costa del equilibrio.' },
-      { title: 'Rodillas', short: 'Proyección de cadera y entrada',
-        objective: "Practicar la entrada, acción de rodilla y regreso sin perder la postura ni el equilibrio.", practice: "Haz 2 rondas de 6 rodillas por lado a velocidad lenta. Usa apoyo cercano si lo necesitas para aprender el equilibrio, sin tirar de él.", advanceWhen: "Avanza cuando puedas elevar la rodilla y volver al suelo de forma controlada, manteniendo la protección y sin dolor.", integrate: "Enlaza una rodilla con la guardia y un paso corto de salida, reiniciando la postura en cada repetición.", commonErrors: [{"error": "Te inclinas demasiado o caes sobre la pierna de apoyo.", "correction": "Reduce la altura, mantén el tronco controlado y practica el retorno antes de añadir velocidad."}], foundation: ['La rodilla no se lanza solo con la pierna. La potencia viene de proyectar la cadera hacia delante y llevar todo el cuerpo detrás del golpe.'], steps: [{title:'Entrada',text:'Si la variante del vídeo incluye una entrada, da un paso corto y conserva una base estable. No impongas un porcentaje fijo del peso; ajusta el apoyo para poder impulsar la cadera y recuperar la guardia.'},{title:'Impacto',text:'Eleva la rodilla y acompaña con la cadera, manteniendo el tronco controlado. «Afilar» no queda definido con claridad: sigue la forma concreta del vídeo y no fuerces el talón hacia el glúteo si limita la movilidad o causa dolor.'},{title:'Regreso',text:'Recoge la rodilla y vuelve rápidamente a la guardia.'}], check: ['La entrada es estable y el peso no te obliga a inclinarte o dar un salto','La cintura entra hacia delante al impactar','La rodilla sube de forma controlada sin forzar la flexión ni arquear la espalda'], test: 'Haz 5 rodillas lentas por lado con apoyo estable y manos en la posición que muestra el vídeo. Vuelve a la guardia después de cada repetición. Reduce la altura si pierdes el equilibrio o arqueas la espalda.', key:'Practica primero la elevación de rodilla con equilibrio y retorno controlado. Añade la entrada y la velocidad gradualmente, sin forzar cadera, rodilla o espalda.' },
-      { title: 'Frontales / Teep', short: 'Control de distancia y empuje',
-        objective: "Controlar distancia con una patada frontal y recuperar la posición sin caer hacia atrás.", practice: "Haz 2 rondas de 6 repeticiones por lado: carga, extensión controlada y regreso. Practica sin impacto y deja espacio delante.", advanceWhen: "Avanza cuando puedas elegir una distancia cómoda, mantener el apoyo y volver a guardia sin perder el equilibrio.", integrate: "Alterna un teep con un paso atrás o lateral y comprueba que vuelves a una distancia segura.", commonErrors: [{"error": "Extiendes sin controlar la distancia o dejas la pierna fuera.", "correction": "Reduce la extensión, identifica la superficie de contacto que muestra el vídeo y ensaya la recuperación por separado."}], foundation: ['El Teep sirve para cortar el ataque del rival antes de que te toque, desequilibrarlo o empujarlo hacia atrás. No golpeas con los dedos del pie, golpeas con la almohadilla (metatarso) como si fuera un pistón.'], steps: [{title:'1. Carga y rodilla',text:'Para practicar el teep delantero, apóyate en la pierna trasera sin bloquearla y eleva la rodilla solo hasta una altura que puedas controlar. Una ligera inclinación del tronco puede aparecer en algunas variantes, pero no la fuerces ni uses un porcentaje fijo de peso.'},{title:'2. Extensión',text:'Extiende la pierna de forma controlada hacia el objetivo imaginario. La superficie de contacto depende de la variante: sigue el vídeo y retrae los dedos para no dejarlos expuestos si se usa el metatarso. No practiques impacto fuerte sin material y supervisión adecuados.'},{title:'3. Regreso',text:'Recoge la pierna rápidamente.'}], check: ['La rodilla sube solo hasta una altura que puedes controlar sin perder la postura','La superficie de contacto coincide con la variante mostrada y los dedos no quedan expuestos','Mantienes el equilibrio sobre la pierna de atrás'], test: 'Haz 5 frontales lentos por lado, con pausa entre repeticiones. Identifica la superficie de contacto mostrada en el vídeo, controla la distancia y devuelve la pierna a una base estable sin dejarla caer.', key:'El teep combina elevación de rodilla, extensión controlada y retorno rápido. Empieza sin impacto y conserva el equilibrio durante toda la acción.' },
-    ]
+      {
+        id: 'guardia', clave: '0-0', dia: 1,
+        title: 'La guardia', short: 'Tu posición de partida',
+        key: 'Todo sale de aquí y todo vuelve aquí: te mueves, pegas y recuperas la guardia.',
+        objective: 'Colocarte de forma que puedas protegerte, moverte y pegar sin perder el equilibrio.',
+        clips: [{ id: 'guardia', title: 'La guardia en cuatro pasos', y: 6, cerca: [42, 62, 2.3] }],
+        steps: [
+          { title: 'Abre la pierna dominante', text: 'Es con la que chutarías un balón. Se queda detrás, con los hombros alineados con las rodillas.', t: 0 },
+          { title: 'Orienta los pies', text: 'El de atrás mira un poco hacia fuera, en diagonal: así patearás más rápido. El de delante, al frente.', t: 3.9 },
+          { title: 'Baja y protégete', text: 'Flexiona un poco las rodillas. Manos arriba, como si te pusieras una cinta alrededor de la cabeza. Codos cerrados, tocando las costillas.', t: 8.4 },
+          { title: 'Carga el peso atrás', text: 'Entre el 70 y el 80 % en la pierna de atrás. La de delante queda ligera para bloquear una patada baja o mantener la distancia con un teep (patada frontal).', t: 13 },
+        ],
+        lamina: { img: 'guardia', marcas: [
+          { n: 1, t: 'Pierna dominante, detrás', x: 26, y: 60, a: [41, 70] },
+          { n: 2, t: 'Pie en diagonal', x: 26, y: 86, a: [37.5, 93] },
+          { n: 3, t: 'Manos arriba, codos a las costillas', x: 67, y: 14, a: [56.5, 24] },
+          { n: 4, t: 'Esta, ligera: el 70-80 % va atrás', x: 68, y: 60, a: [58.5, 66] },
+        ] },
+        drill: { text: 'Sin prisa. Si te lías, vuelve al primer paso.', trabajo: 30, descanso: 20, series: ['Colócate y respira', 'Levanta el pie de delante sin inclinarte', 'Deshaz la guardia y vuelve a ella', 'Camina, párate y en guardia'] },
+        commonErrors: [
+          { error: 'Las manos se te bajan sin darte cuenta.', correction: 'Vuelve a pensar en la cinta: manos a los lados de la cabeza.' },
+          { error: 'Te pones en tensión.', correction: 'Suelta los hombros y respira. Tienes que poder moverte en cualquier momento.' },
+        ],
+        check: [
+          'Levanto el pie de delante sin inclinarme.',
+          'Los codos tocan las costillas y las manos siguen arriba.',
+          'El pie de atrás mira en diagonal; el de delante, al frente.',
+        ],
+        integrate: 'Camina por la habitación, párate de golpe y colócate en guardia. Repítelo hasta que salga sin pensar.',
+        foundation: [
+          'Con el peso atrás, la pierna de delante queda libre. Puedes levantarla para bloquear o para frenar a quien se acerca sin tener que recolocarte antes.',
+          'Esta guardia es la de Muay Thai, donde también hay que parar patadas. En boxeo el peso suele ir más repartido.',
+        ],
+      },
+      {
+        id: 'desplazamientos', clave: '0-1', dia: 1,
+        title: 'Los desplazamientos', short: 'Moverte sin perder la guardia',
+        key: 'Primero se mueve el pie más cercano a donde vas. Después acompaña el otro.',
+        objective: 'Ir hacia delante, hacia atrás y a los lados sin cruzar los pies.',
+        clips: [{ id: 'desplazamientos', title: 'Primero el pie más cercano', y: 30, cerca: [48, 62, 2.2] }],
+        steps: [
+          { title: 'Mueve el pie más cercano', text: 'Si vas hacia delante, el de delante. Si vas hacia atrás, el de atrás. A un lado, el de ese lado.' },
+          { title: 'Acompaña con el otro', text: 'Avanza lo mismo que el primero para recuperar la postura. Vuelves a estar en guardia.' },
+        ],
+        lamina: { img: 'pies' },
+        drill: { text: 'Pasos cortos. Para un segundo después de cada uno y mira tus pies.', trabajo: 40, descanso: 20, series: ['Adelante y atrás', 'A un lado y al otro', 'Cambia de dirección cada tres pasos', 'Como quieras, sin bajar las manos'] },
+        commonErrors: [
+          { error: 'Cruzas los pies.', correction: 'Haz el paso más corto: primero el pie más cercano, después el otro.' },
+          { error: 'Los pies se te juntan.', correction: 'El segundo pie recorre lo mismo que el primero, ni más ni menos.' },
+        ],
+        check: [
+          'No cruzo ni junto los pies.',
+          'Acabo cada paso con la misma separación con la que empecé.',
+          'Las manos no bajan cuando me muevo.',
+        ],
+        integrate: 'Cambia de dirección cada tres pasos, sin pararte a pensarlo.',
+        foundation: [
+          'Si cruzas o juntas los pies, te quedas sin base durante un instante: ni pegas, ni te defiendes, ni puedes cambiar de dirección. Por eso los pies se mueven siempre en el mismo orden.',
+        ],
+      },
+      {
+        id: 'jab', clave: '0-2', dia: 2,
+        title: 'Jab (puño adelantado)', nombre: 'Jab', short: 'El golpe que más vas a usar',
+        key: 'La fuerza no sale del brazo: sale de impulsarte con el pie de atrás.',
+        objective: 'Lanzar el jab con un paso corto y volver a la guardia.',
+        clips: [
+          { id: 'jab-1', title: 'El jab con pasito corto', y: 58, ratio: '2/3', cerca: [47, 61, 2.2] },
+          { id: 'jab-2', title: 'La rodilla y el paso', y: 75, cerca: [44, 62, 2.1] },
+        ],
+        steps: [
+          { title: 'Da un pasito corto', text: 'Avanza a la vez que sacas la mano de delante, como si te impulsaras hacia delante.', t: 0 },
+          { title: 'Cubre el mentón', text: 'Los nudillos quedan alineados con el hombro, a la altura de la barbilla.', t: 3.5 },
+          { title: 'Gira el puño al final', text: 'Solo un poco, para conectar con los dos primeros nudillos: el índice y el corazón.', t: 7.7 },
+          { title: 'Impúlsate con el pie de atrás', text: 'De ahí viene la fuerza.', t: 7.7 },
+          { title: 'Vigila la rodilla', text: 'La de delante se queda por detrás del pie. Si la pasa, el paso ha sido demasiado largo.', clip: 1, t: 0 },
+        ],
+        lamina: { img: 'jab', marcas: [
+          { n: 1, t: 'Pasito corto', x: 68, y: 94, a: [49.5, 96] },
+          { n: 2, t: 'Hombro y nudillos cubren el mentón', x: 29, y: 14, a: [47, 43] },
+          { n: 3, t: 'Gira el puño al final', x: 70, y: 24, a: [73, 43] },
+          { n: 4, t: 'Empuja con el pie de atrás', x: 24, y: 72, a: [23.2, 96] },
+          { n: 5, t: 'La rodilla, por detrás del pie', x: 68, y: 76, a: [51, 86] },
+        ] },
+        drill: { text: 'Primero cada parte por separado. Después, juntas.', trabajo: 40, descanso: 20, series: ['Solo la mano, sin paso', 'Solo el pasito', 'Mano y pasito a la vez', 'Paso, jab y un paso atrás'] },
+        commonErrors: [
+          { error: 'Te inclinas para llegar más lejos.', correction: 'Acércate con el pasito, no con la cabeza.' },
+          { error: 'Dejas la mano fuera después de pegar.', correction: 'Vuelve por el mismo camino, hasta la guardia.' },
+        ],
+        check: [
+          'El paso y la mano salen a la vez.',
+          'La rodilla no pasa del pie de delante.',
+          'Después de pegar, la mano vuelve a la guardia.',
+        ],
+        integrate: 'Un paso, un jab y un paso atrás. Ya estás uniendo tres lecciones.',
+        foundation: [
+          'El jab mide la distancia, molesta y abre camino al resto de los golpes. Por eso se practica más que ningún otro.',
+          'La otra mano no se mueve de la mejilla: sigues con la cara cubierta mientras golpeas.',
+        ],
+      },
+      {
+        id: 'cross', clave: '0-3', dia: 2,
+        title: 'Cross (directo trasero)', nombre: 'Cross', short: 'Tu golpe de potencia',
+        key: 'La potencia viene de la cadena: pie, cadera, torso y brazo.',
+        objective: 'Pegar con todo el cuerpo, empezando por el pie de atrás.',
+        clips: [
+          { id: 'cross-1', title: 'La secuencia completa', y: 32, cerca: [44, 66, 2] },
+          { id: 'cross-2', title: 'La cadena, visto de frente', y: 32, cerca: [43, 66, 2.1] },
+        ],
+        steps: [
+          { title: 'Pie', text: 'Empuja el suelo con la pierna de atrás y gira el pie. Ahí empieza la fuerza.', clip: 1, t: 3.6 },
+          { title: 'Cadera', text: 'Rota fuerte. Es lo que arrastra al resto del cuerpo.', clip: 1, t: 3.6 },
+          { title: 'Torso y hombro', text: 'El torso sigue a la cadera y el hombro de atrás sale hacia delante, acompañando el golpe.', t: 0 },
+          { title: 'Brazo', text: 'Se estira del todo al final. Impacta y vuelve a la guardia.', t: 3.7 },
+        ],
+        lamina: { img: 'cross', cadena: true, marcas: [
+          { n: 1, t: 'El pie empuja y gira', x: 24, y: 74, a: [22, 95] },
+          { n: 2, t: 'La cadera rota', x: 66, y: 68, a: [38, 70] },
+          { n: 3, t: 'Sale el hombro', x: 31, y: 26, a: [48, 44] },
+          { n: 4, t: 'El brazo se estira al final', x: 70, y: 22, a: [74.5, 43] },
+        ] },
+        drill: { text: 'Lento. Nota cada parte: pie, cadera, torso y brazo.', trabajo: 40, descanso: 20, series: ['Solo el pie y la cadera', 'Cross muy lento', 'Cross y vuelta a la guardia', 'Jab y cross'] },
+        commonErrors: [
+          { error: 'Empujas el golpe solo con el brazo.', correction: 'Empieza por el pie. Si el pie no gira, para y repite más despacio.' },
+          { error: 'Bajas la otra mano al pegar.', correction: 'Déjala en la mejilla todo el recorrido.' },
+        ],
+        check: [
+          'El pie de atrás gira en cada golpe.',
+          'La cadera se mueve antes que el brazo.',
+          'Vuelvo a la guardia sin dar un paso de más.',
+        ],
+        integrate: 'Une jab y cross: es el famoso 1-2.',
+        foundation: [
+          'Un brazo pesa poco. Cuando empujas desde el suelo, detrás del puño va todo el cuerpo.',
+          'Cada parte arranca un poco antes que la siguiente. Al principio cuéntalas despacio; con la práctica se funden en un solo movimiento.',
+        ],
+      },
+      {
+        id: 'entreno-1', dia: 3, tipo: 'entreno',
+        title: 'Entrenamiento 1', short: 'Tu primer 1-2',
+        key: 'Seis rondas a tu ritmo. Lo que cuenta es acabar con las manos arriba.',
+        objective: 'Juntar la guardia, los pasos, el jab y el cross en seis rondas.',
+        trabajo: 40, descanso: 20,
+        steps: [
+          { title: 'Muévete en guardia', text: 'Adelante, atrás y a los lados. Así entras en calor.', clip: 'moverse' },
+          { title: 'Jab', text: 'La mano va y vuelve a la cara.', clip: 'jab-serie' },
+          { title: 'Cross', text: 'Empieza en el pie. Si no gira, ve más despacio.', clip: 'cross-serie' },
+          { title: 'Entra y sal', text: 'Un paso adelante y otro atrás, siempre en guardia. La escalera no hace falta.', clip: 'nivel-1' },
+          { title: '1-2', text: 'Jab y cross, seguidos.', clip: 'uno-dos' },
+          { title: 'Entra con 1-2', text: 'Pisa, jab, cross y fuera.', clip: 'nivel-3' },
+        ],
+        check: [
+          'Llego a la última ronda con las manos arriba.',
+          'Me muevo sin cruzar los pies.',
+          'El 1-2 me sale sin pensar qué mano va antes.',
+        ],
+        despues: 'Al terminar, deja el móvil apoyado y graba medio minuto de 1-2. Guarda el vídeo: en la semana 4 vas a querer verlo.',
+      },
+    ],
   },
   {
-    id: '02', title: 'Movilidad para patear', description: 'Abre la cadera y gana rango de movimiento para patear con más control, practicando en casa.', duration: '1 lección',
+    id: '02', title: 'Semana 2',
+    cambio: 'Empezar a notar el cambio',
+    description: 'Dos golpes más y tus primeras combinaciones, con los pies acompañando a las manos.',
+    alAcabar: 'Encadenas jab, cross y crochet entrando y saliendo.',
     lessons: [
-      { title: 'Movilidad de cadera para patear', short: 'Mejora tus patadas aunque tengas poca flexibilidad',
-        objective: "Mejorar gradualmente la movilidad y el control activo sin forzar el rango articular.", practice: "Realiza 6–8 repeticiones controladas por lado en los movimientos dinámicos y mantén los estiramientos cómodos 20–30 segundos. Haz menos si pierdes la postura.", advanceWhen: "Avanza cuando puedas respirar con normalidad y controlar el movimiento sin dolor, rebotes ni compensaciones marcadas.", integrate: "Después de la movilidad, prueba una elevación de pierna baja y controlada; no intentes alcanzar altura máxima.", commonErrors: [{"error": "Confundes estirar más con progresar o aparece dolor.", "correction": "Reduce el rango; busca tensión suave, no dolor. Si no tienes barra, sustituye ese ejercicio por una elevación apoyada y segura."}], foundation: ['La movilidad puede ayudarte a explorar posiciones con más comodidad, pero no garantiza por sí sola una patada más potente. Combina el rango disponible con fuerza, equilibrio y control técnico.', 'Trabajar la movilidad de cadera y la parte posterior de las piernas es más útil cuando se acompaña de control activo. Busca un rango cómodo, respira con normalidad y no rebotes ni fuerces las articulaciones.'], steps: [{title:'Mariposa x20',text:'Siéntate erguido con las plantas de los pies juntas y deja que las rodillas desciendan por su propio peso. No las empujes con las manos; mantén una tensión suave y cómoda.'},{title:'Pierna en barra x20',text:'De pie junto a un apoyo estable, coloca la pierna sobre él solo si puedes hacerlo sin dolor ni inclinarte en exceso. Practica pequeñas rotaciones controladas de cadera y tronco. Si no tienes barra o apoyo adecuado, haz el movimiento sin elevar la pierna.'},{title:'Apertura lateral + rotación',text:'Adopta una apertura lateral cómoda y rota suavemente el tronco a ambos lados sin rebotes. Reduce el rango si tiras demasiado de la ingle.'},{title:'Zancadas laterales x20',text:'Separa los pies hasta una amplitud cómoda y flexiona una rodilla mientras desplazas la cadera hacia ese lado. Mantén el otro pie apoyado y la rodilla alineada con los dedos; alterna lados.'},{title:'Estiramiento en el suelo',text:'Mantén una posición de estiramiento cómoda durante unos 20–30 segundos, respirando con normalidad. No busques dolor ni hormigueo.'}], check:['Respiras con normalidad y no rebotas','La rodilla sigue una dirección cómoda y no fuerzas la ingle','Puedes salir de cada posición sin dolor ni pérdida de equilibrio'], test:'Elige dos ejercicios y haz 8 repeticiones lentas por lado, o menos si lo necesitas. Debes poder mantener el control y respirar con normalidad. Si aparece dolor agudo, pinzamiento, hormigueo o inestabilidad, detente.', key:'Haz cada ejercicio con un rango cómodo y controlado. La movilidad útil se trabaja sin forzar; no necesitas alcanzar una postura extrema.' }
-    ]
+      {
+        id: 'crochet', clave: '0-4', dia: 1,
+        title: 'Crochet (hook)', nombre: 'Crochet', short: 'El golpe que entra por el lado',
+        key: 'El pie empuja, la cadera gira y el brazo acompaña.',
+        objective: 'Dar un golpe curvo y corto usando el giro de la cadera.',
+        clips: [{ id: 'crochet', title: 'El giro y la altura del brazo', y: 30, cerca: [42, 66, 2.3] }],
+        steps: [
+          { title: 'Empuja con el pie de delante', text: 'Apriétalo contra el suelo: ahí empieza el giro.', t: 0 },
+          { title: 'Gira la cadera', text: 'Al girar, el peso pasa del pie de delante al de atrás.', t: 0 },
+          { title: 'Brazo a la altura de la barbilla', text: 'Más o menos. Con el codo doblado y el puño firme.', t: 4.5 },
+        ],
+        lamina: { img: 'crochet', marcas: [
+          { n: 1, t: 'Empuja con el pie de delante', x: 70, y: 86, a: [62.5, 96] },
+          { n: 2, t: 'La cadera gira', x: 23, y: 66, a: [36, 77] },
+          { n: 3, t: 'Codo doblado, a la altura de la barbilla', x: 72, y: 26, a: [68.5, 45] },
+        ] },
+        drill: { text: 'Con la mano de delante. Nota cómo el peso cambia de pie.', trabajo: 40, descanso: 20, series: ['Solo el giro, con las manos en la cara', 'Crochet lento', 'Crochet y vuelta a la guardia', 'Cross y crochet'] },
+        commonErrors: [
+          { error: 'Abres mucho el brazo.', correction: 'Mantén el codo doblado. Es un golpe corto.' },
+          { error: 'Pegas con el brazo y la cadera se queda quieta.', correction: 'Exagera el giro a cámara lenta y deja que el brazo vaya detrás.' },
+        ],
+        check: [
+          'Noto cómo empuja el pie de delante.',
+          'El brazo va a la altura de la barbilla.',
+          'Termino con el peso atrás y la guardia arriba.',
+        ],
+        integrate: 'Cross y crochet seguidos. El giro de uno prepara el del otro.',
+        foundation: [
+          'Es un golpe curvo: llega por fuera de la guardia. Por eso funciona tan bien después de un jab o un cross.',
+          'Con el codo doblado, la fuerza del giro llega entera al puño. Si abres el brazo, se pierde por el camino.',
+        ],
+      },
+      {
+        id: 'uppercut', dia: 1,
+        title: 'Uppercut', short: 'El golpe que sube por dentro',
+        key: 'Las piernas empujan hacia arriba. El puño solo las acompaña.',
+        objective: 'Dar un golpe corto, de abajo arriba, sin separar el codo del cuerpo.',
+        clips: [
+          { id: 'uppercut', title: 'Paso lateral y uppercut', lento: true },
+          { id: 'uppercut-lado', title: 'Con la mano de atrás', lento: true },
+        ],
+        steps: [
+          { title: 'Pisa a un lado', text: 'Saca un pie hacia fuera. El otro se queda donde está.', t: 1.55, foto: 'uppercut-1', quieto: true },
+          { title: 'Carga', text: 'El peso cae un momento en la pierna que no se ha movido. Flexiónala y baja la mano de ese lado hasta las costillas.', t: 1.67, foto: 'uppercut-2', quieto: true },
+          { title: 'Empuja y gira', text: 'Estira esa pierna y gira la cadera hacia el pie que has sacado. La fuerza sube desde el suelo.', t: 1.8, foto: 'uppercut-3', quieto: true },
+          { title: 'Sube el puño', text: 'Con el codo doblado y cerca del cuerpo, hacia donde estaría la barbilla. La otra mano no se separa de la cara.', t: 1.93, foto: 'uppercut-4', quieto: true },
+        ],
+        drill: { text: 'Primero el empujón de las piernas. El puño viene después.', trabajo: 40, descanso: 20, series: ['Solo el paso y la carga', 'Uppercut sin moverte del sitio', 'Paso y uppercut, a los dos lados', 'Jab y uppercut de atrás'] },
+        commonErrors: [
+          { error: 'Bajas mucho la mano para coger impulso.', correction: 'No pasa de las costillas. El impulso lo dan las piernas.' },
+          { error: 'El codo se abre y el golpe se va hacia delante.', correction: 'Imagina que el puño sube pegado a tu camiseta.' },
+        ],
+        check: [
+          'Noto el empujón en las piernas antes que en el brazo.',
+          'El codo sube cerca del cuerpo.',
+          'La otra mano sigue en la cara.',
+        ],
+        integrate: 'Jab para medir la distancia y uppercut con la mano de atrás.',
+        foundation: [
+          'Los golpes rectos chocan con la guardia. El uppercut pasa por dentro, entre los dos brazos.',
+          'Es un golpe de cerca. Si tienes que estirar el brazo para llegar, te conviene más un cross.',
+        ],
+      },
+      {
+        id: 'combinaciones', dia: 2,
+        title: 'Combinaciones 1-2 y 1-2-3', nombre: 'Combinaciones', short: 'El 1-2 y el 1-2-3',
+        key: 'Cada golpe prepara el siguiente.',
+        objective: 'Unir jab, cross y crochet sin parones y acabar en guardia.',
+        clips: [
+          { id: 'nivel-4', title: '1-2-3, entrando y saliendo', lento: true },
+          { id: 'uno-dos', title: '1-2 en el sitio' },
+        ],
+        steps: [
+          { title: 'Jab', text: 'Con la mano de delante. Mide la distancia y tapa la vista.', t: 0.4, foto: 'nivel-4-1', quieto: true },
+          { title: 'Cross', text: 'Sale mientras el jab vuelve a la cara. Una mano va y la otra viene.', t: 0.77, foto: 'nivel-4-2', quieto: true },
+          { title: 'Crochet', text: 'El cross ha girado la cadera hacia un lado. Al volver, la mano de delante sale sola.', t: 1.13, foto: 'nivel-4-3', quieto: true },
+          { title: 'Acaba en guardia', text: 'Manos arriba y pies separados. Ahí termina siempre una combinación.', t: 1.67, foto: 'nivel-4-4', quieto: true },
+        ],
+        lamina: { img: 'numeros', figuras: [
+          { n: 1, img: 'jab', t: 'Jab', mano: 'mano de delante' },
+          { n: 2, img: 'cross', t: 'Cross', mano: 'mano de atrás' },
+          { n: 3, img: 'crochet', t: 'Crochet', mano: 'mano de delante' },
+        ] },
+        drill: { text: 'Tan despacio como haga falta para que no haya huecos.', trabajo: 40, descanso: 20, series: ['1-2', '1-1-2', '1-2-3', '1-2-3 y un paso atrás', 'Las que quieras'] },
+        commonErrors: [
+          { error: 'Te paras entre golpe y golpe.', correction: 'Baja la velocidad hasta que salgan seguidos.' },
+          { error: 'Después del último golpe se te caen las manos.', correction: 'Cuenta un tiempo más: «uno, dos, tres y guardia».' },
+        ],
+        check: [
+          'Los tres golpes salen seguidos.',
+          'Mientras una mano pega, la otra está en la cara.',
+          'Termino en guardia, sin dar un paso de más.',
+        ],
+        integrate: 'Haz un 1-2-3 avanzando y otro retrocediendo.',
+        foundation: [
+          'Los números son un idioma. Si alguien te canta «1-2-3» en un entrenamiento, ya sabes qué hacer.',
+          'Encadenar no es ir deprisa. El giro de un golpe es el impulso del siguiente; por eso, bien hecho, cansa menos.',
+        ],
+      },
+      {
+        id: 'juego-de-pies', clave: '2-0', dia: 2,
+        title: 'Sincronización de apoyos y rotación', nombre: 'Juego de pies en 5 niveles', short: 'Que los pies y las manos vayan juntos',
+        key: 'No pases de nivel hasta que el anterior te salga sin mirarte los pies.',
+        objective: 'Entrar, golpear y salir con los pies y las manos a la vez.',
+        material: 'Una escalera de suelo. Si no tienes, pega dos tiras de cinta en el suelo.',
+        clips: [{ id: 'sincronizacion', title: 'Los cinco niveles', y: 36, cerca: [58, 62, 2.1] }],
+        steps: [
+          { title: 'Nivel 1 · Entra y sal', text: 'Pisa dentro con el pie de delante y vuelve fuera, siempre en guardia.', t: 2.3, foto: 'sincronizacion-1' },
+          { title: 'Nivel 2 · Entra con jab', text: 'El pie pisa y el jab sale a la vez.', t: 4.8, foto: 'sincronizacion-2' },
+          { title: 'Nivel 3 · Entra con 1-2', text: 'Jab al pisar, cross y fuera.', t: 8.5, foto: 'sincronizacion-3' },
+          { title: 'Nivel 4 · Sal con crochet', text: 'Jab, cross y un crochet mientras sacas el pie.', t: 14.5, foto: 'sincronizacion-4' },
+          { title: 'Nivel 5 · Vuelve a entrar', text: 'Lo mismo que en el nivel 4 y, sin parar, entras otra vez con un uppercut de la mano de atrás.', t: 20.2, foto: 'sincronizacion-5' },
+        ],
+        drill: { text: 'Un nivel por ronda. Si te lías, vuelve al anterior.', trabajo: 40, descanso: 20, series: ['Nivel 1: entra y sal', 'Nivel 2: entra con jab', 'Nivel 3: entra con 1-2', 'Nivel 4: sal con crochet', 'Nivel 5: vuelve a entrar'] },
+        commonErrors: [
+          { error: 'Aceleras antes de tenerlo.', correction: 'Hazlo tan despacio que no puedas fallar. La velocidad llega sola.' },
+          { error: 'Primero va el pie y luego la mano.', correction: 'Marca el ritmo en voz alta: pisar y pegar suenan a la vez.' },
+        ],
+        check: [
+          'No me miro los pies.',
+          'El pie y la mano llegan a la vez.',
+          'Salgo siempre en guardia.',
+        ],
+        integrate: 'Repite el nivel que mejor te salga sin la escalera, avanzando por la habitación.',
+        foundation: [
+          'Un golpe llega con fuerza cuando el pie pisa al mismo tiempo. Por eso se entrenan juntos y no por separado.',
+        ],
+      },
+      {
+        id: 'entreno-2', dia: 3, tipo: 'entreno',
+        title: 'Entrenamiento 2', short: 'Los golpes, unidos',
+        key: 'Los pies entran y salen. Las manos no se paran.',
+        objective: 'Unir los cuatro golpes con los pies que entran y salen.',
+        trabajo: 45, descanso: 20,
+        steps: [
+          { title: 'Entra con jab', text: 'El pie y la mano llegan a la vez.', clip: 'nivel-2' },
+          { title: '1-2', text: 'Una mano va y la otra vuelve a la cara.', clip: 'uno-dos' },
+          { title: 'Crochets', text: 'Con las dos manos, girando la cadera en cada uno.', clip: 'crochets-serie' },
+          { title: 'Paso lateral y uppercut', text: 'Carga las piernas antes de subir el puño.', clip: 'uppercut' },
+          { title: 'Entra con 1-2', text: 'Pisa, jab, cross y fuera.', clip: 'nivel-3' },
+          { title: '1-2-3', text: 'El crochet sale mientras sacas el pie.', clip: 'nivel-4' },
+          { title: 'Tu mejor nivel', text: 'El que mejor te salga, sin parar y sin prisa.', clip: 'nivel-5' },
+        ],
+        check: [
+          'El 1-2-3 me sale seguido.',
+          'Entro y salgo sin mirarme los pies.',
+          'En el crochet y el uppercut, el codo sigue doblado.',
+        ],
+        despues: 'Graba medio minuto de 1-2-3 y fíjate solo en una cosa: si las manos vuelven a la cara.',
+      },
+    ],
   },
   {
-    id: '03', title: 'Práctica e integración técnica', description: 'Une los fundamentos aprendidos, organiza tus sesiones en casa y desarrolla equilibrio, coordinación y control.', duration: '3 lecciones',
+    id: '03', title: 'Semana 3',
+    cambio: 'Sentir que tu cuerpo responde',
+    description: 'Abres la cadera y aprendes tres patadas: para frenar, a la pierna y al cuerpo.',
+    alAcabar: 'Pateas y vuelves a la guardia sin perder el equilibrio.',
     lessons: [
-      { title: 'Sincronización de apoyos y rotación', short: 'Progresión técnica de cinco niveles', objective: "Coordinar apoyos, rotación y golpes en una progresión gradual, sin imponer una sincronía idéntica a todas las técnicas.", practice: "Empieza por el nivel 1 y practica 3 repeticiones lentas. Añade el siguiente nivel solo cuando termines equilibrado, recuperes la guardia y entiendas qué coordinación estás practicando. Descansa 30 segundos entre bloques.", advanceWhen: "Avanza un nivel cuando completes tres repeticiones seguidas sin cruzar los pies, forzar el pivote ni perder la guardia. Confirma con el instructor cualquier secuencia que no coincida claramente con el vídeo.", integrate: "Enlaza únicamente los niveles que ya controlas: paso, jab, 1–2 y salida. Añade la reentrada con gancho solo si la variante coincide con la demostración y puedes frenar con equilibrio.", commonErrors: [{error: "Intentas hacer coincidir exactamente el apoyo y el golpe o aceleras antes de dominar la secuencia.", correction: "Reduce el ritmo y busca una coordinación natural específica para esa técnica; no fuerces la rodilla ni el pivote."}], foundation: ['Enlazar apoyos y golpes consiste en coordinar el movimiento de los pies con el tronco y los brazos, sin buscar una sincronía rígida idéntica para todas las técnicas.', 'Aquí buscamos coordinación, no fuerza bruta. Usa los niveles como una progresión de ritmo y equilibrio: el apoyo, la rotación y el golpe deben sentirse conectados, pero no todos los golpes requieren que pie y puño lleguen exactamente al mismo tiempo. Prioriza la técnica del vídeo y evita forzar el pivote.'], steps: [{title:'Nivel 1 · Entrada en guardia',text:'Da un paso corto hacia la guardia y detente con equilibrio. Comprueba que puedes cambiar de dirección sin recolocar los pies.'},{title:'Nivel 2 · Entrada con el jab',text:'Practica el jab con paso suave. Busca una coordinación natural entre el paso y el golpe, sin perseguir una coincidencia milimétrica ni perder la guardia.'},{title:'Nivel 3 · El 1–2',text:'Enlaza jab y cross despacio. Deja que el pie trasero pivote si la variante lo requiere y mantén rodilla y pie en una dirección compatible, sin torsión forzada.'},{title:'Nivel 4 · Crochet y salida',text:'Practica el gancho que muestra el vídeo y sal con un paso corto, sin cruzar los pies. No uses la inercia para acelerar hasta poder frenar y recuperar la guardia con control.'},{title:'Nivel 5 · Reentrada con gancho de derecha',text:'Detén la salida con equilibrio y realiza la reentrada despacio. Antes de añadir velocidad, confirma que el gancho de derecha y el cambio de dirección coinciden con la variante demostrada.'}], check:['Mantienes los pies separados y no cruzas la base','Puedes enlazar los movimientos despacio y volver a guardia','No aparece torsión dolorosa de rodillas o zona lumbar'], test:'Graba una repetición lenta de cada nivel que ya conozcas. Pasa al siguiente solo si terminas equilibrado y puedes explicar qué coordina ese nivel. Confirma con el instructor cualquier secuencia que no coincida claramente con el vídeo.', key:'Avanza de nivel solo cuando puedas hacer el anterior despacio, sin cruzar los pies, forzar rodillas o perder la guardia. Si el vídeo no muestra con claridad un nivel, consulta al instructor antes de acelerar.' },
-      { title: 'Rutina técnica en solitario', short: 'Una rutina sencilla para practicar por tu cuenta',
-        objective: "Organizar una sesión técnica autónoma con bloques, descansos y objetivos observables.", practice: "Empieza con 3–5 minutos de calentamiento suave. Trabaja cada bloque 30–45 segundos o el número indicado, descansa 20–30 segundos y registra lo realizado.", advanceWhen: "Da la sesión por completada si mantienes técnica y control; reduce duración o repeticiones si empiezas a compensar o pierdes la guardia.", integrate: "Elige una sola mejora para la próxima sesión y anótala junto con el bloque que necesita más práctica.", commonErrors: [{"error": "Confundes cantidad de repeticiones con aprendizaje o sigues cuando la técnica se deteriora.", "correction": "Baja ritmo, descansa y registra calidad, control y dificultad además del número de repeticiones."}], foundation: ['Esta rutina es una sesión técnica individual, no una prueba de velocidad ni de resistencia. Elige un espacio despejado, calienta 5 minutos con movimientos suaves y repasa primero las técnicas por separado. Si eres principiante, reduce el volumen y descansa cuando lo necesites.', 'Practicar a solas permite repetir con atención, pero no sustituye la corrección de un entrenador. Trabaja sin impacto contra personas u objetos duros; detente si aparece dolor, mareo o pierdes el control.'], steps: [{title:'Patadas',text:'Haz hasta 10 repeticiones lentas por pierna para empezar; descansa y añade repeticiones solo si mantienes equilibrio y retorno. El objetivo es la calidad, no alcanzar un número a cualquier precio.'},{title:'Frontales',text:'Durante 30–60 segundos alterna frontales a ritmo lento, con pausa si la necesitas. No persigas velocidad ni altura.'},{title:'Jab',text:'Haz 2 series cortas de 5–8 jabs por guardia, sin impacto y con retorno a la posición inicial. Cambia de guardia solo si conoces la postura.'},{title:'1-2',text:'Enlaza jab–cross durante 5–8 repeticiones lentas. Reinicia la guardia entre repeticiones y comprueba que el cross no te hace girar o inclinarte en exceso.'},{title:'Pateo y bloqueo',text:'Practica la patada y el gesto de bloqueo por separado, 5 repeticiones por lado. No simules recibir golpes reales ni practiques bloqueos con contacto sin entrenador y protecciones.'},{title:'Crochets',text:'Haz 5–8 crochets controlados por lado, según la variante aprendida. Mantén el brazo compacto y el retorno; descansa antes de que se deteriore la técnica.'},{title:'1-2-3 + middle derecho',text:'Si ya controlas jab, cross, crochet y middle kick por separado, enlaza 3–5 veces la combinación mostrada en el vídeo. Si no, practica cada parte por separado. No asumas que la pierna derecha es la adecuada para todas las guardias.'},{title:'Rodillas',text:'Empieza con 5–10 rodillas controladas por lado, con pausa entre series. Mantén la postura y vuelve a la guardia; aumenta el volumen gradualmente.'}], check:['Calientas antes de empezar y dejas espacio libre','Cada repetición termina con equilibrio y guardia recuperada','Descansas cuando la técnica se deteriora y no entrenas con dolor'], test:'Completa solo dos bloques de la rutina a ritmo lento. Si puedes mantener el control en todas las repeticiones, añade otro bloque en una sesión posterior; no es necesario completar toda la lista el primer día.', key:'Sesión inicial sugerida: calentamiento suave 5 minutos; técnica por bloques con 30–60 segundos de descanso cuando haga falta; vuelta a la calma 2–3 minutos. No necesitas completar todo el volumen el primer día. Detente ante dolor, mareo, pérdida repetida de equilibrio o fatiga que altere la técnica.' },
-      { title: 'Transferencia de fuerza y escalera avanzada', short: 'Cadena cinética, estabilidad y desplazamientos integrados',
-        objective: "Desarrollar coordinación y estabilidad como complemento técnico, sin asumir que un ejercicio transfiere automáticamente potencia al golpe.", practice: "Calienta primero. Practica cada ejercicio durante 2 series breves, con descanso suficiente; empieza sin salto ni cambio rápido de guardia y aumenta dificultad solo si controlas el aterrizaje.", advanceWhen: "Avanza cuando controles apoyos y aterrizajes sin dolor, deslizamientos ni pérdida de postura. Omite saltos si no tienes experiencia o espacio seguro.", integrate: "Tras el bloque físico, realiza una técnica básica a baja intensidad y observa si puedes mantener la misma precisión; no fuerces potencia.", commonErrors: [{"error": "Aumentas velocidad, carga o salto antes de controlar la postura.", "correction": "Reduce carga y amplitud, usa una alternativa sin impacto y prioriza estabilidad y técnica limpia."}], foundation: ['Esta sesión combina potencia, estabilidad y desplazamientos. Los ejercicios físicos pueden complementar la técnica, pero no garantizan por sí solos que la fuerza se transfiera a un golpe. Aprende primero cada movimiento por separado y usa una variante sin impacto si aún no dominas aterrizajes o cambios de dirección.', 'La escalera puede servir para practicar ritmo y coordinación de pies; no reproduce por sí sola las decisiones ni las distancias de un combate.'], steps: [{title:'Bloque de potencia · Balón medicinal',text:'Solo si tienes un balón medicinal adecuado, espacio despejado y sabes recogerlo sin riesgo: realiza lanzamientos controlados siguiendo la demostración. No gires bruscamente la zona lumbar. Alternativa sin material: practica una sentadilla parcial y extensión de brazos sin lanzar objetos.'},{title:'Tren inferior y estabilidad',text:'Las zancadas con salto son una variante de impacto. Hazlas solo si puedes realizar zancadas normales y aterrizar sin dolor ni pérdida de equilibrio; si no, sustituye por zancadas alternas sin salto y con apoyo estable.'},{title:'Paso lateral + uppercut',text:'Da un paso lateral corto y añade un uppercut lento, sin cruzar los pies ni dejar caer la mano contraria. Practica el paso y el golpe por separado antes de enlazarlos.'},{title:'Cambio de guardia + pivote',text:'Practica el cambio de guardia y el pivote sin salto al principio. Mantén los pies bajo control y evita girar sobre una rodilla fija; añade el salto solo si la versión básica es estable y sin dolor.'},{title:'Paso lateral + jab',text:'Desplázate un paso lateral y lanza un jab suave, volviendo a la guardia. Mantén la vista al frente y el espacio libre alrededor.'}], check:['El espacio y el material son adecuados y están despejados','Puedes frenar y recuperar la guardia después de cada desplazamiento','Usas una variante sin salto si no controlas el aterrizaje'], test:'Practica primero el paso lateral + jab y el cambio de guardia sin salto, 3–5 veces cada uno. Añade ejercicios explosivos solo si tienes experiencia previa, no hay dolor y controlas el aterrizaje; el balón medicinal requiere un espacio seguro.', key:'El objetivo es practicar potencia y coordinación de forma segura, no demostrar potencia máxima. Antes de cada ejercicio comprueba el espacio y el material; si no tienes balón medicinal o no dominas los saltos, usa las alternativas sin impacto. La calidad de la técnica prima sobre la velocidad.' }
-    ]
-  }
+      {
+        id: 'movilidad', clave: '1-0', dia: 1,
+        title: 'Movilidad de cadera para patear', nombre: 'Movilidad de cadera', short: 'Patea más alto aunque tengas poca flexibilidad',
+        key: 'Poco y a menudo. La flexibilidad llega con la constancia, no forzando.',
+        objective: 'Abrir la cadera poco a poco para patear con más soltura.',
+        material: 'Una pared y un apoyo firme a la altura de la cadera: una barra, una mesa o una encimera.',
+        clips: [{ id: 'movilidad', title: 'Cinco ejercicios seguidos', y: 37, ratio: '2/3' }],
+        steps: [
+          { title: 'Mariposa · 20 veces', text: 'Siéntate con la espalda recta contra la pared y las plantas de los pies juntas. Empuja las rodillas hacia abajo, con suavidad, para abrir y estirar los aductores.', t: 3.3, foto: 'movilidad-1' },
+          { title: 'Pierna en barra · 20 veces', text: 'Apoya la pierna en algo firme y gira la cadera y el hombro como si patearas. Después, la otra.', t: 8.2, foto: 'movilidad-2' },
+          { title: 'Apertura lateral y rotación', text: 'Una rodilla en el suelo y la otra pierna estirada a un lado. Gira el tronco hacia ella. Estira los aductores y mueve la cadera. Haz los dos lados.', t: 14.8, foto: 'movilidad-3' },
+          { title: 'Zancadas laterales · 20 veces', text: 'Abre bien las piernas y baja hacia un lado y hacia el otro, con las manos en guardia.', t: 19.8, foto: 'movilidad-4' },
+          { title: 'Estiramiento en el suelo · 30 segundos', text: 'Una pierna estirada y la otra doblada, con el talón junto a la cadera. Túmbate despacio hacia atrás, relaja y respira. Después, la otra.', t: 26.8, foto: 'movilidad-5' },
+        ],
+        drill: { text: 'Antes, muévete en guardia un par de minutos para entrar en calor. Después, un ejercicio por ronda.', trabajo: 40, descanso: 15, series: ['Mariposa', 'Pierna en barra', 'Apertura y rotación', 'Zancadas laterales', 'Estiramiento en el suelo'] },
+        commonErrors: [
+          { error: 'Aprietas hasta que duele.', correction: 'Tiene que tirar, no doler. Si duele, abre menos.' },
+          { error: 'Haces rebotes para llegar más lejos.', correction: 'Baja despacio y respira. Con cada respiración irás un poco más allá.' },
+        ],
+        check: [
+          'Respiro con normalidad en todos los ejercicios.',
+          'Noto que tira, pero no duele.',
+          'He hecho los dos lados.',
+        ],
+        integrate: 'Hazla también el próximo día, antes de las patadas. Son cinco minutos.',
+        foundation: [
+          'Para patear a la altura de las costillas, la cadera tiene que abrirse y girar a la vez. Estos ejercicios trabajan justo eso.',
+          'Hazlos cuando ya has entrado en calor o al terminar de entrenar. En frío cuesta más y es más fácil hacerse daño.',
+        ],
+      },
+      {
+        id: 'teep', clave: '0-8', dia: 1,
+        title: 'Frontales / Teep', nombre: 'Teep', short: 'La patada frontal que marca la distancia',
+        key: 'Rodilla a la altura de la cintura y estiras con un golpe seco.',
+        objective: 'Empujar con la planta del pie y mantener a la otra persona lejos.',
+        clips: [{ id: 'teep', title: 'Carga y extensión', y: 22, cerca: [50, 62, 2] }],
+        steps: [
+          { title: 'Carga el peso atrás', text: 'Entre el 80 y el 90 % en el pie de atrás. Inclina un poco el tronco hacia atrás para mantener el equilibrio.', t: 0 },
+          { title: 'Sube la rodilla', text: 'La de delante, a la altura de la cintura.', t: 0.8 },
+          { title: 'Estira la pierna', text: 'Impacta con la bola del pie, la almohadilla que hay detrás de los dedos. Un golpe seco.', t: 1.8 },
+          { title: 'Recoge', text: 'La pierna vuelve y recuperas la guardia.', t: 2.8 },
+        ],
+        lamina: { img: 'teep', marcas: [
+          { n: 1, t: 'El 80-90 % del peso, aquí', x: 24, y: 80, a: [36, 93] },
+          { n: 2, t: 'Rodilla a la cintura', x: 63, y: 58, a: [57, 37] },
+          { n: 3, t: 'Golpeas con la bola del pie', x: 68, y: 12, a: [72.6, 29] },
+        ] },
+        drill: { text: 'Primero la rodilla; estirar viene después.', trabajo: 40, descanso: 20, series: ['Solo sube la rodilla', 'Rodilla, estira y recoge', 'Con la otra pierna', 'Teep y un paso atrás'] },
+        commonErrors: [
+          { error: 'Golpeas con los dedos.', correction: 'Llévalos hacia ti para que toque la bola del pie.' },
+          { error: 'Estiras sin subir antes la rodilla.', correction: 'Primero rodilla a la cintura. Después, estira.' },
+        ],
+        check: [
+          'La rodilla llega a la cintura antes de estirar.',
+          'Golpeo con la bola del pie, no con los dedos.',
+          'Aguanto el equilibrio sobre la pierna de atrás.',
+        ],
+        integrate: 'Teep y un paso atrás. Repite: estás controlando la distancia.',
+        foundation: [
+          'Sirve para parar a quien avanza o empujarlo antes de que llegue. Es como un jab, pero con la pierna.',
+        ],
+      },
+      {
+        id: 'low-kick', clave: '0-5', dia: 2,
+        title: 'Low kick (patada baja)', nombre: 'Low kick', short: 'La patada a la pierna',
+        key: 'Primero sales en diagonal con el pie de delante. La patada viene después.',
+        objective: 'Salir en diagonal, cargar el peso y patear con la tibia.',
+        clips: [{ id: 'low-kick', title: 'La salida en diagonal y la patada', y: 45, cerca: [46, 66, 2.1] }],
+        steps: [
+          { title: 'Sal en diagonal', text: 'Avanza con el pie de delante hacia fuera, no recto.', t: 0 },
+          { title: 'Carga el peso en ese pie', text: 'El 90 % va ahí. La otra pierna queda libre para patear.', t: 4.2 },
+          { title: 'Gira y patea', text: 'La cadera gira y la tibia entra en diagonal, hacia abajo.', t: 9.2 },
+          { title: 'Vuelve a la guardia', text: 'Recoge la pierna y colócate antes de repetir.', t: 10 },
+        ],
+        lamina: { img: 'low-kick', marcas: [
+          { n: 1, t: 'Pie de delante, en diagonal', x: 25, y: 84, a: [39, 92] },
+          { n: 2, t: 'El 90 % del peso, aquí', x: 23, y: 60, a: [40, 72] },
+          { n: 3, t: 'Golpeas con la tibia', x: 70, y: 42, a: [65, 63] },
+        ] },
+        drill: { text: 'Patada lenta y al aire. Lo importante es el paso.', trabajo: 40, descanso: 20, series: ['Solo el paso en diagonal', 'Paso y patada lenta', 'Con la otra pierna', '1-2 y low kick'] },
+        commonErrors: [
+          { error: 'Pateas desde el sitio, sin salir.', correction: 'Haz solo el paso en diagonal diez veces. Después añade la patada.' },
+          { error: 'Golpeas con el pie.', correction: 'Acércate un poco más: el contacto es con la tibia. En casa, patea siempre al aire.' },
+        ],
+        check: [
+          'El pie de delante sale hacia fuera, en diagonal.',
+          'Noto casi todo el peso en esa pierna.',
+          'Después de patear vuelvo a la guardia sin tropezar.',
+        ],
+        integrate: 'Jab, cross y low kick, despacio. Las manos tapan la patada.',
+        foundation: [
+          'El paso en diagonal te saca de la línea de los golpes y deja sitio para que la cadera gire.',
+          'Con casi todo el peso en una pierna, la otra sale suelta y rápida.',
+        ],
+      },
+      {
+        id: 'middle-kick', clave: '0-6', dia: 2,
+        title: 'Middle kick (patada media)', nombre: 'Middle kick', short: 'La patada al cuerpo',
+        key: 'Te elevas de puntillas, metes la cintura y sueltas la pierna.',
+        objective: 'Patear a media altura con la fuerza de la cadera.',
+        clips: [{ id: 'middle-kick', title: 'La patada en cuatro tiempos', y: 45, cerca: [55, 63, 2.1] }],
+        steps: [
+          { title: 'Avanza con el pie de delante', text: 'Un paso corto. Ese pie va a ser tu apoyo.', t: 0 },
+          { title: 'Elévate de puntillas', text: 'Así el pie puede girar y la cadera sube.', t: 3.5 },
+          { title: 'Mete la cintura', text: 'Rótala hacia donde va la patada.', t: 7.1 },
+          { title: 'Suelta la pierna', text: 'Relajada. Después recógela y vuelve a la guardia.', t: 10.2 },
+        ],
+        lamina: { img: 'middle-kick', marcas: [
+          { n: 1, t: 'Paso corto', x: 23, y: 86, a: [35.5, 92] },
+          { n: 2, t: 'De puntillas', x: 60, y: 84, a: [40, 90] },
+          { n: 3, t: 'La cintura entra', x: 20, y: 52, a: [36, 41] },
+          { n: 4, t: 'Suelta la pierna', x: 68, y: 50, a: [65, 31] },
+        ] },
+        drill: { text: 'Cuenta los cuatro tiempos en voz alta.', trabajo: 40, descanso: 20, series: ['Puntillas y cintura, sin patear', 'Los cuatro tiempos', 'Con la otra pierna', '1-2 y middle'] },
+        commonErrors: [
+          { error: 'El pie de apoyo se queda plano.', correction: 'Sube de puntillas antes de girar. Si el pie no gira, lo sufre la rodilla.' },
+          { error: 'Quieres patear alto desde el primer día.', correction: 'Empieza a la altura de la cintura. La altura llega con la movilidad (lección 9).' },
+        ],
+        check: [
+          'Estoy de puntillas cuando la pierna sale.',
+          'La cintura gira antes que la pierna.',
+          'Vuelvo a la guardia sin dar saltitos.',
+        ],
+        integrate: 'Jab, cross y middle. Lo vas a usar en el entrenamiento de esta semana.',
+        foundation: [
+          'De puntillas, el apoyo gira casi sin roce. La cadera puede entrar entera y detrás va el peso del cuerpo.',
+          'La pierna llega la última. Si sale antes que la cintura, pegas solo con la pierna.',
+        ],
+      },
+      {
+        id: 'entreno-3', dia: 3, tipo: 'entreno',
+        title: 'Entrenamiento 3', short: 'Tres patadas y vuelta a la guardia',
+        key: 'Patea a la altura que controles. Lo difícil no es subir la pierna: es volver a la guardia.',
+        objective: 'Practicar las tres patadas y volver siempre a la guardia.',
+        trabajo: 45, descanso: 25,
+        steps: [
+          { title: 'Zancadas laterales', text: 'A un lado y al otro. Abre la cadera antes de patear.', clip: 'zancadas' },
+          { title: '1-2', text: 'Que las manos no se olviden.', clip: 'uno-dos' },
+          { title: 'Frontales', text: 'Teeps seguidos: rodilla a la cintura y estira. Alterna las piernas.', clip: 'frontales-serie' },
+          { title: 'Low kick', text: 'Sal en diagonal y patea. A mitad de la ronda, cambia de pierna.', clip: 'low-kick-serie' },
+          { title: 'Middle kick', text: 'De puntillas y con la cintura. Alterna las piernas.', clip: 'patadas-serie' },
+          { title: 'Teep y un paso atrás', text: 'Frena, recoge y aléjate.', clip: 'teep-serie' },
+          { title: '1-2 y low kick', text: 'Primero las manos; la patada, sin parar.', clip: 'low-kick-serie' },
+          { title: '1-2 y middle', text: 'Vuelve a la guardia antes de repetir.', clip: 'middle-serie' },
+        ],
+        check: [
+          'Pateo y vuelvo a la guardia sin tropezar.',
+          'Mi pie de apoyo gira en cada patada.',
+          'He hecho las ocho rondas a mi ritmo.',
+        ],
+        despues: 'Graba cinco middles con cada pierna y mira solo el pie de apoyo: tiene que girar.',
+      },
+    ],
+  },
+  {
+    id: '04', title: 'Semana 4',
+    cambio: 'Mirar atrás y ver tu progreso',
+    description: 'La rodilla, tu primera defensa y todo junto en una rutina que ya no se te olvida.',
+    alAcabar: 'Entrenas 12 minutos por tu cuenta, de principio a fin.',
+    lessons: [
+      {
+        id: 'rodillas', clave: '0-7', dia: 1,
+        title: 'Rodillas', short: 'Potencia de cerca',
+        key: 'La rodilla no solo sube: entra hacia delante con la cintura.',
+        objective: 'Dar un rodillazo con la cadera, no solo con la pierna.',
+        clips: [{ id: 'rodillas', title: 'La entrada y la rodilla', y: 32, cerca: [46, 66, 2] }],
+        steps: [
+          { title: 'Avanza y elévate', text: 'Da un paso con el pie de delante mientras subes de puntillas. Entre el 60 y el 70 % del peso va a ese pie.', t: 0 },
+          { title: 'Mete la cintura', text: 'La cadera entra hacia delante. Ahí está la fuerza.', t: 3.4 },
+          { title: 'Afila la rodilla', text: 'Lleva el talón hacia el trasero, como si quisieras tocarlo. La rodilla llega en punta.', t: 7.2 },
+          { title: 'Vuelve a la guardia', text: 'Baja la pierna con control y colócate.', t: 9.6 },
+        ],
+        lamina: { img: 'rodillas', marcas: [
+          { n: 1, t: 'De puntillas, con el 60-70 % del peso', x: 22, y: 82, a: [36, 92.5] },
+          { n: 2, t: 'La cintura entra', x: 22, y: 30, a: [36.5, 38] },
+          { n: 3, t: 'Talón hacia el trasero', x: 22, y: 56, a: [46.5, 60] },
+        ] },
+        drill: { text: 'Paso, puntillas, rodilla y vuelta.', trabajo: 40, descanso: 20, series: ['Paso y puntillas', 'Añade la rodilla', 'Con la otra pierna', '1-2 y rodilla'] },
+        commonErrors: [
+          { error: 'Subes la rodilla y la cadera se queda atrás.', correction: 'Piensa en empujar hacia delante, no en levantar la pierna.' },
+          { error: 'Pierdes el equilibrio al bajar.', correction: 'Haz la rodilla más baja hasta que puedas volver a la guardia con control.' },
+        ],
+        check: [
+          'Subo de puntillas al entrar.',
+          'La cintura va hacia delante.',
+          'El talón se acerca al trasero.',
+        ],
+        integrate: 'Jab, cross y rodilla de atrás.',
+        foundation: [
+          'De cerca no hay sitio para estirar una patada. La rodilla no necesita espacio: necesita cadera.',
+          'Cuanto más doblas la pierna, más en punta llega la rodilla y menos camino recorre.',
+        ],
+      },
+      {
+        id: 'bloqueo', dia: 1,
+        title: 'Bloqueo de patada', short: 'Defiende y responde',
+        key: 'Sube la rodilla y deja las manos donde están.',
+        objective: 'Parar una patada con la pierna y devolverla al momento.',
+        clips: [{ id: 'bloqueo', title: 'Bloqueas y devuelves la patada', lento: true }],
+        steps: [
+          { title: 'Pasa el peso a una pierna', text: 'La que va a bloquear se queda ligera, lista para subir.', t: 1, foto: 'bloqueo-1', quieto: true },
+          { title: 'Sube la rodilla', text: 'Hasta que casi toque el codo. La tibia es tu escudo y las manos siguen en la cara.', t: 1.23, foto: 'bloqueo-2', quieto: true },
+          { title: 'Baja el pie atrás', text: 'Pisa y coge impulso. Si te quedas con la pierna en el aire, pierdes la respuesta.', t: 1.6, foto: 'bloqueo-3', quieto: true },
+          { title: 'Devuelve la patada', text: 'Con la misma pierna y metiendo la cintura.', t: 2, foto: 'bloqueo-4', quieto: true },
+        ],
+        drill: { text: 'Al aire y sin prisa. Lo primero es no perder el equilibrio.', trabajo: 40, descanso: 20, series: ['Sube la rodilla y baja', 'Con la otra pierna', 'Bloquea y devuelve la patada', '1-2, bloquea y devuelve'] },
+        commonErrors: [
+          { error: 'Bajas la mano para parar la patada.', correction: 'La para la pierna. Si la mano baja, dejas la cara libre.' },
+          { error: 'Te echas hacia atrás al subir la rodilla.', correction: 'Mantén el tronco recto. Si te cuesta, súbela un poco menos.' },
+        ],
+        check: [
+          'La rodilla llega cerca del codo.',
+          'Las manos no se separan de la cara.',
+          'Devuelvo la patada sin perder el equilibrio.',
+        ],
+        integrate: 'Después de cada 1-2, sube la rodilla. Es cuando suele llegar la patada de vuelta.',
+        foundation: [
+          'Una patada baja hace daño cuando te pilla con el peso en esa pierna. Si la levantas, el golpe da en la tibia y la pierna cede en lugar de aguantarlo.',
+          'Por eso en la guardia llevas poco peso delante: esa pierna ya está lista para subir.',
+          'Con otra persona, hazlo despacio y con espinilleras.',
+        ],
+      },
+      {
+        id: 'manos-y-piernas', dia: 2,
+        title: 'Combinaciones con patada y rodilla', nombre: 'Manos y piernas', short: 'Golpes que acaban en patada',
+        key: 'Las manos abren el camino y la pierna termina.',
+        objective: 'Acabar una combinación con patada o rodilla sin parar en medio.',
+        clips: [
+          { id: 'manos-y-piernas', title: '1-2-3 y middle' },
+          { id: 'rodilla-y-crochet', title: 'Rodilla y crochet' },
+        ],
+        steps: [
+          { title: 'Empieza con 1-2-3', text: 'Jab, cross y crochet, como en la semana 2.', t: 0.35, foto: 'manos-y-piernas-1', quieto: true },
+          { title: 'Pisa', text: 'Sin pararte, un paso corto con el pie de delante. Es el apoyo de la patada.', t: 1.03, foto: 'manos-y-piernas-2', quieto: true },
+          { title: 'Middle con la de atrás', text: 'De puntillas, entra la cintura y sueltas la pierna.', t: 1.43, foto: 'manos-y-piernas-3', quieto: true },
+          { title: 'Deja que el cuerpo gire', text: 'Al aire no hay nada que frene la patada. Da la vuelta entera y vuelve a la guardia.', t: 1.8, foto: 'manos-y-piernas-4', quieto: true },
+          { title: 'Prueba con la rodilla', text: 'Sube la rodilla y, al apoyar el pie, sale el crochet.', clip: 1, t: 1.3, foto: 'rodilla-y-crochet-1', quieto: true },
+        ],
+        drill: { text: 'Si te paras en medio, ve más lento.', trabajo: 40, descanso: 20, series: ['1-2 y low kick', '1-2-3 y middle', 'Rodilla y crochet', 'Las que quieras'] },
+        commonErrors: [
+          { error: 'Te paras antes de patear.', correction: 'El paso corto une las dos partes: pisa mientras vuelve la última mano.' },
+          { error: 'Al patear bajas las dos manos.', correction: 'Un brazo te equilibra. El otro se queda en la cara.' },
+        ],
+        check: [
+          'Paso de las manos a la patada sin parar.',
+          'El pie de apoyo gira cuando pateo.',
+          'Vuelvo a la guardia antes de repetir.',
+        ],
+        integrate: 'Inventa una tuya con dos golpes y una patada. Repítela hasta que salga sola.',
+        foundation: [
+          'Quien se cubre la cara deja libres las piernas y las costillas. Por eso los golpes y las patadas funcionan mejor juntos.',
+        ],
+      },
+      {
+        id: 'salir', dia: 2,
+        title: 'Pivote y paso lateral', nombre: 'Salir por el lado', short: 'Pega y no te quedes delante',
+        key: 'Después de pegar, no te quedes donde estabas.',
+        objective: 'Cambiar de sitio con los pies sin bajar la guardia.',
+        clips: [
+          { id: 'paso-lateral-jab', title: 'Paso lateral y jab', lento: true },
+          { id: 'pivote', title: 'Cambio de guardia y pivote', lento: true },
+        ],
+        steps: [
+          { title: 'Paso lateral y jab', text: 'Sal hacia un lado y pega con la mano de delante en cuanto pisas.', t: 0.7, foto: 'paso-lateral-jab-1', quieto: true },
+          { title: 'Cambia de guardia', text: 'Un salto muy corto: el pie de atrás pasa delante y el de delante, atrás.', clip: 1, t: 1.1, foto: 'pivote-1', quieto: true },
+          { title: 'Pisa', text: 'Apoya el pie de delante y dobla un poco la rodilla. Vas a girar sobre él.', clip: 1, t: 1.7, foto: 'pivote-2', quieto: true },
+          { title: 'Gira', text: 'El de delante pivota sobre la punta y el de atrás dibuja un arco por detrás.', clip: 1, t: 2, foto: 'pivote-3', quieto: true },
+          { title: 'Acaba en guardia', text: 'Miras hacia otro lado, con los pies y las manos como al principio.', clip: 1, t: 2.3, foto: 'pivote-4', quieto: true },
+        ],
+        lamina: { img: 'pivote' },
+        drill: { text: 'Empieza sin girar del todo. Un cuarto de vuelta ya te saca de delante.', trabajo: 40, descanso: 20, series: ['Paso lateral y jab', 'Cambio de guardia, sin girar', 'Pisa y gira', '1-2 y sal por un lado'] },
+        commonErrors: [
+          { error: 'Giras con el pie plano.', correction: 'Levanta un poco el talón. Si el pie no gira, lo sufre la rodilla.' },
+          { error: 'Al girar se te juntan los pies.', correction: 'El de atrás acaba separado, como en tu guardia.' },
+        ],
+        check: [
+          'Giro sobre la punta del pie.',
+          'Acabo en guardia, con los pies separados.',
+          'Las manos no bajan cuando me muevo.',
+        ],
+        integrate: '1-2, pivota y otro 1-2 desde el sitio nuevo.',
+        foundation: [
+          'De frente os podéis pegar los dos. Un paso a un lado basta para que tú llegues y la otra persona tenga que recolocarse.',
+        ],
+      },
+      {
+        id: 'rutina', clave: '2-1', dia: 3, tipo: 'entreno',
+        title: 'Rutina técnica en solitario', nombre: 'Entrenamiento 4', short: 'La rutina completa',
+        key: 'Ocho rondas, sin nada de material. Antes, muévete en guardia un par de minutos para entrar en calor.',
+        objective: 'Hacer una rutina completa por tu cuenta, sin material.',
+        trabajo: 60, descanso: 30,
+        steps: [
+          { title: '30 patadas con cada pierna', text: 'Al aire y a la altura que controles.', clip: 'patadas-serie' },
+          { title: 'Frontales', text: 'Alternando las piernas.', clip: 'frontales-serie' },
+          { title: 'Jab en las dos guardias', text: 'A mitad de la ronda, cambia de guardia.', clip: 'jab-serie' },
+          { title: '1-2', text: 'Jab y cross.', clip: 'uno-dos' },
+          { title: 'Pateo y bloqueo', text: 'Bloquea, pisa y devuelve la patada. Con las dos piernas.', clip: 'bloqueo' },
+          { title: 'Crochets', text: 'Con las dos manos, girando la cadera en cada uno.', clip: 'crochets-serie' },
+          { title: '1-2-3 y middle', text: 'Jab, cross, crochet y patada con la pierna de atrás.', clip: 'manos-y-piernas' },
+          { title: '30 rodillas con cada pierna', text: 'Las últimas. Manos arriba hasta el final.', clip: 'rodillas-serie' },
+        ],
+        check: [
+          'He hecho la rutina entera.',
+          'Sé qué toca en cada ronda sin mirar la pantalla.',
+          'Termino con las manos arriba.',
+        ],
+        despues: 'Vuelve a grabar medio minuto de 1-2 y ponlo al lado del vídeo de la semana 1. La rutina ya es tuya: repítela dos o tres días por semana.',
+      },
+    ],
+  },
+  {
+    id: 'extra', title: 'Extra',
+    cambio: 'Si además vas al gimnasio',
+    description: 'Para que la fuerza que ganas con las pesas llegue al golpe. No hace falta para terminar el curso.',
+    lessons: [
+      {
+        id: 'fuerza', clave: '2-2', dia: 0,
+        title: 'Transferencia de fuerza y escalera avanzada', nombre: 'Que la fuerza llegue al golpe', short: 'Siete ejercicios para pegar más fuerte',
+        key: 'La pegada viene de la explosividad: velocidad, coordinación y transferencia de fuerza.',
+        objective: 'Convertir la fuerza que ya tienes en pegada.',
+        material: 'Pesa rusa, balón medicinal y un par de mancuernas ligeras.',
+        clips: [{ id: 'fuerza', title: 'Los siete ejercicios', y: 22 }],
+        steps: [
+          { title: 'Sentadilla con pesa', text: 'Baja con la espalda recta y sube empujando el suelo.', t: 0, foto: 'transferencia-1' },
+          { title: 'Power slam', text: 'Sube el balón por encima de la cabeza y estréllalo contra el suelo. Conecta piernas, cadera y torso.', t: 8.1, foto: 'transferencia-2' },
+          { title: 'Hombros y velocidad', text: 'Golpes con muy poco peso y, después, empuja las mancuernas por encima de la cabeza.', t: 15.1, foto: 'transferencia-3' },
+          { title: 'Swing con pesa', text: 'Pegas con las manos, pero boxeas con los pies: el impulso sale de las piernas y la cadera.', t: 22.4, foto: 'transferencia-4' },
+          { title: 'Rodilla con balón', text: 'Lleva la pierna atrás y sube la rodilla con el balón en las manos. Explosividad, técnica y equilibrio.', t: 29.3, foto: 'transferencia-5' },
+          { title: 'Core con giro', text: 'En el suelo, con los pies en el aire, lleva el balón de un lado a otro. El core se trabaja todos los días.', t: 32, foto: 'transferencia-6' },
+          { title: 'Zancadas con salto', text: 'Dan fuerza y control a los músculos que te estabilizan. Si aún te cuesta el equilibrio, hazlas sin saltar.', t: 35.2, foto: 'transferencia-7' },
+        ],
+        drill: { text: 'Uno por ronda. Si te falta material, pasa al siguiente.', trabajo: 40, descanso: 40, series: ['Sentadilla con pesa', 'Power slam', 'Hombros y velocidad', 'Swing con pesa', 'Rodilla con balón', 'Core con giro', 'Zancadas con salto'] },
+        commonErrors: [
+          { error: 'Usas demasiado peso y te mueves lento.', correction: 'Aquí manda la velocidad. Quita peso hasta que puedas ser explosivo.' },
+          { error: 'Arqueas la espalda.', correction: 'Aprieta el abdomen antes de cada repetición.' },
+        ],
+        check: [
+          'Cada repetición es rápida, no pesada.',
+          'Aterrizo suave y sin perder el equilibrio.',
+          'Tengo espacio libre alrededor antes de lanzar el balón.',
+        ],
+        integrate: 'Al terminar, haz una ronda de 1-2 al aire y nota la diferencia.',
+        foundation: [
+          'Puedes entrenar duro y seguir pegando flojo. El problema no es la fuerza: es cómo la entrenas.',
+          'El power slam activa las fibras rápidas, las de los golpes explosivos, y fortalece el giro del torso, que es lo que conecta las piernas con el puño.',
+        ],
+      },
+    ],
+  },
 ];

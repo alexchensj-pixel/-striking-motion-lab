@@ -1,0 +1,82 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { CURSO, MODULES } from './academyContent.mjs';
+import { retrieveAcademyKnowledge } from './academyCoachKnowledge.mjs';
+
+const TODAS = MODULES.flatMap((semana) => semana.lessons.map((l) => ({ ...l, semana })));
+const LECCIONES = TODAS.filter((l) => !l.tipo);
+const ENTRENOS = TODAS.filter((l) => l.tipo === 'entreno');
+const CARPETA = { mp4: 'Video', jpg: 'Images', webp: 'Images' };
+const ruta = (archivo) => new URL(`../src/Assets/${CARPETA[archivo.split('.').pop()]}/academy/${archivo}`, import.meta.url);
+// Duración en segundos, leída de la cabecera del MP4 (caja mvhd).
+const duracion = (archivo) => {
+  const b = readFileSync(ruta(archivo)); const i = b.indexOf('mvhd') + 4; const larga = b[i] === 1;
+  return (larga ? Number(b.readBigUInt64BE(i + 24)) : b.readUInt32BE(i + 16)) / b.readUInt32BE(i + (larga ? 20 : 12));
+};
+const unicos = (lista) => assert.equal(new Set(lista).size, lista.length, `repetido en ${lista}`);
+
+test('el curso son 4 semanas de 3 días: dos lecciones, dos lecciones y un entrenamiento', () => {
+  const semanas = MODULES.filter((m) => m.id !== 'extra');
+  assert.equal(semanas.length, 4);
+  for (const s of semanas) {
+    assert.deepEqual(s.lessons.map((l) => [l.dia, l.tipo || 'leccion']), [[1, 'leccion'], [1, 'leccion'], [2, 'leccion'], [2, 'leccion'], [3, 'entreno']], s.title);
+    for (const campo of ['title', 'cambio', 'description', 'alAcabar']) assert.ok(s[campo], `${s.id}: falta ${campo}`);
+  }
+  assert.deepEqual(MODULES.at(-1).lessons.map((l) => l.id), ['fuerza']);
+  assert.ok(CURSO.titular.length === 2 && CURSO.resumen && CURSO.alFinal.length && CURSO.paraTi && CURSO.necesitas && CURSO.semana.length === 3);
+});
+
+test('los nombres y claves de la primera versión no cambian: de ellos dependen los enlaces y el progreso guardado', () => {
+  const primeras = { '0-0': 'La guardia', '0-1': 'Los desplazamientos', '0-2': 'Jab (puño adelantado)', '0-3': 'Cross (directo trasero)', '0-4': 'Crochet (hook)', '0-5': 'Low kick (patada baja)', '0-6': 'Middle kick (patada media)', '0-7': 'Rodillas', '0-8': 'Frontales / Teep', '1-0': 'Movilidad de cadera para patear', '2-0': 'Sincronización de apoyos y rotación', '2-1': 'Rutina técnica en solitario', '2-2': 'Transferencia de fuerza y escalera avanzada' };
+  assert.deepEqual(Object.fromEntries(TODAS.filter((l) => l.clave).map((l) => [l.clave, l.title]).sort()), primeras);
+  unicos(TODAS.map((l) => l.id)); unicos(TODAS.map((l) => l.clave || l.id)); unicos(TODAS.map((l) => l.title.toLocaleLowerCase('es')));
+});
+
+test('cada lección está completa', () => {
+  for (const l of LECCIONES) {
+    for (const campo of ['short', 'key', 'objective', 'integrate']) assert.ok(l[campo], `${l.title}: falta ${campo}`);
+    assert.ok(l.steps.length >= 2 && l.commonErrors.length === 2 && l.check.length === 3 && l.foundation.length, l.title);
+    assert.ok(l.drill.text && l.drill.trabajo > 0 && l.drill.descanso > 0 && l.drill.series.length >= 4, l.title);
+    unicos(l.steps.map((s) => s.title)); unicos(l.drill.series);
+    for (const m of l.lamina?.marcas || []) assert.ok(m.n >= 1 && m.n <= l.steps.length, `${l.title}: marca ${m.n} sin paso`);
+  }
+});
+
+test('cada entrenamiento está completo y dura lo que una sesión corta', () => {
+  assert.deepEqual(ENTRENOS.map((e) => Math.round((e.steps.length * e.trabajo + (e.steps.length - 1) * e.descanso) / 60)), [6, 7, 9, 12]);
+  for (const e of ENTRENOS) {
+    for (const campo of ['short', 'key', 'objective', 'despues']) assert.ok(e[campo], `${e.title}: falta ${campo}`);
+    assert.equal(e.check.length, 3, e.title);
+    for (const s of e.steps) assert.ok(s.title && s.text && s.clip, `${e.title}: ${s.title}`);
+  }
+});
+
+test('cada paso señala un segundo que existe en su vídeo, y en orden', () => {
+  for (const l of LECCIONES) {
+    const segundos = l.clips.map((clip) => duracion(`${clip.id}.mp4`));
+    l.steps.forEach((s) => { if (s.t !== undefined) assert.ok(s.t < segundos[s.clip || 0] - 0.3, `${l.title} · ${s.title}: ${s.t} s de ${segundos[s.clip || 0]} s`); });
+    l.clips.forEach((_, c) => { const t = l.steps.filter((s) => s.t !== undefined && (s.clip || 0) === c).map((s) => s.t); assert.deepEqual(t, [...t].sort((a, b) => a - b), l.title); });
+  }
+});
+
+test('no falta ni sobra ningún vídeo ni imagen', () => {
+  const usados = new Set(['bloqueo.mp4', 'bloqueo.jpg']); // portada del curso
+  for (const l of LECCIONES) {
+    usados.add(`mini-${l.id}.webp`);
+    for (const { id } of l.clips) for (const ext of ['mp4', 'jpg']) usados.add(`${id}.${ext}`);
+    for (const { foto } of l.steps) if (foto) usados.add(`${foto}.webp`);
+    if (l.lamina?.marcas) usados.add(`lamina-${l.lamina.img}.webp`);
+    for (const { img } of l.lamina?.figuras || []) usados.add(`lamina-${img}.webp`);
+  }
+  for (const { clip } of ENTRENOS.flatMap((e) => e.steps)) for (const ext of ['mp4', 'jpg', 'webp']) usados.add(`${clip}.${ext}`);
+  for (const archivo of usados) assert.ok(existsSync(ruta(archivo)), `falta ${archivo}`);
+  const hay = ['Video', 'Images'].flatMap((c) => readdirSync(new URL(`../src/Assets/${c}/academy/`, import.meta.url)));
+  assert.deepEqual(hay.filter((archivo) => !usados.has(archivo)), []);
+});
+
+test('el entrenador de MI SML encuentra las lecciones nuevas', () => {
+  for (const [pregunta, titulo] of [['uppercut', 'Uppercut'], ['cómo hago el bloqueo de una patada', 'Bloqueo de patada'], ['jab', 'Jab (puño adelantado)'], ['pivote', 'Pivote y paso lateral']]) {
+    assert.ok(retrieveAcademyKnowledge(pregunta).startsWith(`LECCIÓN: ${titulo}`), `${pregunta} → ${retrieveAcademyKnowledge(pregunta).slice(0, 60)}`);
+  }
+});
