@@ -472,7 +472,7 @@ function App() {
           </div>
           <div className="kit-upsell-offer">
             <div><strong className="kit-upsell-price">{money(kitInicio.precio)}</strong><span>Pago único · kit completo</span></div>
-            <a href={waLink(`Hola, quiero consultar el kit personal de entrenamiento de 65 €. Elijo los guantes de color ${kitGloveColor === 'black' ? 'negro' : 'azul'}.`)} target="_blank" rel="noopener noreferrer">Ver disponibilidad del kit {kitGloveColor === 'black' ? 'negro' : 'azul'} <span aria-hidden="true">↗</span></a>
+            <a href={waLink(`Hola, quiero consultar el kit personal de entrenamiento de ${kitInicio.precio} €. Elijo los guantes de color ${kitGloveColor === 'black' ? 'negro' : 'azul'}.`)} target="_blank" rel="noopener noreferrer">Ver disponibilidad del kit {kitGloveColor === 'black' ? 'negro' : 'azul'} <span aria-hidden="true">↗</span></a>
             <small>Se entrega y se abona en persona, en efectivo.</small>
           </div>
         </aside>

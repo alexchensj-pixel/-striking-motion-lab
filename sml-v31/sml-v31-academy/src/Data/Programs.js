@@ -77,8 +77,8 @@ export const existingPlans = [
   },
 ];
 
-// Kit opcional (no se suma automáticamente; se decide al reservar).
-export const kitInicio = { nombre: 'Kit de Inicio', precio: 50, contenido: 'Guantes + vendas + protector bucal' };
+// Kit opcional (no se suma automáticamente; se decide al reservar). Único sitio donde se cambia su precio.
+export const kitInicio = { nombre: 'Kit de Inicio', precio: 65, contenido: 'Guantes + vendas + protector bucal' };
 
 // Utilidad de lectura de `variables`; hoy no la llama ningún componente (Data/Slot.js construye sus etiquetas con LABELS).
 export function labelFor(variableId, optionId) {
