@@ -68,43 +68,43 @@ const navItems = [
 ];
 const chapterTarget = { inicio: 'entrada', 'ocho-semanas': 'ocho-semanas', entrenamiento: 'entrenamiento', alex: 'proof-chen', reserva: 'reserva', empresas: 'empresas' };
 const activeNavForChapter = { entrada: 'inicio', 'proof-chen': 'alex', reserva: 'reserva' };
-// «8 semanas»: qué cambia para el alumno según los días que entrena. Sesiones = días × 8; el plan y su precio salen de Programs.js.
-const ochoSemanas = {
+// «8 semanas»: el cambio que busca quien empieza, etapa a etapa, con una foto real y su encuadre (foco).
+const etapas = [
+  { semanas: '1–2', foto: '/images/IMG_4695.webp', foco: '50% 8%', titulo: 'Atreverse a empezar', texto: 'Los primeros entrenamientos pueden sentirse extraños. No conoces los movimientos, te cuesta coordinarte y quizá piensas que no se te da bien. Poco a poco empiezas a entender tu cuerpo, ganar soltura y perder el miedo a equivocarte.' },
+  { semanas: '3–4', foto: '/IMG_3476.webp', foco: '50% 19%', titulo: 'Empezar a notar el cambio', texto: 'Los movimientos empiezan a salirte con más naturalidad. Ya no tienes que pensar en cada detalle. Ganas coordinación, resistencia y confianza. Empiezas a notar que aquello que al principio parecía imposible ahora te sale.' },
+  { semanas: '5–6', foto: '/images/IMG_4698.webp', foco: '50% 57%', titulo: 'Sentirte más seguro', texto: 'Aprendes a defenderte, controlar las distancias y responder con criterio. Tu cuerpo se mueve mejor, tu técnica tiene más sentido y empiezas a sentir que tienes recursos que antes no tenías.' },
+  { semanas: '7–8', foto: '/images/IMG_4697.webp', foco: '50% 66%', titulo: 'Mirar atrás y reconocer tu progreso', texto: 'Lo que antes te resultaba extraño empieza a formar parte de ti. Tienes una base técnica, entiendes mejor el entrenamiento y, sobre todo, puedes comparar tu primer día con lo que eres capaz de hacer ahora.' },
+];
+// Detalle técnico según los días que entrena (bloque opcional). Sesiones = días × 8; el plan y su precio salen de Programs.js.
+const tecnicaPorDias = {
   1: {
     resultado: 'Te llevas una base bien hecha: guardia, golpes rectos, pies y bloqueos.',
     fases: [
-      ['Pierdes el miedo a empezar', 'Te colocas, te cubres y das tus primeros golpes con buena técnica.'],
-      ['Te sueltas', 'Golpeas con más seguridad y empiezas a mover los pies.'],
-      ['Sabes salir del golpe', 'Bloqueas y te apartas con pasos sencillos, siempre en ejercicios guiados.'],
-      ['Tienes una base de verdad', 'Unes golpes, pies y defensa en combinaciones cortas que controlas.'],
+      'Te colocas, te cubres y das tus primeros golpes con buena técnica.',
+      'Golpeas con más seguridad y empiezas a mover los pies.',
+      'Bloqueas y te apartas con pasos sencillos, siempre en ejercicios guiados.',
+      'Unes golpes, pies y defensa en combinaciones cortas que controlas.',
     ],
   },
   2: {
     resultado: 'Lo que aprendes en una sesión lo fijas en la siguiente, antes de que se te olvide.',
     fases: [
-      ['Pierdes el miedo a empezar', 'Te colocas, te cubres y das tus primeros golpes con buena técnica.'],
-      ['Golpeas con todo el cuerpo', 'Unes puños, patadas y pies. La fuerza sale de la cadera, no solo del brazo.'],
-      ['Ves venir el golpe', 'Bloqueas, esquivas y respondes en ejercicios guiados.'],
-      ['Empieza a salirte solo', 'Ataque, defensa y pies en la misma combinación, sin pararte a pensar cada paso.'],
+      'Te colocas, te cubres y das tus primeros golpes con buena técnica.',
+      'Unes puños, patadas y pies. La fuerza sale de la cadera, no solo del brazo.',
+      'Bloqueas, esquivas y respondes en ejercicios guiados.',
+      'Ataque, defensa y pies en la misma combinación, sin pararte a pensar cada paso.',
     ],
   },
   3: {
     resultado: 'El ritmo más rápido: más repeticiones y primeras nociones de táctica.',
     fases: [
-      ['Coges base rápido', 'Guardia, protección y golpes rectos con más repeticiones desde el principio.'],
-      ['Golpeas con todo el cuerpo', 'Combinas puños y patadas con la fuerza de la cadera.'],
-      ['Ves venir el golpe y contestas', 'Alternas bloqueos, esquivas y contraataques guiados.'],
-      ['Decides, no improvisas', 'Secuencias completas: cuándo entrar, cuándo salir y con qué golpe.'],
+      'Guardia, protección y golpes rectos con más repeticiones desde el principio.',
+      'Combinas puños y patadas con la fuerza de la cadera.',
+      'Alternas bloqueos, esquivas y contraataques guiados.',
+      'Secuencias completas: cuándo entrar, cuándo salir y con qué golpe.',
     ],
   },
 };
-// Una foto real por etapa y lo que se nota fuera de la técnica.
-const etapas = [
-  { semanas: '1–2', foto: '/images/IMG_4695.webp', notas: 'desconectas del día mientras entrenas.' },
-  { semanas: '3–4', foto: '/IMG_3476.webp', notas: 'más equilibrio y coordinación.' },
-  { semanas: '5–6', foto: '/images/IMG_4698.webp', notas: 'más atención y más seguridad.' },
-  { semanas: '7–8', foto: '/images/IMG_4697.webp', notas: 'más fuerza, energía y confianza.' },
-];
 // Información que se abre solo si interesa: el recorrido hasta reservar no obliga a pasar por ella.
 function Opcional({ titulo, texto, children, ...rest }) {
   return <details className="opcional" {...rest}><summary><span><strong>{titulo}</strong><small>{texto}</small></span><i aria-hidden="true" /></summary><div className="opcional__contenido">{children}</div></details>;
@@ -347,45 +347,70 @@ function App() {
       </Chapter>
       <Chapter id="slot" className="spatial-chapter spatial-chapter--pricing">
       <div id="ocho-semanas" className="journey-section content-section semanas-section">
-        <p className="eyebrow">TU PROGRESO, PASO A PASO</p>
-        <h2>De cero a combinar ataque y defensa en 8{'\u00a0'}semanas.</h2>
-        <p className="lead">No necesitas experiencia, estar en forma ni comprar material. Entrenamos 1:1 y te corrijo en el momento, así no coges vicios que luego cuesta quitar.</p>
-        <p className="semanas-pregunta" id="semanas-pregunta">¿Cuántos días puedes entrenar por semana?</p>
-        <div className="semanas-dias" role="group" aria-labelledby="semanas-pregunta">
-          {[1, 2, 3].map((dias) => <button key={dias} type="button" aria-pressed={diasSemana === dias} onClick={() => setDiasSemana(dias)}><strong>{dias} {dias === 1 ? 'día' : 'días'}</strong><small>{dias * 8} sesiones</small></button>)}
-        </div>
-        <p className="semanas-resultado" aria-live="polite">{ochoSemanas[diasSemana].resultado}</p>
-        <ol className="semanas-fases">
-          {ochoSemanas[diasSemana].fases.map(([titulo, texto], i) => <li key={etapas[i].semanas}><img src={etapas[i].foto} alt="" loading="lazy" decoding="async" /><div><span>SEMANAS {etapas[i].semanas}</span><h3>{titulo}</h3><p>{texto}</p><small><b>Lo notas:</b> {etapas[i].notas}</small></div></li>)}
-        </ol>
-        <div className="semanas-cierre">
-          <blockquote>“Nunca había entrenado artes marciales, y he dado con él dos clases y es una pasada todo lo que he aprendido en solo dos días.”<cite>María Fernández García · Reseña en Google</cite></blockquote>
-          <div>
-            <a className="primary-cta" href="#calendario" onClick={irAlCalendario}><span>Reservar primera sesión · 35 €</span></a>
-            <p>Si sigues con un plan, te descuento los 35 € del primer mes.</p>
-            {planDias && <a className="semanas-plan" href="#planes-mensuales" onClick={verPlanes}>Ver el plan de {diasSemana} {diasSemana === 1 ? 'día' : 'días'}: {planDias.nombre}, {money(planDias.precio)}/mes</a>}
+        <p className="eyebrow">PROGRAMA DE 8 SEMANAS</p>
+        <div className="semanas-inicio">
+          <h2>En 8{'\u00a0'}semanas puedes dejar de sentirte un principiante. <span>Y empezar a sentirte capaz.</span></h2>
+          <div className="semanas-texto">
+            <p>Quizá llevas tiempo pensando en probar Muay{'\u00a0'}Thai, pero nunca encuentras el momento. Puede que te intimide no tener experiencia, que te preocupe hacer el ridículo o que simplemente no sepas por dónde empezar.</p>
+            <p><strong>Es normal.</strong> Nadie nace sabiendo golpear, defenderse ni moverse como alguien que entrena.</p>
+            <p>Por eso he creado un programa de 8{'\u00a0'}semanas para que empieces desde cero, sin presión y sin tener que demostrar nada a nadie.</p>
+            <p className="semanas-lema">No vienes a competir con los demás. Vienes a descubrir de lo que eres capaz.</p>
           </div>
         </div>
-        <p className="semanas-nota">Es una guía: adapto el ritmo a tu punto de partida y a cómo avances.</p>
+        <h3 className="semanas-titulo">Tu cambio empieza mucho antes de dominar una técnica.</h3>
+        <ol className="semanas-fases">
+          {etapas.map((etapa) => <li key={etapa.semanas}><img src={etapa.foto} style={{ objectPosition: etapa.foco }} alt="" loading="lazy" decoding="async" /><div><span>SEMANAS {etapa.semanas}</span><h4>{etapa.titulo}</h4><p>{etapa.texto}</p></div></li>)}
+        </ol>
+        <div className="semanas-sentido">
+          <div className="semanas-texto">
+            <h3 className="semanas-titulo">No se trata solamente de aprender Muay{'\u00a0'}Thai.</h3>
+            <p>Se trata de recuperar la motivación, salir de la rutina, superar tus propios límites y tener algo de lo que sentirte orgulloso.</p>
+            <p>De llegar a entrenar sin saber muy bien qué haces y terminar disfrutando de algo que antes ni siquiera te atrevías a probar.</p>
+          </div>
+          <div className="semanas-texto semanas-sin">
+            <p><strong>No necesitas estar en forma para empezar.</strong> <strong>No necesitas experiencia.</strong> <strong>Tampoco necesitas tener confianza: <span>puedes venir precisamente a construirla.</span></strong></p>
+            <p>Yo me encargo de adaptar el entrenamiento a tu punto de partida, corregirte y acompañarte durante el proceso.</p>
+          </div>
+        </div>
+        <div className="semanas-cierre">
+          <div>
+            <p className="semanas-dame">Dame 8{'\u00a0'}semanas. <span>Empezamos desde donde estés.</span></p>
+            <a className="primary-cta" href="#calendario" onClick={irAlCalendario}><span>Reserva tu primera sesión · 35{'\u00a0'}€</span></a>
+            <p className="semanas-nota">Si sigues con un plan, te descuento los 35 € del primer mes.</p>
+          </div>
+          <blockquote>“Nunca había entrenado artes marciales, y he dado con él dos clases y es una pasada todo lo que he aprendido en solo dos días […] si tienes dudas, no lo pienses y apúntate, te encantará”<cite>María Fernández García · Reseña en Google</cite></blockquote>
+        </div>
+        <Opcional titulo="Qué entrenamos en cada etapa" texto="Según vengas 1, 2 o 3 días por semana · sesiones y plan">
+          <p className="semanas-pregunta" id="semanas-pregunta">¿Cuántos días puedes entrenar por semana?</p>
+          <div className="semanas-dias" role="group" aria-labelledby="semanas-pregunta">
+            {[1, 2, 3].map((dias) => <button key={dias} type="button" aria-pressed={diasSemana === dias} onClick={() => setDiasSemana(dias)}><strong>{dias} {dias === 1 ? 'día' : 'días'}</strong><small>{dias * 8} sesiones</small></button>)}
+          </div>
+          <p className="semanas-resultado" aria-live="polite">{tecnicaPorDias[diasSemana].resultado}</p>
+          <ul className="semanas-tecnica">
+            {tecnicaPorDias[diasSemana].fases.map((texto, i) => <li key={etapas[i].semanas}><b>Semanas {etapas[i].semanas}</b>{texto}</li>)}
+          </ul>
+          {planDias && <a className="semanas-plan" href="#planes-mensuales" onClick={verPlanes}>Ver el plan de {diasSemana} {diasSemana === 1 ? 'día' : 'días'}: {planDias.nombre}, {money(planDias.precio)}/mes</a>}
+          <p className="semanas-nota">Es una guía: adapto el ritmo a tu punto de partida y a cómo avances.</p>
+        </Opcional>
       </div>
       <div id="entrenamiento" className="journey-section content-section pricing-section">
         <div className="pricing-format-chooser">
           <div className="pricing-format-intro"><span className="eyebrow">ELIGE TU FORMATO</span><h3>¿Cómo quieres entrenar?</h3><p>Selecciona una opción para ver qué incluye y cuánto cuesta.</p></div>
           <nav className="pricing-tabs pricing-format-cards" role="tablist" aria-label="Tipo de entrenamiento">
             <button type="button" id="tab-individual" role="tab" aria-selected={activeService === 'individual'} aria-controls="service-pricing-panel" className={`pricing-tab pricing-format-card ${activeService === 'individual' ? 'is-active' : ''}`} onClick={() => chooseService('individual')}>
-              <span className="pricing-format-image"><img src={fotosSesion.individual[0].src} alt="" loading="lazy"/></span><span className="pricing-format-copy"><strong>1:1</strong><small>Corrección y plan individual</small></span>
+              <span className="pricing-format-image"><img src={fotosSesion.individual[0].src} width={fotosSesion.individual[0].width} height={fotosSesion.individual[0].height} alt="" loading="lazy"/></span><span className="pricing-format-copy"><strong>1:1</strong><small>Corrección y plan individual</small></span>
             </button>
             <button type="button" id="tab-parejas" role="tab" aria-selected={activeService === 'parejas'} aria-controls="service-pricing-panel" className={`pricing-tab pricing-format-card ${activeService === 'parejas' ? 'is-active' : ''}`} onClick={() => chooseService('parejas')}>
-              <span className="pricing-format-image"><img src={fotosSesion.parejas[0].src} alt="" loading="lazy"/></span><span className="pricing-format-copy"><strong>Parejas</strong><small>Compartid sesión y ritmo</small></span>
+              <span className="pricing-format-image"><img src={fotosSesion.parejas[0].src} width={fotosSesion.parejas[0].width} height={fotosSesion.parejas[0].height} alt="" loading="lazy"/></span><span className="pricing-format-copy"><strong>Parejas</strong><small>Compartid sesión y ritmo</small></span>
             </button>
             <button type="button" id="tab-grupos" role="tab" aria-selected={activeService === 'grupos'} aria-controls="service-pricing-panel" className={`pricing-tab pricing-format-card ${activeService === 'grupos' ? 'is-active' : ''}`} onClick={() => chooseService('grupos')}>
-              <span className="pricing-format-image"><img src="/Grupo_parejas_poster.jpg" alt="" loading="lazy"/></span><span className="pricing-format-copy"><strong>Grupos reducidos</strong><small>Aprende acompañado · máx. 4</small></span>
+              <span className="pricing-format-image"><img src="/Grupo_parejas_poster.jpg" width="512" height="508" alt="" loading="lazy"/></span><span className="pricing-format-copy"><strong>Grupos reducidos</strong><small>Aprende acompañado · máx. 4</small></span>
             </button>
           </nav>
         </div>
         <div id="service-pricing-panel" className="pricing-tab-panel" role="tabpanel" aria-labelledby={`tab-${activeService}`}>
           {activeService === 'individual' && <>
-            <div className="format-detail-media"><img src={fotosSesion.individual[0].src} alt="Sesión individual de entrenamiento en Striking Motion Lab" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>
+            <div className="format-detail-media"><img src={fotosSesion.individual[0].src} width={fotosSesion.individual[0].width} height={fotosSesion.individual[0].height} alt="Sesión individual de entrenamiento en Striking Motion Lab" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>
             <div className="start-choice-block">
               <div className="start-choice-heading"><p className="eyebrow">ENCUENTRA TU PUNTO DE PARTIDA</p><h3>¿Cómo quieres empezar?</h3></div>
               <div className="start-choice-grid">
@@ -475,7 +500,7 @@ function App() {
           </>}
           {activeService === 'parejas' && <>
             <article className="format-detail-card">
-              <div className="format-detail-media"><img src={fotosSesion.parejas[0].src} alt="Sesión de entrenamiento en pareja" loading="lazy"/><span>ENTRENAMIENTO COMPARTIDO · 2 PERSONAS</span></div>
+              <div className="format-detail-media"><img src={fotosSesion.parejas[0].src} width={fotosSesion.parejas[0].width} height={fotosSesion.parejas[0].height} alt="Sesión de entrenamiento en pareja" loading="lazy"/><span>ENTRENAMIENTO COMPARTIDO · 2 PERSONAS</span></div>
               <div className="format-detail-copy"><p className="eyebrow">ENTRENAMIENTO COMPARTIDO</p><h3>Entrenad juntos.</h3><div className="format-service-price">{money(coupleFormat.precio)} <span>/ persona / sesión</span></div><p>{coupleFormat.texto}</p><a className="format-detail-cta" href={waLink('Hola, quiero consultar disponibilidad para entrenar en pareja.')} target="_blank" rel="noopener noreferrer">Consultar disponibilidad <span>↗</span></a><small>Sin permanencia · cambios con 24 h de antelación. La evaluación inicial no se descuenta en este formato.</small></div>
             </article>
           </>}
