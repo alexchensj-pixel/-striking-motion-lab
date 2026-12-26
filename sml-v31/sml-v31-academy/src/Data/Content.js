@@ -1,6 +1,7 @@
 // Estructura de la experiencia + contenido real (procedente de la web anterior, STRIKING_MOTION_LAB_PLANES_v8).
 // Lo que la web anterior no tenía no se muestra: nada de texto provisional en pantalla (ver README → Huecos abiertos).
 import { video, image, poster } from './Media.js';
+import { kitInicio } from './Programs.js';
 
 // --- Datos de negocio (contacto, enlaces) ---
 export const site = {
@@ -23,7 +24,7 @@ export const waLink = (msg) => `https://wa.me/${site.whatsapp}${msg ? `?text=${e
 
 // Frases ya aprobadas que estaban repetidas en Chen y en la FAQ. Se definen una sola vez para poder usarlas
 // en el momento en que el cliente necesita entenderlas (Scene 03, Scene 04, FAQ) sin reescribirlas.
-export const evaluacionInicialTexto = 'Empiezas con la Evaluación inicial: sesión presencial y privada (30€). Sirve para analizar tu punto de partida y construir tu plan a medida. Si después contratas un plan mensual, los 30 € se descuentan del primer mes.';
+export const evaluacionInicialTexto = 'Empiezas con la Evaluación inicial: sesión presencial y privada (35 €). Sirve para analizar tu punto de partida y construir tu plan a medida. Si después contratas un plan mensual, los 35 € se descuentan del primer mes.';
 export const materialTexto = 'El material necesario para las sesiones lo aporta Striking Motion Lab: no necesitas comprar nada para empezar.';
 
 // --- 01 Entrada ---
@@ -273,11 +274,11 @@ export const metodoCierre = ['Mucho más que entrenar.', 'Aprende, comprende tu 
 export const evaluacionInicial = {
   kicker: 'Primera sesión',
   kickerMetodo: 'Tu primer paso', // rótulo en Método (V27 MAPA · paso 5); Chen sigue usando `kicker`
-  // La evaluación inicial cuesta 30 €; la sesión privada ordinaria cuesta 35 €.
+  // La primera sesión (evaluación inicial) y la sesión privada cuestan lo mismo: 35 €.
   titulo: 'Evaluación inicial · sesión privada',
-  precio: '30 €',
+  precio: '35 €',
   texto: 'Una primera sesión privada para conocerte, observar cómo te mueves y entender qué necesitas.',
-  nota: 'Si continúas con un plan mensual, los 30 € se descuentan del primer pago mensual.',
+  nota: 'Si continúas con un plan mensual, los 35 € se descuentan del primer pago mensual.',
   cta: 'Reservar evaluación',
   ctaMas: 'Quiero saber más',
   // Contexto que se despliega con «Quiero saber más»: los mismos pasos del método aplicados a la primera sesión.
@@ -347,7 +348,7 @@ export const reserva = {
   // Única aclaración que reduce fricción (FAQ «¿Cómo funciona la reserva?»): el resto del proceso ya se explica en 03/04.
   despuesTitulo: 'Qué pasa después de reservar',
   despues: [
-    'La sesión privada ordinaria cuesta 35 €. La evaluación inicial cuesta 30 € y se descuenta del primer pago si contratas un plan mensual. El pago se gestiona aparte, no online.',
+    'La primera sesión privada cuesta 35 €. Si después contratas un plan mensual, se descuentan del primer mes. El pago se gestiona aparte, no online.',
   ],
 };
 
@@ -356,7 +357,7 @@ export const faq = [
   { q: '¿Puedo empezar completamente desde cero?', a: 'Sí. No se presupone ninguna experiencia previa — se empieza desde tu nivel real, priorizando técnica y progresión segura.' },
   { q: '¿Tengo que estar en forma para empezar?', a: 'No. La condición física se construye entrenando, no es un requisito de entrada. La intensidad se adapta a ti desde el primer día.' },
   { q: '¿Tengo que hacer sparring?', a: 'No es obligatorio. No es para el primer día: se introduce poco a poco y se adapta a tu nivel. No es una pelea, es una forma de aprender.' },
-  { q: '¿Tengo que comprar material?', a: `${materialTexto} El Kit de Inicio (50 €: guantes + vendas + bucal) es opcional.` },
+  { q: '¿Tengo que comprar material?', a: `${materialTexto} El Kit de Inicio (${kitInicio.precio} €: guantes + vendas + bucal) es opcional.` },
   { q: '¿Qué ocurre en mi primera sesión?', a: 'Evaluamos tu nivel y tu objetivo, y empezamos a trabajar fundamentos. Solo necesitas ropa deportiva cómoda y agua — el material técnico lo llevo yo.' },
   { q: 'No sé qué disciplina elegir', a: 'No necesitas saberlo. Para eso existe Descubrir: explora Boxeo, K1/Kickboxing y Muay Thai antes de decidir, o pide asesoramiento directo si sigues sin tenerlo claro.' },
   { q: '¿Cómo sé qué plan elegir?', a: 'No hace falta decidirlo antes de empezar. Después de tu primera sesión te oriento sobre el plan que mejor encaja contigo, y siempre puedes cambiar de plan más adelante.' },
