@@ -200,16 +200,12 @@ NAVEGADOR → MI SML → clientApi.js → GET /api/mi-sml/me → valida la sesi�
 - **Auth0 (externo)**: aplicación SPA con *Allowed Callback URLs*, *Allowed Logout URLs* y *Allowed Web Origins* = `https://<dominio>/mi-sml` (y `http://localhost:5173/mi-sml`); una **API** registrada con su *Identifier* (= audiencia) y algoritmo RS256. Recomendado un dominio propio de Auth0 (restauración silenciosa de sesión en Safari/Firefox).
 - **Pruebas**: `npm run test:mi-sml` (lógica de autorización, sin red ni dependencias).
 
-## SML Academy — prototipo de producto digital (v31)
+## SML Academy (`/academia`)
 
-- Nueva ruta independiente: `/academia`, sin cargar la escena 3D pública.
-- Acceso a Academy añadido al menú principal de la web.
-- Página de presentación, recorrido de programa con módulos/lecciones de ejemplo y vista de lección con temporizador interactivo.
-- Mi SML, Auth0, funciones de Netlify y conexión de vinculación por email se conservan.
-- Los módulos, los textos y la imagen del reproductor son demostrativos. No hay todavía vídeos reales conectados, persistencia de progreso en Airtable, bloqueo de acceso ni pagos Stripe.
+Curso de boxeo y Muay Thai desde cero: 4 semanas, 16 lecciones y 4 entrenamientos guiados. Qué contiene, cómo está pensado y qué falta por grabar: [`ACADEMY.md`](ACADEMY.md).
 
-### Verificación
-
-- Sintaxis JSX comprobada en `src/main.jsx`, `src/UI/Navigation/Navigation.jsx` y `src/Academy/Academia.jsx`.
-- Pruebas existentes de Mi SML y Airtable: 16/16 superadas.
-- No se pudo completar `npm run build` en este entorno porque la instalación de dependencias no terminó; ejecutar `npm install` y `npm run build` en el entorno de desarrollo antes del despliegue.
+- **Textos**: todo el curso sale de `server/academyContent.mjs`. El entrenador de MI SML lee del mismo archivo.
+- **Pantallas**: `src/Academy/` (`Curso` inicio, `Leccion`, `Entreno`, `Reproductor`, `Cronometro`). No carga la escena 3D.
+- **Vídeos**: `src/Assets/Video/academy/`. Los clips cortos se recortan de los originales con `node scripts/clips-academy.mjs` (necesita ffmpeg). Los originales que ya no salen en la web y los dibujos sin rótulos están en `material/`.
+- **Progreso**: se guarda en el dispositivo y, con la sesión de MI SML iniciada, también en la ficha del alumno (`/api/academy/progress`).
+- **Pruebas**: `npm run test:academy`.

@@ -33,8 +33,8 @@ const routes = [
   {
     path: '/academia',
     file: join('dist', 'academia', 'index.html'),
-    title: 'Academia de Boxeo y Muay Thai desde cero | SML Academy',
-    description: 'Aprende los fundamentos del boxeo y el Muay Thai desde cero con lecciones prácticas, ejercicios y seguimiento de tu progreso.',
+    title: 'Curso de boxeo y Muay Thai desde cero | SML Academy',
+    description: 'Aprende boxeo y Muay Thai en casa, paso a paso: cuatro semanas, 16 lecciones en vídeo y 4 entrenamientos guiados con reloj. Sin experiencia y a tu ritmo.',
     canonical: 'https://strikingmotionlab.com/academia',
   },
 ];

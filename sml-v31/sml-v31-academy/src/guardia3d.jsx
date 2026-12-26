@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { MOVES, MOVE_ORDER } from './combat/moves.js';
 import { CAMERAS, draw } from './combat/render.js';
 import './guardia3d.css';
+import { MODULES } from '../server/academyContent.mjs';
 
 const TECHNIQUE_NOTES={
  guard:{title:'Guardia',focus:'Postura de referencia',watch:['Alineación cómoda de cabeza y tronco','Manos en posición protectora','Base estable sin bloquear las rodillas'],errors:['Tensión excesiva en hombros','Base demasiado estrecha o rígida'],coach:'Ajustar la guardia a la persona, distancia y disciplina antes de fijarla como modelo.'},
@@ -14,21 +15,7 @@ const TECHNIQUE_NOTES={
  teep:{title:'Teep',focus:'Patada frontal de empuje',watch:['Rodilla que sube antes de extender','Empuje con la planta del pie','Tronco erguido y cadera hacia delante'],errors:['Inclinarse demasiado hacia atrás','Patear sin colocar la distancia','No recoger la pierna después del empuje'],coach:'Especificar pierna, altura y objetivo; el empuje depende de la distancia.'},
  lowkick:{title:'Low kick',focus:'Patada baja',watch:['Distancia y colocación del apoyo','Coordinación de cadera y pierna','Recuperar la base después del contacto'],errors:['Perder equilibrio','Golpear sin preparar distancia','Quedarse sin recuperación defensiva'],coach:'Especificar pierna, objetivo, superficie de contacto y variante antes de validar.'}
 };
-const ACADEMY_LESSONS=[
- {module:'01 · Fundamentos de boxeo y Muay Thai',title:'La guardia',detail:'Base, equilibrio y protección'},
- {module:'01 · Fundamentos de boxeo y Muay Thai',title:'Los desplazamientos',detail:'Moverse sin perder la base'},
- {module:'01 · Fundamentos de boxeo y Muay Thai',title:'Jab (puño adelantado)',detail:'Velocidad, distancia y retorno'},
- {module:'01 · Fundamentos de boxeo y Muay Thai',title:'Cross (directo trasero)',detail:'Impulso y rotación coordinada'},
- {module:'01 · Fundamentos de boxeo y Muay Thai',title:'Crochet (hook)',detail:'Trayectoria curva y pivote'},
- {module:'01 · Fundamentos de boxeo y Muay Thai',title:'Low kick (patada baja)',detail:'Tibia, cadera y trayectoria'},
- {module:'01 · Fundamentos de boxeo y Muay Thai',title:'Middle kick (patada media)',detail:'Rotación y contrapeso'},
- {module:'01 · Fundamentos de boxeo y Muay Thai',title:'Rodillas',detail:'Proyección de cadera y entrada'},
- {module:'01 · Fundamentos de boxeo y Muay Thai',title:'Frontales / Teep',detail:'Control de distancia y empuje'},
- {module:'02 · Movilidad para patear',title:'Movilidad de cadera para patear',detail:'Movilidad específica de cadera'},
- {module:'03 · Práctica e integración técnica',title:'Sincronización de apoyos y rotación',detail:'Coordinar apoyos y rotación'},
- {module:'03 · Práctica e integración técnica',title:'Rutina técnica en solitario',detail:'Integración de práctica individual'},
- {module:'03 · Práctica e integración técnica',title:'Transferencia de fuerza y escalera avanzada',detail:'Transferencia de fuerza y progresión'}
-];
+const ACADEMY_LESSONS=MODULES.flatMap(m=>m.lessons.filter(l=>!l.tipo).map(l=>({module:m.title,title:l.title,name:l.nombre||l.title,detail:l.short})));
 
 
 const MOVE_ALIAS = { 'low-kick': 'lowkick', 'middle-kick': 'middlekick', lowkick: 'lowkick', middlekick: 'middlekick' };
@@ -139,7 +126,7 @@ function App() {
     </section>
     <section className="speedcontrol"><label htmlFor="speed">Velocidad <strong>{speed.toFixed(2)}×</strong></label><input id="speed" type="range" min="0.2" max="1.5" step="0.05" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} /><span>Baja la velocidad para ver cada fase</span></section>
     <section className="technique-card"><div className="technique-head"><span>FICHA TÉCNICA · BORRADOR DE ENTRENADOR</span><strong>{note.title}</strong></div><h2>{note.focus}</h2><div className="technique-columns"><div><h3>Qué observar</h3><ul>{note.watch.map((x) => <li key={x}>{x}</li>)}</ul></div><div><h3>Errores a vigilar</h3><ul>{note.errors.map((x) => <li key={x}>{x}</li>)}</ul></div></div><p className="coach-review"><strong>Revisión del entrenador:</strong> {note.coach}</p><small>Contenido orientativo pendiente de validación técnica. No es una prescripción biomecánica universal.</small></section>
-    <section className="academy-links"><div className="academy-links-head"><div><span>MI SML ACADEMY · TEMARIO REAL</span><h2>Continúa aprendiendo</h2><p>Accede directamente a las lecciones que alimentan este laboratorio. El contenido se conserva en Academy y el laboratorio funciona como apoyo visual.</p></div><a href="/academia?view=program">Ver Academy ↗</a></div><div className="academy-lesson-grid">{ACADEMY_LESSONS.map((item, index) => <a className="academy-lesson" key={item.title} href={`/academia?lesson=${encodeURIComponent(item.title)}`}><span>{String(index + 1).padStart(2, '0')} · {item.module}</span><strong>{item.title}</strong><small>{item.detail}</small><em>Abrir lección ↗</em></a>)}</div><p className="academy-links-note">La esquiva no figura como lección independiente en el temario actual; su referencia más cercana es «Los desplazamientos». No se presenta como si el curso ya incluyera una lección específica.</p></section>
+    <section className="academy-links"><div className="academy-links-head"><div><span>MI SML ACADEMY · TEMARIO REAL</span><h2>Continúa aprendiendo</h2><p>Accede directamente a las lecciones que alimentan este laboratorio. El contenido se conserva en Academy y el laboratorio funciona como apoyo visual.</p></div><a href="/academia?view=program">Ver Academy ↗</a></div><div className="academy-lesson-grid">{ACADEMY_LESSONS.map((item, index) => <a className="academy-lesson" key={item.title} href={`/academia?lesson=${encodeURIComponent(item.title)}`}><span>{String(index + 1).padStart(2, '0')} · {item.module}</span><strong>{item.name}</strong><small>{item.detail}</small><em>Abrir lección ↗</em></a>)}</div><p className="academy-links-note">La esquiva no figura como lección independiente en el temario actual; su referencia más cercana es «Los desplazamientos». No se presenta como si el curso ya incluyera una lección específica.</p></section>
     <section className="labnote"><strong>Cómo se genera el movimiento</strong><p>El esqueleto está calculado por código: los huesos mantienen siempre su longitud, brazos y piernas se resuelven con cinemática inversa y cada técnica se define por fases clave (guardia, preparación, impacto, recuperación). Es una referencia didáctica simplificada —postura ortodoxa, ejecución de Muay Thai— y debe validarse con el entrenador antes de usarse como modelo técnico.</p></section>
     <footer>MI SML · ACADEMY <span>PROTOTIPO EN DESARROLLO</span></footer></main>;
 }
