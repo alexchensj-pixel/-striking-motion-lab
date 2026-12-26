@@ -1,0 +1,28 @@
+/* Arreglos sobre la web publicada: legibilidad, reseña en portada y calendario. Sin cambios de diseño. */
+#calendario { scroll-margin-top: 84px; }
+.hero-resena { display: grid; gap: 3px; max-width: 520px; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid rgba(255,255,255,.16); color: #f2efe8; text-decoration: none; }
+.hero-resena q { font-size: 14px; line-height: 1.45; quotes: "“" "”"; }
+.hero-resena small { font-size: 12px; color: rgba(255,255,255,.7); text-decoration: underline; text-underline-offset: 3px; }
+/* El 3D sigue en movimiento, pero ya no compite con el texto */
+.spatial-chapter--founder .founder-section, .spatial-chapter--booking .booking-section { background: rgba(5,6,8,.84) !important; }
+.spatial-chapter--founder .founder-booking-cta { background: rgba(5,6,8,.84); box-sizing: border-box; }
+@media (max-width: 767px) { .spatial-chapter--founder .founder-booking-cta { padding: 24px 18px !important; } }
+
+/* Ordenador: estas secciones medían una pantalla fija y la rueda no llegaba a su contenido (el calendario
+   quedaba fuera de la vista y sin poder pulsarse). Fluyen con la página, igual que ya hacen en móvil. */
+@media (min-width: 761px) {
+  .spatial-chapter--pricing, .spatial-chapter--founder, .spatial-chapter--booking { height: auto !important; }
+  .spatial-chapter--pricing > .stage, .spatial-chapter--founder > .stage, .spatial-chapter--booking > .stage { position: relative !important; height: auto !important; min-height: 100svh !important; overflow: visible !important; }
+  .spatial-chapter--pricing .journey-section, .spatial-chapter--founder .journey-section, .spatial-chapter--booking .journey-section { height: auto !important; max-height: none !important; min-height: 0 !important; overflow: visible !important; flex: 0 0 auto; }
+}
+
+/* Ordenador: portada completa bajo el menú, también en portátiles de poca altura */
+@media (min-width: 761px) {
+  .spatial-chapter--entry .hero { padding-top: 92px !important; padding-bottom: 28px !important; }
+}
+@media (min-width: 761px) and (max-height: 900px) {
+  .spatial-chapter--entry .hero h1 { font-size: clamp(40px, 4.4vw, 60px) !important; line-height: 1 !important; }
+  .hero-resena { margin-top: 8px; padding-top: 8px; }
+}
+/* El aviso de deslizar pisaba la reseña */
+@media (min-width: 761px) { .spatial-chapter--entry .scroll-cue { display: none !important; } }

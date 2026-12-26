@@ -34,3 +34,6 @@
 .sml-booking__success{padding:.8rem 1rem;margin:0 0 1rem;border-left:2px solid var(--accent,#c58a52);background:rgba(197,138,82,.1);font-size:.84rem}
 .sml-booking__foot{margin:1rem 0 0;color:rgba(242,239,232,.42);font-size:.68rem;line-height:1.5}
 @media(max-width:620px){.sml-booking__layout{grid-template-columns:1fr;gap:1.5rem}.sml-booking__times{border-left:0;border-top:1px solid rgba(242,239,232,.12);padding:1.1rem 0 0;min-height:0}.sml-booking__grid{gap:.2rem}.sml-booking__day{font-size:.78rem}.sml-booking__time-list{grid-template-columns:repeat(3,minmax(0,1fr));max-height:13rem}}
+
+/* Trampa antispam: nunca visible para personas */
+.sml-booking__honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
