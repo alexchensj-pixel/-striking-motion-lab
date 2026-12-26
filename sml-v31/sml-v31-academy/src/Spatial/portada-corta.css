@@ -37,3 +37,26 @@
 .corto-mas__body .section-meta, .corto-section .section-meta { display: none; }
 .corto-mas__item .corto-mas__body { margin: 0 !important; padding: 8px 0 28px !important; width: 100% !important; }
 .corto-mas__body .b2b-intro { margin-bottom: 20px; }
+
+/* Portada unida: lo imprescindible arriba, el resto opcional */
+.corto-claves { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0 0; padding: 0; font-size: 13px; font-weight: 600; }
+.corto-claves li::before { content: '✓ '; color: #ff9a6c; }
+.corto-garantia { margin: -4px 0 0; font-size: 13px; line-height: 1.45; opacity: .85; }
+.corto-atajos { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; }
+.corto-atajos button, .corto-volver-individual { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.corto-section { padding-top: 28px !important; }
+.corto-cert img { max-height: 220px; object-fit: cover; object-position: top; }
+.corto-primera { margin-top: 18px; }
+.corto-primera p { margin: 0; padding-bottom: 18px; font-size: 15px; line-height: 1.55; }
+#calendario.corto-section { padding-top: 24px !important; }
+#calendario .sml-booking__intro { display: none; }
+@media (max-width: 767px) { .corto-section, .corto-mas__item { scroll-margin-top: 8px; } }
+@media (min-width: 768px) {
+  .spatial-chapter--entry, .spatial-chapter--entry > .stage, .spatial-chapter--entry .hero { height: auto !important; min-height: 100vh !important; overflow: visible !important; }
+  .spatial-chapter--entry > .stage { position: relative !important; }
+  .spatial-chapter--entry .hero { padding-top: 110px !important; padding-bottom: 40px !important; }
+  .spatial-chapter--entry .hero-spatial-copy { max-width: 640px !important; width: 100% !important; }
+  .spatial-chapter--entry .hero h1 { font-size: clamp(44px, 5vw, 64px) !important; line-height: 1 !important; }
+  .spatial-chapter--entry .scroll-cue { display: none !important; }
+  .hero-zone-actions { align-items: flex-start !important; }
+}
