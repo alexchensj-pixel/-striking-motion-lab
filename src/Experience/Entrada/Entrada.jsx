@@ -105,7 +105,6 @@ export default function Entrada() {
             <button type="button" className="ent__reservar" onClick={() => goToSection('book')}>{hero.ctaReservar}</button>
             <div className="ent__links">
               <button type="button" className="ent__b2bLink" onClick={() => goToSection('training')}>{hero.ctaPrecios}</button>
-              <button type="button" className="ent__b2bLink" onClick={() => goToSection('training')}>{hero.ctaGrupos}</button>
               <button type="button" className="ent__b2bLink" onClick={() => goToSection('experiences')}>{hero.ctaB2B}</button>
             </div>
           </div>

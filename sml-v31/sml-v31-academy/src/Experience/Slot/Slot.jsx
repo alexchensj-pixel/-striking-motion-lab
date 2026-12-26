@@ -14,6 +14,7 @@ import { stepOf } from '../../Scene/Camera/waypoints.js';
 import { useStation } from '../useStation.js';
 import { FaqContextual } from '../Faq/Faq.jsx';
 import { useThresholdFade, smoothstep } from '../useThresholdFade.js';
+import SessionJourney from './SessionJourney.jsx';
 
 // ENTRENAMIENTO · «De las posibilidades a tu caso». Una sola pantalla fija (stage sticky); la máquina 3D (Environment/Slot/HybridRack.jsx, cotas en
 // rackSpec.js) es la escena. V28: la máquina deja de ser un PEAJE y pasa a ser un INSTRUMENTO OPCIONAL. Dos caminos:
@@ -86,7 +87,7 @@ const precioSesion = (f) => { const x = sesionesPrecios.find((y) => y.formato ==
 const trainingOpacity = (seg) => smoothstep(seg['asesoria-lab>slot'] ?? 0, 0.55, 0.9);
 
 export default function Slot() {
-  useThresholdFade('slot', trainingOpacity);
+  useThresholdFade('slot', trainingOpacity, { targetSelector: ':scope > .tr' });
   const format = useStore((s) => s.selectedFormat);
   const frequency = useStore((s) => s.selectedFrequency);
   const selectFormat = useStore((s) => s.selectFormat);
@@ -331,6 +332,7 @@ export default function Slot() {
           )}
         </Placa>
       </div>
+      <SessionJourney />
     </Chapter>
   );
 }

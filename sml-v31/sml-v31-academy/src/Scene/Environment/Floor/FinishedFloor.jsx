@@ -57,6 +57,7 @@ function paintFloor(g, w, h, { ppm, size, poolZ, seed }) {
 
 export default function FinishedFloor({ gain, size = [40, 36], poolZ = 1, seed = 505 }) {
   const gl = useThree((s) => s.gl);
+  const isSmallScreen = useThree((s) => s.size.width <= 700);
   const root = useRef();
 
   const res = useMemo(() => {
@@ -76,7 +77,7 @@ export default function FinishedFloor({ gain, size = [40, 36], poolZ = 1, seed =
   useFrame(() => {
     const g = gain();
     if (!root.current) return;
-    root.current.visible = g > 0.01;
+    root.current.visible = !isSmallScreen && g > 0.01;
     if (root.current.visible) res.mat.opacity = g;
   });
 

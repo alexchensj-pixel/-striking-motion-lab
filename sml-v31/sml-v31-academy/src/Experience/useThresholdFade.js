@@ -9,22 +9,25 @@ import { scrollState } from '../Scene/Transitions/scrollState.js';
 // por arriba): sin esto el texto subía como una página mientras la cámara avanzaba, y las placas (useStation, que proyecta a coordenadas de
 // pantalla) quedaban desplazadas lo que el stage aún no había subido. Es una traslación que anula el desplazamiento del sticky, no un velo.
 //  chapterId → id del capítulo (su `.stage` es lo que se atenúa) · opacity(seg) → 0..1 a partir de scrollState.segments · hold → ver arriba
-export function useThresholdFade(chapterId, opacity, { hold = false } = {}) {
+export function useThresholdFade(chapterId, opacity, { hold = false, targetSelector = null } = {}) {
   useEffect(() => {
     let el = null;
     let last = -1;
     let lastShift = 0;
+    let fadeNode = null;
     // Method remonta su <section> al cruzar el breakpoint móvil: si el elemento se desconecta, se vuelve a buscar.
     const find = () => {
       if (el && el.isConnected) return el;
       el = document.getElementById(chapterId)?.querySelector('.stage') || null;
+      fadeNode = targetSelector && el ? el.querySelector(targetSelector) : el;
       last = -1;
       lastShift = 0;
       return el;
     };
     const tick = () => {
       const node = find();
-      if (!node) return;
+      const target = fadeNode || node;
+      if (!node || !target) return;
       const o = Math.min(1, Math.max(0, opacity(scrollState.segments)));
       if (hold) {
         // Posición natural del stage (sin transform): el top de la sección al entrar; el fondo de la sección menos el stage al salir.
@@ -35,15 +38,15 @@ export function useThresholdFade(chapterId, opacity, { hold = false } = {}) {
       }
       if (Math.abs(o - last) < 0.004 && (o > 0.004) === (last > 0.004)) return;
       last = o;
-      node.style.opacity = o >= 0.999 ? '' : o.toFixed(3);
-      node.style.pointerEvents = o < 0.5 ? 'none' : '';
-      node.style.visibility = o <= 0.004 ? 'hidden' : '';
+      target.style.opacity = o >= 0.999 ? '' : o.toFixed(3);
+      target.style.pointerEvents = o < 0.5 ? 'none' : '';
+      target.style.visibility = o <= 0.004 ? 'hidden' : '';
     };
     gsap.ticker.add(tick);
     tick();
     return () => {
       gsap.ticker.remove(tick);
-      if (el) { el.style.opacity = ''; el.style.pointerEvents = ''; el.style.visibility = ''; if (hold) el.style.transform = ''; }
+      if (el) { const target = fadeNode || el; target.style.opacity = ''; target.style.pointerEvents = ''; target.style.visibility = ''; if (hold) el.style.transform = ''; }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapterId]);

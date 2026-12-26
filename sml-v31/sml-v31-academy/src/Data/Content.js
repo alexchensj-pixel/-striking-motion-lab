@@ -15,7 +15,6 @@ export const site = {
   // Calendly (reserva directa de la Sesión Privada). Parámetros de color = los de la web anterior.
   calendlyBase: 'https://calendly.com/alexchensj',
   calendly: 'https://calendly.com/alexchensj?hide_gdpr_banner=1&background_color=0a0a0a&text_color=f2efe8&primary_color=9a1f2d',
-  rating: { valor: '5.0', resenas: 18, fuente: 'Google' },
   logro: '3.º — Copa de España 2025 · FEKM / WAKO',
 };
 
@@ -24,9 +23,7 @@ export const waLink = (msg) => `https://wa.me/${site.whatsapp}${msg ? `?text=${e
 
 // Frases ya aprobadas que estaban repetidas en Chen y en la FAQ. Se definen una sola vez para poder usarlas
 // en el momento en que el cliente necesita entenderlas (Scene 03, Scene 04, FAQ) sin reescribirlas.
-export const evaluacionInicialTexto = 'Empiezas con la Evaluación inicial: sesión presencial y privada (30€). Sirve para analizar tu punto de partida y construir tu plan a medida. Si después contratas un plan mensual, ese importe se descuenta del primer mes.';
-// Reseñas: solo el dato documentado (nota media y nº de reseñas en Google). Sin adjetivos ni testimonios.
-export const ratingTexto = `${site.rating.valor.replace('.', ',')} ★ · ${site.rating.resenas} reseñas ${site.rating.fuente}`;
+export const evaluacionInicialTexto = 'Empiezas con la Evaluación inicial: sesión presencial y privada (30€). Sirve para analizar tu punto de partida y construir tu plan a medida. Si después contratas un plan mensual, los 30 € se descuentan del primer mes.';
 export const materialTexto = 'El material necesario para las sesiones lo aporta Striking Motion Lab: no necesitas comprar nada para empezar.';
 
 // --- 01 Entrada ---
@@ -36,14 +33,14 @@ export const hero = {
   claimLineas: ['No elijas', 'tu entreno.', 'Descúbrelo.'],
   // Dos caminos principales, con el mismo peso: quien no sabe qué quiere descubre; quien ya lo sabe reserva sin pasar por Descubrir.
   noSe: { pre: 'No sé qué quiero', accion: 'Descubrir', aux: 'Explora el mundo del combate.' },
-  yaSe: { pre: 'Ya sé qué quiero', accion: 'Reservar', aux: 'Evaluación inicial · sesión privada · 30 €' },
+  yaSe: { pre: 'Ya sé qué quiero', accion: 'Reservar', aux: 'Sesión individual · 35 €' },
   // Ruta secundaria (no compite con las dos anteriores).
   ctaB2B: 'Empresas · Hoteles · Eventos →',
   // V22 — mensaje principal de HOME (visible desde el primer fotograma; no depende de ninguna animación ni del scroll).
   marca: 'Striking Motion Lab',
   titulo: ['Entrenamiento privado', 'de deportes de combate', 'en Madrid.'],
   disciplinasLinea: 'Boxeo · K1 · Muay Thai',
-  ctaReservar: 'Reservar · 30 €',
+  ctaReservar: 'Reservar sesión · 35 €',
   contexto: 'Madrid · Sesiones privadas · Grupos reducidos',
   kicker: 'Madrid · Muay Thai · Boxeo · Kickboxing · K1',
   // Sin uso en pantalla. Reescrito: la web no recomienda disciplina automáticamente.
@@ -64,26 +61,22 @@ export const entradaNarrativa = {
 
 // vh = longitud de scroll del capítulo (incluye la pantalla visible).
 // id = nombre técnico interno del módulo (Experience/<Id>). label = lo que ve el usuario.
-// p.ej. 'character-select' es el módulo interno; el usuario nunca ve esa palabra, ve "Descubrir".
 export const chapters = [
-  { id: 'entrada',          n: '01', label: 'Inicio',                vh: 210 },
-  { id: 'character-select', n: '02', label: 'Descubrir',             vh: 165 }, // EXPLORE (V22): una sola pantalla de decisión (sin película); 65vh de meseta antes del umbral (antes 35: se entraba en el velo eligiendo)
-  { id: 'asesoria-lab',     n: '03', label: 'Método',                 vh: 250 }, // V22 · paso 4: cinco pasos densos (antes 360vh); en móvil el capítulo fluye (sin pin)
-  { id: 'slot',             n: '04', label: 'Entrenamiento',         vh: 280 }, // cuatro pasos (Elección directa · Frecuencia · Combinación · Resultado) sobre las piezas de la máquina 3D: pantalla fija; el primero ya es una elección completa (420 vh era para seis)
-  { id: 'proof-chen',       n: '05', label: 'Sobre Chen',            vh: 260 },
-  { id: 'reserva',          n: '06', label: 'Reserva',               vh: 160 }, // 60vh de llegada (antes 40): el umbral 05→06 cede ese tiempo a la puerta
+  { id: 'entrada',      n: '01', label: 'Inicio',         vh: 210 },
+  { id: 'asesoria-lab', n: '02', label: 'Primera sesión', vh: 110 },
+  { id: 'slot',         n: '03', label: 'Entrenamiento',  vh: 280 },
+  { id: 'proof-chen',   n: '04', label: 'Sobre Chen',     vh: 260 },
+  { id: 'reserva',      n: '05', label: 'Reserva',        vh: 160 },
 ];
 
 export const chapterById = Object.fromEntries(chapters.map((c) => [c.id, c]));
 
-// Ruta principal: Descubrir/personajes deja de ser una pantalla obligatoria entre Entrada y Método.
-// Se conserva su ancla en `chapters` solo para no alterar las coordenadas del mundo 3D.
-export const scrollChapters = chapters.filter((c) => c.id !== 'character-select');
-
+// Ruta principal sin la parada intermedia Character Select.
+export const scrollChapters = chapters;
 // Umbrales narrativos entre capítulos (tramo de scroll con velo + viaje de cámara).
 export const thresholdLabels = {
-  'entrada>asesoria-lab': 'De la entrada al método',
-  'asesoria-lab>slot': 'Del protocolo a la configuración',
+  'entrada>asesoria-lab': 'Tu primer paso',
+  'asesoria-lab>slot': 'De la primera sesión al entrenamiento',
   'slot>proof-chen': 'Resolución · evidencia',
   'proof-chen>reserva': 'Acceso',
 };
@@ -94,7 +87,7 @@ export const segmentKeys = scrollChapters.flatMap((c, i) =>
 );
 
 // --- Bridge · escena narrativa HOME → EXPLORE (CUERPO → COMBATE → MAPA → STRIKING → DISCIPLINAS) ---
-// Vive DENTRO del umbral 'entrada>character-select' (ver Threshold.jsx + Experience/Entrada/Bridge.jsx): no es un capítulo nuevo,
+// Vive DENTRO del umbral 'entrada>asesoria-lab' (ver Threshold.jsx + Experience/Entrada/Bridge.jsx): no es un capítulo nuevo,
 // no tiene sala 3D propia (Scene/Environment/Bridge/BridgeHall.jsx envuelve el tramo final del corredor de Entrada) y los tres
 // luchadores permanecen ocultos mientras dura (BRIDGE_END / BRIDGE_OUT_END en Scene/Transitions/scrollState.js).
 // Copy cerrado: no se reescribe ni se resume aquí. EXPLORE NO lo repite (no hay mapa plegado en Explore): el mapa se cuenta una sola vez, aquí.
@@ -280,7 +273,7 @@ export const metodoCierre = ['Mucho más que entrenar.', 'Aprende, comprende tu 
 export const evaluacionInicial = {
   kicker: 'Primera sesión',
   kickerMetodo: 'Tu primer paso', // rótulo en Método (V27 MAPA · paso 5); Chen sigue usando `kicker`
-  // Misma denominación en Método, Sobre Chen y Reserva (oct 2026): es la sesión privada de 30 € que se reserva en el calendario.
+  // La evaluación inicial cuesta 30 €; la sesión privada ordinaria cuesta 35 €.
   titulo: 'Evaluación inicial · sesión privada',
   precio: '30 €',
   texto: 'Una primera sesión privada para conocerte, observar cómo te mueves y entender qué necesitas.',
@@ -302,9 +295,15 @@ export const evaluacionInicial = {
 // Método, formatos, planes, material y evaluación viven en las escenas 03/04 y NO se repiten aquí.
 // Las fotos históricas solo apoyan la trayectoria; nada de galería ni de vídeos repetidos de Descubrir.
 export const resenasGoogle = [
-  'Alex es un coach excelente, que se adapta a tus necesidades y saca lo mejor de ti en cada sesión.',
-  'Excelente profesor. Muy enfocado en la técnica.',
-  'Un entrenador con muchas ganas y muy pendiente con el alumno, sacar el mejor de cada uno.',
+  { autor: 'Juan Vara', texto: 'El mejor entrenador que he tenido. Se adapta a todos los niveles. Te anima y corrige con mucha paciencia. Siempre tiene ejercicios preparados por secciones. Te graba las clases y luego te las manda recordando lo que se puede mejorar y cómo entrenarlo sólo en casa. Llevo unos meses con él y he mejorado muchísimo física, técnica y mentalmente. Espero seguir teniéndolo como entrenador muchos años más.' },
+  { autor: 'Cris', texto: 'Encontrar a Chen fue todo un acierto! El gimnasio nunca fue para mí y por eso decidí empezar a entrenar Muay Thai. Tener a Chen como entrenador hace que todo sea mucho más fácil.\n\nGracias a él no solo estoy mejorando mi condición física, sino que también estoy disfrutando muchísimo de todo el proceso de aprendizaje. Es muuuy paciente, explica las técnicas de forma clara y siempre se adapta a mis necesidades y a mi ritmo. Lo súper recomiendo!' },
+  { autor: 'María Fernández García', texto: 'Nunca había entrenado artes marciales, y he dado con él dos clases y es una pasada todo lo que he aprendido en solo dos días, me encanta esa hora de entrenamiento con él, es genial, súper recomendado, si tienes dudas, no lo pienses y apúntate, te encantará ❤️❤️❤️' },
+  { autor: 'Guillermo', texto: 'Alex es enormemente comprometido y formal. En clase se adapta a tus necesidades y pone todas las facilidades para que puedas aprender, además es muy didáctico. Es un gran profesional y una estupenda persona, de esas que no es fácil encontrar.' },
+  { autor: 'Álvaro O.C.', texto: 'Clases de altísimo nivel. Gran capacidad para adaptar el ritmo a cada alumno, sea cual sea su base. El enfoque en los ejercicios complementarios es un plus que no encuentras en cualquier sitio. ¡De 10!' },
+  { autor: 'Matias Mc', texto: '¡El mejor sitio para aprender Muay Thai! No importa si nunca te has puesto unos guantes o si ya compites; el entrenamiento es totalmente personalizado. ¡Totalmente recomendado!' },
+  { autor: 'Nancy Coralin', texto: 'Para mí una de las experiencias más gratificante, excelente profesional y su amabilidad sin igual.....' },
+  { autor: 'Laura Bastida', texto: 'Gran profesional y gran persona. Se nota la pasión que pone en cada clase, cuidando cada detalle y adaptando los entrenamientos al nivel y las necesidades de cada…' },
+  { autor: 'José María Gárate Marquerie', texto: 'Muy buenas clases, atención 100% personalizada! Muy recomendable' },
 ];
 
 export const dossierItems = [
@@ -330,7 +329,6 @@ export const dossierItems = [
   },
   {
     id: 'resenas', label: 'Lo que dicen los alumnos',
-    datos: [['Google Maps', ratingTexto]],
     resenas: resenasGoogle,
     enlace: { href: site.maps, label: 'Ver en Google Maps' },
   },
@@ -338,33 +336,33 @@ export const dossierItems = [
 
 // --- 06 Reserva ---
 export const reserva = {
-  titulo: 'Evaluación inicial · sesión privada · 30 €',
+  titulo: 'Sesión individual · 35 €',
   subtitulo: 'Reserva directa',
-  texto: 'Elige día y hora. Tu nivel y tu objetivo los evaluamos en la propia sesión.',
+  texto: 'Elige día y hora. En la sesión conoceré tu nivel, trabajaremos la técnica y definiremos qué quieres mejorar.',
   // Dos caminos: reservar ya (calendario directo) o descubrir antes de decidir.
   caminos: {
-    directo: { titulo: 'YA SÉ LO QUE QUIERO', accion: 'Evaluación inicial · sesión privada · 30 € → elige día y hora.' },
+    directo: { titulo: 'YA SÉ LO QUE QUIERO', accion: 'Sesión individual · 35 € → elige día y hora.' },
     dudas: { titulo: 'TODAVÍA NO LO TENGO CLARO', accion: 'Descubre las disciplinas antes de decidir.' },
   },
   // Única aclaración que reduce fricción (FAQ «¿Cómo funciona la reserva?»): el resto del proceso ya se explica en 03/04.
   despuesTitulo: 'Qué pasa después de reservar',
   despues: [
-    'La sesión es presencial y privada (30€). El pago se gestiona aparte, no online.',
+    'La sesión privada ordinaria cuesta 35 €. La evaluación inicial cuesta 30 € y se descuenta del primer pago si contratas un plan mensual. El pago se gestiona aparte, no online.',
   ],
 };
 
 // --- Extras (fuera de los 6 capítulos): FAQ, empresas (materia prima del recorrido B2B), cierre ---
 export const faq = [
-  { q: 'No sé qué disciplina elegir', a: 'No necesitas saberlo. Para eso existe Descubrir: explora Boxeo, K1/Kickboxing y Muay Thai antes de decidir, o pide asesoramiento directo si sigues sin tenerlo claro.' },
   { q: '¿Puedo empezar completamente desde cero?', a: 'Sí. No se presupone ninguna experiencia previa — se empieza desde tu nivel real, priorizando técnica y progresión segura.' },
   { q: '¿Tengo que estar en forma para empezar?', a: 'No. La condición física se construye entrenando, no es un requisito de entrada. La intensidad se adapta a ti desde el primer día.' },
   { q: '¿Tengo que hacer sparring?', a: 'No es obligatorio. No es para el primer día: se introduce poco a poco y se adapta a tu nivel. No es una pelea, es una forma de aprender.' },
-  { q: '¿Tengo que comprar material?', a: `${materialTexto} El Kit de Inicio (+65€: guantes + vendas + bucal) es opcional.` },
-  { q: '¿Tengo que competir?', a: 'No. El entrenamiento puede orientarse a técnica y bienestar sin ninguna intención de competir.' },
+  { q: '¿Tengo que comprar material?', a: `${materialTexto} El Kit de Inicio (50 €: guantes + vendas + bucal) es opcional.` },
   { q: '¿Qué ocurre en mi primera sesión?', a: 'Evaluamos tu nivel y tu objetivo, y empezamos a trabajar fundamentos. Solo necesitas ropa deportiva cómoda y agua — el material técnico lo llevo yo.' },
+  { q: 'No sé qué disciplina elegir', a: 'No necesitas saberlo. Para eso existe Descubrir: explora Boxeo, K1/Kickboxing y Muay Thai antes de decidir, o pide asesoramiento directo si sigues sin tenerlo claro.' },
   { q: '¿Cómo sé qué plan elegir?', a: 'No hace falta decidirlo antes de empezar. Después de tu primera sesión te oriento sobre el plan que mejor encaja contigo, y siempre puedes cambiar de plan más adelante.' },
   { q: '¿Puedo empezar antes de contratar un plan?', a: `Sí. ${evaluacionInicialTexto}` },
-  { q: '¿Cómo funciona la reserva?', a: 'Directamente desde la web: eliges día y hora disponible en el calendario y confirmas — sin tener que escribir antes para preguntar disponibilidad. El pago de la sesión se gestiona aparte, no online.' },
+  { q: '¿Cómo funciona la reserva?', a: 'Directamente desde la web: eliges día y hora disponible en el calendario y confirmas. Si no encuentras un horario que te encaje, puedes escribirme por WhatsApp para buscar una alternativa. El pago de la sesión se gestiona aparte, no online.' },
+  { q: '¿Tengo que competir?', a: 'No. El entrenamiento puede orientarse a técnica y bienestar sin ninguna intención de competir.' },
   { q: '¿Entrenáis a domicilio en toda Madrid?', a: 'Sí, con todo el material incluido. La disponibilidad concreta se confirma por WhatsApp.' },
 ];
 

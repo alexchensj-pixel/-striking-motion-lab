@@ -1,0 +1,1 @@
+This file exists only to trigger a fresh Netlify deploy preview for PR #59 after the Google reviews rendering fix in commit 6edf0c7c20ec23972d0e9a75d05849bc103f8571. It does not change application behavior or production configuration.

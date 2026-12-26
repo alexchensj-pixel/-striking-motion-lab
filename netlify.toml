@@ -15,6 +15,16 @@
 
 # MI SML · API privada (valida la sesión de Auth0). El comodín deja que la función responda 404 JSON a otras rutas /api/mi-sml/*.
 [[redirects]]
+  from = "/api/mi-sml/movement-analysis"
+  to = "/.netlify/functions/movement-analysis"
+  status = 200
+
+[[redirects]]
+  from = "/api/mi-sml/movement-analysis/*"
+  to = "/.netlify/functions/movement-analysis"
+  status = 200
+
+[[redirects]]
   from = "/api/mi-sml/me"
   to = "/.netlify/functions/mi-sml-me"
   status = 200

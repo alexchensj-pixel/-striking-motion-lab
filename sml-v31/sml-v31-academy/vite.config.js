@@ -56,8 +56,8 @@ const devMiSml = () => {
   };
 };
 
-// Fuente única del rating: site.rating en src/Data/Content.js. Se inyecta en el JSON-LD de index.html
-// (aggregateRating). Se lee el texto del archivo (Content.js importa imágenes y no se puede cargar en Node).
+// La valoración solo se añade al JSON-LD cuando existe un dato verificado en site.rating.
+// Sin valoración verificada, se elimina aggregateRating y el build continúa sin publicar cifras inventadas.
 const ratingJsonLd = () => ({
   name: 'sml-rating-jsonld',
   transformIndexHtml: {
@@ -65,7 +65,7 @@ const ratingJsonLd = () => ({
     handler(html) {
       const src = readFileSync(new URL('./src/Data/Content.js', import.meta.url), 'utf8');
       const m = src.match(/rating:\s*\{\s*valor:\s*'([^']+)'\s*,\s*resenas:\s*(\d+)/);
-      if (!m) throw new Error('sml-rating-jsonld: no se pudo leer site.rating (valor/resenas) en src/Data/Content.js');
+      if (!m) return html.replace(/,\s*"aggregateRating"\s*:\s*\{[^{}]*\}/, '');
       return html.replace(/__SML_RATING_VALUE__/g, m[1]).replace(/__SML_RATING_COUNT__/g, m[2]);
     },
   },
@@ -81,6 +81,10 @@ export default defineConfig({
     emptyOutDir: true,
     chunkSizeWarningLimit: 900,
     rollupOptions: {
+      input: {
+        main: new URL('./index.html', import.meta.url).pathname,
+        guardia3d: new URL('./guardia-3d.html', import.meta.url).pathname,
+      },
       output: {
         manualChunks: {
           three: ['three', '@react-three/fiber'],

@@ -83,8 +83,8 @@ export const hibrido = {
 // ---------------------------------------------------------------------------------------------------------------------
 export const training = {
   kicker: 'ENTRENAMIENTO',
-  titulo: 'De las posibilidades a tu caso',
-  intro: 'Elige directamente cómo entrenar o configura tu frecuencia: la máquina combina privado y grupal en tu semana.',
+  titulo: 'Encuentra tu forma de entrenar',
+  intro: 'Compara modalidades y precios. Puedes elegir una sesión suelta o un plan mensual; configurar una combinación es opcional.',
 };
 
 // ELECCIÓN DIRECTA (camino principal): tres salidas del mismo peso. V27 paso 6: el precio va en el PROPIO rótulo (no solo en el detalle);

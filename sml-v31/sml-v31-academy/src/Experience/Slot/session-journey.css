@@ -1,0 +1,244 @@
+.sj{width:100%;margin:0 0 clamp(2rem,5vh,4rem);color:inherit;text-align:left}.sj__intro{max-width:760px;margin:0 auto 1.4rem}.sj__eyebrow{font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;opacity:.65;margin:0 0 .7rem}.sj__intro h3{font-size:clamp(1.7rem,3.2vw,2.7rem);line-height:1.02;letter-spacing:-.045em;margin:0 0 .8rem}.sj__intro h3 em{font-style:normal;opacity:.62}.sj__intro>p:last-child{max-width:620px;font-size:.92rem;line-height:1.6;opacity:.76;margin:0}.sj__visual{position:relative;height:clamp(150px,23vw,250px);overflow:hidden;border-radius:12px;margin:1.2rem 0}.sj__visual img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;filter:brightness(.7)}.sj__visual span{position:absolute;left:1rem;bottom:1rem;font-size:.62rem;letter-spacing:.16em;font-weight:700;color:#fff}.sj__track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(155px,1fr);grid-template-columns:repeat(7,minmax(155px,1fr));gap:8px;overflow-x:auto;padding:3px 2px 12px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}.sj__card{min-height:145px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:.45rem;padding:13px 12px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.035);color:inherit;cursor:pointer;scroll-snap-align:start;transition:border-color .2s,background .2s}.sj__card[data-active=true]{border-color:rgba(224,90,43,.9);background:rgba(224,90,43,.11)}.sj__number{font-size:.66rem;letter-spacing:.12em;opacity:.55}.sj__time{font-size:.58rem;letter-spacing:.12em;color:#e98560}.sj__card strong{font-size:.86rem;line-height:1.2}.sj__card small{font-size:.72rem;line-height:1.4;opacity:.65}.sj__detail{display:grid;grid-template-columns:1.5fr 1fr;gap:1.2rem;padding:1.2rem 1.25rem;margin-top:.4rem;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.045)}.sj__detail-time,.sj__detail aside span{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#e98560}.sj__detail h4{font-size:1.1rem;margin:.45rem 0}.sj__detail p{font-size:.82rem;line-height:1.55;opacity:.78;margin:0}.sj__detail aside{border-left:1px solid rgba(255,255,255,.14);padding-left:1.1rem}.sj__detail aside p{margin-top:.55rem}.sj__note{font-size:.68rem;line-height:1.5;opacity:.52;margin:.85rem 0 0}@media(max-width:700px){.sj__track{grid-auto-columns: minmax(150px,44vw);grid-template-columns:none}.sj__detail{grid-template-columns:1fr;gap:.9rem}.sj__detail aside{border-left:0;border-top:1px solid rgba(255,255,255,.14);padding: .8rem 0 0}.sj__visual{height:170px}}@media(prefers-reduced-motion:reduce){.sj__card{transition:none}}
+
+/* Main-site training experience: responsive cards and media, preserving the original design. */
+.sj, .sj * { box-sizing: border-box; }
+.sj { width: 100%; max-width: 100%; min-width: 0; overflow: hidden; }
+.sj__intro, .sj__visual, .sj__track, .sj__detail, .sj__note { width: 100%; max-width: 100%; min-width: 0; }
+.sj__intro h3, .sj__intro p, .sj__card strong, .sj__card small,
+.sj__detail h4, .sj__detail p, .sj__note { overflow-wrap: anywhere; }
+.sj__visual { background: linear-gradient(145deg, #24272b, #101215); }
+.sj__visual img { display: block; width: 100%; height: 100%; max-width: 100%; object-fit: cover; }
+.sj__track { grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-columns: minmax(0, 1fr); }
+.sj__card { min-width: 0; max-width: 100%; }
+.sj__detail { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+
+@media (max-width: 700px) {
+  .sj { padding-inline: 16px; }
+  .sj__intro { margin-bottom: 1rem; }
+  .sj__intro h3 { font-size: clamp(1.7rem, 7.5vw, 2.25rem); line-height: 1.04; }
+  .sj__intro > p:last-child { font-size: .9rem; line-height: 1.55; }
+  .sj__visual { height: clamp(150px, 48vw, 210px); margin: 1rem 0; }
+  .sj__track {
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 78vw);
+    grid-template-columns: none; width: calc(100% + 16px); max-width: calc(100% + 16px);
+    overflow-x: auto; overscroll-behavior-x: contain;
+    padding: 3px 16px 12px 0; scroll-padding-inline: 0;
+  }
+  .sj__card { min-height: 124px; padding: 12px; }
+  .sj__card strong { font-size: .9rem; line-height: 1.25; }
+  .sj__detail { display: grid; grid-template-columns: minmax(0,1fr); gap: .85rem; padding: 1rem; }
+  .sj__detail aside { border-left: 0; border-top: 1px solid rgba(255,255,255,.14); padding: .8rem 0 0; }
+  .sj__note { font-size: .7rem; line-height: 1.5; }
+}
+
+@media (min-width: 701px) and (max-width: 1024px) {
+  .sj { padding-inline: 24px; }
+  .sj__track { grid-template-columns: repeat(4, minmax(0,1fr)); grid-auto-flow: row; }
+  .sj__card { min-height: 136px; }
+  .sj__detail { grid-template-columns: minmax(0,1fr) minmax(0,.8fr); }
+}
+
+/* Audience cards: one visual system, no repeated step numbers. */
+.sj__audience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:clamp(1.25rem,3vw,2rem) auto 0;max-width:980px}
+.sj__audience-card{position:relative;isolation:isolate;overflow:hidden;min-width:0;padding:clamp(1.25rem,2.4vw,2rem);border:1px solid rgba(255,255,255,.15);border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(12,13,15,.88));color:inherit}
+.sj__audience-card:before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:3px;background:#e05a2b;opacity:.95}
+.sj__audience-card--beginner{border-color:rgba(224,90,43,.48);background:radial-gradient(ellipse at 100% 0,rgba(224,90,43,.10),transparent 58%),linear-gradient(135deg,rgba(255,255,255,.055),rgba(12,13,15,.92))}
+.sj__audience-card--experienced:before{background:rgba(255,255,255,.34)}
+.sj__audience-card--experienced{background:radial-gradient(ellipse at 100% 0,rgba(255,255,255,.055),transparent 58%),linear-gradient(135deg,rgba(255,255,255,.04),rgba(12,13,15,.92))}
+.sj__audience-label{display:block;margin:0 0 .75rem;color:#e98560;font-size:.61rem;font-weight:700;letter-spacing:.16em;line-height:1.3;text-transform:uppercase}
+.sj__audience-card--experienced .sj__audience-label{color:rgba(255,255,255,.58)}
+.sj__audience-card h4{max-width:22ch;margin:0 0 .8rem;font-size:clamp(1.2rem,2.2vw,1.65rem);font-weight:800;letter-spacing:-.035em;line-height:1.06;text-transform:uppercase}
+.sj__audience-card p{max-width:58ch;margin:0;color:rgba(255,255,255,.73);font-size:clamp(.88rem,1.2vw,1rem);line-height:1.65}
+@media(max-width:700px){.sj__audience{grid-template-columns:1fr;gap:12px;margin-top:1.25rem}.sj__audience-card{padding:1.2rem 1.15rem 1.3rem}.sj__audience-card h4{font-size:1.28rem;margin-bottom:.65rem}.sj__audience-card p{font-size:.9rem;line-height:1.6}}
+
+/* Audience cards: isolate them from the cinematic scene behind the section. */
+.sj .sj__audience-card {
+  position: relative; z-index: 1;
+  background: #0b0c0e !important;
+  text-shadow: none !important;
+}
+.sj .sj__audience-card--beginner {
+  background: linear-gradient(135deg, #17110f, #0b0c0e 72%) !important;
+  border-color: rgba(224,90,43,.55);
+}
+.sj .sj__audience-card--experienced {
+  background: linear-gradient(135deg, #17191c, #0b0c0e 72%) !important;
+}
+.sj .sj__audience-card::before { content: ""; position: absolute; z-index: 0; inset: 0 auto 0 0; width: 3px; background: #e05a2b; }
+.sj .sj__audience-card--experienced::before { background: rgba(255,255,255,.38); }
+.sj .sj__audience-label { display: block !important; position: relative; z-index: 1; color: #e98560 !important; opacity: 1 !important; visibility: visible !important; font-size: .64rem; margin-bottom: .75rem; }
+.sj .sj__audience-card--experienced .sj__audience-label { color: rgba(255,255,255,.62) !important; }
+.sj .sj__audience-card h4, .sj .sj__audience-card p { position: relative; z-index: 1; text-shadow: none !important; }
+
+/* Audience cards — editorial layout, solid surfaces, deliberate hierarchy. */
+.sj__audience{display:grid;grid-template-columns:1fr;gap:14px;margin:clamp(1.25rem,3vw,2rem) auto 0;max-width:980px}
+.sj__audience-card{min-height:0;padding:clamp(1.25rem,4vw,2rem);border:1px solid rgba(255,255,255,.16);border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.32)}
+.sj__audience-card--beginner{border-color:rgba(224,90,43,.52)}
+.sj__audience-topline{display:flex;align-items:center;gap:14px;margin:0 0 1.15rem}
+.sj__audience-index{flex:none;color:rgba(255,255,255,.52);font-size:.62rem;font-weight:700;letter-spacing:.16em}
+.sj__audience-rule{height:1px;flex:1;background:linear-gradient(90deg,rgba(224,90,43,.7),rgba(255,255,255,.08))}
+.sj__audience-label{margin:0 0 .65rem;font-size:.62rem;font-weight:700;letter-spacing:.18em;line-height:1.35;text-transform:uppercase}
+.sj__audience-card h4{max-width:26ch;margin:0 0 .8rem;font-size:clamp(1.45rem,6vw,2.1rem);font-weight:800;letter-spacing:-.045em;line-height:1.04;text-transform:none}
+.sj__audience-card h4 em{color:#ef815b;font-style:normal}
+.sj__audience-card--experienced h4 em{color:rgba(255,255,255,.66)}
+.sj__audience-card p{max-width:60ch;margin:0;color:rgba(255,255,255,.76);font-size:clamp(.9rem,2.8vw,1rem);line-height:1.65}
+.sj__audience-foot{display:block;margin-top:1.2rem;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.43);font-size:.57rem;font-weight:700;letter-spacing:.13em}
+@media(min-width:701px){.sj__audience{grid-template-columns:repeat(2,minmax(0,1fr))}.sj__audience-card{min-height:270px}}
+
+
+/* Audience cards — photo-led reference layout; intentionally no numbering. */
+.sj .sj__audience { display:grid; grid-template-columns:1fr; gap:14px; width:100%; max-width:980px; margin:clamp(1.25rem,3vw,2rem) auto 0; }
+.sj .sj__audience-card { position:relative; isolation:isolate; overflow:hidden; min-height:220px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:clamp(1.25rem,4vw,2rem); border:1px solid rgba(255,255,255,.34); border-radius:12px; background-size:cover; background-position:center; box-shadow:none; }
+.sj .sj__audience-card--beginner { border-color:#e05a2b; }
+.sj .sj__audience-card--experienced { border-color:rgba(255,255,255,.42); }
+.sj .sj__audience-rule { display:block; width:70px; height:7px; flex:none; margin:0 0 1rem; background:#e05a2b; }
+.sj .sj__audience-card h4 { max-width:18ch; margin:0 0 .8rem; color:#fff; font-size:clamp(1.7rem,6vw,2.4rem); font-weight:800; letter-spacing:-.035em; line-height:1.02; text-transform:uppercase; }
+.sj .sj__audience-card p { max-width:54ch; margin:0; color:rgba(255,255,255,.92); font-size:clamp(.95rem,2.8vw,1.08rem); line-height:1.5; }
+@media (min-width:701px) { .sj .sj__audience { grid-template-columns:repeat(2,minmax(0,1fr)); } .sj .sj__audience-card { min-height:300px; } }
+
+
+/* Definitive photo-card rendering: real img layers and no legacy numeral pseudo-elements. */
+.sj .sj__audience { display:grid !important; grid-template-columns:1fr !important; gap:14px !important; width:100%; max-width:980px; margin:clamp(1.25rem,3vw,2rem) auto 0; }
+.sj .sj__audience-card { position:relative !important; isolation:isolate !important; overflow:hidden !important; min-height:250px !important; display:flex !important; align-items:stretch !important; padding:0 !important; background:#08090b !important; }
+.sj .sj__audience-card::before, .sj .sj__audience-card::after { content:none !important; display:none !important; }
+.sj .sj__audience-photo { position:absolute !important; z-index:0 !important; inset:0 !important; display:block !important; width:100% !important; height:100% !important; max-width:none !important; object-fit:cover !important; object-position:center 42% !important; opacity:.72 !important; filter:none !important; }
+.sj .sj__audience-shade { position:absolute !important; z-index:1 !important; inset:0 !important; background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.68) 52%,rgba(0,0,0,.26) 100%) !important; }
+.sj .sj__audience-copy { position:relative !important; z-index:2 !important; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; width:100%; padding:clamp(1.35rem,4vw,2rem); }
+.sj .sj__audience-card--beginner { border:1px solid #e05a2b !important; }
+.sj .sj__audience-card--experienced { border:1px solid rgba(255,255,255,.42) !important; }
+.sj .sj__audience-rule { display:block !important; width:70px !important; height:7px !important; flex:none !important; margin:0 0 1rem !important; background:#e05a2b !important; }
+.sj .sj__audience-card h4 { max-width:18ch !important; margin:0 0 .8rem !important; color:#fff !important; font-size:clamp(1.7rem,6vw,2.4rem) !important; font-weight:800 !important; letter-spacing:-.035em !important; line-height:1.02 !important; text-transform:uppercase !important; }
+.sj .sj__audience-card p { max-width:54ch !important; margin:0 !important; color:rgba(255,255,255,.96) !important; font-size:clamp(.95rem,2.8vw,1.08rem) !important; line-height:1.5 !important; }
+@media (min-width:701px) { .sj .sj__audience { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } .sj .sj__audience-card { min-height:300px !important; } }
+
+/* Definitive iPhone/Safari session carousel fix. Keep cards in one horizontal rail. */
+@media (max-width: 700px) {
+  .sj__track {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    padding: 3px 16px 12px;
+    scrollbar-width: none;
+  }
+  .sj__track::-webkit-scrollbar { display: none; }
+  .sj__card {
+    flex: 0 0 min(78vw, 520px) !important;
+    width: min(78vw, 520px);
+    min-width: 0;
+    max-width: none;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    touch-action: pan-x pan-y;
+  }
+  /* The selected-stage detail repeats the card's title and description. */
+  .sj__detail { display: none !important; }
+}
+
+
+/* MOBILE TYPE SYSTEM — calmer editorial hierarchy, stronger reading rhythm. */
+@media (max-width: 760px) {
+  .spatial-chapter--entry .hero-spatial-copy h1 {
+    font-family: var(--font-sans, 'DM Sans', sans-serif) !important;
+    font-size: clamp(2.45rem, 9.2vw, 3.35rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.02 !important;
+    letter-spacing: -.055em !important;
+    text-transform: none !important;
+    text-wrap: balance;
+    max-width: 12ch !important;
+  }
+  .spatial-chapter--entry .hero-overline {
+    font-size: 10px !important;
+    line-height: 1.5 !important;
+    letter-spacing: .16em !important;
+  }
+  .spatial-chapter--entry .hero-context {
+    max-width: 38ch !important;
+    font-family: var(--font-sans, 'DM Sans', sans-serif) !important;
+    font-size: 15px !important;
+    font-weight: 450 !important;
+    line-height: 1.58 !important;
+    letter-spacing: -.01em !important;
+    color: rgba(238,240,243,.86) !important;
+    text-wrap: pretty;
+  }
+  .spatial-chapter--entry .hero-start-note,
+  .spatial-chapter--entry .hero-cta-note {
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    letter-spacing: 0 !important;
+  }
+  .spatial-chapter--pricing .pricing-section > .pricing-title {
+    font-family: var(--font-sans, 'DM Sans', sans-serif) !important;
+    font-size: clamp(2.15rem, 8.5vw, 2.8rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.04 !important;
+    letter-spacing: -.045em !important;
+    text-transform: none !important;
+    max-width: 13ch !important;
+  }
+  .plan-deck > .deck-card h3,
+  .spatial-chapter--pricing .plan-card > h3 {
+    font-family: var(--font-sans, 'DM Sans', sans-serif) !important;
+    font-size: clamp(25px, 7vw, 30px) !important;
+    font-weight: 750 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.035em !important;
+    text-transform: none !important;
+  }
+  .plan-deck > .deck-card .plan-card-identity,
+  .spatial-chapter--pricing .plan-card-identity {
+    font-family: var(--font-sans, 'DM Sans', sans-serif) !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+  }
+  .plan-deck > .deck-card .plan-card-intro,
+  .spatial-chapter--pricing .plan-card-intro {
+    font-size: 10px !important;
+    line-height: 1.45 !important;
+    letter-spacing: .12em !important;
+  }
+  .plan-deck > .deck-card .plan-card-price strong,
+  .spatial-chapter--pricing .plan-card-price strong {
+    font-family: var(--font-sans, 'DM Sans', sans-serif) !important;
+    font-size: 36px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: -.045em !important;
+  }
+  .plan-deck > .deck-card .plan-card-price span,
+  .plan-deck > .deck-card .plan-card-frequency,
+  .spatial-chapter--pricing .plan-card-price span,
+  .spatial-chapter--pricing .plan-card-frequency {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+  .plan-deck > .deck-card .plan-feature-copy strong,
+  .spatial-chapter--pricing .plan-feature-copy strong { font-size: 14px !important; line-height: 1.35 !important; }
+  .plan-deck > .deck-card .plan-feature-copy p,
+  .spatial-chapter--pricing .plan-feature-copy p { font-size: 12px !important; line-height: 1.45 !important; }
+  .plan-deck > .deck-card .plan-card-action,
+  .spatial-chapter--pricing .plan-card-action { font-size: 13px !important; line-height: 1.35 !important; }
+  .plan-deck > .deck-card .plan-card-footnote,
+  .spatial-chapter--pricing .plan-card-footnote { font-size: 12px !important; line-height: 1.5 !important; }
+}
+
+@media (max-width: 760px) {
+  .single-session-card { font-family: var(--font-sans, 'DM Sans', sans-serif); }
+  .single-session-card h3 { font-family: var(--font-sans, 'DM Sans', sans-serif) !important; font-size: 25px !important; line-height: 1.14 !important; letter-spacing: -.035em !important; }
+  .single-session-card p { font-size: 14px !important; line-height: 1.55 !important; letter-spacing: 0 !important; }
+  .single-session-card a { display: inline-flex !important; align-items: center; gap: 8px; margin: 8px 0 0 !important; font-size: 14px !important; line-height: 1.4 !important; }
+  .single-session-card strong { line-height: 1.35 !important; }
+}

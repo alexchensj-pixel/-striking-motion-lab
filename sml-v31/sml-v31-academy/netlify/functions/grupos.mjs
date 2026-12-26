@@ -4,9 +4,17 @@
 //   GET  ?vista=admin  → solicitudes con contacto. Requiere cabecera x-sml-admin = SML_ADMIN_TOKEN.
 //   PUT  (admin)       → { clave, confirmado: true|false } marca/desmarca «grupo confirmado por SML».
 import { getStore } from '@netlify/blobs';
-import { agregar, registrar } from '../../server/demand.js';
+import { agregar, registrar, ZONAS, DIAS, HORAS, FRECUENCIAS } from '../../server/demand.js';
 
-const json = (status, data) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+const json = (status, data, extra = {}) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...extra } });
+const MAX_BODY_BYTES = 16 * 1024;
+const readBody = async (req) => {
+  const declared = Number(req.headers.get('content-length') || 0);
+  if (declared > MAX_BODY_BYTES) return { error: 413 };
+  const raw = await req.text();
+  if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) return { error: 413 };
+  try { return { value: JSON.parse(raw) }; } catch { return { error: 400 }; }
+};
 
 export default async (req) => {
   const store = getStore('sml-grupos');
@@ -28,14 +36,23 @@ export default async (req) => {
       return json(200, agregar(await almacen.leer(), await leerConf()));
     }
     if (req.method === 'POST') {
-      const r = await registrar(await req.json().catch(() => null), almacen);
+      const parsed = await readBody(req);
+      if (parsed.error) return json(parsed.error, { error: parsed.error === 413 ? 'Solicitud demasiado grande.' : 'Solicitud no válida.' });
+      const r = await registrar(parsed.value, almacen);
       return json(r.status, r.cuerpo);
     }
     if (req.method === 'PUT') {
       if (!esAdmin) return json(401, { error: 'No autorizado.' });
-      const { clave, confirmado } = await req.json();
+      const parsed = await readBody(req);
+      if (parsed.error) return json(parsed.error, { error: parsed.error === 413 ? 'Solicitud demasiado grande.' : 'Solicitud no válida.' });
+      const { clave, confirmado } = parsed.value || {};
+      const [zona, dia, hora, frecuenciaRaw, ...extra] = String(clave ?? '').split('|');
+      const frecuencia = Number(frecuenciaRaw);
+      if (extra.length || !ZONAS.includes(zona) || !DIAS.includes(dia) || !HORAS.includes(hora) || !FRECUENCIAS.includes(frecuencia) || typeof confirmado !== 'boolean') {
+        return json(400, { error: 'Datos de confirmación no válidos.' });
+      }
       const set = new Set(await leerConf());
-      confirmado ? set.add(clave) : set.delete(clave);
+      confirmado ? set.add([zona, dia, hora, frecuencia].join('|')) : set.delete([zona, dia, hora, frecuencia].join('|'));
       await store.setJSON('confirmados', [...set]);
       return json(200, { ok: true });
     }

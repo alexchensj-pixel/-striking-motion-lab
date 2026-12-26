@@ -115,7 +115,6 @@ export default function HybridRack() {
     leverKnob: new SphereGeometry(0.1, 20, 16),
     leverBase: (() => { const g = new CylinderGeometry(0.1, 0.1, 0.1, 20); g.rotateZ(Math.PI / 2); return g; })(),
     clickLed: new SphereGeometry(0.035, 12, 10),
-    shadow: new PlaneGeometry(3.4, 1.8),
   }), []);
 
   const tex = useMemo(() => makeDrumTexture(), []);
@@ -143,7 +142,6 @@ export default function HybridRack() {
       pip: new MeshBasicMaterial({ color: '#0b0d10', ...fade }),
       pilots: ['1-1', 'duo', 'grupo'].map(() => new MeshBasicMaterial({ color: lightC, ...fade })),
       clickLed: new MeshBasicMaterial({ color: lightC, ...fade }),
-      shadow: new MeshBasicMaterial({ color: '#000000', ...fade }),
       wins: Array.from({ length: N }, () => new MeshStandardMaterial({ color: '#0c0e11', emissive: '#000000', emissiveIntensity: 1, roughness: 0.6, ...fade })),
       leds: Array.from({ length: N }, () => new MeshBasicMaterial({ color: lightC, ...fade })),
     };
@@ -163,7 +161,6 @@ export default function HybridRack() {
 
     [mats.plinth, mats.body, mats.steel, mats.aluminum, mats.dark, mats.drum, mats.pip, mats.clickLed, mats.red, mats.redDim].forEach((m) => { m.opacity = g; });
     mats.glass.opacity = 0.24 * g;
-    mats.shadow.opacity = 0.55 * g;
 
     // Tambor: el ángulo sale de la física. Aguja: da un pequeño tirón con cada clic del trinquete.
     if (drum.current) drum.current.rotation.x = d.alpha;
@@ -213,8 +210,7 @@ export default function HybridRack() {
 
   return (
     <group ref={root} position={[px, 0.006, 0]} scale={scale}>
-      {/* sombra de contacto + zócalo + armario */}
-      <mesh geometry={geo.shadow} material={mats.shadow} rotation-x={-Math.PI / 2} position={[0, 0.002, 0.05]} />
+      {/* zócalo + armario: se elimina el plano negro que generaba un triángulo bajo la tarjeta */}
       <mesh geometry={geo.plinth} material={mats.plinth} position={[0, 0.06, 0]} />
       <mesh geometry={geo.cabinet} material={mats.body} position={[0, 0.12 + 0.37, 0]} />
       <mesh geometry={geo.cabinetTop} material={mats.steel} position={[0, 0.12 + 0.74 + 0.025, 0]} />

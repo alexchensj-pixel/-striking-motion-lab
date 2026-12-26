@@ -43,8 +43,8 @@ export const hybridBase = variables.find((v) => v.id === 'formato').options.filt
 //  tipo 'mensual' → plan mensual por frecuencia semanal (sesionesSemana).
 export const existingPlans = [
   {
-    id: '1-1', tipo: 'formato', nombre: '1:1', precio: 30, unidad: '€ / sesión suelta',
-    texto: 'Máxima personalización. Adaptación completa a tu nivel y objetivo, con seguimiento individual desde la primera sesión. Se descuenta del primer mes si después contratas un plan mensual.',
+    id: '1-1', tipo: 'formato', nombre: '1:1', precio: 35, unidad: '€ / sesión suelta',
+    texto: 'Una sesión individual para conocer tu nivel, trabajar la técnica y descubrir qué necesitas mejorar.',
   },
   {
     id: 'duo', tipo: 'formato', nombre: 'Parejas', precio: 20, unidad: '€ / persona / sesión',
@@ -62,14 +62,14 @@ export const existingPlans = [
     objetivo: 'Mejorar tu técnica y dar un paso firme.',
   },
   {
-    id: 'striker', tipo: 'mensual', nombre: 'Striker', sesionesSemana: 2, precio: 185, unidad: '€ / mes',
+    id: 'striker', tipo: 'mensual', nombre: 'Striker', sesionesSemana: 2, precio: 200, unidad: '€ / mes',
     lema: 'Desarrolla tu capacidad como peleador.',
     enfasis: [['Técnica', 80], ['Personalización', 75], ['Estrategia', 50]],
     incluye: ['Base Arsenal', 'Plan de entrenamiento personalizado', 'Biblioteca de ejercicios personalizada', 'Trabajo específico según objetivos', 'Comba de entrenamiento de boxeo'],
     objetivo: 'Más estructura, foco y resultados para el siguiente paso.',
   },
   {
-    id: 'fight-iq', tipo: 'mensual', nombre: 'Fight IQ', sesionesSemana: 3, precio: 270, unidad: '€ / mes',
+    id: 'fight-iq', tipo: 'mensual', nombre: 'Fight IQ', sesionesSemana: 3, precio: 285, unidad: '€ / mes',
     lema: 'Aprende a leer y dominar el combate.',
     enfasis: [['Técnica', 90], ['Personalización', 90], ['Estrategia', 95]],
     incluye: ['Base Striker', 'Preparación específica para combate', 'Trabajo de estrategia y táctica', 'Desarrollo de estilo de pelea', 'Sparring supervisado con peleador', 'Comba de entrenamiento de boxeo'],
@@ -78,7 +78,7 @@ export const existingPlans = [
 ];
 
 // Kit opcional (no se suma automáticamente; se decide al reservar).
-export const kitInicio = { nombre: 'Kit de Inicio', precio: 65, contenido: 'Guantes + vendas + bucal' };
+export const kitInicio = { nombre: 'Kit de Inicio', precio: 50, contenido: 'Guantes + vendas + protector bucal' };
 
 // Utilidad de lectura de `variables`; hoy no la llama ningún componente (Data/Slot.js construye sus etiquetas con LABELS).
 export function labelFor(variableId, optionId) {
