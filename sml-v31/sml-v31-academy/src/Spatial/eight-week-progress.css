@@ -1,0 +1,641 @@
+/* Eight-week progression section, restored from the existing homepage implementation. */
+.eight-week-progress{width:min(1120px,calc(100% - 48px));margin:clamp(54px,8vw,112px) auto 24px;padding:clamp(24px,4vw,48px);border:1px solid rgba(255,255,255,.14);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));color:#f2efe8}.eight-week-heading{max-width:760px;margin:0 auto 28px;text-align:center}.eight-week-heading .eyebrow,.eight-week-academy .eyebrow{color:#e05a2b;letter-spacing:.14em;font-size:11px;font-weight:700}.eight-week-heading h2{font-size:clamp(28px,4.2vw,48px);line-height:1.04;letter-spacing:-.04em;margin:12px 0}.eight-week-heading>p:last-child{color:rgba(242,239,232,.7);line-height:1.6;margin:0}.eight-week-selector{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:620px;margin:0 auto 22px}.eight-week-selector button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:10px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.22);color:#f2efe8;cursor:pointer}.eight-week-selector button strong{font-size:25px}.eight-week-selector button span{font-size:12px;color:rgba(242,239,232,.7)}.eight-week-selector button.is-active{border-color:#e05a2b;background:rgba(224,90,43,.13);box-shadow:inset 0 -2px #e05a2b}.eight-week-detail{max-width:850px;margin:0 auto;padding:24px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22)}.eight-week-planline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#e05a2b;font-size:11px;letter-spacing:.1em;font-weight:700}.eight-week-planline strong{color:rgba(242,239,232,.72);letter-spacing:0}.eight-week-outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.eight-week-outcomes article{border-top:1px solid rgba(255,255,255,.2);padding-top:12px}.eight-week-outcomes article>span{font-size:10px;letter-spacing:.12em;color:#e05a2b;font-weight:700}.eight-week-outcomes p{font-size:14px;line-height:1.6;color:rgba(242,239,232,.82);margin:8px 0 0}.eight-week-academy{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:28px;max-width:950px;margin:28px auto 0;padding:24px 0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}.eight-week-academy h3{font-size:clamp(22px,3vw,30px);line-height:1.12;margin:9px 0}.eight-week-academy p:not(.eyebrow){color:rgba(242,239,232,.72);font-size:14px;line-height:1.7;margin:0}.eight-week-academy ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}.eight-week-academy li{display:flex;flex-direction:column;gap:4px;border-left:2px solid #e05a2b;padding-left:12px}.eight-week-academy li strong{font-size:14px}.eight-week-academy li span{font-size:12px;line-height:1.45;color:rgba(242,239,232,.65)}.eight-week-disclaimer{max-width:950px;margin:18px auto 0;color:rgba(242,239,232,.5);font-size:11px;line-height:1.5}.eight-week-plans-link{display:inline-flex;gap:12px;align-items:center;margin:20px auto 0;color:#f2efe8;text-decoration:none;border-bottom:1px solid #e05a2b;padding:0 0 7px;font-size:13px;font-weight:700}@media(max-width:680px){.eight-week-progress{width:calc(100% - 28px);padding:22px 16px;margin-top:48px}.eight-week-selector button{flex-direction:column;gap:2px;min-height:68px}.eight-week-detail{padding:18px 14px}.eight-week-outcomes{grid-template-columns:1fr;gap:12px}.eight-week-outcomes article{padding-top:9px}.eight-week-outcomes p{margin-top:5px}.eight-week-academy{grid-template-columns:1fr;gap:18px;padding:20px 0}.eight-week-academy ol{gap:12px}.eight-week-price{margin-bottom:16px}}.eight-week-timeline{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}.eight-week-stage{position:relative;min-width:0;padding:0 14px 0 0}.eight-week-stage:not(:last-child):after{content:"";position:absolute;top:17px;left:42px;right:0;height:1px;background:linear-gradient(90deg,#e05a2b,rgba(255,255,255,.2))}.eight-week-stage-marker{position:relative;z-index:1;width:35px;height:35px;border:1px solid #e05a2b;background:#171717;color:#e05a2b;display:grid;place-items:center;font-size:11px;font-weight:800}.eight-week-stage-weeks{display:block;margin:16px 0 7px;color:#e05a2b;font-size:10px;font-weight:800;letter-spacing:.12em}.eight-week-stage-copy h3{margin:0 0 8px;font-size:16px;line-height:1.2;color:#f2efe8}.eight-week-stage-copy p{margin:0;color:rgba(242,239,232,.72);font-size:13px;line-height:1.6}.eight-week-outcome{margin-top:24px;padding:16px 18px;border-left:2px solid #e05a2b;background:rgba(224,90,43,.07)}.eight-week-outcome>span{color:#e05a2b;font-size:10px;letter-spacing:.13em;font-weight:800}.eight-week-outcome p{margin:7px 0 0;color:#f2efe8;font-size:15px;line-height:1.55}.eight-week-plan-note{margin:14px 0 0;color:rgba(242,239,232,.58);font-size:12px;line-height:1.55}@media(max-width:680px){.eight-week-timeline{grid-template-columns:1fr;gap:0;margin-top:20px}.eight-week-stage{display:grid;grid-template-columns:35px minmax(0,1fr);column-gap:13px;padding:0 0 20px}.eight-week-stage:not(:last-child):after{top:35px;bottom:0;left:17px;right:auto;width:1px;height:auto;background:rgba(224,90,43,.55)}.eight-week-stage-weeks{margin:0 0 5px}.eight-week-stage-copy h3{font-size:15px;margin-bottom:5px}.eight-week-stage-copy p{font-size:13px}.eight-week-outcome{margin-top:6px}}.eight-week-next{margin-top:16px;padding:14px 16px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.025)}.eight-week-next>span,.eight-week-video-compare article>span{font-size:10px;letter-spacing:.13em;font-weight:800;color:#e05a2b}.eight-week-next p{margin:6px 0 0;color:rgba(242,239,232,.76);font-size:13px;line-height:1.6}.eight-week-video-example{max-width:950px;margin:26px auto 0;padding:20px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.18)}.eight-week-video-example .eyebrow{margin:0;color:#e05a2b;font-size:10px;letter-spacing:.13em;font-weight:800}.eight-week-video-example h3{margin:8px 0 14px;font-size:clamp(18px,2.4vw,24px)}.eight-week-video-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}.eight-week-video-compare article{padding:14px;border-top:1px solid rgba(255,255,255,.18)}.eight-week-video-compare p{margin:7px 0 0;color:rgba(242,239,232,.75);font-size:13px;line-height:1.6}.eight-week-video-example>small{display:block;margin-top:12px;color:rgba(242,239,232,.48);font-size:11px;line-height:1.5}@media(max-width:680px){.eight-week-video-example{padding:16px}.eight-week-video-compare{grid-template-columns:1fr;gap:6px}}@media (max-width: 680px) {.eight-week-progress {
+    position: relative;
+    isolation: auto;
+    width: calc(100% - 28px);
+    padding: 22px 10px 28px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }.eight-week-progress::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 100px -10px 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(7,9,12,.76), rgba(7,9,12,.52) 55%, rgba(7,9,12,.28));
+    mask-image: linear-gradient(180deg, transparent, #000 8%, #000 88%, transparent);
+  }.eight-week-heading { text-align: left; margin-bottom: 24px; }.eight-week-heading h2, .eight-week-heading > p:last-child { text-shadow: 0 2px 18px rgba(0,0,0,.9); }.eight-week-selector { position: relative; z-index: 1; }.eight-week-selector button { background: rgba(7,9,12,.58); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }.eight-week-selector button.is-active { background: linear-gradient(145deg, rgba(224,90,43,.30), rgba(20,12,9,.82)); box-shadow: inset 0 -2px #e05a2b, 0 0 18px rgba(224,90,43,.16); }.eight-week-detail {
+    position: relative;
+    z-index: 1;
+    padding: 22px 8px 18px;
+    border: 0;
+    border-top: 1px solid rgba(224,90,43,.55);
+    background: transparent;
+    box-shadow: none;
+  }.eight-week-planline { padding: 0 4px 12px; border-bottom: 1px solid rgba(255,255,255,.20); text-shadow: 0 2px 12px #000; }.eight-week-stage-marker {
+    border-color: #ff6a2b;
+    background: rgba(9,11,14,.86);
+    color: #ff7138;
+    box-shadow: 0 0 12px rgba(224,90,43,.26);
+  }.eight-week-stage:not(:last-child)::after { background: linear-gradient(180deg, #ff6a2b, rgba(224,90,43,.26)); box-shadow: 0 0 8px rgba(224,90,43,.28); }.eight-week-stage-copy h3, .eight-week-stage-copy p, .eight-week-stage-weeks { text-shadow: 0 2px 12px rgba(0,0,0,.96), 0 0 22px rgba(0,0,0,.72); }.eight-week-stage-copy p { color: rgba(248,248,248,.88); }.eight-week-outcome { margin: 8px 0 0; padding: 12px 0 12px 18px; border-left: 4px solid #ff6a2b; background: linear-gradient(90deg, rgba(224,90,43,.16), rgba(8,10,13,.10) 72%, transparent); }.eight-week-outcome p { text-shadow: 0 2px 12px rgba(0,0,0,.92); }}@media (max-width: 680px) {.eight-week-outcome {
+    position: relative;
+    margin: 18px 0 0;
+    padding: 10px 0 12px 16px;
+    border-left: 3px solid #ff6a2b;
+    background: linear-gradient(90deg, rgba(224,90,43,.13), rgba(8,10,13,.04) 62%, transparent);
+  }.eight-week-next {
+    margin: 18px 0 0;
+    padding: 12px 0 12px 16px;
+    border: 0;
+    border-left: 1px solid rgba(224,90,43,.62);
+    background: linear-gradient(90deg, rgba(224,90,43,.08), transparent 78%);
+  }.eight-week-video-example {
+    margin: 28px 0 0;
+    padding: 18px 0 8px;
+    border: 0;
+    border-top: 1px solid rgba(224,90,43,.58);
+    background: transparent;
+    box-shadow: none;
+  }.eight-week-video-example h3 { max-width: 30ch; text-shadow: 0 2px 16px rgba(0,0,0,.92); }.eight-week-video-compare { gap: 0; }.eight-week-video-compare article {
+    padding: 14px 0 15px 16px;
+    border-top: 1px solid rgba(255,255,255,.17);
+    background: linear-gradient(90deg, rgba(7,9,12,.24), transparent 82%);
+  }.eight-week-video-compare p, .eight-week-video-example>small {
+    color: rgba(242,239,232,.82);
+    text-shadow: 0 2px 12px rgba(0,0,0,.92);
+  }.eight-week-academy {
+    position: relative;
+    margin: 30px 0 0;
+    padding: 22px 0 18px;
+    border-top: 1px solid rgba(224,90,43,.48);
+    border-bottom: 1px solid rgba(255,255,255,.18);
+    background: linear-gradient(180deg, rgba(7,9,12,.18), transparent 70%);
+  }.eight-week-academy h3, .eight-week-academy p:not(.eyebrow) {
+    text-shadow: 0 2px 14px rgba(0,0,0,.92);
+  }.eight-week-academy ol { gap: 16px 12px; }.eight-week-academy li {
+    min-height: 68px;
+    padding: 2px 0 2px 12px;
+    border-left: 2px solid #e05a2b;
+    background: linear-gradient(90deg, rgba(7,9,12,.22), transparent 90%);
+  }.eight-week-academy li span { color: rgba(242,239,232,.78); }}
+/* Two clear layers per stage: technical learning and personal experience. */
+.eight-week-stage-copy .eight-week-layer { margin: 10px 0 0; }
+.eight-week-stage-copy .eight-week-layer strong { display: block; margin-bottom: 3px; color: #e05a2b; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+
+.eight-week-student-proof { max-width: 760px; margin: 28px auto 0; padding: 22px 24px; border-left: 3px solid #e05a2b; background: rgba(255,255,255,.045); }
+.eight-week-student-proof-label { display: block; color: #e05a2b; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.eight-week-student-proof blockquote { margin: 10px 0 8px; font-size: clamp(18px, 2.4vw, 25px); line-height: 1.35; font-weight: 650; }
+.eight-week-student-proof figcaption { color: rgba(255,255,255,.68); font-size: 12px; }
+@media (max-width: 640px) { .eight-week-student-proof { margin-top: 20px; padding: 18px; } }
+
+/* Recommended frequency and direct plan conversion inside the eight-week selector. */
+.eight-week-selector button { position: relative; }
+.eight-week-selector button.is-recommended { border-color: rgba(224,90,43,.62); }
+.eight-week-recommended { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 4px 8px; border-radius: 999px; background: #e05a2b; color: #fff; font-size: 9px; font-style: normal; font-weight: 850; letter-spacing: .08em; }
+.eight-week-plan-action { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.16); }
+.eight-week-plan-price { display: flex; flex-direction: column; gap: 3px; }
+.eight-week-plan-price > span { color: rgba(255,255,255,.64); font-size: 10px; font-weight: 750; letter-spacing: .12em; }
+.eight-week-plan-price strong { font-size: clamp(24px,3vw,34px); line-height: 1; }
+.eight-week-plan-price small { color: rgba(255,255,255,.66); font-size: 12px; font-weight: 500; }
+.eight-week-booking-cta { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 3px; background: #e05a2b; color: #fff; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.eight-week-booking-cta:hover { background: #f06a3b; transform: translateY(-1px); }
+@media (max-width: 560px) { .eight-week-plan-action { align-items: stretch; flex-direction: column; } .eight-week-booking-cta { width: 100%; } .eight-week-recommended { font-size: 8px; } }
+
+.eight-week-student-proof p { margin: 10px 0 0; color: rgba(255,255,255,.82); font-size: 15px; line-height: 1.6; }
+
+/* Mobile readability and compact progression rhythm */
+@media (max-width: 680px) {
+  .eight-week-progress::before {
+    background: linear-gradient(180deg, rgba(7,9,12,.88), rgba(7,9,12,.72) 55%, rgba(7,9,12,.54));
+  }
+  .eight-week-stage { padding-bottom: 15px; }
+  .eight-week-stage-copy .eight-week-layer { margin-top: 8px; }
+  .eight-week-stage-copy .eight-week-layer strong { margin-bottom: 2px; }
+  .eight-week-outcome { margin-top: 4px; }
+  .eight-week-next { margin-top: 12px; }
+  .eight-week-plan-action { margin-top: 16px; padding-top: 14px; }
+}
+.eight-week-booking-cta span { color: inherit; font-family: inherit; font-size: 1.15em; line-height: 1; }
+
+/* Connect the learning timeline to the corresponding monthly 1:1 plan card. */
+.eight-week-plan-price strong { color: #f2efe8; font-size: clamp(20px,2.4vw,27px); }
+.eight-week-plan-link-note { margin: 8px 0 0; color: rgba(242,239,232,.55); font-size: 11px; line-height: 1.5; }
+.plan-card.is-progression-selected { border-color: #e05a2b !important; box-shadow: 0 0 0 1px rgba(224,90,43,.24), 0 0 22px rgba(224,90,43,.14); }
+@media (max-width: 760px) { .plan-card.is-progression-selected { border-color: #e05a2b !important; } }
+
+/* Segunda elección: frecuencia compartida por precio, progreso y reserva. */
+.format-frequency-choice{margin:28px 0 30px;padding:22px 0 18px;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+.format-frequency-heading{max-width:760px;margin:0 auto 18px;text-align:center}.format-frequency-heading .eyebrow{display:block;color:#e05a2b;font-size:10px;font-weight:800;letter-spacing:.14em}.format-frequency-heading h3{margin:8px 0 6px;font-size:clamp(20px,3vw,28px);line-height:1.15;color:#f2efe8}.format-frequency-heading p{margin:0;color:rgba(242,239,232,.65);font-size:13px;line-height:1.55}
+.format-frequency-selector{margin-bottom:0}.format-frequency-selector button{min-height:62px}.format-frequency-selector button.is-recommended{border-color:rgba(224,90,43,.62)}
+.eight-week-format-context{margin:14px 0 0;padding:12px 14px;border-left:2px solid #e05a2b;background:rgba(255,255,255,.025);color:rgba(242,239,232,.7);font-size:12px;line-height:1.6}
+.format-frequency-price{padding:10px 12px;border-left:2px solid #e05a2b;background:rgba(224,90,43,.07);color:#f2efe8;font-weight:700}
+.booking-selection-message{display:inline-flex;margin-top:14px;color:#e05a2b;font-size:13px;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(224,90,43,.55);padding-bottom:5px}
+@media(max-width:680px){.format-frequency-choice{margin:22px 0 24px;padding:18px 0 15px}.format-frequency-heading{text-align:left;margin-bottom:14px}.format-frequency-heading h3{font-size:21px}.format-frequency-selector{gap:6px}.format-frequency-selector button{min-height:68px;padding:8px 5px}.format-frequency-selector button strong{font-size:23px}.format-frequency-selector button span{font-size:10px}.eight-week-format-context{font-size:11px;padding:10px 12px}}
+
+
+/* Combined eight-week conversion flow: real session image between frequency and progression. */
+.eight-week-session-media{position:relative;overflow:hidden;aspect-ratio:16/9;margin:18px 0 28px;border:1px solid rgba(255,255,255,.16);background:#090909}
+.eight-week-session-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 48%;filter:saturate(.9) contrast(1.04)}
+.eight-week-session-media>span{position:absolute;left:0;right:0;bottom:0;padding:24px 18px 13px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:10px;font-weight:800;letter-spacing:.14em}
+@media(max-width:680px){.eight-week-session-media{aspect-ratio:16/9;margin:14px 0 22px}.eight-week-session-media img{object-position:64% 48%}.eight-week-session-media>span{font-size:9px;padding:20px 12px 10px}.eight-week-heading{text-align:left;margin-bottom:20px}.eight-week-heading h2{font-size:clamp(27px,7vw,36px)}}
+
+/* Conversion flow: keep the selected plan and action visible while the user explores the progression. */
+.pricing-sticky-summary{position:sticky;bottom:12px;z-index:35;display:flex;align-items:center;justify-content:space-between;gap:14px;width:min(760px,calc(100% - 24px));margin:18px auto 22px;padding:12px 14px;border:1px solid rgba(224,90,43,.62);border-radius:8px;background:rgba(10,12,15,.96);box-shadow:0 12px 36px rgba(0,0,0,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.pricing-sticky-summary>div{display:grid;gap:3px;min-width:0}.pricing-sticky-summary>div span{color:rgba(242,239,232,.62);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.pricing-sticky-summary>div strong{color:#f2efe8;font-size:15px;line-height:1.2}.pricing-sticky-summary>a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 18px;background:#e05a2b;color:#fff;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}.pricing-sticky-summary>a:hover{background:#f06a3b}
+
+/* Accordion timeline: all four phases start collapsed. */
+.eight-week-stage-details{min-width:0}.eight-week-stage-summary{display:grid;grid-template-columns:35px minmax(0,1fr) 22px;align-items:start;gap:13px;min-width:0;cursor:pointer;list-style:none}.eight-week-stage-summary::-webkit-details-marker{display:none}.eight-week-stage-summary::marker{content:""}.eight-week-stage-summary .eight-week-stage-copy{display:grid;gap:5px;min-width:0}.eight-week-stage-summary .eight-week-stage-copy strong{display:block;color:#f2efe8;font-size:16px;line-height:1.2}.eight-week-stage-toggle{color:#e05a2b;font-size:22px;line-height:1}.eight-week-stage-details[open] .eight-week-stage-toggle{transform:rotate(45deg)}.eight-week-stage-content{margin:12px 0 0 48px}.eight-week-stage-content .eight-week-layer{margin:8px 0 0}.eight-week-stage-content .eight-week-layer strong{display:block;margin-bottom:3px;color:#e05a2b;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:680px){
+  .pricing-sticky-summary{width:calc(100% - 24px);margin:12px auto 16px;padding:10px 11px;gap:8px;bottom:8px}
+  .pricing-sticky-summary>div strong{font-size:13px}
+  .pricing-sticky-summary>div span{font-size:8px}
+  .pricing-sticky-summary>a{min-height:40px;padding:0 13px;font-size:11px}
+  .eight-week-stage{display:block;padding:0 0 17px}
+  .eight-week-stage-summary{grid-template-columns:35px minmax(0,1fr) 20px;gap:12px}
+  .eight-week-stage-summary .eight-week-stage-copy strong{font-size:15px}
+  .eight-week-stage-content{margin:10px 0 0 47px}
+  .eight-week-stage-content .eight-week-layer{font-size:12px;line-height:1.55}
+}
+
+/* Benefit-first progression: stronger contrast, compact mobile timeline and clear next step. */
+.eight-week-outcome{margin:0 0 22px;padding:20px 22px;border:1px solid rgba(224,90,43,.38);background:rgba(224,90,43,.055)}.eight-week-outcome>span{display:block;color:#e05a2b;font-size:10px;font-weight:800;letter-spacing:.13em}.eight-week-outcome>p{margin:8px 0 14px;color:#f2efe8;font-size:clamp(17px,2.2vw,21px);line-height:1.45;font-weight:650}.eight-week-outcome-cta{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 15px;background:#e05a2b;color:#fff;text-decoration:none;font-size:12px;font-weight:800}.eight-week-outcome-cta:hover{background:#f06a3b}.eight-week-stage-content .eight-week-layer{color:rgba(242,239,232,.88)}.eight-week-stage-summary .eight-week-stage-copy strong{color:#f7f5f0}.eight-week-next p{color:rgba(242,239,232,.9)}.eight-week-next{background:rgba(255,255,255,.045)}@media(max-width:680px){.eight-week-progress{padding-left:6px;padding-right:6px}.eight-week-detail{padding-left:8px;padding-right:8px}.eight-week-stage-summary{grid-template-columns:28px minmax(0,1fr) 18px;gap:8px}.eight-week-stage-marker{width:28px;height:28px;font-size:11px}.eight-week-stage-summary .eight-week-stage-copy strong{font-size:14px}.eight-week-stage-content{margin:9px 0 0 36px}.eight-week-stage-content .eight-week-layer{font-size:13px;line-height:1.55}.eight-week-outcome{padding:16px 14px}.eight-week-next p{color:#e5e3de}}
+
+
+/* Approved eight-week sales copy: concise benefits, one Academy block and optional science. */
+.eight-week-benefits{max-width:850px;margin:0 auto 26px;padding:20px 22px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.18)}
+.eight-week-benefits h3{margin:0 0 12px;color:#f2efe8;font-size:clamp(18px,2.4vw,23px)}
+.eight-week-benefits ul{display:grid;grid-template-columns:1fr 1fr;gap:9px 24px;margin:0;padding-left:19px;color:rgba(242,239,232,.88);font-size:14px;line-height:1.55}
+.eight-week-benefits li::marker{color:#e05a2b}
+.eight-week-benefits>p{margin:15px 0 0;color:rgba(242,239,232,.58);font-size:12px;line-height:1.5}
+.eight-week-timeline-heading{margin:24px 0 0;color:#f2efe8;font-size:clamp(19px,2.6vw,25px)}
+.eight-week-science{max-width:850px;margin:24px auto 0;border-top:1px solid rgba(255,255,255,.17);border-bottom:1px solid rgba(255,255,255,.17);padding:15px 0;color:#f2efe8}
+.eight-week-science>summary{cursor:pointer;list-style:none;font-size:13px;font-weight:750;color:#f2efe8}
+.eight-week-science>summary::-webkit-details-marker{display:none}
+.eight-week-science>summary::after{content:'+';float:right;color:#e05a2b;font-size:19px;line-height:1}
+.eight-week-science[open]>summary::after{content:'−'}
+.eight-week-science>div{max-width:760px;padding:10px 0 0;color:rgba(242,239,232,.72);font-size:13px;line-height:1.65}
+.eight-week-science p{margin:8px 0 0}
+.eight-week-first-session{max-width:850px;margin:26px auto 0;padding:22px;border:1px solid rgba(224,90,43,.42);background:rgba(224,90,43,.06)}
+.eight-week-first-session h3{margin:0 0 8px;color:#f2efe8;font-size:clamp(21px,3vw,28px)}
+.eight-week-first-session p{margin:6px 0;color:rgba(242,239,232,.8);font-size:14px;line-height:1.55}
+.eight-week-first-session>strong{display:block;margin-top:12px;color:#f2efe8;font-size:14px}
+.eight-week-first-session>a{display:inline-flex;align-items:center;gap:10px;margin-top:16px;min-height:46px;padding:0 17px;background:#e05a2b;color:#fff;text-decoration:none;font-size:12px;font-weight:800}
+.eight-week-first-session>a:hover{background:#f06a3b}
+@media(max-width:680px){.eight-week-benefits{padding:17px 15px}.eight-week-benefits ul{grid-template-columns:1fr;gap:7px;font-size:13px}.eight-week-first-session{padding:18px 15px}.eight-week-first-session>a{width:100%;justify-content:center}.eight-week-timeline-heading{margin-top:20px}}
+
+
+/* One continuous scene: outcomes and weekly progression share a single panel. */
+.eight-week-outcomes-timeline{max-width:900px;margin:0 auto;padding:24px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.20)}
+.eight-week-outcomes-timeline .eight-week-benefits{max-width:none;margin:0;padding:0 0 22px;border:0;border-bottom:1px solid rgba(255,255,255,.16);background:transparent}
+.eight-week-outcomes-timeline .eight-week-benefits>p{margin-top:13px}
+.eight-week-outcomes-timeline .eight-week-detail{max-width:none;margin:0;padding:22px 0 0;border:0;background:transparent}
+.eight-week-outcomes-timeline .eight-week-timeline-heading{margin:0}
+.eight-week-outcomes-timeline .eight-week-session-count{margin:5px 0 0;color:rgba(242,239,232,.72);font-size:14px}
+.eight-week-outcomes-timeline .eight-week-timeline{margin-top:20px}
+@media(max-width:680px){.eight-week-outcomes-timeline{padding:18px 14px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.22)}.eight-week-outcomes-timeline .eight-week-benefits{padding-bottom:18px;margin:0}.eight-week-outcomes-timeline .eight-week-benefits ul{grid-template-columns:1fr}.eight-week-outcomes-timeline .eight-week-detail{padding:18px 0 0;margin:0;border:0}.eight-week-outcomes-timeline .eight-week-timeline{margin-top:18px}.eight-week-outcomes-timeline .eight-week-timeline-heading{margin:0;font-size:21px}}
+
+
+/* Phase copy: visible actions and felt benefits; only the explanation is optional. */
+.eight-week-stage-content{display:block!important;margin:12px 0 0 48px}
+.eight-week-stage-content .eight-week-layer{display:block;margin:0 0 12px;color:rgba(242,239,232,.9);font-size:13px;line-height:1.6}
+.eight-week-stage-content .eight-week-layer strong{display:block;margin:0 0 4px;color:#e05a2b;font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.eight-week-stage-feel{padding-left:12px;border-left:2px solid rgba(224,90,43,.62)}
+.eight-week-why-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:42px;margin-top:3px;padding:8px 0;border:0;border-top:1px solid rgba(255,255,255,.14);background:transparent;color:#e05a2b;font:inherit;font-size:12px;font-weight:800;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(224,90,43,.18)}
+.eight-week-why-toggle:focus-visible{outline:2px solid #e05a2b;outline-offset:3px}
+.eight-week-why-toggle span:last-child{font-size:20px;line-height:1}
+.eight-week-stage-why{padding:0 0 8px;color:rgba(242,239,232,.72)!important;font-size:12px!important}
+.eight-week-stage-summary{cursor:default}
+@media(max-width:680px){.eight-week-stage-content{margin:10px 0 0 36px}.eight-week-stage-content .eight-week-layer{font-size:13px;line-height:1.58;margin-bottom:10px}.eight-week-why-toggle{min-height:44px;font-size:12px}.eight-week-stage-why{font-size:12px!important}}
+
+
+/* Minimal premium eight-week editorial timeline */
+.eight-week-outcomes-timeline{max-width:900px;margin:0 auto;padding:0;border:0;background:transparent;color:#e9e5dc}
+.eight-week-outcomes-timeline .eight-week-benefits{background:transparent;border:0;border-bottom:1px solid rgba(233,229,220,.16);padding:0 0 24px}
+.eight-week-outcomes-timeline .eight-week-detail{padding:24px 0 0;background:transparent;border:0}
+.eight-week-timeline-heading{margin:0;color:#e9e5dc;font-size:clamp(20px,2.6vw,25px);font-weight:550;letter-spacing:-.02em}
+.eight-week-session-count{margin:6px 0 0;color:rgba(233,229,220,.58);font-size:13px}
+.eight-week-phase-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:22px 0 0}
+.eight-week-phase-progress span{height:1px;background:rgba(233,229,220,.3)}
+.eight-week-timeline{display:block;list-style:none;padding:0;margin:0}
+.eight-week-stage{display:block;min-width:0;padding:40px 0 42px;border-bottom:1px solid rgba(233,229,220,.16)}
+.eight-week-stage:last-child{border-bottom:0}
+.eight-week-stage-details{display:grid;grid-template-columns:1fr;gap:0;min-width:0}
+.eight-week-stage-marker{display:block;width:auto;height:auto;margin:0 0 9px;border:0;background:transparent;color:#b96b4e;box-shadow:none;font-size:64px;font-weight:300;line-height:.95;letter-spacing:-.065em}
+.eight-week-stage-weeks{display:block;margin:0 0 9px;color:#b96b4e;font-size:10px;font-weight:750;letter-spacing:.2em}
+.eight-week-stage-title{margin:0;color:#e9e5dc;font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,4vw,32px);font-weight:400;line-height:1.16;letter-spacing:-.025em}
+.eight-week-stage-hook{margin:9px 0 22px;color:rgba(233,229,220,.78);font-family:Georgia,'Times New Roman',serif;font-size:16px;font-style:italic;line-height:1.5}
+.eight-week-stage-content,.eight-week-stage-summary{display:block}
+.eight-week-stage-details>.eight-week-layer{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;margin:0 0 10px;color:rgba(233,229,220,.82);font-size:13px;line-height:1.6}
+.eight-week-stage-details>.eight-week-layer strong{display:block;margin:0;color:#b96b4e;font-size:10px;font-weight:750;letter-spacing:.19em}
+.eight-week-stage-details>.eight-week-stage-feel{padding:0;border:0}
+.eight-week-why-toggle{display:inline-flex;align-items:center;justify-content:flex-start;gap:12px;width:auto;min-height:34px;margin:8px 0 0;padding:4px 0;border:0;background:transparent;color:rgba(233,229,220,.56);font-size:11px;font-weight:550;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(185,107,78,.15)}
+.eight-week-why-toggle span:last-child{color:#b96b4e;font-size:17px;font-weight:300}
+.eight-week-why-toggle:focus-visible{outline:1px solid #b96b4e;outline-offset:4px}
+.eight-week-stage-why{display:block!important;max-width:620px;margin:6px 0 0!important;padding:0 0 0 88px;color:rgba(233,229,220,.62)!important;font-size:12px!important;line-height:1.65}
+@media(max-width:680px){
+ .eight-week-outcomes-timeline{padding:0;border:0;background:transparent}
+ .eight-week-outcomes-timeline .eight-week-benefits{padding-bottom:18px}
+ .eight-week-outcomes-timeline .eight-week-detail{padding:18px 0 0}
+ .eight-week-phase-progress{gap:5px;margin-top:18px}
+ .eight-week-stage{padding:40px 0 42px}
+ .eight-week-stage-marker{font-size:64px}
+ .eight-week-stage-title{font-size:30px}
+ .eight-week-stage-hook{margin:8px 0 18px;font-size:15px}
+ .eight-week-stage-details>.eight-week-layer{grid-template-columns:68px minmax(0,1fr);gap:8px;font-size:12px;line-height:1.58;margin-bottom:8px}
+ .eight-week-stage-why{padding-left:76px}
+}
+
+
+/* Refinement pass: legibility, touch targets, and consistent editorial finish */
+.eight-week-stage-details>.eight-week-layer{font-size:14px;line-height:1.62}
+.eight-week-why-toggle{min-height:44px;padding:8px 0;font-size:13px;color:rgba(233,229,220,.82);gap:14px}
+.eight-week-why-toggle span:last-child{font-size:20px;color:#b96b4e}
+.eight-week-stage-hook{border:0!important;padding-left:0!important;margin-left:0!important}
+.eight-week-stage{padding:31px 0 32px}
+.eight-week-stage-details>.eight-week-layer{grid-template-columns:78px minmax(0,1fr);gap:12px}
+.eight-week-stage-why{font-size:13px!important}
+/* Academy and final CTA inherit the same restrained one-pixel language. */
+.eight-week-academy{border:0!important;border-top:1px solid rgba(233,229,220,.2)!important;border-bottom:1px solid rgba(233,229,220,.2)!important;border-left:0!important;background:transparent!important;box-shadow:none!important;padding:30px 0!important;margin-top:30px!important}
+.eight-week-academy ol li{border-left:0!important;padding:0!important;background:transparent!important}
+.eight-week-academy ol li strong{color:#b96b4e}
+.eight-week-first-session{border:0!important;border-top:1px solid rgba(233,229,220,.22)!important;border-bottom:1px solid rgba(233,229,220,.22)!important;border-left:0!important;background:transparent!important;box-shadow:none!important;padding:30px 0!important;margin-top:30px!important}
+.eight-week-first-session a{border:0!important;box-shadow:none!important}
+@media(max-width:680px){
+ .eight-week-stage-details>.eight-week-layer{grid-template-columns:68px minmax(0,1fr);gap:10px;font-size:14px;line-height:1.58}
+ .eight-week-why-toggle{min-height:44px;font-size:13px;padding:8px 0}
+ .eight-week-stage{padding:30px 0 31px}
+ .eight-week-stage-why{padding-left:78px;font-size:13px!important}
+ .eight-week-academy{padding:24px 0!important;margin-top:24px!important}
+ .eight-week-first-session{padding:24px 0!important;margin-top:24px!important}
+}
+
+
+/* Illustrated editorial progression — no photography, custom vector movement studies. */
+.eight-week-phase-progress{position:relative;gap:8px;margin:20px 0 4px}.eight-week-phase-progress span{height:2px;background:linear-gradient(90deg,#bd6846,rgba(233,229,220,.2))}.eight-week-stage{padding:24px 0 26px;border-bottom:1px solid rgba(233,229,220,.2)}
+.eight-week-stage-details{display:grid;grid-template-columns:104px minmax(190px,1.05fr) minmax(230px,1fr);align-items:center;gap:20px}
+.eight-week-stage-visual{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:145px;color:#c97850}
+.eight-week-stage-marker{margin:0;font-size:58px;line-height:.9;color:#d0784f;font-weight:300}
+.eight-week-stage-art{display:block;width:100%;height:90px;margin-top:8px;color:#df875b;filter:drop-shadow(0 0 5px rgba(224,90,43,.2))}
+.eight-week-stage-story{min-width:0;padding:0 18px 0 0;border-right:1px solid rgba(224,120,75,.65)}
+.eight-week-stage-weeks{margin:0 0 8px;font-size:10px;letter-spacing:.18em;color:#d0784f}
+.eight-week-stage-title{font-size:clamp(23px,2.4vw,30px);line-height:1.04}
+.eight-week-stage-hook{margin:9px 0 0;font-size:15px;line-height:1.4}
+.eight-week-stage-copy{min-width:0;padding-left:0}
+.eight-week-stage-details>.eight-week-layer,.eight-week-stage-copy .eight-week-layer{display:block;margin:0 0 10px;font-size:13px;line-height:1.48}
+.eight-week-stage-copy .eight-week-layer strong{margin-bottom:2px;font-size:10px;color:#d0784f}
+.eight-week-stage-feel{padding:0!important;border:0!important}
+.eight-week-why-toggle{width:100%;min-height:44px;justify-content:flex-start;border-top:0;margin:0;padding:5px 0;color:rgba(233,229,220,.78);font-size:12px}
+.eight-week-why-toggle span:last-child{margin-left:7px}
+.eight-week-stage-why{margin:3px 0 0!important;padding:0!important;font-size:12px!important}
+.eight-week-academy{grid-template-columns:1fr;margin-top:24px;padding:24px 0;border-top:1px solid rgba(233,229,220,.22);border-bottom:1px solid rgba(233,229,220,.22)}
+.eight-week-academy ol{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px}
+.eight-week-academy li{padding:0 12px;border-left:1px solid rgba(224,120,75,.6)}
+.eight-week-academy li:first-child{padding-left:0;border-left:0}
+.eight-week-first-session{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:24px;margin-top:22px;padding:22px 0;border-top:1px solid rgba(233,229,220,.25);border-bottom:1px solid rgba(233,229,220,.25)}
+.eight-week-first-session h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-style:italic;font-size:clamp(25px,3vw,34px)}
+.eight-week-first-session>a{justify-content:center;width:100%;min-height:48px}
+@media(max-width:680px){
+ .eight-week-stage{padding:22px 0 24px}
+ .eight-week-stage-details{grid-template-columns:82px minmax(0,1fr);gap:12px;align-items:start}
+ .eight-week-stage-visual{grid-row:1 / span 2;min-height:0}
+ .eight-week-stage-marker{font-size:50px}
+ .eight-week-stage-art{height:75px;margin-top:8px}
+ .eight-week-stage-story{border-right:0;padding:0;align-self:center}
+ .eight-week-stage-title{font-size:27px}
+ .eight-week-stage-hook{font-size:14px;margin-top:7px}
+ .eight-week-stage-copy{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;padding-top:6px;border-top:1px solid rgba(233,229,220,.13)}
+ .eight-week-stage-copy .eight-week-layer{font-size:13px;line-height:1.5;margin:8px 0}
+ .eight-week-why-toggle{grid-column:1 / -1;min-height:44px}
+ .eight-week-stage-why{grid-column:1 / -1}
+ .eight-week-academy ol{grid-template-columns:1fr 1fr;row-gap:18px}
+ .eight-week-academy li:nth-child(odd){padding-left:0;border-left:0}
+ .eight-week-academy li:nth-child(even){padding-left:12px;border-left:1px solid rgba(224,120,75,.6)}
+ .eight-week-first-session{grid-template-columns:1fr;gap:8px;padding:22px 0}
+}
+
+
+/* Method integration: three learning levels and the coach's intervention cycle. */
+.eight-week-method-intro{max-width:760px;margin:12px 0 16px;color:rgba(233,229,220,.76);font-size:14px;line-height:1.65}
+.eight-week-coach-cycle{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 12px;padding:13px 15px;border-top:1px solid rgba(224,120,75,.48);border-bottom:1px solid rgba(224,120,75,.22);color:#e9e5dc}
+.eight-week-coach-cycle span{font-size:10px;font-weight:750;letter-spacing:.11em}
+.eight-week-coach-cycle i{color:#d0784f;font-style:normal;font-size:12px}
+.eight-week-stage-method{display:block;margin:0 0 10px;color:#e08a5d;font-size:9px;font-weight:750;letter-spacing:.13em;line-height:1.4}
+@media(max-width:680px){
+ .eight-week-method-intro{font-size:13px;line-height:1.6}
+ .eight-week-coach-cycle{gap:6px 7px;padding:11px 0}
+ .eight-week-coach-cycle span{font-size:9px}
+ .eight-week-stage-method{font-size:8px;letter-spacing:.09em}
+}
+
+
+/* Compact four-step selector: one learning phase visible at a time. */
+.eight-week-compact-intro{display:grid;gap:7px;margin:0 0 12px}
+.eight-week-compact-intro .eight-week-coach-cycle{margin:0;padding:7px 0;border:0;gap:5px 7px}
+.eight-week-compact-intro .eight-week-session-count{margin:0;font-size:12px}
+.eight-week-stage-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 15px}
+.eight-week-stage-tabs button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;min-height:48px;padding:7px 8px;border:1px solid rgba(233,229,220,.2);background:rgba(255,255,255,.025);color:rgba(233,229,220,.7);text-align:left;cursor:pointer}
+.eight-week-stage-tabs button span{font-size:12px;font-weight:800;letter-spacing:.08em}
+.eight-week-stage-tabs button small{font-size:10px;white-space:nowrap}
+.eight-week-stage-tabs button.is-active{border-color:#b96b4e;background:rgba(185,107,78,.13);color:#f2efe8}
+.eight-week-active-stage{min-width:0;touch-action:auto}
+.eight-week-active-heading{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:10px;margin:0 0 13px}
+.eight-week-active-number{color:#d0784f;font-size:34px;font-weight:300;line-height:1}
+.eight-week-active-heading>div{min-width:0}
+.eight-week-active-heading .eight-week-stage-method{margin:0 0 3px;font-size:9px}
+.eight-week-active-heading .eight-week-stage-title{font-size:clamp(22px,3vw,28px)}
+.eight-week-active-heading .eight-week-stage-hook{margin:4px 0 0;font-size:14px;line-height:1.35}
+.eight-week-active-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 12px}
+.eight-week-active-columns .eight-week-layer{display:grid;grid-template-columns:1fr;gap:4px;margin:0;font-size:13px;line-height:1.48}
+.eight-week-active-columns .eight-week-layer strong{font-size:10px;letter-spacing:.15em}
+.eight-week-benefits--active{margin:10px 0 8px;padding:12px 0;border:0;border-top:1px solid rgba(233,229,220,.14);border-bottom:1px solid rgba(233,229,220,.14);background:transparent}
+.eight-week-benefits--active h3{margin:0 0 7px;font-size:14px}
+.eight-week-benefits--active ul{grid-template-columns:1fr 1fr;gap:5px 18px;font-size:12px;line-height:1.42}
+.eight-week-benefits--active>p{margin:7px 0 0;font-size:11px}
+.eight-week-active-stage>.eight-week-why-toggle{margin:0;min-height:38px}
+.eight-week-active-stage>.eight-week-stage-why{margin:4px 0 0!important;padding:0!important}
+.eight-week-stage-navigation{display:flex;align-items:center;justify-content:space-between;margin-top:8px;color:rgba(233,229,220,.52);font-size:11px}
+.eight-week-stage-navigation button{min-height:36px;padding:5px 0;border:0;background:transparent;color:#e9e5dc;font:inherit;cursor:pointer}
+.eight-week-stage-navigation button:disabled{opacity:.25;cursor:default}
+@media(max-width:680px){
+ .eight-week-compact-intro{gap:4px;margin-bottom:9px}
+ .eight-week-compact-intro .eight-week-timeline-heading{font-size:19px}
+ .eight-week-compact-intro .eight-week-coach-cycle{gap:4px 5px;padding:4px 0}
+ .eight-week-compact-intro .eight-week-coach-cycle span{font-size:8px;letter-spacing:.07em}
+ .eight-week-compact-intro .eight-week-coach-cycle i{font-size:9px}
+ .eight-week-stage-tabs{gap:4px;margin-bottom:11px}
+ .eight-week-stage-tabs button{min-height:43px;padding:5px 5px;gap:2px}
+ .eight-week-stage-tabs button span{font-size:11px}
+ .eight-week-stage-tabs button small{font-size:9px}
+ .eight-week-active-heading{grid-template-columns:34px minmax(0,1fr);gap:8px;margin-bottom:10px}
+ .eight-week-active-number{font-size:29px}
+ .eight-week-active-heading .eight-week-stage-title{font-size:23px}
+ .eight-week-active-heading .eight-week-stage-hook{font-size:13px}
+ .eight-week-active-columns{gap:12px;margin-bottom:8px}
+ .eight-week-active-columns .eight-week-layer{font-size:12px;line-height:1.42}
+ .eight-week-benefits--active{padding:9px 0;margin:7px 0}
+ .eight-week-benefits--active ul{grid-template-columns:1fr;gap:4px;font-size:11px;line-height:1.35}
+ .eight-week-benefits--active>p{font-size:10px}
+}
+
+/* Keep the phase tab identity on one compact line. */
+.eight-week-stage-tabs button{align-items:center;justify-content:center;text-align:center;white-space:nowrap}
+.eight-week-stage-tabs button span{font-size:clamp(7px,.82vw,10px);letter-spacing:0;line-height:1.2}
+.eight-week-compact-intro .eight-week-method-intro{margin:0;font-size:12px;line-height:1.4}
+@media(max-width:680px){
+ .eight-week-stage-tabs button{padding:5px 2px}
+ .eight-week-stage-tabs button span{font-size:7px;letter-spacing:-.025em}
+ .eight-week-compact-intro .eight-week-method-intro{font-size:11px;line-height:1.35}
+}
+
+/* Mobile frequency choice: tabs remain legible at narrow widths. */
+.eight-week-stage-tabs button span{font-size:clamp(10px,1vw,12px);letter-spacing:0;white-space:nowrap}
+.eight-week-stage-tabs button{padding:7px 3px}
+.eight-week-stage-tabs button small{display:none}
+@media(max-width:680px){
+ .eight-week-stage-tabs{gap:5px}
+ .eight-week-stage-tabs button{min-height:44px;padding:6px 2px}
+ .eight-week-stage-tabs button span{font-size:10px;letter-spacing:-.02em}
+}
+
+
+/* Mobile-first visual correction: frequency flows directly into its progression. */
+@media(max-width:680px){
+ .eight-week-progress{
+   width:100%;
+   margin:10px auto 20px;
+   padding:10px 0 0;
+   border:0;
+   border-top:1px solid rgba(255,255,255,.12);
+   background:transparent;
+ }
+ .eight-week-progress .eight-week-outcomes-timeline{
+   max-width:none;
+   margin:0;
+   padding:0;
+   border:0;
+   background:transparent;
+ }
+ .eight-week-progress .eight-week-detail{
+   margin:0;
+   padding:0;
+   border:0;
+   background:transparent;
+ }
+ .eight-week-progress .eight-week-compact-intro{
+   gap:5px;
+   margin:0 0 12px;
+ }
+ .eight-week-progress .eight-week-timeline-heading{
+   margin:0;
+   font-size:21px;
+   line-height:1.15;
+   letter-spacing:-.02em;
+ }
+ .eight-week-progress .eight-week-method-intro{
+   margin:0;
+   font-size:12px;
+   line-height:1.4;
+ }
+ .eight-week-progress .eight-week-coach-cycle{
+   display:flex;
+   flex-wrap:wrap;
+   gap:3px 6px;
+   margin:0;
+   padding:5px 0 0;
+   border:0;
+ }
+ .eight-week-progress .eight-week-coach-cycle span{font-size:8px;letter-spacing:.06em}
+ .eight-week-progress .eight-week-coach-cycle i{font-size:9px}
+ .eight-week-progress .eight-week-session-count{margin:0;font-size:12px}
+ .eight-week-progress .eight-week-stage-tabs{gap:4px;margin:0 0 13px}
+ .eight-week-progress .eight-week-stage-tabs button{min-height:40px;padding:5px 1px}
+ .eight-week-progress .eight-week-stage-tabs button span{font-size:9px;letter-spacing:-.03em}
+ .eight-week-progress .eight-week-active-heading{grid-template-columns:30px minmax(0,1fr);gap:8px;margin:0 0 9px}
+ .eight-week-progress .eight-week-active-number{font-size:27px}
+ .eight-week-progress .eight-week-active-heading .eight-week-stage-method{font-size:8px;margin:0 0 2px}
+ .eight-week-progress .eight-week-active-heading .eight-week-stage-title{font-size:23px;line-height:1.08}
+ .eight-week-progress .eight-week-active-heading .eight-week-stage-hook{font-size:13px;line-height:1.35;margin-top:3px}
+ .eight-week-progress .eight-week-active-columns{gap:12px;margin:0 0 9px}
+ .eight-week-progress .eight-week-active-columns .eight-week-layer{font-size:12px;line-height:1.4}
+ .eight-week-progress .eight-week-benefits--active{margin:8px 0 6px;padding:9px 0;border-top:1px solid rgba(255,255,255,.13);border-bottom:1px solid rgba(255,255,255,.13)}
+ .eight-week-progress .eight-week-benefits--active h3{font-size:14px;line-height:1.25;margin:0 0 6px}
+ .eight-week-progress .eight-week-benefits--active ul{display:grid;grid-template-columns:1fr;gap:4px;margin:0;padding-left:16px;font-size:13px;line-height:1.4}
+ .eight-week-progress .eight-week-benefits--active li{padding-left:0}
+ .eight-week-progress .eight-week-benefits--active>p{margin:6px 0 0;font-size:10px;line-height:1.35}
+ .eight-week-progress .eight-week-why-toggle{min-height:38px;padding:7px 0}
+ .eight-week-progress .eight-week-stage-navigation{margin-top:5px}
+}
+
+
+/* Horizontal phase cards: preserve readable type and use screen width, not tiny tabs. */
+.eight-week-carousel-hint{display:flex;align-items:center;gap:8px;margin:12px 0 9px;color:rgba(242,239,232,.55);font-size:10px;font-weight:800;letter-spacing:.13em}
+.eight-week-carousel-hint span{color:#e05a2b;font-size:15px}
+.eight-week-stage-carousel{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 2px;padding:2px 2px 14px;scrollbar-width:thin;scrollbar-color:rgba(224,90,43,.65) rgba(255,255,255,.08);-webkit-overflow-scrolling:touch}
+.eight-week-stage-card{flex:0 0 min(82%,680px);width:min(82%,680px);max-width:none;margin:0;padding:24px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(0,0,0,.18));scroll-snap-align:start}
+.eight-week-stage-card .eight-week-active-heading{grid-template-columns:48px minmax(0,1fr);gap:12px}
+.eight-week-stage-card .eight-week-active-number{font-size:42px}
+.eight-week-stage-card .eight-week-active-heading .eight-week-stage-title{font-size:clamp(25px,3vw,32px)}
+.eight-week-stage-card .eight-week-active-columns .eight-week-layer{font-size:15px;line-height:1.55}
+.eight-week-stage-card .eight-week-benefits--active ul{grid-template-columns:1fr 1fr;font-size:14px;line-height:1.5;gap:8px 22px}
+.eight-week-card-why{margin-top:14px;border-top:1px solid rgba(255,255,255,.16);padding-top:10px}
+.eight-week-card-why summary{cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:750;list-style:none}
+.eight-week-card-why summary::-webkit-details-marker{display:none}
+.eight-week-card-why summary:after{content:'+';color:#e05a2b;font-size:22px}
+.eight-week-card-why[open] summary:after{content:'−'}
+.eight-week-card-why p{margin:8px 0 0;color:rgba(242,239,232,.72);font-size:14px;line-height:1.6}
+@media(max-width:680px){
+ .eight-week-carousel-hint{margin:13px 0 8px;font-size:10px}
+ .eight-week-stage-carousel{gap:12px;margin-right:-18px;padding-right:18px;padding-bottom:13px}
+ .eight-week-stage-card{flex:0 0 88%;width:88%;padding:20px 17px}
+ .eight-week-stage-card .eight-week-active-heading{grid-template-columns:42px minmax(0,1fr);gap:10px;margin-bottom:14px}
+ .eight-week-stage-card .eight-week-active-number{font-size:38px}
+ .eight-week-stage-card .eight-week-active-heading .eight-week-stage-method{font-size:9px}
+ .eight-week-stage-card .eight-week-active-heading .eight-week-stage-title{font-size:27px}
+ .eight-week-stage-card .eight-week-active-heading .eight-week-stage-hook{font-size:15px;line-height:1.4}
+ .eight-week-stage-card .eight-week-active-columns{gap:16px;margin-bottom:14px}
+ .eight-week-stage-card .eight-week-active-columns .eight-week-layer{font-size:14px;line-height:1.5}
+ .eight-week-stage-card .eight-week-active-columns .eight-week-layer strong{font-size:10px}
+ .eight-week-stage-card .eight-week-benefits--active{margin:14px 0 8px;padding:13px 0}
+ .eight-week-stage-card .eight-week-benefits--active h3{font-size:16px;margin-bottom:9px}
+ .eight-week-stage-card .eight-week-benefits--active ul{grid-template-columns:1fr;gap:7px;font-size:14px;line-height:1.5;padding-left:18px}
+ .eight-week-stage-card .eight-week-benefits--active>p{font-size:11px;line-height:1.45;margin-top:10px}
+ .eight-week-card-why summary{font-size:14px;min-height:44px}
+}
+
+
+/* Carrusel móvil: tarjeta protagonista y navegación explícita. */
+.eight-week-carousel-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin:2px 0 18px}
+.eight-week-carousel-controls>button{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.04);color:#f2efe8;font-size:24px;line-height:1;cursor:pointer}
+.eight-week-carousel-controls>button:disabled{opacity:.28;cursor:default}
+.eight-week-carousel-dots{display:flex;align-items:center;gap:9px}
+.eight-week-carousel-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer}
+.eight-week-carousel-dots button[data-active="true"]{width:20px;border-radius:8px;background:#e05a2b;box-shadow:0 0 12px rgba(224,90,43,.4)}
+.eight-week-stage-card[data-active="true"]{border-color:rgba(224,90,43,.8);box-shadow:0 0 0 1px rgba(224,90,43,.2),0 12px 30px rgba(0,0,0,.18)}
+.eight-week-stage-carousel{scrollbar-width:none;scroll-padding-left:2px;overscroll-behavior-inline:contain}
+.eight-week-stage-carousel::-webkit-scrollbar{display:none}
+.eight-week-compact-intro .eight-week-timeline-heading{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.15}
+.eight-week-compact-intro .eight-week-method-intro{max-width:62ch;margin:0;color:rgba(242,239,232,.72);font-size:14px;line-height:1.55}
+.eight-week-benefits--active ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;list-style:none;padding:0}
+.eight-week-benefits--active li{padding:10px 12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);line-height:1.45}
+.eight-week-benefits--active li:last-child{grid-column:1/-1}
+@media(max-width:680px){
+ .eight-week-stage-carousel{gap:12px;margin-right:-18px;padding:2px 18px 12px 2px;scroll-snap-type:x mandatory;touch-action:pan-x pan-y}
+ .eight-week-stage-card{flex:0 0 84%;width:84%;scroll-snap-align:start}
+ .eight-week-carousel-controls{margin:0 0 16px}
+ .eight-week-compact-intro{gap:7px;margin-bottom:12px}
+ .eight-week-compact-intro .eight-week-timeline-heading{font-size:22px}
+ .eight-week-compact-intro .eight-week-method-intro{font-size:13px;line-height:1.5}
+ .eight-week-benefits--active ul{grid-template-columns:1fr 1fr;gap:7px}
+ .eight-week-benefits--active li{padding:9px;font-size:12px}
+ .eight-week-benefits--active li:last-child{grid-column:1/-1}
+}
+
+
+/* Approved mobile reference: compact phase cards, two-column preview and clean benefits block. */
+@media(max-width:680px){
+ .eight-week-progress .eight-week-coach-cycle,
+ .eight-week-progress .eight-week-session-count,
+ .eight-week-progress .eight-week-card-why{display:none!important}
+ .eight-week-progress .eight-week-compact-intro{gap:5px;margin:0 0 10px}
+ .eight-week-progress .eight-week-timeline-heading{font-size:20px;line-height:1.12}
+ .eight-week-progress .eight-week-method-intro{font-size:12px;line-height:1.35}
+ .eight-week-progress .eight-week-carousel-hint{margin:10px 0 8px;font-size:9px;letter-spacing:.08em}
+ .eight-week-progress .eight-week-stage-carousel{gap:8px;margin-right:-18px;padding:2px 18px 10px 2px;scroll-padding-left:2px}
+ .eight-week-progress .eight-week-stage-card{flex:0 0 52%;width:52%;min-width:0;padding:13px 11px 14px;border-radius:16px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading{grid-template-columns:27px minmax(0,1fr);gap:7px;margin:0 0 9px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-number{font-size:27px;line-height:1}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-method{font-size:7px;line-height:1.3;letter-spacing:.09em;margin:0 0 3px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-title{font-size:17px;line-height:1.08;letter-spacing:-.02em}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-hook{font-size:11px;line-height:1.3;margin-top:4px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns{grid-template-columns:1fr 1fr;gap:8px;margin:0}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns .eight-week-layer{font-size:10px;line-height:1.35;margin:0}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns .eight-week-layer strong{font-size:8px;letter-spacing:.1em;margin-bottom:4px}
+ .eight-week-progress .eight-week-carousel-controls{gap:12px;margin:0 0 12px}
+ .eight-week-progress .eight-week-carousel-controls>button{width:30px;height:30px;font-size:20px}
+ .eight-week-progress .eight-week-carousel-dots{gap:8px}
+ .eight-week-progress .eight-week-carousel-dots button{width:7px;height:7px}
+ .eight-week-progress .eight-week-carousel-dots button[data-active="true"]{width:16px}
+ .eight-week-progress .eight-week-benefits--active{margin:10px 0 0;padding:13px 12px;border:1px solid rgba(224,90,43,.38);border-radius:14px;background:rgba(224,90,43,.045)}
+ .eight-week-progress .eight-week-benefits--active h3{font-size:15px;line-height:1.2;margin:0 0 9px}
+ .eight-week-progress .eight-week-benefits--active ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px;padding:0;margin:0;list-style:none;font-size:10px;line-height:1.3}
+ .eight-week-progress .eight-week-benefits--active li{padding:7px 6px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025)}
+ .eight-week-progress .eight-week-benefits--active>p{font-size:9px;line-height:1.35;margin:8px 0 0}
+}
+
+
+/* Final reference alignment: compact sans-serif cards and four icon outcomes. */
+@media(max-width:680px){
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-title{font-family:inherit;font-size:17px;font-weight:750;line-height:1.08;letter-spacing:-.035em}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-hook{font-family:Georgia,serif;font-style:italic;font-size:11px;line-height:1.28}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns .eight-week-layer{font-size:10px;line-height:1.35}
+ .eight-week-progress .eight-week-benefits--active{padding:13px 12px 12px}
+ .eight-week-progress .eight-week-benefits--active h3{font-size:15px;margin-bottom:10px}
+ .eight-week-progress .eight-week-benefit-icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;list-style:none;padding:0;margin:0}
+ .eight-week-progress .eight-week-benefit-icons li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-width:0;padding:0 5px;border:0;border-right:1px solid rgba(255,255,255,.12);background:transparent;text-align:center}
+ .eight-week-progress .eight-week-benefit-icons li:last-child{border-right:0}
+ .eight-week-progress .eight-week-benefit-icons li span{color:#f07835;font-size:24px;line-height:1;font-weight:700}
+ .eight-week-progress .eight-week-benefit-icons li strong{font-size:9px;line-height:1.3;font-weight:500}
+ .eight-week-progress .eight-week-benefits--active>p{font-size:9px;line-height:1.3;margin-top:8px}
+}
+
+
+/* Keep the four outcomes in one balanced row on mobile, as in the approved reference. */
+@media(max-width:680px){
+ .eight-week-progress .eight-week-benefits--active ul.eight-week-benefit-icons{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch}
+ .eight-week-progress .eight-week-benefits--active ul.eight-week-benefit-icons li{grid-column:auto!important;min-height:74px;padding:0 4px;display:flex;align-items:center;justify-content:flex-start}
+ .eight-week-progress .eight-week-benefits--active ul.eight-week-benefit-icons li:last-child{grid-column:auto!important}
+ .eight-week-progress .eight-week-benefit-icons li span{font-family:Arial,sans-serif;font-variant-emoji:text}
+}
+
+
+/* Final mobile polish: improve hierarchy and readability without changing structure. */
+@media(max-width:680px){
+ .eight-week-progress .eight-week-compact-intro{margin-bottom:8px}
+ .eight-week-progress .eight-week-timeline-heading{font-size:21px;letter-spacing:-.025em}
+ .eight-week-progress .eight-week-method-intro{font-size:12px;line-height:1.4;max-width:46ch}
+ .eight-week-progress .eight-week-stage-card{padding:14px 12px 15px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading{grid-template-columns:29px minmax(0,1fr);gap:7px;margin-bottom:10px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-number{font-size:28px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-title{font-size:18px;line-height:1.08;letter-spacing:-.035em}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-hook{font-size:11px;line-height:1.3}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns{grid-template-columns:1fr 1fr;gap:9px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns .eight-week-layer{font-size:11px;line-height:1.38}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns .eight-week-layer strong{font-size:8px;letter-spacing:.11em}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns .eight-week-stage-feel{border-left:1px solid rgba(255,255,255,.14);padding-left:9px}
+ .eight-week-progress .eight-week-benefits--active{margin-top:9px;padding:13px 10px 11px}
+ .eight-week-progress .eight-week-benefits--active ul.eight-week-benefit-icons{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch}
+ .eight-week-progress .eight-week-benefits--active ul.eight-week-benefit-icons li{grid-column:auto!important;min-height:74px;padding:0 4px;display:flex;align-items:center;justify-content:flex-start}
+ .eight-week-progress .eight-week-benefits--active ul.eight-week-benefit-icons li:last-child{grid-column:auto!important}
+ .eight-week-progress .eight-week-benefit-icons li span{font-family:Arial,sans-serif;font-variant-emoji:text}
+ .eight-week-progress .eight-week-benefit-icons li strong{font-size:9px;line-height:1.3}
+}
+
+
+/* Typography-only refinement for the approved mobile progression section. */
+@media(max-width:680px){
+ .eight-week-progress .eight-week-timeline-heading{font-family:inherit;font-size:21px;font-weight:720;line-height:1.12;letter-spacing:-.03em}
+ .eight-week-progress .eight-week-method-intro{font-family:inherit;font-size:13px;font-weight:450;line-height:1.42;letter-spacing:-.012em}
+ .eight-week-progress .eight-week-carousel-hint{font-family:inherit;font-size:9px;font-weight:700;letter-spacing:.075em;line-height:1.35}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-number{font-family:inherit;font-size:26px;font-weight:500;line-height:1;letter-spacing:-.045em}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-method{font-family:inherit;font-size:8px;font-weight:700;letter-spacing:.075em;line-height:1.3}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-title{font-family:inherit;font-size:17px;font-weight:720;line-height:1.12;letter-spacing:-.035em;text-wrap:pretty}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-hook{font-family:inherit;font-size:11px;font-style:italic;font-weight:450;line-height:1.32;letter-spacing:-.01em}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns .eight-week-layer{font-family:inherit;font-size:11px;font-weight:430;line-height:1.42;letter-spacing:-.012em}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns .eight-week-layer strong{font-family:inherit;font-size:9px;font-weight:750;letter-spacing:.085em;line-height:1.25}
+ .eight-week-progress .eight-week-benefits--active h3{font-family:inherit;font-size:16px;font-weight:720;line-height:1.2;letter-spacing:-.025em}
+ .eight-week-progress .eight-week-benefits--active ul.eight-week-benefit-icons li strong{font-family:inherit;font-size:10px;font-weight:500;line-height:1.35;letter-spacing:-.012em}
+ .eight-week-progress .eight-week-benefits--active>p{font-family:inherit;font-size:10px;font-weight:400;line-height:1.4;letter-spacing:-.005em}
+}
+
+
+/* Final proportional polish based on the live mobile preview. */
+@media(max-width:680px){
+ .eight-week-progress .eight-week-stage-card{padding:13px 12px 14px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading{grid-template-columns:42px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:10px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-number{font-size:25px;line-height:1;letter-spacing:-.04em}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-method{font-size:8px;line-height:1.25;letter-spacing:.065em;margin-bottom:4px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-title{font-size:16px;line-height:1.12;letter-spacing:-.025em;font-weight:720;max-width:18ch}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-heading .eight-week-stage-hook{font-size:10.5px;line-height:1.28;margin-top:4px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns{gap:10px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns .eight-week-layer{font-size:11.5px;line-height:1.38}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns .eight-week-layer strong{font-size:9px;letter-spacing:.075em;margin-bottom:5px}
+ .eight-week-progress .eight-week-stage-card .eight-week-active-columns .eight-week-stage-feel{padding-left:9px}
+ .eight-week-progress .eight-week-carousel-controls{margin-bottom:8px}
+ .eight-week-progress .eight-week-benefits--active{margin-top:7px;padding:12px 10px 10px}
+ .eight-week-progress .eight-week-benefits--active h3{font-size:15px;margin-bottom:8px}
+ .eight-week-progress .eight-week-benefits--active ul.eight-week-benefit-icons li{min-height:68px;padding:0 3px}
+ .eight-week-progress .eight-week-benefit-icons li span{font-size:22px;line-height:1.05;display:block;min-height:24px}
+ .eight-week-progress .eight-week-benefit-icons li strong{font-size:9.5px;line-height:1.28}
+ .eight-week-progress .eight-week-benefits--active>p{font-size:9.5px;line-height:1.35;margin-top:7px}
+}
