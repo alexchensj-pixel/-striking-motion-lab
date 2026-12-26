@@ -41,11 +41,27 @@
 .semanas-fases span { color: var(--orange); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
 .semanas-fases h3 { margin: 5px 0; font-size: 20px; line-height: 1.15; }
 .semanas-fases p { margin: 0 !important; font-size: 15px !important; line-height: 1.45 !important; }
-.semanas-nota { margin-top: 16px !important; } .semanas-nota a { display: inline-block; color: #fff; text-decoration-color: var(--orange); text-underline-offset: 4px; }
+.semanas-section h2 { margin-bottom: 0 !important; }
+.semanas-section .lead { max-width: 62ch; margin: 18px 0 0 !important; }
+.semanas-section .semanas-pregunta { margin: 24px 0 0; color: #fff; font-weight: 700; }
+.semanas-section .semanas-dias { margin: 10px 0 16px; }
+.semanas-section .semanas-resultado { max-width: 62ch; margin: 0 0 18px; padding-left: 14px; border-left: 3px solid var(--orange); color: #fff; font-size: 18px; line-height: 1.4; }
+.semanas-fases small { display: block; margin-top: 8px; color: #f2efe8; font-size: 14px; line-height: 1.4; }
+.semanas-fases small b { color: var(--orange); font-weight: 700; }
+.semanas-cierre { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; margin-top: 22px; }
+.semanas-cierre blockquote { margin: 0; color: #f2efe8; font-size: 17px; line-height: 1.5; }
+.semanas-cierre cite { display: block; margin-top: 6px; color: rgba(255,255,255,.7); font-size: 13px; font-style: normal; }
+.semanas-cierre .primary-cta { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 12px 24px; box-sizing: border-box; font-size: 13px; text-align: center; }
+.semanas-cierre p { margin: 8px 0 !important; font-size: 14px !important; line-height: 1.4 !important; }
+.semanas-plan { display: inline-block; padding: 8px 0; color: #fff; font-size: 15px; text-decoration-color: var(--orange); text-underline-offset: 4px; }
+.semanas-section .semanas-nota { margin: 14px 0 0; color: rgba(255,255,255,.66); font-size: 13px; }
 @media (max-width: 760px) {
   .semanas-fases { grid-template-columns: 1fr; gap: 10px; }
-  .semanas-fases li { position: relative; padding-left: 112px; min-height: 112px; }
-  .semanas-fases img { position: absolute; top: 0; left: 0; width: 112px; height: 100%; aspect-ratio: auto; } /* la foto se adapta al texto, no al revés */
+  .semanas-cierre { grid-template-columns: 1fr; gap: 18px; }
+  .semanas-fases li { position: relative; padding-left: 96px; min-height: 112px; }
+  .semanas-fases li > div { padding: 12px; }
+  .semanas-fases h3 { font-size: 19px; }
+  .semanas-fases img { position: absolute; top: 0; left: 0; width: 96px; height: 100%; aspect-ratio: auto; } /* la foto se adapta al texto, no al revés */
 }
 
 /* Bloques opcionales */

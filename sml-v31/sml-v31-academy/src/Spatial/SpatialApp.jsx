@@ -68,13 +68,43 @@ const navItems = [
 ];
 const chapterTarget = { inicio: 'entrada', 'ocho-semanas': 'ocho-semanas', entrenamiento: 'entrenamiento', alex: 'proof-chen', reserva: 'reserva', empresas: 'empresas' };
 const activeNavForChapter = { entrada: 'inicio', 'proof-chen': 'alex', reserva: 'reserva' };
-const fasesPorDias = {
-  1: [['1–2', 'Te familiarizas', 'Guardia, manos protegiendo la cara y golpes rectos.'], ['3–4', 'Encuentras el ritmo', 'Repites con más seguridad y empiezas a mover los pies.'], ['5–6', 'Añades respuestas', 'Bloqueos y pasos sencillos para salir del golpe.'], ['7–8', 'Construyes tu base', 'Juntas los básicos en secuencias cortas y controladas.']],
-  2: [['1–2', 'Tus primeros golpes', 'Te colocas, te proteges y das tus primeros golpes.'], ['3–4', 'Enlazas y mejoras', 'Unes golpes, patadas y desplazamientos.'], ['5–6', 'Reaccionas', 'Bloqueas, esquivas y respondes en ejercicios guiados.'], ['7–8', 'Lo haces tú', 'Combinas golpes, defensas y movimientos.']],
-  3: [['1–2', 'Asientas las bases', 'Posición, protección y golpes rectos con más repeticiones.'], ['3–4', 'Conectas movimientos', 'Combinas puños y patadas y coordinas la cadera.'], ['5–6', 'Respondes con soltura', 'Alternas bloqueos, esquivas y contraataques guiados.'], ['7–8', 'Integras lo aprendido', 'Secuencias más completas de golpes, defensas y pies.']],
+// «8 semanas»: qué cambia para el alumno según los días que entrena. Sesiones = días × 8; el plan y su precio salen de Programs.js.
+const ochoSemanas = {
+  1: {
+    resultado: 'Te llevas una base bien hecha: guardia, golpes rectos, pies y bloqueos.',
+    fases: [
+      ['Pierdes el miedo a empezar', 'Te colocas, te cubres y das tus primeros golpes con buena técnica.'],
+      ['Te sueltas', 'Golpeas con más seguridad y empiezas a mover los pies.'],
+      ['Sabes salir del golpe', 'Bloqueas y te apartas con pasos sencillos, siempre en ejercicios guiados.'],
+      ['Tienes una base de verdad', 'Unes golpes, pies y defensa en combinaciones cortas que controlas.'],
+    ],
+  },
+  2: {
+    resultado: 'Lo que aprendes en una sesión lo fijas en la siguiente, antes de que se te olvide.',
+    fases: [
+      ['Pierdes el miedo a empezar', 'Te colocas, te cubres y das tus primeros golpes con buena técnica.'],
+      ['Golpeas con todo el cuerpo', 'Unes puños, patadas y pies. La fuerza sale de la cadera, no solo del brazo.'],
+      ['Ves venir el golpe', 'Bloqueas, esquivas y respondes en ejercicios guiados.'],
+      ['Empieza a salirte solo', 'Ataque, defensa y pies en la misma combinación, sin pararte a pensar cada paso.'],
+    ],
+  },
+  3: {
+    resultado: 'El ritmo más rápido: más repeticiones y primeras nociones de táctica.',
+    fases: [
+      ['Coges base rápido', 'Guardia, protección y golpes rectos con más repeticiones desde el principio.'],
+      ['Golpeas con todo el cuerpo', 'Combinas puños y patadas con la fuerza de la cadera.'],
+      ['Ves venir el golpe y contestas', 'Alternas bloqueos, esquivas y contraataques guiados.'],
+      ['Decides, no improvisas', 'Secuencias completas: cuándo entrar, cuándo salir y con qué golpe.'],
+    ],
+  },
 };
-// Fotos reales de sesiones, una por fase.
-const fotosFases = ['/images/IMG_4695.webp', '/IMG_3476.webp', '/IMG_3491.webp', '/images/IMG_4697.webp'];
+// Una foto real por etapa y lo que se nota fuera de la técnica.
+const etapas = [
+  { semanas: '1–2', foto: '/images/IMG_4695.webp', notas: 'desconectas del día mientras entrenas.' },
+  { semanas: '3–4', foto: '/IMG_3476.webp', notas: 'más equilibrio y coordinación.' },
+  { semanas: '5–6', foto: '/images/IMG_4698.webp', notas: 'más atención y más seguridad.' },
+  { semanas: '7–8', foto: '/images/IMG_4697.webp', notas: 'más fuerza, energía y confianza.' },
+];
 // Información que se abre solo si interesa: el recorrido hasta reservar no obliga a pasar por ella.
 function Opcional({ titulo, texto, children, ...rest }) {
   return <details className="opcional" {...rest}><summary><span><strong>{titulo}</strong><small>{texto}</small></span><i aria-hidden="true" /></summary><div className="opcional__contenido">{children}</div></details>;
@@ -317,15 +347,26 @@ function App() {
       </Chapter>
       <Chapter id="slot" className="spatial-chapter spatial-chapter--pricing">
       <div id="ocho-semanas" className="journey-section content-section semanas-section">
-        <p className="eyebrow">EMPIEZAS DESDE CERO</p>
-        <h2>Qué consigues en 8 semanas.</h2>
-        <div className="semanas-dias" role="group" aria-label="Días de entrenamiento por semana">
-          {[1, 2, 3].map((dias) => <button key={dias} type="button" aria-pressed={diasSemana === dias} onClick={() => setDiasSemana(dias)}><strong>{dias} {dias === 1 ? 'día' : 'días'}</strong><small>por semana</small></button>)}
+        <p className="eyebrow">TU PROGRESO, PASO A PASO</p>
+        <h2>De cero a combinar ataque y defensa en 8{'\u00a0'}semanas.</h2>
+        <p className="lead">No necesitas experiencia, estar en forma ni comprar material. Entrenamos 1:1 y te corrijo en el momento, así no coges vicios que luego cuesta quitar.</p>
+        <p className="semanas-pregunta" id="semanas-pregunta">¿Cuántos días puedes entrenar por semana?</p>
+        <div className="semanas-dias" role="group" aria-labelledby="semanas-pregunta">
+          {[1, 2, 3].map((dias) => <button key={dias} type="button" aria-pressed={diasSemana === dias} onClick={() => setDiasSemana(dias)}><strong>{dias} {dias === 1 ? 'día' : 'días'}</strong><small>{dias * 8} sesiones</small></button>)}
         </div>
+        <p className="semanas-resultado" aria-live="polite">{ochoSemanas[diasSemana].resultado}</p>
         <ol className="semanas-fases">
-          {fasesPorDias[diasSemana].map(([semanas, titulo, texto], i) => <li key={semanas}><img src={fotosFases[i]} alt="" loading="lazy" decoding="async" /><div><span>SEMANAS {semanas}</span><h3>{titulo}</h3><p>{texto}</p></div></li>)}
+          {ochoSemanas[diasSemana].fases.map(([titulo, texto], i) => <li key={etapas[i].semanas}><img src={etapas[i].foto} alt="" loading="lazy" decoding="async" /><div><span>SEMANAS {etapas[i].semanas}</span><h3>{titulo}</h3><p>{texto}</p><small><b>Lo notas:</b> {etapas[i].notas}</small></div></li>)}
         </ol>
-        <p className="semanas-nota">El ritmo depende de tu punto de partida y de tu constancia.{planDias && <> <a href="#planes-mensuales" onClick={verPlanes}>Plan {planDias.nombre}: {diasSemana} {diasSemana === 1 ? 'día' : 'días'} por semana, {money(planDias.precio)}/mes</a></>}</p>
+        <div className="semanas-cierre">
+          <blockquote>“Nunca había entrenado artes marciales, y he dado con él dos clases y es una pasada todo lo que he aprendido en solo dos días.”<cite>María Fernández García · Reseña en Google</cite></blockquote>
+          <div>
+            <a className="primary-cta" href="#calendario" onClick={irAlCalendario}><span>Reservar primera sesión · 35 €</span></a>
+            <p>Si sigues con un plan, te descuento los 35 € del primer mes.</p>
+            {planDias && <a className="semanas-plan" href="#planes-mensuales" onClick={verPlanes}>Ver el plan de {diasSemana} {diasSemana === 1 ? 'día' : 'días'}: {planDias.nombre}, {money(planDias.precio)}/mes</a>}
+          </div>
+        </div>
+        <p className="semanas-nota">Es una guía: adapto el ritmo a tu punto de partida y a cómo avances.</p>
       </div>
       <div id="entrenamiento" className="journey-section content-section pricing-section">
         <div className="pricing-format-chooser">
