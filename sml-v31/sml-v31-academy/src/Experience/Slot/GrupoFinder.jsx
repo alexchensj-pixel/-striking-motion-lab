@@ -91,12 +91,12 @@ export default function GrupoFinder({ onClose, onPlanes, frecuencia }) {
 
   const porZona = useMemo(() => {
     const m = {};
-    (combos ?? []).forEach((c) => { (m[c.zona] ??= []).push(c); });
+    (combos ?? []).filter((c) => !frecuencia || Number(c.frecuencia) === Number(frecuencia)).forEach((c) => { (m[c.zona] ??= []).push(c); });
     return m;
-  }, [combos]);
+  }, [combos, frecuencia]);
   const lista = zona ? porZona[zona] ?? [] : [];
-  const activos = zona ? GRUPOS_ACTIVOS.filter((g) => g.zona === zona) : [];
-  const gruposEnMapa = new Set(GRUPOS_ACTIVOS.map((g) => g.zona));
+  const activos = zona ? GRUPOS_ACTIVOS.filter((g) => g.zona === zona && (!frecuencia || Number(g.frecuencia) === Number(frecuencia))) : [];
+  const gruposEnMapa = new Set(GRUPOS_ACTIVOS.filter((g) => !frecuencia || Number(g.frecuencia) === Number(frecuencia)).map((g) => g.zona));
 
   const elegirZona = (id) => { setZona((z) => (z === id ? null : id)); setAccion(null); setHecho(false); };
   const terminado = async (z) => { setAccion(null); setHecho(true); setZona(z); await cargar(); };

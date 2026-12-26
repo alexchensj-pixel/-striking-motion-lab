@@ -5,7 +5,8 @@
 .sml-booking__layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);gap:clamp(1rem,3vw,2rem);align-items:start}
 .sml-booking__calendar,.sml-booking__times{min-width:0}
 .sml-booking__month{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
-.sml-booking__month h3,.sml-booking__times h3{font-size:1rem;font-weight:600;text-transform:capitalize;margin:0}
+.sml-booking__month h3,.sml-booking__times h3{font-size:1rem;font-weight:600;margin:0}
+.sml-booking__month h3::first-letter,.sml-booking__times h3::first-letter{text-transform:uppercase}
 .sml-booking__month button{width:2.25rem;height:2.25rem;border:1px solid rgba(242,239,232,.16);border-radius:50%;background:transparent;color:inherit;font-size:1.35rem;cursor:pointer}
 .sml-booking__month button:disabled{opacity:.35}
 .sml-booking__grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.28rem}
@@ -34,3 +35,7 @@
 .sml-booking__success{padding:.8rem 1rem;margin:0 0 1rem;border-left:2px solid var(--accent,#c58a52);background:rgba(197,138,82,.1);font-size:.84rem}
 .sml-booking__foot{margin:1rem 0 0;color:rgba(242,239,232,.42);font-size:.68rem;line-height:1.5}
 @media(max-width:620px){.sml-booking__layout{grid-template-columns:1fr;gap:1.5rem}.sml-booking__times{border-left:0;border-top:1px solid rgba(242,239,232,.12);padding:1.1rem 0 0;min-height:0}.sml-booking__grid{gap:.2rem}.sml-booking__day{font-size:.78rem}.sml-booking__time-list{grid-template-columns:repeat(3,minmax(0,1fr));max-height:13rem}}
+
+.sml-booking__honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.sml-booking__form .sml-booking__privacy{display:flex;flex-direction:row;align-items:flex-start;gap:10px}
+.sml-booking__form .sml-booking__privacy input{flex:none;width:22px;height:22px;margin:0}

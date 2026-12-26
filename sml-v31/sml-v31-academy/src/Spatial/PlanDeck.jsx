@@ -5,13 +5,19 @@ const THRESHOLD = 80;
 
 // En móvil los planes se apilan como una baraja: se arrastra la tarjeta de arriba
 // y pasa al fondo. En pantallas grandes se mantiene la rejilla de siempre.
-export default function PlanDeck({ className = '', children, label = 'Planes mensuales' }) {
+export default function PlanDeck({ className = '', children, label = 'Planes mensuales', activePlanId }) {
   const items = React.Children.toArray(children);
   const count = items.length;
   const [isDeck, setIsDeck] = useState(() => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(QUERY).matches);
   const [top, setTop] = useState(0);
   const [drag, setDrag] = useState({ dx: 0, active: false, leaving: 0 });
   const start = useRef(null);
+
+  useEffect(() => {
+    if (!activePlanId) return;
+    const index = items.findIndex((child) => child.props['data-plan-id'] === activePlanId);
+    if (index >= 0) setTop(index);
+  }, [activePlanId, count]);
 
   useEffect(() => {
     if (typeof window.matchMedia !== 'function') return undefined;

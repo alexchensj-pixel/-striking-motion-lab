@@ -1,4 +1,5 @@
 import './method-page.css';
+import './method-editorial.css';
 import React, { useEffect, useRef, useState } from 'react';
 import { site, advisorySubstages, evaluacionInicial } from '../Data/Content.js';
 
@@ -81,12 +82,47 @@ export default function MethodPage() {
                 </article>;
               })()}
 
+              <section id="modalidades" className="method-editorial-section" aria-labelledby="method-modalities-title">
+                <div className="method-editorial-heading"><span>02 — FORMATOS</span><p>ADAPTADO A TU PUNTO DE PARTIDA</p></div>
+                <h3 id="method-modalities-title">Una misma atención técnica, distintos formatos.</h3>
+                <div className="method-editorial-grid method-editorial-grid--three">
+                  <article><span>01</span><h4>Sesiones individuales</h4><p>La sesión se adapta a tu nivel, tus objetivos y los aspectos técnicos que necesitas trabajar. La atención se centra en observarte, corregirte y ajustar el entrenamiento a tu evolución.</p></article>
+                  <article><span>02</span><h4>Entrenamiento en pareja</h4><p>Compartís la sesión y el proceso de aprendizaje. Los ejercicios se adaptan a las capacidades de cada persona, manteniendo las correcciones y la atención técnica.</p></article>
+                  <article><span>03</span><h4>Grupos reducidos</h4><p>Entrenas acompañado, en grupos de hasta cuatro personas. Puedes empezar desde cero: adapto los ejercicios a tu nivel y corrijo tu técnica durante la sesión.</p></article>
+                </div>
+              </section>
+
+              <section id="evolucion" className="method-editorial-section method-editorial-section--progress" aria-labelledby="method-progress-title">
+                <div className="method-editorial-heading"><span>03 — EVOLUCIÓN</span><p>UNA BASE QUE SE CONSTRUYE PASO A PASO</p></div>
+                <h3 id="method-progress-title">Tu progreso en 8 semanas.</h3>
+                <p className="method-editorial-lead">De aprender a ejecutar a aplicar lo aprendido. El contenido y el ritmo se adaptan a tu punto de partida y a los días que entrenes.</p>
+                <div className="method-phase-grid">
+                  <article><span>FASE 01 · SEMANAS 1–2</span><b>Control motor</b><h4>Tus primeros golpes</h4><p>Aprendes a colocarte, a proteger la cara con las manos y a dar tus primeros golpes.</p><small>Notarás más equilibrio y empezarás a desconectar del día mientras entrenas.</small></article>
+                  <article><span>FASE 02 · SEMANAS 3–4</span><b>Biomecánica</b><h4>Enlaza y mejora tu técnica</h4><p>Unes golpes, patadas y desplazamientos con más fluidez.</p><small>Ganas coordinación, equilibrio y control en cada movimiento.</small></article>
+                  <article><span>FASE 03 · SEMANAS 5–6</span><b>Aprendizaje táctico</b><h4>Reaccionas</h4><p>Bloqueas, esquivas y respondes en ejercicios guiados.</p><small>Mejoras la atención y la seguridad al saber cómo responder en cada ejercicio.</small></article>
+                  <article><span>FASE 04 · SEMANAS 7–8</span><b>Integración</b><h4>Lo haces tú</h4><p>Combinas golpes, defensas y movimientos.</p><small>Más fuerza, energía y confianza en lo que tu cuerpo puede hacer. La práctica constante ayuda a consolidar lo aprendido.</small></article>
+                </div>
+                <p className="method-editorial-note">El ritmo de tu progreso depende de tu punto de partida y de cuántas veces entrenes por semana.</p>
+              </section>
+
+              <section id="seguimiento" className="method-editorial-section" aria-labelledby="method-followup-title">
+                <div className="method-editorial-heading"><span>04 — SEGUIMIENTO</span><p>CONTINUIDAD ENTRE SESIONES</p></div>
+                <h3 id="method-followup-title">Tu progreso continúa con MI SML Academy.</h3>
+                <p className="method-editorial-lead">No tienes que esperar a la siguiente clase para seguir mejorando.</p>
+                <div className="method-academy-grid">
+                  <article><span>01</span><h4>OBSERVA</h4><p>Revisa los vídeos de tus entrenamientos.</p></article>
+                  <article><span>02</span><h4>ESTUDIA</h4><p>Entiende las explicaciones y correcciones.</p></article>
+                  <article><span>03</span><h4>PRACTICA</h4><p>Repasa con ejercicios sencillos.</p></article>
+                  <article><span>04</span><h4>COMPRUEBA</h4><p>Vuelve a entrenar y nota qué ha mejorado.</p></article>
+                </div>
+              </section>
+
               <div className="method-closing-panel"><p>MUCHO MÁS QUE ENTRENAR</p><h3>No solo entrenas. <span>Entiendes qué estás desarrollando.</span></h3><small>Aprende, comprende tu movimiento y construye tu propia evolución.</small></div>
 
               <section className="method-booking" aria-label="Reserva de evaluación inicial">
                 <div className="method-booking-copy"><span>{evaluacionInicial.kickerMetodo}</span><h3>EVALUACIÓN<br/>INICIAL</h3><p>{spatialEvaluationText}</p></div>
                 <div className="method-booking-details"><strong>Primera sesión privada · {evaluacionInicial.precio}</strong><ul><li>Valoración de tu nivel y experiencia</li><li>Observación técnica y objetivos</li><li>{evaluacionInicial.nota}</li></ul><p>No necesitas comprar material. Si no tienes, lo llevo yo.</p></div>
-                <div className="method-booking-action"><a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>RESERVAR EVALUACIÓN · 30 € ↗</span></a><small>Sin permanencia · Primera sesión privada</small></div>
+                <div className="method-booking-action"><a className="primary-cta" href={site.calendly} target="_blank" rel="noopener noreferrer"><span>RESERVAR EVALUACIÓN · {evaluacionInicial.precio} ↗</span></a><small>Sin permanencia · Primera sesión privada</small></div>
               </section>
               <span className="method-coordinate">SML / METHOD — {String(activeMethodIndex + 1).padStart(2, '0')} : 04</span>
             </div>

@@ -1,0 +1,44 @@
+/* First-screen location and booking hierarchy */
+.hero-zone-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.hero-zone-actions .primary-cta {
+  min-height: 52px;
+}
+.hero-zone-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid #E05A2B;
+  border-radius: 3px;
+  color: inherit;
+  background: transparent;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease;
+}
+.hero-zone-whatsapp:hover,
+.hero-zone-whatsapp:focus-visible {
+  color: #fff;
+  background: #E05A2B;
+}
+.hero-location-note {
+  margin: 14px 0 0;
+  max-width: 38rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  opacity: .78;
+}
+@media (max-width: 767px) {
+  .hero-zone-actions { align-items: stretch; }
+  .hero-zone-actions .primary-cta,
+  .hero-zone-whatsapp { width: 100%; box-sizing: border-box; }
+  .hero-location-note { font-size: 0.76rem; }
+}
