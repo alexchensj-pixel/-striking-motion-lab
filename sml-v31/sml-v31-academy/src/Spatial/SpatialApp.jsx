@@ -354,7 +354,7 @@ function App() {
             <p>Quizá llevas tiempo pensando en probar Muay{'\u00a0'}Thai, pero nunca encuentras el momento. Puede que te intimide no tener experiencia, que te preocupe hacer el ridículo o que simplemente no sepas por dónde empezar.</p>
             <p><strong>Es normal.</strong> Nadie nace sabiendo golpear, defenderse ni moverse como alguien que entrena.</p>
             <p>Por eso he creado un programa de 8{'\u00a0'}semanas para que empieces desde cero, sin presión y sin tener que demostrar nada a nadie.</p>
-            <p className="semanas-lema">No vienes a competir con los demás. Vienes a descubrir de lo que eres capaz.</p>
+            <p className="semanas-lema"><span>No vienes a competir con los demás.</span> <span>Vienes a descubrir de lo que eres capaz.</span></p>
           </div>
         </div>
         <h3 className="semanas-titulo">Tu cambio empieza mucho antes de dominar una técnica.</h3>
@@ -404,7 +404,7 @@ function App() {
               <span className="pricing-format-image"><img src={fotosSesion.parejas[0].src} width={fotosSesion.parejas[0].width} height={fotosSesion.parejas[0].height} alt="" loading="lazy"/></span><span className="pricing-format-copy"><strong>Parejas</strong><small>Compartid sesión y ritmo</small></span>
             </button>
             <button type="button" id="tab-grupos" role="tab" aria-selected={activeService === 'grupos'} aria-controls="service-pricing-panel" className={`pricing-tab pricing-format-card ${activeService === 'grupos' ? 'is-active' : ''}`} onClick={() => chooseService('grupos')}>
-              <span className="pricing-format-image"><img src="/Grupo_parejas_poster.jpg" width="512" height="508" alt="" loading="lazy"/></span><span className="pricing-format-copy"><strong>Grupos reducidos</strong><small>Aprende acompañado · máx. 4</small></span>
+              <span className="pricing-format-image"><img src="/Grupo_parejas_poster.jpg" width="512" height="508" alt="" loading="lazy"/></span><span className="pricing-format-copy"><strong>Grupos reducidos</strong><small>Aprende acompañado · máx.{'\u00a0'}4</small></span>
             </button>
           </nav>
         </div>
