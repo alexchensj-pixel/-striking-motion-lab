@@ -37,7 +37,7 @@ export default function MiSMLAuth({ status, onRetry }) {
 
       {status !== 'error' && !listo && <p className="msml__note">El acceso de clientes todavía no está activo.</p>}
 
-      <a className="msml__back" href={waLink('Hola, entreno contigo y no puedo entrar en Mi SML.')} target="_blank" rel="noopener noreferrer">¿No puedes entrar? Escríbeme por WhatsApp ↗</a>
+      <a className="msml__back" href={waLink('Hola, entreno contigo y no puedo entrar en Mi SML.')} target="_blank" rel="noopener noreferrer">¿No puedes entrar? Escríbeme por WhatsApp ↗︎</a>
       <a className="msml__back" href="/">← Volver a Striking Motion Lab</a>
     </section>
   );

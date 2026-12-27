@@ -24,7 +24,7 @@
 .msml-learn__primary { border-radius:999px; background:linear-gradient(110deg,#f36a32,#d94b19); box-shadow:0 9px 24px rgba(232,90,36,.22); }
 .msml-learn__actions { gap:10px; }
 .msml-learn__actions a { min-height:104px; border:1px solid rgba(255,255,255,.13); border-radius:14px; background:linear-gradient(145deg,rgba(30,33,38,.9),rgba(12,14,18,.86)); box-shadow:inset 0 1px rgba(255,255,255,.045); transition:transform .2s,border-color .2s,background .2s; }
-.msml-learn__actions a::after { content:'↗'; justify-self:end; color:#e87952; font-size:1rem; }
+.msml-learn__actions a::after { content:'↗︎'; justify-self:end; color:#e87952; font-size:1rem; }
 .msml-learn__actions a:hover { transform:translateY(-2px); border-color:rgba(232,90,36,.55); background:linear-gradient(145deg,rgba(48,31,25,.92),rgba(12,14,18,.9)); }
 .msml-learn__actions strong { font-size:1rem; letter-spacing:-.025em; }
 .msml-learn__actions span { color:#aeb2ba; }

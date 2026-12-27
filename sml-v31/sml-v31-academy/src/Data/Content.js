@@ -248,7 +248,7 @@ export const advisorySubstages = [
     titular: ['UN ENTRENAMIENTO QUE', 'EVOLUCIONA CONTIGO.'],
   },
   {
-    id: 'disciplinas', label: 'Aprende de diferentes disciplinas', num: '01', n: 'APRENDE DE DIFERENTES DISCIPLINAS',
+    id: 'disciplinas', label: 'Aprende de\u00a0diferentes disciplinas', num: '01', n: 'APRENDE DE DIFERENTES DISCIPLINAS',
     texto: 'Boxeo para las manos, Muay Thai para las piernas y el cuerpo a cuerpo, kickboxing y K1 para enlazarlo todo. No tienes que elegir antes de empezar: aprendes a usar cada recurso y a saber cuándo te conviene.',
   },
   {

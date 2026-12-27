@@ -38,7 +38,7 @@ export default function Programa({ lecciones, total, progreso, siguiente, empeza
         <div className="academy__moduleintro"><span>{modulo.alAcabar ? modulo.id : '+'}</span><div><h3>{modulo.cambio}</h3><p>{modulo.description}</p>{modulo.alAcabar && <p className="academy__goal"><strong>Al acabarla:</strong> {modulo.alAcabar.toLocaleLowerCase('es').charAt(0) + modulo.alAcabar.slice(1)}</p>}</div><small>{modulo.title}</small></div>
         <div className="academy__lessons">{suyas.map((l, i) => <div key={l.clave}>
           {l.dia > 0 && l.dia !== suyas[i - 1]?.dia && <p className="academy__day">DÍA {l.dia}{l.tipo ? ` · ${minutosDe(l.steps.length, l.trabajo, l.descanso)} MIN` : ''}</p>}
-          <button className={l === siguiente ? 'academy__lessonrow is-next' : 'academy__lessonrow'} onClick={() => abrir(l)}><span className={hecha(l) ? 'academy__check is-done' : 'academy__check'}>{hecha(l) ? '✓' : l.sigla}</span><span>{nombreDe(l)}</span><span className="academy__lessonmeta">{hecha(l) ? 'COMPLETADA' : l === siguiente ? 'TE TOCA' : vistas.includes(l.clave) ? 'VISITADA' : 'EMPEZAR'} ↗</span></button>
+          <button className={l === siguiente ? 'academy__lessonrow is-next' : 'academy__lessonrow'} onClick={() => abrir(l)}><span className={hecha(l) ? 'academy__check is-done' : 'academy__check'}>{hecha(l) ? '✓' : l.sigla}</span><span>{nombreDe(l)}</span><span className="academy__lessonmeta">{hecha(l) ? 'COMPLETADA' : l === siguiente ? 'TE TOCA' : vistas.includes(l.clave) ? 'VISITADA' : 'EMPEZAR'} ↗︎</span></button>
         </div>)}</div>
       </article>;
     })}</div>
@@ -48,6 +48,6 @@ export default function Programa({ lecciones, total, progreso, siguiente, empeza
         return <div className="academy__passportrow" key={l.clave}><span className="academy__passportnum">{l.sigla}</span><div><strong>{nombreDe(l)}</strong><small>{l.semana.title}{l.dia ? ` · Día ${l.dia}` : ''}</small></div><span className={`academy__passportstatus ${hecha(l) ? 'is-complete' : veces ? 'is-practiced' : vista ? 'is-visited' : ''}`}>{hecha(l) ? `Completada${veces > 1 ? ` · ×${veces}` : ''}` : veces ? `Practicada ×${veces}` : vista ? 'Visitada' : 'Pendiente'}</span></div>;
       })}</div>
     </section>
-    <p className="academy__prototypeNote">Puedes aprender a tu ritmo y volver a las lecciones cuando lo necesites. {ESTADO[estado][1]} {estado !== 'synced' && <a href="/mi-sml">Abrir Mi SML ↗</a>}</p>
+    <p className="academy__prototypeNote">Puedes aprender a tu ritmo y volver a las lecciones cuando lo necesites. {ESTADO[estado][1]} {estado !== 'synced' && <a href="/mi-sml">Abrir Mi SML ↗︎</a>}</p>
   </section>;
 }

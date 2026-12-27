@@ -23,7 +23,6 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
   .spatial-chapter--entry .hero { padding-top: 92px !important; padding-bottom: 28px !important; }
 }
 @media (min-width: 761px) and (max-height: 900px) {
-  .spatial-chapter--entry .hero h1 { font-size: clamp(40px, 4.4vw, 60px) !important; line-height: 1 !important; }
   .hero-resena { margin-top: 8px; padding-top: 8px; }
 }
 /* El aviso de deslizar pisaba la reseña */
@@ -31,7 +30,7 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
 
 /* 8 semanas: primero el cambio que busca quien empieza; la técnica por días queda en un bloque opcional */
 .semanas-section { background: rgba(5,6,8,.84) !important; }
-.semanas-section :is(h2, .semanas-titulo, .semanas-dame, .semanas-lema span, .semanas-sin strong, .semanas-sin span, h4) { text-wrap: balance; }
+.semanas-section :is(.semanas-lema span, .semanas-sin strong, .semanas-sin span) { text-wrap: balance; }
 .semanas-section h2 { margin: 0 !important; }
 .semanas-section h2 span { display: block; margin-top: .18em; color: var(--orange); }
 .semanas-inicio, .semanas-sentido, .semanas-cierre { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px clamp(32px, 5vw, 72px); }
@@ -39,7 +38,7 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
 .semanas-section .semanas-texto strong { color: #fff; font-weight: 700; }
 .semanas-section .semanas-texto .semanas-lema { margin: 22px 0 0; padding-left: 16px; border-left: 3px solid var(--orange); color: #fff; font-size: 20px; font-weight: 700; line-height: 1.35; }
 .semanas-lema span { display: block; }
-.semanas-titulo { margin: 0; color: #fff; font-family: 'Barlow Condensed', sans-serif; font-size: clamp(36px, 3.7vw, 54px); font-weight: 800; line-height: 1.04; }
+.semanas-titulo { margin: 0; color: #fff; }
 .semanas-section > .semanas-titulo { margin: 48px 0 20px; }
 .semanas-fases { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
 .semanas-fases li { position: relative; padding: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: 6px; background: rgba(12,14,18,.9); }
@@ -48,14 +47,14 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
 .semanas-fases img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
 .semanas-fases li > div { padding: 16px; }
 .semanas-fases span { color: var(--orange); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
-.semanas-fases h4 { margin: 6px 0 8px; color: #fff; font-size: 20px; line-height: 1.2; }
+.semanas-fases h4 { margin: 6px 0 8px; color: #fff; }
 .semanas-section .semanas-fases p { margin: 0; font-size: 15px; line-height: 1.55; }
 .semanas-sentido { margin-top: 52px; }
 .semanas-sentido .semanas-titulo { margin-bottom: 16px; }
 .semanas-section .semanas-sin strong { display: block; margin-bottom: 6px; font-size: 20px; line-height: 1.3; }
 .semanas-sin span { display: block; color: var(--orange); }
 .semanas-cierre { align-items: center; margin: 32px 0 26px; padding: 28px; border: 1px solid rgba(224,90,43,.5); border-radius: 6px; background: rgba(224,90,43,.09); }
-.semanas-section .semanas-dame { margin: 0 0 18px; color: #fff; font-family: 'Barlow Condensed', sans-serif; font-size: clamp(36px, 4.3vw, 62px); font-weight: 800; line-height: 1; }
+.semanas-section .semanas-dame { margin: 0 0 18px; color: #fff; }
 .semanas-dame span { display: block; color: var(--orange); }
 .semanas-cierre .primary-cta { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 24px; box-sizing: border-box; font-size: 14px; text-align: center; }
 .semanas-cierre blockquote { margin: 0; color: #f2efe8; font-size: 17px; line-height: 1.55; }
@@ -74,8 +73,6 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
 .semanas-plan { display: inline-block; padding: 8px 0; color: #fff; font-size: 15px; text-decoration-color: var(--orange); text-underline-offset: 4px; }
 @media (max-width: 760px) {
   .semanas-inicio, .semanas-sentido, .semanas-cierre { grid-template-columns: minmax(0, 1fr); }
-  .content-section.semanas-section h2 { max-width: none; font-size: clamp(42px, 13.6vw, 62px); line-height: .98; }
-  .semanas-section .semanas-dame { font-size: clamp(36px, 11vw, 50px); }
   .semanas-fases, .semanas-tecnica { grid-template-columns: 1fr; gap: 12px; }
   .semanas-fases img { aspect-ratio: 2/1; }
   .semanas-section .semanas-fases p { font-size: 16px; }
@@ -112,7 +109,6 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
 /* 8 semanas y precios en ordenador */
 @media (min-width: 761px) {
   .spatial-chapter--pricing .semanas-section { padding-top: 56px !important; padding-bottom: 40px !important; }
-  .spatial-chapter--pricing .semanas-section h2 { max-width: none; font-size: clamp(42px, 5.4vw, 86px) !important; line-height: .96; }
   .spatial-chapter--pricing .pricing-section { padding-top: 56px !important; }
 }
 /* Precios y reserva: textos cortos que se partían en dos líneas */
@@ -120,7 +116,6 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
 @media (max-width: 760px) {
   .spatial-chapter--pricing .start-choice-card > b { font-size: clamp(18px, 5.1vw, 22px); }
   .spatial-chapter--pricing .pricing-format-copy strong { letter-spacing: -.01em; }
-  .spatial-chapter--booking .booking-section h2 { max-width: none; }
 }
 /* Tarjetas de plan: las etiquetas se montaban unas sobre otras en portátiles */
 @media (min-width: 761px) and (max-width: 1599px) {
@@ -271,7 +266,6 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
 .founder-booking-cta .primary-cta { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; padding: 12px 24px; box-sizing: border-box; }
 .founder-booking-cta p { font-size: 15px; }
 @media (max-width: 760px) { .spatial-chapter--founder .founder-booking-cta:not(#x) { flex-direction: column; align-items: stretch; } }
-.spatial-chapter--booking .booking-section h2 { max-width: none; }
 /* Preguntas frecuentes: es donde se resuelven las dudas antes de reservar */
 .spatial-chapter--booking .faq:not(#x) { max-width: none; }
 .faq > h3 { margin: 0 0 14px; }
@@ -279,25 +273,20 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
 .spatial-chapter--booking .faq article > p:not(#x) { font-size: 16px !important; line-height: 1.6 !important; }
 .booking-steps:not(#x) { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; max-width: none; margin: 18px 0 44px; padding: 0; list-style: none; }
 .booking-steps:not(#x) li { padding: 14px 0 0; border-top: 2px solid var(--orange); font-size: 16px; line-height: 1.55; }
+.b2b-proposal h3 { margin-bottom: 8px; }
 .booking-steps strong { display: block; margin-bottom: 4px; color: #fff; font-size: 18px; }
 @media (max-width: 760px) { .booking-steps:not(#x) { grid-template-columns: 1fr; gap: 18px; } }
 
-/* Titular: las letras se montaban unas sobre otras */
-.spatial-chapter--entry .hero h1:not(#x) { letter-spacing: -.03em !important; }
-@media (min-width: 761px) {
-  .spatial-chapter--entry .hero h1:not(#x) { letter-spacing: -.012em !important; }
-  .spatial-chapter--entry .hero-subtitle { margin-bottom: 12px !important; } /* aire entre la frase principal y la explicación */
-}
+@media (min-width: 761px) { .spatial-chapter--entry .hero-subtitle { margin-bottom: 12px !important; } } /* aire entre la frase principal y la explicación */
 
 /* Así es una sesión por dentro */
-.training-experience-heading h2 { letter-spacing: -.012em !important; } /* las letras se montaban */
 .training-level-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; } /* en ordenador los iconos salían negros y gigantes */
 .training-level-heading svg { flex: none; width: 26px; height: 26px; fill: none; stroke: #e97843; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .training-experience-levels .training-level-heading h3 { margin: 0; }
+@media (max-width: 374px) { .training-level-heading:not(#x) { flex-direction: column; align-items: flex-start; gap: 6px; } } /* móviles estrechos: icono encima, para que el título quepa */
 @media (max-width: 760px) {
   .training-experience .training-card-copy strong:not(#x) { font-size: 12.5px !important; line-height: 1.2 !important; letter-spacing: -.02em; overflow-wrap: normal; }
   .training-experience .training-card-copy { padding: 9px 3px 8px 5px; }
-  .training-experience .training-level-heading h3:not(#x) { font-size: 14px !important; }
 }
 @media (max-width: 374px) { .training-experience-card { flex-basis: calc((100% - 12px) / 2) !important; width: calc((100% - 12px) / 2) !important; } }
 .training-experience .training-experience-coach-points span:not(#x) { font-size: 12px !important; line-height: 1.35; }
@@ -341,22 +330,23 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
   .spatial-chapter--entry .hero-spatial-console .hero-quicklinks button:not(#x) { font-size: 13px !important; }
   .spatial-chapter--entry :is(.hero-subtitle, .hero-context, .hero-start-note, .hero-cta-note) { text-wrap: pretty; }
 }
+@media (min-width: 761px) and (max-width: 1279px) { /* la portada usa el ancho de la tableta: el titular cabe en dos líneas */
+  .spatial-chapter--entry > .stage:not(#x) { padding-left: 0 !important; padding-right: 0 !important; }
+  .spatial-chapter--entry #inicio { padding-left: clamp(36px, 5vw, 64px) !important; padding-right: clamp(36px, 5vw, 64px) !important; }
+  .spatial-chapter--entry .hero-spatial-layout { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr); gap: 36px; }
+  .spatial-chapter--entry .hero-overline { letter-spacing: .06em !important; }
+}
 @media (min-width: 761px) and (max-width: 999px) {
   .topbar { gap: 16px; padding-left: 28px; padding-right: 28px; }
   .topbar .brand-caption { display: none; }
   .topbar .nav { flex-wrap: nowrap; gap: 13px; }
   .topbar .nav :is(button, a) { white-space: nowrap; }
   .spatial-chapter > .stage { padding-left: 1.25rem !important; }
-  .spatial-chapter--entry > .stage:not(#x) { padding-left: 0 !important; padding-right: 0 !important; }
-  .spatial-chapter--entry #inicio { padding-left: 36px !important; padding-right: 36px !important; }
-  .spatial-chapter--entry .hero-spatial-layout { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr); gap: 36px; }
-  .spatial-chapter--entry .hero-overline { letter-spacing: .06em !important; }
   .spatial-chapter--pricing .pricing-format-card:not(#x) { grid-template-columns: 1fr; align-content: start; }
   .spatial-chapter--pricing .pricing-format-image { height: auto; min-height: 0; aspect-ratio: 1.7 / 1; }
 }
 @media (max-width: 374px) {
   .semanas-section .primary-cta:not(#x), .semanas-section .semanas-boton:not(#x) { padding-left: 14px !important; padding-right: 14px !important; font-size: 13px !important; letter-spacing: .02em !important; white-space: normal !important; text-wrap: balance; }
-  .spatial-chapter--booking .booking-section > h2:not(#x) { font-size: 10vw !important; }
   .spatial-chapter--entry .hero-overline:not(#x) { letter-spacing: .02em !important; }
   .plan-deck > .deck-card .plan-skill-stats:not(#x) { grid-template-columns: minmax(0, 1fr) !important; gap: 5px !important; }
 }
@@ -371,10 +361,14 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
 .spatial-chapter--founder .proof-card cite:not(#x) { display: block; margin-top: 8px; font-style: normal; }
 .spatial-chapter--entry .hero-spatial-console .hero-benefits:not(#x) { border-top: 0; }
 @media (max-width: 760px) {
-  .spatial-chapter--entry .hero-context:not(#x) { font-family: 'DM Sans', sans-serif !important; font-weight: 400 !important; letter-spacing: normal !important; }
-  .spatial-chapter--pricing .plan-deck > .deck-card .plan-card-identity:not(#x) { font-family: 'DM Sans', sans-serif !important; font-size: 14px !important; }
+  .spatial-chapter--entry .hero-context:not(#x) { font-family: 'DM Sans', 'DM Sans espera', sans-serif !important; font-weight: 400 !important; letter-spacing: normal !important; }
+  .spatial-chapter--pricing .plan-deck > .deck-card .plan-card-identity:not(#x) { font-size: 14px !important; }
   .spatial-chapter--entry .hero-spatial-console .hero-format-card:not(#x) { align-content: start !important; justify-content: flex-start !important; }
 }
+
+/* Los planes, con la misma letra que el resto de textos y precios */
+.spatial-chapter--pricing :is(.plan-card-identity, .plan-card-price strong):not(#x) { font-family: 'DM Sans', 'DM Sans espera', sans-serif !important; }
+.spatial-chapter--pricing .plan-card-price strong:not(#x) { font-weight: 800 !important; }
 
 /* «Método» en el menú: siempre en el del móvil; en ordenador, donde cabe. */
 @media (min-width: 761px) and (max-width: 1359px) { .topbar .nav .nav-metodo:not(#x) { display: none !important; } }

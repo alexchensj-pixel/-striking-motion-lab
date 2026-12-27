@@ -69,7 +69,7 @@ function Plaza({ plaza: { llave, clase }, clases, nota, alCambiar, alLlenarse })
   };
 
   return <div className="gf__plaza">
-    <p className="gf__cita"><b>{mayuscula(fechaLarga(fecha))}, de {grupo.hora} a{'\u00a0'}{horaFin(grupo.hora)}</b>{grupo.ubicacion} · <a href={comoLlegar(grupo)} target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a></p>
+    <p className="gf__cita"><b>{mayuscula(fechaLarga(fecha))}, de {grupo.hora} a{'\u00a0'}{horaFin(grupo.hora)}</b>{grupo.ubicacion} · <a href={comoLlegar(grupo)} target="_blank" rel="noopener noreferrer">Cómo llegar ↗︎</a></p>
     {!paso && <a className="sx__cta" href={enlaceCalendario(clase.id, llave)}>GUARDAR EN MI CALENDARIO</a>}
     {!paso && llave && <button type="button" className="gf__link" onClick={() => ir('dia')}>Cambiar de día o dejar mi plaza libre</button>}
     {paso === 'dia' && <Dias titulo="¿Qué día te viene mejor?" clases={otros} elegida={nueva?.id} onElegir={(id) => { setErr(null); setElegida(id); }} nota={nota} />}

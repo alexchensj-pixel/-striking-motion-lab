@@ -43,7 +43,7 @@ export default function Entreno({ leccion, progreso }) {
         </div>
       </div>
     </div>
-    <ol className="academy__rounds" aria-label="Rondas">{steps.map((s, i) => <li key={`${s.title}${i}`}><button type="button" className="academy__lessonrow" aria-pressed={n === i} onClick={() => elegir(i)}><span className="academy__check">{String(i + 1).padStart(2, '0')}</span><span><b>{s.title}</b>{s.text}</span><span className="academy__lessonmeta">VER ↗</span></button></li>)}</ol>
+    <ol className="academy__rounds" aria-label="Rondas">{steps.map((s, i) => <li key={`${s.title}${i}`}><button type="button" className="academy__lessonrow" aria-pressed={n === i} onClick={() => elegir(i)}><span className="academy__check">{String(i + 1).padStart(2, '0')}</span><span><b>{s.title}</b>{s.text}</span><span className="academy__lessonmeta">VER ↗︎</span></button></li>)}</ol>
     <div className="academy__practiceLog"><p><strong>{practica.count || 0}</strong> {practica.count === 1 ? 'vez hecho' : 'veces hecho'} · <strong>{practica.minutes || 0}</strong> minutos con el reloj</p></div>
   </section>;
 }

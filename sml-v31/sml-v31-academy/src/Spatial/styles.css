@@ -1,8 +1,8 @@
-:root{font-family:'DM Sans',sans-serif;color:#f1f1ee;background:#101114;font-synthesis:none;text-rendering:optimizeLegibility;font-smooth:always;--bg:#101114;--panel:rgba(16,18,22,.78);--line:rgba(222,228,235,.16);--muted:rgba(235,238,242,.68);--orange:#e05a2b}
+:root{font-family:'DM Sans','DM Sans espera',sans-serif;color:#f1f1ee;background:#101114;font-synthesis:none;text-rendering:optimizeLegibility;font-smooth:always;--bg:#101114;--panel:rgba(16,18,22,.78);--line:rgba(222,228,235,.16);--muted:rgba(235,238,242,.68);--orange:#e05a2b}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg);scroll-padding-top:90px}
 body{margin:0;min-width:320px;background:var(--bg);color:#f1f1ee;overflow-x:hidden}
-body,button,a{font-family:'DM Sans',sans-serif}
+body,button,a{font-family:'DM Sans','DM Sans espera',sans-serif}
 button{color:inherit}
 a{color:inherit}
 ::selection{background:var(--orange);color:#fff}
@@ -1890,16 +1890,9 @@ article.format-service-card::before,article.format-service-card::after{display:n
 
 /* MOBILE TYPE SYSTEM — calmer editorial hierarchy, stronger reading rhythm. */
 @media (max-width: 760px) {
-  .spatial-chapter--entry .hero-spatial-copy h1 {
-    font-family: var(--font-sans, 'DM Sans', sans-serif) !important;
-    font-size: clamp(2.45rem, 9.2vw, 3.35rem) !important;
-    font-weight: 800 !important; line-height: 1.02 !important;
-    letter-spacing: -.055em !important; text-transform: none !important;
-    text-wrap: balance; max-width: 12ch !important;
-  }
   .spatial-chapter--entry .hero-overline { font-size: 10px !important; line-height: 1.5 !important; letter-spacing: .16em !important; }
   .spatial-chapter--entry .hero-context {
-    max-width: 38ch !important; font-family: var(--font-sans, 'DM Sans', sans-serif) !important;
+    max-width: 38ch !important;
     font-size: 15px !important; font-weight: 450 !important; line-height: 1.58 !important;
     letter-spacing: -.01em !important; color: rgba(238,240,243,.86) !important; text-wrap: pretty;
   }
@@ -1909,13 +1902,9 @@ article.format-service-card::before,article.format-service-card::after{display:n
     font-weight: 800 !important; line-height: 1.04 !important; letter-spacing: -.045em !important;
     text-transform: none !important; max-width: 13ch !important;
   }
-  .plan-deck > .deck-card h3, .spatial-chapter--pricing .plan-card > h3 {
-    font-family: var(--font-sans, 'DM Sans', sans-serif) !important; font-size: clamp(25px, 7vw, 30px) !important;
-    font-weight: 750 !important; line-height: 1.12 !important; letter-spacing: -.035em !important; text-transform: none !important;
-  }
-  .plan-deck > .deck-card .plan-card-identity, .spatial-chapter--pricing .plan-card-identity { font-family: var(--font-sans, 'DM Sans', sans-serif) !important; font-size: 14px !important; line-height: 1.5 !important; letter-spacing: 0 !important; }
+  .plan-deck > .deck-card .plan-card-identity, .spatial-chapter--pricing .plan-card-identity { font-size: 14px !important; line-height: 1.5 !important; letter-spacing: 0 !important; }
   .plan-deck > .deck-card .plan-card-intro, .spatial-chapter--pricing .plan-card-intro { font-size: 10px !important; line-height: 1.45 !important; letter-spacing: .12em !important; }
-  .plan-deck > .deck-card .plan-card-price strong, .spatial-chapter--pricing .plan-card-price strong { font-family: var(--font-sans, 'DM Sans', sans-serif) !important; font-size: 36px !important; font-weight: 800 !important; line-height: 1 !important; letter-spacing: -.045em !important; }
+  .plan-deck > .deck-card .plan-card-price strong, .spatial-chapter--pricing .plan-card-price strong { font-size: 36px !important; font-weight: 800 !important; line-height: 1 !important; letter-spacing: -.045em !important; }
   .plan-deck > .deck-card .plan-card-price span, .plan-deck > .deck-card .plan-card-frequency, .spatial-chapter--pricing .plan-card-price span, .spatial-chapter--pricing .plan-card-frequency { font-size: 13px !important; line-height: 1.45 !important; }
   .plan-deck > .deck-card .plan-feature-copy strong, .spatial-chapter--pricing .plan-feature-copy strong { font-size: 14px !important; line-height: 1.35 !important; }
   .plan-deck > .deck-card .plan-feature-copy p, .spatial-chapter--pricing .plan-feature-copy p { font-size: 12px !important; line-height: 1.45 !important; }

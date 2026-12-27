@@ -54,7 +54,7 @@ export default function Calendly({ personas, onPersonas }) {
   useEffect(() => setLista(true), []);
   if (lista) return <Calendario personas={personas ?? propias} onPersonas={onPersonas ?? setPropias} />;
   return <section className="sml-booking sml-booking--espera" aria-label="Calendario de reserva">
-    <p className="sml-booking__muted">Cargando el calendario… <a href={EVENTO} target="_blank" rel="noopener noreferrer">Si no aparece, reserva en Calendly ↗</a></p>
+    <p className="sml-booking__muted">Cargando el calendario… <a href={EVENTO} target="_blank" rel="noopener noreferrer">Si no aparece, reserva en Calendly ↗︎</a></p>
   </section>;
 }
 
@@ -175,7 +175,7 @@ function Calendario({ personas, onPersonas }) {
           {loading && <p className="sml-booking__muted" role="status">Cargando las horas libres…</p>}
           {sinCalendario && <div role="alert">
             <p className="sml-booking__muted">No se ha podido cargar el calendario.</p>
-            <div className="sml-booking__salidas"><button className="sml-booking__submit" type="button" onClick={() => setIntento((n) => n + 1)}>Volver a intentarlo</button><a href={EVENTO} target="_blank" rel="noopener noreferrer">Abrir en Calendly ↗</a></div>
+            <div className="sml-booking__salidas"><button className="sml-booking__submit" type="button" onClick={() => setIntento((n) => n + 1)}>Volver a intentarlo</button><a href={EVENTO} target="_blank" rel="noopener noreferrer">Abrir en Calendly ↗︎</a></div>
           </div>}
           {!loading && !sinCalendario && slots.length === 0 && <p className="sml-booking__muted">No hay horas libres este mes. Prueba con el siguiente o escríbeme y buscamos una.</p>}
 
@@ -204,7 +204,7 @@ function Calendario({ personas, onPersonas }) {
             <label>Correo electrónico<input name="email" type="email" inputMode="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="tu@email.com" /></label>
             <label>Teléfono<input name="telefono" type="tel" inputMode="tel" autoComplete="tel" required pattern="[+]?[0-9 .\(\)\-]{9,24}" title="Al menos 9 números" maxLength={24} value={telefono} onChange={(e) => setTelefono(e.target.value)} placeholder="600 000 000" /><small>Solo lo uso para esta sesión.</small></label>
             <label className="sml-booking__privacy"><input type="checkbox" required checked={privacyAccepted} onChange={(e) => setPrivacyAccepted(e.target.checked)} /><span>He leído y acepto la <a href="/privacidad" target="_blank" rel="noopener noreferrer">política de privacidad</a>.</span></label>
-            {fallo && <div className="sml-booking__error" role="alert"><p>{fallo.texto}</p>{fallo.codigo === "calendly" && <a href={enCalendly({ start: selectedSlot, name, email, nota })} target="_blank" rel="noopener noreferrer">Terminar en Calendly, con tu hora ya puesta ↗</a>}</div>}
+            {fallo && <div className="sml-booking__error" role="alert"><p>{fallo.texto}</p>{fallo.codigo === "calendly" && <a href={enCalendly({ start: selectedSlot, name, email, nota })} target="_blank" rel="noopener noreferrer">Terminar en Calendly, con tu hora ya puesta ↗︎</a>}</div>}
             <button className="sml-booking__submit" type="submit" disabled={booking}>{booking ? "Confirmando…" : `Confirmar reserva · ${PRECIO[personas]} €`}</button>
             <p className="sml-booking__foot">Ahora no pagas nada: el pago es aparte, no online. Puedes cambiar la hora avisando con 24{"\u00a0"}h.</p>
           </form>}
@@ -215,9 +215,9 @@ function Calendario({ personas, onPersonas }) {
             <ul>
               <li>Voy yo, con todo el material. Tú, ropa cómoda y agua.</li>
               <li>Te llega la confirmación a {reservado.email}.</li>
-              <li>{reservado.cambiar ? <>¿Te surge algo? <a href={reservado.cambiar} target="_blank" rel="noopener noreferrer">Cambia la hora aquí{"\u00a0"}↗</a>, con 24{"\u00a0"}h de antelación.</> : <>Si no puedes, avísame con 24{"\u00a0"}h y la cambiamos.</>}</li>
+              <li>{reservado.cambiar ? <>¿Te surge algo? <a href={reservado.cambiar} target="_blank" rel="noopener noreferrer">Cambia la hora aquí{"\u00a0"}↗︎</a>, con 24{"\u00a0"}h de antelación.</> : <>Si no puedes, avísame con 24{"\u00a0"}h y la cambiamos.</>}</li>
             </ul>
-            {reservado.sinNota && <><p>Una cosa más: el sitio no se ha guardado. Mándamelo por aquí, ya está escrito.</p><a className="sml-booking__submit" href={waLink(`Hola, soy ${reservado.name}. He reservado la sesión del ${cuando(reservado.start)}. ${reservado.nota}`)} target="_blank" rel="noopener noreferrer">Enviar el sitio ↗</a></>}
+            {reservado.sinNota && <><p>Una cosa más: el sitio no se ha guardado. Mándamelo por aquí, ya está escrito.</p><a className="sml-booking__submit" href={waLink(`Hola, soy ${reservado.name}. He reservado la sesión del ${cuando(reservado.start)}. ${reservado.nota}`)} target="_blank" rel="noopener noreferrer">Enviar el sitio ↗︎</a></>}
           </div>}
         </div>
       </div>

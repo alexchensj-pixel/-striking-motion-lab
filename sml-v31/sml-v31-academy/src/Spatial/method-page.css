@@ -1,5 +1,6 @@
 /* Scoped responsive styles for the independent methodology page. */
-.method-page-main{min-height:100svh;background:#080a0d;color:#f3f1ed;font-family:"Inter Tight",Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.method-page-topbar,.method-page-main,.method-page-footer{font-family:"DM Sans","DM Sans espera",sans-serif}
+.method-page-main{min-height:100svh;background:#080a0d;color:#f3f1ed;overflow-x:clip}
 .method-page-topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px;padding:14px clamp(20px,5vw,72px);border-bottom:1px solid #ffffff17;background:#080a0de8;backdrop-filter:blur(18px)}
 .method-page-topbar .brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;flex-shrink:0}.method-page-topbar .brand-mark{font-size:22px;font-weight:800;letter-spacing:-.08em}.method-page-topbar .brand-caption{color:#92969c;font-size:9px;line-height:1.45;letter-spacing:.16em}
 .method-page-topbar .nav{display:flex;align-items:center;gap:clamp(14px,3vw,34px);min-width:0}.method-page-topbar .nav a,.method-page-footer a{color:#c6c8cb;font-size:11px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase;white-space:nowrap}.method-page-topbar .nav a:hover,.method-page-footer a:hover{color:#e36a42}
@@ -23,7 +24,7 @@
 .method-page-main .method-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 16px}
 .method-page-main .method-tab{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;padding:16px;border:1px solid rgba(255,255,255,.15);background:#0d1014;color:#aeb3ba;text-align:left;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
 .method-page-main .method-tab span{color:#e36a42;font-size:11px;letter-spacing:.12em}
-.method-page-main .method-tab strong{font-size:clamp(12px,1.3vw,16px);font-weight:600;line-height:1.25}
+.method-page-main .method-tab strong{font-size:clamp(14px,1.3vw,16px);font-weight:600;line-height:1.25}
 .method-page-main .method-tab.is-active{border-color:#e36a42;background:#171b20;color:#f3f1ed}
 .method-page-main .method-tab:focus-visible{outline:2px solid #e36a42;outline-offset:3px}
 .method-page-main .method-tab-panel{margin:0 0 54px;border-color:rgba(227,106,66,.32);background:#101419}

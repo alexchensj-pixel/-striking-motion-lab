@@ -109,7 +109,7 @@ export default function Cuaderno({ leccion }) {
     <div className="academy__boardgrid">
       <section className="academy__boardfocus"><span className="academy__boardsectionno">01 / PRINCIPIO</span><h3>Qué debes entender</h3><p>{idea}</p><div className="academy__boardtest"><strong>PRUEBA DE CONTROL</strong><p>{test}</p></div></section>
       <section className="academy__boardsequence"><div className="academy__boardsectionhead"><span className="academy__boardsectionno">02 / MÉTODO</span><h3>SECUENCIA DE EJECUCIÓN</h3></div>
-        <ol className="academy__boardsteps">{steps.map((step, i) => <li key={step.title}><span className="academy__boardstepnum">{dos(i + 1)}</span><div><h4>{step.title}</h4><p>{step.text}</p></div>{i < steps.length - 1 && <span className="academy__boardarrow" aria-hidden="true">↘</span>}</li>)}</ol></section>
+        <ol className="academy__boardsteps">{steps.map((step, i) => <li key={step.title}><span className="academy__boardstepnum">{dos(i + 1)}</span><div><h4>{step.title}</h4><p>{step.text}</p></div>{i < steps.length - 1 && <span className="academy__boardarrow" aria-hidden="true">↘︎</span>}</li>)}</ol></section>
       <section className="academy__boardchecks"><span className="academy__boardsectionno">03 / AUTOEVALUACIÓN</span><h3>Señales de una buena ejecución</h3><ul>{check.map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></section>
       <section className="academy__boardcoach"><span className="academy__boardsectionno">04 / APUNTE DEL ENTRENADOR</span><h3>Corrige una cosa cada vez</h3><p>{apunte.correction}</p><div className="academy__boardnote"><span>CLAVE</span><p>Calidad de movimiento antes que potencia. Si aparece dolor, detén la práctica.</p></div></section>
     </div>

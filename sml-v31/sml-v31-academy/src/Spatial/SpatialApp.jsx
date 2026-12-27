@@ -82,7 +82,7 @@ const etapas = [
   { semanas: '1–2', foto: '/images/IMG_4695.webp', foco: '50% 8%', titulo: 'Atreverse a empezar', texto: 'Los primeros entrenamientos pueden sentirse extraños. No conoces los movimientos, te cuesta coordinarte y quizá piensas que no se te da bien. Poco a poco empiezas a entender tu cuerpo, ganar soltura y perder el miedo a equivocarte.' },
   { semanas: '3–4', foto: '/IMG_3476.webp', foco: '50% 19%', titulo: 'Empezar a notar el cambio', texto: 'Los movimientos empiezan a salirte con más naturalidad. Ya no tienes que pensar en cada detalle. Ganas coordinación, resistencia y confianza. Empiezas a notar que aquello que al principio parecía imposible ahora te sale.' },
   { semanas: '5–6', foto: '/images/IMG_4698.webp', foco: '50% 57%', titulo: 'Sentirte más seguro', texto: 'Aprendes a defenderte, controlar las distancias y responder con criterio. Tu cuerpo se mueve mejor, tu técnica tiene más sentido y empiezas a sentir que tienes recursos que antes no tenías.' },
-  { semanas: '7–8', foto: '/images/IMG_4697.webp', foco: '50% 66%', titulo: 'Mirar atrás y reconocer tu progreso', texto: 'Lo que antes te resultaba extraño empieza a formar parte de ti. Tienes una base técnica, entiendes mejor el entrenamiento y, sobre todo, puedes comparar tu primer día con lo que eres capaz de hacer ahora.' },
+  { semanas: '7–8', foto: '/images/IMG_4697.webp', foco: '50% 66%', titulo: 'Mirar atrás y\u00a0reconocer tu\u00a0progreso', texto: 'Lo que antes te resultaba extraño empieza a formar parte de ti. Tienes una base técnica, entiendes mejor el entrenamiento y, sobre todo, puedes comparar tu primer día con lo que eres capaz de hacer ahora.' },
 ];
 // Detalle técnico según los días que entrena (bloque opcional). Sesiones = días × 8; el plan y su precio salen de Programs.js.
 const tecnicaPorDias = {
@@ -120,7 +120,7 @@ function Opcional({ titulo, texto, children, ...rest }) {
 }
 const resenasItem = dossierItems.find((item) => item.id === 'resenas');
 function Dossier({ item }) {
-  return <article className="proof-card"><small>{item.label}</small>{item.titulo && <h3>{item.titulo}</h3>}{item.datos?.map(([a, b]) => <p key={a}><b>{a}:</b> {b}</p>)}{item.texto?.map((line, i) => <p key={i}>{line}</p>)}{item.resenas?.map((review, i) => <blockquote key={review.autor || i}>“{typeof review === 'string' ? review : review.texto}”{review.autor && <cite>— {review.autor}</cite>}</blockquote>)}{item.enlace && <a href={item.enlace.href} target="_blank" rel="noopener noreferrer">{item.enlace.label} ↗</a>}</article>;
+  return <article className="proof-card"><small>{item.label}</small>{item.titulo && <h3>{item.titulo}</h3>}{item.datos?.map(([a, b]) => <p key={a}><b>{a}:</b> {b}</p>)}{item.texto?.map((line, i) => <p key={i}>{line}</p>)}{item.resenas?.map((review, i) => <blockquote key={review.autor || i}>“{typeof review === 'string' ? review : review.texto}”{review.autor && <cite>— {review.autor}</cite>}</blockquote>)}{item.enlace && <a href={item.enlace.href} target="_blank" rel="noopener noreferrer">{item.enlace.label} ↗︎</a>}</article>;
 }
 const abrirOpcional = (id) => {
   const nodo = document.getElementById(id);
@@ -331,12 +331,12 @@ function App() {
       <button className="menu-toggle" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-controls="site-navigation" aria-label={menuOpen ? 'Cerrar navegación' : 'Abrir navegación'}><span/><span/></button>
       <nav id="site-navigation" className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Navegación principal">
         {navItems.map(([id, label]) => <button key={id} type="button" aria-current={active === id ? 'location' : undefined} onClick={() => go(id)}>{label}</button>)}
-        <a className="nav-metodo" href="/metodo/">Método ↗</a><a href="/academia/">Academia ↗</a><a href="/mi-sml">Mi SML ↗</a>
+        <a className="nav-metodo" href="/metodo/">Método ↗︎</a><a href="/academia/">Academia ↗︎</a><a href="/mi-sml">Mi SML ↗︎</a>
       </nav>
       <a className="top-index" href={waLink('Hola, quiero información sobre los entrenamientos.')} target="_blank" rel="noopener noreferrer">WHATSAPP {site.whatsappVisible}</a>
     </header>
 
-    {!reservaALaVista && !showGroupFinder && !apuntando && <button className="quick-booking" type="button" onClick={irAlCalendario}><span>VER HORARIOS</span><span aria-hidden="true">↗</span></button>}
+    {!reservaALaVista && !showGroupFinder && !apuntando && <button className="quick-booking" type="button" onClick={irAlCalendario}><span>VER HORARIOS</span><span aria-hidden="true">↗︎</span></button>}
     <main id="contenido">
       <>
       <Chapter id="entrada" className="spatial-chapter spatial-chapter--entry">
@@ -378,7 +378,7 @@ function App() {
       <div id="ocho-semanas" className="journey-section content-section semanas-section">
         <p className="eyebrow">PROGRAMA DE 8 SEMANAS</p>
         <div className="semanas-inicio">
-          <h2>En 8{'\u00a0'}semanas puedes dejar de sentirte un principiante. <span>Y empezar a sentirte capaz.</span></h2>
+          <h2>En 8{'\u00a0'}semanas puedes dejar de sentirte un principiante. <span>Y empezar a{'\u00a0'}sentirte capaz.</span></h2>
           <div className="semanas-texto">
             <p>Quizá llevas tiempo pensando en probar Muay{'\u00a0'}Thai, pero nunca encuentras el momento. Puede que te intimide no tener experiencia, que te preocupe hacer el ridículo o que simplemente no sepas por dónde empezar.</p>
             <p><strong>Es normal.</strong> Nadie nace sabiendo golpear, defenderse ni moverse como alguien que entrena.</p>
@@ -448,14 +448,14 @@ function App() {
                   <strong>Sesión individual</strong>
                   <span>Prueba el entrenamiento, conoce mi metodología y descubre tu punto de partida.</span>
                   <b>35 € <small>/ sesión</small></b>
-                  <em>Ver sesión <span aria-hidden="true">↘</span></em>
+                  <em>Ver sesión <span aria-hidden="true">↘︎</span></em>
                 </a>
                 <a className="start-choice-card start-choice-card-featured" href="#planes-mensuales" onClick={verPlanes}>
                   <span className="start-choice-kicker">PARA PROGRESAR</span>
                   <strong>Planes mensuales</strong>
                   <span>Entrena de forma regular, construye una base técnica y evoluciona con seguimiento.</span>
                   <b>Desde 110 € <small>/ mes</small></b>
-                  <em>Ver planes <span aria-hidden="true">↘</span></em>
+                  <em>Ver planes <span aria-hidden="true">↘︎</span></em>
                 </a>
               </div>
             </div>
@@ -486,7 +486,7 @@ function App() {
                     <p className="plan-card-intro"><span>{card.intro}</span><span className="plan-feature-count">{card.highlights.length} HABILIDADES</span></p>
                     <div className="plan-feature-grid">{card.highlights.map((item, index) => {
                       const featureNames = plan.id === 'arsenal' ? ['Evaluación técnica','Análisis en vídeo','Equipo de entrenamiento'] : plan.id === 'striker' ? ['Plan personalizado','Biblioteca de ejercicios','Trabajo por objetivos'] : ['Preparación de combate','Estrategia y táctica','Estilo y sparring'];
-                      const featureMarks = plan.id === 'arsenal' ? ['◎','◫','↗'] : plan.id === 'striker' ? ['⌘','▤','◈'] : ['⚑','⌖','✳'];
+                      const featureMarks = plan.id === 'arsenal' ? ['◎','◫','↗︎'] : plan.id === 'striker' ? ['⌘','▤','◈'] : ['⚑','⌖','✳︎'];
                       return <div className="plan-feature-tile" key={item}><span className="plan-feature-index">0{index + 1}</span><span className="plan-feature-mark">{featureMarks[index]}</span><div className="plan-feature-copy"><strong>{featureNames[index]}</strong><p>{item}</p></div><span className="plan-feature-unlock">INCLUIDO</span></div>;
                     })}</div>
                   </div>
@@ -529,7 +529,7 @@ function App() {
           <Modalidad activa={activeService === 'parejas'}>
             <article className="format-detail-card">
               <div className="format-detail-media"><img src={fotosSesion.parejas[0].src} width={fotosSesion.parejas[0].width} height={fotosSesion.parejas[0].height} alt="Sesión de entrenamiento en pareja" loading="lazy"/><span>ENTRENAMIENTO COMPARTIDO · 2 PERSONAS</span></div>
-              <div className="format-detail-copy"><p className="eyebrow">ENTRENAMIENTO COMPARTIDO</p><h3>Entrenad juntos.</h3><div className="format-service-price">{money(coupleFormat.precio)} <span>/ persona / sesión</span></div><p>{coupleFormat.texto}</p><a className="format-detail-cta" href="#calendario" onClick={(event) => { setPersonas(2); irAlCalendario(event); }}>Reservar para dos · {money(coupleFormat.precio * 2)} <span>↗</span></a><small>Sin permanencia · cambios con 24 h de antelación. Los 35{'\u00a0'}€ de una sesión individual no se descuentan en este formato.</small></div>
+              <div className="format-detail-copy"><p className="eyebrow">ENTRENAMIENTO COMPARTIDO</p><h3>Entrenad juntos.</h3><div className="format-service-price">{money(coupleFormat.precio)} <span>/ persona / sesión</span></div><p>{coupleFormat.texto}</p><a className="format-detail-cta" href="#calendario" onClick={(event) => { setPersonas(2); irAlCalendario(event); }}>Reservar para dos · {money(coupleFormat.precio * 2)} <span>↗︎</span></a><small>Sin permanencia · cambios con 24 h de antelación. Los 35{'\u00a0'}€ de una sesión individual no se descuentan en este formato.</small></div>
             </article>
           </Modalidad>
           <Modalidad activa={activeService === 'grupos'}>
@@ -567,7 +567,7 @@ function App() {
           </div>
           <div className="kit-upsell-offer">
             <div><strong className="kit-upsell-price">{money(kitInicio.precio)}</strong><span>Pago único · kit completo</span></div>
-            <a href={waLink(`Hola, quiero consultar el kit personal de entrenamiento de ${kitInicio.precio} €. Elijo los guantes de color ${kitGloveColor === 'black' ? 'negro' : 'azul'}.`)} target="_blank" rel="noopener noreferrer">Ver disponibilidad del kit {kitGloveColor === 'black' ? 'negro' : 'azul'} <span aria-hidden="true">↗</span></a>
+            <a href={waLink(`Hola, quiero consultar el kit personal de entrenamiento de ${kitInicio.precio} €. Elijo los guantes de color ${kitGloveColor === 'black' ? 'negro' : 'azul'}.`)} target="_blank" rel="noopener noreferrer">Ver disponibilidad del kit {kitGloveColor === 'black' ? 'negro' : 'azul'} <span aria-hidden="true">↗︎</span></a>
             <small>Se entrega y se abona en persona, en efectivo.</small>
           </div>
         </aside>
@@ -639,7 +639,7 @@ function App() {
         {dossierItems.filter((item) => item.id !== 'metodo' && item.id !== 'resenas').map((item) => <Dossier item={item} key={item.id} />)}
         </Opcional>
         </div>
-        <div className="training-experience-booking founder-booking-cta"><div><span className="eyebrow">TU PRIMER PASO</span><h3>Empieza con una sesión individual.</h3><p>60 minutos · Adaptada a tu nivel · Sin compromiso de continuidad.</p></div><a className="primary-cta" href="#calendario" onClick={irAlCalendario}>Reservar sesión · 35 € <span aria-hidden="true">↗</span></a></div>
+        <div className="training-experience-booking founder-booking-cta"><div><span className="eyebrow">TU PRIMER PASO</span><h3>Empieza con una{'\u00a0'}sesión individual.</h3><p>60 minutos · Adaptada a tu nivel · Sin compromiso de continuidad.</p></div><a className="primary-cta" href="#calendario" onClick={irAlCalendario}>Reservar sesión · 35 € <span aria-hidden="true">↗︎</span></a></div>
       </Chapter>
 
       <Threshold from="proof-chen" to="reserva" />
@@ -650,7 +650,7 @@ function App() {
           <div className="booking-calendar-heading"><span className="eyebrow">DISPONIBILIDAD EN TIEMPO REAL</span><h3>Elige día, hora y sitio.</h3></div>
           <Calendly personas={personas} onPersonas={setPersonas} />
         </div>
-        <div className="booking-grid booking-grid--secondary"><article><h3>¿No encuentras un horario que te encaje?</h3><p>Escríbeme y buscamos una alternativa. También puedo orientarte si todavía no sabes qué modalidad elegir.</p><a className="secondary-cta" href={waLink('Hola, he visto el calendario pero no encuentro un horario que me encaje. ¿Podemos buscar una alternativa?')} target="_blank" rel="noopener noreferrer">Consultar otro horario por WhatsApp ↗</a></article></div>
+        <div className="booking-grid booking-grid--secondary"><article><h3>¿No encuentras un{'\u00a0'}horario que te{'\u00a0'}encaje?</h3><p>Escríbeme y buscamos una alternativa. También puedo orientarte si todavía no sabes qué modalidad elegir.</p><a className="secondary-cta" href={waLink('Hola, he visto el calendario pero no encuentro un horario que me encaje. ¿Podemos buscar una alternativa?')} target="_blank" rel="noopener noreferrer">Consultar otro horario por WhatsApp ↗︎</a></article></div>
         <h3 className="subsection-title">Antes, durante y después</h3><ol className="booking-steps">{reserva.despues.map(([cuando, texto]) => <li key={cuando}><strong>{cuando}</strong>{texto}</li>)}</ol>
         <div className="faq"><h3>Preguntas frecuentes</h3>{faq.map((item, i) => <article key={item.q}><button type="button" aria-expanded={faqOpen === i} aria-controls={`faq-${i}`} onClick={() => setFaqOpen(faqOpen === i ? -1 : i)}>{item.q}<span>{faqOpen === i ? '−' : '+'}</span></button><p id={`faq-${i}`} hidden={faqOpen !== i}>{item.a}</p></article>)}</div>
       </div>
@@ -686,7 +686,7 @@ function App() {
         <p className="eyebrow">CÓMO LO HACEMOS</p>
         <div className="b2b-process"><article><strong>01 · Diseñamos</strong><span>Definimos objetivo, audiencia, duración, aforo y espacio.</span></article><article><strong>02 · Producimos</strong><span>SML aporta entrenador, material y coordinación de la experiencia.</span></article><article><strong>03 · Activamos</strong><span>Tú aportas el espacio y el acceso al público; nosotros lo ejecutamos y ajustamos el formato.</span></article></div>
         <p>{empresas.ayuda}</p>
-        <div className="b2b-actions"><a className="primary-cta" href={waLink('Hola, quiero preparar una experiencia con SML para mi empresa, hotel, evento o marca.')} target="_blank" rel="noopener noreferrer">Diseñar una experiencia ↗</a><a className="secondary-cta" href={waLink('Hola, quiero información sobre las experiencias para empresas y hoteles.')} target="_blank" rel="noopener noreferrer">Pedir información por WhatsApp ↗</a></div>
+        <div className="b2b-actions"><a className="primary-cta" href={waLink('Hola, quiero preparar una experiencia con SML para mi empresa, hotel, evento o marca.')} target="_blank" rel="noopener noreferrer">Diseñar una experiencia ↗︎</a><a className="secondary-cta" href={waLink('Hola, quiero información sobre las experiencias para empresas y hoteles.')} target="_blank" rel="noopener noreferrer">Pedir información por WhatsApp ↗︎</a></div>
         </Opcional>
       </div>
       </Chapter>
@@ -696,7 +696,7 @@ function App() {
     <footer className="footer footer-complete">
       <div><strong>{site.nombre}</strong><p>{site.claim} · {site.ciudad}</p><p>{site.disciplinas}</p></div>
       <div><strong>Contacto</strong><a href={waLink('Hola, quiero información sobre los entrenamientos.')} target="_blank" rel="noopener noreferrer">WhatsApp · {site.whatsappVisible}</a><a href={site.instagram.url} target="_blank" rel="noopener noreferrer">Instagram · {site.instagram.handle}</a><a href={site.maps} target="_blank" rel="noopener noreferrer">Google Maps</a></div>
-      <div><strong>Acceso</strong><a href="/metodo/">Descubre el método ↗</a><a href="/academia/">Academia ↗</a><a href="/mi-sml">Mi SML ↗</a><a href={RUTAS.privacidad}>Política de privacidad</a><a href={RUTAS.aviso}>Aviso legal</a></div>
+      <div><strong>Acceso</strong><a href="/metodo/">Descubre el método ↗︎</a><a href="/academia/">Academia ↗︎</a><a href="/mi-sml">Mi SML ↗︎</a><a href={RUTAS.privacidad}>Política de privacidad</a><a href={RUTAS.aviso}>Aviso legal</a></div>
       <p className="footer-bottom" suppressHydrationWarning>© {new Date().getFullYear()} Striking Motion Lab · Madrid, España. Los servicios se realizan con reserva previa.</p>
     </footer>
   </>;

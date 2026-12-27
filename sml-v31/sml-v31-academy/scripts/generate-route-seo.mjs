@@ -47,7 +47,7 @@ function precarga(html, entrada, letras) {
   const letra = (nombre) => Object.values(piezas).find((p) => p.file.includes(`/${nombre}-`) && p.file.endsWith('.woff2')).file;
   // El código puede esperar: el contenido ya está escrito en la página. Primero, estilos y letra.
   return html.replaceAll('<link rel="modulepreload" crossorigin href', '<link rel="modulepreload" crossorigin fetchpriority="low" href').replace(/\s*<\/head>/, () => '\n' + [
-    ...letras.map(([nombre, media]) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/${letra(nombre)}"${media ? ` media="${media}"` : ''} />`),
+    ...letras.map((nombre) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/${letra(nombre)}" />`),
     ...lista.flatMap((p) => p.css || []).filter(nuevas).map((href) => `<link rel="stylesheet" crossorigin href="/${href}">`),
     ...lista.map((p) => p.file).filter(nuevas).map((href) => `<link rel="modulepreload" crossorigin fetchpriority="low" href="/${href}">`),
   ].map((linea) => `    ${linea}\n`).join('') + '  </head>');
@@ -71,11 +71,9 @@ function contenido(ruta) {
 const conContenido = (html, ruta) => cambiar(html, /<div id="root"><\/div>/, `<div id="root">${contenido(ruta)}</div>`, 'el contenedor');
 const clave = (texto) => Object.keys(piezas).find((k) => k === texto || piezas[k].src === texto || piezas[k].name === texto);
 
-const EN_MOVIL = '(max-width: 760px)';
-const EN_PC = '(min-width: 761px)';
 const guardar = async (archivo, html) => { await mkdir(dirname(archivo), { recursive: true }); await writeFile(archivo, html, 'utf8'); console.log(`Página: ${archivo} (${Math.round(html.length / 1024)} KB)`); };
 
-await guardar('dist/index.html', conContenido(precarga(plantilla, clave('SpatialApp'), [['dm-sans'], ['inter-tight', EN_MOVIL], ['barlow-condensed-800', EN_PC]]), '/'));
+await guardar('dist/index.html', conContenido(precarga(plantilla, clave('SpatialApp'), ['dm-sans', 'barlow-condensed-800']), '/'));
 
 await guardar('dist/metodo/index.html', conContenido(precarga(cabecera({
   ruta: '/metodo/',
@@ -84,7 +82,7 @@ await guardar('dist/metodo/index.html', conContenido(precarga(cabecera({
   tituloCompartir: 'Un entrenamiento que evoluciona contigo | Striking Motion Lab',
   imagen: '/compartir-metodo.jpg',
   imagenAlt: 'Sesión individual con guantes y manoplas en un parque de Madrid.',
-}), clave('src/Spatial/MethodPage.jsx'), [['inter-tight']]), '/metodo'));
+}), clave('src/Spatial/MethodPage.jsx'), ['dm-sans', 'barlow-condensed-800']), '/metodo'));
 
 await guardar('dist/academia/index.html', cabecera({
   ruta: '/academia/',

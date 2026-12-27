@@ -117,5 +117,5 @@ function Curso() {
   const { completadas } = useProgreso(LECCIONES);
   const hechas = LECCIONES.filter((l) => l.numero && completadas.includes(l.clave)).length;
   const siguiente = LECCIONES.find((l) => l.dia && !completadas.includes(l.clave));
-  return <a className="msml-learn__academy-link" href={siguiente ? enlaceLeccion(siguiente) : '/academia'}>{hechas ? `Tu curso: ${hechas} de ${TOTAL} lecciones hechas.` : 'Tu curso para practicar en casa.'}{siguiente && ` ${hechas ? 'Sigue' : 'Empieza'} por: ${siguiente.nombre}`} ↗</a>;
+  return <a className="msml-learn__academy-link" href={siguiente ? enlaceLeccion(siguiente) : '/academia'}>{hechas ? `Tu curso: ${hechas} de ${TOTAL} lecciones hechas.` : 'Tu curso para practicar en casa.'}{siguiente && ` ${hechas ? 'Sigue' : 'Empieza'} por: ${siguiente.nombre}`} ↗︎</a>;
 }

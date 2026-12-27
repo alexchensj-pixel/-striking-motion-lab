@@ -58,7 +58,7 @@ function Tecnica({ leccion, progreso }) {
       {comparado && <Comparacion {...comparado} nombre={leccion.nombre} />}
       {otros.map(({ error, correction }) => <div className="academy__callout" key={error}><strong>{comparado ? 'También pasa' : 'Si te pasa'}</strong><p><b>{error}</b> {correction}</p></div>)}
       {comparado && (en3D ? <iframe className="academy__lab" src={`/guardia-3d.html?embed=1&move=${leccion.id}`} title={`Laboratorio 3D: ${leccion.nombre}`} />
-        : <button className="academy__button" onClick={() => setEn3D(true)}>Ver en el laboratorio 3D <span>↗</span></button>)}
+        : <button className="academy__button" onClick={() => setEn3D(true)}>Ver en el laboratorio 3D <span>↗︎</span></button>)}
     </section>
     <section className="academy__practice"><div><Parte n="04" rotulo="PRACTICA" titulo="Práctica en casa"><p className="academy__lesson-drill">{drill.text}</p><p className="academy__stageintro">Trabaja despacio y prioriza el control. Empieza sin impacto y deja espacio libre a tu alrededor. Si aparece dolor, detente.</p></Parte>
       <p>El reloj pasa solo de la ronda al descanso y te avisa con un pitido. Al terminar, guarda la práctica con sus minutos. No sustituye la supervisión de un entrenador.</p>

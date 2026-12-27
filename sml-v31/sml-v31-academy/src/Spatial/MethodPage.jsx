@@ -62,7 +62,7 @@ export default function MethodPage() {
               <header className="method-intro">
                 <div className="method-intro-copy">
                   <p className="eyebrow">EL MÉTODO <span>— CICLO DE APRENDIZAJE</span></p>
-                  <h1>UN ENTRENAMIENTO QUE <em>EVOLUCIONA CONTIGO.</em></h1>
+                  <h1>Un entrenamiento que <em>evoluciona contigo.</em></h1>
                   <p className="method-lead">Cada sesión parte de donde estás tú. Aprendes, ves qué corregir y sabes qué toca después. No necesitas experiencia ni estar en forma para empezar.</p>
                 </div>
                 <div className="method-pillars" aria-label="Pilares del método">
@@ -75,13 +75,13 @@ export default function MethodPage() {
 
               <div className="method-journey-heading"><span>01 — 04</span><p>EL CICLO DE APRENDIZAJE</p><span>STRIKING MOTION LAB / MADRID</span></div>
               <div className="method-tabs" role="tablist" aria-label="Etapas del ciclo de aprendizaje">
-                {advisorySubstages.slice(1, 5).map((step, i) => <button key={step.id} id={`method-tab-${i}`} className={`method-tab ${activeMethodIndex === i ? 'is-active' : ''}`} type="button" role="tab" aria-selected={activeMethodIndex === i} aria-controls="method-panel" tabIndex={activeMethodIndex === i ? 0 : -1} onClick={() => setActiveMethodIndex(i)} onKeyDown={(event) => selectMethodTab(event, i)}><span>{step.num}</span><strong>{step.n}</strong></button>)}
+                {advisorySubstages.slice(1, 5).map((step, i) => <button key={step.id} id={`method-tab-${i}`} className={`method-tab ${activeMethodIndex === i ? 'is-active' : ''}`} type="button" role="tab" aria-selected={activeMethodIndex === i} aria-controls="method-panel" tabIndex={activeMethodIndex === i ? 0 : -1} onClick={() => setActiveMethodIndex(i)} onKeyDown={(event) => selectMethodTab(event, i)}><span>{step.num}</span><strong>{step.label}</strong></button>)}
               </div>
               {(() => {
                 const step = advisorySubstages.slice(1, 5)[activeMethodIndex];
                 const media = methodStepMedia[activeMethodIndex];
                 return <article className={`method-step method-tab-panel ${media ? 'has-media' : 'no-media'}`} id="method-panel" role="tabpanel" aria-labelledby={`method-tab-${activeMethodIndex}`}>
-                  <div className="method-step-copy"><span className="method-step-number">{step.num}</span><span className="method-step-text"><strong>{step.n}</strong><span>{step.texto}</span></span></div>
+                  <div className="method-step-copy"><span className="method-step-number">{step.num}</span><span className="method-step-text"><strong>{step.label}</strong><span>{step.texto}</span></span></div>
                   {media && <figure className="method-step-visual">{media.video ? <DeferredMethodVideo media={media} /> : <img src={media.src} width={media.width} height={media.height} alt={media.alt} style={{ objectPosition: media.foco }} loading="lazy" decoding="async"/>}<span className="method-image-index">{media.pie}</span></figure>}
                 </article>;
               })()}
@@ -89,7 +89,7 @@ export default function MethodPage() {
               <div className="method-closing-panel"><p>MUCHO MÁS QUE ENTRENAR</p><h3>No solo entrenas. <span>Entiendes qué estás desarrollando.</span></h3><small>Sales de cada sesión sabiendo qué has mejorado y qué vas a trabajar en la siguiente.</small></div>
 
               <section className="method-booking" aria-label="Reserva de evaluación inicial">
-                <div className="method-booking-copy"><span>{evaluacionInicial.kickerMetodo}</span><h3>EVALUACIÓN<br/>INICIAL</h3><p>{spatialEvaluationText}</p></div>
+                <div className="method-booking-copy"><span>{evaluacionInicial.kickerMetodo}</span><h3>Evaluación inicial</h3><p>{spatialEvaluationText}</p></div>
                 <div className="method-booking-details"><strong>Primera sesión privada · {evaluacionInicial.precio}</strong><ul><li>Valoración de tu nivel y experiencia</li><li>Observación técnica y objetivos</li><li>{evaluacionInicial.nota}</li></ul><p>No necesitas comprar material. Si no tienes, lo llevo yo.</p></div>
                 <div className="method-booking-action"><a className="primary-cta" href="/#calendario"><span>RESERVAR PRIMERA SESIÓN · 35 €</span></a><small>60 minutos · Sin permanencia</small></div>
               </section>
