@@ -1,6 +1,6 @@
 # El muñeco de «Fallos típicos»
 
-En cada lección se ve el fallo al lado de cómo se hace. Lo hace un muñeco 3D propio, con los colores de SML. Aquí está todo lo necesario para corregir una postura o añadir una técnica.
+En cada lección se ve el fallo al lado de cómo se hace. Lo hace un muñeco 3D propio, con los colores de SML. El mismo muñeco se puede girar en la lección y en Mi SML. Aquí está todo lo necesario para corregir una postura o añadir una técnica.
 
 ## Corregir una postura
 
@@ -8,10 +8,15 @@ En cada lección se ve el fallo al lado de cómo se hace. Lo hace un muñeco 3D 
 2. `./muneco.sh prueba jab` dibuja en segundos una hoja con los momentos clave (arriba mal, abajo bien).
 3. `./muneco.sh revisa jab` avisa si hay saltos o si algo se atraviesa.
 4. `./muneco.sh final jab` dibuja el vídeo y la portada y los deja en `src/Assets`, como `error-jab.mp4` y `error-jab.webp`.
+5. `./muneco.sh web` pasa el cambio al muñeco que se gira (`src/Assets/Muneco`).
 
 La primera vez hay que preparar el equipo: `./muneco.sh prepara` y `./muneco.sh figura`. Hacen falta Python 3.13, git y ffmpeg. Trabaja en `~/.cache/sml-muneco` (se cambia con `TRABAJO=…`).
 
 Los textos de debajo de cada mitad no están aquí: son los `commonErrors` con `clip` de `server/academyContent.mjs`.
+
+## El muñeco que se gira
+
+Está en `src/Muneco`. `escena.js` lo dibuja, `Tecnica3D.jsx` pone los botones y `Ventana3D.jsx` lo abre a pantalla completa. En `momentos.js` está en qué segundo se ve cada paso de la lección, qué parte se señala y desde dónde se mira: si cambias los pasos de una lección o la animación, revísalo. Las miniaturas `muneco-<técnica>.webp` de Mi SML son capturas de ese mismo muñeco. `npm run test:alumno` avisa si falta algo o no cuadra.
 
 ## De dónde salen las posturas
 
@@ -19,12 +24,15 @@ Las de guardia, desplazamientos, jab, cross, crochet, teep, low kick, middle kic
 
 ## Qué hay en cada archivo
 
-- `figura.py`, `sdf.py`: construyen el muñeco (cuerpo, cabeza lisa, guantes, pantalón, tobilleras).
+- `figura.py`: construye el muñeco: cuerpo de atleta, cabeza sin cara, pantalón con caída de tela, cinturilla y guantes.
+- `mallas.py`, `sdf.py`: lo que usa para alisar la cara y para dar forma a los guantes.
+- `dibujos.py`: los colores y el S/ML del pantalón, la cinturilla y los guantes.
 - `mat.py`, `luz.py`, `estudio.py`: colores, luces, cámara y encuadre.
 - `pose.py`: coloca el cuerpo a partir de cadera, pecho, manos y pies.
 - `tecnicas.py`: la guardia y cada técnica, mal y bien.
 - `prueba.py`, `revisa.py`, `anima.py`, `une.py`: hoja rápida, comprobaciones, fotogramas y vídeo final.
+- `web.py`: el muñeco ligero que se gira en el navegador.
 
 ## De dónde sale el cuerpo
 
-De la malla base de [MakeHuman](https://github.com/makehumancommunity/mpfb2), que es CC0: se puede usar sin pedir permiso ni citar. De ese proyecto no se usa el código, solo la malla, el esqueleto y las formas del cuerpo.
+De la malla base de [MakeHuman](https://github.com/makehumancommunity/mpfb2), que es CC0: se puede usar sin pedir permiso ni citar. De ese proyecto no se usa el código, solo la malla, el esqueleto y las formas del cuerpo. La letra del S/ML es Barlow Condensed, la misma de la web (licencia OFL).

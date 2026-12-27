@@ -43,10 +43,9 @@ for n in sys.argv[1:] or list(tecnicas.TECNICAS):
                     pon('pierna ' + s + ' no llega', J['alcance_p' + s], i)
                 if J['bola_' + s][2] < -0.004 or J['tobillo_' + s][2] < 0.06:
                     pon('pie ' + s + ' hundido', 0.1 - min(J['bola_' + s][2], J['tobillo_' + s][2] - 0.07), i)
-                c = (J['guante_' + s] - J['cabeza']) / np.array([0.075, 0.095, 0.12])
-                r = np.linalg.norm(c)
-                if r < 1.42:
-                    pon('guante ' + s + ' en la cabeza', 1.42 - r, i)
+                r = np.linalg.norm(M.contra_la_cara(s, Ts[i]['hand_' + s], Ts[i]['head'], 0.01))
+                if r > 0:
+                    pon('guante ' + s + ' en la cabeza', r, i)
             g = np.linalg.norm(J['guante_l'] - J['guante_r'])
             if g < 0.105:
                 pon('guantes juntos', 0.105 - g, i)

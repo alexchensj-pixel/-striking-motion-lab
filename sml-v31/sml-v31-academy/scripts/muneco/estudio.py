@@ -42,8 +42,8 @@ def monta(cam, hacia, lente, w=540, h=675, muestras=32, linea=None, espejo=1):
         o.light_linking.receiver_collection = fig
         return o  # el contraluz solo toca el muñeco, no el suelo
 
-    solo(luz.area('Clave', P(-2.0, 2.3, 2.7), P(0, 0, 1.12), 0.9, 150, (1, 0.965, 0.925)))  # delante, a un lado y arriba
-    solo(luz.area('Relleno', P(-3.2, -2.0, 1.3), P(0, 0, 1.0), 2.2, 30, (0.78, 0.87, 1)))
+    solo(luz.area('Clave', P(-1.35, 2.7, 2.8), P(0, 0, 1.12), 0.7, 175, (1, 0.965, 0.925)))  # delante, muy a un lado y arriba: marca el músculo
+    solo(luz.area('Relleno', P(-3.2, -2.0, 1.3), P(0, 0, 1.0), 2.2, 18, (0.78, 0.87, 1)))
     solo(luz.area('ContraN', P(1.6, -2.0, 1.9), P(0, 0, 1.1), 0.7, 260, (1, 0.30, 0.08)))
     solo(luz.area('ContraB', P(1.9, 1.6, 2.5), P(0, 0, 1.2), 0.8, 120, (0.82, 0.9, 1)))
     ce = foco('Cenital', P(-0.05, 0, 5.2), P(-0.05, 0, 0), 30, 1300, 1, 0.16, (1, 0.97, 0.93))

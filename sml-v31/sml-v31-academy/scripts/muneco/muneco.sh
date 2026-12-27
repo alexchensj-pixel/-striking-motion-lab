@@ -5,7 +5,8 @@
 #   ./muneco.sh prueba jab cross     hoja rápida de cada técnica, para corregir posturas
 #   ./muneco.sh revisa jab cross     avisa si hay saltos o si algo se atraviesa
 #   ./muneco.sh final jab cross      dibuja el vídeo y su portada y los deja en la web (unos 5 minutos cada una)
-# TRABAJO: carpeta de trabajo. CALIDAD: «ancho alto muestras fps» de cada mitad; por defecto, 540 676 12 30.
+#   ./muneco.sh web                  saca el muñeco que se gira en el navegador, con todas las técnicas
+# TRABAJO: carpeta de trabajo. CALIDAD: «ancho alto muestras fps» de cada mitad; por defecto, 540 676 8 30.
 set -euo pipefail
 AQUI=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 ASSETS=$AQUI/../../src/Assets
@@ -21,14 +22,16 @@ case $orden in
     cd mpfb2/ && D=/src/mpfb/data
     git sparse-checkout set --no-cone $D/3dobjs/base.obj $D/rigs/standard/ "$D/targets/macrodetails/*male-young*" "$D/targets/macrodetails/**/*male-young-maxmuscle*" "$D/targets/arms/?-*arm*muscle-incr*" \
       "$D/targets/legs/?-*leg-muscle-incr*" "$D/targets/torso/torso-muscle-*-incr*" "$D/targets/torso/torso-vshape-incr*" "$D/targets/stomach/stomach-tone-incr*" "$D/targets/pelvis/*tone-incr*"
-    git checkout -q 30c159e4632ce72a6c0c6ec9650987cf432608cc ;;
+    git checkout -q 30c159e4632ce72a6c0c6ec9650987cf432608cc && cd ..
+    curl -fsSL -o letra.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/barlowcondensed/BarlowCondensed-Black.ttf ;;  # la letra del S/ML
   figura) py figura.py ;;
   revisa) py revisa.py "$@" ;;
   prueba) for n in "$@"; do py prueba.py "$n" "$TRABAJO/prueba-$n.jpg"; done ;;
   final)
     for n in "$@"; do rm -rf "final/$n"; done
     for n in "$@"; do for l in mal bien; do for p in 0 1; do echo "$n $l $p"; done; done; done |
-      AQUI=$AQUI CALIDAD=${CALIDAD:-540 676 12 30} xargs -P 4 -L 1 bash -c 'venv/bin/python "$AQUI/anima.py" $0 $1 final/$0/$1 $CALIDAD $2/2 | grep dibujados'
+      AQUI=$AQUI CALIDAD=${CALIDAD:-540 676 8 30} xargs -P 4 -L 1 bash -c 'venv/bin/python "$AQUI/anima.py" $0 $1 final/$0/$1 $CALIDAD $2/2 | grep dibujados'
     for n in "$@"; do py une.py "$n" final "final/$n" && cp "final/$n.mp4" "$ASSETS/Video/academy/error-$n.mp4" && cp "final/$n.webp" "$ASSETS/Images/academy/error-$n.webp"; done ;;
-  *) sed -n '2,8p' "$AQUI/muneco.sh"; exit 1 ;;
+  web) rm -rf web && py web.py web && cp web/* "$ASSETS/Muneco/" ;;
+  *) sed -n '2,9p' "$AQUI/muneco.sh"; exit 1 ;;
 esac

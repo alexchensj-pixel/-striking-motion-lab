@@ -28,10 +28,10 @@ def escena(w=360, h=480, muestras=24, cam=(-0.9, -4.6, 1.25), hacia=(0, 0, 0.92)
     s.cycles.device = 'CPU'
     s.cycles.samples = muestras
     s.cycles.use_denoising = True
-    try:
-        s.cycles.denoiser = 'OPENIMAGEDENOISE'
-    except Exception as e:
-        print(e)
+    s.cycles.denoiser = 'OPENIMAGEDENOISE'
+    s.cycles.denoising_prefilter = 'FAST'
+    s.cycles.denoising_quality = 'FAST'
+    s.cycles.use_light_tree = False  # con cinco luces va más rápido sin él, y se ve igual
     s.cycles.use_adaptive_sampling = True
     s.cycles.adaptive_threshold = 0.07
     s.cycles.max_bounces = 4

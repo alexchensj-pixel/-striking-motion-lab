@@ -1,5 +1,6 @@
-# sdf.py : modelar por volúmenes que se funden (cabeza y guantes)
+# sdf.py : modelar por volúmenes que se funden (los guantes)
 import numpy as np
+from scipy.interpolate import CubicSpline
 from skimage import measure
 
 
@@ -60,29 +61,40 @@ def saca(f, lo, hi, paso):
     return p + np.array(lo), c[:, ::-1]
 
 
-def cabeza(P):
-    d = elip(P, (0, 0.014, 0.036), (0.0775, 0.0985, 0.093))
-    d = une(d, elip(P, (0, -0.012, -0.022), (0.0665, 0.083, 0.088)), 0.05)
-    d = une(d, elip(P, (0, -0.030, -0.066), (0.050, 0.060, 0.056)), 0.045)
-    d = une(d, elip(P, (0, -0.070, -0.098), (0.024, 0.018, 0.018)), 0.040)  # barbilla
-    d = une(d, capsula(P, (0, -0.088, 0.016), (0, -0.0945, -0.026), 0.0060, 0.0095), 0.036)  # nariz insinuada
-    for s in (1, -1):
-        d = quita(d, elip(P, (s * 0.034, -0.112, 0.010), (0.024, 0.015, 0.014)), 0.034)  # cuencas insinuadas
+def curva(puntos, n=60):
+    """Los mismos puntos, unidos por una curva suave."""
+    p = np.array(puntos, float)
+    t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p[:, :-1], axis=0), axis=1))]
+    return CubicSpline(t, p)(np.linspace(0, t[-1], n))
+
+
+def losa(P, puntos, cx=0.0):
+    """Un acolchado que se enrolla: `puntos` = (y, z, medio ancho, grosor) a lo largo de su curva."""
+    x, y, z = np.abs(P[..., 0] - cx), P[..., 1], P[..., 2]
+    c = curva(puntos)
+    d = np.full(P.shape[:-1], np.inf)
+    for (y0, z0, w0, r0), (y1, z1, w1, r1) in zip(c, c[1:]):
+        dy, dz = y1 - y0, z1 - z0
+        h = np.clip(((y - y0) * dy + (z - z0) * dz) / (dy * dy + dz * dz), 0, 1)
+        plano = np.hypot(y - y0 - h * dy, z - z0 - h * dz)
+        d = np.minimum(d, np.hypot(np.maximum(x - (w0 + (w1 - w0) * h), 0), plano) - (r0 + (r1 - r0) * h))
     return d
+
+
+def tubo(P, puntos):
+    """`puntos` = (x, y, z, radio)."""
+    c = curva(puntos, 40)
+    return np.min([capsula(P, a[:3], b[:3], a[3], b[3]) for a, b in zip(c, c[1:])], axis=0)
 
 
 def guante(P):  # x: pulgar, y: dorso(+)/palma(-), z: nudillos
-    d = elip(P, (0, 0.006, 0.104), (0.0605, 0.0470, 0.0600))
-    d = une(d, elip(P, (0, -0.006, 0.128), (0.0575, 0.0500, 0.0430), rot('x', -14)), 0.03)
-    d = une(d, elip(P, (0, -0.036, 0.104), (0.0530, 0.0310, 0.0440)), 0.022)
-    d = une(d, elip(P, (-0.002, 0.006, 0.052), (0.0480, 0.0390, 0.0520)), 0.035)
-    d = une(d, elip(P, (0.004, -0.012, 0.040), (0.0440, 0.0360, 0.0400)), 0.03)
-    pul = capsula(P, (0.046, -0.006, 0.040), (0.0665, -0.014, 0.078), 0.0175, 0.0205)
-    pul = une(pul, capsula(P, (0.0665, -0.014, 0.078), (0.0600, -0.034, 0.112), 0.0205, 0.0195), 0.012)
-    d = une(d, pul, 0.0065)
-    d = une(d, cilindro(P, -0.012, 0.036, 0.0425, 0.0430, 0.004), 0.02)
-    return d
+    d = losa(P, [(0.006, 0.004, 0.012, 0.034), (0.010, 0.050, 0.015, 0.0375), (0.011, 0.092, 0.019, 0.0425), (-0.004, 0.1215, 0.0195, 0.0435), (-0.030, 0.1175, 0.019, 0.037), (-0.042, 0.090, 0.018, 0.0295), (-0.036, 0.064, 0.017, 0.0235)])
+    d = une(d, elip(P, (0.000, -0.018, 0.034), (0.0410, 0.0270, 0.0400)), 0.016)  # base de la palma
+    d = une(d, elip(P, (-0.030, -0.014, 0.048), (0.0200, 0.0270, 0.0420)), 0.014)  # canto de la mano
+    d = une(d, tubo(P, [(0.032, -0.006, 0.020, 0.0185), (0.0555, -0.009, 0.056, 0.0205), (0.0640, -0.021, 0.090, 0.0215), (0.0580, -0.039, 0.117, 0.0190)]), 0.0045)  # pulgar
+    return une(d, cilindro(P, -0.016, 0.026, 0.0415, 0.0420, 0.004, cy=0.002), 0.016)
 
 
 def puno(P):
-    return cilindro(P, -0.082, 0.004, 0.0500, 0.0440, 0.005)
+    d = cilindro(P, -0.086, 0.002, 0.0500, 0.0445, 0.005, ex=0.97, cy=0.002)
+    return np.minimum(d, cilindro(P, -0.064, -0.018, 0.0523, 0.0492, 0.0022, ex=0.97, cy=0.002))  # la tira que cierra

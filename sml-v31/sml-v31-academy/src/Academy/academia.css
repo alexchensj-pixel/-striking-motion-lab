@@ -342,7 +342,8 @@
   .ac-pasos { grid-column: 2; }
   .ac-leccion { gap: 104px; }
   .ac-detalles { grid-template-columns: 1fr 2.2fr; gap: 56px; }
-  .ac-errores { grid-template: "texto video" auto "otro video" 1fr / 1fr 2.2fr; gap: 20px 56px; }
+  .ac-errores { grid-template: "texto video" auto "boton video" auto "otro video" 1fr / 1fr 2.2fr; gap: 20px 56px; }
+  .ac-errores > .ac-boton { grid-area: boton; justify-self: start; }
   .ac-errores > div { grid-area: texto; }
   .ac-errores .ac-compara { grid-area: video; }
   .ac-errores dl { grid-area: otro; border-top: 1px solid var(--linea); }

@@ -1,10 +1,13 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
+import { tiene3D } from '../Muneco/momentos.js';
 import { archivo } from './archivos.js';
 import Reproductor from './Reproductor.jsx';
 import Lamina from './Lamina.jsx';
 import Comparacion from './Comparacion.jsx';
 import Cronometro from './Cronometro.jsx';
 import Seguir from './Seguir.jsx';
+
+const Ventana3D = lazy(() => import('../Muneco/Ventana3D.jsx'));
 
 const idPaso = ({ clip = 0, t }) => `${clip}-${t}`;
 const minuto = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
@@ -13,6 +16,7 @@ const TITULO_LAMINA = { pies: 'Así se mueven los pies', pivote: 'Así se mueven
 export default function Leccion({ leccion, lecciones, total, progreso, ir }) {
   const [orden, setOrden] = useState(null);
   const [viendo, setViendo] = useState(null); // id del paso que se está viendo
+  const [en3D, setEn3D] = useState(false);
   const { clave, clips, steps, lamina, drill, check, commonErrors } = leccion;
   const comparado = commonErrors.find((e) => e.clip);
   const marcadas = progreso.marcas[clave] || [];
@@ -55,6 +59,7 @@ export default function Leccion({ leccion, lecciones, total, progreso, ir }) {
     <section className={comparado ? 'ac-errores' : 'ac-errores es-texto'}>
       <div><h2>Fallos típicos</h2><p>Míralos antes de practicar. Así los reconoces si te pasan.</p></div>
       {comparado && <Comparacion {...comparado} />}
+      {tiene3D(leccion) && <button type="button" className="ac-boton es-suave" onClick={() => setEn3D(true)}>Gíralo en 3D, paso a paso</button>}
       <dl>{commonErrors.filter((e) => e !== comparado).map(({ error, correction }) => <div key={error}><dt>{error}</dt><dd>{correction}</dd></div>)}</dl>
     </section>
 
@@ -74,5 +79,6 @@ export default function Leccion({ leccion, lecciones, total, progreso, ir }) {
     <details className="ac-porque"><summary>Por qué funciona</summary>{leccion.foundation.map((parrafo) => <p key={parrafo}>{parrafo}</p>)}</details>
 
     <Seguir leccion={leccion} lecciones={lecciones} progreso={progreso} ir={ir} />
+    {en3D && <Suspense fallback={null}><Ventana3D leccion={leccion} alCerrar={() => setEn3D(false)} /></Suspense>}
   </main>;
 }

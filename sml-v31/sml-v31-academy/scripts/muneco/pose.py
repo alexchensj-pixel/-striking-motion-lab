@@ -99,7 +99,7 @@ def pchip(ts, vs, t):
 
 
 class Muneco:
-    def __init__(s, fichero='figura.blend', datos='figura.json'):
+    def __init__(s, datos='figura.json', cabeza='cabeza.npz'):
         s.info = json.load(open(datos))
         s.c = {k: np.array(v) for k, v in s.info['cubo'].items()}
         s.e = bpy.data.objects['Esqueleto']
@@ -114,6 +114,10 @@ class Muneco:
             [baja(h) for h in x.children]
 
         [baja(x) for x in b if not x.parent]
+        s.toca = {l: np.array(s.info[l]['toca']) for l in 'lr'}
+        z = np.load(cabeza)
+        s.hueco, s.origen, s.paso = z['d'], z['origen'], float(z['paso'])
+        s.cuesta = np.stack(np.gradient(s.hueco, s.paso), -1)
         c = s.c
         s.cadera0 = (c['l-upper-leg'] + c['r-upper-leg']) / 2
         s.L = {}
@@ -160,6 +164,28 @@ class Muneco:
         p = perp(polo, k)
         p = u(p) if np.linalg.norm(p) > 1e-6 else np.array([0, 0, -1.0])
         return o + k * x + p * h, o + k * n2, p, n / (a + b)
+
+    def contra_la_cara(s, l, mano, cabeza, cede=0.006):
+        """Cuánto hay que apartar el guante para que se apoye en la cara (el acolchado cede un poco)."""
+        q = (s.toca[l] - mano.a) @ mano.R.T + mano.p  # el guante, en el mundo
+        q = (q - cabeza.p) @ cabeza.R + cabeza.a  # y visto desde la cabeza en reposo
+        g = (q - s.origen) / s.paso
+        den = ((g >= 0) & (g <= np.array(s.hueco.shape) - 1.001)).all(1)
+        if not den.any():
+            return np.zeros(3)
+        i = g[den].astype(int)
+        f = g[den] - i
+        d, n = np.zeros(len(i)), np.zeros((len(i), 3))
+        for e in np.ndindex(2, 2, 2):
+            w = np.prod(np.where(e, f, 1 - f), 1)
+            k = tuple((i + e).T)
+            d += w * s.hueco[k]
+            n += w[:, None] * s.cuesta[k]
+        falta = -cede - d.min()
+        if falta <= 0:
+            return np.zeros(3)
+        w = np.exp(-(d - d.min()) / 0.004)
+        return cabeza.R @ u((w[:, None] * n).sum(0)) * falta
 
     def resuelve(s, P):
         """P: pelvis (pos F), cadera/pecho/cabeza (guiñada, inclinar, lado), mano_l/r, codo_l/r (polo en el pecho), pron_l/r, muneca_l/r, pie_l/r, polo_l/r"""
@@ -218,29 +244,24 @@ class Muneco:
                 hom = cl(q['hombro'])
             obj = sum(w * punto(f, v, hom) for w, f, v in pi) if isinstance(pi, list) else punto(pi[0], pi[1], hom)
             cod, mu, po, al = s.dos(hom, obj, q['a'], q['b'], polo)
-            for _ in range(5):  # el guante se apoya en la cara, no entra en ella
-                dg = mu + u(mu - cod) * 0.10 - J['cabeza']
-                rr = np.linalg.norm((Rh.T @ dg) / np.array([0.075, 0.095, 0.12]))
-                if rr >= 1.40:
+            pron = P['pron_' + l]
+            w = P.get('muneca_' + l, (0, 0))
+            for vuelta in range(8):
+                d1, d2 = u(cod - hom), u(mu - cod)
+                t = eje(d2, sg * pron) @ u(perp(-po, d2))
+                um = eje(t, sg * w[1]) @ (eje(np.cross(d2, t), sg * w[0]) @ d2)
+                tm = u(perp(t, um))
+                T['hand_' + l] = mano = D(base(um, tm) @ q['Bm'].T, q['mano'], mu)
+                aparta = s.contra_la_cara(l, mano, ca)
+                if vuelta == 7 or np.linalg.norm(aparta) < 2e-4:
                     break
-                obj = mu + dg * (1.40 / rr - 1) * 1.15
-                cod, mu, po, al = s.dos(hom, obj, q['a'], q['b'], polo)
-            d1, d2 = u(cod - hom), u(mu - cod)
-            k = u(mu - hom)
-            n = u(np.cross(po, k))
+                cod, mu, po, al = s.dos(hom, mu + aparta, q['a'], q['b'], polo)
+            n = u(np.cross(po, u(mu - hom)))
             T['clavicle_' + l] = cl
             T['upperarm_' + l] = D(base(d1, n) @ q['Bs'].T, q['hombro'], hom)
             R2 = base(d2, n) @ q['Bi'].T
-            pron = P['pron_' + l]
-            a = u(perp(-po, d2))
-            t = eje(d2, sg * pron) @ a
-            pr0 = q['pron0']
-            gira = (sg * pron - pr0 + 180) % 360 - 180
+            gira = (sg * pron - q['pron0'] + 180) % 360 - 180
             T['lowerarm_' + l] = D(eje(d2, gira * 0.22) @ R2, q['codo'], cod)
-            w = P.get('muneca_' + l, (0, 0))
-            um = eje(t, sg * w[1]) @ (eje(np.cross(d2, t), sg * w[0]) @ d2)
-            tm = u(perp(t, um))
-            T['hand_' + l] = D(base(um, tm) @ q['Bm'].T, q['mano'], mu)
             J['hombro_' + l] = hom
             J['codo_' + l] = cod
             J['muneca_' + l] = mu

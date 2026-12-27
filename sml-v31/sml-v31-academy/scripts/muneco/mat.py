@@ -1,5 +1,5 @@
 # mat.py : materiales (cuerpo claro, guantes y pantalón naranja SML, detalles negros)
-import bpy
+import bpy, os
 
 
 def hexa(h):
@@ -18,29 +18,23 @@ def bsdf(n, color, rug, **k):
     return m
 
 
+def pintado(n, dibujo, rug, **k):
+    """Un material con su dibujo encima (dibujos.py)."""
+    m = bsdf(n, '#ffffff', rug, **k)
+    t = m.node_tree
+    i = t.nodes.new('ShaderNodeTexImage')
+    i.image = bpy.data.images.load(os.path.abspath(f'dibujo-{dibujo}.png'), check_existing=True)
+    t.links.new(i.outputs['Color'], t.nodes['Principled BSDF'].inputs['Base Color'])
+    return m
+
+
 def viste():
     o = bpy.data.objects
-    piel = bsdf('Piel', '#cfcac3', 0.44)
-    piel.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0.45
-    gu = bsdf('Guante', '#ff5f22', 0.30)
-    gu.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value = 0.35
-    gu.node_tree.nodes['Principled BSDF'].inputs['Coat Roughness'].default_value = 0.18
-    ti = bsdf('Tira', '#141416', 0.45)
-    pa = bsdf('Tela', '#ff6428', 0.62)
-    pa.node_tree.nodes['Principled BSDF'].inputs['Sheen Weight'].default_value = 0.25
-    ne = bsdf('TelaNegra', '#121214', 0.6)
-    for n, ms in (
-        ('Cuerpo', [piel]),
-        ('Guante_l', [gu, ti]),
-        ('Guante_r', [gu, ti]),
-        ('Tira_l', [ti]),
-        ('Tira_r', [ti]),
-        ('Pantalon', [pa]),
-        ('Cinturilla', [ne]),
-        ('Tobillera_l', [ne]),
-        ('Tobillera_r', [ne]),
-    ):
+    piel = bsdf('Piel', '#b9b2a9', 0.5, Specular_IOR_Level=0.4)
+    guante = pintado('Guante', 'guante', 0.32, Coat_Weight=0.3, Coat_Roughness=0.2)
+    tira = pintado('Tira', 'tira', 0.5)
+    tela = pintado('Tela', 'pantalon', 0.5, Sheen_Weight=0.2)
+    cinta = pintado('Cinta', 'cinta', 0.6)
+    for n, m in (('Cuerpo', piel), ('Guante_l', guante), ('Guante_r', guante), ('Tira_l', tira), ('Tira_r', tira), ('Pantalon', tela), ('Cinturilla', cinta)):
         o[n].data.materials.clear()
-        for m_ in ms:
-            o[n].data.materials.append(m_)
-    return dict(piel=piel, guante=gu, tira=ti, tela=pa, negra=ne)
+        o[n].data.materials.append(m)
