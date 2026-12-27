@@ -13,6 +13,10 @@ La primera vez hay que preparar el equipo: `./muneco.sh prepara` y `./muneco.sh 
 
 Los textos de debajo de cada mitad no están aquí: son los `commonErrors` con `clip` de `server/academyContent.mjs`.
 
+## De dónde salen las posturas
+
+Las de guardia, desplazamientos, jab, cross, crochet, teep, low kick, middle kick y rodillas están medidas en los vídeos del entrenador: inclinación del tronco, ángulo de las rodillas, separación de los pies y altura de las manos. Las demás son una propuesta. El fallo de cada pareja también.
+
 ## Qué hay en cada archivo
 
 - `figura.py`, `sdf.py`: construyen el muñeco (cuerpo, cabeza lisa, guantes, pantalón, tobilleras).

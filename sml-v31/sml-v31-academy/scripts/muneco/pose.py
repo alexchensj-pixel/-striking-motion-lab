@@ -199,6 +199,8 @@ class Muneco:
                     return dp(s.cadera0 + F(m(v)))
                 if marco == 'h':
                     return hom + Rt @ F(m(v))
+                if marco == 'w':  # desde el hombro, en ejes del mundo: el brazo sigue apuntando al rival aunque el tronco se eche atrás
+                    return hom + F(m(v))
 
             polo = u(Rt @ F(m(P['codo_' + l])))
             pi = P['mano_' + l]
