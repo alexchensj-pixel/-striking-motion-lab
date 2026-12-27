@@ -4,7 +4,8 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { BlobsServer } from '@netlify/blobs/server';
-import { agregar, calendario, registrar, validar } from './demand.js';
+import { agregar, calendario, paraEntrenador, quitar, registrar, validar } from './demand.js';
+import { almacenGrupos } from './gruposAlmacen.js';
 import { apunte, ficha, filtro } from './gruposCrm.js';
 import { GRUPOS_ACTIVOS, proximasClases } from '../src/Data/Grupos.js';
 
@@ -91,6 +92,24 @@ test('CRM: la ficha usa las opciones que ya tiene la tabla y nunca da acceso a M
   assert.match(filtro("o'neil@ejemplo.com"), /o\\'neil/);
 });
 
+test('panel del entrenador: quién empieza cada día, quién busca grupo en cada barrio y liberar una plaza', async () => {
+  const a = memoria();
+  for (let i = 1; i <= 4; i += 1) await registrar({ ...plaza, nombre: `Persona ${i}`, contacto: `60000000${i}` }, a, AHORA);
+  await registrar({ ...plaza, grupo: 'roma-domingo', empieza: '2027-01-03' }, a, AHORA);
+  await registrar({ ...zona, sitio: 'Parque Santander' }, a, AHORA);
+  const v = paraEntrenador(a.datos, AHORA);
+  assert.deepEqual(v.clases.map((c) => [c.titulo, c.detalle, c.personas.length]), [
+    ['Sábado 2 de enero, de 10:00 a 11:00', 'Estadio Metropolitano · 4 de 4 plazas', 4],
+    ['Domingo 3 de enero, de 11:00 a 12:00', 'Parque de Roma · Sainz de Baranda · 1 de 4 plazas', 1],
+  ]);
+  assert.deepEqual(v.zonas.map((z) => [z.titulo, z.detalle, z.personas[0].nombre, z.personas[0].contacto, z.personas[0].pide]), [['Buscan grupo en Chamberí', '1 persona', 'Luis', 'luis@ejemplo.com', 'Lunes y miércoles a las 19:00 · 1 día/semana · Parque Santander']]);
+  assert.deepEqual(agregar(a.datos).llenas, ['metro-sabado|2027-01-02']);
+  const quedan = quitar(a.datos, v.clases[0].personas[1].envio);
+  assert.deepEqual([quedan.length, agregar(quedan).llenas, paraEntrenador(quedan, AHORA).clases[0].personas.map((p) => p.nombre)], [a.datos.length - 1, [], ['Persona 1', 'Persona 3', 'Persona 4']]);
+  assert.equal(quitar(quedan, 'no-existe'), null); assert.equal(quitar(quedan, ''), null);
+  assert.deepEqual(paraEntrenador(a.datos, Date.parse('2027-01-03T20:00:00Z')).clases.map((c) => c.id), ['roma-domingo|2027-01-03']); // lo de ayer ya no sale
+});
+
 // La función de verdad, con el almacén de Netlify en local y un Airtable de mentira: aquí no sale nada a internet.
 test('función: guarda, avisa al CRM, no pisa fichas y reintenta si el CRM estaba caído', async () => {
   const carpeta = await mkdtemp(join(tmpdir(), 'sml-grupos-'));
@@ -142,6 +161,13 @@ test('función: guarda, avisa al CRM, no pisa fichas y reintenta si el CRM estab
     assert.equal(crm[3][2].Nombre, 'Nora');
     await pide(); assert.equal(crm.length, 4); // y no se repite
     assert.doesNotMatch(registro.join(' '), /Nora|6000/); // el registro interno no lleva datos personales
+
+    // Lo mismo que hace el panel del entrenador: ve a Marta con su día y libera su plaza.
+    const almacen = almacenGrupos(); const [dia] = paraEntrenador(await almacen.leer()).clases;
+    assert.deepEqual([dia.id, dia.personas.map((p) => p.nombre)], [clase.id, ['Marta']]);
+    await almacen.escribir(quitar(await almacen.leer(), dia.personas[0].envio));
+    assert.equal(paraEntrenador(await almacen.leer()).clases.length, 0);
+    assert.equal((await pide(real)).status, 201); // y puede volver a apuntarse
 
     const ics = await pide(null, `?clase=${encodeURIComponent(clase.id)}`);
     assert.deepEqual([ics.status, ics.tipo], [200, 'text/calendar; charset=utf-8']);

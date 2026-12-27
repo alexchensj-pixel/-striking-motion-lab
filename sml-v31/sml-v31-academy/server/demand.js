@@ -2,7 +2,7 @@
 // Dos altas distintas: apuntarse a un grupo abierto (grupo + día en que empieza) o dejar disponibilidad en una zona (barrio + días + hora + frecuencia).
 // No hay datos de ejemplo aquí: sin solicitudes guardadas, la demanda es vacía.
 // Privacidad: `agregar()` es lo ÚNICO que sale hacia el público. Nunca incluye nombre ni contacto.
-import { comoLlegar, grupoActivo, proximasClases, relojMadrid } from '../src/Data/Grupos.js';
+import { comoLlegar, diaNombre, fechaLarga, frecuenciaNombre, grupoActivo, horaFin, proximasClases, relojMadrid, zonaNombre } from '../src/Data/Grupos.js';
 
 export const CAPACIDAD = 4;
 export const ZONAS = ['villaverde','villa-vallecas','carabanchel','usera','puente-vallecas','latina','arganzuela','vicalvaro','moratalaz','retiro','centro','ciudad-lineal','metropolitano','moncloa','salamanca','chamberi','chamartin','tetuan','barajas','hortaleza','fuencarral','parque-roma'];
@@ -101,6 +101,30 @@ export async function registrar(body, almacen, ahora = Date.now()) {
   const [mejor] = nuevos.map((r) => ({ dia: r.dia, solicitudes: cuenta(todos, r) })).sort((a, b) => b.solicitudes - a.solicitudes);
   return { status: 201, cuerpo: { ok: true, registradas: nuevos.length, ...(g ? {} : { mejor }) }, solicitud: { ...val.valor, dias: nuevos.map((r) => r.dia), envio: nuevos[0].envio, fecha: nuevos[0].fecha, mejor } };
 }
+
+// PARA EL ENTRENADOR: quién empieza cada día y quién busca grupo en cada barrio. Lleva contactos: solo sale por su panel privado.
+const mayuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+export function paraEntrenador(registros, ahora = Date.now()) {
+  const hoy = relojMadrid(ahora).slice(0, 10);
+  const envios = new Map(); // un envío = una persona, aunque haya marcado varios días
+  registros.filter(vale).forEach((r) => { const e = envios.get(r.envio) ?? { ...r, dias: [] }; e.dias.push(r.dia); envios.set(r.envio, e); });
+  const juntar = (lista, clave) => [...lista.reduce((m, e) => m.set(clave(e), [...(m.get(clave(e)) ?? []), e]), new Map()).entries()];
+  const persona = (e, pide) => ({ envio: e.envio, nombre: e.nombre, contacto: e.contacto, ...(pide ? { pide } : {}) });
+  const todos = [...envios.values()];
+  return {
+    clases: juntar(todos.filter((e) => e.grupo && e.empieza >= hoy), claveDe).map(([id, gente]) => {
+      const [{ grupo, empieza, hora, zona }] = gente;
+      const g = grupoActivo(grupo);
+      return { id, orden: `${empieza}T${hora}`, titulo: `${mayuscula(fechaLarga(empieza))}, de ${hora} a ${horaFin(hora)}`, detalle: `${g?.ubicacion ?? zonaNombre(zona)} · ${gente.length} de ${g ? g.capacidad - g.ocupadas : CAPACIDAD} plazas`, personas: gente.map((e) => persona(e)) };
+    }).sort((a, b) => a.orden.localeCompare(b.orden)),
+    zonas: juntar(todos.filter((e) => !e.grupo), (e) => e.zona).map(([zona, gente]) => ({
+      id: zona, titulo: `Buscan grupo en ${zonaNombre(zona)}`, detalle: `${gente.length} ${gente.length === 1 ? 'persona' : 'personas'}`,
+      personas: gente.map((e) => persona(e, [`${mayuscula(new Intl.ListFormat('es').format(e.dias.map((d) => diaNombre(d).toLowerCase())))} a las ${e.hora}`, frecuenciaNombre(e.frecuencia), e.sitio].filter(Boolean).join(' · '))),
+    })).sort((a, b) => b.personas.length - a.personas.length),
+  };
+}
+// Quita a esa persona y libera su plaza (o su solicitud). null si ya no estaba.
+export const quitar = (registros, envio) => (envio && registros.some((r) => r.envio === envio) ? registros.filter((r) => r.envio !== envio) : null);
 
 // La clase en formato de calendario (.ics): quien se apunta la guarda en su móvil y no se le olvida.
 export function calendario(clase, ahora = Date.now()) {

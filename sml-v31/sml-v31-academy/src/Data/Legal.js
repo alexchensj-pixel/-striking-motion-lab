@@ -40,7 +40,7 @@ export const legal = {
         h: 'Cómo se envían los datos',
         texto: [
           'Reserva: al pulsar «Confirmar reserva», tu nombre, tu email, tu teléfono, el sitio y cuántos sois se envían a Calendly, y con esa reserva llegan al calendario de tu entrenador. La web no guarda una copia.',
-          'Formulario de grupo reducido: los datos se guardan en Netlify Blobs, para contar las plazas y la demanda de cada zona, y en el registro de contactos de SML en Airtable, que es donde los ve tu entrenador.',
+          'Formulario de grupo reducido: los datos se guardan en Netlify Blobs, para contar las plazas y la demanda de cada zona, y en el registro de contactos de SML en Airtable. Con tu nombre y tu contacto solo los ve tu entrenador, en su panel privado.',
           'WhatsApp: los botones abren WhatsApp con un mensaje ya escrito. No se envía nada hasta que tú pulsas enviar, y el tratamiento posterior en esa aplicación depende de sus propias condiciones.',
           'Mi SML: el acceso con tu cuenta lo gestiona Auth0. Los datos de tus clases y tu avance en SML Academy se guardan en Airtable. La conversación con el entrenador IA y su perfil, en Netlify Blobs.',
           'Entrenador IA: cada vez que le preguntas, tu mensaje, los últimos de la conversación, el perfil y tu avance en SML Academy se envían a Google (Gemini) para generar la respuesta.',

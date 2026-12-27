@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { waLink } from '../Data/Content.js';
 import Demo3D from './Demo3D.jsx';
+import GruposAdmin from './GruposAdmin.jsx';
 import LearnerExperience from './LearnerExperience.jsx';
 import Rutina from './Rutina.jsx';
 import { cuando } from './rutina.js';
@@ -66,6 +67,7 @@ export default function MiSMLDashboard({ onSessionEnded }) {
         <article className="msml__metric"><span className="msml__eyebrow">ACTIVOS</span><strong>{activeCount}</strong><small>Con estado activo en el CRM</small></article>
         <article className="msml__metric"><span className="msml__eyebrow">PENDIENTES</span><strong>{pendingCount}</strong><small>Requieren seguimiento</small></article>
       </div>
+      <GruposAdmin />
       <section className="msml__section msml__clients-section"><div className="msml__section-heading"><div><span className="msml__eyebrow">GESTIÓN DE ALUMNOS</span><h2>Alumnos</h2></div><span className="msml__count">{filteredClients.length} resultados</span></div>
         <div className="msml__client-toolbar"><label className="msml__search"><span aria-hidden="true">⌕</span><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar por nombre, estado o zona…" aria-label="Buscar alumnos" /></label><span className="msml__toolbar-note">ACCESO PRIVADO</span></div>
         {filteredClients.length ? <div className="msml__admin-list">{filteredClients.map((c, i) => <button key={c.id} type="button" className="msml__admin-client" onClick={() => abrir(c.id)}><span className="msml__client-avatar">{(c.nombre || '?').trim().split(/\s+/).slice(0,2).map(p => p[0]).join('').toUpperCase()}</span><span className="msml__client-main"><strong>{c.nombre || 'Sin nombre'}</strong><small>{[c.zona, c.formato].filter(Boolean).join(' · ') || 'Ficha de alumno'}</small></span><span className="msml__client-state"><i className={String(c.estado || '').toLocaleLowerCase('es').includes('activ') ? 'is-active' : ''}></i>{c.estado || 'Sin estado'}</span><span className="msml__client-arrow" aria-hidden="true">↗</span></button>)}</div> : <div className="msml__empty-state"><h3>No hay coincidencias</h3><p>Prueba con otro nombre, estado o zona.</p></div>}

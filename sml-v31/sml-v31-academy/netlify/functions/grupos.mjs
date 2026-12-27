@@ -4,8 +4,8 @@
 //   POST               → registra una solicitud y la pasa al CRM de SML (server/gruposCrm.js).
 //   GET  ?vista=admin  → solicitudes con contacto. Requiere cabecera x-sml-admin = SML_ADMIN_TOKEN.
 //   PUT  (admin)       → { clave, confirmado: true|false } marca/desmarca «grupo confirmado por SML».
-import { getStore } from '@netlify/blobs';
 import { agregar, calendario, registrar, ZONAS, DIAS, HORAS, FRECUENCIAS } from '../../server/demand.js';
+import { almacenGrupos } from '../../server/gruposAlmacen.js';
 import { guardarEnCrm } from '../../server/gruposCrm.js';
 
 const json = (status, data, extra = {}) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...extra } });
@@ -19,13 +19,8 @@ const readBody = async (req) => {
 };
 
 export default async (req) => {
-  const store = getStore('sml-grupos');
-  // Lectura al momento: con la normal, una solicitud recién guardada puede tardar un minuto en verse y la siguiente la borraría.
-  const lista = async (clave) => {
-    const leer = (opciones) => store.get(clave, { type: 'json', ...opciones });
-    return (await leer({ consistency: 'strong' }).catch((error) => { if (error?.name !== 'BlobsConsistencyError') throw error; return leer(); })) ?? [];
-  };
-  const almacen = { leer: () => lista('solicitudes'), escribir: (r) => store.setJSON('solicitudes', r) };
+  const almacen = almacenGrupos();
+  const { lista, guardar } = almacen;
   const leerConf = () => lista('confirmados');
   const token = process.env.SML_ADMIN_TOKEN;
   const esAdmin = !!token && req.headers.get('x-sml-admin') === token;
@@ -39,7 +34,7 @@ export default async (req) => {
     }
     return fallan;
   };
-  const reintentar = async ([primera, ...resto]) => { if (!(await alCrm([primera])).length) await store.setJSON('pendientes', resto); };
+  const reintentar = async ([primera, ...resto]) => { if (!(await alCrm([primera])).length) await guardar('pendientes', resto); };
 
   try {
     if (req.method === 'GET') {
@@ -59,7 +54,7 @@ export default async (req) => {
       const parsed = await readBody(req);
       if (parsed.error) return json(parsed.error, { error: parsed.error === 413 ? 'Solicitud demasiado grande.' : 'Solicitud no válida.' });
       const r = await registrar(parsed.value, almacen);
-      if (r.solicitud && (await alCrm([r.solicitud])).length) await store.setJSON('pendientes', [...await lista('pendientes'), r.solicitud]);
+      if (r.solicitud && (await alCrm([r.solicitud])).length) await guardar('pendientes', [...await lista('pendientes'), r.solicitud]);
       return json(r.status, r.cuerpo);
     }
     if (req.method === 'PUT') {
@@ -74,7 +69,7 @@ export default async (req) => {
       }
       const set = new Set(await leerConf());
       confirmado ? set.add([zona, dia, hora, frecuencia].join('|')) : set.delete([zona, dia, hora, frecuencia].join('|'));
-      await store.setJSON('confirmados', [...set]);
+      await guardar('confirmados', [...set]);
       return json(200, { ok: true });
     }
     return json(405, { error: 'Método no permitido.' });
