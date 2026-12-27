@@ -315,7 +315,7 @@ export const resenasGoogle = [
 export const dossierItems = [
   {
     id: 'chen', label: 'Alex Chen', titulo: 'Peleador. Entrenador.',
-    texto: ['Compito en Muay Thai y K1, y entreno dentro de un entorno con deportistas vinculados a la selección española y campeones nacionales FEKM. Cada sesión privada parte de esa misma exigencia.'],
+    texto: ['Compito en Muay Thai y K1, y entreno dentro de un entorno con deportistas vinculados a la selección española y campeones nacionales FEKM. Ese cuidado por la técnica lo llevo a cada sesión, siempre a tu ritmo.'],
   },
   {
     id: 'trayectoria', label: 'Trayectoria',

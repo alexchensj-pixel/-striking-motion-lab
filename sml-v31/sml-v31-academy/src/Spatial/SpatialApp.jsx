@@ -241,7 +241,14 @@ function App() {
     return () => window.removeEventListener('hashchange', syncTabFromHash);
   }, []);
 
-
+  // El menú del móvil también se cierra tocando fuera o con Escape.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const cerrar = (e) => { if (e.key === 'Escape' || (e.type === 'pointerdown' && !e.target.closest('.topbar'))) setMenuOpen(false); };
+    window.addEventListener('pointerdown', cerrar);
+    window.addEventListener('keydown', cerrar);
+    return () => { window.removeEventListener('pointerdown', cerrar); window.removeEventListener('keydown', cerrar); };
+  }, [menuOpen]);
 
   const go = (id) => {
     abrirOpcional(id);
@@ -307,11 +314,10 @@ function App() {
         <span className="brand-caption">STRIKING MOTION LAB<br/>MADRID</span>
       </a>
       <a className="topbar-booking" href="#reserva" onClick={(e) => { e.preventDefault(); go('reserva'); }} aria-label="Ir a reservas">RESERVAR <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 5l7 7-7 7" /></svg></a>
-      <a className="topbar-method" href="/metodo/">MÉTODO <span aria-hidden="true">↗︎</span></a>
       <button className="menu-toggle" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-controls="site-navigation" aria-label={menuOpen ? 'Cerrar navegación' : 'Abrir navegación'}><span/><span/></button>
       <nav id="site-navigation" className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Navegación principal">
         {navItems.map(([id, label]) => <button key={id} type="button" aria-current={active === id ? 'location' : undefined} onClick={() => go(id)}>{label}</button>)}
-        <a href="/academia/">Academia ↗</a><a href="/mi-sml">Mi SML ↗</a>
+        <a className="nav-metodo" href="/metodo/">Método ↗</a><a href="/academia/">Academia ↗</a><a href="/mi-sml">Mi SML ↗</a>
       </nav>
       <a className="top-index" href={waLink('Hola, quiero información sobre los entrenamientos.')} target="_blank" rel="noopener noreferrer">WHATSAPP {site.whatsappVisible}</a>
     </header>
@@ -509,7 +515,7 @@ function App() {
           <Modalidad activa={activeService === 'parejas'}>
             <article className="format-detail-card">
               <div className="format-detail-media"><img src={fotosSesion.parejas[0].src} width={fotosSesion.parejas[0].width} height={fotosSesion.parejas[0].height} alt="Sesión de entrenamiento en pareja" loading="lazy"/><span>ENTRENAMIENTO COMPARTIDO · 2 PERSONAS</span></div>
-              <div className="format-detail-copy"><p className="eyebrow">ENTRENAMIENTO COMPARTIDO</p><h3>Entrenad juntos.</h3><div className="format-service-price">{money(coupleFormat.precio)} <span>/ persona / sesión</span></div><p>{coupleFormat.texto}</p><a className="format-detail-cta" href={waLink('Hola, quiero consultar disponibilidad para entrenar en pareja.')} target="_blank" rel="noopener noreferrer">Preguntar por WhatsApp <span>↗</span></a><small>Sin permanencia · cambios con 24 h de antelación. La evaluación inicial no se descuenta en este formato.</small></div>
+              <div className="format-detail-copy"><p className="eyebrow">ENTRENAMIENTO COMPARTIDO</p><h3>Entrenad juntos.</h3><div className="format-service-price">{money(coupleFormat.precio)} <span>/ persona / sesión</span></div><p>{coupleFormat.texto}</p><a className="format-detail-cta" href={waLink('Hola, quiero consultar disponibilidad para entrenar en pareja.')} target="_blank" rel="noopener noreferrer">Preguntar por WhatsApp <span>↗</span></a><small>Sin permanencia · cambios con 24 h de antelación. Los 35{'\u00a0'}€ de una sesión individual no se descuentan en este formato.</small></div>
             </article>
           </Modalidad>
           <Modalidad activa={activeService === 'grupos'}>
@@ -533,7 +539,7 @@ function App() {
                 <img src={kitGloveImages[kitGloveColor]} alt={`Guantes de boxeo Venum ${kitGloveColor === 'black' ? 'negros' : 'azules'}`} loading="lazy" />
               </div>
               <div className="kit-color-picker" role="group" aria-label="Elige el color de los guantes">
-                <span className="kit-picker-label">COLOR DE LOS GUANTES</span>
+                <span className="kit-picker-label"><b>01</b> GUANTES · ELIGE COLOR</span>
                 <button type="button" className={`kit-color-option ${kitGloveColor === 'black' ? 'is-selected' : ''}`} aria-pressed={kitGloveColor === 'black'} onClick={() => setKitGloveColor('black')}><img src={kitGloveImages.black} alt="" /><span>Negro</span></button>
                 <button type="button" className={`kit-color-option ${kitGloveColor === 'blue' ? 'is-selected' : ''}`} aria-pressed={kitGloveColor === 'blue'} onClick={() => setKitGloveColor('blue')}><img src={kitGloveImages.blue} alt="" /><span>Azul</span></button>
               </div>

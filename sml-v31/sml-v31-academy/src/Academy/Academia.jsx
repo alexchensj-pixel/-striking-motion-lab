@@ -38,7 +38,7 @@ export default function Academia() {
   const leccion = pedida ? LECCIONES.find((l) => minusculas(l.title) === pedida) : null;
   const vista = leccion ? 'lesson' : pedida || parametros.get('view') === 'program' ? 'program' : 'home'; // si la lección no existe, el temario
   useEffect(() => { if (leccion) ver(leccion.clave); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [leccion]);
-  useEffect(() => { document.title = leccion ? `${leccion.title} | SML Academy` : 'SML Academy | Boxeo y Muay Thai desde cero | Striking Motion Lab'; }, [leccion]);
+  useEffect(() => { document.title = leccion ? `${leccion.title} | SML Academy` : 'Curso de boxeo y Muay Thai desde cero | SML Academy'; }, [leccion]);
 
   // Lo primero del curso que falta por hacer. Si no se ha abierto ninguna lección, todavía no se ha empezado.
   const siguiente = LECCIONES.find((l) => l.dia && !completadas.includes(l.clave));

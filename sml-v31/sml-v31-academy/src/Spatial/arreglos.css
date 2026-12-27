@@ -373,3 +373,7 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
   .spatial-chapter--pricing .plan-deck > .deck-card .plan-card-identity:not(#x) { font-family: 'DM Sans', sans-serif !important; font-size: 14px !important; }
   .spatial-chapter--entry .hero-spatial-console .hero-format-card:not(#x) { align-content: start !important; justify-content: flex-start !important; }
 }
+
+/* «Método» en el menú: siempre en el del móvil; en ordenador, donde cabe. */
+@media (min-width: 761px) and (max-width: 1359px) { .topbar .nav .nav-metodo:not(#x) { display: none !important; } }
+.spatial-chapter--pricing .kit-picker-label b { margin-right: 6px; color: #ff7a3d; font: inherit; font-weight: 700; }
