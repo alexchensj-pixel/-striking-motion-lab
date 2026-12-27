@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { CURSO, MODULES } from './academyContent.mjs';
 import { retrieveAcademyKnowledge } from './academyCoachKnowledge.mjs';
+import { CLIPS } from '../scripts/clips-academy.mjs';
 
 const TODAS = MODULES.flatMap((semana) => semana.lessons.map((l) => ({ ...l, semana })));
 const LECCIONES = TODAS.filter((l) => !l.tipo);
@@ -57,6 +58,14 @@ test('cada paso señala un segundo que existe en su vídeo, y en orden', () => {
     const segundos = l.clips.map((clip) => duracion(`${clip.id}.mp4`));
     l.steps.forEach((s) => { if (s.t !== undefined) assert.ok(s.t < segundos[s.clip || 0] - 0.3, `${l.title} · ${s.title}: ${s.t} s de ${segundos[s.clip || 0]} s`); });
     l.clips.forEach((_, c) => { const t = l.steps.filter((s) => s.t !== undefined && (s.clip || 0) === c).map((s) => s.t); assert.deepEqual(t, [...t].sort((a, b) => a - b), l.title); });
+  }
+});
+
+test('la foto de cada paso es el fotograma en el que se para su vídeo', () => {
+  for (const l of LECCIONES) for (const s of l.steps.filter(({ quieto }) => quieto)) {
+    const { id } = l.clips[s.clip || 0]; const n = Number(s.foto.slice(id.length + 1));
+    assert.equal(s.foto, `${id}-${n}`, `${l.title} · ${s.title}`);
+    assert.equal(CLIPS[id].pasos[n - 1][0], s.t, `${l.title} · ${s.title}`);
   }
 });
 

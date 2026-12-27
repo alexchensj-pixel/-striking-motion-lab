@@ -27,7 +27,11 @@ Extra, fuera de las cuatro semanas y solo para quien va al gimnasio: siete ejerc
 
 **Entrenamiento**: a pantalla completa, con el móvil en el suelo. El entrenador hace cada ronda en el vídeo, el reloj avisa de los descansos y al final hay tres señales para saber si pasar de semana. En la semana 1 se graba medio minuto de 1-2; en la 4 se repite y se comparan los dos vídeos.
 
-**De dónde sale**: los pasos son los rótulos de los vídeos del entrenador, y el entrenamiento 4 es su rutina en solitario. Los entrenamientos 1, 2 y 3, los tiempos de trabajo y descanso y las posturas del muñeco son una propuesta: falta que el entrenador los revise.
+**De dónde sale**: los pasos son los rótulos de los vídeos del entrenador, y el entrenamiento 4 es su rutina en solitario.
+
+Nueve lecciones están medidas en sus 11 vídeos originales, fotograma a fotograma (30 por segundo: 33 milésimas cada uno): guardia, desplazamientos, jab, cross, crochet, teep, low kick, middle kick y rodillas. De ahí salen el instante en que se para el vídeo en cada paso, la foto del paso, la postura del muñeco y la del dibujo.
+
+Son una propuesta, y falta que el entrenador los revise: los entrenamientos 1, 2 y 3, los tiempos de trabajo y descanso, los fallos típicos y las posturas del muñeco en las demás lecciones.
 
 ## Qué falta por grabar
 
@@ -35,6 +39,14 @@ Todos los vídeos son mudos. En este orden:
 
 1. **Defensa contra golpes** (esquiva y bloqueo con las manos). El curso no la tiene porque no hay vídeo.
 2. **Vídeo propio, explicado, para cinco lecciones** que ahora usan trozos de otros vídeos: uppercut, combinaciones, bloqueo de patada, manos y piernas, y salir por el lado.
-3. **La voz del entrenador en las demás**: un minuto por lección, sin rótulos encima (la web ya los escribe).
+3. **La voz del entrenador en las demás**: un minuto por lección, sin rótulos, círculos ni flechas encima (la web ya escribe los pasos).
 
-Para cambiar un vídeo basta con sustituir el archivo y ajustar sus segundos en `server/academyContent.mjs`; `npm run test:academy` avisa si algo no cuadra.
+Para que se vea mejor que ahora: a 1080p y 60 fotogramas por segundo (a cámara lenta va fluido), con la ventana detrás de la cámara y no detrás de quien enseña, y con el móvil a la altura de la cintura, sin moverlo.
+
+## Cambiar un vídeo
+
+1. Guarda el original en `material/videos-originales`, con el nombre que ya tiene.
+2. Ajusta su línea en `scripts/clips-academy.mjs` (qué trozo, qué encuadre y en qué segundo está cada paso) y ejecuta `node scripts/clips-academy.mjs <nombre>`: saca el vídeo, la portada y las fotos de los pasos.
+3. Pon los mismos segundos en `server/academyContent.mjs`.
+
+`npm run test:academy` avisa si algo no cuadra.

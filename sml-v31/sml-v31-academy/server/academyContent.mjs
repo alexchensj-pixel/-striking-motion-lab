@@ -8,9 +8,9 @@
 // - `title` es la clave de los enlaces (?lesson=…) y del progreso guardado en la ficha: no cambiarlo. Para mostrar otro nombre, `nombre`.
 // - `clave` es la del progreso guardado en el dispositivo. Las que llevan números vienen de la primera versión: no cambiarlas.
 // - `id` da nombre a su miniatura (mini-id.webp). `dia`: día de la semana en el que toca.
-// - `clips`: `id` es el archivo (id.mp4 / id.jpg). Los verticales llevan `y`, qué parte se ve (0 = arriba, 100 = abajo), y a veces
-//   `ratio`, la proporción visible, y `cerca`, el centro del cuerpo (x, y en %) y el aumento del botón «De cerca». Los que no llevan
-//   `y` ya están recortados (scripts/clips-academy.mjs). `lento`: empieza a media velocidad.
+// - `clips`: `id` es el archivo (id.mp4 / id.jpg). Salen recortados de scripts/clips-academy.mjs. Los tres que siguen enteros llevan
+//   `y`, qué parte se ve (0 = arriba, 100 = abajo), y a veces `ratio`, la proporción visible, y `cerca`, el centro del cuerpo (x, y
+//   en %) y el aumento del botón «De cerca». `lento`: empieza a media velocidad.
 // - `steps[].t`: segundo del vídeo en el que se ve ese paso; `clip`, en qué vídeo (0 si no se indica); `foto`, su miniatura;
 //   `quieto`: al tocarlo, el vídeo se para en esa postura.
 // - `lamina.marcas`: rótulos escritos sobre el dibujo, con el número de su paso. `x`,`y` = sitio del número; `a` = punto del
@@ -50,12 +50,12 @@ export const MODULES = [
         title: 'La guardia', short: 'Tu posición de partida',
         key: 'Todo sale de aquí y todo vuelve aquí: te mueves, pegas y recuperas la guardia.',
         objective: 'Colocarte de forma que puedas protegerte, moverte y pegar sin perder el equilibrio.',
-        clips: [{ id: 'guardia', title: 'La guardia en cuatro pasos', y: 6, cerca: [42, 62, 2.3] }],
+        clips: [{ id: 'guardia', title: 'La guardia en cuatro pasos' }],
         steps: [
-          { title: 'Abre la pierna dominante', text: 'Es con la que chutarías un balón. Se queda detrás, con los hombros alineados con las rodillas.', t: 0 },
-          { title: 'Orienta los pies', text: 'El de atrás mira un poco hacia fuera, en diagonal: así patearás más rápido. El de delante, al frente.', t: 3.9 },
-          { title: 'Baja y protégete', text: 'Flexiona un poco las rodillas. Manos arriba, como si te pusieras una cinta alrededor de la cabeza. Codos cerrados, tocando las costillas.', t: 8.4 },
-          { title: 'Carga el peso atrás', text: 'Entre el 70 y el 80 % en la pierna de atrás. La de delante queda ligera para bloquear una patada baja o mantener la distancia con un teep (patada frontal).', t: 13 },
+          { title: 'Abre la pierna dominante', text: 'Es con la que chutarías un balón. Se queda detrás, con los hombros alineados con las rodillas.', t: 0, foto: 'guardia-1' },
+          { title: 'Orienta los pies', text: 'El de atrás mira un poco hacia fuera, en diagonal: así patearás más rápido. El de delante, al frente.', t: 4, foto: 'guardia-2' },
+          { title: 'Baja y protégete', text: 'Flexiona un poco las rodillas. Manos arriba, como si te pusieras una cinta alrededor de la cabeza. Codos cerrados, tocando las costillas.', t: 8, foto: 'guardia-3' },
+          { title: 'Carga el peso atrás', text: 'Entre el 70 y el 80 % en la pierna de atrás. La de delante queda ligera para bloquear una patada baja o mantener la distancia con un teep (patada frontal).', t: 13, foto: 'guardia-4' },
         ],
         lamina: { img: 'guardia', marcas: [
           { n: 1, t: 'Pierna dominante, detrás', x: 26, y: 60, a: [41, 70] },
@@ -84,10 +84,10 @@ export const MODULES = [
         title: 'Los desplazamientos', short: 'Moverte sin perder la guardia',
         key: 'Primero se mueve el pie más cercano a donde vas. Después acompaña el otro.',
         objective: 'Ir hacia delante, hacia atrás y a los lados sin cruzar los pies.',
-        clips: [{ id: 'desplazamientos', title: 'Primero el pie más cercano', y: 30, cerca: [48, 62, 2.2] }],
+        clips: [{ id: 'desplazamientos', title: 'Primero el pie más cercano' }],
         steps: [
-          { title: 'Mueve el pie más cercano', text: 'Si vas hacia delante, el de delante. Si vas hacia atrás, el de atrás. A un lado, el de ese lado.' },
-          { title: 'Acompaña con el otro', text: 'Avanza lo mismo que el primero para recuperar la postura. Vuelves a estar en guardia.' },
+          { title: 'Mueve el pie más cercano', text: 'Si vas hacia delante, el de delante. Si vas hacia atrás, el de atrás. A un lado, el de ese lado.', t: 2.78, foto: 'desplazamientos-1', quieto: true },
+          { title: 'Acompaña con el otro', text: 'Avanza lo mismo que el primero para recuperar la postura. Vuelves a estar en guardia.', t: 3.25, foto: 'desplazamientos-2', quieto: true },
         ],
         lamina: { img: 'pies' },
         drill: { text: 'Pasos cortos. Para un segundo después de cada uno y mira tus pies.', trabajo: 40, descanso: 20, series: ['Adelante y atrás', 'A un lado y al otro', 'Cambia de dirección cada tres pasos', 'Como quieras, sin bajar las manos'] },
@@ -111,15 +111,15 @@ export const MODULES = [
         key: 'La fuerza no sale del brazo: sale de impulsarte con el pie de atrás.',
         objective: 'Lanzar el jab con un paso corto y volver a la guardia.',
         clips: [
-          { id: 'jab-1', title: 'El jab con pasito corto', y: 58, ratio: '2/3', cerca: [47, 61, 2.2] },
-          { id: 'jab-2', title: 'La rodilla y el paso', y: 75, cerca: [44, 62, 2.1] },
+          { id: 'jab-1', title: 'El jab con pasito corto', lento: true },
+          { id: 'jab-2', title: 'La rodilla y el paso', lento: true },
         ],
         steps: [
-          { title: 'Da un pasito corto', text: 'Avanza a la vez que sacas la mano de delante, como si te impulsaras hacia delante.', t: 0 },
-          { title: 'Cubre el mentón', text: 'Los nudillos quedan alineados con el hombro, a la altura de la barbilla.', t: 3.5 },
-          { title: 'Gira el puño al final', text: 'Solo un poco, para conectar con los dos primeros nudillos: el índice y el corazón.', t: 7.7 },
-          { title: 'Impúlsate con el pie de atrás', text: 'De ahí viene la fuerza.', t: 7.7 },
-          { title: 'Vigila la rodilla', text: 'La de delante se queda por detrás del pie. Si la pasa, el paso ha sido demasiado largo.', clip: 1, t: 0 },
+          { title: 'Da un pasito corto', text: 'Avanza a la vez que sacas la mano de delante, como si te impulsaras hacia delante.', t: 0.55, foto: 'jab-1-1', quieto: true },
+          { title: 'Cubre el mentón', text: 'Los nudillos quedan alineados con el hombro, a la altura de la barbilla.', t: 0.72, foto: 'jab-1-2', quieto: true },
+          { title: 'Gira el puño al final', text: 'Solo un poco, para conectar con los dos primeros nudillos: el índice y el corazón.', t: 0.88, foto: 'jab-1-3', quieto: true },
+          { title: 'Impúlsate con el pie de atrás', text: 'De ahí viene la fuerza.', t: 1.02, foto: 'jab-1-4', quieto: true },
+          { title: 'Vigila la rodilla', text: 'La de delante se queda por detrás del pie. Si la pasa, el paso ha sido demasiado largo.', clip: 1, t: 0.95, foto: 'jab-2-1', quieto: true },
         ],
         lamina: { img: 'jab', marcas: [
           { n: 1, t: 'Pasito corto', x: 68, y: 94, a: [49.5, 96] },
@@ -149,21 +149,18 @@ export const MODULES = [
         title: 'Cross (directo trasero)', nombre: 'Cross', short: 'Tu golpe de potencia',
         key: 'La potencia viene de la cadena: pie, cadera, torso y brazo.',
         objective: 'Pegar con todo el cuerpo, empezando por el pie de atrás.',
-        clips: [
-          { id: 'cross-1', title: 'La secuencia completa', y: 32, cerca: [44, 66, 2] },
-          { id: 'cross-2', title: 'La cadena, visto de frente', y: 32, cerca: [43, 66, 2.1] },
-        ],
+        clips: [{ id: 'cross', title: 'La secuencia completa', lento: true }],
         steps: [
-          { title: 'Pie', text: 'Empuja el suelo con la pierna de atrás y gira el pie. Ahí empieza la fuerza.', clip: 1, t: 3.6 },
-          { title: 'Cadera', text: 'Rota fuerte. Es lo que arrastra al resto del cuerpo.', clip: 1, t: 3.6 },
-          { title: 'Torso y hombro', text: 'El torso sigue a la cadera y el hombro de atrás sale hacia delante, acompañando el golpe.', t: 0 },
-          { title: 'Brazo', text: 'Se estira del todo al final. Impacta y vuelve a la guardia.', t: 3.7 },
+          { title: 'Pie', text: 'Empuja el suelo con la pierna de atrás y gira el pie. El talón se levanta. Ahí empieza la fuerza.', t: 0.52, foto: 'cross-1', quieto: true },
+          { title: 'Cadera', text: 'Rota fuerte. Es lo que arrastra al resto del cuerpo.', t: 0.62, foto: 'cross-2', quieto: true },
+          { title: 'Torso y hombro', text: 'El torso sigue a la cadera y el hombro de atrás sale hacia delante, acompañando el golpe. La espalda sigue recta.', t: 0.68, foto: 'cross-3', quieto: true },
+          { title: 'Brazo', text: 'Gira el puño mientras el brazo se estira del todo. Impacta y vuelve a la guardia.', t: 0.82, foto: 'cross-4', quieto: true },
         ],
         lamina: { img: 'cross', cadena: true, marcas: [
           { n: 1, t: 'El pie empuja y gira', x: 24, y: 74, a: [22, 95] },
           { n: 2, t: 'La cadera rota', x: 66, y: 68, a: [38, 70] },
-          { n: 3, t: 'Sale el hombro', x: 31, y: 26, a: [48, 44] },
-          { n: 4, t: 'El brazo se estira al final', x: 70, y: 22, a: [74.5, 43] },
+          { n: 3, t: 'Sale el hombro', x: 26, y: 26, a: [43.6, 41] },
+          { n: 4, t: 'El brazo se estira al final', x: 68, y: 20, a: [69.6, 39.5] },
         ] },
         drill: { text: 'Lento. Nota cada parte: pie, cadera, torso y brazo.', trabajo: 40, descanso: 20, series: ['Solo el pie y la cadera', 'Cross muy lento', 'Cross y vuelta a la guardia', 'Jab y cross'] },
         commonErrors: [
@@ -188,9 +185,9 @@ export const MODULES = [
         objective: 'Juntar la guardia, los pasos, el jab y el cross en seis rondas.',
         trabajo: 40, descanso: 20,
         steps: [
-          { title: 'Muévete en guardia', text: 'Adelante, atrás y a los lados. Así entras en calor.', clip: 'moverse' },
+          { title: 'Muévete en guardia', text: 'Adelante, atrás y a los lados. Así entras en calor.', clip: 'desplazamientos' },
           { title: 'Jab', text: 'La mano va y vuelve a la cara.', clip: 'jab-serie' },
-          { title: 'Cross', text: 'Empieza en el pie. Si no gira, ve más despacio.', clip: 'cross-serie' },
+          { title: 'Cross', text: 'Empieza en el pie. Si no gira, ve más despacio.', clip: 'cross' },
           { title: 'Entra y sal', text: 'Un paso adelante y otro atrás, siempre en guardia. La escalera no hace falta.', clip: 'nivel-1' },
           { title: '1-2', text: 'Jab y cross, seguidos.', clip: 'uno-dos' },
           { title: 'Entra con 1-2', text: 'Pisa, jab, cross y fuera.', clip: 'nivel-3' },
@@ -214,27 +211,32 @@ export const MODULES = [
         id: 'crochet', clave: '0-4', dia: 1,
         title: 'Crochet (hook)', nombre: 'Crochet', short: 'El golpe que entra por el lado',
         key: 'El pie empuja, la cadera gira y el brazo acompaña.',
-        objective: 'Dar un golpe curvo y corto usando el giro de la cadera.',
-        clips: [{ id: 'crochet', title: 'El giro y la altura del brazo', y: 30, cerca: [42, 66, 2.3] }],
+        objective: 'Dar un golpe curvo y corto con cada mano, usando el giro de la cadera.',
+        clips: [
+          { id: 'crochet', title: 'Con la mano de delante', lento: true },
+          { id: 'crochet-atras', title: 'Con la mano de atrás', lento: true },
+        ],
         steps: [
-          { title: 'Empuja con el pie de delante', text: 'Apriétalo contra el suelo: ahí empieza el giro.', t: 0 },
-          { title: 'Gira la cadera', text: 'Al girar, el peso pasa del pie de delante al de atrás.', t: 0 },
-          { title: 'Brazo a la altura de la barbilla', text: 'Más o menos. Con el codo doblado y el puño firme.', t: 4.5 },
+          { title: 'Empuja con el pie de delante', text: 'Apriétalo contra el suelo: el talón se levanta y ahí empieza el giro.', t: 1.02, foto: 'crochet-1', quieto: true },
+          { title: 'Gira la cadera', text: 'Al girar, el peso pasa del pie de delante al de atrás.', t: 1.08, foto: 'crochet-2', quieto: true },
+          { title: 'Brazo a la altura de la barbilla', text: 'Más o menos. Con el codo doblado y el puño firme.', t: 1.18, foto: 'crochet-3', quieto: true },
+          { title: 'Con la otra mano, gira el pie de atrás', text: 'Es lo mismo, pero ahora empuja el pie de atrás. La cadera rota fuerte detrás de él.', clip: 1, t: 0.25, foto: 'crochet-atras-1', quieto: true },
+          { title: 'El hombro acompaña', text: 'El hombro de atrás sale con el golpe. No lo empujes solo con el brazo.', clip: 1, t: 0.48, foto: 'crochet-atras-2', quieto: true },
         ],
         lamina: { img: 'crochet', marcas: [
           { n: 1, t: 'Empuja con el pie de delante', x: 70, y: 86, a: [62.5, 96] },
           { n: 2, t: 'La cadera gira', x: 23, y: 66, a: [36, 77] },
           { n: 3, t: 'Codo doblado, a la altura de la barbilla', x: 72, y: 26, a: [68.5, 45] },
         ] },
-        drill: { text: 'Con la mano de delante. Nota cómo el peso cambia de pie.', trabajo: 40, descanso: 20, series: ['Solo el giro, con las manos en la cara', 'Crochet lento', 'Crochet y vuelta a la guardia', 'Cross y crochet'] },
+        drill: { text: 'Primero el giro; el brazo viene después. Nota cómo el peso cambia de pie.', trabajo: 40, descanso: 20, series: ['Solo el giro, con las manos en la cara', 'Crochet con la mano de delante', 'Crochet con la mano de atrás', 'Cross y crochet de delante'] },
         commonErrors: [
           { clip: 'error-crochet', error: 'Abres mucho el brazo.', correction: 'Mantén el codo doblado. Es un golpe corto.' },
           { error: 'Pegas con el brazo y la cadera se queda quieta.', correction: 'Exagera el giro a cámara lenta y deja que el brazo vaya detrás.' },
         ],
         check: [
-          'Noto cómo empuja el pie de delante.',
+          'Noto cómo empuja el pie del mismo lado que la mano.',
           'El brazo va a la altura de la barbilla.',
-          'Termino con el peso atrás y la guardia arriba.',
+          'Termino en equilibrio y con la guardia arriba.',
         ],
         integrate: 'Cross y crochet seguidos. El giro de uno prepara el del otro.',
         foundation: [
@@ -403,12 +405,12 @@ export const MODULES = [
         title: 'Frontales / Teep', nombre: 'Teep', short: 'La patada frontal que marca la distancia',
         key: 'Rodilla a la altura de la cintura y estiras con un golpe seco.',
         objective: 'Empujar con la planta del pie y mantener a la otra persona lejos.',
-        clips: [{ id: 'teep', title: 'Carga y extensión', y: 22, cerca: [50, 62, 2] }],
+        clips: [{ id: 'teep', title: 'Carga y extensión' }],
         steps: [
-          { title: 'Carga el peso atrás', text: 'Entre el 80 y el 90 % en el pie de atrás. Inclina un poco el tronco hacia atrás para mantener el equilibrio.', t: 0 },
-          { title: 'Sube la rodilla', text: 'La de delante, a la altura de la cintura.', t: 0.8 },
-          { title: 'Estira la pierna', text: 'Impacta con la bola del pie, la almohadilla que hay detrás de los dedos. Un golpe seco.', t: 1.8 },
-          { title: 'Recoge', text: 'La pierna vuelve y recuperas la guardia.', t: 2.8 },
+          { title: 'Carga el peso atrás', text: 'Entre el 80 y el 90 % en el pie de atrás. Inclina un poco el tronco hacia atrás para mantener el equilibrio.', t: 0.65, foto: 'teep-1', quieto: true },
+          { title: 'Sube la rodilla', text: 'La de delante, a la altura de la cintura.', t: 1.05, foto: 'teep-2', quieto: true },
+          { title: 'Estira la pierna', text: 'Impacta con la bola del pie, la almohadilla que hay detrás de los dedos. Un golpe seco. El tronco se echa hacia atrás para compensar.', t: 1.62, foto: 'teep-3', quieto: true },
+          { title: 'Recoge', text: 'Dobla otra vez la rodilla, baja el pie y recupera la guardia.', t: 2.02, foto: 'teep-4', quieto: true },
         ],
         lamina: { img: 'teep', marcas: [
           { n: 1, t: 'El 80-90 % del peso, aquí', x: 24, y: 80, a: [36, 93] },
@@ -435,12 +437,12 @@ export const MODULES = [
         title: 'Low kick (patada baja)', nombre: 'Low kick', short: 'La patada a la pierna',
         key: 'Primero sales en diagonal con el pie de delante. La patada viene después.',
         objective: 'Salir en diagonal, cargar el peso y patear con la tibia.',
-        clips: [{ id: 'low-kick', title: 'La salida en diagonal y la patada', y: 45, cerca: [46, 66, 2.1] }],
+        clips: [{ id: 'low-kick', title: 'La salida en diagonal y la patada' }],
         steps: [
-          { title: 'Sal en diagonal', text: 'Avanza con el pie de delante hacia fuera, no recto.', t: 0 },
-          { title: 'Carga el peso en ese pie', text: 'El 90 % va ahí. La otra pierna queda libre para patear.', t: 4.2 },
-          { title: 'Gira y patea', text: 'La cadera gira y la tibia entra en diagonal, hacia abajo.', t: 9.2 },
-          { title: 'Vuelve a la guardia', text: 'Recoge la pierna y colócate antes de repetir.', t: 10 },
+          { title: 'Sal en diagonal', text: 'Avanza con el pie de delante hacia fuera, no recto. Apóyalo ya abierto, con la punta hacia fuera.', t: 0.35, foto: 'low-kick-1', quieto: true },
+          { title: 'Carga el peso en ese pie', text: 'El 90 % va ahí, con la rodilla doblada. La otra pierna queda libre para patear.', t: 0.55, foto: 'low-kick-2', quieto: true },
+          { title: 'Gira y patea', text: 'La cadera gira y la tibia entra en diagonal, hacia abajo. Al aire, la pierna sigue hasta cruzar al otro lado.', t: 2.95, foto: 'low-kick-3', quieto: true },
+          { title: 'Vuelve a la guardia', text: 'Recoge la pierna y colócate antes de repetir.', t: 4.45, foto: 'low-kick-4', quieto: true },
         ],
         lamina: { img: 'low-kick', marcas: [
           { n: 1, t: 'Pie de delante, en diagonal', x: 25, y: 84, a: [39, 92] },
@@ -468,12 +470,12 @@ export const MODULES = [
         title: 'Middle kick (patada media)', nombre: 'Middle kick', short: 'La patada al cuerpo',
         key: 'Te elevas de puntillas, metes la cintura y sueltas la pierna.',
         objective: 'Patear a media altura con la fuerza de la cadera.',
-        clips: [{ id: 'middle-kick', title: 'La patada en cuatro tiempos', y: 45, cerca: [55, 63, 2.1] }],
+        clips: [{ id: 'middle-kick', title: 'La patada en cuatro tiempos' }],
         steps: [
-          { title: 'Avanza con el pie de delante', text: 'Un paso corto. Ese pie va a ser tu apoyo.', t: 0 },
-          { title: 'Elévate de puntillas', text: 'Así el pie puede girar y la cadera sube.', t: 3.5 },
-          { title: 'Mete la cintura', text: 'Rótala hacia donde va la patada.', t: 7.1 },
-          { title: 'Suelta la pierna', text: 'Relajada. Después recógela y vuelve a la guardia.', t: 10.2 },
+          { title: 'Avanza con el pie de delante', text: 'Un paso corto. Ese pie va a ser tu apoyo.', t: 0, foto: 'middle-kick-1' },
+          { title: 'Elévate de puntillas', text: 'Así el pie puede girar y la cadera sube.', t: 2.2, foto: 'middle-kick-2' },
+          { title: 'Mete la cintura', text: 'Rótala hacia donde va la patada.', t: 6.8, foto: 'middle-kick-3' },
+          { title: 'Suelta la pierna', text: 'Relajada. Para equilibrarte, el tronco se inclina hacia atrás y el brazo de atrás se estira hacia delante. Después recoge la pierna y vuelve a la guardia.', t: 9.8, foto: 'middle-kick-4' },
         ],
         lamina: { img: 'middle-kick', marcas: [
           { n: 1, t: 'Paso corto', x: 23, y: 86, a: [35.5, 92] },
@@ -509,7 +511,7 @@ export const MODULES = [
           { title: 'Frontales', text: 'Teeps seguidos: rodilla a la cintura y estira. Alterna las piernas.', clip: 'frontales-serie' },
           { title: 'Low kick', text: 'Sal en diagonal y patea. A mitad de la ronda, cambia de pierna.', clip: 'low-kick-serie' },
           { title: 'Middle kick', text: 'De puntillas y con la cintura. Alterna las piernas.', clip: 'patadas-serie' },
-          { title: 'Teep y un paso atrás', text: 'Frena, recoge y aléjate.', clip: 'teep-serie' },
+          { title: 'Teep y un paso atrás', text: 'Frena, recoge y aléjate.', clip: 'teep' },
           { title: '1-2 y low kick', text: 'Primero las manos; la patada, sin parar.', clip: 'low-kick-serie' },
           { title: '1-2 y middle', text: 'Vuelve a la guardia antes de repetir.', clip: 'middle-serie' },
         ],
@@ -533,17 +535,17 @@ export const MODULES = [
         title: 'Rodillas', short: 'Potencia de cerca',
         key: 'La rodilla no solo sube: entra hacia delante con la cintura.',
         objective: 'Dar un rodillazo con la cadera, no solo con la pierna.',
-        clips: [{ id: 'rodillas', title: 'La entrada y la rodilla', y: 32, cerca: [46, 66, 2] }],
+        clips: [{ id: 'rodillas', title: 'La entrada y la rodilla' }],
         steps: [
-          { title: 'Avanza y elévate', text: 'Da un paso con el pie de delante mientras subes de puntillas. Entre el 60 y el 70 % del peso va a ese pie.', t: 0 },
-          { title: 'Mete la cintura', text: 'La cadera entra hacia delante. Ahí está la fuerza.', t: 3.4 },
-          { title: 'Afila la rodilla', text: 'Lleva el talón hacia el trasero, como si quisieras tocarlo. La rodilla llega en punta.', t: 7.2 },
-          { title: 'Vuelve a la guardia', text: 'Baja la pierna con control y colócate.', t: 9.6 },
+          { title: 'Avanza y elévate', text: 'Da un paso con el pie de delante mientras subes de puntillas. Entre el 60 y el 70 % del peso va a ese pie.', t: 0, foto: 'rodillas-1' },
+          { title: 'Mete la cintura', text: 'La cadera entra hacia delante y el tronco se echa hacia atrás. Ahí está la fuerza.', t: 4, foto: 'rodillas-2' },
+          { title: 'Afila la rodilla', text: 'Lleva el talón hacia el trasero, como si quisieras tocarlo. La rodilla llega en punta.', t: 6.3, foto: 'rodillas-3' },
+          { title: 'Vuelve a la guardia', text: 'Baja la pierna con control y colócate.', t: 8.8, foto: 'rodillas-4' },
         ],
         lamina: { img: 'rodillas', marcas: [
           { n: 1, t: 'De puntillas, con el 60-70 % del peso', x: 22, y: 82, a: [36, 92.5] },
           { n: 2, t: 'La cintura entra', x: 22, y: 30, a: [36.5, 38] },
-          { n: 3, t: 'Talón hacia el trasero', x: 22, y: 56, a: [46.5, 60] },
+          { n: 3, t: 'Talón hacia el trasero', x: 21, y: 55, a: [42, 53] },
         ] },
         drill: { text: 'Paso, puntillas, rodilla y vuelta.', trabajo: 40, descanso: 20, series: ['Paso y puntillas', 'Añade la rodilla', 'Con la otra pierna', '1-2 y rodilla'] },
         commonErrors: [
