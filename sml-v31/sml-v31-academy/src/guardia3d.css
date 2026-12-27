@@ -60,4 +60,17 @@
 .phase-cue.es-mal b{color:#ff7e90}.phase-cue.es-mal b+b,.phase-cue.es-mal b:last-of-type{color:#fff}
 .technique-columns li b{font-weight:500;color:#e9edf2}
 .labcontrols button:focus-visible,.phasegrid button:focus-visible,.academy-lesson:focus-visible,.academy-links a:focus-visible{outline:2px solid #ffd666;outline-offset:2px}
-@media(max-width:600px){.viewerlabel{top:auto;bottom:12px;left:14px}.camcontrols button{min-width:0;padding-inline:4px}.playcontrols button{min-width:calc(33.33% - 6px);padding-inline:6px}.movecontrols{gap:8px}.movecontrols button{min-width:calc(25% - 6px);padding-inline:3px}}
+@media(max-width:600px){.viewerlabel{top:auto;bottom:12px;left:14px}.viewerlabel span{display:none}.camcontrols button{min-width:0;padding-inline:4px}.playcontrols button{min-width:calc(33.33% - 6px);padding-inline:6px}.movecontrols{gap:8px}.movecontrols button{min-width:calc(25% - 6px);padding-inline:3px}}
+
+/* Letra más grande donde no se leía, sobre todo dentro de una lección o de Mi SML. */
+.phaseguide>strong,.academy-links-head span{color:#e65a6e}
+.viewerlabel,.technique-head span,.academy-lesson>span{font-size:11px;letter-spacing:.08em}
+.lab3d .viewerlegend{font-size:11px}
+.lab3d.is-embed .phaseguide>strong{font-size:10.5px}
+.lab3d.is-embed .phasegrid{margin:9px 0}
+.lab3d.is-embed .phasegrid button{padding:7px 4px;font-size:10.5px}
+.lab3d.is-embed .labcontrols button{padding:7px 6px;font-size:11px}
+.lab3d.is-embed .phase-scrub{font-size:11px;gap:6px}
+.phase-scrub input{margin:3px 0}
+.lab3d.is-embed .phase-cue{font-size:12.5px}
+@media(max-width:285px){.lab3d.is-embed{padding:6px}.lab3d.is-embed .viewer{height:230px;min-height:230px;max-height:230px}.lab3d.is-embed .phaseguide{padding:9px 7px}.lab3d.is-embed .phasegrid button{padding:7px 2px;font-size:10px}.lab3d.is-embed .labcontrols button{padding:7px 2px;font-size:10px;min-width:0}.lab3d.is-embed .camcontrols{gap:4px}.lab3d.is-embed .camcontrols button{padding-inline:0}.lab3d.is-embed .playcontrols button{min-width:calc(33.33% - 5px)}.lab3d.is-embed .phase-cue{font-size:11.5px}}

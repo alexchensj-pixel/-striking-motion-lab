@@ -39,4 +39,5 @@
 .msml-ai-disclaimer a,.msml-ai-disclaimer button{padding:0;border:0;background:none;color:#e7e8eb;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .msml .msml-learn__error{margin:0 14px 14px}
 .msml .msml-ai-message>span{color:rgba(255,255,255,.6);font-size:10px}
-@media(max-width:600px){.msml .msml-ai-exercise-state{font-size:9px}}
+.msml .msml-ai-exercise-kicker,.msml .msml-ai-exercise-state{font-size:10.5px;letter-spacing:.08em}
+@media(max-width:600px){.msml .msml-ai-message.is-coach{max-width:100%}.msml .msml-ai-message .msml-ai-visual-demo{padding:9px 4px}.msml-ai-message .msml-ai-visual-demo>:not(iframe){margin-inline:5px}}

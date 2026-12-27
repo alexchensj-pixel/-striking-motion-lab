@@ -63,7 +63,7 @@ function Viewer({ move, seek, playing, speed, cam, opts, bien, onProgress }) {
     <canvas ref={fondoRef} aria-hidden="true" />
     <div className="viewermuneco" ref={cajaRef} role="img" aria-label={`Muñeco 3D: ${MOVES[move].label}${bien ? '' : ', el fallo típico'}`} onPointerDown={down} onPointerMove={moveEv} onPointerUp={up} onPointerCancel={up} />
     <canvas ref={marcasRef} aria-hidden="true" />
-    <div className="viewerlabel">MUÑECO DE REFERENCIA <span>· ARRASTRA PARA GIRAR</span></div>
+    <div className="viewerlabel"><span>MUÑECO DE REFERENCIA · </span>ARRASTRA PARA GIRAR</div>
     <div className="viewerlegend"><i className="lg-l" />Izq. (adelante)<i className="lg-r" />Der. (atrás)</div>
     {estado === 'cargando' && <p className="viewerestado" role="status">Preparando el muñeco…</p>}
     {estado === 'sin3D' && <div className="viewerestado es-video">{video && <video key={video} src={video} controls muted loop playsInline aria-label="A la izquierda, el fallo. A la derecha, cómo se hace." />}<p>Este navegador no puede mostrar el muñeco en 3D.</p></div>}
