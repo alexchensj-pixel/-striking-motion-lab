@@ -5,6 +5,7 @@ import { agregar, registrar } from './server/demand.js';
 import { atender, cabeceras } from './server/miSml.js';
 import { configurado, crearVerificador } from './server/miSmlAuth.js';
 import * as airtable from './server/miSmlAirtable.js';
+import { existingPlans } from './src/Data/Programs.js';
 
 // Solo `npm run dev`: API de demanda EN MEMORIA con la misma lógica que la función de Netlify (server/demand.js).
 // Empieza vacía y se pierde al reiniciar. No carga datos de ejemplo. En producción se usa netlify/functions/grupos.mjs.
@@ -71,24 +72,51 @@ const ratingJsonLd = () => ({
   },
 });
 
-export default defineConfig({
+// Precios de Google y WhatsApp (index.html): salen de Data/Programs.js, el mismo sitio del que los lee la web.
+const preciosHtml = () => ({
+  name: 'sml-precios-html',
+  transformIndexHtml: {
+    order: 'pre',
+    handler(html) {
+      const sueltas = { '1-1': 'Sesión individual 1:1, 60 minutos', duo: 'Sesión en pareja, por persona', grupo: 'Sesión en grupo reducido, por persona' };
+      const formatos = existingPlans.filter((p) => p.tipo === 'formato').map((p) => p.precio);
+      const ofertas = existingPlans.map((p) => ({
+        '@type': 'Offer',
+        name: sueltas[p.id] || `Plan mensual ${p.nombre}, ${p.sesionesSemana} ${p.sesionesSemana === 1 ? 'sesión' : 'sesiones'} 1:1 por semana`,
+        price: p.precio,
+        priceCurrency: 'EUR',
+      }));
+      return html
+        .replaceAll('__SML_PRECIO__', existingPlans.find((p) => p.id === '1-1').precio)
+        .replace('__SML_RANGO__', `${Math.min(...formatos)}–${Math.max(...formatos)} € por persona y sesión`)
+        .replace('"__SML_OFERTAS__"', JSON.stringify(ofertas));
+    },
+  },
+});
+
+export default defineConfig(({ isSsrBuild }) => ({
   base: process.env.BASE_PATH || '/',
-  plugins: [react(), devGrupos(), devMiSml(), ratingJsonLd()],
+  plugins: [react(), devGrupos(), devMiSml(), ratingJsonLd(), preciosHtml()],
   assetsInclude: ['**/*.glb', '**/*.gltf', '**/*.hdr', '**/*.ktx2'],
   build: {
     target: 'es2020',
     outDir: 'dist',
     emptyOutDir: true,
     chunkSizeWarningLimit: 900,
-    rollupOptions: {
+    // La lista de trozos la usa scripts/generate-route-seo.mjs (y la borra): así cada página pide lo suyo desde el principio.
+    manifest: !isSsrBuild,
+    rollupOptions: isSsrBuild ? undefined : {
       input: {
         main: new URL('./index.html', import.meta.url).pathname,
         guardia3d: new URL('./guardia-3d.html', import.meta.url).pathname,
       },
       output: {
-        manualChunks: {
-          three: ['three', '@react-three/fiber'],
-          gsap: ['gsap'],
+        // React va aparte: si comparte trozo con three, la portada espera a que baje todo el 3D antes de poder usarse.
+        manualChunks(id) {
+          if (/node_modules\/(react|react-dom|scheduler)\/|commonjsHelpers|vite\/preload-helper/.test(id)) return 'react';
+          if (/node_modules\/(three\/build|@react-three|react-reconciler|its-fine|suspend-react|react-use-measure)\//.test(id)) return 'three';
+          if (/node_modules\/gsap\//.test(id)) return 'gsap';
+          return undefined;
         },
       },
     },
@@ -110,4 +138,4 @@ export default defineConfig({
     strictPort: true,
     allowedHosts: true,
   },
-});
+}));

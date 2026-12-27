@@ -1,0 +1,56 @@
+// Reserva de la sesión privada en Calendly. Lo que comparten las dos funciones de Netlify, sin claves ni red, para poder probarlo.
+export const API = 'https://api.calendly.com';
+export const EVENTO = `${API}/event_types/f186c458-fd6d-46cc-bcc3-9992e7d7e3c5`;
+// Pregunta opcional del evento «Entrenamiento 1:1» en Calendly. Ahí llega la zona que escribe el cliente.
+export const PREGUNTA = 'Cuéntenos algo que nos ayude a prepararnos para la reunión.';
+const DIA = 24 * 60 * 60 * 1000;
+export const MAX_DIAS = 31; // límite de Calendly por consulta
+
+// Tramo que se consulta: siempre en el futuro. { vacio } si ya ha pasado entero; { error } si las fechas no valen.
+export function tramo(inicio, fin, ahora = Date.now()) {
+  const desde = new Date(inicio || '').getTime();
+  const hasta = new Date(fin || '').getTime();
+  if (!Number.isFinite(desde) || !Number.isFinite(hasta) || hasta <= desde) return { error: 'Rango de fechas no válido.' };
+  const start = Math.max(desde, ahora + 60_000);
+  if (hasta <= start) return { vacio: true };
+  if (hasta - start > MAX_DIAS * DIA) return { error: 'Rango de fechas no válido.' };
+  return { start: new Date(start), end: new Date(hasta) };
+}
+
+// Lo que manda el formulario, limpio. { error } con una frase para el cliente si falta algo.
+export function validar(body, ahora = Date.now()) {
+  if (body?.privacyAccepted !== true) return { error: 'Marca la casilla de la política de privacidad para continuar.' };
+  const name = String(body?.name || '').trim();
+  const email = String(body?.email || '').trim().toLowerCase();
+  const zona = String(body?.zona || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  const start = new Date(body?.start_time || '');
+  if (name.length < 2 || name.length > 120) return { error: 'Escribe tu nombre.' };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return { error: 'Revisa tu correo: ahí te llega la confirmación.' };
+  if (!Number.isFinite(start.getTime()) || start.getTime() <= ahora) return { error: 'Esa hora ya ha pasado. Elige otra.' };
+  return { name, email, zona, start };
+}
+
+export const cuerpo = ({ name, email, start, zona }) => ({
+  event_type: EVENTO,
+  start_time: start.toISOString(),
+  invitee: { name, email, timezone: 'Europe/Madrid' },
+  ...(zona ? { questions_and_answers: [{ question: PREGUNTA, answer: `Zona: ${zona}`, position: 0 }] } : {}),
+});
+
+const partes = (payload) => (Array.isArray(payload?.details) ? payload.details.slice(0, 5) : [])
+  .map((d) => ({ code: String(d?.code || '').slice(0, 80), parameter: String(d?.parameter || '').slice(0, 100) }));
+
+// Calendly no reconoce la pregunta (por ejemplo, si se cambia su texto): se reserva igual, sin la zona.
+export const sobraLaZona = (status, payload) => status === 400 && partes(payload).some((d) => /question/i.test(d.parameter));
+
+// Rechazo de Calendly → frase para el cliente, sin texto técnico. `codigo` le dice a la web qué ofrecer después.
+export function rechazo(status, payload) {
+  const detalle = partes(payload);
+  if (detalle.some((d) => /start_time/.test(d.parameter) || d.code === 'already_filled') || status === 404 || status === 409) {
+    return { codigo: 'ocupada', error: 'Esa hora acaba de ocuparse. Elige otra.' };
+  }
+  if (detalle.some((d) => /email/.test(d.parameter))) return { codigo: 'datos', error: 'Revisa tu correo: ahí te llega la confirmación.' };
+  return { codigo: 'calendly', error: 'No se ha podido confirmar la reserva desde aquí.' };
+}
+// Para el registro interno: solo códigos y nombres de campo, nunca datos del cliente.
+export const diagnostico = (status, payload) => ({ status, detail_codes: partes(payload).map((d) => d.code).filter(Boolean), detail_parameters: partes(payload).map((d) => d.parameter).filter(Boolean) });

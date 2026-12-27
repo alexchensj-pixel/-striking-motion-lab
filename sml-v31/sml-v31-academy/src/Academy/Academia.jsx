@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { waLink } from '../Data/Content.js';
-import heroLab from '../Assets/Images/hero-lab.jpg';
+import heroLab from '../Assets/Images/hero-lab.webp';
 import stillMuayThai from '../Assets/Images/still-muay-thai.jpg';
 import { LECCIONES, SEMANAS, TOTAL, enlaceLeccion } from './lecciones.js';
 import { useProgreso } from './progreso.js';

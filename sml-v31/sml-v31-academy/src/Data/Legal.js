@@ -1,18 +1,21 @@
 // PÁGINAS LEGALES — Política de Privacidad y Aviso Legal.
 // REGLA: aquí NO se inventa ningún dato legal. Todo lo que SML aún no ha facilitado se queda como PENDIENTE y se
 // muestra resaltado en pantalla. Buscar «COMPLETAR POR SML» en este archivo para ver todo lo que falta.
-// Los tratamientos descritos salen del código real de la web (formulario de grupos, formulario del footer, formulario B2B, reserva, Mi SML y SML Academy).
+// Los tratamientos descritos salen del código real de la web (reserva, formulario de grupos, botones de WhatsApp, Mi SML y SML Academy).
+import { site } from './Content.js';
+
 export const PENDIENTE = '[COMPLETAR POR SML]';
 
 export const RUTAS = { privacidad: '/privacidad', aviso: '/aviso-legal' };
 
-// Datos del responsable: TODOS pendientes. No hay ninguno confirmado en el proyecto.
+// El correo de contacto es el que SML ya publica en /privacy.html. El resto de datos del responsable sigue pendiente.
+const CORREO = 'alexchensj@gmail.com';
 export const responsable = [
   ['Razón social / titular', PENDIENTE],
   ['NIF / CIF', PENDIENTE],
   ['Domicilio legal', PENDIENTE],
-  ['Email de contacto (privacidad / jurídico)', PENDIENTE],
-  ['Teléfono de contacto', PENDIENTE],
+  ['Email de contacto (privacidad / jurídico)', CORREO],
+  ['Teléfono de contacto', site.whatsappVisible],
   ['Datos de inscripción registral (si procede)', PENDIENTE],
 ];
 
@@ -25,10 +28,9 @@ export const legal = {
       {
         h: 'Qué datos recogemos y para qué',
         items: [
+          ['Reserva de sesión individual', 'Nombre, email y, si la indicas, la zona de Madrid que te viene bien. Finalidad: confirmar la sesión y acordar dónde se hace. La gestiona Calendly, un servicio de terceros que te envía la confirmación; esos datos se rigen también por su política de privacidad.'],
           ['Formulario de grupo reducido', 'Nombre, WhatsApp o email, barrio, días, franja horaria y frecuencia. Finalidad: contactarte sobre el grupo y valorar si puede formarse. La demanda se muestra en el mapa solo de forma agregada; tu nombre y tu contacto nunca aparecen en la parte pública.'],
-          ['Formulario «Escríbeme» (pie de página)', 'Nombre, WhatsApp/teléfono y, si los indicas, email, modalidad, zona, disponibilidad, objetivo y mensaje. Finalidad: responder a tu consulta.'],
-          ['Formulario de empresas (B2B)', 'Nombre, WhatsApp o email y, si los indicas, empresa, tipo de proyecto, ubicación, fecha, participantes, necesidades y descripción. Finalidad: responder a tu propuesta de proyecto.'],
-          ['Reserva de Sesión Privada', 'La reserva se gestiona en el calendario de Calendly, un servicio de terceros. Los datos que introduces ahí se rigen también por la política de privacidad de Calendly.'],
+          ['Botones de WhatsApp', 'Tu número y lo que escribas en el mensaje, también si preguntas para una empresa, un hotel o un evento. Finalidad: responder a tu consulta.'],
           ['Zona de alumnos (Mi SML)', 'Tu cuenta de acceso y lo que tu entrenador registra de tus clases: plan, pagos, informes de cada sesión, análisis de tu técnica y rutinas. Finalidad: que puedas consultar tu seguimiento.'],
           ['Entrenador IA (dentro de Mi SML)', 'Lo que le escribes y el perfil que rellenas: disciplina, nivel, objetivo, días, material, cómo estás ese día y, si lo indicas, dolor, lesiones o limitaciones. Finalidad: prepararte la respuesta, que genera una inteligencia artificial. Puedes borrar la conversación y el perfil desde la propia página.'],
           ['SML Academy', 'Las lecciones que ves y las que marcas como hechas. Finalidad: que sigas donde lo dejaste. Se guardan en tu dispositivo y, si has entrado con tu cuenta de Mi SML, también en ella.'],
@@ -37,8 +39,9 @@ export const legal = {
       {
         h: 'Cómo se envían los datos',
         texto: [
+          'Reserva: al pulsar «Confirmar reserva», tu nombre, tu email y la zona se envían a Calendly. La web no guarda una copia.',
           'Formulario de grupo reducido: los datos se envían a SML y se almacenan en un servicio de almacenamiento en la nube (Netlify Blobs) para gestionar la formación de grupos.',
-          'Formularios del pie de página y de empresas: al aceptar esta política y pulsar el botón, se abre WhatsApp con el mensaje ya escrito. Los datos no se envían a SML hasta que tú confirmas el envío en WhatsApp, y el tratamiento posterior en esa aplicación depende de sus propias condiciones.',
+          'WhatsApp: los botones abren WhatsApp con un mensaje ya escrito, a veces con lo que acabas de rellenar. No se envía nada hasta que tú pulsas enviar, y el tratamiento posterior en esa aplicación depende de sus propias condiciones.',
           'Mi SML: el acceso con tu cuenta lo gestiona Auth0. Los datos de tus clases y tu avance en SML Academy se guardan en Airtable. La conversación con el entrenador IA y su perfil, en Netlify Blobs.',
           'Entrenador IA: cada vez que le preguntas, tu mensaje, los últimos de la conversación, el perfil y tu avance en SML Academy se envían a Google (Gemini) para generar la respuesta.',
           'Rutinas: tu entrenador puede preparar el borrador con OpenAI a partir del objetivo, el nivel, las sesiones, el material, el foco técnico y las limitaciones que escribe, sin tu nombre. Lo revisa antes de publicártelo.',
@@ -52,7 +55,7 @@ export const legal = {
       { h: 'Destinatarios y encargados del tratamiento', texto: [`Proveedores tecnológicos que intervienen según lo descrito arriba (alojamiento y almacenamiento: Netlify; reservas: Calendly; mensajería: WhatsApp; acceso de alumnos: Auth0; datos de las clases y avance en la Academy: Airtable; entrenador IA: Google; borradores de rutinas: OpenAI). Listado definitivo de encargados y, si procede, transferencias internacionales: ${PENDIENTE}`] },
       {
         h: 'Tus derechos',
-        texto: [`Puedes solicitar el acceso, la rectificación, la supresión, la oposición, la limitación y la portabilidad de tus datos, y retirar tu consentimiento en cualquier momento, escribiendo a: ${PENDIENTE}`, `Autoridad de control y vía de reclamación: ${PENDIENTE}`],
+        texto: [`Puedes solicitar el acceso, la rectificación, la supresión, la oposición, la limitación y la portabilidad de tus datos, y retirar tu consentimiento en cualquier momento, escribiendo a ${CORREO}.`, 'Si crees que no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).'],
       },
     ],
   },
@@ -71,7 +74,7 @@ export const legal = {
   },
 };
 
-// Texto de aceptación de los formularios del pie de página y de empresas (los enlaces los pinta cada formulario).
+// Texto de aceptación de los formularios (los enlaces los pinta cada formulario).
 export const consentimientoPolitica = {
   pre: 'He leído y acepto la',
   enlace: 'Política de Privacidad',

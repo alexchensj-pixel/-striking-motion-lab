@@ -1,6 +1,6 @@
+# /mi-sml no se bloquea aquí a propósito: lleva «noindex», y Google tiene que poder leerlo para no mostrarla.
 User-agent: *
 Allow: /
-Disallow: /mi-sml
 Disallow: /api/
 
 Sitemap: https://strikingmotionlab.com/sitemap.xml

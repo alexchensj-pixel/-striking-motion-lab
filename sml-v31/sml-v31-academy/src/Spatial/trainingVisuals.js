@@ -5,7 +5,7 @@ const phasePhotos = [
   { src: '/images/IMG_4697.webp', alt: 'Práctica técnica de Muay Thai con compañero', caption: 'Golpes y movimientos' },
   { src: '/images/IMG_4698.webp', alt: 'Corrección técnica de golpes en una sesión de entrenamiento', caption: 'Trabajo técnico y correcciones' },
   { src: '/images/IMG_4699.webp', alt: 'Trabajo de patadas sobre paos en exterior', caption: 'Trabajo con paos' },
-  { src: '/images/IMG_4700.jpeg', alt: 'Práctica de clinch y rodilla en sesión de Muay Thai', caption: 'Clinch y corta distancia' },
+  { src: '/images/IMG_4700.webp', alt: 'Práctica de clinch y rodilla en sesión de Muay Thai', caption: 'Clinch y corta distancia' },
   { src: '/IMG_3492.webp', alt: 'Trabajo físico y técnico de cierre de una sesión', caption: 'Resistencia y coordinación' },
 ];
 

@@ -1,9 +1,14 @@
 import './method-page.css';
 import React, { useEffect, useRef, useState } from 'react';
-import { site, advisorySubstages, evaluacionInicial } from '../Data/Content.js';
+import { advisorySubstages, evaluacionInicial, waLink } from '../Data/Content.js';
 
 const spatialEvaluationText = 'No es una clase de prueba: es una sesión privada para analizar tu punto de partida, observar cómo te mueves y definir qué necesitas trabajar.';
-const methodStepMedia = [null, { video: '/method-movement.mp4', poster: '/method-movement-poster.webp', src: '/method-movement-poster.webp', width: 512, height: 848 }, null, null];
+const methodStepMedia = [
+  { src: '/IMG_3489.webp', width: 738, height: 1600, foco: '50% 46%', alt: 'Trabajo de patada alta con el entrenador en una sala', pie: 'Trabajo de patada en sala' },
+  { video: '/method-movement.mp4', poster: '/method-movement-poster.webp', src: '/method-movement-poster.webp', width: 512, height: 848, pie: 'SML / Análisis del movimiento' },
+  { src: '/IMG_3476.webp', width: 738, height: 907, foco: '50% 26%', alt: 'Una alumna golpea las manoplas que sujeta el entrenador', pie: 'Con manoplas, a su ritmo' },
+  null,
+];
 
 function DeferredMethodVideo({ media }) {
   const videoRef = useRef(null);
@@ -47,7 +52,7 @@ export default function MethodPage() {
         <span className="brand-caption">STRIKING MOTION LAB<br/>MADRID</span>
       </a>
       <nav className="nav" aria-label="Navegación">
-        <a href="/">Inicio</a><a href="/#entrenamiento">Entrenamiento</a><a href="/#reserva">Reservar</a>
+        <a href="/">Inicio</a><a href="/#entrenamiento">Precios</a><a className="method-nav-reservar" href="/#calendario">Reservar</a>
       </nav>
     </header>
     <main className="method-page-main">
@@ -57,8 +62,8 @@ export default function MethodPage() {
               <header className="method-intro">
                 <div className="method-intro-copy">
                   <p className="eyebrow">EL MÉTODO <span>— CICLO DE APRENDIZAJE</span></p>
-                  <h2>UN ENTRENAMIENTO QUE <em>EVOLUCIONA CONTIGO.</em></h2>
-                  <p className="method-lead">Técnica, análisis y progreso real. Un proceso estructurado para que aprendas, mejores tu técnica y desarrolles tus capacidades.</p>
+                  <h1>UN ENTRENAMIENTO QUE <em>EVOLUCIONA CONTIGO.</em></h1>
+                  <p className="method-lead">Cada sesión parte de donde estás tú. Aprendes, ves qué corregir y sabes qué toca después. No necesitas experiencia ni estar en forma para empezar.</p>
                 </div>
                 <div className="method-pillars" aria-label="Pilares del método">
                   <div><span className="method-pillar-icon">⌁</span><strong>Multidisciplinar</strong><small>Boxeo · K1 · Muay Thai</small></div>
@@ -77,18 +82,17 @@ export default function MethodPage() {
                 const media = methodStepMedia[activeMethodIndex];
                 return <article className={`method-step method-tab-panel ${media ? 'has-media' : 'no-media'}`} id="method-panel" role="tabpanel" aria-labelledby={`method-tab-${activeMethodIndex}`}>
                   <div className="method-step-copy"><span className="method-step-number">{step.num}</span><span className="method-step-text"><strong>{step.n}</strong><span>{step.texto}</span></span></div>
-                  {media && <figure className="method-step-visual">{media.video ? <DeferredMethodVideo media={media} /> : <img src={media.src} width={media.width} height={media.height} alt="Análisis biomecánico de un movimiento de combate con referencias articulares y mediciones técnicas" loading="lazy" decoding="async"/>}<span className="method-image-index">SML / MOVEMENT ANALYSIS</span></figure>}
+                  {media && <figure className="method-step-visual">{media.video ? <DeferredMethodVideo media={media} /> : <img src={media.src} width={media.width} height={media.height} alt={media.alt} style={{ objectPosition: media.foco }} loading="lazy" decoding="async"/>}<span className="method-image-index">{media.pie}</span></figure>}
                 </article>;
               })()}
 
-              <div className="method-closing-panel"><p>MUCHO MÁS QUE ENTRENAR</p><h3>No solo entrenas. <span>Entiendes qué estás desarrollando.</span></h3><small>Aprende, comprende tu movimiento y construye tu propia evolución.</small></div>
+              <div className="method-closing-panel"><p>MUCHO MÁS QUE ENTRENAR</p><h3>No solo entrenas. <span>Entiendes qué estás desarrollando.</span></h3><small>Sales de cada sesión sabiendo qué has mejorado y qué vas a trabajar en la siguiente.</small></div>
 
               <section className="method-booking" aria-label="Reserva de evaluación inicial">
                 <div className="method-booking-copy"><span>{evaluacionInicial.kickerMetodo}</span><h3>EVALUACIÓN<br/>INICIAL</h3><p>{spatialEvaluationText}</p></div>
                 <div className="method-booking-details"><strong>Primera sesión privada · {evaluacionInicial.precio}</strong><ul><li>Valoración de tu nivel y experiencia</li><li>Observación técnica y objetivos</li><li>{evaluacionInicial.nota}</li></ul><p>No necesitas comprar material. Si no tienes, lo llevo yo.</p></div>
-                <div className="method-booking-action"><a className="primary-cta" href="/#calendario"><span>RESERVAR EVALUACIÓN · 35 €</span></a><small>Sin permanencia · Primera sesión privada</small></div>
+                <div className="method-booking-action"><a className="primary-cta" href="/#calendario"><span>RESERVAR PRIMERA SESIÓN · 35 €</span></a><small>60 minutos · Sin permanencia</small></div>
               </section>
-              <span className="method-coordinate">SML / METHOD — {String(activeMethodIndex + 1).padStart(2, '0')} : 04</span>
             </div>
           </div>
 </section>
@@ -96,6 +100,9 @@ export default function MethodPage() {
     </main>
     <footer className="site-footer method-page-footer">
       <a href="/">← Volver al inicio</a>
+      <a href={waLink('Hola, he visto cómo entrenáis y quiero preguntar por una primera sesión.')} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href="/privacidad">Privacidad</a>
+      <a href="/aviso-legal">Aviso legal</a>
     </footer>
   </>;
 }

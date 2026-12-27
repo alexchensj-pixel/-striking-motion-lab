@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { MODULES } from '../../server/academyContent.mjs';
-import chenRing from '../Assets/Images/chen-ring.jpg';
+import chenRing from '../Assets/Images/chen-ring.webp';
 import { minutosDe } from './crono.js';
 import { SEMANAS } from './lecciones.js';
 

@@ -15,19 +15,19 @@ import stillBoxeo from '../Assets/Images/still-boxeo.jpg';
 import stillK1 from '../Assets/Images/still-k1.jpg';
 import stillMuayThai from '../Assets/Images/still-muay-thai.jpg';
 import stillRoster from '../Assets/Images/roster-completo-poster.jpg';
-import heroLab from '../Assets/Images/hero-lab.jpg';
-import chenAzotea from '../Assets/Images/chen-azotea.jpg';
-import chenRing from '../Assets/Images/chen-ring.jpg';
+import heroLab from '../Assets/Images/hero-lab.webp';
+import chenAzotea from '../Assets/Images/chen-azotea.webp';
+import chenRing from '../Assets/Images/chen-ring.webp';
 // Acreditaciones públicas: nombre visible; identificadores personales y datos sensibles ocultos.
 const credencialWako = '/wako-nombre-visible.jpg';
 const credencialFekm = '/fekm-nombre-visible.jpg';
-import bridgeHallRef from '../Assets/Images/bridge-hall-reference.jpg';
+import bridgeHallRef from '../Assets/Images/bridge-hall-reference.webp';
 
 // Caso real El Corte Inglés × agencia de viajes a Tailandia (material del evento, seleccionado y recortado: fotos 4:5 / 5:4,
 // clips verticales 4:5 sin audio, mismo tratamiento de color). Solo lo usa Data/B2B.js → casos.
 import eciEspacio from '../Assets/Images/eci/eci-espacio.jpg';
-import eciSet from '../Assets/Images/eci/eci-set.jpg';
-import eciParticipacion from '../Assets/Images/eci/eci-participacion.jpg';
+import eciSet from '../Assets/Images/eci/eci-set.webp';
+import eciParticipacion from '../Assets/Images/eci/eci-participacion.webp';
 import eciPublico from '../Assets/Images/eci/eci-publico.jpg';
 import eciDemostracionPoster from '../Assets/Images/eci/eci-demostracion-poster.jpg';
 import eciPadsPoster from '../Assets/Images/eci/eci-pads-poster.jpg';

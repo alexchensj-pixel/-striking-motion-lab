@@ -1,15 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-const LegacyWorld = React.lazy(() => import('./LegacyWorld.jsx'));
-import Chapter from '../Experience/Chapter.jsx';
-import Threshold from '../Scene/Transitions/Threshold.jsx';
 import {
-  site, hero,
+  site, hero, chapterById,
   dossierItems, reserva, faq, empresas, cierre, waLink
 } from '../Data/Content.js';
 import { image, eci, entrenamientoMedia, fotosSesion } from '../Data/Media.js';
 import { existingPlans, kitInicio } from '../Data/Programs.js';
+import { gruposPorSitio } from '../Data/Grupos.js';
 import { RUTAS } from '../Data/Legal.js';
-import GrupoFinder from '../Experience/Slot/GrupoFinder.jsx';
 import CredentialGallery from './CredentialGallery.jsx';
 import Calendly from '../Experience/Reserva/Calendly.jsx';
 import './styles.css';
@@ -21,6 +18,10 @@ import { trainingStepVisual } from './trainingVisuals.js';
 import PlanDeck from './PlanDeck.jsx';
 import './plan-deck.css';
 import './arreglos.css';
+
+// Lo que no hace falta para leer ni para reservar se descarga después: el fondo 3D y el mapa de grupos.
+const LegacyWorld = React.lazy(() => import('./LegacyWorld.jsx'));
+const GrupoFinder = React.lazy(() => import('../Experience/Slot/GrupoFinder.jsx'));
 
 const trainingSteps = [
   { time: '03–05', minutes: '3–5 MIN APROX.', title: 'Calentamiento y movilidad', short: 'Preparamos el cuerpo.', detail: 'Movilidad y preparación física general para comenzar el entrenamiento.' },
@@ -54,11 +55,17 @@ function TrainingStepCard({ step, index, active, onSelect }) {
   );
 }
 
+// Capítulos y tramos entre capítulos. El 3D, cuando llega, sigue el scroll por estas marcas (seguimientoScroll.js).
+const Chapter = ({ id, className = '', children }) => <section id={id} data-chapter={id} data-scene={id} className={`chapter ${className}`} style={{ height: `${chapterById[id].vh}vh` }}><div className="stage">{children}</div></section>;
+const Threshold = ({ from, to }) => <div className="threshold" data-threshold={`${from}>${to}`} aria-hidden="true" />;
+// Las tres modalidades van siempre en la página (así Google también lee parejas y grupos); solo se ve la elegida.
+const Modalidad = ({ activa, children }) => (activa ? children : <div hidden>{children}</div>);
+
 class SpatialBoundary extends React.Component {
   constructor(props) { super(props); this.state = { failed: false }; }
   static getDerivedStateFromError() { return { failed: true }; }
   componentDidCatch(error) { console.error('SML spatial scene unavailable:', error); }
-  render() { return this.state.failed ? <div className="world-fallback" aria-hidden="true" /> : this.props.children; }
+  render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
 const navItems = [
@@ -123,8 +130,8 @@ const spatialHeroTitle = ['Aprende Muay\u00a0Thai', 'en 8 semanas.']; // espacio
 const spatialHeroContext = 'Observación técnica, análisis individual y entrenamiento adaptado a tu nivel y tus objetivos. Aprende a moverte, golpear y defenderte con criterio.';
 const spatialEvaluationText = 'No es una clase de prueba: es una sesión privada para analizar tu punto de partida, observar cómo te mueves y definir qué necesitas trabajar.';
 const credentialItems = [
-  { id: 'wako', src: image.credencialWako, width: 900, height: 826, alt: 'Certificado oficial WAKO a nombre de CHEN HAN: 3.º puesto en K1, categoría -57 kg, en los I Juegos de Combate 2025 · Copa de España, club GK1 Team Trust Fitness Center', caption: '3.º puesto · K1 -57 kg · Juegos de Combate 2025 · Copa de España', eyebrow: 'RESULTADO DE COMPETICIÓN', stat: '3.º', detail: 'K1 · −57 KG', note: 'Juegos de Combate 2025 · Copa de España' },
-  { id: 'fekm', src: image.credencialFekm, width: 900, height: 683, alt: 'Licencia federativa FEKM a nombre de CHEN HAN para Kickboxing y Muay Thai, con el Consejo Superior de Deportes y el club GK-1 Team Carabanchel', caption: 'Licencia FEKM · Kickboxing y Muay Thai', eyebrow: 'ACREDITACIÓN FEDERATIVA', stat: 'FEKM', detail: 'KICKBOXING + MUAY THAI', note: 'Licencia federativa · Consejo Superior de Deportes' },
+  { id: 'wako', src: image.credencialWako, width: 900, height: 826, alt: 'Certificado oficial WAKO a nombre de CHEN HAN: 3.º puesto en K1, categoría -57 kg, en los I Juegos de Combate 2025 · Copa de España, club GK1 Team Trust Fitness Center', caption: 'Resultado oficial de la WAKO, a mi nombre: Chen Han', eyebrow: 'RESULTADO DE COMPETICIÓN', stat: '3.º', detail: 'K1 · −57 KG', note: 'Juegos de Combate 2025 · Copa de España' },
+  { id: 'fekm', src: image.credencialFekm, width: 900, height: 683, alt: 'Licencia federativa FEKM a nombre de CHEN HAN para Kickboxing y Muay Thai, con el Consejo Superior de Deportes y el club GK-1 Team Carabanchel', caption: 'Licencia federativa, a mi nombre: Chen Han', eyebrow: 'ACREDITACIÓN FEDERATIVA', stat: 'FEKM', detail: 'KICKBOXING + MUAY THAI', note: 'Licencia federativa · Consejo Superior de Deportes' },
 ];
 const SessionPhoto = ({ photo, alt, caption, framing = 'portrait' }) => <figure className={`service-media service-media--portrait ${framing === 'wide' ? 'service-media--wide' : ''}`}><img src={photo.src} width={photo.width} height={photo.height} alt={alt} loading="eager" decoding="async"/><figcaption>{caption}</figcaption></figure>;
 
@@ -135,14 +142,14 @@ const monthlyPlanCopy = {
     descriptor: 'FUNDAMENTOS',
     identity: 'Empiezas con evaluación y análisis en vídeo para orientar qué corregir en tus siguientes sesiones.',
     intro: 'INCLUYE',
-    highlights: ['Evaluación técnica inicial', 'Análisis técnico en vídeo', 'Comba de entrenamiento de boxeo'],
+    highlights: ['Vemos de dónde partes y por dónde empezar.', 'Te grabo y ves qué corregir y cómo practicarlo.', 'Comba de entrenamiento de boxeo.'],
     cta: 'Empezar con Arsenal',
   },
   striker: {
     descriptor: 'DESARROLLO',
     identity: 'Añade planificación personalizada y una biblioteca de ejercicios para dar continuidad al trabajo entre sesiones.',
     intro: 'TODO ARSENAL +',
-    highlights: ['Plan de entrenamiento personalizado', 'Biblioteca personalizada de ejercicios', 'Trabajo específico según objetivos'],
+    highlights: ['Cada sesión, planificada según lo que necesitas.', 'Elegidos para ti, para practicar entre sesiones.', 'Trabajo específico para lo que quieres conseguir.'],
     cta: 'Reservar Striker',
     popular: true,
   },
@@ -150,7 +157,7 @@ const monthlyPlanCopy = {
     descriptor: 'DOMINIO',
     identity: 'Para desarrollar estrategia, estilo y preparación específica de combate con seguimiento técnico.',
     intro: 'TODO STRIKER +',
-    highlights: ['Preparación específica para combate', 'Estrategia y táctica', 'Desarrollo del estilo de pelea y sparring supervisado, progresivo y adaptado a tu nivel técnico; no es un requisito para empezar'],
+    highlights: ['Trabajo específico si quieres competir.', 'Leer al rival, elegir el momento y responder.', 'Tu forma de pelear y sparring supervisado, a tu nivel. No es obligatorio para empezar.'],
     cta: 'Reservar Fight IQ',
   },
 };
@@ -172,7 +179,7 @@ function App() {
   const [activeService, setActiveService] = useState('individual');
   const [kitGloveColor, setKitGloveColor] = useState('black');
   const kitGloveImages = { black: '/images/kit/venum-black.webp', blue: '/images/kit/venum-blue.webp' };
-  const [bookingVisible, setBookingVisible] = useState(false);
+  const [reservaALaVista, setReservaALaVista] = useState(true);
   const [worldReady, setWorldReady] = useState(false);
   const [trainingStepIndex, setTrainingStepIndex] = useState(1);
   const trainingTrackRef = useRef(null);
@@ -185,25 +192,14 @@ function App() {
     track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' });
   };
 
-  // Defer the Three.js chunk until the page has had a chance to paint its content.
+  // El 3D del fondo empieza cuando la página ya ha cargado y el teléfono está libre: primero se lee y se puede reservar.
   useEffect(() => {
-    let cancelled = false;
-    let idleId;
-    let timeoutId;
-    const startWorld = () => { if (!cancelled) setWorldReady(true); };
-    const mobile = window.matchMedia('(max-width: 767px)').matches;
-    // Preserve the full spatial background on mobile; defer its startup slightly
-    // so the first screen and primary controls become interactive first.
-    if ('requestIdleCallback' in window) {
-      idleId = window.requestIdleCallback(startWorld, { timeout: mobile ? 1400 : 650 });
-    } else {
-      timeoutId = window.setTimeout(startWorld, mobile ? 900 : 300);
-    }
-    return () => {
-      cancelled = true;
-      if (idleId !== undefined) window.cancelIdleCallback?.(idleId);
-      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
-    };
+    let turno;
+    const libre = window.requestIdleCallback || ((hacer) => window.setTimeout(hacer, 300));
+    const empezar = () => { turno = libre(() => setWorldReady(true), { timeout: 1500 }); };
+    if (document.readyState === 'complete') empezar();
+    else window.addEventListener('load', empezar, { once: true });
+    return () => { window.removeEventListener('load', empezar); (window.cancelIdleCallback || window.clearTimeout)(turno); };
   }, []);
 
   useEffect(() => {
@@ -222,10 +218,15 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const target = document.getElementById('reserva');
-    if (!target || !('IntersectionObserver' in window)) return undefined;
-    const observer = new IntersectionObserver(([entry]) => setBookingVisible(entry.isIntersecting), { rootMargin: '-15% 0px -15% 0px' });
-    observer.observe(target);
+    // El botón flotante sobra cuando ya se ve el botón de la portada, el calendario o el bloque de empresas.
+    const nodos = ['.hero-actions', '#calendario', '#empresas'].map((s) => document.querySelector(s)).filter(Boolean);
+    if (!('IntersectionObserver' in window)) { setReservaALaVista(false); return undefined; }
+    const enPantalla = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => (entry.isIntersecting ? enPantalla.add(entry.target) : enPantalla.delete(entry.target)));
+      setReservaALaVista(enPantalla.size > 0);
+    });
+    nodos.forEach((nodo) => observer.observe(nodo));
     return () => observer.disconnect();
   }, []);
 
@@ -268,14 +269,22 @@ function App() {
   };
   // Llegada con enlace directo (/#calendario desde /metodo, /#empresas…): abre el bloque si hace falta y baja hasta él.
   useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (!document.getElementById(id)) return undefined;
+    document.documentElement.dataset.lista = 'si';
+    const pedido = window.location.hash.slice(1);
+    const id = ['individual', 'parejas', 'grupos'].includes(pedido) ? 'entrenamiento' : pedido;
+    if (!id || !document.getElementById(id)) return undefined;
     abrirOpcional(id);
-    const timer = window.setTimeout(() => {
+    // De un salto (sin recorrer toda la página) y repetido mientras cargan las imágenes, hasta que la persona toque algo.
+    let quieto = true;
+    const parar = () => { quieto = false; };
+    const gestos = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+    gestos.forEach((gesto) => window.addEventListener(gesto, parar, { passive: true }));
+    const ir = () => {
       const nodo = document.getElementById(id);
-      (nodo?.querySelector(':scope > details[data-principal]') || nodo)?.scrollIntoView({ block: 'start' });
-    }, 600);
-    return () => window.clearTimeout(timer);
+      if (quieto) (nodo?.querySelector(':scope > details[data-principal]') || nodo)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    const tiempos = [0, 250, 700, 1500].map((ms) => window.setTimeout(ir, ms));
+    return () => { tiempos.forEach(window.clearTimeout); gestos.forEach((gesto) => window.removeEventListener(gesto, parar)); };
   }, []);
   const formatPlans = existingPlans.filter((plan) => plan.tipo === 'formato');
   const monthlyPlans = existingPlans.filter((plan) => plan.tipo === 'mensual');
@@ -290,24 +299,24 @@ function App() {
 
   return <>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
-    {worldReady ? <React.Suspense fallback={<div className="world" aria-hidden="true" />}><SpatialBoundary><LegacyWorld /></SpatialBoundary></React.Suspense> : <div className="world" aria-hidden="true" />}
+    {worldReady ? <React.Suspense fallback={<div className="world" aria-hidden="true" />}><SpatialBoundary fallback={<div className="world-fallback" aria-hidden="true" />}><LegacyWorld /></SpatialBoundary></React.Suspense> : <div className="world" aria-hidden="true" />}
     <div className="grain" aria-hidden="true" />
     <header className="topbar">
       <a className="brand" href="#inicio" onClick={(e) => { e.preventDefault(); go('inicio'); }} aria-label="Striking Motion Lab, inicio">
         <span className="brand-mark">S<span>/</span>ML</span>
         <span className="brand-caption">STRIKING MOTION LAB<br/>MADRID</span>
       </a>
-      <button className="topbar-booking" type="button" onClick={() => go('reserva')} aria-label="Ir a reservas">RESERVAR <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 5l7 7-7 7" /></svg></button>
-      <a className="topbar-method" href="/metodo">MÉTODO <span aria-hidden="true">↗︎</span></a>
+      <a className="topbar-booking" href="#reserva" onClick={(e) => { e.preventDefault(); go('reserva'); }} aria-label="Ir a reservas">RESERVAR <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 5l7 7-7 7" /></svg></a>
+      <a className="topbar-method" href="/metodo/">MÉTODO <span aria-hidden="true">↗︎</span></a>
       <button className="menu-toggle" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-controls="site-navigation" aria-label={menuOpen ? 'Cerrar navegación' : 'Abrir navegación'}><span/><span/></button>
       <nav id="site-navigation" className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Navegación principal">
         {navItems.map(([id, label]) => <button key={id} type="button" aria-current={active === id ? 'location' : undefined} onClick={() => go(id)}>{label}</button>)}
-        <a href="/academia">Academia ↗</a><a href="/mi-sml">Mi SML ↗</a>
+        <a href="/academia/">Academia ↗</a><a href="/mi-sml">Mi SML ↗</a>
       </nav>
-      <span className="top-index">SPATIAL EXPERIENCE / 001</span>
+      <a className="top-index" href={waLink('Hola, quiero información sobre los entrenamientos.')} target="_blank" rel="noopener noreferrer">WHATSAPP {site.whatsappVisible}</a>
     </header>
 
-    {!bookingVisible && <button className="quick-booking" type="button" onClick={irAlCalendario}><span>VER HORARIOS</span><span aria-hidden="true">↗</span></button>}
+    {!reservaALaVista && !showGroupFinder && <button className="quick-booking" type="button" onClick={irAlCalendario}><span>VER HORARIOS</span><span aria-hidden="true">↗</span></button>}
     <main id="contenido">
       <>
       <Chapter id="entrada" className="spatial-chapter spatial-chapter--entry">
@@ -316,13 +325,13 @@ function App() {
           <div className="hero-spatial-copy">
             <p className="hero-overline">{hero.kicker}</p>
             <h1>{spatialHeroTitle.map((line, i) => <React.Fragment key={line}>{line}{i < spatialHeroTitle.length - 1 && <br/>}</React.Fragment>)}</h1>
-            <p className="hero-subtitle">Técnica de competición. A tu medida.</p>
-            <p className="hero-context">Sesiones individuales y grupos reducidos de Muay Thai, boxeo y kickboxing, con una progresión técnica adaptada a tus objetivos.</p>
-            <div className="hero-start-note">¿Empiezas desde cero? No necesitas experiencia previa. Entrenamos desde tu nivel y llevo el material.</div>
+            <p className="hero-subtitle">{hero.subtitulo}</p>
+            <p className="hero-context">{hero.entrada}</p>
+            <div className="hero-start-note">{hero.sinExperiencia}</div>
             <div className="hero-actions hero-actions--editorial">
               <a className="primary-cta" href="#calendario" onClick={irAlCalendario}><span>Reservar sesión · 35 €</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
-            <p className="hero-cta-note">Sesión privada de evaluación. Si contratas un plan mensual, descontamos los 35 € del primer mes.</p>
+            <p className="hero-cta-note">{hero.notaReserva}</p>
             <a className="hero-resena" href={site.maps} target="_blank" rel="noopener noreferrer" aria-label="Reseña de Juan Vara en Google. Ver todas las reseñas"><q>El mejor entrenador que he tenido. Se adapta a todos los niveles.</q><small>Juan Vara · Ver reseñas en Google</small></a>
           </div>
           <aside className="hero-spatial-console" aria-label="Elige cómo quieres entrenar">
@@ -339,7 +348,7 @@ function App() {
             </div>
             <div className="hero-proof">{hero.confianza}</div>
             <div className="hero-quicklinks"><button type="button" onClick={() => { chooseService('grupos'); go('entrenamiento'); }}>Grupos desde 55 €/mes</button><button type="button" onClick={() => go('empresas')}>Empresas y eventos</button></div>
-            <div className="hero-method-discovery"><a className="hero-method-link" href="/metodo"><span className="hero-method-copy"><strong>DESCUBRE CÓMO ENTRENAMOS</strong><small>El método detrás de cada sesión</small></span><span className="hero-method-arrow" aria-hidden="true">↓</span></a></div>
+            <div className="hero-method-discovery"><a className="hero-method-link" href="/metodo/"><span className="hero-method-copy"><strong>DESCUBRE CÓMO ENTRENAMOS</strong><small>El método detrás de cada sesión</small></span><span className="hero-method-arrow" aria-hidden="true">→</span></a></div>
           </aside>
         </div>
         <div className="scroll-cue">DESLIZA PARA EXPLORAR ↓</div>
@@ -376,7 +385,7 @@ function App() {
           <div>
             <p className="semanas-dame">Dame 8{'\u00a0'}semanas. <span>Empezamos desde donde estés.</span></p>
             <a className="primary-cta" href="#calendario" onClick={irAlCalendario}><span>Reserva tu primera sesión · 35{'\u00a0'}€</span></a>
-            <p className="semanas-nota">Si sigues con un plan, te descuento los 35 € del primer mes.</p>
+            <p className="semanas-nota">Si sigues, los planes van desde 110{'\u00a0'}€ al mes y te descuento esos 35{'\u00a0'}€ del primero.</p>
           </div>
           <blockquote>“Nunca había entrenado artes marciales, y he dado con él dos clases y es una pasada todo lo que he aprendido en solo dos días […] si tienes dudas, no lo pienses y apúntate, te encantará”<cite>María Fernández García · Reseña en Google</cite></blockquote>
         </div>
@@ -404,13 +413,13 @@ function App() {
               <span className="pricing-format-image"><img src={fotosSesion.parejas[0].src} width={fotosSesion.parejas[0].width} height={fotosSesion.parejas[0].height} alt="" loading="lazy"/></span><span className="pricing-format-copy"><strong>Parejas</strong><small>Compartid sesión y ritmo</small></span>
             </button>
             <button type="button" id="tab-grupos" role="tab" aria-selected={activeService === 'grupos'} aria-controls="service-pricing-panel" className={`pricing-tab pricing-format-card ${activeService === 'grupos' ? 'is-active' : ''}`} onClick={() => chooseService('grupos')}>
-              <span className="pricing-format-image"><img src="/Grupo_parejas_poster.jpg" width="512" height="508" alt="" loading="lazy"/></span><span className="pricing-format-copy"><strong>Grupos reducidos</strong><small>Aprende acompañado · máx.{'\u00a0'}4</small></span>
+              <span className="pricing-format-image"><img src="/Grupo_parejas_poster.jpg" width="512" height="508" alt="" loading="lazy"/></span><span className="pricing-format-copy"><strong>Grupos reducidos</strong><small>Con más gente · máx.{'\u00a0'}4</small></span>
             </button>
           </nav>
         </div>
         <div id="service-pricing-panel" className="pricing-tab-panel" role="tabpanel" aria-labelledby={`tab-${activeService}`}>
-          {activeService === 'individual' && <>
-            <div className="format-detail-media"><img src={fotosSesion.individual[0].src} width={fotosSesion.individual[0].width} height={fotosSesion.individual[0].height} alt="Sesión individual de entrenamiento en Striking Motion Lab" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>
+          <Modalidad activa={activeService === 'individual'}>
+            <div className="format-detail-media"><img src={fotosSesion.individual[0].src} width={fotosSesion.individual[0].width} height={fotosSesion.individual[0].height} alt="Sesión individual al aire libre: el alumno golpea las manoplas que sujeta el entrenador" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>
             <div className="start-choice-block">
               <div className="start-choice-heading"><p className="eyebrow">ENCUENTRA TU PUNTO DE PARTIDA</p><h3>¿Cómo quieres empezar?</h3></div>
               <div className="start-choice-grid">
@@ -458,10 +467,10 @@ function App() {
                     <div className="plan-feature-grid">{card.highlights.map((item, index) => {
                       const featureNames = plan.id === 'arsenal' ? ['Evaluación técnica','Análisis en vídeo','Equipo de entrenamiento'] : plan.id === 'striker' ? ['Plan personalizado','Biblioteca de ejercicios','Trabajo por objetivos'] : ['Preparación de combate','Estrategia y táctica','Estilo y sparring'];
                       const featureMarks = plan.id === 'arsenal' ? ['◎','◫','↗'] : plan.id === 'striker' ? ['⌘','▤','◈'] : ['⚑','⌖','✳'];
-                      return <div className="plan-feature-tile" key={item}><span className="plan-feature-index">0{index + 1}</span><span className="plan-feature-mark">{featureMarks[index]}</span><div className="plan-feature-copy"><strong>{featureNames[index]}</strong><p>{item}</p></div><span className="plan-feature-unlock">UNLOCKED</span></div>;
+                      return <div className="plan-feature-tile" key={item}><span className="plan-feature-index">0{index + 1}</span><span className="plan-feature-mark">{featureMarks[index]}</span><div className="plan-feature-copy"><strong>{featureNames[index]}</strong><p>{item}</p></div><span className="plan-feature-unlock">INCLUIDO</span></div>;
                     })}</div>
                   </div>
-                  <a className="plan-card-action" href={waLink(`Hola, quiero información sobre el plan ${plan.nombre} y consultar disponibilidad.`)} target="_blank" rel="noopener noreferrer"><span>Reservar plan {plan.nombre}</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                  <a className="plan-card-action" href={waLink(`Hola, quiero información sobre el plan ${plan.nombre} y consultar disponibilidad.`)} target="_blank" rel="noopener noreferrer"><span>Pedir plan {plan.nombre} por WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
                   <p className="plan-card-footnote">Sin permanencia · cambios con 24 h y recuperación en el mismo mes según disponibilidad.</p>
                 </article>;
               })}
@@ -496,20 +505,20 @@ function App() {
               <div className="session-credit-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V4h9l8.6 8.6a.6.6 0 0 1 0 .8Z"/><circle cx="8" cy="9" r="1.2"/></svg><p>Si después contratas un plan mensual, <strong>descontaré estos 35 €</strong> del primer mes.</p></div>
               <p className="format-risk-note">60 min · Sin plan mensual ni permanencia · cambios con 24 h de antelación.</p>
             </div>
-            
-          </>}
-          {activeService === 'parejas' && <>
+          </Modalidad>
+          <Modalidad activa={activeService === 'parejas'}>
             <article className="format-detail-card">
               <div className="format-detail-media"><img src={fotosSesion.parejas[0].src} width={fotosSesion.parejas[0].width} height={fotosSesion.parejas[0].height} alt="Sesión de entrenamiento en pareja" loading="lazy"/><span>ENTRENAMIENTO COMPARTIDO · 2 PERSONAS</span></div>
-              <div className="format-detail-copy"><p className="eyebrow">ENTRENAMIENTO COMPARTIDO</p><h3>Entrenad juntos.</h3><div className="format-service-price">{money(coupleFormat.precio)} <span>/ persona / sesión</span></div><p>{coupleFormat.texto}</p><a className="format-detail-cta" href={waLink('Hola, quiero consultar disponibilidad para entrenar en pareja.')} target="_blank" rel="noopener noreferrer">Consultar disponibilidad <span>↗</span></a><small>Sin permanencia · cambios con 24 h de antelación. La evaluación inicial no se descuenta en este formato.</small></div>
+              <div className="format-detail-copy"><p className="eyebrow">ENTRENAMIENTO COMPARTIDO</p><h3>Entrenad juntos.</h3><div className="format-service-price">{money(coupleFormat.precio)} <span>/ persona / sesión</span></div><p>{coupleFormat.texto}</p><a className="format-detail-cta" href={waLink('Hola, quiero consultar disponibilidad para entrenar en pareja.')} target="_blank" rel="noopener noreferrer">Preguntar por WhatsApp <span>↗</span></a><small>Sin permanencia · cambios con 24 h de antelación. La evaluación inicial no se descuenta en este formato.</small></div>
             </article>
-          </>}
-          {activeService === 'grupos' && <>
+          </Modalidad>
+          <Modalidad activa={activeService === 'grupos'}>
             <article className="format-detail-card format-detail-card--group">
-              <div className="format-detail-media"><video autoPlay muted loop playsInline webkit-playsinline="true" preload="metadata" poster="/Grupo_parejas_poster.jpg" aria-label="Vídeo de entrenamiento al aire libre en grupo reducido"><source src="/Grupo_parejas_12s_safari.mp4" type="video/mp4" /></video><span>ENTRENAMIENTO EN EQUIPO · MÁXIMO 4 PERSONAS</span></div>
-              <div className="format-detail-copy"><p className="eyebrow">GRUPO REDUCIDO</p><h3>Entrena en equipo.</h3><div className="format-service-price">{money(groupFormat.precio)} <span>/ persona / sesión</span></div><p>Muay Thai, boxeo y kickboxing en grupos de hasta 4 personas. Puedes empezar desde cero: adapto los ejercicios a tu nivel y corrijo tu técnica durante la sesión.</p><p className="format-bonuses">55 €/mes · 1 día por semana <span aria-hidden="true">·</span> 95 €/mes · 2 días por semana</p><p className="format-bonuses"><strong>Máximo 4 alumnos por grupo.</strong> Plazas limitadas para poder corregir y adaptar el entrenamiento a cada persona.</p><button type="button" className="format-group-toggle" aria-expanded={showGroupFinder} onClick={() => setShowGroupFinder((value) => !value)}>{showGroupFinder ? 'Cerrar mapa de grupos' : 'Consultar grupos en mi zona'} <span aria-hidden="true">{showGroupFinder ? '−' : '+'}</span></button>{showGroupFinder && <div className="format-inline-map"><GrupoFinder onClose={() => setShowGroupFinder(false)} onPlanes={() => { setShowGroupFinder(false); chooseService('individual'); }} frecuencia={1} /></div>}<small>Máximo 4 personas · sin permanencia · plazas sujetas a zona y disponibilidad. Si no existe un grupo compatible, puedes apuntarte para formarlo.</small></div>
+              <div className="format-detail-media">{activeService === 'grupos' && <video autoPlay muted loop playsInline webkit-playsinline="true" preload="metadata" poster="/Grupo_parejas_poster.jpg" aria-label="Vídeo de entrenamiento al aire libre en grupo reducido"><source src="/Grupo_parejas_12s_safari.mp4" type="video/mp4" /></video>}<span>ENTRENAMIENTO EN EQUIPO · MÁXIMO 4 PERSONAS</span></div>
+              <div className="format-detail-copy"><p className="eyebrow">GRUPO REDUCIDO</p><h3>Entrena en equipo.</h3><div className="format-service-price">{money(groupFormat.precio)} <span>/ persona / sesión</span></div><p>Muay Thai, boxeo y kickboxing en grupos de hasta 4 personas. Puedes empezar desde cero: adapto los ejercicios a tu nivel y corrijo tu técnica durante la sesión.</p><p className="format-bonuses">Al mes: 55{'\u00a0'}€ con 1 día por semana · 95{'\u00a0'}€ con 2 días</p><div className="grupos-abiertos"><p>Grupos abiertos ahora</p>{gruposPorSitio.map((g) => <a key={g.ubicacion} href={waLink(`Hola, me interesa el grupo de ${g.ubicacion} (${g.cuando.toLowerCase()}). ¿Queda plaza?`)} target="_blank" rel="noopener noreferrer"><span><strong>{g.ubicacion}</strong><small>{g.cuando}</small></span><em>Preguntar plaza ↗</em></a>)}</div><button type="button" className="format-group-toggle" aria-expanded={showGroupFinder} onClick={() => setShowGroupFinder((value) => !value)}>{showGroupFinder ? 'Cerrar mapa de grupos' : 'Buscar o pedir grupo en otra zona'} <span aria-hidden="true">{showGroupFinder ? '−' : '+'}</span></button><small>Sin permanencia · plazas sujetas a zona y disponibilidad. Si no hay grupo en tu zona, puedes apuntarte para formarlo.</small></div>
+              {showGroupFinder && <div className="format-inline-map"><SpatialBoundary fallback={<p className="format-map-wait">No se ha podido abrir el mapa. <a href={waLink('Hola, quiero entrenar en un grupo reducido. ¿Qué grupos hay cerca de mi zona?')} target="_blank" rel="noopener noreferrer">Pregúntame por WhatsApp</a>.</p>}><React.Suspense fallback={<p className="format-map-wait" role="status">Abriendo el mapa…</p>}><GrupoFinder onClose={() => setShowGroupFinder(false)} onPlanes={() => { setShowGroupFinder(false); chooseService('individual'); }} frecuencia={1} /></React.Suspense></SpatialBoundary></div>}
             </article>
-          </>}
+          </Modalidad>
         </div>
         <Opcional titulo="Kit de material" texto="Opcional: para empezar no lo necesitas, el material lo llevo yo">
         <aside className="what-to-bring kit-upsell" aria-label="Equipamiento personal opcional">
@@ -578,10 +587,10 @@ function App() {
             <p className="training-experience-reserve-note">Sesión privada · 60 minutos · Adaptada a tu nivel y objetivos.</p>
           </div>
           <div className="training-experience-coach">
-            <figure className="training-experience-coach-photo"><img src={image.chenRing} alt="Chen, entrenador de Muay Thai, boxeo y K1" loading="lazy" decoding="async" /></figure>
+            <figure className="training-experience-coach-photo"><img src={image.chenRing} alt="Alex Chen golpeando la pera en el gimnasio" loading="lazy" decoding="async" /></figure>
             <div className="training-experience-coach-copy">
               <span className="eyebrow">TU ENTRENADOR</span>
-              <h3>Soy Chen</h3>
+              <h3>Soy Alex Chen</h3>
               <p>Entreno Muay Thai, boxeo y K1. Compito en España y entreno a personas de todos los niveles, desde cero hasta quienes buscan mejorar su rendimiento.</p>
             </div>
             <ul className="training-experience-coach-points" aria-label="Enfoque del entrenador">
@@ -597,17 +606,16 @@ function App() {
       <Threshold from="slot" to="proof-chen" />
       <Chapter id="proof-chen" className="spatial-chapter spatial-chapter--founder">
       <div id="alex" className="journey-section content-section founder-section">
-        <div className="section-meta"><span>04 / 05</span><span>SOBRE ALEX</span></div>
-        <p className="eyebrow">COACH / COMPETIDOR</p><h2>Experiencia dentro y fuera del ring.</h2>
-        <p className="lead founder-intro">Compito en Muay Thai y K1. Esa experiencia se traduce en sesiones adaptadas a tu nivel: fundamentos claros, correcciones técnicas y una progresión con sentido. No necesitas experiencia previa ni objetivos de competición.</p>
+        <p className="eyebrow">TU ENTRENADOR</p><h2>Experiencia dentro y fuera del ring.</h2>
+        <p className="lead founder-intro">Soy Alex Chen. Compito en Muay Thai y K1, y esa experiencia la pongo a tu nivel: fundamentos claros, correcciones y una progresión con sentido. No necesitas experiencia ni querer competir.</p>
         <CredentialGallery items={credentialItems} />
-        <div className="founder-human"><figure><img src={image.chenAzotea} alt="Alex, entrenador de Striking Motion Lab" loading="lazy"/><figcaption>Alex · Entrenador</figcaption></figure><figure><img src={image.chenRing} alt="Alex compitiendo en el ring" loading="lazy"/><figcaption>Experiencia en competición · FEKM / WAKO</figcaption></figure></div>
+        <div className="founder-human"><figure><img src={image.chenAzotea} width="1289" height="981" alt="Alex Chen en una sesión con manoplas al aire libre" loading="lazy" decoding="async"/><figcaption>En una sesión, con manoplas</figcaption></figure><figure className="founder-ring"><img src={fotosSesion.competicion[0].src} width={fotosSesion.competicion[0].width} height={fotosSesion.competicion[0].height} alt="Alex Chen, con pantalón rojo, en el ring durante una competición federada FEKM" loading="lazy" decoding="async"/><figcaption>En el ring, en competición FEKM</figcaption></figure></div>
         <Dossier item={{ ...resenasItem, resenas: resenasItem.resenas.slice(0, 3) }} />
         <Opcional titulo="Más reseñas de alumnos" texto={`${resenasItem.resenas.length - 3} opiniones más`}>
         <Dossier item={{ label: 'Reseñas en Google', resenas: resenasItem.resenas.slice(3) }} />
         </Opcional>
         <Opcional titulo="Mi trayectoria" texto="Competición y formación">
-        <div className="founder-human founder-human--portrait"><figure><img src={fotosSesion.competicion[0].src} width={fotosSesion.competicion[0].width} height={fotosSesion.competicion[0].height} alt="Competición: imagen de apoyo visual de la trayectoria deportiva" loading="lazy" decoding="async"/><figcaption>Competición · Trayectoria</figcaption></figure><figure><img src={fotosSesion.competicion[1].src} width={fotosSesion.competicion[1].width} height={fotosSesion.competicion[1].height} alt="Apoyo visual de la experiencia en competición" loading="lazy" decoding="async"/><figcaption>Apoyo visual · Competición</figcaption></figure></div>
+        <div className="founder-human"><figure><img src={image.chenRing} width="1290" height="1146" alt="Alex Chen golpeando la pera en el gimnasio" loading="lazy" decoding="async"/><figcaption>Entrenando en el gimnasio</figcaption></figure><figure><img src={fotosSesion.competicion[1].src} width={fotosSesion.competicion[1].width} height={fotosSesion.competicion[1].height} alt="Entrenamiento con manoplas en un parque" loading="lazy" decoding="async"/><figcaption>Entrenando al aire libre</figcaption></figure></div>
         {dossierItems.filter((item) => item.id !== 'metodo' && item.id !== 'resenas').map((item) => <Dossier item={item} key={item.id} />)}
         </Opcional>
         </div>
@@ -617,31 +625,29 @@ function App() {
       <Threshold from="proof-chen" to="reserva" />
       <Chapter id="reserva" className="spatial-chapter spatial-chapter--booking">
       <div id="reserva-content" className="journey-section content-section booking-section">
-        <div className="section-meta"><span>05 / 05</span><span>RESERVA</span></div>
-        <p className="eyebrow">{reserva.subtitulo}</p><h2>{reserva.titulo}</h2><p className="lead">{reserva.texto} La evaluación es una sesión privada para conocer tu punto de partida, trabajar fundamentos y definir el siguiente paso. No necesitas experiencia ni traer material.</p>
+        <p className="eyebrow">{reserva.subtitulo}</p><h2>{reserva.titulo}</h2><p className="lead">{reserva.texto}</p>
         <div id="calendario" className="booking-calendar" aria-label="Calendario de disponibilidad y reservas">
-          <div className="booking-calendar-heading"><span className="eyebrow">DISPONIBILIDAD EN TIEMPO REAL</span><h3>Elige día y hora.</h3><p>Selecciona un día marcado con disponibilidad para ver las horas libres. El calendario se actualiza según mi agenda.</p></div>
-          <Calendly url={site.calendly} fallbackHref={site.calendlyBase} />
+          <div className="booking-calendar-heading"><span className="eyebrow">DISPONIBILIDAD EN TIEMPO REAL</span><h3>Elige día y hora.</h3></div>
+          <Calendly />
         </div>
         <div className="booking-grid booking-grid--secondary"><article><h3>¿No encuentras un horario que te encaje?</h3><p>Escríbeme y buscamos una alternativa. También puedo orientarte si todavía no sabes qué modalidad elegir.</p><a className="secondary-cta" href={waLink('Hola, he visto el calendario pero no encuentro un horario que me encaje. ¿Podemos buscar una alternativa?')} target="_blank" rel="noopener noreferrer">Consultar otro horario por WhatsApp ↗</a></article></div>
-        <h3 className="subsection-title">Antes, durante y después</h3><ol className="booking-steps">{reserva.despues.map((item, i) => <li key={i}>{item}</li>)}</ol>
-        <div className="faq"><h3>Preguntas frecuentes</h3>{faq.map((item, i) => <article key={item.q}><button type="button" aria-expanded={faqOpen === i} onClick={() => setFaqOpen(faqOpen === i ? -1 : i)}>{item.q}<span>{faqOpen === i ? '−' : '+'}</span></button>{faqOpen === i && <p>{item.a}</p>}</article>)}</div>
+        <h3 className="subsection-title">Antes, durante y después</h3><ol className="booking-steps">{reserva.despues.map(([cuando, texto]) => <li key={cuando}><strong>{cuando}</strong>{texto}</li>)}</ol>
+        <div className="faq"><h3>Preguntas frecuentes</h3>{faq.map((item, i) => <article key={item.q}><button type="button" aria-expanded={faqOpen === i} aria-controls={`faq-${i}`} onClick={() => setFaqOpen(faqOpen === i ? -1 : i)}>{item.q}<span>{faqOpen === i ? '−' : '+'}</span></button><p id={`faq-${i}`} hidden={faqOpen !== i}>{item.a}</p></article>)}</div>
       </div>
 
       <div id="empresas" className="journey-section content-section business-section">
         <style>{`.business-section .b2b-intro{max-width:760px;margin-bottom:34px}.business-section .b2b-offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:28px 0 46px}.business-section .b2b-offer{border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));padding:24px;min-height:190px}.business-section .b2b-offer .eyebrow{margin-bottom:14px}.business-section .b2b-offer h3{font-size:clamp(20px,2.5vw,28px);margin:0 0 10px}.business-section .b2b-offer p{color:rgba(241,241,238,.72);line-height:1.65;margin:0}.business-section .b2b-case{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);gap:28px;padding:28px 0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);margin:24px 0 34px}.business-section .b2b-facts{display:flex;gap:24px;flex-wrap:wrap;margin:22px 0}.business-section .b2b-fact strong{display:block;font-size:30px;color:#54d9e8}.business-section .b2b-fact span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(241,241,238,.65)}.business-section .b2b-proposals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 30px}.business-section .b2b-proposal{padding:20px;border:1px solid rgba(255,255,255,.12)}.business-section .b2b-proposal p{color:rgba(241,241,238,.7);line-height:1.6}.business-section .b2b-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}.business-section .b2b-process article{border-left:2px solid #54d9e8;padding:4px 14px}.business-section .b2b-process strong{display:block;margin-bottom:7px}.business-section .b2b-process span{font-size:14px;line-height:1.55;color:rgba(241,241,238,.68)}.business-section .b2b-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}@media(max-width:680px){.business-section .b2b-offers,.business-section .b2b-proposals,.business-section .b2b-case,.business-section .b2b-process{grid-template-columns:1fr}.business-section .b2b-offer{min-height:0}.business-section .b2b-case{gap:12px}.business-section .b2b-facts{gap:18px}}`}</style>
         <Opcional data-principal titulo="Empresas, hoteles y eventos" texto="Experiencias a medida en Madrid">
-        <div className="section-meta"><span>BUSINESS / B2B</span><span>PRIVATE EXPERIENCES · MADRID</span></div>
         <div className="b2b-intro">
-          <p className="eyebrow">COMBAT SPORTS, DESIGNED FOR YOUR AUDIENCE</p>
+          <p className="eyebrow">DEPORTES DE COMBATE, A MEDIDA DE TU PÚBLICO</p>
           <h2>Una experiencia que convierte el combate en algo que se vive.</h2>
-          <p className="lead">Diseño y ejecuto experiencias de Muay Thai, boxeo y kickboxing para empresas, hoteles, eventos y marcas. Llevo entrenador, material y coordinación; el espacio y la audiencia los aporta el partner.</p>
+          <p className="lead">Diseño y ejecuto experiencias de Muay Thai, boxeo y kickboxing para empresas, hoteles, eventos y marcas. Yo pongo el entrenador, el material y la coordinación; tú pones el espacio y el público.</p>
         </div>
         <div className="b2b-offers">
-          <article className="b2b-offer"><p className="eyebrow">01 / CORPORATE</p><h3>Empresas & equipos</h3><p>Actividades participativas para team building, bienestar y encuentros internos. Adaptadas al tamaño del grupo, al espacio y al objetivo del evento.</p></article>
-          <article className="b2b-offer"><p className="eyebrow">02 / HOSPITALITY</p><h3>Hoteles & huéspedes</h3><p>Sesiones privadas individuales, en pareja o para pequeños grupos. Una experiencia premium que el hotel puede ofrecer como actividad para sus huéspedes.</p></article>
-          <article className="b2b-offer"><p className="eyebrow">03 / LIVE EVENTS</p><h3>Eventos & activaciones</h3><p>Demostraciones, introducciones guiadas y participación del público con tatami, material y dirección técnica.</p></article>
-          <article className="b2b-offer"><p className="eyebrow">04 / BRAND PARTNERSHIPS</p><h3>Marcas & colaboraciones</h3><p>Experiencias deportivas integradas en lanzamientos, campañas y acciones de marca, diseñadas alrededor del público y del contexto.</p></article>
+          <article className="b2b-offer"><p className="eyebrow">01 / EMPRESAS</p><h3>Empresas & equipos</h3><p>Actividades participativas para team building, bienestar y encuentros internos. Adaptadas al tamaño del grupo, al espacio y al objetivo del evento.</p></article>
+          <article className="b2b-offer"><p className="eyebrow">02 / HOTELES</p><h3>Hoteles & huéspedes</h3><p>Sesiones privadas individuales, en pareja o para pequeños grupos. Una experiencia premium que el hotel puede ofrecer como actividad para sus huéspedes.</p></article>
+          <article className="b2b-offer"><p className="eyebrow">03 / EVENTOS</p><h3>Eventos & activaciones</h3><p>Demostraciones, introducciones guiadas y participación del público con tatami, material y dirección técnica.</p></article>
+          <article className="b2b-offer"><p className="eyebrow">04 / MARCAS</p><h3>Marcas & colaboraciones</h3><p>Experiencias deportivas integradas en lanzamientos, campañas y acciones de marca, diseñadas alrededor del público y del contexto.</p></article>
         </div>
         <div className="b2b-case">
           <div>
@@ -650,18 +656,17 @@ function App() {
             <div className="b2b-facts"><div className="b2b-fact"><strong>2</strong><span>jornadas</span></div><div className="b2b-fact"><strong>8</strong><span>intervenciones programadas</span></div><div className="b2b-fact"><strong>2026</strong><span>Madrid</span></div></div>
             <p>Un formato que combina exhibición y participación: el público no solo observa, también puede probar la actividad con acompañamiento profesional.</p>
           </div>
-          <div><p className="eyebrow">DEL CONCEPTO A LA EJECUCIÓN</p><p>Montaje de zona y tatami, material, demostraciones, explicación técnica y participación guiada. Cada activación se dimensiona según el espacio, los horarios y el flujo de asistentes.</p><div className="eci-proof"><img src={eci.participacion} alt="Participación guiada del público en la activación de Muay Thai de El Corte Inglés" loading="lazy"/><img src={eci.demostracionPoster} alt="Demostración técnica de Muay Thai en El Corte Inglés" loading="lazy"/></div></div>
+          <div><p className="eyebrow">DEL CONCEPTO A LA EJECUCIÓN</p><p>Montaje de zona y tatami, material, demostraciones, explicación técnica y participación guiada. Cada activación se dimensiona según el espacio, los horarios y el flujo de asistentes.</p><div className="eci-proof"><img src={eci.set} width="960" height="1200" alt="Zona de Muay Thai montada en El Corte Inglés, con el cartel, el tatami y el material" loading="lazy" decoding="async"/><img src={eci.participacion} alt="Participación guiada del público en la activación de Muay Thai de El Corte Inglés" loading="lazy"/><img src={eci.demostracionPoster} alt="Demostración técnica de Muay Thai en El Corte Inglés" loading="lazy"/></div></div>
         </div>
-        <p className="eyebrow">HOSPITALITY / FORMATOS EN PROPUESTA</p>
+        <p className="eyebrow">PARA HOTELES</p>
         <div className="b2b-proposals">
-          <article className="b2b-proposal"><h3>Hotel 101</h3><p>Formato propuesto para sesiones privadas individuales, en pareja o grupos de 3–4 personas. Propuesta comercial, no presentada como colaboración ejecutada.</p></article>
- 
-         <article className="b2b-proposal"><h3>ILUNION Atrium</h3><p>Formato propuesto de entrenamiento privado para huéspedes, adaptable a la operativa y los espacios del hotel. Propuesta comercial pendiente de confirmación.</p></article>
+          <article className="b2b-proposal"><h3>Sesión privada para huéspedes</h3><p>Individual, en pareja o en grupos de 3–4 personas, dentro del propio hotel y sin que el huésped tenga que traer nada.</p></article>
+          <article className="b2b-proposal"><h3>Adaptada a tu operativa</h3><p>Horarios, espacio y reservas se acuerdan contigo antes de empezar, para que el equipo del hotel no cargue con más trabajo.</p></article>
         </div>
-        <p className="eyebrow">A SIMPLE PARTNERSHIP MODEL</p>
-        <div className="b2b-process"><article><strong>01 · Diseñamos</strong><span>Definimos objetivo, audiencia, duración, aforo y espacio.</span></article><article><strong>02 · Producimos</strong><span>SML aporta entrenador, material y coordinación de la experiencia.</span></article><article><strong>03 · Activamos</strong><span>El partner aporta espacio y acceso al público; ejecutamos y ajustamos el formato.</span></article></div>
+        <p className="eyebrow">CÓMO LO HACEMOS</p>
+        <div className="b2b-process"><article><strong>01 · Diseñamos</strong><span>Definimos objetivo, audiencia, duración, aforo y espacio.</span></article><article><strong>02 · Producimos</strong><span>SML aporta entrenador, material y coordinación de la experiencia.</span></article><article><strong>03 · Activamos</strong><span>Tú aportas el espacio y el acceso al público; nosotros lo ejecutamos y ajustamos el formato.</span></article></div>
         <p>{empresas.ayuda}</p>
-        <div className="b2b-actions"><a className="primary-cta" href={waLink('Hola, quiero diseñar una experiencia B2B con SML. Tipo de proyecto: empresa / hotel / evento / marca.')} target="_blank" rel="noopener noreferrer">Diseñar una experiencia ↗</a><a className="secondary-cta" href={waLink('Hola, quiero recibir información sobre formatos y colaboración B2B.')} target="_blank" rel="noopener noreferrer">Solicitar dossier ↗</a></div>
+        <div className="b2b-actions"><a className="primary-cta" href={waLink('Hola, quiero preparar una experiencia con SML para mi empresa, hotel, evento o marca.')} target="_blank" rel="noopener noreferrer">Diseñar una experiencia ↗</a><a className="secondary-cta" href={waLink('Hola, quiero información sobre las experiencias para empresas y hoteles.')} target="_blank" rel="noopener noreferrer">Pedir información por WhatsApp ↗</a></div>
         </Opcional>
       </div>
       </Chapter>
@@ -671,8 +676,8 @@ function App() {
     <footer className="footer footer-complete">
       <div><strong>{site.nombre}</strong><p>{site.claim} · {site.ciudad}</p><p>{site.disciplinas}</p></div>
       <div><strong>Contacto</strong><a href={waLink('Hola, quiero información sobre los entrenamientos.')} target="_blank" rel="noopener noreferrer">WhatsApp · {site.whatsappVisible}</a><a href={site.instagram.url} target="_blank" rel="noopener noreferrer">Instagram · {site.instagram.handle}</a><a href={site.maps} target="_blank" rel="noopener noreferrer">Google Maps</a></div>
-      <div><strong>Acceso</strong><a href="/metodo">Descubre el método ↗</a><a href="/academia">Academia ↗</a><a href="/mi-sml">Mi SML ↗</a><a href={RUTAS.privacidad}>Política de privacidad</a><a href={RUTAS.aviso}>Aviso legal</a></div>
-      <p className="footer-bottom">© {new Date().getFullYear()} Striking Motion Lab · Madrid, España. Los servicios se realizan con reserva previa.</p>
+      <div><strong>Acceso</strong><a href="/metodo/">Descubre el método ↗</a><a href="/academia/">Academia ↗</a><a href="/mi-sml">Mi SML ↗</a><a href={RUTAS.privacidad}>Política de privacidad</a><a href={RUTAS.aviso}>Aviso legal</a></div>
+      <p className="footer-bottom" suppressHydrationWarning>© {new Date().getFullYear()} Striking Motion Lab · Madrid, España. Los servicios se realizan con reserva previa.</p>
     </footer>
   </>;
 }

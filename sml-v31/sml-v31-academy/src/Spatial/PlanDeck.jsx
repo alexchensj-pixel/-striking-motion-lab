@@ -8,7 +8,7 @@ const THRESHOLD = 80;
 export default function PlanDeck({ className = '', children, label = 'Planes mensuales' }) {
   const items = React.Children.toArray(children);
   const count = items.length;
-  const [isDeck, setIsDeck] = useState(() => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(QUERY).matches);
+  const [isDeck, setIsDeck] = useState(false); // lo decide el efecto: el HTML que viene del build es el mismo para todas las pantallas
   const [top, setTop] = useState(0);
   const [drag, setDrag] = useState({ dx: 0, active: false, leaving: 0 });
   const start = useRef(null);

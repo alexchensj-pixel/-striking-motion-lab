@@ -1,5 +1,6 @@
 /* Portada: arreglos de lectura y reserva, sección «8 semanas» y bloques opcionales, sobre el diseño de siempre. */
 #calendario { scroll-margin-top: 0; }
+html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace directo se aparece en el sitio, sin recorrer la página */
 .hero-resena { display: grid; gap: 3px; max-width: 520px; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid rgba(255,255,255,.16); color: #f2efe8; text-decoration: none; }
 .hero-resena q { font-size: 14px; line-height: 1.45; quotes: "“" "”"; }
 .hero-resena small { font-size: 12px; color: rgba(255,255,255,.7); text-decoration: underline; text-underline-offset: 3px; }
@@ -71,7 +72,7 @@
 .semanas-tecnica b { display: block; color: var(--orange); font-size: 13px; }
 .semanas-plan { display: inline-block; padding: 8px 0; color: #fff; font-size: 15px; text-decoration-color: var(--orange); text-underline-offset: 4px; }
 @media (max-width: 760px) {
-  .semanas-inicio, .semanas-sentido, .semanas-cierre { grid-template-columns: 1fr; }
+  .semanas-inicio, .semanas-sentido, .semanas-cierre { grid-template-columns: minmax(0, 1fr); }
   .content-section.semanas-section h2 { max-width: none; font-size: clamp(42px, 13.6vw, 62px); line-height: .98; }
   .semanas-section .semanas-dame { font-size: clamp(36px, 11vw, 50px); }
   .semanas-fases, .semanas-tecnica { grid-template-columns: 1fr; gap: 12px; }
@@ -129,4 +130,246 @@
 @media (min-width: 761px) and (max-width: 1199px) {
   .plan-skill-panel { grid-template-columns: 1fr !important; }
   .plan-skill-visual { min-height: 0 !important; padding: 0 0 10px !important; border-right: 0 !important; }
+}
+
+/* =========================================================================
+   Letra legible y botones cómodos. Mismo diseño: nada por debajo de 12 px y
+   nada que haya que tocar por debajo de 44 px.
+   ========================================================================= */
+.spatial-chapter .eyebrow:not(#x), .spatial-chapter .section-meta { font-size: 12px !important; }
+.content-section .eyebrow, .spatial-chapter .proof-card small { text-transform: uppercase; }
+.brand { min-height: 44px; }
+.topbar .nav :is(button, a) { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; font-size: 12px !important; letter-spacing: .06em !important; }
+.top-index { display: inline-flex; align-items: center; min-height: 44px; color: rgba(235,238,242,.82); font-size: 12px; letter-spacing: .04em; text-decoration: none; }
+.top-index:hover { color: var(--orange); }
+@media (max-width: 1279px) { .top-index { display: none; } }
+.spatial-chapter--entry .hero-overline { font-size: 12px !important; }
+.spatial-chapter--entry .hero-spatial-console .hero-benefit { justify-content: flex-start; text-align: left; }
+.spatial-chapter--entry .hero-spatial-console .hero-benefit span { font-size: 12px !important; line-height: 1.35 !important; }
+.spatial-chapter--entry .hero-spatial-console .hero-console-label { font-size: 12px !important; letter-spacing: .12em; }
+.spatial-chapter--entry .hero-spatial-console .hero-format-card strong { font-size: 16px !important; }
+.spatial-chapter--entry .hero-spatial-console .hero-format-card span { font-size: 12px !important; color: rgba(231,235,240,.8); }
+.spatial-chapter--entry .hero-proof:not(#x) { font-size: 13px !important; line-height: 1.45; }
+.spatial-chapter--entry .hero-spatial-console .hero-quicklinks button:not(#x) { min-height: 44px; font-size: 13px !important; }
+.spatial-chapter--entry .hero-cta-note:not(#x) { color: #cfd4dc !important; font-size: 13px !important; line-height: 1.5; }
+.spatial-chapter--entry .hero-start-note:not(#x) { font-size: 14px !important; line-height: 1.5 !important; }
+.spatial-chapter--entry .hero-method-copy strong { font-size: 12px !important; letter-spacing: .08em !important; }
+.spatial-chapter--entry .hero-method-copy small { font-size: 13px !important; }
+.primary-cta:not(#x), .secondary-cta:not(#x), .primary-cta:not(#x) span { font-size: 13px !important; letter-spacing: .04em !important; }
+.spatial-chapter--pricing .pricing-format-intro p { font-size: 14px !important; line-height: 1.45; }
+.spatial-chapter--pricing .pricing-format-copy strong { font-size: 14px !important; }
+.spatial-chapter--pricing .pricing-format-copy small { font-size: 12px !important; line-height: 1.3 !important; }
+.spatial-chapter--pricing .format-detail-media > span { font-size: 12px !important; letter-spacing: .08em !important; }
+.spatial-chapter--pricing .format-detail-copy > p:not(.eyebrow) { font-size: 15px !important; }
+.spatial-chapter--pricing .format-detail-card .format-bonuses:not(#x) { font-size: 14px !important; }
+.spatial-chapter--pricing .format-detail-copy > small { font-size: 13px !important; color: #bdb7af !important; }
+.spatial-chapter--pricing .format-detail-copy .format-group-toggle { min-height: 48px; font-size: 13px !important; letter-spacing: .04em !important; }
+.spatial-chapter--pricing .format-detail-cta { min-height: 48px; box-sizing: border-box; font-size: 13px !important; letter-spacing: .04em !important; }
+.spatial-chapter--pricing .start-choice-kicker { font-size: 12px !important; letter-spacing: .06em !important; }
+.spatial-chapter--pricing .start-choice-card > span:not(.start-choice-kicker) { font-size: 14px !important; line-height: 1.45 !important; }
+.spatial-chapter--pricing .start-choice-card small { font-size: 13px !important; }
+.spatial-chapter--pricing :is(.plan-card-top span, .plan-popular-badge, .plan-stat > span, .plan-skill-rank, .plan-skill-xp, .plan-card-intro span, .plan-feature-count, .plan-feature-unlock):not(#x) { font-size: 12px !important; letter-spacing: .04em !important; }
+.spatial-chapter--pricing .plan-card-price span:not(#x) { font-size: 13px !important; }
+.spatial-chapter--pricing .plan-feature-copy p:not(#x) { font-size: 14px !important; line-height: 1.4 !important; }
+.spatial-chapter--pricing .plan-card-action span:not(#x) { font-size: 13px !important; letter-spacing: .01em !important; }
+.spatial-chapter--pricing .plan-card-footnote:not(#x) { font-size: 12.5px !important; line-height: 1.45 !important; }
+.spatial-chapter--pricing :is(.session-card-heading small, .kit-picker-label, .kit-included-item b):not(#x) { font-size: 12px !important; }
+.spatial-chapter--pricing :is(.session-benefit span, .kit-included-note, .kit-upsell-offer span, .kit-upsell-offer small):not(#x) { font-size: 13px !important; line-height: 1.4 !important; }
+.spatial-chapter--pricing .kit-upsell-offer a { min-height: 44px; }
+.semanas-plan { display: inline-flex; align-items: center; min-height: 44px; }
+.training-experience :is(.training-card-time, .training-card-short, .training-experience-coach-copy .eyebrow):not(#x) { font-size: 12px !important; letter-spacing: .02em !important; }
+.training-experience .training-card-copy strong:not(#x) { font-size: 15px !important; line-height: 1.25 !important; }
+.training-experience :is(.training-experience-level-card p, .training-experience-coach-copy p:not(.eyebrow)):not(#x) { font-size: 14px !important; line-height: 1.5 !important; }
+.training-step-arrow { min-width: 44px !important; min-height: 44px !important; }
+.training-step-dot { position: relative; }
+.training-step-dot::after { content: ""; position: absolute; inset: -18px -6px; }
+.credential-gallery :is(.credential-gallery__proofhead span, .credential-gallery__proofhead small, .credential-gallery__zoom):not(#x) { font-size: 12px !important; letter-spacing: .04em !important; }
+.credential-gallery figcaption:not(#x) { font-size: 13px !important; letter-spacing: 0 !important; }
+.proof-card small:not(#x) { font-size: 12px !important; }
+.proof-card a { display: inline-flex; align-items: center; min-height: 44px; }
+.sml-booking__salidas a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer-complete p { font-size: 13px; letter-spacing: .02em; }
+.footer-complete > div { gap: 4px; }
+.footer-complete > div > strong { margin-bottom: 6px; }
+.footer-complete a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; letter-spacing: .01em; }
+.footer-complete .footer-bottom { color: rgba(235,238,242,.72); }
+
+@media (max-width: 760px) {
+  .topbar .topbar-booking { font-size: 12px; letter-spacing: .05em; text-decoration: none; }
+  .topbar .brand-caption { width: 84px; font-size: 10px; line-height: 1.25; letter-spacing: .03em; white-space: normal; }
+  .topbar .nav :is(button, a) { font-size: 16px !important; }
+  .spatial-chapter--entry .hero-overline { letter-spacing: .055em !important; }
+  .spatial-chapter--entry .hero-spatial-console .hero-benefit { min-height: 0; }
+  .spatial-chapter--pricing .pricing-format-copy { justify-content: flex-start; gap: 5px; }
+}
+
+/* Botón de reservar siempre a mano: aparece cuando ya no se ve ninguno en pantalla */
+@media (max-width: 760px) {
+  .quick-booking:not(#x) { display: flex !important; right: 14px !important; bottom: calc(14px + env(safe-area-inset-bottom)) !important; min-height: 48px !important; padding: 0 16px !important; gap: 10px !important; border-radius: 4px; font-size: 13px !important; font-weight: 700; letter-spacing: .03em !important; box-shadow: 0 8px 26px rgba(0,0,0,.55) !important; }
+}
+@media (min-width: 761px) { .quick-booking { min-height: 48px !important; font-size: 13px; font-weight: 700; letter-spacing: .04em; } }
+
+/* =========================================================================
+   Huecos vacíos entre secciones
+   ========================================================================= */
+/* La portada reservaba más de dos pantallas de alto para una sola: quedaba una pantalla en negro antes de «8 semanas» */
+@media (min-width: 761px) {
+  .spatial-chapter--entry { height: auto !important; min-height: 100svh !important; }
+  .spatial-chapter--entry > .stage { position: relative !important; }
+  main > .threshold { height: 40px !important; min-height: 0 !important; }
+  .spatial-chapter--pricing .pricing-section { padding-bottom: 48px !important; }
+  .spatial-chapter--founder .founder-section, .spatial-chapter--booking .booking-section { padding-top: 72px !important; padding-bottom: 48px !important; }
+  .spatial-chapter--booking .business-section { padding-top: 40px !important; padding-bottom: 64px !important; }
+  .spatial-chapter:is(.spatial-chapter--pricing, .spatial-chapter--founder, .spatial-chapter--booking) > .stage { padding-top: 0 !important; padding-bottom: 0 !important; }
+}
+@media (max-width: 760px) {
+  .spatial-chapter--founder .founder-section, .spatial-chapter--booking .booking-section { padding-top: 56px !important; }
+  .spatial-chapter--booking .business-section { padding-top: 32px !important; padding-bottom: 40px !important; }
+}
+
+/* =========================================================================
+   Formatos y precios
+   ========================================================================= */
+@media (min-width: 761px) {
+  .spatial-chapter--pricing .pricing-format-intro { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: end; gap: 4px 32px; }
+  .spatial-chapter--pricing .pricing-format-intro .eyebrow { grid-column: 1 / -1; }
+  .spatial-chapter--pricing .pricing-format-intro h3 { max-width: none; margin: 0; white-space: nowrap; }
+  .spatial-chapter--pricing .pricing-format-intro p { margin: 0 0 6px; }
+}
+#tab-individual img, #service-pricing-panel > .format-detail-media img { object-position: 50% 38% !important; } /* sin cabezas cortadas */
+#tab-grupos img, .format-detail-card--group .format-detail-media video { object-position: 50% 100% !important; }
+#tab-grupos img { transform-origin: 34% 88%; scale: 1.7; } /* que se vea a las personas y no solo el cielo */
+.grupos-abiertos { width: 100%; }
+.spatial-chapter--pricing .grupos-abiertos > p { margin: 0 0 8px; color: #fff; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.grupos-abiertos a { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 60px; padding: 10px 14px; box-sizing: border-box; border: 1px solid rgba(224,90,43,.5); border-radius: 4px; background: rgba(224,90,43,.09); color: #f4f1ec; text-decoration: none; }
+.grupos-abiertos a + a { margin-top: 8px; }
+.grupos-abiertos a:hover { background: rgba(224,90,43,.18); }
+.grupos-abiertos :is(strong, small) { display: block; line-height: 1.35; }
+.grupos-abiertos strong { font-size: 15px; }
+.grupos-abiertos small { font-size: 13px; color: #cfc9c1; }
+.grupos-abiertos em { flex: none; color: #ff8b5c; font-size: 13px; font-style: normal; font-weight: 700; }
+@media (max-width: 760px) { .grupos-abiertos a { flex-direction: column; align-items: flex-start; gap: 5px; } }
+/* Ordenador: la foto o el vídeo llena su lado de la tarjeta, sin un hueco negro debajo */
+@media (min-width: 761px) {
+  .spatial-chapter--pricing .format-detail-card > .format-detail-media:not(#x) { min-height: 390px; max-height: none; }
+  .spatial-chapter--pricing .format-detail-card > .format-detail-media:not(#x) :is(img, video) { position: absolute; inset: 0; height: 100%; max-height: none; }
+}
+.format-detail-card :is(.format-detail-cta, .format-bonuses) { text-decoration: none; text-wrap: balance; }
+
+/* =========================================================================
+   Quién te entrena y reserva
+   ========================================================================= */
+.spatial-chapter--founder .founder-section .founder-human { width: 100%; max-width: none; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.founder-human img { border-radius: 4px; }
+.spatial-chapter--founder .founder-ring img { object-position: 50% 66% !important; } /* captura vertical: solo la parte del ring */
+.spatial-chapter--founder .founder-human figcaption { font-size: 13px; letter-spacing: 0; }
+.spatial-chapter--founder .founder-booking-cta .eyebrow { color: #f15a24; font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+/* Mismo ancho y margen que el resto de la sección */
+.spatial-chapter--founder .founder-booking-cta:not(#x) { display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; max-width: none; margin: 0; padding: 8px clamp(24px,9vw,132px) 56px; }
+.founder-booking-cta .primary-cta { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; padding: 12px 24px; box-sizing: border-box; }
+.founder-booking-cta p { font-size: 15px; }
+@media (max-width: 760px) { .spatial-chapter--founder .founder-booking-cta:not(#x) { flex-direction: column; align-items: stretch; } }
+.spatial-chapter--booking .booking-section h2 { max-width: none; }
+/* Preguntas frecuentes: es donde se resuelven las dudas antes de reservar */
+.spatial-chapter--booking .faq:not(#x) { max-width: none; }
+.faq > h3 { margin: 0 0 14px; }
+.spatial-chapter--booking .faq article > button:not(#x) { min-height: 56px; font-size: 16px !important; }
+.spatial-chapter--booking .faq article > p:not(#x) { font-size: 16px !important; line-height: 1.6 !important; }
+.booking-steps:not(#x) { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; max-width: none; margin: 18px 0 44px; padding: 0; list-style: none; }
+.booking-steps:not(#x) li { padding: 14px 0 0; border-top: 2px solid var(--orange); font-size: 16px; line-height: 1.55; }
+.booking-steps strong { display: block; margin-bottom: 4px; color: #fff; font-size: 18px; }
+@media (max-width: 760px) { .booking-steps:not(#x) { grid-template-columns: 1fr; gap: 18px; } }
+
+/* Titular: las letras se montaban unas sobre otras */
+.spatial-chapter--entry .hero h1:not(#x) { letter-spacing: -.03em !important; }
+@media (min-width: 761px) {
+  .spatial-chapter--entry .hero h1:not(#x) { letter-spacing: -.012em !important; }
+  .spatial-chapter--entry .hero-subtitle { margin-bottom: 12px !important; } /* aire entre la frase principal y la explicación */
+}
+
+/* Así es una sesión por dentro */
+.training-experience-heading h2 { letter-spacing: -.012em !important; } /* las letras se montaban */
+.training-level-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; } /* en ordenador los iconos salían negros y gigantes */
+.training-level-heading svg { flex: none; width: 26px; height: 26px; fill: none; stroke: #e97843; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.training-experience-levels .training-level-heading h3 { margin: 0; }
+@media (max-width: 760px) {
+  .training-experience .training-card-copy strong:not(#x) { font-size: 12.5px !important; line-height: 1.2 !important; letter-spacing: -.02em; overflow-wrap: normal; }
+  .training-experience .training-card-copy { padding: 9px 3px 8px 5px; }
+  .training-experience .training-level-heading h3:not(#x) { font-size: 14px !important; }
+}
+@media (max-width: 374px) { .training-experience-card { flex-basis: calc((100% - 12px) / 2) !important; width: calc((100% - 12px) / 2) !important; } }
+.training-experience .training-experience-coach-points span:not(#x) { font-size: 12px !important; line-height: 1.35; }
+
+/* Kit y trayectoria */
+.spatial-chapter--pricing .kit-included-item img:not(#x) { background: #0b0b0d !important; object-fit: cover !important; }
+.spatial-chapter--founder .opcional .founder-human figure:last-child img { object-position: 50% 67% !important; } /* captura vertical: la pareja, no los árboles */
+.spatial-chapter--founder .opcional .founder-human figure:first-child img { object-position: 20% 60% !important; }
+.training-experience-coach-photo img { object-position: 9% 50% !important; } /* se veía el gimnasio sin nadie */
+@media (min-width: 641px) { .kit-upsell-offer { padding-left: 0; border-left: 0; } }
+
+/* Empresas: el cartel del evento a lo ancho y las otras dos fotos sin cabezas cortadas */
+.business-section .eci-proof img { border-radius: 4px; }
+.business-section .eci-proof img:first-child { grid-column: 1 / -1; height: 210px; object-position: 50% 13%; }
+.business-section .eci-proof img:nth-child(2) { height: 170px; object-position: 50% 34%; }
+.business-section .eci-proof img:nth-child(3) { height: 170px; object-position: 50% 12%; }
+.business-section .b2b-actions { flex-wrap: wrap; }
+
+/* Planes: las tres columnas a la misma altura y más sitio para el texto */
+@media (min-width: 761px) {
+  .spatial-chapter--pricing .plan-card-top { min-height: 30px; }
+  .spatial-chapter--pricing .plan-feature-tile:not(#x) { grid-template-columns: 18px 34px minmax(0, 1fr) auto !important; gap: 10px !important; }
+  .spatial-chapter--pricing .plan-feature-mark:not(#x) { width: 34px !important; height: 34px !important; font-size: 19px !important; }
+}
+@media (min-width: 1000px) { .spatial-chapter--pricing .plan-card-identity:not(#x) { min-height: 6.8em; } }
+@media (min-width: 761px) { .topbar .brand-caption { font-size: 10px; } }
+.spatial-chapter--pricing .plan-feature-copy p:not(#x) { overflow-wrap: normal; }
+@media (min-width: 761px) and (max-width: 1260px) { /* tres columnas estrechas: sin número ni «incluido», que ya lo dice el título */
+  .spatial-chapter--pricing .plan-feature-tile:not(#x) { grid-template-columns: 34px minmax(0, 1fr) !important; }
+  .spatial-chapter--pricing :is(.plan-feature-index, .plan-feature-unlock):not(#x) { display: none !important; }
+}
+@media (min-width: 1000px) and (max-width: 1260px) { .spatial-chapter--pricing .plan-card-identity:not(#x) { min-height: 8.4em; } }
+
+/* =========================================================================
+   Portada en portátil y tableta: nada tapado por la cabecera ni cortado por abajo
+   ========================================================================= */
+@media (min-width: 761px) {
+  .spatial-chapter--entry > .stage:not(#x) { height: auto !important; min-height: 100svh !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  .spatial-chapter--entry #inicio { height: auto !important; min-height: 100svh !important; padding-top: 102px !important; padding-bottom: 32px !important; overflow: visible !important; }
+  .spatial-chapter--entry .hero-spatial-console .hero-quicklinks { gap: 2px 14px; }
+  .spatial-chapter--entry .hero-spatial-console .hero-quicklinks button:not(#x) { font-size: 13px !important; }
+  .spatial-chapter--entry :is(.hero-subtitle, .hero-context, .hero-start-note, .hero-cta-note) { text-wrap: pretty; }
+}
+@media (min-width: 761px) and (max-width: 999px) {
+  .topbar { gap: 16px; padding-left: 28px; padding-right: 28px; }
+  .topbar .brand-caption { display: none; }
+  .topbar .nav { flex-wrap: nowrap; gap: 13px; }
+  .topbar .nav :is(button, a) { white-space: nowrap; }
+  .spatial-chapter > .stage { padding-left: 1.25rem !important; }
+  .spatial-chapter--entry > .stage:not(#x) { padding-left: 0 !important; padding-right: 0 !important; }
+  .spatial-chapter--entry #inicio { padding-left: 36px !important; padding-right: 36px !important; }
+  .spatial-chapter--entry .hero-spatial-layout { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr); gap: 36px; }
+  .spatial-chapter--entry .hero-overline { letter-spacing: .06em !important; }
+  .spatial-chapter--pricing .pricing-format-card:not(#x) { grid-template-columns: 1fr; align-content: start; }
+  .spatial-chapter--pricing .pricing-format-image { height: auto; min-height: 0; aspect-ratio: 1.7 / 1; }
+}
+@media (max-width: 374px) {
+  .semanas-section .primary-cta:not(#x), .semanas-section .semanas-boton:not(#x) { padding-left: 14px !important; padding-right: 14px !important; font-size: 13px !important; letter-spacing: .02em !important; white-space: normal !important; text-wrap: balance; }
+  .spatial-chapter--booking .booking-section > h2:not(#x) { font-size: 10vw !important; }
+  .spatial-chapter--entry .hero-overline:not(#x) { letter-spacing: .02em !important; }
+  .plan-deck > .deck-card .plan-skill-stats:not(#x) { grid-template-columns: minmax(0, 1fr) !important; gap: 5px !important; }
+}
+
+/* El decorado 3D se sigue viendo, pero sus líneas ya no cruzan las letras */
+.spatial-chapter--entry .hero-spatial-copy { position: relative; isolation: isolate; }
+.spatial-chapter--entry .hero-spatial-copy::before { content: ""; position: absolute; z-index: -1; inset: 0 8% 0 0; background: rgba(6,7,10,.74); box-shadow: 0 0 46px 40px rgba(6,7,10,.74); pointer-events: none; }
+.spatial-chapter--entry .hero-spatial-console:not(#x) { background: rgba(7,9,13,.84) !important; }
+@media (max-width: 760px) { .spatial-chapter--entry .hero-spatial-copy::before { inset: 0; background: rgba(6,7,10,.6); box-shadow: 0 0 26px 22px rgba(6,7,10,.6); } }
+
+/* Repaso con las letras definitivas: nombres de las reseñas en su línea, sin raya doble en la ficha y textos sin apretar */
+.spatial-chapter--founder .proof-card cite:not(#x) { display: block; margin-top: 8px; font-style: normal; }
+.spatial-chapter--entry .hero-spatial-console .hero-benefits:not(#x) { border-top: 0; }
+@media (max-width: 760px) {
+  .spatial-chapter--entry .hero-context:not(#x) { font-family: 'DM Sans', sans-serif !important; font-weight: 400 !important; letter-spacing: normal !important; }
+  .spatial-chapter--pricing .plan-deck > .deck-card .plan-card-identity:not(#x) { font-family: 'DM Sans', sans-serif !important; font-size: 14px !important; }
+  .spatial-chapter--entry .hero-spatial-console .hero-format-card:not(#x) { align-content: start !important; justify-content: flex-start !important; }
 }

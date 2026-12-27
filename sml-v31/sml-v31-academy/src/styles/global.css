@@ -599,7 +599,3 @@ h3.al__stepHead { cursor: default; }
 .al__evalMore { margin: var(--sp-2) 0 0; display: grid; gap: var(--sp-2); }
 .al__evalMore div { display: grid; gap: .1rem; padding-top: var(--sp-2); border-top: 1px solid var(--line); }
 .al__evalMore dt { font-family: var(--al-mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-.al__evalMore dd { margin: 0; font-family: var(--al-sans); font-size: .9375rem; lin
-... (output truncated, full output saved to: /mnt/files/.composio/output/exec_mine_stdout.txt)
-To view the full output, run code: open('/mnt/files/.composio/output/exec_mine_stdout.txt').read()
-Or use COMPOSIO_BASH_TOOL: 'cat /mnt/files/.composio/output/exec_mine_stdout.txt' / 'head -n 100 /mnt/files/.composio/output/exec_mine_stdout.txt' / 'tail -n 100 /mnt/files/.composio/output/exec_mine_stdout.txt'

@@ -625,7 +625,7 @@
   background:
     linear-gradient(90deg,rgba(5,7,10,.94) 0%,rgba(5,7,10,.78) 48%,rgba(5,7,10,.22) 100%),
     linear-gradient(0deg,rgba(5,7,10,.82),transparent 65%),
-    url('../Assets/Images/hero-lab.jpg') center 43%/cover,
+    url('../Assets/Images/hero-lab.webp') center 43%/cover,
     #101318;
   box-shadow:0 24px 70px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.08);
 }

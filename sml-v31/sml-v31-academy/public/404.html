@@ -12,10 +12,12 @@
     body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 2rem; background: radial-gradient(ellipse at 50% 42%, #17191c 0, #050608 66%); }
     main { width: min(100%, 38rem); text-align: center; }
     .eyebrow { color: #E05A2B; font-size: .75rem; font-weight: 800; letter-spacing: .2em; }
-    h1 { margin: 1rem 0; font-size: clamp(2.4rem, 8vw, 4.5rem); line-height: 1; letter-spacing: -.055em; }
+    h1 { margin: 1rem 0; font-size: clamp(2.4rem, 8vw, 4.5rem); line-height: 1; letter-spacing: -.025em; }
     p { color: #b8b8b8; line-height: 1.7; }
-    a { display: inline-flex; margin-top: 1.2rem; padding: .9rem 1.35rem; border: 1px solid #E05A2B; color: #fff; text-decoration: none; font-weight: 700; }
-    a:hover, a:focus-visible { background: #E05A2B; outline: none; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 1.2rem; }
+    a { display: inline-flex; padding: .9rem 1.35rem; border: 1px solid #E05A2B; color: #fff; text-decoration: none; font-weight: 700; }
+    a:hover, a:focus-visible, .principal { background: #c94a1d; }
+    a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   </style>
 </head>
 <body>
@@ -23,7 +25,7 @@
     <p class="eyebrow">ERROR 404</p>
     <h1>Esta página no existe.</h1>
     <p>Puede que el enlace esté desactualizado o que la dirección se haya escrito incorrectamente.</p>
-    <a href="/">Volver al inicio</a>
+    <nav aria-label="Seguir"><a class="principal" href="/#calendario">Reservar sesión · 35 €</a><a href="/">Volver al inicio</a></nav>
   </main>
 </body>
 </html>
