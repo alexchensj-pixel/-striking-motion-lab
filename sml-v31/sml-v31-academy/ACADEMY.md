@@ -25,6 +25,8 @@ Extra, fuera de las cuatro semanas y solo para quien va al gimnasio: siete ejerc
 
 **Fallos típicos**: el fallo al lado de cómo se hace, en un vídeo que se repite, y debajo qué cambiar. Lo llevan 15 de las 16 lecciones; la de movilidad es un estiramiento y lleva solo el texto. Lo hace un muñeco 3D propio: para corregir una postura, ver `scripts/muneco/LEEME.md`.
 
+**Gíralo en 3D, paso a paso**: el mismo muñeco, a pantalla completa. Se gira con el dedo, se para en cada paso con la parte señalada y enseña el fallo y la corrección. Está en esas 15 lecciones y en Mi SML.
+
 **Entrenamiento**: a pantalla completa, con el móvil en el suelo. El entrenador hace cada ronda en el vídeo, el reloj avisa de los descansos y al final hay tres señales para saber si pasar de semana. En la semana 1 se graba medio minuto de 1-2; en la 4 se repite y se comparan los dos vídeos.
 
 **De dónde sale**: los pasos son los rótulos de los vídeos del entrenador, y el entrenamiento 4 es su rutina en solitario.

@@ -106,7 +106,7 @@ export default function Alumno({ client, soloVer = false, ejemplo, alCaducar }) 
         <p>{[plan.tipo, plan.frecuencia, plan.precio != null && euros(plan.precio)].filter(Boolean).join(' · ')}</p>
         {Number(pago.importePendiente) > 0 ? <p>Pendiente de pago: {euros(pago.importePendiente)}</p> : pago.estado && <p>{/pend/i.test(pago.estado) ? 'Pago pendiente' : pago.estado}</p>}
       </div> : <div><h2>¿Necesitas algo?</h2><p>Escríbeme y te contesto yo.</p></div>}
-      <a className="ac-boton" href={reservar} target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
+      <a className="ac-boton" href={wa('Te escribo por esto: ')} target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
     </section>
 
     {enVisor && <Suspense fallback={null}><Ventana3D key={enVisor.id} leccion={enVisor} enlace={enlaceLeccion(enVisor)} alCerrar={() => setEnVisor(null)} /></Suspense>}
