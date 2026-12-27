@@ -1,0 +1,159 @@
+/* MI SML, lo que ve el alumno. Va dentro de .ac: colores, letra, botones y barra son los de la Academy (academia.css). */
+.ms .ac-barra nav button { min-height: 44px; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 600; }
+.ms .ac-barra nav button:hover { color: var(--tinta); }
+.ms-alumno { display: grid; gap: 64px; padding-top: 36px !important; }
+.ms-alumno > * { min-width: 0; }
+.ms h1 span { display: inline; }
+.ms h2 { font-size: clamp(34px, 8.6vw, 46px); }
+.ms-hola p { margin: 10px 0 20px; font-size: 18px; }
+.ms dl > div { padding: 14px 0; border-top: 1px solid var(--linea); }
+.ms dt { color: var(--tinta); font: 700 15px/1.4 'DM Sans', system-ui, sans-serif; letter-spacing: normal; text-transform: none; }
+.ms dd { margin-top: 3px; color: #fff; font-size: 17px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.ms input[type="checkbox"] { flex: none; position: relative; width: 26px; height: 26px; margin: 0; border: 2px solid rgba(255,255,255,.4); border-radius: 5px; background: none; appearance: none; cursor: pointer; }
+.ms input[type="checkbox"]:checked { border-color: var(--verde); background: var(--verde); }
+.ms input[type="checkbox"]:checked::after { content: ""; position: absolute; top: 4px; left: 4px; width: 14px; height: 8px; border: solid #0b1a12; border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+.ms .ac-porque { margin: 0; }
+.ms .ac-porque + .ac-porque { border-top: 0; }
+.ms .ac-porque summary > span { font-weight: 400; color: var(--suave); font-size: 15px; }
+.ms .ac-porque summary strong { display: block; color: #fff; font-size: 17px; }
+
+/* Lo primero: el objetivo y qué corregir */
+.ms-foco { display: grid; gap: 22px; padding: 26px 20px 8px; border: 1px solid rgba(241,90,36,.5); border-radius: 6px; background: rgba(241,90,36,.08); }
+.ms-foco h2 { margin-top: 6px; }
+.ms-objetivo { margin-top: 12px; color: #fff; font-size: 22px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; text-wrap: pretty; }
+.ms-foco dl > div:last-child { padding-bottom: 16px; }
+
+/* Botones a la técnica en 3D */
+.ms-en3d { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px !important; }
+.ms-en3d button { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 4px 14px 4px 4px; border: 1px solid rgba(255,255,255,.22); border-radius: 6px; background: rgba(255,255,255,.05); font-size: 14px; line-height: 1.25; text-align: left; }
+.ms-en3d button:hover { border-color: var(--naranja); }
+.ms-en3d img { width: 42px; height: 52px; border-radius: 4px; object-fit: cover; }
+.ms-en3d strong { display: block; color: #fff; font-size: 16px; }
+
+/* La rutina */
+.ms-semana h2 { margin: 6px 0 18px; }
+.ms-rutina h3 { color: #fff; font: 800 28px/1.1 var(--titulo); overflow-wrap: anywhere; }
+.ms-rutina-cabeza p:not(.ms-avance) { margin-top: 6px; }
+.ms-rutina-cabeza p strong { color: #fff; }
+.ms-avance { display: flex; align-items: center; gap: 12px; margin-top: 14px; color: #fff; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.ms-avance span { flex: 1; max-width: 320px; height: 7px; border-radius: 9px; background: rgba(255,255,255,.16); overflow: hidden; }
+.ms-avance i { display: block; height: 100%; background: var(--naranja); transition: width .25s; }
+.ms-avance.es-hecho { color: var(--verde); }
+.ms-avance.es-hecho i { background: var(--verde); }
+.ms-dias { display: grid; gap: 12px; margin-top: 18px; }
+.ms-dias section { padding: 18px 18px 20px; border: 1px solid var(--linea); border-radius: 6px; background: var(--panel); }
+.ms-dias h4 { color: #fff; font: 800 25px/1.1 var(--titulo); }
+.ms-dias h5 { margin: 18px 0 0; color: var(--tinta); font: 700 15px/1.4 'DM Sans', system-ui, sans-serif; }
+.ms-dias label { display: flex; align-items: flex-start; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--linea); color: #fff; line-height: 1.45; overflow-wrap: anywhere; cursor: pointer; }
+.ms-dias label:has(:checked) span { color: var(--suave); text-decoration: line-through; text-decoration-color: rgba(255,255,255,.35); }
+.ms-dias p { margin-top: 10px; font-size: 16px; line-height: 1.5; }
+.ms-dias .es-nota { background: none; }
+.ms-semana > .ac-porque { margin-top: 24px; }
+.ms-semana > .ac-porque .ms-rutina { padding: 14px 0 22px; }
+
+/* Las técnicas */
+.ms-tecnicas > p { max-width: 60ch; margin-top: 12px; }
+.ms-tecnicas ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; margin-top: 20px; }
+.ms-tecnicas li button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
+.ms-tecnicas li img { width: 100%; height: auto; border: 1px solid var(--linea); border-radius: 6px; }
+.ms-tecnicas li button:hover img { border-color: var(--naranja); }
+.ms-tecnicas li strong { display: block; margin-top: 8px; color: #fff; font-size: 15px; line-height: 1.25; hyphens: auto; }
+.ms-tecnicas li small { position: absolute; top: 6px; left: 6px; padding: 3px 7px; border-radius: 4px; background: #cc4412; color: #fff; font-size: 12px; font-weight: 700; line-height: 1.2; }
+.ms-tecnicas .ms-todas { width: 100%; margin-top: 18px; }
+.ms-tecnicas .ac-seguir { margin-top: 22px; }
+
+/* El entrenador IA */
+.ms-coach { display: grid; gap: 24px; }
+.ms-coach-intro > p { max-width: 60ch; margin: 12px 0 18px; }
+.ms-perfil { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; padding: 4px 0 20px; }
+.ms-perfil label { display: grid; align-content: end; gap: 6px; font-size: 14px; line-height: 1.3; }
+.ms-perfil :is(.es-ancho, p) { grid-column: 1 / -1; padding: 0; }
+.ms-perfil p { color: #fff; font-size: 16px; line-height: 1.45; }
+.ms :is(select, textarea, .ms-perfil input) { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.28); border-radius: 6px; background: #15171c; color: #fff; font: 400 16px/1.4 'DM Sans', system-ui, sans-serif; }
+.ms :is(select, textarea, .ms-perfil input):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ms-charla { min-width: 0; padding: 18px; border: 1px solid var(--linea); border-radius: 6px; background: var(--panel); }
+.ms-charla > .ac-enlace { padding: 0 0 14px; border: 0; background: none; }
+.ms-mensajes { display: grid; gap: 18px; }
+.ms-mensajes:not(:empty) { margin-bottom: 20px; }
+.ms-pregunta { justify-self: end; max-width: 88%; padding: 11px 15px; border-radius: 10px 10px 2px 10px; background: rgba(241,90,36,.2); color: #fff; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; scroll-margin-top: 84px; }
+.ms-respuesta { min-width: 0; }
+.ms-pensando { color: var(--suave); }
+.ms-texto { display: grid; gap: 12px; overflow-wrap: anywhere; }
+.ms-texto :is(strong, h4) { color: #fff; }
+.ms-texto h4 { margin-top: 6px; font: 800 24px/1.1 var(--titulo); }
+.ms-texto :is(ul, ol):not(.ms-en3d) { display: grid; gap: 6px; padding-left: 20px; }
+.ms-texto ul:not(.ms-en3d) { list-style: disc; }
+.ms-texto ol { list-style: decimal; }
+.ms-texto li::marker { color: var(--tinta); }
+.ms-texto code { padding: 1px 5px; border-radius: 4px; background: rgba(255,255,255,.1); font-size: .92em; }
+.ms-texto .ms-avance { margin: 0; }
+.ms-origen { display: inline-block; padding: 1px 8px; border: 1px solid rgba(255,255,255,.28); border-radius: 99px; color: var(--suave); font-size: 13px; }
+.ms-ejercicio { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0 0; border-top: 1px solid var(--linea); }
+.ms-ejercicio details { flex: 1; min-width: 0; }
+.ms-ejercicio summary { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer; }
+.ms-ejercicio summary::-webkit-details-marker { display: none; }
+.ms-ejercicio summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 6px 6px 0 0; border: solid var(--tinta); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.ms-ejercicio [open] summary::after { transform: rotate(-135deg); }
+.ms-ejercicio summary span { color: var(--suave); font-size: 15px; line-height: 1.4; }
+.ms-ejercicio summary strong { display: block; color: #fff; font-size: 17px; line-height: 1.35; }
+.ms-ejercicio details > div { display: grid; gap: 10px; padding-top: 12px; }
+.ms-ideas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.ms-ideas button { min-height: 46px; padding: 8px 16px; border: 1px solid var(--linea); border-radius: 99px; background: none; color: #fff; font-size: 15px; font-weight: 600; }
+.ms-ideas button:hover { border-color: var(--naranja); }
+.ms-charla form { display: flex; align-items: stretch; gap: 8px; }
+.ms-charla textarea { flex: 1; min-width: 0; min-height: 58px; resize: vertical; }
+.ms-charla .ac-boton { flex: none; padding: 0 18px; font-size: 17px; }
+.ms-charla .ac-boton:disabled { border-color: var(--linea); background: rgba(255,255,255,.08); box-shadow: none; color: var(--suave); cursor: default; }
+.ms-fallo { margin-bottom: 12px; padding: 12px 14px; border-left: 3px solid var(--naranja); background: rgba(241,90,36,.1); color: #fff; font-size: 16px; line-height: 1.45; }
+.ms-letra { margin-top: 12px; color: var(--suave); font-size: 14px; line-height: 1.5; }
+.ms-letra button { min-height: 32px; padding: 0 4px 0 0; border: 0; background: none; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Lo anterior y el bono */
+.ms-historia > div { margin-top: 18px; }
+.ms-historia dl { padding-bottom: 8px; }
+.ms-bono { display: grid; gap: 22px; padding: 28px 20px 24px; border: 1px solid var(--linea); border-radius: 6px; background: var(--panel); }
+.ms-bono p { margin-top: 6px; }
+.ms-bono p strong { color: #fff; font-size: 19px; }
+.ms-huecos { display: flex; gap: 4px; margin: 18px 0 14px; }
+.ms-huecos i { flex: 1; height: 12px; border-radius: 3px; background: rgba(255,255,255,.16); }
+.ms-huecos .es-hecho { background: var(--naranja); }
+
+/* Antes de entrar, mientras carga y si algo falla */
+.ms-puerta { display: grid; justify-items: start; align-content: center; gap: 18px; min-height: calc(100svh - 260px); padding-top: 48px !important; }
+.ms-puerta p { max-width: 34em; }
+.ms-puerta .ms-entrada { color: #fff; font-size: 19px; line-height: 1.5; }
+.ms-puerta ul { display: grid; gap: 10px; }
+.ms-puerta li { position: relative; padding-left: 30px; color: #fff; }
+.ms-puerta li::before { content: ""; position: absolute; top: 8px; left: 2px; width: 14px; height: 7px; border: solid var(--naranja); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+
+@media (min-width: 700px) {
+  .ms-hola .ac-boton, .ms-bono .ac-boton { justify-self: start; }
+  .ms-tecnicas ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 14px; }
+}
+@media (max-width: 899px) {
+  .ms-tecnicas ul:not(.es-todas) li:nth-child(n+7) { display: none; }
+}
+@media (min-width: 900px) {
+  .ms-alumno { gap: 88px; padding-top: 56px !important; }
+  .ms h2 { font-size: 46px; }
+  .ms-hola { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 40px; }
+  .ms-hola p { margin: 12px 0 0; font-size: 20px; }
+  .ms-hola .ac-boton { grid-area: 1 / 2 / 3 / 3; }
+  .ms-foco { grid-template-columns: 1.1fr 1fr; gap: 56px; padding: 36px 40px 28px; }
+  .ms-objetivo { font-size: 26px; }
+  .ms-foco dl > div:first-child { border-top: 0; padding-top: 0; }
+  .ms-dias { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+  .ms-tecnicas ul { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .ms-tecnicas .ms-todas { display: none; }
+  .ms-tecnicas .ac-seguir { max-width: 560px; }
+  .ms-coach { grid-template-columns: 1fr 1.7fr; gap: 56px; align-items: start; }
+  .ms-charla { padding: 24px; }
+  .ms-historia { display: grid; grid-template-columns: 1fr 1.7fr; gap: 56px; }
+  .ms-historia > div { margin-top: 0; }
+  .ms-bono { grid-template-columns: 1fr auto; align-items: end; padding: 34px 40px; }
+  .ms-huecos { max-width: 420px; }
+}
+
+/* Solo en las vistas previas: Ejemplo.jsx */
+.ms-aviso { padding: 10px 20px; background: #f1e7d8; color: #241b12; font-size: 15px; text-align: center; }
+.ms-aviso :is(strong, a) { color: inherit; }

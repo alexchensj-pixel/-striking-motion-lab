@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { waLink } from '../Data/Content.js';
 import { isAuthConfigured, signIn } from './clientApi.js';
 
 // MI SML · entrada privada. Es lo ÚNICO que ve quien no está autenticado: ningún dato de cliente y ningún formulario de contraseña propio.
@@ -14,29 +15,15 @@ export default function MiSMLAuth({ status, onRetry }) {
     try { await signIn(); } catch { setFallo(true); setEntrando(false); } // si va bien, el navegador sale hacia el acceso del proveedor
   };
 
-  return (
-    <section className="msml__gate" aria-labelledby="msml-gate-h">
-      <p className="msml__kicker">Striking Motion Lab</p>
-      <h1 className="msml__title" id="msml-gate-h">Mi SML</h1>
-      <p className="msml__lead">Zona privada de clientes.</p>
+  return <main className="ms-puerta">
+    <h1>Mi SML</h1>
+    <p className="ms-entrada">Lo que trabajamos en clase, en tu móvil. Para que entre una clase y otra sepas qué practicar.</p>
+    <ul><li>Qué corregir y tu siguiente objetivo.</li><li>Tu rutina para casa.</li><li>Las técnicas en 3D, paso a paso.</li></ul>
 
-      {status === 'error' && (
-        <div className="msml__note" role="alert">
-          <p>No hemos podido comprobar tu acceso.</p>
-          <button type="button" className="msml__btn msml__btn--ghost" onClick={onRetry}>Reintentar</button>
-        </div>
-      )}
-
-      {status !== 'error' && listo && (
-        <div className="msml__actions">
-          <button type="button" className="msml__btn" onClick={entrar} disabled={entrando}>{entrando ? 'Accediendo…' : 'Acceder'}</button>
-          {fallo && <p className="msml__note" role="alert">No se ha podido iniciar el acceso. Inténtalo de nuevo.</p>}
-        </div>
-      )}
-
-      {status !== 'error' && !listo && <p className="msml__note">El acceso de clientes todavía no está activo.</p>}
-
-      <a className="msml__back" href="/">← Volver a Striking Motion Lab</a>
-    </section>
-  );
+    {status === 'error' ? <div role="alert"><p>No hemos podido comprobar tu acceso.</p><button type="button" className="ac-enlace" onClick={onRetry}>Probar otra vez</button></div>
+      : listo ? <button type="button" className="ac-boton" onClick={entrar} disabled={entrando}>{entrando ? 'Abriendo…' : 'Entrar'}</button>
+        : <p>El acceso de clientes todavía no está activo.</p>}
+    {fallo && <p role="alert">No se ha podido abrir el acceso. Inténtalo de nuevo.</p>}
+    <p>¿Entrenas conmigo y no puedes entrar? <a className="ac-enlace" href={waLink('Hola, entreno contigo y no puedo entrar en Mi SML.')} target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a></p>
+  </main>;
 }

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MODULES } from '../../server/academyContent.mjs';
+import { LECCIONES, TOTAL } from './lecciones.js';
 import { useProgreso } from './progreso.js';
 import Curso from './Curso.jsx';
 import Entreno from './Entreno.jsx';
@@ -8,11 +9,6 @@ import './academia.css';
 
 const RUTA = '/academia';
 const minusculas = (texto) => String(texto || '').toLocaleLowerCase('es');
-
-// Todas las lecciones seguidas. Solo se numeran las del curso: ni los entrenamientos ni el extra.
-let numero = 0;
-const LECCIONES = MODULES.flatMap((semana) => semana.lessons.map((l) => ({ ...l, semana, nombre: l.nombre || l.title, clave: l.clave || l.id, numero: l.tipo || !l.dia ? 0 : (numero += 1) })));
-const TOTAL = numero;
 
 export default function Academia() {
   const [direccion, setDireccion] = useState(() => window.location.search);

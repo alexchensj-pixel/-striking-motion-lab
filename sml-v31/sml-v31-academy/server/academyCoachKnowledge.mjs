@@ -1,4 +1,5 @@
 import { MODULES } from './academyContent.mjs';
+import { mencionadas } from './academyBusca.mjs';
 
 const TRAINER_CUES = [
   {
@@ -27,6 +28,7 @@ function lessonText(lesson) {
 }
 
 const LESSONS = MODULES.flatMap((module) => (module.lessons || []).map((lesson) => ({
+  id: lesson.id,
   module: module.title,
   title: lesson.title,
   short: lesson.short,
@@ -62,23 +64,9 @@ function formatLesson(lesson) {
 }
 
 export function retrieveAcademyKnowledge(query, limit = 3) {
-  const normalizedQuery = normalize(query);
-  const aliases = {
-    'patada baja': ['low', 'kick', 'lowkick', 'roundhouse'],
-    'low kick': ['patada', 'baja', 'pierna'],
-    'patada circular': ['roundhouse', 'kick', 'circular'],
-    'directo': ['jab', 'cross', 'recto'],
-    'desplazamiento': ['pasos', 'footwork', 'movilidad'],
-    'guardia': ['stance', 'base', 'proteccion'],
-    'rodillazo': ['rodillas', 'knee', 'clinch'],
-    'patada frontal': ['teep', 'frontal', 'frontkick'],
-  };
-  const expanded = [...normalize(query)];
-  for (const [phrase, terms] of Object.entries(aliases)) {
-    if (normalizedQuery.includes(phrase)) expanded.push(...terms);
-  }
-  const queryTokens = [...new Set(expanded)];
-  const matches = LESSONS.map((lesson) => ({ lesson, score: scoreLesson(queryTokens, lesson) }))
+  const queryTokens = [...new Set(normalize(query))];
+  const nombradas = mencionadas(query); // «patada baja» es el low kick: su lección va la primera
+  const matches = LESSONS.map((lesson) => ({ lesson, score: scoreLesson(queryTokens, lesson) + (nombradas.includes(lesson.id) ? 20 : 0) }))
     .filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, Math.max(1, Math.min(4, limit)));

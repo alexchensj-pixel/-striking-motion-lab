@@ -1,15 +1,19 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import MiSMLAuth from './MiSMLAuth.jsx';
 import MiSMLDashboard from './MiSMLDashboard.jsx';
+import Marco from './Marco.jsx';
 import { getSession, watchSession } from './clientApi.js';
-import './miSml.css';
+
+// En las vistas previas (nunca en strikingmotionlab.com), /mi-sml?ejemplo enseña la zona con datos inventados, sin entrar. ?ejemplo=nuevo: la de quien acaba de llegar.
+const EJEMPLO = !/(^|\.)strikingmotionlab\.com$/.test(window.location.hostname) && new URLSearchParams(window.location.search).get('ejemplo');
+const Ejemplo = lazy(() => import('./Ejemplo.jsx'));
 
 // MI SML · zona privada del cliente (/mi-sml). Aplicación independiente de la experiencia pública: sin canvas 3D, sin scroll-scrub.
 //
 // Estado de autenticación — siempre uno de cuatro, y NADA de cliente se renderiza fuera de 'authenticated':
 //   'loading'          → comprobando la sesión (no se muestra nada de cliente ni formulario)
 //   'unauthenticated'  → no hay sesión: solo la entrada privada (MiSMLAuth)
-//   'authenticated'    → sesión válida: MiSMLDashboard (consulta la API privada; todavía sin datos: la fuente es el PASO 4)
+//   'authenticated'    → sesión válida: MiSMLDashboard (el panel del entrenador o, si es un alumno, su espacio: Alumno.jsx)
 //   'error'            → el proveedor de autenticación falló: MiSMLAuth con reintento (sin detalles técnicos)
 // La identidad sale SIEMPRE de la sesión: esta ruta no admite /mi-sml/<cliente> ni ?id=… (cualquier subruta o parámetro se ignora).
 export default function MiSML() {
@@ -24,13 +28,15 @@ export default function MiSML() {
     return () => { vivo = false; };
   }, []);
 
+  const caducar = useCallback(() => setAuth({ status: 'unauthenticated' }), []);
+
   useEffect(() => comprobar(), [comprobar]);
 
   // Con sesión abierta, si termina (caduca o se cierra en otra pestaña) se vuelve a la entrada privada.
   useEffect(() => {
     if (auth.status !== 'authenticated') return undefined;
-    return watchSession(() => setAuth({ status: 'unauthenticated' }));
-  }, [auth.status]);
+    return watchSession(caducar);
+  }, [auth.status, caducar]);
 
   // Zona privada: fuera de buscadores y con título propio. Al salir se restaura lo anterior.
   useEffect(() => {
@@ -47,16 +53,7 @@ export default function MiSML() {
     };
   }, []);
 
-  return (
-    <main className="msml" data-auth={auth.status}>
-      <header className="msml__bar">
-        <a className="msml__brand" href="/" aria-label="Striking Motion Lab — web pública">SML</a>
-        <span className="msml__where">Mi SML</span>
-      </header>
-
-      {auth.status === 'loading' && <p className="msml__status" role="status" aria-live="polite">Comprobando acceso…</p>}
-      {(auth.status === 'unauthenticated' || auth.status === 'error') && <MiSMLAuth status={auth.status} onRetry={comprobar} />}
-      {auth.status === 'authenticated' && <MiSMLDashboard onSessionEnded={() => setAuth({ status: 'unauthenticated' })} />}
-    </main>
-  );
+  if (EJEMPLO !== null && EJEMPLO !== false) return <Suspense fallback={null}><Ejemplo nuevo={EJEMPLO === 'nuevo'} /></Suspense>;
+  if (auth.status === 'authenticated') return <MiSMLDashboard onSessionEnded={caducar} />;
+  return <Marco>{auth.status === 'loading' ? <main className="ms-puerta"><p role="status">Abriendo tu espacio…</p></main> : <MiSMLAuth status={auth.status} onRetry={comprobar} />}</Marco>;
 }

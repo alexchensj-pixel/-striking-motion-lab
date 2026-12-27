@@ -113,9 +113,10 @@ async function openGeminiStream(profile, history, message, progress, academyKnow
   return { response, model };
 }
 export default async function handler(req) {
-  if (!['GET','POST'].includes(req.method)) return json({error:'method-not-allowed'},405);
+  if (!['GET','POST','DELETE'].includes(req.method)) return json({error:'method-not-allowed'},405);
   const auth = await identity(req); if (auth.error) return auth.error;
   const store = db(); const key = `students/${encodeURIComponent(auth.user.sub)}/coach.json`;
+  if (req.method === 'DELETE') { await store.delete(key); return json({ profile: null, messages: [] }); }
   let saved = {}; try { saved = JSON.parse(await store.get(key,{type:'text'}) || '{}'); } catch { saved = {}; }
   if (req.method === 'GET') return json({ profile: saved.profile || null, messages: Array.isArray(saved.messages) ? saved.messages.slice(-30) : [] });
   let body; try { body = await req.json(); } catch { return json({error:'invalid-json'},400); }

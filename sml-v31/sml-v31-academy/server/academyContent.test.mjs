@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { CURSO, MODULES } from './academyContent.mjs';
 import { retrieveAcademyKnowledge } from './academyCoachKnowledge.mjs';
 import { CLIPS, enOriginal, esperas } from '../scripts/clips-academy.mjs';
+import { tiene3D } from '../src/Muneco/momentos.js';
 
 const TODAS = MODULES.flatMap((semana) => semana.lessons.map((l) => ({ ...l, semana })));
 const LECCIONES = TODAS.filter((l) => !l.tipo);
@@ -95,6 +96,7 @@ test('no falta ni sobra ningún vídeo ni imagen', () => {
   const usados = new Set(['bloqueo.mp4', 'bloqueo.jpg']); // portada del curso
   for (const l of LECCIONES) {
     usados.add(`mini-${l.id}.webp`);
+    if (tiene3D(l)) usados.add(`muneco-${l.id}.webp`);
     for (const { id } of l.clips) for (const ext of ['mp4', 'jpg']) usados.add(`${id}.${ext}`);
     for (const { foto } of l.steps) if (foto) usados.add(`${foto}.webp`);
     for (const { clip } of l.commonErrors) if (clip) for (const ext of ['mp4', 'webp']) usados.add(`${clip}.${ext}`);

@@ -425,6 +425,11 @@ export async function getStudentCoach() {
   if (!res.ok) throw new ClientApiError(res.status === 401 ? 'unauthenticated' : 'request-failed');
   return res.json();
 }
+export async function deleteStudentCoach() {
+  const token = await getAccessToken();
+  const res = await fetch(`${API_BASE}/coach`, { method:'DELETE', headers:{ Authorization:`Bearer ${token}`, Accept:'application/json' }, cache:'no-store', credentials:'omit' });
+  if (!res.ok) throw new ClientApiError(res.status === 401 ? 'unauthenticated' : 'request-failed');
+}
 export async function sendStudentCoachMessage(payload, { onChunk, timeoutMs = 60000 } = {}) {
   const controller = new AbortController();
   let timedOut = false;
@@ -440,7 +445,7 @@ export async function sendStudentCoachMessage(payload, { onChunk, timeoutMs = 60
     }), timeout]);
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
-      throw new ClientApiError(body.error || 'coach-generation-failed');
+      throw new ClientApiError(res.status === 401 ? 'unauthenticated' : body.error || 'coach-generation-failed');
     }
     if (!res.body || !res.headers.get('content-type')?.includes('text/event-stream')) return res.json();
     const reader = res.body.getReader();
