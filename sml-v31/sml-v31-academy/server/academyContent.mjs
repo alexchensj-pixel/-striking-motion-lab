@@ -15,6 +15,8 @@
 //   `quieto`: al tocarlo, el vídeo se para en esa postura.
 // - `lamina.marcas`: rótulos escritos sobre el dibujo, con el número de su paso. `x`,`y` = sitio del número; `a` = punto del
 //   cuerpo que señala (en %). El texto cae hacia fuera. `cadena`: une los puntos con una línea, en orden.
+// - `commonErrors`: los dos fallos típicos. El que lleva `clip` se ve en vídeo, el fallo a la izquierda y cómo se hace a la derecha
+//   (error-id.mp4 / error-id.webp), con `error` y `correction` debajo de cada mitad.
 // - `drill`: el reloj de la lección. Una ronda por cada elemento de `series`; `trabajo` y `descanso`, en segundos.
 // - Entrenamientos (`tipo: 'entreno'`): cada paso es una ronda, con el vídeo que se repite mientras dura (`clip`).
 
@@ -63,7 +65,7 @@ export const MODULES = [
         ] },
         drill: { text: 'Sin prisa. Si te lías, vuelve al primer paso.', trabajo: 30, descanso: 20, series: ['Colócate y respira', 'Levanta el pie de delante sin inclinarte', 'Deshaz la guardia y vuelve a ella', 'Camina, párate y en guardia'] },
         commonErrors: [
-          { error: 'Las manos se te bajan sin darte cuenta.', correction: 'Vuelve a pensar en la cinta: manos a los lados de la cabeza.' },
+          { clip: 'error-guardia', error: 'Las manos se te bajan sin darte cuenta.', correction: 'Vuelve a pensar en la cinta: manos a los lados de la cabeza.' },
           { error: 'Te pones en tensión.', correction: 'Suelta los hombros y respira. Tienes que poder moverte en cualquier momento.' },
         ],
         check: [
@@ -90,7 +92,7 @@ export const MODULES = [
         lamina: { img: 'pies' },
         drill: { text: 'Pasos cortos. Para un segundo después de cada uno y mira tus pies.', trabajo: 40, descanso: 20, series: ['Adelante y atrás', 'A un lado y al otro', 'Cambia de dirección cada tres pasos', 'Como quieras, sin bajar las manos'] },
         commonErrors: [
-          { error: 'Cruzas los pies.', correction: 'Haz el paso más corto: primero el pie más cercano, después el otro.' },
+          { clip: 'error-desplazamientos', error: 'Cruzas los pies.', correction: 'Haz el paso más corto: primero el pie más cercano, después el otro.' },
           { error: 'Los pies se te juntan.', correction: 'El segundo pie recorre lo mismo que el primero, ni más ni menos.' },
         ],
         check: [
@@ -128,7 +130,7 @@ export const MODULES = [
         ] },
         drill: { text: 'Primero cada parte por separado. Después, juntas.', trabajo: 40, descanso: 20, series: ['Solo la mano, sin paso', 'Solo el pasito', 'Mano y pasito a la vez', 'Paso, jab y un paso atrás'] },
         commonErrors: [
-          { error: 'Te inclinas para llegar más lejos.', correction: 'Acércate con el pasito, no con la cabeza.' },
+          { clip: 'error-jab', error: 'Te inclinas para llegar más lejos.', correction: 'Acércate con el pasito, no con la cabeza.' },
           { error: 'Dejas la mano fuera después de pegar.', correction: 'Vuelve por el mismo camino, hasta la guardia.' },
         ],
         check: [
@@ -166,7 +168,7 @@ export const MODULES = [
         drill: { text: 'Lento. Nota cada parte: pie, cadera, torso y brazo.', trabajo: 40, descanso: 20, series: ['Solo el pie y la cadera', 'Cross muy lento', 'Cross y vuelta a la guardia', 'Jab y cross'] },
         commonErrors: [
           { error: 'Empujas el golpe solo con el brazo.', correction: 'Empieza por el pie. Si el pie no gira, para y repite más despacio.' },
-          { error: 'Bajas la otra mano al pegar.', correction: 'Déjala en la mejilla todo el recorrido.' },
+          { clip: 'error-cross', error: 'Bajas la otra mano al pegar.', correction: 'Déjala en la mejilla todo el recorrido.' },
         ],
         check: [
           'El pie de atrás gira en cada golpe.',
@@ -226,7 +228,7 @@ export const MODULES = [
         ] },
         drill: { text: 'Con la mano de delante. Nota cómo el peso cambia de pie.', trabajo: 40, descanso: 20, series: ['Solo el giro, con las manos en la cara', 'Crochet lento', 'Crochet y vuelta a la guardia', 'Cross y crochet'] },
         commonErrors: [
-          { error: 'Abres mucho el brazo.', correction: 'Mantén el codo doblado. Es un golpe corto.' },
+          { clip: 'error-crochet', error: 'Abres mucho el brazo.', correction: 'Mantén el codo doblado. Es un golpe corto.' },
           { error: 'Pegas con el brazo y la cadera se queda quieta.', correction: 'Exagera el giro a cámara lenta y deja que el brazo vaya detrás.' },
         ],
         check: [
@@ -257,7 +259,7 @@ export const MODULES = [
         ],
         drill: { text: 'Primero el empujón de las piernas. El puño viene después.', trabajo: 40, descanso: 20, series: ['Solo el paso y la carga', 'Uppercut sin moverte del sitio', 'Paso y uppercut, a los dos lados', 'Jab y uppercut de atrás'] },
         commonErrors: [
-          { error: 'Bajas mucho la mano para coger impulso.', correction: 'No pasa de las costillas. El impulso lo dan las piernas.' },
+          { clip: 'error-uppercut', error: 'Bajas mucho la mano para coger impulso.', correction: 'No pasa de las costillas. El impulso lo dan las piernas.' },
           { error: 'El codo se abre y el golpe se va hacia delante.', correction: 'Imagina que el puño sube pegado a tu camiseta.' },
         ],
         check: [
@@ -294,7 +296,7 @@ export const MODULES = [
         drill: { text: 'Tan despacio como haga falta para que no haya huecos.', trabajo: 40, descanso: 20, series: ['1-2', '1-1-2', '1-2-3', '1-2-3 y un paso atrás', 'Las que quieras'] },
         commonErrors: [
           { error: 'Te paras entre golpe y golpe.', correction: 'Baja la velocidad hasta que salgan seguidos.' },
-          { error: 'Después del último golpe se te caen las manos.', correction: 'Cuenta un tiempo más: «uno, dos, tres y guardia».' },
+          { clip: 'error-combinaciones', error: 'Después del último golpe se te caen las manos.', correction: 'Cuenta un tiempo más: «uno, dos, tres y guardia».' },
         ],
         check: [
           'Los tres golpes salen seguidos.',
@@ -324,7 +326,7 @@ export const MODULES = [
         drill: { text: 'Un nivel por ronda. Si te lías, vuelve al anterior.', trabajo: 40, descanso: 20, series: ['Nivel 1: entra y sal', 'Nivel 2: entra con jab', 'Nivel 3: entra con 1-2', 'Nivel 4: sal con crochet', 'Nivel 5: vuelve a entrar'] },
         commonErrors: [
           { error: 'Aceleras antes de tenerlo.', correction: 'Hazlo tan despacio que no puedas fallar. La velocidad llega sola.' },
-          { error: 'Primero va el pie y luego la mano.', correction: 'Marca el ritmo en voz alta: pisar y pegar suenan a la vez.' },
+          { clip: 'error-juego-de-pies', error: 'Primero va el pie y luego la mano.', correction: 'Marca el ritmo en voz alta: pisar y pegar suenan a la vez.' },
         ],
         check: [
           'No me miro los pies.',
@@ -416,7 +418,7 @@ export const MODULES = [
         drill: { text: 'Primero la rodilla; estirar viene después.', trabajo: 40, descanso: 20, series: ['Solo sube la rodilla', 'Rodilla, estira y recoge', 'Con la otra pierna', 'Teep y un paso atrás'] },
         commonErrors: [
           { error: 'Golpeas con los dedos.', correction: 'Llévalos hacia ti para que toque la bola del pie.' },
-          { error: 'Estiras sin subir antes la rodilla.', correction: 'Primero rodilla a la cintura. Después, estira.' },
+          { clip: 'error-teep', error: 'Estiras sin subir antes la rodilla.', correction: 'Primero rodilla a la cintura. Después, estira.' },
         ],
         check: [
           'La rodilla llega a la cintura antes de estirar.',
@@ -447,7 +449,7 @@ export const MODULES = [
         ] },
         drill: { text: 'Patada lenta y al aire. Lo importante es el paso.', trabajo: 40, descanso: 20, series: ['Solo el paso en diagonal', 'Paso y patada lenta', 'Con la otra pierna', '1-2 y low kick'] },
         commonErrors: [
-          { error: 'Pateas desde el sitio, sin salir.', correction: 'Haz solo el paso en diagonal diez veces. Después añade la patada.' },
+          { clip: 'error-low-kick', error: 'Pateas desde el sitio, sin salir.', correction: 'Primero sal en diagonal. Después, patea. Practica diez veces solo el paso.' },
           { error: 'Golpeas con el pie.', correction: 'Acércate un poco más: el contacto es con la tibia. En casa, patea siempre al aire.' },
         ],
         check: [
@@ -481,7 +483,7 @@ export const MODULES = [
         ] },
         drill: { text: 'Cuenta los cuatro tiempos en voz alta.', trabajo: 40, descanso: 20, series: ['Puntillas y cintura, sin patear', 'Los cuatro tiempos', 'Con la otra pierna', '1-2 y middle'] },
         commonErrors: [
-          { error: 'El pie de apoyo se queda plano.', correction: 'Sube de puntillas antes de girar. Si el pie no gira, lo sufre la rodilla.' },
+          { clip: 'error-middle-kick', error: 'El pie de apoyo se queda plano.', correction: 'Sube de puntillas antes de girar. Si el pie no gira, lo sufre la rodilla.' },
           { error: 'Quieres patear alto desde el primer día.', correction: 'Empieza a la altura de la cintura. La altura llega con la movilidad (lección 9).' },
         ],
         check: [
@@ -545,7 +547,7 @@ export const MODULES = [
         ] },
         drill: { text: 'Paso, puntillas, rodilla y vuelta.', trabajo: 40, descanso: 20, series: ['Paso y puntillas', 'Añade la rodilla', 'Con la otra pierna', '1-2 y rodilla'] },
         commonErrors: [
-          { error: 'Subes la rodilla y la cadera se queda atrás.', correction: 'Piensa en empujar hacia delante, no en levantar la pierna.' },
+          { clip: 'error-rodillas', error: 'Subes la rodilla y la cadera se queda atrás.', correction: 'Piensa en empujar hacia delante, no en levantar la pierna.' },
           { error: 'Pierdes el equilibrio al bajar.', correction: 'Haz la rodilla más baja hasta que puedas volver a la guardia con control.' },
         ],
         check: [
@@ -573,7 +575,7 @@ export const MODULES = [
         ],
         drill: { text: 'Al aire y sin prisa. Lo primero es no perder el equilibrio.', trabajo: 40, descanso: 20, series: ['Sube la rodilla y baja', 'Con la otra pierna', 'Bloquea y devuelve la patada', '1-2, bloquea y devuelve'] },
         commonErrors: [
-          { error: 'Bajas la mano para parar la patada.', correction: 'La para la pierna. Si la mano baja, dejas la cara libre.' },
+          { clip: 'error-bloqueo', error: 'Bajas la mano para parar la patada.', correction: 'La para la pierna. Si la mano baja, dejas la cara libre.' },
           { error: 'Te echas hacia atrás al subir la rodilla.', correction: 'Mantén el tronco recto. Si te cuesta, súbela un poco menos.' },
         ],
         check: [
@@ -607,7 +609,7 @@ export const MODULES = [
         drill: { text: 'Si te paras en medio, ve más lento.', trabajo: 40, descanso: 20, series: ['1-2 y low kick', '1-2-3 y middle', 'Rodilla y crochet', 'Las que quieras'] },
         commonErrors: [
           { error: 'Te paras antes de patear.', correction: 'El paso corto une las dos partes: pisa mientras vuelve la última mano.' },
-          { error: 'Al patear bajas las dos manos.', correction: 'Un brazo te equilibra. El otro se queda en la cara.' },
+          { clip: 'error-manos-y-piernas', error: 'Al patear bajas las dos manos.', correction: 'Un brazo te equilibra. El otro se queda en la cara.' },
         ],
         check: [
           'Paso de las manos a la patada sin parar.',
@@ -639,7 +641,7 @@ export const MODULES = [
         drill: { text: 'Empieza sin girar del todo. Un cuarto de vuelta ya te saca de delante.', trabajo: 40, descanso: 20, series: ['Paso lateral y jab', 'Cambio de guardia, sin girar', 'Pisa y gira', '1-2 y sal por un lado'] },
         commonErrors: [
           { error: 'Giras con el pie plano.', correction: 'Levanta un poco el talón. Si el pie no gira, lo sufre la rodilla.' },
-          { error: 'Al girar se te juntan los pies.', correction: 'El de atrás acaba separado, como en tu guardia.' },
+          { clip: 'error-salir', error: 'Al girar se te juntan los pies.', correction: 'El de atrás acaba separado, como en tu guardia.' },
         ],
         check: [
           'Giro sobre la punta del pie.',

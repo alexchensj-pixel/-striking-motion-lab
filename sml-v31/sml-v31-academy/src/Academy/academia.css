@@ -1,5 +1,5 @@
 /* SML Academy: el curso, la lección y el entrenamiento guiado. Mismos colores, letra y botones que la portada. */
-.ac { --naranja: #f15a24; --tinta: #e86a3c; --verde: #57c98a; --linea: rgba(255,255,255,.14); --suave: #aeb3bd; --panel: rgba(16,18,24,.86); --titulo: 'Barlow Condensed', 'Arial Narrow', sans-serif; --margen: max(20px, calc((100vw - 1120px) / 2));
+.ac { --naranja: #f15a24; --tinta: #e86a3c; --verde: #57c98a; --rojo: #ff4858; --linea: rgba(255,255,255,.14); --suave: #aeb3bd; --panel: rgba(16,18,24,.86); --titulo: 'Barlow Condensed', 'Arial Narrow', sans-serif; --margen: max(20px, calc((100vw - 1120px) / 2));
   min-height: 100svh; background: radial-gradient(90% 700px at 85% 0, rgba(241,90,36,.10), transparent 70%), linear-gradient(#0d0f14, #08090c 900px); color: #d9dce2; font: 400 17px/1.6 'DM Sans', system-ui, sans-serif; }
 .ac *, .ac *::before, .ac *::after { box-sizing: border-box; }
 .ac :where(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; padding: 0; }
@@ -70,6 +70,13 @@
 .ac-saber dl { display: grid; align-content: start; gap: 24px; }
 .ac-saber dt { color: #fff; font: 800 26px/1.1 var(--titulo); letter-spacing: normal; text-transform: none; }
 .ac-saber dd { margin-top: 6px; color: inherit; font-size: 17px; line-height: 1.55; }
+.ac-fallos { display: grid; gap: 18px; }
+.ac-fallos > div > p { margin-top: 14px; font-size: 18px; text-wrap: pretty; }
+.ac-pestanas { display: flex; gap: 8px; margin-top: 20px; }
+.ac-pestanas button { flex: 1 1 auto; min-height: 46px; padding: 0 8px; border: 1px solid var(--linea); border-radius: 99px; background: none; font-size: 15px; font-weight: 600; }
+.ac-pestanas button:hover { border-color: rgba(255,255,255,.5); }
+.ac-pestanas button[aria-pressed="true"] { border-color: var(--naranja); background: rgba(241,90,36,.14); color: #fff; }
+.ac-fallos .ac-enlace { justify-self: start; }
 .ac-asi ol { display: grid; gap: 14px; margin-top: 22px; }
 .ac-asi li { padding: 20px; border: 1px solid var(--linea); border-radius: 6px; background: var(--panel); }
 .ac-asi small { display: block; color: var(--tinta); font-size: 14px; font-weight: 700; }
@@ -200,6 +207,24 @@
 .ac-detalles { display: grid; gap: 20px; }
 .ac-detalles h2 + p { margin-top: 12px; }
 
+/* El fallo y cómo se hace, lado a lado */
+.ac-compara { overflow: hidden; border: 1px solid var(--linea); border-radius: 6px; background: #14161a; }
+.ac-compara > div { position: relative; }
+.ac-compara video { display: block; width: 100%; height: auto; cursor: pointer; }
+.ac-compara button { position: absolute; top: 100%; right: 0; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #fff; } /* debajo del vídeo, para no tapar nada */
+.ac-compara button svg { width: 28px; height: 28px; padding: 7px; border: 1px solid var(--linea); border-radius: 50%; fill: currentColor; stroke-width: 2.6; }
+.ac-compara figcaption { display: grid; grid-template-columns: 1fr 1fr; }
+.ac-compara p { padding: 13px 12px 16px; border-top: 3px solid var(--verde); color: #fff; font-size: 16px; line-height: 1.4; }
+.ac-compara p.es-fallo { border-top-color: var(--rojo); box-shadow: 1px 0 0 var(--linea); }
+.ac-compara b { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; color: var(--verde); font: 800 24px/1 var(--titulo); }
+.ac-compara .es-fallo b { color: var(--rojo); }
+.ac-compara b svg { flex: none; width: 21px; height: 21px; stroke-width: 3.4; }
+.ac-errores { display: grid; gap: 20px; }
+.ac-errores > div > p { margin-top: 12px; }
+.ac-errores dl > div { padding: 14px 0; border-bottom: 1px solid var(--linea); }
+.ac-errores dt { color: #fff; font: 600 17px/1.4 'DM Sans', system-ui, sans-serif; letter-spacing: normal; text-transform: none; }
+.ac-errores dd { margin-top: 4px; color: inherit; font-size: 16px; line-height: 1.5; }
+
 /* El reloj de la lección */
 .ac-practica { display: grid; gap: 22px; padding: 28px 20px 24px; border: 1px solid var(--linea); border-radius: 6px; background: var(--panel); }
 .ac-practica > div:first-child > p { margin-top: 12px; }
@@ -230,13 +255,8 @@
 .ac-check input:checked { border-color: var(--verde); background: var(--verde); }
 .ac-check input:checked::after { content: ""; position: absolute; top: 4px; left: 4px; width: 14px; height: 8px; border: solid #0b1a12; border-width: 0 0 3px 3px; transform: rotate(-45deg); }
 .ac-check p:not(.ac-integra) { color: var(--suave); font-size: 15px; }
-.ac-errores dl { margin-top: 16px; }
-.ac-errores dl > div { padding: 14px 0; border-bottom: 1px solid var(--linea); }
-.ac-errores dt { color: #fff; font: 600 17px/1.4 'DM Sans', system-ui, sans-serif; letter-spacing: normal; text-transform: none; }
-.ac-errores dd { margin-top: 4px; color: inherit; font-size: 16px; line-height: 1.5; }
 .ac-integra { padding-left: 18px; border-left: 3px solid var(--naranja); color: #fff; font-size: 19px; line-height: 1.45; text-wrap: pretty; }
 .ac-integra strong { display: block; color: var(--tinta); font-size: 15px; }
-.ac-leccion > .ac-integra { margin-bottom: -28px; }
 .ac-check > .ac-integra { margin-top: 30px; }
 .ac-porque { margin-bottom: -16px; border: solid var(--linea); border-width: 1px 0; }
 .ac-porque summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 12px 0; color: #fff; font-weight: 600; line-height: 1.35; list-style: none; cursor: pointer; }
@@ -302,6 +322,12 @@
   .ac-seguir strong { font-size: 32px; }
   .ac-saber { grid-template-columns: 1.15fr 1fr; gap: 72px; }
   .ac-saber dl { padding-top: 6px; }
+  .ac-fallos { grid-template: "texto video" auto "enlace video" 1fr / 1fr 1.5fr; gap: 0 72px; }
+  .ac-fallos > div { grid-area: texto; }
+  .ac-fallos .ac-compara { grid-area: video; }
+  .ac-fallos .ac-enlace { grid-area: enlace; align-self: start; margin-top: 18px; }
+  .ac-pestanas { flex-wrap: wrap; }
+  .ac-pestanas button { flex: none; padding: 0 20px; }
   .ac-asi ol { grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; }
   .ac-asi li { padding: 26px; }
   .ac-semanas { gap: 84px; margin-top: 56px; }
@@ -316,6 +342,11 @@
   .ac-pasos { grid-column: 2; }
   .ac-leccion { gap: 104px; }
   .ac-detalles { grid-template-columns: 1fr 2.2fr; gap: 56px; }
+  .ac-errores { grid-template: "texto video" auto "otro video" 1fr / 1fr 2.2fr; gap: 20px 56px; }
+  .ac-errores > div { grid-area: texto; }
+  .ac-errores .ac-compara { grid-area: video; }
+  .ac-errores dl { grid-area: otro; border-top: 1px solid var(--linea); }
+  .ac-errores.es-texto dl { grid-area: video; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; border: 0; }
   .ac-pies > div { grid-template-columns: repeat(4, 1fr); }
   .ac-pies { padding: 28px 24px; }
   .ac-practica { grid-template: "texto marcador" auto "series marcador" 1fr "series pie" auto / 1fr 1.15fr; gap: 18px 64px; padding: 44px; }
@@ -325,9 +356,8 @@
   .ac-series { grid-area: series; margin: 0 0 0 -10px; }
   .ac-crono-pie { grid-area: pie; }
   .ac-crono-reloj { font-size: 190px; }
-  .ac-revisar { grid-template-columns: 1fr 1fr; gap: 64px; }
+  .ac-revisar { grid-template-columns: 1.4fr 1fr; align-items: center; gap: 64px; }
   .ac-integra { font-size: 21px; }
-  .ac-leccion > .ac-integra { margin-bottom: -56px; }
   .ac-porque { margin-bottom: -40px; }
   .ac-siguiente .ac-boton { width: auto; min-width: 360px; }
   .ac-siguiente.es-fin { padding: 48px 20px 36px; }
@@ -356,6 +386,8 @@
   .ac-seguir strong { font-size: 24px; }
   .ac-mandos button:not(:last-child) svg { display: none; }
   .ac-mandos button { font-size: 14px; }
+  .ac-pestanas { gap: 5px; }
+  .ac-pestanas button { padding: 0 5px; font-size: 14px; }
   .ac-crono-botones { grid-template-columns: 1fr 1fr; }
   .ac-crono-botones .ac-boton { grid-column: 1 / -1; }
   .ac-crono-botones button { min-height: 48px; }

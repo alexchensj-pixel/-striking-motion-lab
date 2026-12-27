@@ -1,6 +1,27 @@
+import { useEffect, useState } from 'react';
 import { CURSO } from '../../server/academyContent.mjs';
 import { archivo, enFrase, enlaceLeccion } from './archivos.js';
+import Comparacion from './Comparacion.jsx';
 import Temario from './Temario.jsx';
+
+const MUESTRA = ['jab', 'crochet', 'rodillas', 'bloqueo'];
+
+// Lo que más frena a quien empieza en casa: no saber si lo hace bien. Cuatro técnicas de muestra, con su fallo y cómo se hace.
+function Fallos({ lecciones, ir }) {
+  const [id, setId] = useState(MUESTRA[0]);
+  useEffect(() => { MUESTRA.forEach((x) => { new Image().src = archivo(`error-${x}.webp`); }); }, []); // al cambiar de técnica no hay parpadeo
+  const muestra = MUESTRA.map((x) => lecciones.find((l) => l.id === x));
+  const leccion = muestra.find((l) => l.id === id);
+  return <section className="ac-fallos">
+    <div>
+      <h2>¿Y si lo hago mal?</h2>
+      <p>En cada técnica ves el fallo típico al lado de cómo se hace. Así sabes en qué fijarte.</p>
+      <div className="ac-pestanas" role="group" aria-label="Elige una técnica">{muestra.map((l) => <button key={l.id} type="button" aria-pressed={l.id === id} onClick={() => setId(l.id)}>{l.nombre.split(' ')[0]}</button>)}</div>
+    </div>
+    <Comparacion key={id} {...leccion.commonErrors.find((e) => e.clip)} />
+    <a className="ac-enlace" href={enlaceLeccion(leccion)} onClick={ir(enlaceLeccion(leccion))}>Ver la lección: {leccion.nombre}</a>
+  </section>;
+}
 
 // Inicio del curso: qué es, por dónde vas y todo lo que hay.
 export default function Curso({ semanas, lecciones, total, progreso, ir }) {
@@ -38,6 +59,7 @@ export default function Curso({ semanas, lecciones, total, progreso, ir }) {
         <div><h2>Al acabar vas a saber</h2><ul>{CURSO.alFinal.map((cosa) => <li key={cosa}>{cosa}</li>)}</ul></div>
         <dl><div><dt>Es para ti</dt><dd>{CURSO.paraTi}</dd></div><div><dt>Necesitas</dt><dd>{CURSO.necesitas}</dd></div></dl>
       </section>
+      <Fallos lecciones={lecciones} ir={ir} />
       <section className="ac-asi">
         <h2>Así es cada semana</h2>
         <ol>{CURSO.semana.map(({ cuando, que, como }) => <li key={que}><small>{cuando}</small><strong>{que}</strong><p>{como}</p></li>)}</ol>

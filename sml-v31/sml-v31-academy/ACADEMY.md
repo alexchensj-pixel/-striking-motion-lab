@@ -21,11 +21,13 @@ Extra, fuera de las cuatro semanas y solo para quien va al gimnasio: siete ejerc
 
 ## Cómo es cada pieza
 
-**Lección** (unos 7 minutos): vídeo corto que se repite y se para en cada paso → dibujo con lo que hay que mirar → reloj con una tarea por ronda → tres señales para saber si ya sale → qué hacer si no sale.
+**Lección** (unos 7 minutos): vídeo corto que se repite y se para en cada paso → dibujo con lo que hay que mirar → fallos típicos → reloj con una tarea por ronda → tres señales para saber si ya sale.
+
+**Fallos típicos**: el fallo al lado de cómo se hace, en un vídeo que se repite, y debajo qué cambiar. Lo llevan 15 de las 16 lecciones; la de movilidad es un estiramiento y lleva solo el texto. Lo hace un muñeco 3D propio: para corregir una postura, ver `scripts/muneco/LEEME.md`.
 
 **Entrenamiento**: a pantalla completa, con el móvil en el suelo. El entrenador hace cada ronda en el vídeo, el reloj avisa de los descansos y al final hay tres señales para saber si pasar de semana. En la semana 1 se graba medio minuto de 1-2; en la 4 se repite y se comparan los dos vídeos.
 
-**De dónde sale**: los pasos son los rótulos de los vídeos del entrenador, y el entrenamiento 4 es su rutina en solitario. Los entrenamientos 1, 2 y 3 y los tiempos de trabajo y descanso son una propuesta y falta que el entrenador los revise.
+**De dónde sale**: los pasos son los rótulos de los vídeos del entrenador, y el entrenamiento 4 es su rutina en solitario. Los entrenamientos 1, 2 y 3, los tiempos de trabajo y descanso y las posturas del muñeco son una propuesta: falta que el entrenador los revise.
 
 ## Qué falta por grabar
 

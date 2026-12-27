@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { archivo } from './archivos.js';
 import Reproductor from './Reproductor.jsx';
 import Lamina from './Lamina.jsx';
+import Comparacion from './Comparacion.jsx';
 import Cronometro from './Cronometro.jsx';
 import Seguir from './Seguir.jsx';
 
@@ -12,7 +13,8 @@ const TITULO_LAMINA = { pies: 'Así se mueven los pies', pivote: 'Así se mueven
 export default function Leccion({ leccion, lecciones, total, progreso, ir }) {
   const [orden, setOrden] = useState(null);
   const [viendo, setViendo] = useState(null); // id del paso que se está viendo
-  const { clave, clips, steps, lamina, drill, check } = leccion;
+  const { clave, clips, steps, lamina, drill, check, commonErrors } = leccion;
+  const comparado = commonErrors.find((e) => e.clip);
   const marcadas = progreso.marcas[clave] || [];
   const elegido = viendo && orden && idPaso(steps[orden.i]) === viendo ? orden.i : steps.findIndex((p) => idPaso(p) === viendo);
   const verPaso = (i) => {
@@ -50,6 +52,12 @@ export default function Leccion({ leccion, lecciones, total, progreso, ir }) {
 
     {lamina && <section className="ac-detalles"><div><h2>{TITULO_LAMINA[lamina.img] || 'En qué fijarte'}</h2><p>{leccion.objective}</p></div><Lamina lamina={lamina} nombre={leccion.nombre} /></section>}
 
+    <section className={comparado ? 'ac-errores' : 'ac-errores es-texto'}>
+      <div><h2>Fallos típicos</h2><p>Míralos antes de practicar. Así los reconoces si te pasan.</p></div>
+      {comparado && <Comparacion {...comparado} />}
+      <dl>{commonErrors.filter((e) => e !== comparado).map(({ error, correction }) => <div key={error}><dt>{error}</dt><dd>{correction}</dd></div>)}</dl>
+    </section>
+
     <section className="ac-practica">
       <div><h2>Ahora tú</h2><p>{drill.text}</p></div>
       <Cronometro drill={drill} alTerminar={(minutos) => { if (minutos) progreso.practicar(clave, minutos); }} />
@@ -60,12 +68,9 @@ export default function Leccion({ leccion, lecciones, total, progreso, ir }) {
         <ul>{check.map((senal, i) => <li key={senal}><label><input type="checkbox" checked={marcadas.includes(i)} onChange={() => progreso.marcar(clave, i, check.length)} /><span>{senal}</span></label></li>)}</ul>
         <p aria-live="polite">{marcadas.length === check.length ? 'Lo tienes. Sigue cuando quieras.' : 'Marca lo que ya te sale. Lo demás, con calma: puedes volver las veces que quieras.'}</p>
       </section>
-      <section className="ac-errores"><h2>Si algo no sale</h2>
-        <dl>{leccion.commonErrors.map(({ error, correction }) => <div key={error}><dt>{error}</dt><dd>{correction}</dd></div>)}</dl>
-      </section>
+      <p className="ac-integra"><strong>Cuando te salga</strong>{leccion.integrate}</p>
     </div>
 
-    <p className="ac-integra"><strong>Cuando te salga</strong>{leccion.integrate}</p>
     <details className="ac-porque"><summary>Por qué funciona</summary>{leccion.foundation.map((parrafo) => <p key={parrafo}>{parrafo}</p>)}</details>
 
     <Seguir leccion={leccion} lecciones={lecciones} progreso={progreso} ir={ir} />

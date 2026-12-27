@@ -60,12 +60,19 @@ test('cada paso señala un segundo que existe en su vídeo, y en orden', () => {
   }
 });
 
+test('cada técnica enseña su fallo en vídeo: lo promete el inicio del curso', () => {
+  for (const l of LECCIONES.filter(({ id }) => id !== 'movilidad' && id !== 'fuerza')) { // esas dos no son técnicas de combate
+    assert.deepEqual(l.commonErrors.flatMap((e) => e.clip || []), [`error-${l.id}`]);
+  }
+});
+
 test('no falta ni sobra ningún vídeo ni imagen', () => {
   const usados = new Set(['bloqueo.mp4', 'bloqueo.jpg']); // portada del curso
   for (const l of LECCIONES) {
     usados.add(`mini-${l.id}.webp`);
     for (const { id } of l.clips) for (const ext of ['mp4', 'jpg']) usados.add(`${id}.${ext}`);
     for (const { foto } of l.steps) if (foto) usados.add(`${foto}.webp`);
+    for (const { clip } of l.commonErrors) if (clip) for (const ext of ['mp4', 'webp']) usados.add(`${clip}.${ext}`);
     if (l.lamina?.marcas) usados.add(`lamina-${l.lamina.img}.webp`);
     for (const { img } of l.lamina?.figuras || []) usados.add(`lamina-${img}.webp`);
   }

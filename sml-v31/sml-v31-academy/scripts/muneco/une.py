@@ -71,6 +71,8 @@ if __name__ == '__main__':
     with Pool(3) as varios:
         varios.map(guarda, range(N), chunksize=4)
     cuadro(CLAVE, True).save(salida + '.webp', quality=82, method=6)
-    orden = f'ffmpeg -v error -y -framerate {FPS} -i {tmp}/%04d.png -c:v libx264 -preset veryslow -crf 25 -pix_fmt yuv420p -movflags +faststart -an'
+    # El color va escrito en el archivo: sin eso, en iPhone el vídeo no saldría igual que la portada.
+    color = '-vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc iec61966-2-1 -color_range tv'
+    orden = f'ffmpeg -v error -y -framerate {FPS} -i {tmp}/%04d.png {color} -c:v libx264 -preset veryslow -crf 25 -movflags +faststart -an'
     subprocess.run(orden.split() + [salida + '.mp4'], check=True)
     print(n, N, 'fotogramas,', os.path.getsize(salida + '.mp4') // 1024, 'KB de vídeo y', os.path.getsize(salida + '.webp') // 1024, 'KB de portada')

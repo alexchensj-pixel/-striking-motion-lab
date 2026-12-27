@@ -1,5 +1,7 @@
 # tecnicas.py : la guardia y cada técnica (mal / bien). F=(izquierda, delante, arriba) en metros; ángulos en grados.
 # Marcos de las manos: 'c' cabeza (x hacia fuera), 'm' mundo, 'p' pecho, 'k' cadera. Pies: 's' en el suelo (bola, giro, talón, lado, alto) / 'a' en el aire (marco, tobillo, {flex, polo}).
+import math
+
 GUARDIA = dict(
     pelvis=(-0.02, -0.17, 0.898),
     cadera=(-36, 3, -2),
@@ -457,6 +459,7 @@ def bloqueo(mal):
             mano_l=[(0.30, ML), *quieto(('k', (0.31, 0.24, 0.035)), 0.72, 1.38), (1.84, ML)],
             codo_l=[(0.30, G['codo_l']), *quieto((0.9, -0.5, -0.3), 0.72, 1.38), (1.84, G['codo_l'])],
             pron_l=[(0.3, 12), *quieto(40, 0.72, 1.38), (1.84, 12)],
+            mano_r=[*quieto(('c', (0.062, 0.092, -0.190)), 0.50, 1.66), (2.0, MR)],  # más cerca: tapa el brillo del otro hombro
         )
     else:
         p.update(
@@ -503,6 +506,77 @@ def pasos(mal):
     return m(T=FIN, clave=1.08, pistas=pistas(**p))
 
 
+# ---------------------------------------------------------------- juego de pies: primero el pie y luego la mano / a la vez
+def pisa_y_pega(mal):
+    if not mal:
+        return m(**{**jab(False), 'clave': 0.86})
+    p = jab(False)['pistas']  # el mismo paso, con el brazo y el hombro medio segundo tarde
+    for c in ('mano_l', 'codo_l', 'pron_l', 'encoge_l', 'pecho', 'cadera'):
+        p[c] = [p[c][0]] + [(t + 0.5, v) for t, v in p[c][1:-1]] + [p[c][-1]]
+    return m(T=FIN, clave=0.86, pistas=p)
+
+
+# ---------------------------------------------------------------- combinaciones: tras el 1-2-3 se caen las manos / vuelven a la guardia
+def uno_dos_tres(mal):
+    fin = 3.4
+    p = dict(
+        pelvis=[(0.20, (-0.02, -0.185, 0.888)), (0.52, (-0.02, -0.07, 0.888)), (0.97, (0.005, -0.03, 0.874)), (1.20, (0.02, -0.08, 0.878)), (1.46, (-0.03, -0.16, 0.886)), (1.90, G['pelvis'])],
+        cadera=[(0.20, (-38, 3, -2)), (0.52, (-46, 4, -1)), (0.95, (22, 7, 0)), (1.42, (-80, 2, -3)), (1.86, G['cadera'])],
+        pecho=[(0.22, (-38, 6, -2)), (0.54, (-58, 6, 0)), (0.97, (46, 10, 2)), (1.44, (-96, 4, -4)), (1.88, G['pecho'])],
+        cabeza=[(0.54, (-8, 13, 0)), (0.97, (2, 13, 0)), (1.44, (-10, 12, 0)), (1.86, G['cabeza'])],
+        mano_l=[(0.22, ML), (0.52, ('m', (0.02, 0.74, 1.475))), (0.86, ('c', (0.088, 0.140, -0.160))), (1.02, ('c', (0.105, 0.150, -0.170))), (1.22, ('m', (0.235, 0.27, 1.42))), *quieto(('m', (0.035, 0.425, 1.455)), 1.44, 1.52), (1.86, ML)],
+        codo_l=[(0.24, (0.35, 0, -1)), (0.52, (0.95, 0, -0.55)), (0.84, G['codo_l']), (1.02, (0.6, 0, -1)), (1.20, (0.5, -1, -0.25)), *quieto((0.05, -1, 0.06), 1.42, 1.52), (1.86, G['codo_l'])],
+        pron_l=[(0.30, 14), (0.52, 62), (0.84, 12), (1.20, 8), (1.44, 4), (1.86, 12)],
+        encoge_l=[(0.25, 0), (0.52, 8), (0.80, 0)],
+        mano_r=[(0.62, MR), (0.97, ('m', (-0.03, 0.85, 1.455))), (1.34, MR)],
+        codo_r=[(0.64, (0.40, 0, -1)), (0.96, (0.95, 0, -0.55)), (1.32, G['codo_r'])],
+        pron_r=[(0.70, 10), (0.97, 62), (1.28, 8)],
+        encoge_r=[(0.65, 0), (0.97, 8), (1.26, 0)],
+        pie_r=[(0.24, s(-0.15, -0.29, -46, 12)), (0.54, s(-0.15, -0.29, -42, 20)), (0.95, s(-0.14, -0.27, 4, 42)), (1.44, s(-0.15, -0.29, -58, 3)), (1.88, PR)],
+        pie_l=[(1.00, s(0.10, 0.27, -4, 3)), (1.42, s(0.10, 0.27, -60, 33)), (1.88, PL)],
+    )
+    if mal:
+        baja, sube = 1.98, 2.86
+        p['mano_l'] = p['mano_l'][:-1] + [*quieto(('c', (0.13, 0.20, -0.42)), baja, sube), (3.24, ML)]
+        p['mano_r'] = p['mano_r'][:-1] + [(1.34, MR), (1.62, MR), *quieto(('c', (0.14, 0.13, -0.43)), baja + 0.04, sube), (3.24, MR)]
+        p['codo_l'] = p['codo_l'][:-1] + [*quieto((0.45, -0.35, -1), baja, sube), (3.24, G['codo_l'])]
+        p['codo_r'] = p['codo_r'] + [(1.62, G['codo_r']), *quieto((0.45, -0.35, -1), baja, sube), (3.24, G['codo_r'])]
+        p['pron_l'] = p['pron_l'][:-1] + [*quieto(40, baja, sube), (3.24, 12)]
+        p['pron_r'] = p['pron_r'] + [(1.62, 8), *quieto(40, baja, sube), (3.24, 8)]
+    q = pistas(**p)
+    return m(T=fin, clave=2.4, pistas={c: v[:-1] + [(fin, v[-1][1])] for c, v in q.items()})
+
+
+# ---------------------------------------------------------------- salir por el lado: al girar se juntan los pies / el de atrás acaba separado
+def pivota(mal):
+    fin = 2.8
+    ex, ey = PL[1]  # se gira sobre la bola del pie de delante
+
+    def en(g, x, y):  # el punto (x, y) de la guardia después de girar g grados (negativo: a la derecha)
+        c, k = math.cos(math.radians(g)), math.sin(math.radians(g))
+        return ex + (x - ex) * c + (y - ey) * k, ey - (x - ex) * k + (y - ey) * c
+
+    ida = ((0.32, 0), (0.48, -26), (0.64, -64), (0.82, -90))
+    vuelta = ((1.72, -90), (1.90, -64), (2.06, -26), (2.24, 0))
+    atras, centro = PR[1], G['pelvis']
+    p = {c: [] for c in ('pelvis', 'cadera', 'pecho', 'cabeza', 'pie_l', 'pie_r')}
+    for t, g in ida + vuelta:
+        k = g / -90
+        ax, ay, cx, cy, cz = *atras, *centro
+        if mal:  # el pie de atrás se va acercando al de delante y el cuerpo se queda de pie, sin base
+            ax, ay = ax + (0.01 - ax) * k, ay + (0.10 - ay) * k
+            cx, cy, cz = cx + (0.05 - cx) * k, cy + (0.18 - cy) * k, cz + 0.045 * k
+        medio = 1 - abs(2 * k - 1)
+        p['pelvis'].append((t, (*en(g, cx, cy), cz - 0.012 * medio)))
+        p['cadera'].append((t, (G['cadera'][0] + g, 3, -2 + (5 * k if mal else 0))))
+        p['pecho'].append((t, (G['pecho'][0] + g, 5 - (2 * k if mal else 0), -3 + (9 * k if mal else 0))))
+        p['cabeza'].append((t, (G['cabeza'][0] + g, 10, 3 * k if mal else 0)))
+        p['pie_l'].append((t, s(ex, ey, -4 + g, 16 * medio + 2 * k)))
+        p['pie_r'].append((t, s(*en(g, ax, ay), -48 + g, 9 + 14 * medio, 0, 0.018 * medio)))
+    q = pistas(**p)
+    return m(T=fin, clave=1.25, pistas={c: v[:-1] + [(fin, v[-1][1])] for c, v in q.items()})
+
+
 def par(f, **k):
     return dict(mal=lambda: f(True), bien=lambda: f(False), **k)
 
@@ -511,8 +585,8 @@ def patada_brazos(mal):
     return middle(False, 'mal' if mal else 'bien')
 
 
-# Cada pareja: `cam` (dónde está la cámara, hacia dónde mira y objetivo), `foco` (cuándo se ve la marca), `aro` (qué parte señala y su radio)
-# y `linea` (línea naranja en el suelo). El nombre es el `id` de la lección, con _ en vez de -.
+# Cada pareja: `cam` (dónde está la cámara, hacia dónde mira y objetivo), `foco` (cuándo se ve la marca), `aro` (qué parte señala y su radio),
+# `linea` (línea naranja en el suelo) y `nitidez` (por cuánto se multiplican las muestras). El nombre es el `id` de la lección, con _ en vez de -.
 TECNICAS = dict(
     guardia=par(
         guardia,
@@ -542,7 +616,13 @@ TECNICAS = dict(
         foco=(0.54, 1.02),
         aro=dict(mal=[('guante_r', 0.085)], bien=[('guante_r', 0.085)]),
     ),
-    teep=par(teep, cam=((-3.9, 1.7, 1.15), (0, 0.12, 0.90), 62), foco=(0.66, 1.08), aro=dict(mal=[('rodilla_l', 0.08)], bien=[('rodilla_l', 0.08)])),
+    teep=par(
+        teep,
+        cam=((-3.9, 1.7, 1.15), (0, 0.12, 0.90), 62),
+        foco=(0.66, 1.08),
+        aro=dict(mal=[('rodilla_l', 0.08)], bien=[('rodilla_l', 0.08)]),
+        nitidez=2,  # el doble de muestras: si no, el contraluz de la espinilla sale dentado
+    ),
     low_kick=par(
         lowkick,
         cam=((-3.1, 2.9, 1.8), (0.10, 0.26, 0.84), 62),
@@ -565,6 +645,25 @@ TECNICAS = dict(
         cam=((2.0, 4.0, 1.45), (0.05, 0.2, 0.95), 60),
         foco=(0.98, 1.42),
         aro=dict(mal=[('guante_l', 0.085)], bien=[('guante_l', 0.085)]),
+    ),
+    juego_de_pies=par(
+        pisa_y_pega,
+        cam=((-3.5, 2.9, 1.35), (0.02, 0.22, 0.92), 64),
+        linea=0.365,
+        foco=(0.66, 1.40),
+        aro=dict(mal=[('guante_l', 0.085), ('bola_l', 0.075)], bien=[('guante_l', 0.085), ('bola_l', 0.075)]),
+    ),
+    combinaciones=par(
+        uno_dos_tres,
+        cam=((-2.3, 3.7, 1.4), (0, 0.15, 1.0), 68),
+        foco=(2.0, 2.86),
+        aro=dict(mal=[(('guante_l', 'guante_r'), 0.12)], bien=[(('guante_l', 'guante_r'), 0.12)]),
+    ),
+    salir=par(
+        pivota,
+        cam=((-2.7, -2.9, 2.1), (0.3, 0.05, 0.8), 62),
+        foco=(0.86, 1.72),
+        aro=dict(mal=[(('tobillo_l', 'tobillo_r'), 0.105)], bien=[('bola_l', 0.07), ('bola_r', 0.07)]),
     ),
 )
 TECNICAS = {n.replace('_', '-'): x for n, x in TECNICAS.items()}
