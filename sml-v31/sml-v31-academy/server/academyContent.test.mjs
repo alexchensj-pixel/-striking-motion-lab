@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { CURSO, MODULES } from './academyContent.mjs';
+import { MODULES } from './academyContent.mjs';
 import { retrieveAcademyKnowledge } from './academyCoachKnowledge.mjs';
 import { CLIPS, enOriginal, esperas } from '../scripts/clips-academy.mjs';
 import { tiene3D } from '../src/Muneco/momentos.js';
@@ -26,7 +26,6 @@ test('el curso son 4 semanas de 3 días: dos lecciones, dos lecciones y un entre
     for (const campo of ['title', 'cambio', 'description', 'alAcabar']) assert.ok(s[campo], `${s.id}: falta ${campo}`);
   }
   assert.deepEqual(MODULES.at(-1).lessons.map((l) => l.id), ['fuerza']);
-  assert.ok(CURSO.titular.length === 2 && CURSO.resumen && CURSO.alFinal.length && CURSO.paraTi && CURSO.necesitas && CURSO.semana.length === 3);
 });
 
 test('los nombres y claves de la primera versión no cambian: de ellos dependen los enlaces y el progreso guardado', () => {
@@ -37,7 +36,7 @@ test('los nombres y claves de la primera versión no cambian: de ellos dependen 
 
 test('cada lección está completa', () => {
   for (const l of LECCIONES) {
-    for (const campo of ['short', 'key', 'objective', 'integrate']) assert.ok(l[campo], `${l.title}: falta ${campo}`);
+    for (const campo of ['short', 'key', 'objective', 'lema', 'test', 'integrate']) assert.ok(l[campo], `${l.title}: falta ${campo}`);
     assert.ok(l.steps.length >= 2 && l.commonErrors.length === 2 && l.check.length === 3 && l.foundation.length, l.title);
     assert.ok(l.drill.text && l.drill.trabajo > 0 && l.drill.descanso > 0 && l.drill.series.length >= 4, l.title);
     unicos(l.steps.map((s) => s.title)); unicos(l.drill.series);
@@ -93,7 +92,7 @@ test('cada técnica enseña su fallo en vídeo: lo promete el inicio del curso',
 });
 
 test('no falta ni sobra ningún vídeo ni imagen', () => {
-  const usados = new Set(['bloqueo.mp4', 'bloqueo.jpg']); // portada del curso
+  const usados = new Set();
   for (const l of LECCIONES) {
     usados.add(`mini-${l.id}.webp`);
     if (tiene3D(l)) usados.add(`muneco-${l.id}.webp`);

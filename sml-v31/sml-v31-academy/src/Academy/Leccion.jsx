@@ -1,84 +1,64 @@
-import { lazy, Suspense, useState } from 'react';
-import { tiene3D } from '../Muneco/momentos.js';
-import { archivo } from './archivos.js';
-import Reproductor from './Reproductor.jsx';
-import Lamina from './Lamina.jsx';
+import { enFrase } from './archivos.js';
 import Comparacion from './Comparacion.jsx';
 import Cronometro from './Cronometro.jsx';
-import Seguir from './Seguir.jsx';
+import Cuaderno from './Cuaderno.jsx';
+import Demostracion from './Demostracion.jsx';
+import Entreno from './Entreno.jsx';
+import Parte from './Parte.jsx';
 
-const Ventana3D = lazy(() => import('../Muneco/Ventana3D.jsx'));
+const NIVELES = [['needs-work', 'Necesito repasarlo'], ['getting-there', 'Lo consigo despacio'], ['controlled', 'Lo hago con control']];
 
-const idPaso = ({ clip = 0, t }) => `${clip}-${t}`;
-const minuto = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-const TITULO_LAMINA = { pies: 'Así se mueven los pies', pivote: 'Así se mueven los pies', numeros: 'Cada golpe, un número' };
+export default function Leccion({ leccion, lecciones, total, progreso, irAlTemario, abrir }) {
+  const { clave, semana, dia, tipo, check } = leccion;
+  const { completadas, marcas, niveles } = progreso;
+  const hecha = completadas.includes(clave);
+  const sitio = lecciones.indexOf(leccion); const anterior = lecciones[sitio - 1]; const posterior = lecciones[sitio + 1];
+  const cierraDia = dia > 0 && !(posterior.semana === semana && posterior.dia === dia);
+  const proximas = cierraDia && posterior.dia ? lecciones.filter((l) => l.semana === posterior.semana && l.dia === posterior.dia) : [];
+  const deLaSemana = lecciones.filter((l) => l.semana === semana);
+  const cuantas = lecciones.filter((l) => l.numero && completadas.includes(l.clave)).length;
+  const seguir = () => { progreso.completar(clave); if (posterior && !(cierraDia && !hecha)) abrir(posterior); else irAlTemario(); };
 
-export default function Leccion({ leccion, lecciones, total, progreso, ir }) {
-  const [orden, setOrden] = useState(null);
-  const [viendo, setViendo] = useState(null); // id del paso que se está viendo
-  const [en3D, setEn3D] = useState(false);
-  const { clave, clips, steps, lamina, drill, check, commonErrors } = leccion;
-  const comparado = commonErrors.find((e) => e.clip);
-  const marcadas = progreso.marcas[clave] || [];
-  const elegido = viendo && orden && idPaso(steps[orden.i]) === viendo ? orden.i : steps.findIndex((p) => idPaso(p) === viendo);
-  const verPaso = (i) => {
-    const { clip = 0, t, quieto } = steps[i];
-    setOrden({ clip, t, quieto, i });
-    setViendo(idPaso(steps[i]));
-  };
-  const alAvanzar = (clip, segundo) => {
-    const suyos = steps.filter((p) => p.t !== undefined && (p.clip || 0) === clip);
-    if (suyos.some((p) => p.quieto)) { setViendo(null); return; } // movimientos de un segundo: solo se marca el paso que se toca
-    const vistos = suyos.filter((p) => p.t <= segundo + 0.05).map((p) => p.t);
-    setViendo(vistos.length ? idPaso({ clip, t: Math.max(...vistos) }) : null);
-  };
-
-  return <main className="ac-leccion" tabIndex={-1}>
-    <div className="ac-ver">
-      <header>
-        <p className="ac-ceja">{leccion.dia ? `${leccion.semana.title} · Día ${leccion.dia} · Lección ${leccion.numero} de ${total}` : 'Extra'}{progreso.completadas.includes(clave) ? ' · Hecha' : ''}</p>
-        <h1>{leccion.nombre}</h1>
-        <p className="ac-clave">{leccion.key}</p>
-        {leccion.material && <p className="ac-material"><strong>Vas a usar:</strong> {leccion.material}</p>}
-      </header>
-      <Reproductor clips={clips} orden={orden} paso={steps[0].t === undefined ? null : { n: elegido + 1, total: steps.length, title: steps[elegido]?.title }} irAPaso={verPaso} alAvanzar={alAvanzar} />
-      <ol className="ac-pasos" aria-label="Pasos">{steps.map((paso, i) => {
-        const conVideo = paso.t !== undefined; const clip = paso.clip || 0;
-        const dentro = <>
-          {paso.foto ? <img src={archivo(`${paso.foto}.webp`)} alt="" width="96" height="96" loading="lazy" /> : <b>{i + 1}</b>}
-          <span><strong>{paso.foto && <i>{i + 1}</i>}{paso.title}</strong><span>{paso.text}</span></span>
-          {conVideo && !paso.quieto && <small aria-hidden="true">{clips.length > 1 && `Vídeo ${clip + 1} · `}{minuto(paso.t)}</small>}
-        </>;
-        return <li key={paso.title} className={conVideo && viendo === idPaso(paso) ? 'es-actual' : undefined}>{conVideo
-          ? <button type="button" onClick={() => verPaso(i)}><span className="ac-oculto">Ver en el vídeo: </span>{dentro}</button> : <div>{dentro}</div>}</li>;
-      })}</ol>
-    </div>
-
-    {lamina && <section className="ac-detalles"><div><h2>{TITULO_LAMINA[lamina.img] || 'En qué fijarte'}</h2><p>{leccion.objective}</p></div><Lamina lamina={lamina} nombre={leccion.nombre} /></section>}
-
-    <section className={comparado ? 'ac-errores' : 'ac-errores es-texto'}>
-      <div><h2>Fallos típicos</h2><p>Míralos antes de practicar. Así los reconoces si te pasan.</p></div>
-      {comparado && <Comparacion {...comparado} />}
-      {tiene3D(leccion) && <button type="button" className="ac-boton es-suave" onClick={() => setEn3D(true)}>Gíralo en 3D, paso a paso</button>}
-      <dl>{commonErrors.filter((e) => e !== comparado).map(({ error, correction }) => <div key={error}><dt>{error}</dt><dd>{correction}</dd></div>)}</dl>
-    </section>
-
-    <section className="ac-practica">
-      <div><h2>Ahora tú</h2><p>{drill.text}</p></div>
-      <Cronometro drill={drill} alTerminar={(minutos) => { if (minutos) progreso.practicar(clave, minutos); }} />
-    </section>
-
-    <div className="ac-revisar">
-      <section className="ac-check"><h2>¿Lo tienes?</h2>
-        <ul>{check.map((senal, i) => <li key={senal}><label><input type="checkbox" checked={marcadas.includes(i)} onChange={() => progreso.marcar(clave, i, check.length)} /><span>{senal}</span></label></li>)}</ul>
-        <p aria-live="polite">{marcadas.length === check.length ? 'Lo tienes. Sigue cuando quieras.' : 'Marca lo que ya te sale. Lo demás, con calma: puedes volver las veces que quieras.'}</p>
+  return <section className="academy__lessonpage">
+    <button className="academy__back" onClick={irAlTemario}>← Volver al temario</button>
+    <div className="academy__lessonheading"><p className="academy__eyebrow">{dia ? `${semana.title} / DÍA ${dia} / ${tipo ? 'ENTRENAMIENTO' : `LECCIÓN ${leccion.sigla}`}` : 'EXTRA'}</p><h1>{leccion.title}</h1><p>{leccion.short}</p></div>
+    <div className="academy__lessonlayout"><div className="academy__lessonmain">
+      {tipo ? <Entreno leccion={leccion} progreso={progreso} /> : <Tecnica leccion={leccion} progreso={progreso} />}
+      <section className="academy__selfcheck"><Parte n={tipo ? '02' : '05'} rotulo="COMPRUEBA" titulo="¿Cómo te ha salido?"><p className="academy__stageintro">Compara tu ejecución con estos puntos (grábate con el móvil si puedes) y marca los que ya te salen. Después elige la opción que mejor describa tu práctica de hoy. Puedes cambiarla cuando quieras.</p></Parte>
+        <ul className="academy__checklist academy__checklist--live">{check.map((punto, i) => { const si = (marcas[clave] || []).includes(i); return <li key={punto} className={si ? 'is-checked' : undefined}><label><input type="checkbox" checked={si} onChange={() => progreso.marcar(clave, i)} />{punto}</label></li>; })}</ul>
+        <div className="academy__selfcheckoptions">{NIVELES.map(([valor, texto]) => <label key={valor} className={niveles[clave] === valor ? 'is-selected' : ''}><input type="radio" name={`self-check-${clave}`} checked={niveles[clave] === valor} onChange={() => progreso.nivel(clave, valor)} /><span>{texto}</span></label>)}</div>
       </section>
-      <p className="ac-integra"><strong>Cuando te salga</strong>{leccion.integrate}</p>
-    </div>
+      <section className="academy__integrate"><Parte n={tipo ? '03' : '06'} rotulo="INTEGRA" titulo={tipo ? 'Grábate' : 'Conecta lo aprendido'}><p>{leccion.integrate || leccion.despues}</p>
+        <div className="academy__advance-check"><h3>Antes de avanzar</h3><p>Pasa a {tipo ? 'la semana siguiente' : 'la siguiente lección'} cuando te salgan al menos dos de los tres puntos. Si no, repite otro día: puedes volver las veces que quieras.</p></div></Parte>
+        {cierraDia && <div className="academy__callout academy__callout--key"><strong>{proximas.length ? 'Por hoy, ya está' : 'Es el último día del curso'}</strong><p>{proximas.length ? `Descansa un día. Después te toca${posterior.semana !== semana ? ` empezar la ${posterior.semana.title.toLocaleLowerCase('es')}` : ''}: ${enFrase(proximas)}.` : 'Esta rutina ya es tuya: repítela dos o tres días por semana para no perder lo que has aprendido.'}</p></div>}
+      </section>
+      <div className="academy__lessonbottom"><button className="academy__button" onClick={() => (anterior ? abrir(anterior) : irAlTemario())}>← Anterior</button><button className="academy__button academy__button--accent" onClick={seguir}>{hecha ? (posterior ? 'Siguiente lección' : 'Volver al temario') : cierraDia ? 'Completar el día' : posterior ? 'Completar y seguir' : 'Completar'} <span>→</span></button><button className="academy__button" aria-pressed={hecha} onClick={() => progreso.completar(clave, !hecha)}>{hecha ? '✓ Completada · quitar la marca' : 'Marcar lección como completada'}</button></div>
+    </div><aside className="academy__lessonaside"><p className="academy__eyebrow">{dia ? 'EN ESTA SEMANA' : 'EXTRA'}</p><h3>{semana.cambio}</h3>{deLaSemana.map((l) => <button key={l.clave} className={`academy__asideitem ${l === leccion ? 'is-current' : ''}`} onClick={() => abrir(l)}><span>{completadas.includes(l.clave) ? '✓' : l.sigla}</span>{l.title}</button>)}<div className="academy__asideprogress"><span>LECCIONES COMPLETADAS</span><strong>{cuantas}/{total}</strong><div className="academy__progress"><span style={{ width: `${cuantas / total * 100}%` }}/></div></div></aside></div>
+  </section>;
+}
 
-    <details className="ac-porque"><summary>Por qué funciona</summary>{leccion.foundation.map((parrafo) => <p key={parrafo}>{parrafo}</p>)}</details>
-
-    <Seguir leccion={leccion} lecciones={lecciones} progreso={progreso} ir={ir} />
-    {en3D && <Suspense fallback={null}><Ventana3D leccion={leccion} alCerrar={() => setEn3D(false)} /></Suspense>}
-  </main>;
+// Las cuatro primeras partes de una lección: el vídeo con sus pasos, la idea clave y el cuaderno, el error y la práctica con reloj.
+function Tecnica({ leccion, progreso }) {
+  const { clave, clips, commonErrors, drill } = leccion;
+  const pasos = leccion.steps.map((p, i) => ({ ...p, n: i + 1 }));
+  const comparado = commonErrors.find((e) => e.clip); const otros = commonErrors.filter((e) => e !== comparado);
+  const practica = progreso.practicas[clave] || {};
+  return <>
+    <section className="academy__videoSection academy__videoSection--featured"><Parte n="01" rotulo="OBSERVA" titulo="Demostración"><p className="academy__stageintro">Mira la ejecución completa antes de practicar. Después toca cada paso y el vídeo va a ese momento; puedes pausar y repetir las veces que necesites.</p></Parte>
+      {leccion.material && <div className="academy__callout"><strong>Vas a usar</strong><p>{leccion.material}</p></div>}
+      <div className="academy__videogrid">{clips.map((clip, i) => <Demostracion key={clip.id} clip={clip} rotulo={clips.length > 1 ? `VÍDEO ${i + 1} DE ${clips.length} · ` : ''} pasos={pasos.filter((p) => (p.clip || 0) === i)} />)}</div>
+    </section>
+    <section className="academy__lessontext"><Parte n="02" rotulo="COMPRENDE" titulo="La idea clave"><p className="academy__stageintro">{leccion.key}</p></Parte>
+      <details className="academy__lessonmore"><summary>Entender la técnica a fondo <span>＋</span></summary><div className="academy__lessonmorebody"><p className="academy__eyebrow">FUNDAMENTO</p><h2>Por qué funciona</h2>{leccion.foundation.map((parrafo) => <p key={parrafo}>{parrafo}</p>)}</div></details>
+    </section>
+    <Cuaderno leccion={leccion} />
+    <section className="academy__correct"><Parte n="03" rotulo="CORRIGE" titulo={comparado ? 'El error más común' : 'Errores frecuentes'}><p className="academy__stageintro">Míralo antes de practicar. Así lo reconoces si te pasa.</p></Parte>
+      {comparado && <Comparacion {...comparado} nombre={leccion.nombre} />}
+      {otros.map(({ error, correction }) => <div className="academy__callout" key={error}><strong>{comparado ? 'También pasa' : 'Si te pasa'}</strong><p><b>{error}</b> {correction}</p></div>)}
+    </section>
+    <section className="academy__practice"><div><Parte n="04" rotulo="PRACTICA" titulo="Práctica en casa"><p className="academy__lesson-drill">{drill.text}</p><p className="academy__stageintro">Trabaja despacio y prioriza el control. Empieza sin impacto y deja espacio libre a tu alrededor. Si aparece dolor, detente.</p></Parte>
+      <p>El reloj pasa solo de la ronda al descanso y te avisa con un pitido. Al terminar, guarda la práctica con sus minutos. No sustituye la supervisión de un entrenador.</p>
+      <div className="academy__practiceLog"><p><strong>{practica.count || 0}</strong> prácticas registradas · <strong>{practica.minutes || 0}</strong> minutos con el reloj</p><button className="academy__button" onClick={() => progreso.practicar(clave)}>Registrar sesión sin reloj <span>＋</span></button></div>
+    </div><Cronometro drill={drill} alTerminar={(minutos) => progreso.practicar(clave, minutos)} /></section>
+  </>;
 }

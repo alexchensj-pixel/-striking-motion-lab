@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
-export const NOMBRE_FASE = { listo: 'Cuando quieras', preparate: 'Prepárate', trabajo: 'Practica', descanso: 'Descansa', hecho: '¡Hecho!' };
-export const reloj = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+// Qué se lee encima del reloj.
+export const rotuloDe = ({ fase, ronda }, rondas) => ({ preparate: 'PREPÁRATE', descanso: 'DESCANSO', hecho: 'HECHO' }[fase] || `RONDA ${ronda} / ${rondas}`);
+export const reloj = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 export const minutosDe = (rondas, trabajo, descanso) => Math.round((rondas * trabajo + (rondas - 1) * descanso) / 60);
 
 // Rondas de trabajo y descanso, con avisos de sonido y vibración para no tener que mirar la pantalla.
