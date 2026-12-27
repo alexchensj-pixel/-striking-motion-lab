@@ -204,7 +204,7 @@ NAVEGADOR → MI SML → clientApi.js → GET /api/mi-sml/me → valida la sesi�
 
 ## SML Academy (`/academia`)
 
-Curso de boxeo y Muay Thai desde cero: 4 semanas, 16 lecciones y 4 entrenamientos guiados. Qué contiene, cómo está pensado y qué falta por grabar: [`ACADEMY.md`](ACADEMY.md).
+Curso de boxeo y Muay Thai desde cero: 5 semanas, 20 lecciones y 5 entrenamientos guiados. Qué contiene, cómo está pensado y qué falta por grabar: [`ACADEMY.md`](ACADEMY.md).
 
 - **Textos**: todo el curso sale de `server/academyContent.mjs`. El entrenador de MI SML lee del mismo archivo.
 - **Pantallas**: `src/Academy/` (`Academia` inicio, `Programa` temario, `Leccion`, `Entreno`). El diseño está en `academia.css`; lo añadido después, en `mejoras.css`. No carga la escena 3D.

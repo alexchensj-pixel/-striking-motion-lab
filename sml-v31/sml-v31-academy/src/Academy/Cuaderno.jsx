@@ -43,6 +43,24 @@ const Pivote = () => <div className="academy__feet is-pivot">
   <p>La línea de puntos es dónde estabas. Con el pie derecho delante, es lo mismo visto en un espejo.</p>
 </div>;
 
+// Por qué lado sales, visto desde arriba: enfrente, quien te lanza el golpe; en negro, tú. Hacia la izquierda es el mismo dibujo en un espejo.
+const Brazo = ({ d }) => <><path className="is-edge" d={d} /><path className="is-arm" d={d} /></>;
+const Lados = ({ casos, curvo }) => <div className="academy__feet is-sides">
+  <ul>{casos.map(({ t, lado }) => <li key={t}>
+    <svg viewBox="10 10 140 164" role="img" aria-label={`Visto desde arriba. ${t}.`}><g transform={lado < 0 ? 'translate(160) scale(-1 1)' : undefined}>
+      <path className="is-before" d="M58 133a22 8 0 0 0 44 0" /><circle className="is-before" cx="80" cy="120" r="12.5" />
+      <g className="is-you" transform={curvo ? 'translate(120 142) rotate(-6)' : 'translate(116 142) rotate(-14)'}>
+        <rect x="-28" y="-8" width="56" height="17" rx="8.5" /><Brazo d="M-22-1L-13-25" /><Brazo d="M22-1L13-25" /><circle cx="-9" cy="-29" r="7.5" /><circle cx="9" cy="-29" r="7.5" /><circle cy="-13" r="12.5" />
+      </g>
+      <g className="is-rival">
+        <rect x="51" y="19" width="58" height="17" rx="8.5" /><Brazo d="M57 28L66 52" /><circle cx="69" cy="55" r="7.5" />
+        <Brazo d={curvo ? 'M104 28L139 66L72 110' : 'M104 28L83 104'} /><circle cx={curvo ? 68 : 81} cy={curvo ? 112 : 110} r="8.5" /><circle cx="80" cy="32" r="12.5" />
+      </g>
+      <path className="is-arrow" d="M76 149C80 164 98 168 119 166m-8-6l8 6-7 6" />
+    </g></svg><span>{t}</span></li>)}</ul>
+  <p>Visto desde arriba{curvo ? '' : ', los dos con el pie izquierdo delante'}. Tú, en negro. El círculo de puntos es donde estaba tu cabeza.</p>
+</div>;
+
 const Numeros = ({ figuras }) => <ol className="academy__combo">{figuras.map(({ n, img, t, mano }) => <li key={n}><img src={archivo(`lamina-${img}.webp`)} alt="" loading="lazy" /><b>{n}</b><strong>{t}</strong><span>{mano}</span></li>)}</ol>;
 
 // Las posturas del vídeo, pegadas en el cuaderno.
@@ -80,7 +98,7 @@ export default function Cuaderno({ leccion }) {
     <figure className="academy__boardillustration">
       <div className="academy__sheet">
         <p className="academy__sheettitle"><b>{numero ? `${numero}. ` : ''}{nombre}</b><small>{lema}</small></p>
-        {lamina?.img === 'pies' ? <Pies /> : lamina?.img === 'pivote' ? <Pivote /> : lamina?.figuras ? <Numeros figuras={lamina.figuras} /> : lamina ? <Dibujo lamina={lamina} nombre={nombre} /> : <Fotos steps={steps} />}
+        {lamina?.img === 'pies' ? <Pies /> : lamina?.img === 'pivote' ? <Pivote /> : lamina?.casos ? <Lados {...lamina} /> : lamina?.figuras ? <Numeros figuras={lamina.figuras} /> : lamina ? <Dibujo lamina={lamina} nombre={nombre} /> : <Fotos steps={steps} />}
         {lamina && <Secuencia steps={steps} />}
       </div>
       <figcaption>

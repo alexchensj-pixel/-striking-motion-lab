@@ -597,7 +597,18 @@ def pivota(mal):
     return m(T=fin, clave=1.25, pistas={c: v[:-1] + [(fin, v[-1][1])] for c, v in q.items()})
 
 
-# ---------------------------------------------------------------- esquiva a la derecha: te doblas y dejas de mirar / bajan las rodillas y sales de la línea
+# ---------------------------------------------------------------- defensa. Medido en el vídeo de las esquivas: la cabeza sale 16 cm de la línea y baja 24;
+# la cadera baja 17 sin irse a un lado. En la media luna, la cabeza baja 40 y la cadera 25: el tronco se inclina hacia delante, sin ladearse.
+ABAJO = dict(  # el punto más bajo de la esquiva a la derecha
+    pelvis=(-0.030, -0.175, 0.742),
+    cadera=(-45, 5, -6),
+    pecho=(-52, 13, -22),
+    cabeza=(-2, 12, -10),
+    pie_r=s(-0.15, -0.29, -42, 24),
+)
+
+
+# esquiva a la derecha: te doblas y dejas de mirar / bajan las rodillas y sales de la línea
 def esquiva(mal):
     if mal:
         p = dict(
@@ -613,15 +624,76 @@ def esquiva(mal):
             pron_r=[(0.36, 8), *quieto(34, 0.82, 1.32), (1.88, 8)],
         )
     else:
-        p = dict(
-            pelvis=[(0.34, (-0.025, -0.175, 0.890)), *quieto((-0.095, -0.185, 0.808), 0.74, 1.24), (1.76, G['pelvis'])],
-            cadera=[(0.34, (-37, 3, -2)), *quieto((-46, 5, -5), 0.74, 1.24), (1.74, G['cadera'])],
-            pecho=[(0.36, (-41, 5, -4)), *quieto((-54, 13, -25), 0.76, 1.24), (1.74, G['pecho'])],
-            cabeza=[(0.36, (-6, 10, -1)), *quieto((-2, 13, -13), 0.76, 1.24), (1.74, G['cabeza'])],
-            pie_r=[(0.36, s(-0.15, -0.29, -47, 10)), *quieto(s(-0.15, -0.29, -42, 20), 0.76, 1.24), (1.74, PR)],
-        )
+        p = {c: [(0.34, G[c]), *quieto(v, 0.76, 1.24), (1.78, G[c])] for c, v in ABAJO.items()}
     return m(T=FIN, clave=1.0, pistas=pistas(**p))
 
+
+# media luna: te agachas y subes en el mismo sitio / pasas por debajo y subes por el otro lado
+def media_luna(mal):
+    hondo = (-0.022, -0.215, 0.648)  # el centro de la media luna
+    echa = dict(cadera=(-38, 18, -1), pecho=(-41, 37, -1), cabeza=(-5, 14, 0))
+    if mal:
+        p = dict(
+            pelvis=[(0.34, G['pelvis']), (0.64, hondo), *quieto((-0.02, -0.17, 0.893), 0.96, 1.24), (1.54, hondo), (1.92, G['pelvis'])],
+            cadera=[(0.34, G['cadera']), (0.64, echa['cadera']), *quieto(G['cadera'], 0.96, 1.24), (1.54, echa['cadera']), (1.92, G['cadera'])],
+            pecho=[(0.34, G['pecho']), (0.64, echa['pecho']), *quieto(G['pecho'], 0.96, 1.24), (1.54, echa['pecho']), (1.92, G['pecho'])],
+            cabeza=[(0.34, G['cabeza']), (0.64, echa['cabeza']), *quieto(G['cabeza'], 0.96, 1.24), (1.54, echa['cabeza']), (1.92, G['cabeza'])],
+        )
+    else:
+        izq = dict(pelvis=(0.035, -0.165, 0.868), cadera=(-34, 4, 3), pecho=(-32, 7, 7), cabeza=(-6, 10, 3))
+        der = dict(pelvis=(-0.075, -0.175, 0.852), cadera=(-42, 4, -5), pecho=(-50, 8, -14), cabeza=(-4, 11, -6))
+        baja = dict(pelvis=hondo, **echa)
+        p = {c: [(0.32, izq[c]), (0.64, baja[c]), *quieto(der[c], 0.96, 1.24), (1.54, baja[c]), (1.84, izq[c]), (2.18, G[c])] for c in izq}
+    # los pies no se mueven: solo se levanta un poco el talón de atrás al bajar
+    p['pie_r'] = [(0.34, PR), (0.64, s(-0.15, -0.29, -44, 30)), *quieto(s(-0.15, -0.29, -46, 13), 0.96, 1.24), (1.54, s(-0.15, -0.29, -44, 30)), (1.92, PR)]
+    return m(T=FIN, clave=1.08, pistas=pistas(**p))
+
+
+# el 1-2 de «pegar y esquivar»: hasta que el cross llega
+def uno_dos(vuelve):
+    return dict(
+        pelvis=[(0.20, (-0.02, -0.185, 0.888)), (0.52, (-0.02, -0.07, 0.888)), (0.97, (0.005, -0.03, 0.874))],
+        cadera=[(0.20, (-38, 3, -2)), (0.52, (-46, 4, -1)), (0.95, (22, 7, 0))],
+        pecho=[(0.22, (-38, 6, -2)), (0.54, (-58, 6, 0)), (0.97, (46, 10, 2))],
+        cabeza=[(0.54, (-8, 13, 0)), (0.97, (2, 13, 0))],
+        mano_l=[(0.22, ML), (0.52, ('m', (0.02, 0.74, 1.475))), (0.80, ('c', (0.112, 0.140, -0.165))), (1.10, ML)],
+        codo_l=[(0.24, (0.35, 0, -1)), (0.52, (0.95, 0, -0.55)), (0.80, G['codo_l'])],
+        pron_l=[(0.30, 14), (0.52, 62), (0.84, 12)],
+        encoge_l=[(0.25, 0), (0.52, 8), (0.80, 0)],
+        mano_r=[(0.62, MR), *quieto(('m', (-0.03, 0.85, 1.455)), 0.97, vuelve - 0.36), (vuelve, MR)],
+        codo_r=[(0.64, (0.40, 0, -1)), *quieto((0.95, 0, -0.55), 0.96, vuelve - 0.36), (vuelve, G['codo_r'])],
+        pron_r=[(0.70, 10), *quieto(62, 0.97, vuelve - 0.36), (vuelve, 8)],
+        encoge_r=[(0.65, 0), *quieto(8, 0.97, vuelve - 0.36), (vuelve, 0)],
+        pie_r=[(0.24, s(-0.15, -0.29, -46, 12)), (0.54, s(-0.15, -0.29, -42, 20)), (0.95, s(-0.14, -0.27, 6, 58))],
+    )
+
+
+# pegar y esquivar: después del 1-2 te quedas delante, con la mano fuera / la mano vuelve y el cuerpo sale con ella
+def pega_y_esquiva(mal):
+    fin = 3.0
+    p = uno_dos(2.24 if mal else 1.36)
+    for c in ('pelvis', 'cadera', 'pecho', 'cabeza', 'pie_r'):
+        aqui = p[c][-1][1]
+        p[c] += [(1.88, aqui), (2.38, G[c])] if mal else [(1.04, aqui), *quieto(ABAJO[c], 1.50, 1.92), (2.46, G[c])]
+    q = pistas(**p)
+    return m(T=fin, clave=1.68, pistas={c: v[:-1] + [(fin, v[-1][1])] for c, v in q.items()})
+
+
+# esquivar y responder: te pones recto y entonces pegas / el uppercut sale mientras subes
+def responde(mal):
+    fin = 2.9
+    alto = ('m', (-0.055, 0.335, 1.455))
+    arriba = dict(pelvis=(0.0, -0.05, 0.905), cadera=(20, -2, 0), pecho=(38, -3, 2), cabeza=(0, 8, 0), pie_r=s(-0.14, -0.28, -8, 40))
+    k = 1.02 if mal else 0  # lo que tarda de más en responder
+    p = {c: [(0.30, G[c]), *quieto(ABAJO[c], 0.68, 0.80)] + ([(1.24, G[c]), (1.62, G[c])] if mal else []) + [*quieto(arriba[c], 1.10 + k, 1.32 + k), (1.78 + k * 0.72, G[c])] for c in arriba}
+    p['mano_r'] = [(0.62, MR), *quieto(('p', (0.150, 0.285, 0.035)), 0.84 + k * 0.94, 0.88 + k * 0.94), *quieto(alto, 1.12 + k, 1.32 + k), (1.74 + k * 0.72, MR)]
+    if mal:
+        p['mano_r'].insert(1, (1.56, MR))
+    p['mano_l'] = [*quieto(('c', (0.096, 0.135, -0.162)), 0.5, 1.5 + k), (2.0 + k * 0.6, ML)]
+    p['codo_r'] = [(0.62 + k * 0.92, G['codo_r']), *quieto((0.30, -0.7, -1), 0.84 + k * 0.94, 0.88 + k * 0.94), *quieto((0.12, 0.35, -1), 1.10 + k, 1.32 + k), (1.74 + k * 0.72, G['codo_r'])]
+    p['pron_r'] = [(0.62 + k * 0.92, 8), *quieto(-50, 0.84 + k * 0.94, 0.88 + k * 0.94), *quieto(-78, 1.10 + k, 1.32 + k), (1.74 + k * 0.72, 8)]
+    q = pistas(**p)
+    return m(T=fin, clave=1.2, pistas={c: v[:-1] + [(fin, v[-1][1])] for c, v in q.items()})
 
 
 def par(f, **k):
@@ -633,7 +705,7 @@ def patada_brazos(mal):
 
 
 # Cada pareja: `cam` (dónde está la cámara, hacia dónde mira y objetivo), `foco` (cuándo se ve la marca), `aro` (qué parte señala y su radio),
-# `linea` (línea naranja en el suelo) y `nitidez` (por cuánto se multiplican las muestras). El nombre es el `id` de la lección, con _ en vez de -.
+# `linea` (línea naranja en el suelo), `traza` (dibuja el camino de una parte entre dos momentos) y `nitidez` (por cuánto se multiplican las muestras). El nombre es el `id` de la lección, con _ en vez de -.
 TECNICAS = dict(
     guardia=par(
         guardia,
@@ -695,6 +767,19 @@ TECNICAS = dict(
     ),
     esquiva=par(
         esquiva, cam=((-1.7, 3.9, 1.4), (-0.06, -0.06, 0.98), 66), foco=(0.78, 1.36), aro=dict(mal=[('cabeza', 0.105)], bien=[('cabeza', 0.105)])
+    ),
+    media_luna=par(
+        media_luna,
+        cam=((-0.5, 4.2, 1.45), (-0.03, -0.06, 0.98), 66),
+        foco=(0.96, 1.40),
+        aro=dict(mal=[('cabeza', 0.105)], bien=[('cabeza', 0.105)]),
+        traza=('cabeza', 0.30, 0.96),  # el camino de la cabeza: una línea recta / una media luna
+    ),
+    pegar_y_esquivar=par(
+        pega_y_esquiva, cam=((-2.6, 3.4, 1.4), (-0.04, 0.10, 0.98), 66), foco=(1.46, 1.98), aro=dict(mal=[('cabeza', 0.105)], bien=[('cabeza', 0.105)])
+    ),
+    esquivar_y_responder=par(
+        responde, cam=((-2.4, 3.5, 1.35), (-0.05, -0.02, 0.98), 68), foco=(1.04, 1.46), aro=dict(mal=[('guante_r', 0.085)], bien=[('guante_r', 0.085)])
     ),
     juego_de_pies=par(
         pisa_y_pega,

@@ -18,9 +18,9 @@ const duracion = (archivo) => {
 };
 const unicos = (lista) => assert.equal(new Set(lista).size, lista.length, `repetido en ${lista}`);
 
-test('el curso son 4 semanas de 3 días: dos lecciones, dos lecciones y un entrenamiento', () => {
+test('el curso son 5 semanas de 3 días: dos lecciones, dos lecciones y un entrenamiento', () => {
   const semanas = MODULES.filter((m) => m.id !== 'extra');
-  assert.equal(semanas.length, 4);
+  assert.equal(semanas.length, 5);
   for (const s of semanas) {
     assert.deepEqual(s.lessons.map((l) => [l.dia, l.tipo || 'leccion']), [[1, 'leccion'], [1, 'leccion'], [2, 'leccion'], [2, 'leccion'], [3, 'entreno']], s.title);
     for (const campo of ['title', 'cambio', 'description', 'alAcabar']) assert.ok(s[campo], `${s.id}: falta ${campo}`);
@@ -40,12 +40,13 @@ test('cada lección está completa', () => {
     assert.ok(l.steps.length >= 2 && l.commonErrors.length === 2 && l.check.length === 3 && l.foundation.length, l.title);
     assert.ok(l.drill.text && l.drill.trabajo > 0 && l.drill.descanso > 0 && l.drill.series.length >= 4, l.title);
     unicos(l.steps.map((s) => s.title)); unicos(l.drill.series);
+    if (l.lamina?.casos) assert.deepEqual(l.lamina.casos.map(({ lado }) => lado), [1, -1], `${l.title}: los dos lados`);
     for (const m of l.lamina?.marcas || []) assert.ok(m.n >= 1 && m.n <= l.steps.length, `${l.title}: marca ${m.n} sin paso`);
   }
 });
 
 test('cada entrenamiento está completo y dura lo que una sesión corta', () => {
-  assert.deepEqual(ENTRENOS.map((e) => Math.round((e.steps.length * e.trabajo + (e.steps.length - 1) * e.descanso) / 60)), [6, 7, 9, 12]);
+  assert.deepEqual(ENTRENOS.map((e) => Math.round((e.steps.length * e.trabajo + (e.steps.length - 1) * e.descanso) / 60)), [6, 7, 8, 9, 12]);
   for (const e of ENTRENOS) {
     for (const campo of ['short', 'key', 'objective', 'despues']) assert.ok(e[campo], `${e.title}: falta ${campo}`);
     assert.equal(e.check.length, 3, e.title);
@@ -71,7 +72,7 @@ test('la foto de cada paso es el fotograma en el que se para su vídeo', () => {
 
 test('en los vídeos del entrenador, cada paso se ve con su texto en pantalla y ninguno se corta', () => {
   const conTexto = Object.entries(CLIPS).filter(([, c]) => c.rotulos);
-  assert.equal(conTexto.length, 11); // los 11 que grabó con textos, círculos y flechas
+  assert.equal(conTexto.length, 17); // los 11 que grabó con textos, círculos y flechas, y los 6 ejercicios de su vídeo de esquivas
   for (const [id, c] of conTexto) {
     const dura = c.a - c.de + esperas(c).reduce((suma, [, segundos]) => suma + segundos, 0);
     assert.ok(Math.abs(duracion(`${id}.mp4`) - dura) < 0.07, `${id}: dura ${duracion(`${id}.mp4`)} s y debería durar ${dura.toFixed(2)} s`);
@@ -108,7 +109,8 @@ test('no falta ni sobra ningún vídeo ni imagen', () => {
 });
 
 test('el entrenador de MI SML encuentra las lecciones nuevas', () => {
-  for (const [pregunta, titulo] of [['uppercut', 'Uppercut'], ['cómo hago el bloqueo de una patada', 'Bloqueo de patada'], ['jab', 'Jab (puño adelantado)'], ['pivote', 'Pivote y paso lateral']]) {
+  for (const [pregunta, titulo] of [['uppercut', 'Uppercut'], ['cómo hago el bloqueo de una patada', 'Bloqueo de patada'], ['jab', 'Jab (puño adelantado)'], ['pivote', 'Pivote y paso lateral'], ['la esquiva', 'Esquiva lateral'], ['media luna', 'Media luna'], ['1-2 y esquiva', 'Pegar y esquivar'], ['contraataque', 'Esquivar y responder']]) {
     assert.ok(retrieveAcademyKnowledge(pregunta).startsWith(`LECCIÓN: ${titulo}`), `${pregunta} → ${retrieveAcademyKnowledge(pregunta).slice(0, 60)}`);
   }
+  assert.ok(retrieveAcademyKnowledge('¿cómo esquivo un jab?').includes('LECCIÓN: Esquiva lateral')); // el golpe y su defensa
 });

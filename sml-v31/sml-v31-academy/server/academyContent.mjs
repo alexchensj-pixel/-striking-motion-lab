@@ -1,7 +1,7 @@
 // Contenido de SML Academy. Única fuente de los textos: la web y el entrenador de MI SML leen de aquí.
 //
-// EL CURSO: 4 semanas × 3 días. Los días 1 y 2 traen dos lecciones; el día 3, un entrenamiento guiado con lo de la semana.
-// En total, 16 lecciones y 4 entrenamientos, más un extra de fuerza para quien va al gimnasio.
+// EL CURSO: 5 semanas × 3 días. Los días 1 y 2 traen dos lecciones; el día 3, un entrenamiento guiado con lo de la semana.
+// En total, 20 lecciones y 5 entrenamientos, más un extra de fuerza para quien va al gimnasio.
 //
 // La referencia son los rótulos que el entrenador escribe en sus vídeos. Si un texto y su vídeo no dicen lo mismo, manda el vídeo.
 //
@@ -13,7 +13,8 @@
 // - `steps[].t`: segundo del vídeo en el que se ve ese paso; `clip`, en qué vídeo (0 si no se indica); `foto`, su miniatura;
 //   `quieto`: al tocarlo, el vídeo se para en esa postura.
 // - `lamina.marcas`: rótulos escritos sobre el dibujo, con el número de su paso. `x`,`y` = sitio del número; `a` = punto del
-//   cuerpo que señala (en %). El texto cae hacia fuera.
+//   cuerpo que señala (en %). El texto cae hacia fuera. `lamina.casos`: un esquema desde arriba por cada golpe que llega: por qué
+//   lado sales (1, tu derecha; -1, tu izquierda). Con `curvo`, el golpe es un crochet.
 // - `commonErrors`: los dos fallos típicos. El que lleva `clip` se ve en vídeo, el fallo a la izquierda y cómo se hace a la derecha
 //   (error-id.mp4 / error-id.webp), con `error` y `correction` debajo de cada mitad.
 // - `lema`: las palabras que van debajo del título en el cuaderno. `test`: su prueba de control.
@@ -187,7 +188,7 @@ export const MODULES = [
           'Me muevo sin cruzar los pies.',
           'El 1-2 me sale sin pensar qué mano va antes.',
         ],
-        despues: 'Al terminar, deja el móvil apoyado y graba medio minuto de 1-2. Guarda el vídeo: en la semana 4 vas a querer verlo.',
+        despues: 'Al terminar, deja el móvil apoyado y graba medio minuto de 1-2. Guarda el vídeo: en la semana 5 vas a querer verlo.',
       },
     ],
   },
@@ -364,6 +365,168 @@ export const MODULES = [
   },
   {
     id: '03', title: 'Semana 3',
+    cambio: 'Sentirte más seguro',
+    description: 'Aprendes a defenderte: quitas la cabeza del golpe, pasas por debajo y respondes.',
+    alAcabar: 'Esquivas a los dos lados y devuelves el golpe sin pararte.',
+    lessons: [
+      {
+        id: 'esquiva', dia: 1,
+        title: 'Esquiva lateral', short: 'Que el golpe pase de largo',
+        key: 'La cabeza sale de la línea del golpe. Los pies se quedan donde están.',
+        objective: 'Quitar la cabeza del camino de un jab o un cross sin perder la guardia ni el equilibrio.',
+        lema: 'Ver · Bajar · Salir',
+        test: 'Busca una línea vertical delante de ti: el marco de una puerta vale. Haz 5 esquivas a cada lado. La cabeza sale entera de la línea y los pies no se mueven.',
+        clips: [
+          { id: 'esquiva-1', title: 'Primero, tocando la rodilla' },
+          { id: 'esquiva-2', title: 'Ahora, con las manos arriba' },
+        ],
+        steps: [
+          { title: 'Ponte en la línea', text: 'La raya blanca es el camino del golpe: va directo a tu cara. Empieza ahí, en guardia.', t: 1.4, foto: 'esquiva-1-1', quieto: true },
+          { title: 'Toca la rodilla contraria', text: 'La mano izquierda baja a la rodilla derecha. Las piernas se doblan, el cuerpo se inclina y la cabeza sale sola. Después, al otro lado con la otra mano.', t: 2.17, foto: 'esquiva-1-2', quieto: true },
+          { title: 'Si viene un jab, a tu derecha', text: 'Es el mismo gesto con las manos en la cara. Baja con las rodillas y sigue mirando al frente. El puño pasa por encima de tu hombro izquierdo.', clip: 1, t: 0.64, foto: 'esquiva-2-1', quieto: true },
+          { title: 'Vuelve al centro', text: 'Las piernas te suben. Acabas en guardia, donde empezaste.', clip: 1, t: 1.1, foto: 'esquiva-2-2', quieto: true },
+          { title: 'Si viene un cross, a tu izquierda', text: 'Igual, hacia el otro lado. Sales siempre por fuera del brazo que pega: así la otra mano te queda lejos.', clip: 1, t: 1.67, foto: 'esquiva-2-3', quieto: true },
+        ],
+        lamina: { img: 'lados', casos: [{ t: 'Viene un jab: a tu derecha', lado: 1 }, { t: 'Viene un cross: a tu izquierda', lado: -1 }] },
+        drill: { text: 'Despacio. Antes de moverte, imagina el golpe que viene.', trabajo: 40, descanso: 20, series: ['Tocando la rodilla, a los dos lados', 'Viene un jab: a tu derecha', 'Viene un cross: a tu izquierda', 'Jab y cross: un lado y luego el otro'] },
+        commonErrors: [
+          { clip: 'error-esquiva', error: 'Te doblas por la cintura y miras al suelo.', correction: 'Baja con las rodillas y no dejes de mirar al frente. Lo que no ves no lo puedes esquivar.' },
+          { error: 'Te vas demasiado lejos.', correction: 'Con un palmo basta. Si exageras, pierdes el equilibrio y no llegas a responder.' },
+        ],
+        check: [
+          'La cabeza sale de la línea y los pies no se mueven.',
+          'Miro al frente todo el tiempo.',
+          'Las manos siguen en la cara mientras bajo.',
+        ],
+        integrate: 'Muévete en guardia y, cada tres pasos, párate y esquiva: una vez a cada lado.',
+        foundation: [
+          'La esquiva lateral es para los golpes rectos, el jab y el cross. Vienen en línea, así que basta con quitar la cabeza de esa línea. Contra un crochet no sirve: viene de lado, y para ese está la media luna.',
+          'De frente, su mano izquierda queda a tu derecha. Por eso del jab sales hacia tu derecha: acabas por fuera de su brazo, donde la otra mano no llega. Con el cross es al revés.',
+          'Esto vale si los dos tenéis el pie izquierdo delante. Si no, quédate con la regla: sal por fuera del brazo que pega.',
+        ],
+      },
+      {
+        id: 'media-luna', dia: 1,
+        title: 'Media luna', short: 'Pasar por debajo de un crochet',
+        key: 'La cabeza dibuja una U: baja, cruza por debajo del golpe y sube en el otro lado.',
+        objective: 'Pasar por debajo de un golpe curvo y salir al otro lado con la guardia puesta.',
+        lema: 'Bajar · Cruzar · Subir',
+        test: 'Pon una cuerda de lado a lado a la altura de tus hombros, o imagínala. Pasa 5 veces a cada lado sin tocarla, sin bajar las manos y sin mirar al suelo.',
+        clips: [{ id: 'media-luna', title: 'Por debajo, de un lado al otro' }],
+        steps: [
+          { title: 'Mira por dónde viene', text: 'Un crochet de su mano izquierda te llega por la derecha. Vas a pasar por debajo hacia ese lado: no huyes del golpe, dejas que pase por encima.', t: 4.77, foto: 'media-luna-1', quieto: true },
+          { title: 'Baja con las rodillas', text: 'Se doblan las dos a la vez. El tronco acompaña un poco hacia delante y las manos no se mueven de la cara.', t: 5.07, foto: 'media-luna-2', quieto: true },
+          { title: 'Cruza por abajo', text: 'El peso pasa de una pierna a la otra. En ese momento el brazo cruza por encima de tu cabeza.', t: 5.2, foto: 'media-luna-3', quieto: true },
+          { title: 'Sube en el otro lado', text: 'Acabas por fuera de su brazo, en guardia y con el peso en la pierna derecha. Desde ahí puedes responder.', t: 5.5, foto: 'media-luna-4', quieto: true },
+        ],
+        lamina: { img: 'lados', curvo: true, casos: [{ t: 'Crochet por tu derecha: pasa hacia la derecha', lado: 1 }, { t: 'Crochet por tu izquierda: pasa hacia la izquierda', lado: -1 }] },
+        drill: { text: 'Baja solo lo que controles. Se cansan las piernas, no la espalda: es buena señal.', trabajo: 40, descanso: 20, series: ['Solo el peso, de una pierna a la otra', 'Crochet por la derecha: pasa hacia la derecha', 'Crochet por la izquierda: pasa hacia la izquierda', 'De lado a lado, sin parar'] },
+        commonErrors: [
+          { clip: 'error-media-luna', error: 'Te agachas y subes en el mismo sitio.', correction: 'Cambia el peso de pierna mientras estás abajo. Tienes que subir en el otro lado.' },
+          { error: 'Bajas doblando la espalda.', correction: 'Bajan las rodillas. Si solo ves el suelo, te has doblado demasiado.' },
+        ],
+        check: [
+          'Subo en un sitio distinto del que he bajado.',
+          'Noto cómo el peso pasa de una pierna a la otra.',
+          'Las manos siguen en la cara cuando estoy abajo.',
+        ],
+        integrate: 'Une las dos defensas: una esquiva, como si viniera un jab, y una media luna, como si detrás llegara un crochet.',
+        foundation: [
+          'La media luna es para los golpes curvos, como el crochet. Llegan de lado: si solo apartas la cabeza, te siguen. Por debajo no hay brazo.',
+          'Al pasar hacia el lado del que viene el golpe, sales por detrás de su brazo. Si vas hacia el otro, te mueves en la misma dirección que el puño y es más fácil que te alcance.',
+        ],
+      },
+      {
+        id: 'pegar-y-esquivar', dia: 2,
+        title: 'Pegar y esquivar', short: 'Pegas y ya no estás ahí',
+        key: 'Sal hacia el lado de la última mano que ha pegado.',
+        objective: 'Terminar el 1-2 y el 2-1 fuera de la línea, con las dos manos en la cara.',
+        lema: 'Pegar · Recoger · Salir',
+        test: 'Haz cinco veces 1-2 y esquiva, muy despacio. Al final de cada una, las dos manos están en la cara y la cabeza, fuera de la línea.',
+        clips: [{ id: 'pegar-y-esquivar', title: '1-2 y esquiva, 2-1 y esquiva' }],
+        steps: [
+          { title: 'Jab', text: 'El 1. Sale la mano de delante y vuelve a la cara.', t: 5.84, foto: 'pegar-y-esquivar-1', quieto: true },
+          { title: 'Cross', text: 'El 2. La cadera gira y el hombro derecho queda delante.', t: 6.27, foto: 'pegar-y-esquivar-2', quieto: true },
+          { title: 'Esquiva a tu derecha', text: 'La última mano ha sido la derecha. Al recogerla, el cuerpo gira de vuelta y sale hacia ese lado.', t: 6.84, foto: 'pegar-y-esquivar-3', quieto: true },
+          { title: 'Ahora al revés: 2-1', text: 'Empiezas con el cross y terminas con el jab.', t: 8.84, foto: 'pegar-y-esquivar-4', quieto: true },
+          { title: 'Esquiva a tu izquierda', text: 'Esta vez la última ha sido la izquierda: sales hacia la izquierda.', t: 9.37, foto: 'pegar-y-esquivar-5', quieto: true },
+        ],
+        drill: { text: 'Cuenta la esquiva como un golpe más: «uno, dos, fuera».', trabajo: 40, descanso: 20, series: ['1-2 y esquiva a la derecha', '2-1 y esquiva a la izquierda', 'Una de cada, sin parar', '1-2-3 y esquiva a la izquierda'] },
+        commonErrors: [
+          { clip: 'error-pegar-y-esquivar', error: 'Te quedas delante con la mano fuera.', correction: 'La mano vuelve y la cabeza sale a la vez. No esperes a ver si te contestan.' },
+          { error: 'Sales antes de terminar el golpe.', correction: 'Primero llega el golpe. La esquiva empieza cuando la mano vuelve.' },
+        ],
+        check: [
+          'Salgo hacia el lado de la última mano.',
+          'Las dos manos están en la cara cuando esquivo.',
+          'Los pies siguen separados al acabar.',
+        ],
+        integrate: '1-2, esquiva y otro 1-2. La esquiva te deja con el peso cargado para volver a pegar.',
+        foundation: [
+          'Justo después de pegar es cuando más fácil es que te den: tienes una mano fuera y sigues en la línea.',
+          'El lado no hay que memorizarlo. Al terminar con la derecha, tu cuerpo ha girado hacia la izquierda, y la esquiva es el giro de vuelta.',
+        ],
+      },
+      {
+        id: 'esquivar-y-responder', dia: 2,
+        title: 'Esquivar y responder', short: 'Tu defensa acaba en golpe',
+        key: 'Responde con la mano del lado al que has ido.',
+        objective: 'Enlazar la esquiva con un uppercut y la media luna con un crochet, sin parar en medio.',
+        lema: 'Esquivar · Cargar · Responder',
+        test: 'Haz 5 esquivas con uppercut y 5 medias lunas con crochet, alternando los lados. Si tienes que pararte a pensar qué mano va, ve más despacio.',
+        clips: [
+          { id: 'esquiva-uppercut', title: 'Esquiva y uppercut' },
+          { id: 'media-luna-crochet', title: 'Media luna y crochet' },
+        ],
+        steps: [
+          { title: 'Esquiva y carga', text: 'Has ido a la derecha: el peso cae en esa pierna y la rodilla se dobla. Es la misma carga del uppercut de la semana 2.', t: 2.8, foto: 'esquiva-uppercut-1', quieto: true },
+          { title: 'Uppercut con la derecha', text: 'La pierna se estira, la cadera gira y el puño sube. La izquierda no se separa de la cara.', t: 3.14, foto: 'esquiva-uppercut-2', quieto: true },
+          { title: 'Media luna', text: 'Pasas por debajo hacia la derecha y subes con el peso en esa pierna.', clip: 1, t: 5.07, foto: 'media-luna-crochet-1', quieto: true },
+          { title: 'Crochet con la derecha', text: 'Mientras subes, la cadera gira y arrastra el brazo, con el codo doblado. Hacia la izquierda es igual, con la otra mano.', clip: 1, t: 5.77, foto: 'media-luna-crochet-2', quieto: true },
+        ],
+        drill: { text: 'Esquiva, golpe y vuelta a la guardia. De una en una.', trabajo: 40, descanso: 20, series: ['Esquiva y uppercut con la derecha', 'Esquiva y uppercut con la izquierda', 'Media luna y crochet, a los dos lados', 'Mézclalas como quieras'] },
+        commonErrors: [
+          { clip: 'error-esquivar-y-responder', error: 'Esquivas, te levantas y entonces pegas.', correction: 'El golpe sale mientras subes. Si ya estás de pie, has perdido el impulso y el momento.' },
+          { error: 'Respondes con la otra mano.', correction: 'La que tiene fuerza es la del lado en el que está el peso. Empieza siempre por esa.' },
+        ],
+        check: [
+          'El golpe sale mientras subo, no después.',
+          'Respondo con la mano del lado al que he ido.',
+          'La otra mano no se separa de la cara.',
+        ],
+        integrate: 'Esquiva a la derecha, uppercut con la derecha y crochet con la izquierda. Es tu primera respuesta de dos golpes.',
+        foundation: [
+          'Cuando alguien te lanza un golpe, esa mano deja de cubrirle la cara. El hueco dura lo que tarda en volver. Si tu respuesta sale de la propia esquiva, llegas a tiempo.',
+          'Al esquivar doblas las piernas y cargas el peso en un lado: así empieza un golpe. Por eso defender y pegar se entrenan juntos.',
+        ],
+      },
+      {
+        id: 'entreno-3', dia: 3, tipo: 'entreno',
+        title: 'Entrenamiento 3', short: 'Pegar sin que te encuentren',
+        key: 'Imagina siempre el golpe que viene. Si no, solo te estás agachando.',
+        objective: 'Unir la esquiva, la media luna y la respuesta con los golpes que ya tienes.',
+        trabajo: 40, descanso: 20,
+        steps: [
+          { title: 'Muévete en guardia', text: 'Adelante, atrás y a los lados. Suelta las rodillas: hoy trabajan mucho.', clip: 'desplazamientos-serie' },
+          { title: 'Esquiva', text: 'Un jab, a tu derecha. Un cross, a tu izquierda.', clip: 'esquiva-serie' },
+          { title: 'Media luna', text: 'Baja, cruza y sube en el otro lado.', clip: 'media-luna-serie' },
+          { title: '1-2 y esquiva', text: 'Acabas con la derecha: sal a la derecha.', clip: 'uno-dos-esquiva-serie' },
+          { title: '2-1 y esquiva', text: 'Acabas con la izquierda: sal a la izquierda.', clip: 'dos-uno-esquiva-serie' },
+          { title: 'Esquiva y uppercut', text: 'Pega la mano del lado al que has ido.', clip: 'esquiva-uppercut-serie' },
+          { title: 'Media luna y crochet', text: 'El golpe sale mientras subes.', clip: 'media-luna-crochet-serie' },
+          { title: 'Sombra libre', text: 'Pasos, golpes y esquivas, como te salgan. La patada llega la semana que viene.', clip: 'sombra-serie' },
+        ],
+        check: [
+          'Quito la cabeza sin mover los pies.',
+          'No me quedo delante después de pegar.',
+          'Respondo sin pensar qué mano va.',
+        ],
+        despues: 'Graba medio minuto de sombra libre y fíjate solo en una cosa: si la cabeza cambia de sitio después de pegar.',
+      },
+    ],
+  },
+  {
+    id: '04', title: 'Semana 4',
     cambio: 'Sentir que tu cuerpo responde',
     description: 'Abres la cadera y aprendes tres patadas: para frenar, a la pierna y al cuerpo.',
     alAcabar: 'Pateas y vuelves a la guardia sin perder el equilibrio.',
@@ -492,7 +655,7 @@ export const MODULES = [
         drill: { text: 'Cuenta los cuatro tiempos en voz alta.', trabajo: 40, descanso: 20, series: ['Puntillas y cintura, sin patear', 'Los cuatro tiempos', 'Con la otra pierna', '1-2 y middle'] },
         commonErrors: [
           { clip: 'error-middle-kick', error: 'El pie de apoyo se queda plano.', correction: 'Sube de puntillas antes de girar. Si el pie no gira, lo sufre la rodilla.' },
-          { error: 'Quieres patear alto desde el primer día.', correction: 'Empieza a la altura de la cintura. La altura llega con la movilidad (lección 9).' },
+          { error: 'Quieres patear alto desde el primer día.', correction: 'Empieza a la altura de la cintura. La altura llega con la movilidad (lección 13).' },
         ],
         check: [
           'Estoy de puntillas cuando la pierna sale.',
@@ -506,8 +669,8 @@ export const MODULES = [
         ],
       },
       {
-        id: 'entreno-3', dia: 3, tipo: 'entreno',
-        title: 'Entrenamiento 3', short: 'Tres patadas y vuelta a la guardia',
+        id: 'entreno-4', dia: 3, tipo: 'entreno',
+        title: 'Entrenamiento 4', short: 'Tres patadas y vuelta a la guardia',
         key: 'Patea a la altura que controles. Lo difícil no es subir la pierna: es volver a la guardia.',
         objective: 'Practicar las tres patadas y volver siempre a la guardia.',
         trabajo: 45, descanso: 25,
@@ -531,9 +694,9 @@ export const MODULES = [
     ],
   },
   {
-    id: '04', title: 'Semana 4',
+    id: '05', title: 'Semana 5',
     cambio: 'Mirar atrás y ver tu progreso',
-    description: 'La rodilla, tu primera defensa y todo junto en una rutina que ya no se te olvida.',
+    description: 'La rodilla, el bloqueo de una patada y todo junto en una rutina que ya no se te olvida.',
     alAcabar: 'Entrenas 12 minutos por tu cuenta, de principio a fin.',
     lessons: [
       {
@@ -671,7 +834,7 @@ export const MODULES = [
       },
       {
         id: 'rutina', clave: '2-1', dia: 3, tipo: 'entreno',
-        title: 'Rutina técnica en solitario', nombre: 'Entrenamiento 4', short: 'La rutina completa',
+        title: 'Rutina técnica en solitario', nombre: 'Entrenamiento 5', short: 'La rutina completa',
         key: 'Ocho rondas, sin nada de material. Antes, muévete en guardia un par de minutos para entrar en calor.',
         objective: 'Hacer una rutina completa por tu cuenta, sin material.',
         trabajo: 60, descanso: 30,

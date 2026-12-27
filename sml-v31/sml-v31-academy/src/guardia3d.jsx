@@ -8,15 +8,9 @@ import './guardia3d.css';
 
 const VIDEOS = import.meta.glob('./Assets/Video/academy/error-*.mp4', { eager: true, query: '?url', import: 'default' });
 
-// La ficha de cada técnica sale de su lección. La esquiva aún no tiene lección propia.
-const ESQUIVA = {
-  title: 'Esquiva', focus: 'Desplazamiento defensivo de cabeza y tronco',
-  watch: ['Mantener visión del oponente', 'Desplazamiento compacto y equilibrado', 'Preparar la salida o respuesta'],
-  errors: [{ error: 'Te doblas hacia delante y dejas de mirar.', correction: 'Baja con las rodillas y sal lo justo para que el golpe pase.' }, { error: 'Cruzas los pies.', correction: 'Se mueven el tronco y las rodillas. Los pies se quedan en su sitio.' }],
-  coach: 'La dirección y la amplitud dependen del golpe que se evita y de la distancia.',
-};
+// La ficha de cada técnica sale de su lección.
 const ficha = (id) => {
-  const l = LECCIONES.find((x) => x.id === id); if (!l) return ESQUIVA;
+  const l = LECCIONES.find((x) => x.id === id);
   // el primer error es el que hace el muñeco con «Así no»
   const errors = [...l.commonErrors].sort((a, b) => Boolean(b.clip) - Boolean(a.clip));
   return { title: l.title, focus: l.key, watch: l.steps.map((s) => s.title), errors, coach: l.test };
@@ -121,7 +115,7 @@ function App() {
     </section>
     <section className="speedcontrol"><label htmlFor="speed">Velocidad <strong>{speed.toFixed(2)}×</strong></label><input id="speed" type="range" min="0.2" max="1.5" step="0.05" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} /><span>Baja la velocidad para ver cada fase</span></section>
     <section className="technique-card"><div className="technique-head"><span>FICHA TÉCNICA</span><strong>{note.title}</strong></div><h2>{note.focus}</h2><div className="technique-columns"><div><h3>Qué observar</h3><ul>{note.watch.map((x) => <li key={x}>{x}</li>)}</ul></div><div><h3>Errores a vigilar</h3><ul>{note.errors.map((x) => <li key={x.error}>{x.error} <b>{x.correction}</b></li>)}</ul></div></div><p className="coach-review"><strong>Compruébalo:</strong> {note.coach}</p><small>Guardia ortodoxa: la izquierda delante. Si eres zurdo, hazlo al revés. Contenido orientativo: si notas dolor, para.</small></section>
-    <section className="academy-links"><div className="academy-links-head"><div><span>MI SML ACADEMY · TEMARIO</span><h2>Continúa aprendiendo</h2><p>Cada técnica del laboratorio tiene su lección, con el vídeo, la lámina y el entrenamiento.</p></div><a href="/academia?view=program">Ver Academy ↗</a></div><div className="academy-lesson-grid">{ACADEMY_LESSONS.map((item) => <a className="academy-lesson" key={item.title} href={`/academia?lesson=${encodeURIComponent(item.title)}`}><span>{item.module}</span><strong>{item.title}</strong><small>{item.detail}</small><em>Abrir lección ↗</em></a>)}</div><p className="academy-links-note">La esquiva todavía no tiene lección propia. La más cercana es «Los desplazamientos».</p></section>
+    <section className="academy-links"><div className="academy-links-head"><div><span>MI SML ACADEMY · TEMARIO</span><h2>Continúa aprendiendo</h2><p>Cada técnica del laboratorio tiene su lección, con el vídeo, la lámina y el entrenamiento.</p></div><a href="/academia?view=program">Ver Academy ↗</a></div><div className="academy-lesson-grid">{ACADEMY_LESSONS.map((item) => <a className="academy-lesson" key={item.title} href={`/academia?lesson=${encodeURIComponent(item.title)}`}><span>{item.module}</span><strong>{item.title}</strong><small>{item.detail}</small><em>Abrir lección ↗</em></a>)}</div></section>
     <section className="labnote"><strong>Cómo se genera el movimiento</strong><p>El muñeco se mueve por código: los huesos mantienen siempre su longitud y cada técnica se define por sus fases clave (guardia, preparación, impacto y recuperación), ajustadas a los vídeos del entrenador. Es una referencia para entender el movimiento; las correcciones, siempre con tu entrenador.</p></section>
     <footer>MI SML · ACADEMY <span>LABORATORIO DE MOVIMIENTO</span></footer></main>;
 }

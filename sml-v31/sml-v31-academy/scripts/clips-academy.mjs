@@ -1,11 +1,12 @@
 // Prepara los vídeos de SML Academy a partir de los originales. Necesita ffmpeg.
 //   node scripts/clips-academy.mjs            todos
 //   node scripts/clips-academy.mjs uppercut   solo ese
-// ORIGINALES=carpeta busca ahí primero. En material/videos-originales hay una copia a 720p de los 11 de las técnicas; los que
+// ORIGINALES=carpeta busca ahí primero. En material/videos-originales hay una copia a 720p de los 17 de las técnicas; los que
 // hay en la web salen de los que exportó el entrenador, con el mismo nombre y casi todos a 1080p.
 //
-// Los 11 vídeos de las técnicas van ENTEROS, con los textos, círculos y flechas que puso el entrenador: esa es la explicación, y no se
-// recorta nunca. Los entrenamientos usan trozos cortos sin texto (`-serie`), que se repiten durante la ronda.
+// Los 17 vídeos de las técnicas van ENTEROS, con los textos, círculos y flechas que puso el entrenador: esa es la explicación, y no se
+// recorta nunca. Los 6 de defensa salen de su vídeo de esquivas, partido por ejercicios. Los entrenamientos usan trozos cortos sin
+// texto (`-serie`), que se repiten durante la ronda.
 //
 // `de`/`a`: segundos del original. `en`: centro (x, y) y ancho del recorte, en % del original (el recorte es 3:4).
 // `rotulos`: cada texto del vídeo: segundo en que aparece, en que se va, qué dice y dónde esperar. Si no da tiempo a leerlo, la imagen se
@@ -68,12 +69,38 @@ export const CLIPS = {
     [0, 2.87, 'Avanzo con el pie adelantado mientras me elevo de puntillas cargando el 60-70% del peso en ese pie', 2.8],
     [3.5, 11.8, 'Meto cintura e impacto con la rodilla tratando de “afilar” mi rodilla tocando mi trasero con el talón'],
   ], pasos: [[2.8, 39.5, 61, 52], [6.74, 42, 61, 50], [9.94, 42, 61, 32], [11.64, 39.5, 61, 52]] },
+  // La defensa: los 6 ejercicios de su vídeo de esquivas. El texto está en pantalla de principio a fin.
+  'esquiva-1': { v: 'esquiva-1', de: 0, a: 6.133, en: [50, 50.5, 100], px: 960, foto: 2.17, rotulos: [
+    [0, 6.133, 'Simula la esquiva lateral. Toca la rodilla contraria para reproducir el gesto de la esquiva.'],
+  ], pasos: [[1.4, 50, 65.6, 74], [2.17, 50, 65.6, 74]] },
+  'esquiva-2': { v: 'esquiva-2', de: 0, a: 5.667, en: [50, 50.5, 100], px: 960, foto: .634, rotulos: [
+    [0, 5.667, 'Esquiva lateral en guardia. Repite el movimiento manteniendo las manos arriba.'],
+  ], pasos: [[.64, 50, 65.6, 74], [1.1, 50, 65.6, 74], [1.67, 50, 65.6, 74]] },
+  'media-luna': { v: 'media-luna', de: 0, a: 7.433, en: [50, 50.5, 100], px: 960, foto: 5.1, rotulos: [
+    [0, 7.433, 'Media luna. Dibuja una media luna con la cintura para salir de la línea de ataque.'],
+  ], pasos: [[4.77, 50, 65.6, 74], [5.07, 50, 65.6, 74], [5.2, 50, 65.6, 74], [5.5, 50, 65.6, 74]] },
+  'pegar-y-esquivar': { v: 'pegar-y-esquivar', de: 0, a: 10.567, en: [50, 50.5, 100], px: 960, foto: 6.834, rotulos: [
+    [0, 10.567, 'Combinación + esquiva. 1-2 + esquiva / 2-1 + esquiva.'],
+  ], pasos: [[5.84, 50, 65.6, 74], [6.27, 50, 65.6, 74], [6.84, 50, 65.6, 74], [8.84, 50, 65.6, 74], [9.37, 50, 65.6, 74]] },
+  'esquiva-uppercut': { v: 'esquiva-uppercut', de: 0, a: 5.933, en: [50, 50.5, 100], px: 960, foto: 3.134, rotulos: [
+    [0, 5.933, 'Esquiva + uppercut. Defiende y enlaza el contraataque.'],
+  ], pasos: [[2.8, 50, 65.6, 74], [3.14, 50, 65.6, 74]] },
+  'media-luna-crochet': { v: 'media-luna-crochet', de: 0, a: 7.767, en: [50, 50.5, 100], px: 960, foto: 5.767, rotulos: [
+    [0, 7.767, 'Media luna + crochet. Enlaza el movimiento de cintura con el golpe.'],
+  ], pasos: [[5.07, 50, 65.6, 74], [5.77, 50, 65.6, 74]] },
   // Trozos cortos y de cerca de esos mismos vídeos, para los entrenamientos.
   'desplazamientos-serie': { v: 'desplazamientos', de: .3, a: 5, funde: .2, en: [42, 57.3, 34], px: 720, foto: 3.07, cerca: [45, 57.5, 38] },
   'cross-serie': { v: 'cross-1', de: .2, a: 5, quita: [1.633, 3.767], funde: .2, en: [37, 61.3, 43], px: 720, foto: 1, cerca: [38, 61.5, 46] },
   'teep-serie': { v: 'teep', de: .367, a: 4.533, funde: .2, en: [40.7, 57.6, 57], px: 720, foto: 1.967, cerca: [41, 57.6, 58] },
   'low-kick-serie': { v: 'low-kick', de: 11.5, a: 14.767, funde: .25, en: [47, 63.9, 52], px: 720, foto: 12.18, cerca: [30.5, 60.6, 43] },
   'middle-serie': { v: 'middle-kick', de: 13.2, a: 15.7, funde: .25, en: [55.5, 59.2, 39], px: 720, foto: 14.5, cerca: [57, 58.7, 40] },
+  'esquiva-serie': { v: 'defensa-series', de: .3, a: 2.567, funde: .2, en: [50, 50, 100], px: 720, foto: 1.75, cerca: [47, 54.5, 90] },
+  'media-luna-serie': { v: 'defensa-series', de: 2.967, a: 5, funde: .2, en: [50, 50, 100], px: 720, foto: 3.4, cerca: [50, 60, 90] },
+  'uno-dos-esquiva-serie': { v: 'defensa-series', de: 5.4, a: 7.633, funde: .2, en: [50, 50, 100], px: 720, foto: 6.63, cerca: [50, 57, 90] },
+  'dos-uno-esquiva-serie': { v: 'defensa-series', de: 8.033, a: 11, funde: .2, en: [50, 50, 100], px: 720, foto: 9.6, cerca: [50, 51, 90] },
+  'esquiva-uppercut-serie': { v: 'defensa-series', de: 11.4, a: 13.9, funde: .2, en: [50, 50, 100], px: 720, foto: 12.35, cerca: [50, 50.5, 90] },
+  'media-luna-crochet-serie': { v: 'defensa-series', de: 14.3, a: 17.967, funde: .2, en: [50, 50, 100], px: 720, foto: 15.7, cerca: [50, 57, 90] },
+  'sombra-serie': { v: 'defensa-series', de: 18.367, a: 24.767, funde: .3, en: [50, 50, 100], px: 720, foto: 19.4, cerca: [50, 58, 84] },
   // Trozos de sus otros vídeos, para los entrenamientos y para las lecciones que aún no tienen vídeo propio.
   'jab-serie': { v: 'rutina', de: 14.167, a: 17.433, en: [30, 57, 50], foto: 15.75, cerca: [30, 52, 34] },
   'uno-dos': { v: 'rutina', de: 19.267, a: 23.1, en: [32, 57, 50], foto: 20.4, cerca: [32, 52, 34] },

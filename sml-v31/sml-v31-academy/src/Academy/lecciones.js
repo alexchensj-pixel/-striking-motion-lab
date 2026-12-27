@@ -1,6 +1,6 @@
 import { MODULES } from '../../server/academyContent.mjs';
 
-// Las cuatro semanas del curso, sin el extra.
+// Las semanas del curso, sin el extra.
 export const SEMANAS = MODULES.filter((m) => m.alAcabar);
 
 // Todas las lecciones seguidas. Solo se numeran las del curso: ni los entrenamientos ni el extra.

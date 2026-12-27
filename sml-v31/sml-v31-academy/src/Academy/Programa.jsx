@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { MODULES } from '../../server/academyContent.mjs';
 import chenRing from '../Assets/Images/chen-ring.jpg';
 import { minutosDe } from './crono.js';
+import { SEMANAS } from './lecciones.js';
 
 const ESTADO = {
   checking: ['COMPROBANDO PROGRESO', 'Tu progreso se guarda en este dispositivo. Accede a Mi SML para sincronizarlo con tu cuenta.'],
@@ -10,7 +11,7 @@ const ESTADO = {
   'access-required': ['ACCESO DE CLIENTE NO VINCULADO', 'Tu sesión no está vinculada a un cliente activo. El progreso se conserva en este dispositivo.'],
   'sync-error': ['ERROR DE SINCRONIZACIÓN', 'No se ha podido sincronizar ahora; tu progreso local se conserva y volveremos a intentarlo al realizar cambios.'],
 };
-const nombreDe = (l) => (l.tipo ? `${l.nombre} · ${l.short}` : l.title);
+const nombreDe = (l) => (l.tipo ? `${l.nombre} · ${l.short}` : l.title).replace(/(\d)-(?=\d)/g, '$1-\u2060'); // «1-2» no se parte en dos líneas
 
 // El temario: por dónde vas, las semanas con sus días y el Movement Passport.
 export default function Programa({ lecciones, total, progreso, siguiente, empezado, abrir, volver }) {
@@ -30,7 +31,7 @@ export default function Programa({ lecciones, total, progreso, siguiente, empeza
       <div className="academy__passportstats"><span><strong>{vistas.length}</strong> visitadas</span><span><strong>{practicadas.length}</strong> con práctica registrada</span><span><strong>{entrenos.filter(hecha).length}/{entrenos.length}</strong> entrenamientos</span><span><strong>{minutos}</strong> minutos de práctica</span></div>
       {siguiente && <div className="academy__heroactions"><button className="academy__button academy__button--accent" onClick={() => abrir(siguiente)}>{empezado ? 'Seguir' : 'Empezar'}: {siguiente.nombre} <span>→</span></button></div>}
     </div><img src={chenRing} alt="Entrenamiento de combate de Striking Motion Lab"/></div>
-    <div className="academy__moduleshead"><h2>Tu recorrido de aprendizaje</h2><p>{total} lecciones y {entrenos.length} entrenamientos en 4 semanas: tres días por semana, unos 15 minutos. Recomendación: avanza en orden para construir la base antes de integrar las técnicas. Solo necesitas un hueco de dos metros.</p></div>
+    <div className="academy__moduleshead"><h2>Tu recorrido de aprendizaje</h2><p>{total} lecciones y {entrenos.length} entrenamientos en {SEMANAS.length} semanas: tres días por semana, unos 15 minutos. Recomendación: avanza en orden para construir la base antes de integrar las técnicas. Solo necesitas un hueco de dos metros.</p></div>
     <div className="academy__modules">{MODULES.map((modulo) => {
       const suyas = lecciones.filter((l) => l.semana === modulo);
       return <article className="academy__module" key={modulo.id}>

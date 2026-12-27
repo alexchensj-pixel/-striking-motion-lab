@@ -13,7 +13,10 @@ test('se reconocen las técnicas que nombra un texto, con sus otros nombres', ()
     ['Middle con la de atrás', ['middle-kick']],
     ['gancho al cuerpo', ['crochet', 'uppercut']],
     ['Rodillas y bloqueo', ['rodillas', 'bloqueo']],
-    ['esquivas y crochet', ['esquiva', 'crochet']], // la esquiva no tiene lección, pero sí muñeco
+    ['esquivas y crochet', ['esquiva', 'crochet']],
+    ['Media luna y crochet, 3 rondas', ['esquivar-y-responder', 'media-luna', 'crochet']], // la más concreta, primero
+    ['1-2 y esquiva', ['pegar-y-esquivar', 'combinaciones', 'esquiva']],
+    ['patada baja, media', ['low-kick']], // «media» sola no es la media luna
     ['trabaja el 1-2 y vuelve a la guardia', ['combinaciones', 'guardia']], // la guardia, siempre la última
     ['flexiona las rodillas', []], // la parte del cuerpo no es el golpe
     ['Mantener la mano en la mejilla al patear', []],

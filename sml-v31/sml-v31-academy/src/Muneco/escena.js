@@ -134,7 +134,7 @@ function porLados(material, { guante = false } = {}) {
   return material;
 }
 
-// El brazo del rival, para la esquiva: el brazo izquierdo del muñeco, en gris, recto y apuntando a él. Se desvanece hacia el hombro.
+// El brazo del rival, para las defensas: el brazo izquierdo del muñeco, en gris, recto y apuntando a él. En un espejo es el derecho. Se desvanece hacia el hombro.
 function brazoRival(piezas, reflejo) {
   const donde = (n) => new THREE.Vector3(...REPOSO[HUESOS.indexOf(n)]);
   const hombro = donde('upperarm_l'), codo = donde('lowerarm_l'), centro = donde('hand_l').add(new THREE.Vector3(...CENTRO.hand_l));
@@ -176,7 +176,7 @@ const suave = (k) => k * k * (3 - 2 * k);
 const vuelta = (de, a) => { const d = ((a - de + 540) % 360 + 360) % 360 - 180; return de + d; }; // el camino corto para girar
 
 // `dibujado` se llama después de cada imagen, para pintar encima y debajo lo que haga falta con las mismas medidas.
-// `rival(mov)`: en la esquiva, por dónde llega su puño.
+// `rival(mov)`: en las defensas, por dónde llega su puño.
 export async function montaMuneco(lienzo, { tecnica, lado: l0 = -37, alto: a0 = 11, dibujado = () => {}, rival: trayecto = () => null, quieto = false }) {
   const render = new THREE.WebGLRenderer({ canvas: lienzo, alpha: true, antialias: true, powerPreference: 'high-performance' }); // sin WebGL lanza un error
   render.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -222,7 +222,7 @@ export async function montaMuneco(lienzo, { tecnica, lado: l0 = -37, alto: a0 = 
   foco(THREE.DirectionalLight, 2.0, 1.3, 3.2, 0xe4f0ff, 0.22);
   const piso = suelo(render, escena);
   escena.add(cuerpo, luces, piso.plano);
-  let rival = null; // se hace la primera vez que se pide la esquiva
+  let rival = null; // se hace la primera vez que se pide una defensa
   const camara = new THREE.PerspectiveCamera(29, 1, 0.1, 40);
 
   // Estado: qué técnica, en qué momento (de 0 a 1), del fallo (0) a la forma correcta (1) y desde dónde se mira.
@@ -258,7 +258,7 @@ export async function montaMuneco(lienzo, { tecnica, lado: l0 = -37, alto: a0 = 
       lee(l, i, h, va, qa); const c = CENTRO[HUESOS[h]]; if (c) va.add(vb.set(...c).applyQuaternion(qa));
       q.push(va.x, va.y, va.z, ABULTA[h]);
     }
-    if (mov.rival) q.push(...mov.rival.entra, 0.1); // y un poco del brazo del rival
+    mov.rival?.entra.forEach((p) => q.push(...p, 0.1)); // y un poco del brazo del rival
     puntos = new Float32Array(q);
   };
   const encuadra = () => {
@@ -324,7 +324,7 @@ export async function montaMuneco(lienzo, { tecnica, lado: l0 = -37, alto: a0 = 
     camara.updateMatrixWorld();
     const p = huesos[0].position;
     luces.position.set(p.x, 0, p.z); luces.rotation.y = lado * RAD; escena.environmentRotation.y = MATERIAL.guante.envMapRotation.y = lado * RAD;
-    const puno = mov.rival?.donde(t); rival?.ve(puno ? puno[3] : 0); if (puno) rival.grupo.position.set(puno[0], puno[1], puno[2]);
+    const puno = mov.rival?.donde(t); rival?.ve(puno ? puno[3] : 0); if (puno) { const [x, y, z, , giro, lado] = puno; rival.grupo.position.set(x, y, z); rival.grupo.rotation.y = giro; rival.grupo.scale.x = lado; }
     escena.updateMatrixWorld(); esqueleto.update(); // three.js no lo pone al día en el primero de los dos dibujos, y la sombra iba una postura por detrás
     piso.sombra(p.x, p.z);
     render.render(escena, camara);

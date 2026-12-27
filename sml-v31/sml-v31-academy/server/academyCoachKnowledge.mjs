@@ -66,7 +66,8 @@ function formatLesson(lesson) {
 export function retrieveAcademyKnowledge(query, limit = 3) {
   const queryTokens = [...new Set(normalize(query))];
   const nombradas = mencionadas(query); // «patada baja» es el low kick: su lección va la primera
-  const matches = LESSONS.map((lesson) => ({ lesson, score: scoreLesson(queryTokens, lesson) + (nombradas.includes(lesson.id) ? 20 : 0) }))
+  const extra = (id) => { const sitio = nombradas.indexOf(id); return sitio < 0 ? 0 : Math.max(10, 30 - 5 * sitio); };
+  const matches = LESSONS.map((lesson) => ({ lesson, score: scoreLesson(queryTokens, lesson) + extra(lesson.id) }))
     .filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, Math.max(1, Math.min(4, limit)));

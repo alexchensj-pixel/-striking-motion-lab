@@ -83,7 +83,7 @@ export function debajo(ctx, e, opts) {
   if (opts.balance) drawBase(ctx, pr, postura);
   if (opts.ghosts) MOVES[mov.id].phases.forEach((ph) => { if (Math.abs(ph.ver - e.t) > 0.04) drawStick(ctx, pr, mov.pose(l, ph.ver), 0.42); });
   const o = objetivo(mov); if (o) drawTarget(ctx, pr, o);
-  if (mov.rival) { ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.5; linea(ctx, ...mov.rival.linea.map(pr)); ctx.setLineDash([]); }
+  if (mov.rival) { ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.5; ctx.beginPath(); mov.rival.linea.map(pr).forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.stroke(); ctx.setLineDash([]); }
 }
 
 // ¿Tapa el cuerpo ese punto? Cada parte es un cilindro: se mira si alguno se cruza entre el ojo y el punto.

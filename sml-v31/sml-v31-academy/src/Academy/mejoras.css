@@ -162,6 +162,11 @@
 .academy__feet .is-before{fill:none;stroke:rgba(27,25,23,.45);stroke-width:1.2;stroke-dasharray:3 3}
 .academy__feet .is-now{fill:#2a2723}
 .academy__feet .is-arrow{fill:none;stroke:var(--board-orange);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.academy__feet.is-sides li span{display:block;margin-top:6px;line-height:1.2;text-wrap:balance}
+.academy__feet .is-you,.academy__feet .is-rival{color:#2a2723;fill:currentColor;stroke:#e6dfd2;stroke-width:1.6}
+.academy__feet .is-rival{color:#a39a8b}
+.academy__feet .is-edge,.academy__feet .is-arm{fill:none;stroke-width:12.5;stroke-linecap:round;stroke-linejoin:round}
+.academy__feet .is-arm{stroke:currentColor;stroke-width:9.5}
 .academy__feet .is-order circle{fill:#c8481a}.academy__feet .is-order text{fill:#fff;font:700 12px var(--ac-body);text-anchor:middle}
 @container (max-width:460px){
  .academy__drawing li span,.academy__strip{display:none}

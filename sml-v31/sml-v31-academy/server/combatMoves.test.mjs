@@ -53,7 +53,7 @@ test('el muñeco empieza y acaba en guardia, no da saltos y no se hunde en el su
 });
 
 test('el impacto se marca cuando el golpe llega, y el objetivo está delante', () => {
-  for (const id of MOVE_ORDER.filter((x) => MOVES[x].impacts.length && !MOVES[x].incoming)) {
+  for (const id of MOVE_ORDER.filter((x) => MOVES[x].impacts.length && MOVES[x].impactLabel !== 'PASA')) {
     const m = MOVES[id];
     impactos(mov[id], 1).forEach(({ t }, i) => {
       const parte = m.effectors[m.impacts[i].de || 0]; const alcance = (x) => { const p = mov[id].pose(1, x); const e = parte(p); return Math.hypot(e[0] - p.pelvis[0], e[2] - p.pelvis[2]); };
@@ -65,9 +65,14 @@ test('el impacto se marca cuando el golpe llega, y el objetivo está delante', (
   }
 });
 
-test('en la esquiva, el puño del rival pasa sin tocar la cabeza', () => {
-  const { donde } = rival(mov.esquiva);
-  const huecos = Array.from({ length: 261 }, (_, i) => i / 260).filter((t) => donde(t)[3] > 0.5).map((t) => lejos(donde(t).slice(0, 3), mov.esquiva.pose(1, t).head));
-  assert.ok(Math.min(...huecos) > 0.24, `pasa a ${Math.min(...huecos).toFixed(2)} m`); // la cabeza y el guante juntos ocupan unos 0,2 m
-  assert.equal(rival(mov.jab), null);
+test('en las defensas, el puño del rival pasa sin tocar la cabeza y pasaría por donde estaba', () => {
+  const defensas = MOVE_ORDER.filter((id) => rival(mov[id]));
+  assert.deepEqual(defensas, ['esquiva', 'media-luna', 'esquivar-y-responder']);
+  for (const id of defensas) {
+    const { donde } = rival(mov[id]); const quieta = mov[id].pose(1, 0).head;
+    const llega = Array.from({ length: 261 }, (_, i) => i / 260).filter((t) => donde(t)[3] > 0.5);
+    const hueco = Math.min(...llega.map((t) => lejos(donde(t).slice(0, 3), mov[id].pose(1, t).head)));
+    assert.ok(hueco > 0.24, `${id}: pasa a ${hueco.toFixed(2)} m`); // la cabeza y el guante juntos ocupan unos 0,2 m
+    assert.ok(Math.min(...llega.map((t) => lejos(donde(t).slice(0, 3), quieta))) < 0.1, `${id}: sin moverse, le daría`);
+  }
 });

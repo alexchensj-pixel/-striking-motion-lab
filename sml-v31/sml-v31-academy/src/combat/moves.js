@@ -81,16 +81,6 @@ export const MOVES = {
     ],
     labels: [label('Codo pegado', at.elbow('R'), -1), label('Cadera', at.pelvis, 1), label('Empuja el suelo', at.heel('R'), -1)],
   },
-  esquiva: {
-    label: 'Esquiva', effectors: [at.head], impacts: [{ t: 0.92 }], impactLabel: 'PASA', incoming: true,
-    phases: [
-      phase('Detectar', 0.34, 0.2, 'Ves salir el jab del rival: mantienes la guardia y no dejas de mirarle.'),
-      phase('Salida', 0.74, 0.58, 'La cabeza sale de la línea del golpe con las rodillas y una inclinación pequeña del tronco, no solo con el cuello.'),
-      phase('El golpe pasa', 1.26, 0.95, 'El puño pasa junto a la cabeza sin tocarla. Los ojos siguen en el rival y las manos, arriba.'),
-      phase('Volver', 2.6, 1.5, 'Vuelves al centro, en guardia y con distancia para responder.'),
-    ],
-    labels: [label('Cabeza', at.head, -1), label('Rodillas flexionadas', at.knee('L'), 1)],
-  },
   combinaciones: {
     label: '1-2-3', effectors: [at.glove('L'), at.glove('R')], impacts: [{ t: 0.52 }, { t: 0.97, de: 1 }, { t: 1.48 }], numerados: true,
     phases: [
@@ -110,6 +100,46 @@ export const MOVES = {
       phase('Salir', 2.6, 2, 'La mano vuelve a la cara y el pie sale. Acabas donde empezaste, en guardia.'),
     ],
     labels: [label('Mano', at.glove('L'), 1), label('Pie, a la vez', at.toe('L'), 1)],
+  },
+  esquiva: {
+    label: 'Esquiva', effectors: [at.head], impacts: [{ t: 0.92 }], impactLabel: 'PASA', incoming: { recto: [0.3, 1.12] },
+    phases: [
+      phase('Detectar', 0.34, 0.2, 'Ves salir el jab: viene recto a tu cara. Mantienes la guardia y no dejas de mirar.'),
+      phase('Salida', 0.74, 0.58, 'Bajan las rodillas, el tronco se inclina a la derecha y la cabeza sale de la línea. Los pies no se mueven.'),
+      phase('El golpe pasa', 1.26, 0.95, 'El puño pasa por encima de tu hombro izquierdo. Has salido por fuera de su brazo: la otra mano te queda lejos.'),
+      phase('Volver', 2.6, 1.5, 'Las piernas te suben y vuelves al centro, en guardia. Si viene un cross, es lo mismo hacia la izquierda.'),
+    ],
+    labels: [label('Cabeza', at.head, -1), label('Rodillas flexionadas', at.knee('L'), 1)],
+  },
+  'media-luna': {
+    label: 'Media luna', effectors: [at.head], impacts: [{ t: 0.64 }], impactLabel: 'PASA', incoming: { curvo: [0.64, 1.54] },
+    phases: [
+      phase('Detectar', 0.42, 0.32, 'Un crochet de su mano izquierda te llega por la derecha. Vas a pasar por debajo hacia ese lado.'),
+      phase('Bajar y cruzar', 0.78, 0.64, 'Se doblan las dos rodillas y el tronco acompaña un poco hacia delante. El peso cambia de pierna mientras el brazo pasa por encima.'),
+      phase('Subir', 1.32, 1.08, 'Subes en el otro lado, por fuera de su brazo, con el peso en la pierna derecha y las manos en la cara.'),
+      phase('Y al otro lado', 2.6, 1.54, 'El siguiente crochet llega por la izquierda: pasas por debajo hacia la izquierda.'),
+    ],
+    labels: [label('Cabeza', at.head, 1), label('Rodillas', at.knee('L'), 1)],
+  },
+  'pegar-y-esquivar': {
+    label: '1-2 y esquiva', effectors: [at.glove('L'), at.glove('R'), at.head], impacts: [{ t: 0.52 }, { t: 0.97, de: 1 }], numerados: true,
+    phases: [
+      phase('Jab', 0.7, 0.52, 'El 1. Sale la mano de delante y vuelve a la cara.'),
+      phase('Cross', 1.08, 0.97, 'El 2. La cadera gira y el hombro derecho queda delante.'),
+      phase('Esquiva', 2.04, 1.68, 'La última mano ha sido la derecha. Al recogerla, el cuerpo gira de vuelta y sale hacia ese lado.'),
+      phase('Volver', 3, 2.5, 'Vuelves al centro, en guardia. Si acabas con la izquierda, sales hacia la izquierda.'),
+    ],
+    labels: [label('Izquierda', at.glove('L'), 1), label('Derecha', at.glove('R'), -1), label('Rodillas flexionadas', at.knee('L'), 1)],
+  },
+  'esquivar-y-responder': {
+    label: 'Esquiva y uppercut', effectors: [at.glove('R')], impacts: [{ t: 1.2 }], incoming: { recto: [0.22, 0.72] },
+    phases: [
+      phase('Detectar', 0.34, 0.2, 'Viene un jab. Sales a tu derecha, como en la esquiva lateral.'),
+      phase('Esquiva y carga', 0.88, 0.74, 'El golpe pasa y el peso cae en la pierna derecha, con la rodilla doblada. Ahí tienes el impulso.'),
+      phase('Uppercut', 1.46, 1.2, 'La pierna se estira, la cadera gira y el puño derecho sube. Sale mientras subes, no después.'),
+      phase('Volver', 2.9, 1.9, 'La mano vuelve a la cara y recuperas la guardia. Hacia la izquierda es igual, con la otra mano.'),
+    ],
+    labels: [label('Mano derecha', at.glove('R'), -1), label('La otra, en la cara', at.glove('L'), 1), label('Pierna cargada', at.knee('R'), -1)],
   },
   'low-kick': {
     label: 'Low kick', effectors: [at.shin('R')], impacts: [{ t: 1.16 }], target: { w: 0.2, h: 0.55 },
@@ -189,7 +219,7 @@ Object.entries(MOVES).forEach(([id, m]) => {
   m.phases = m.phases.map((ph, i) => ({ name: ph.name, cue: ph.cue, t0: i ? m.phases[i - 1].hasta / dura : 0, t1: ph.hasta / dura, ver: ph.ver / dura }));
 });
 
-export const MOVE_ORDER = ['guardia', 'desplazamientos', 'jab', 'cross', 'crochet', 'uppercut', 'esquiva', 'combinaciones', 'juego-de-pies', 'teep', 'low-kick', 'middle-kick', 'rodillas', 'bloqueo', 'manos-y-piernas', 'salir'];
+export const MOVE_ORDER = ['guardia', 'desplazamientos', 'jab', 'cross', 'crochet', 'uppercut', 'combinaciones', 'juego-de-pies', 'esquiva', 'media-luna', 'pegar-y-esquivar', 'esquivar-y-responder', 'teep', 'low-kick', 'middle-kick', 'rodillas', 'bloqueo', 'manos-y-piernas', 'salir'];
 // Los nombres que usan otros sitios y los enlaces antiguos.
 const ALIAS = { guard: 'guardia', hook: 'crochet', slip: 'esquiva', lowkick: 'low-kick', middlekick: 'middle-kick' };
 export const cualMove = (id) => { const x = ALIAS[id] || id; return MOVE_ORDER.includes(x) ? x : 'jab'; };
@@ -210,16 +240,31 @@ export const objetivo = (mov) => una(mov, 'objetivo', () => {
   return { center: add(punto, mul(horiz, 0.11)), side: [horiz[2], 0, -horiz[0]], ...m.target };
 });
 
-// El jab del rival en la esquiva: va recto a donde estaba la cabeza y vuelve. [x, y, z, cuánto se ve]
+// El golpe del rival en las defensas (`incoming`). `recto`: un jab que va a donde estaba la cabeza, [cuándo sale, cuándo vuelve]. `curvo`: crochets que
+// cruzan por encima, [cuándo pasa el de su izquierda, cuándo el de su derecha]. `donde(t)`: [x, y, z, cuánto se ve, giro del brazo, -1 si es el derecho].
+const suave = (k) => { const c = Math.min(1, Math.max(0, k)); return c * c * (3 - 2 * c); };
 export function rival(mov) {
-  if (!MOVES[mov.id].incoming) return null;
-  const [x, y, z] = mov.pose(1, 0).head; const lejos = 1.15; const suave = (k) => { const c = Math.min(1, Math.max(0, k)); return c * c * (3 - 2 * c); };
+  const golpe = MOVES[mov.id].incoming; if (!golpe) return null;
+  const [x, y0, z] = mov.pose(1, 0).head; const y = y0 - 0.02;
+  if (golpe.recto) {
+    const lejos = 1.15; const [va, vuelve] = golpe.recto;
+    return {
+      linea: [[x, y, z - 0.35], [x, y, 1.9]],
+      entra: [[x, y, 0.62]],
+      donde(t) {
+        const s = t * mov.dura; const k = suave((s - va) / 0.5) * (1 - suave((s - vuelve) / 0.5));
+        return [x, y, z + 0.06 + lejos * (1 - k), suave(k * 2.4), 0, 1];
+      },
+    };
+  }
+  const radio = 0.62; const arco = (g, lado = 1) => [x + lado * radio * Math.sin(g), y, z + 0.04 + radio * (1 - Math.cos(g))]; // visto desde arriba, el puño dibuja un arco
   return {
-    linea: [[x, y - 0.02, z - 0.35], [x, y - 0.02, 1.9]],
-    entra: [x, y, 0.62],
+    linea: Array.from({ length: 13 }, (_, i) => arco((i / 6 - 1) * 1.15)),
+    entra: [arco(-1), arco(1)],
     donde(t) {
-      const s = t * mov.dura; const k = suave((s - 0.3) / 0.5) * (1 - suave((s - 1.12) / 0.5));
-      return [x, y - 0.02, z + 0.06 + lejos * (1 - k), suave(k * 2.4)];
+      const s = t * mov.dura; const [a, b] = golpe.curvo; const lado = s < (a + b) / 2 ? 1 : -1; const u = (s - (lado > 0 ? a : b)) / 0.3; // de -1 a 1 mientras cruza
+      const g = Math.min(1.2, Math.max(-1.2, u)) * 1.05; const brazo = g - 0.2;
+      return [...arco(g, lado), suave((u + 1.3) / 0.5) * (1 - suave((u - 0.7) / 0.6)), Math.atan2(-lado * Math.cos(brazo), -Math.sin(brazo)), lado];
     },
   };
 }

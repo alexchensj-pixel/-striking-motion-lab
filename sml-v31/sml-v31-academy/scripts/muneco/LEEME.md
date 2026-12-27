@@ -16,13 +16,11 @@ Los textos de debajo de cada mitad no están aquí: son los `commonErrors` con `
 
 ## El muñeco que se gira
 
-Es el laboratorio 3D (`guardia-3d.html`). Su pantalla y sus botones están en `src/guardia3d.jsx`; `src/Muneco/escena.js` dibuja el muñeco y `src/combat/render.js`, lo que va encima: trayectoria, objetivo, etiquetas y equilibrio. En `src/combat/moves.js` están las fases de cada técnica: en qué segundo empieza cada una, qué se explica y qué parte se señala. Si cambias una animación, revísalo. `npm run test:combat` avisa si algo no cuadra.
-
-La esquiva solo está en el laboratorio: no tiene lección ni vídeo del fallo.
+Es el laboratorio 3D (`guardia-3d.html`). Su pantalla y sus botones están en `src/guardia3d.jsx`; `src/Muneco/escena.js` dibuja el muñeco y `src/combat/render.js`, lo que va encima: trayectoria, objetivo, etiquetas y equilibrio. En `src/combat/moves.js` están las fases de cada técnica: en qué segundo empieza cada una, qué se explica y qué parte se señala. En las defensas, también el golpe del rival (`incoming`). Si cambias una animación, revísalo. `npm run test:combat` avisa si algo no cuadra.
 
 ## De dónde salen las posturas
 
-Las de guardia, desplazamientos, jab, cross, crochet, teep, low kick, middle kick y rodillas están medidas en los vídeos del entrenador: inclinación del tronco, ángulo de las rodillas, separación de los pies y altura de las manos. Las demás son una propuesta. El fallo de cada pareja también.
+Las de guardia, desplazamientos, jab, cross, crochet, las cuatro de esquivas, teep, low kick, middle kick y rodillas están medidas en los vídeos del entrenador: inclinación del tronco, ángulo de las rodillas, separación de los pies y altura de las manos. Las demás son una propuesta. El fallo de cada pareja también.
 
 ## Qué hay en cada archivo
 

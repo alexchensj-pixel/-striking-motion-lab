@@ -36,6 +36,20 @@ def aro(im, punto, radio, color, fuerza):
     im.paste(capa, (round(x - m), round(y - m)), capa)
 
 
+def traza(im, puntos, color, fuerza):  # el camino que ha hecho una parte, con la punta en la última posición
+    w, h = im.size
+    q = [(x * w * FINO, (1 - y) * h * FINO) for x, y in puntos]
+    capa = Image.new('RGBA', (w * FINO, h * FINO), (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa)
+    g = max(2.2, h * 0.0052) * FINO
+    for grueso, alfa in ((g * 2.6, 60), (g, 255)):
+        d.line(q, fill=color + (int(alfa * fuerza),), width=int(grueso), joint='curve')
+        for x, y in (q[0], q[-1]):
+            d.ellipse([x - grueso / 2, y - grueso / 2, x + grueso / 2, y + grueso / 2], fill=color + (int(alfa * fuerza),))
+    capa = capa.resize((w, h), Image.LANCZOS)
+    im.paste(capa, (0, 0), capa)
+
+
 def cuadro(i, fijo=False):
     mitades = []
     t = i / FPS
@@ -43,6 +57,12 @@ def cuadro(i, fijo=False):
     for l in LADOS:
         d = DATOS[l]
         im = Image.open(f'{carpeta}/{n}/{l}/{d["rep"][i]:04d}.png').convert('RGB')
+        if 'traza' in X:
+            parte, a, b = X['traza']
+            va = [q[parte] for q in d['puntos'][round(a * FPS) : round(min(t, b) * FPS) + 1]]
+            k = 1 if fijo else 1 - suave((t - t1) / 0.22)
+            if len(va) > 1 and k > 0.01:
+                traza(im, va, COLOR[l], k)
         k = 1 if fijo else suave((t - t0) / 0.16) * (1 - suave((t - t1) / 0.22))
         for parte, radio in X['aro'][l] if k > 0.01 else []:
             puntos = [d['puntos'][i][p] for p in (parte if isinstance(parte, tuple) else (parte,))]
