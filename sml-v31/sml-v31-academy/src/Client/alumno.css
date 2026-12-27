@@ -54,11 +54,11 @@
 /* Las técnicas */
 .ms-tecnicas > p { max-width: 60ch; margin-top: 12px; }
 .ms-tecnicas ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; margin-top: 20px; }
-.ms-tecnicas li button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
+.ms-tecnicas li button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
 .ms-tecnicas li img { width: 100%; height: auto; border: 1px solid var(--linea); border-radius: 6px; }
 .ms-tecnicas li button:hover img { border-color: var(--naranja); }
-.ms-tecnicas li strong { display: block; margin-top: 8px; color: #fff; font-size: 15px; line-height: 1.25; hyphens: auto; }
-.ms-tecnicas li small { position: absolute; top: 6px; left: 6px; padding: 3px 7px; border-radius: 4px; background: #cc4412; color: #fff; font-size: 12px; font-weight: 700; line-height: 1.2; }
+.ms-tecnicas li strong { display: block; margin-top: 8px; color: #fff; font-size: clamp(13px, 3.6vw, 15px); font-weight: 600; line-height: 1.25; hyphens: auto; }
+.ms-tecnicas li small { display: block; margin-top: 2px; color: var(--tinta); font-size: 13px; font-weight: 600; line-height: 1.3; }
 .ms-tecnicas .ms-todas { width: 100%; margin-top: 18px; }
 .ms-tecnicas .ac-seguir { margin-top: 22px; }
 
@@ -155,5 +155,6 @@
 }
 
 /* Solo en las vistas previas: Ejemplo.jsx */
-.ms-aviso { padding: 10px 20px; background: #f1e7d8; color: #241b12; font-size: 15px; text-align: center; }
+.ms-aviso { padding: 4px 20px; background: #f1e7d8; color: #241b12; font-size: 15px; text-align: center; }
 .ms-aviso :is(strong, a) { color: inherit; }
+.ms-aviso a { display: inline-block; padding: 9px 0; }

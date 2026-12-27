@@ -13,6 +13,8 @@ const euros = (n) => Number(n).toLocaleString('es-ES', { style: 'currency', curr
 const clases = (n) => (n === 1 ? '1 clase' : `${n} clases`);
 const Datos = ({ datos }) => <dl>{datos.map(([que, texto]) => <div key={que}><dt>{que}</dt><dd>{texto}</dd></div>)}</dl>;
 
+const CORTOS = { desplazamientos: 'Moverte', 'juego-de-pies': 'Juego de pies' }; // para que el nombre quepa debajo de su miniatura en el móvil
+
 const INFORME = [['Siguiente objetivo', 'siguienteObjetivo'], ['A corregir', 'correcciones'], ['Te salió bien', 'puntosFuertes'], ['Qué trabajamos', 'contenido'], ['Técnicas', 'tecnicas']];
 const ANALISIS = [['Siguiente objetivo', 'Siguiente objetivo'], ['Qué he visto', 'Observación'], ['Por qué importa', 'Por qué importa'], ['Qué trabajamos', 'Qué trabajamos'], ['Cómo vas', 'Evolución']];
 // Los textos de una clase o de un análisis, en el orden en que le sirven al alumno. Lo que no se rellenó no sale.
@@ -73,10 +75,10 @@ export default function Alumno({ client, soloVer = false, ejemplo, alCaducar }) 
 
     <section className="ms-tecnicas">
       <h2>Las técnicas, en 3D</h2>
-      <p>Toca una y gírala con el dedo. Ves cada paso, el fallo típico y cómo se corrige.{Object.keys(veces).length > 0 && ' Las que llevan marca ya las hemos trabajado en clase.'}</p>
+      <p>Toca una y gírala. Ves cada paso, el fallo típico y cómo se corrige.{Object.keys(veces).length > 0 && ' Delante están las que ya hemos trabajado en clase.'}</p>
       <ul className={todas ? 'es-todas' : undefined}>{enOrden.map((l) => <li key={l.id}><button type="button" onClick={() => setEnVisor(l)}>
         <img src={archivo(`muneco-${l.id}.webp`)} alt="" width="336" height="420" loading="lazy" />
-        <strong>{l.nombre.replace(/ en 5 niveles$/, '')}</strong>{veces[l.id] > 0 && <small>{clases(veces[l.id])}</small>}
+        <strong>{CORTOS[l.id] || l.nombre}</strong>{veces[l.id] > 0 && <small>{clases(veces[l.id])}</small>}
       </button></li>)}</ul>
       <button type="button" className="ac-boton es-suave ms-todas" aria-expanded={todas} onClick={() => setTodas(!todas)}>{todas ? 'Ver menos' : `Ver las ${TECNICAS.length}`}</button>
       {!soloVer && sigue && <a className="ac-seguir" href={enlaceLeccion(sigue)}>
