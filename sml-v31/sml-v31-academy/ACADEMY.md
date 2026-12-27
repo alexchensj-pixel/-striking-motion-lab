@@ -21,7 +21,7 @@ Extra, fuera de las cuatro semanas y solo para quien va al gimnasio: siete ejerc
 
 ## Cómo es cada pieza
 
-**Lección** (unos 7 minutos): vídeo corto que se repite y se para en cada paso → dibujo con lo que hay que mirar → fallos típicos → reloj con una tarea por ronda → tres señales para saber si ya sale.
+**Lección** (unos 7 minutos): vídeo que se repite y se para en cada paso → dibujo con lo que hay que mirar → fallos típicos → reloj con una tarea por ronda → tres señales para saber si ya sale.
 
 **Fallos típicos**: el fallo al lado de cómo se hace, en un vídeo que se repite, y debajo qué cambiar. Lo llevan 15 de las 16 lecciones; la de movilidad es un estiramiento y lleva solo el texto. Lo hace un muñeco 3D propio: para corregir una postura, ver `scripts/muneco/LEEME.md`.
 
@@ -29,24 +29,25 @@ Extra, fuera de las cuatro semanas y solo para quien va al gimnasio: siete ejerc
 
 **De dónde sale**: los pasos son los rótulos de los vídeos del entrenador, y el entrenamiento 4 es su rutina en solitario.
 
+**Los vídeos de las nueve técnicas van enteros, con sus textos, círculos y flechas: esa es la explicación.** No se recortan nunca. Si un texto dura menos de lo que se tarda en leerlo, la imagen espera quieta en el momento que explica (el del teep son 38 palabras en menos de dos segundos). Los entrenamientos usan trozos cortos y de cerca de esos mismos vídeos, sin texto, porque ahí se está entrenando y no leyendo.
+
 Nueve lecciones están medidas en sus 11 vídeos originales, fotograma a fotograma (30 por segundo: 33 milésimas cada uno): guardia, desplazamientos, jab, cross, crochet, teep, low kick, middle kick y rodillas. De ahí salen el instante en que se para el vídeo en cada paso, la foto del paso, la postura del muñeco y la del dibujo.
 
 Son una propuesta, y falta que el entrenador los revise: los entrenamientos 1, 2 y 3, los tiempos de trabajo y descanso, los fallos típicos y las posturas del muñeco en las demás lecciones.
 
 ## Qué falta por grabar
 
-Todos los vídeos son mudos. En este orden:
+En este orden:
 
-1. **Defensa contra golpes** (esquiva y bloqueo con las manos). El curso no la tiene porque no hay vídeo.
-2. **Vídeo propio, explicado, para cinco lecciones** que ahora usan trozos de otros vídeos: uppercut, combinaciones, bloqueo de patada, manos y piernas, y salir por el lado.
-3. **La voz del entrenador en las demás**: un minuto por lección, sin rótulos, círculos ni flechas encima (la web ya escribe los pasos).
+1. **Vídeo propio, con textos y flechas como los demás, para cinco lecciones** que ahora usan trozos de otros vídeos: uppercut, combinaciones, bloqueo de patada, manos y piernas, y salir por el lado.
+2. **Defensa contra golpes** (esquiva y bloqueo con las manos). El curso no la tiene porque no hay vídeo.
 
 Para que se vea mejor que ahora: a 1080p y 60 fotogramas por segundo (a cámara lenta va fluido), con la ventana detrás de la cámara y no detrás de quien enseña, y con el móvil a la altura de la cintura, sin moverlo.
 
 ## Cambiar un vídeo
 
 1. Guarda el original en `material/videos-originales`, con el nombre que ya tiene.
-2. Ajusta su línea en `scripts/clips-academy.mjs` (qué trozo, qué encuadre y en qué segundo está cada paso) y ejecuta `node scripts/clips-academy.mjs <nombre>`: saca el vídeo, la portada y las fotos de los pasos.
+2. Ajusta su línea en `scripts/clips-academy.mjs` (qué encuadre, qué dice cada texto y cuándo, y en qué segundo está cada paso) y ejecuta `node scripts/clips-academy.mjs <nombre>`: saca el vídeo, la portada y las fotos de los pasos.
 3. Pon los mismos segundos en `server/academyContent.mjs`.
 
 `npm run test:academy` avisa si algo no cuadra.

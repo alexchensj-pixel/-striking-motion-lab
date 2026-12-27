@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { CURSO, MODULES } from './academyContent.mjs';
 import { retrieveAcademyKnowledge } from './academyCoachKnowledge.mjs';
-import { CLIPS } from '../scripts/clips-academy.mjs';
+import { CLIPS, enOriginal, esperas } from '../scripts/clips-academy.mjs';
 
 const TODAS = MODULES.flatMap((semana) => semana.lessons.map((l) => ({ ...l, semana })));
 const LECCIONES = TODAS.filter((l) => !l.tipo);
@@ -66,6 +66,22 @@ test('la foto de cada paso es el fotograma en el que se para su vídeo', () => {
     const { id } = l.clips[s.clip || 0]; const n = Number(s.foto.slice(id.length + 1));
     assert.equal(s.foto, `${id}-${n}`, `${l.title} · ${s.title}`);
     assert.equal(CLIPS[id].pasos[n - 1][0], s.t, `${l.title} · ${s.title}`);
+  }
+});
+
+test('en los vídeos del entrenador, cada paso se ve con su texto en pantalla y ninguno se corta', () => {
+  const conTexto = Object.entries(CLIPS).filter(([, c]) => c.rotulos);
+  assert.equal(conTexto.length, 11); // los 11 que grabó con textos, círculos y flechas
+  for (const [id, c] of conTexto) {
+    const dura = c.a - c.de + esperas(c).reduce((suma, [, segundos]) => suma + segundos, 0);
+    assert.ok(Math.abs(duracion(`${id}.mp4`) - dura) < 0.07, `${id}: dura ${duracion(`${id}.mp4`)} s y debería durar ${dura.toFixed(2)} s`);
+    for (const [ini, fin, texto] of c.rotulos) assert.ok(c.de <= ini + 0.01 && fin <= c.a + 0.01, `${id}: se corta «${texto.slice(0, 40)}…»`);
+    const lecciones = LECCIONES.filter((l) => l.clips.some((clip) => clip.id === id));
+    assert.equal(lecciones.length, 1, id);
+    for (const s of lecciones[0].steps.filter((s) => lecciones[0].clips[s.clip || 0].id === id)) {
+      const t = enOriginal(c, s.t);
+      assert.ok(c.rotulos.some(([ini, fin]) => t >= ini - 0.02 && t <= fin), `${lecciones[0].title} · ${s.title}: sin texto en el segundo ${s.t}`);
+    }
   }
 });
 

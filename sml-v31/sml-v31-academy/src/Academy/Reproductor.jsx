@@ -3,11 +3,10 @@ import { archivo } from './archivos.js';
 
 const limitar = (v, a, b) => Math.min(Math.max(v, a), b);
 const alto = (clip) => 56.25 / (clip.ratio === '2/3' ? 2 / 3 : 3 / 4); // % del vídeo vertical que cabe en la ventana
-// Qué parte de un vídeo vertical se ve: entera de ancho, o de cerca con el cuerpo en el centro. Los clips sin `y` ya vienen recortados.
+// Qué parte del vídeo se ve: entera de ancho, o de cerca con el cuerpo en el centro. Los clips sin `y` ya llenan la ventana.
 const encuadre = (clip, cerca) => {
-  if (clip.y === undefined) return undefined;
-  const h = alto(clip);
-  if (!cerca) return `translate(0, ${-(100 - h) * clip.y / 100}%)`;
+  const lleno = clip.y === undefined; const h = lleno ? 100 : alto(clip);
+  if (!cerca) return lleno ? undefined : `translate(0, ${-(100 - h) * clip.y / 100}%)`;
   const [x, y, z] = clip.cerca;
   return `translate(${limitar(50 - x * z, 100 - 100 * z, 0)}%, ${limitar(h / 2 - y * z, h - 100 * z, 0)}%) scale(${z})`;
 };
