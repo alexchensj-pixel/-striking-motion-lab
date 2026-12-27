@@ -66,7 +66,7 @@ export const FRECUENCIAS = [[1, '1 día/semana'], [2, '2 días/semana'], [3, '3 
 export const frecuenciaNombre = (n) => `${n} ${n === 1 ? 'día' : 'días'}/semana`;
 
 // Horarios publicados y gestionados por el entrenador. No se deducen de las solicitudes.
-// `ocupadas`: personas fijas que ya hay en el grupo; la web ofrece las plazas que quedan. `mapa`: lo que se abre en «Cómo llegar».
+// `ocupadas`: personas fijas que ya hay en el grupo, mientras el entrenador no ponga otra cosa en su panel; la web ofrece las plazas que quedan. `mapa`: lo que se abre en «Cómo llegar».
 export const GRUPOS_ACTIVOS = [
   { id: 'metro-sabado', zona: 'metropolitano', dia: 'sabado', hora: '10:00', frecuencia: 1, capacidad: 4, ocupadas: 0, estado: 'abierto', ubicacion: 'Estadio Metropolitano', mapa: 'Estadio Metropolitano, Madrid', diasTexto: 'Sábados' },
   { id: 'metro-domingo', zona: 'metropolitano', dia: 'domingo', hora: '10:00', frecuencia: 1, capacidad: 4, ocupadas: 0, estado: 'abierto', ubicacion: 'Estadio Metropolitano', mapa: 'Estadio Metropolitano, Madrid', diasTexto: 'Domingos' },
@@ -90,6 +90,13 @@ const fecha = (opciones) => { const f = new Intl.DateTimeFormat('es-ES', { timeZ
 export const fechaLarga = fecha({ weekday: 'long', day: 'numeric', month: 'long' }); // «sábado 2 de enero»
 export const fechaCorta = fecha({ weekday: 'short', day: 'numeric', month: 'short' }); // «sáb 2 ene»
 export const horaFin = (hora) => `${String(Number(hora.slice(0, 2)) + 1).padStart(2, '0')}${hora.slice(2)}`; // 60 minutos
+
+// «metro-sabado|2027-01-02» → esa clase, si el grupo sigue abierto y todavía no ha empezado.
+export function claseDe(id, ahora = Date.now()) {
+  const [g, dia] = String(id ?? '').split('|');
+  const grupo = grupoActivo(g);
+  return grupo && /^\d{4}-\d{2}-\d{2}$/.test(dia ?? '') && `${dia}T${grupo.hora}` > relojMadrid(ahora) ? { id: `${g}|${dia}`, grupo, fecha: dia } : null;
+}
 
 // Próximas clases de uno o varios grupos, con un día de margen para que dé tiempo a contar con quien se apunta.
 export function proximasClases(lista, cuantas = 4, ahora = Date.now()) {

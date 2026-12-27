@@ -1,10 +1,12 @@
 // API de grupos (Netlify Functions + Netlify Blobs). Ruta pública: /api/grupos (ver netlify.toml).
 //   GET                → demanda AGREGADA y clases sin plazas (sin datos personales).
-//   GET  ?clase=…      → esa clase en formato de calendario (.ics).
+//   GET  ?plazas=…     → lo mismo y, de esas llaves, las que siguen teniendo plaza (`mias`).
+//   GET  ?clase=…      → esa clase en formato de calendario (.ics). Con &plaza=…, lleva el enlace para cambiarla.
 //   POST               → registra una solicitud y la pasa al CRM de SML (server/gruposCrm.js).
+//   POST { plaza }     → quien tiene esa plaza cambia de día ({ grupo, empieza }) o la deja libre.
 //   GET  ?vista=admin  → solicitudes con contacto. Requiere cabecera x-sml-admin = SML_ADMIN_TOKEN.
 //   PUT  (admin)       → { clave, confirmado: true|false } marca/desmarca «grupo confirmado por SML».
-import { agregar, calendario, registrar, ZONAS, DIAS, HORAS, FRECUENCIAS } from '../../server/demand.js';
+import { agregar, atenderSolicitud, calendario, misPlazas, ZONAS, DIAS, HORAS, FRECUENCIAS } from '../../server/demand.js';
 import { almacenGrupos } from '../../server/gruposAlmacen.js';
 import { guardarEnCrm } from '../../server/gruposCrm.js';
 
@@ -39,21 +41,22 @@ export default async (req) => {
   try {
     if (req.method === 'GET') {
       if (url.searchParams.has('clase')) {
-        const ics = calendario(url.searchParams.get('clase'));
+        const ics = calendario(url.searchParams.get('clase'), { llave: url.searchParams.get('plaza'), origen: url.origin });
         return ics ? new Response(ics, { headers: { 'content-type': 'text/calendar; charset=utf-8', 'content-disposition': 'inline; filename="grupo-sml.ics"', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } }) : json(404, { error: 'Esa clase no existe.' });
       }
       if (url.searchParams.get('vista') === 'admin') {
         if (!esAdmin) return json(401, { error: 'No autorizado.' });
         return json(200, { solicitudes: await almacen.leer(), confirmados: await leerConf(), pendientes: (await lista('pendientes')).length });
       }
-      const [registros, confirmados, pendientes] = await Promise.all([almacen.leer(), leerConf(), lista('pendientes')]);
+      const [registros, confirmados, fijas, pendientes] = await Promise.all([almacen.leer(), leerConf(), almacen.fijas(), lista('pendientes')]);
       if (pendientes.length) await reintentar(pendientes);
-      return json(200, agregar(registros, confirmados));
+      const llaves = url.searchParams.get('plazas')?.split(',').slice(0, 20);
+      return json(200, { ...agregar(registros, { confirmados, fijas }), ...(llaves ? { mias: misPlazas(registros, llaves) } : {}) });
     }
     if (req.method === 'POST') {
       const parsed = await readBody(req);
       if (parsed.error) return json(parsed.error, { error: parsed.error === 413 ? 'Solicitud demasiado grande.' : 'Solicitud no válida.' });
-      const r = await registrar(parsed.value, almacen);
+      const r = await atenderSolicitud(parsed.value, almacen);
       if (r.solicitud && (await alCrm([r.solicitud])).length) await guardar('pendientes', [...await lista('pendientes'), r.solicitud]);
       return json(r.status, r.cuerpo);
     }

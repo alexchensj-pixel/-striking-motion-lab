@@ -2,7 +2,7 @@
 // Dos altas distintas: apuntarse a un grupo abierto (grupo + día en que empieza) o dejar disponibilidad en una zona (barrio + días + hora + frecuencia).
 // No hay datos de ejemplo aquí: sin solicitudes guardadas, la demanda es vacía.
 // Privacidad: `agregar()` es lo ÚNICO que sale hacia el público. Nunca incluye nombre ni contacto.
-import { comoLlegar, diaNombre, fechaLarga, frecuenciaNombre, grupoActivo, horaFin, proximasClases, relojMadrid, zonaNombre } from '../src/Data/Grupos.js';
+import { comoLlegar, grupoActivo, GRUPOS_ACTIVOS, proximasClases, relojMadrid } from '../src/Data/Grupos.js';
 
 export const CAPACIDAD = 4;
 export const ZONAS = ['villaverde','villa-vallecas','carabanchel','usera','puente-vallecas','latina','arganzuela','vicalvaro','moratalaz','retiro','centro','ciudad-lineal','metropolitano','moncloa','salamanca','chamberi','chamartin','tetuan','barajas','hortaleza','fuencarral','parque-roma'];
@@ -47,15 +47,18 @@ export function validar(body, ahora = Date.now()) {
   return { ok: true, valor: { nombre, contacto, zona: body.zona, dias, hora: body.hora, frecuencia, ...(sitio ? { sitio } : {}) } };
 }
 
+// Plazas que la web ofrece cada día: las del grupo menos la gente que ya viene cada semana. `fijas` la pone el entrenador en su panel.
+export const plazasDe = (g, fijas) => Math.max(0, g.capacidad - (fijas?.[g.id] ?? g.ocupadas));
+
 // Una solicitud (envío) puede cubrir varios días: genera un registro por combinación, todos con el mismo `envio`.
 // Estado del registro: 'pendiente' (recibida, sin validar por SML).
 export function crearRegistros({ dias, ...v }, ahora = new Date()) {
-  const envio = `${ahora.getTime().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  const envio = crypto.randomUUID();
   return dias.map((dia) => ({ envio, persona: idPersona(v.contacto), ...v, dia, fecha: ahora.toISOString(), estado: 'pendiente' }));
 }
 
 // Devuelve solo los registros que NO duplican a la misma persona en la misma combinación.
-const vale = (r) => r.estado !== 'descartada';
+export const vale = (r) => r.estado !== 'descartada';
 export const sinDuplicados = (nuevos, existentes) => {
   const vistos = new Set(existentes.filter(vale).map((r) => `${claveDe(r)}#${idPersona(r.contacto)}`));
   return nuevos.filter((r) => !vistos.has(`${claveDe(r)}#${r.persona}`));
@@ -63,14 +66,12 @@ export const sinDuplicados = (nuevos, existentes) => {
 const cuenta = (registros, r) => registros.filter((x) => vale(x) && claveDe(x) === claveDe(r)).length;
 
 // AGREGACIÓN PÚBLICA. `confirmados` = claves que SML ha validado (no se deduce del contador: 4/4 ≠ confirmado).
-// `llenas`: clases de grupos abiertos sin plazas («metro-sabado|2027-01-02»). Los apuntados a un grupo abierto no cuentan como demanda.
-export function agregar(registros, confirmados = []) {
+// `llenas`: próximas clases de los grupos abiertos sin plazas («metro-sabado|2027-01-02»). Los apuntados a un grupo abierto no cuentan como demanda.
+export function agregar(registros, { confirmados = [], fijas = {}, ahora = Date.now() } = {}) {
   const conf = new Set(confirmados);
   const mapa = new Map();
-  const llenas = new Set();
-  for (const r of registros.filter(vale)) {
+  for (const r of registros.filter((x) => vale(x) && !x.grupo)) {
     const k = claveDe(r);
-    if (r.grupo) { const g = grupoActivo(r.grupo); if (g && cuenta(registros, r) >= g.capacidad - g.ocupadas) llenas.add(k); continue; }
     const g = mapa.get(k) ?? { zona: r.zona, dia: r.dia, hora: r.hora, frecuencia: r.frecuencia, solicitudes: 0 };
     g.solicitudes += 1;
     mapa.set(k, g);
@@ -81,11 +82,14 @@ export function agregar(registros, confirmados = []) {
     estado: conf.has(k) ? 'confirmado' : g.solicitudes >= CAPACIDAD ? 'completo' : 'abierto', // completo = 4/4 solicitudes, pendiente de SML
   }));
   combinaciones.sort((a, b) => b.solicitudes - a.solicitudes || DIAS.indexOf(a.dia) - DIAS.indexOf(b.dia) || a.hora.localeCompare(b.hora));
-  return { combinaciones, llenas: [...llenas], actualizado: new Date().toISOString() };
+  const abiertos = GRUPOS_ACTIVOS.filter((g) => g.estado === 'abierto');
+  const llenas = proximasClases(abiertos, abiertos.length * 8, ahora).filter((c) => cuenta(registros, { grupo: c.grupo.id, empieza: c.fecha }) >= plazasDe(c.grupo, fijas)).map((c) => c.id);
+  return { combinaciones, llenas, actualizado: new Date(ahora).toISOString() };
 }
 
-// Alta completa con cualquier almacén { leer(): registros[], escribir(registros[]) }.
+// Alta completa con cualquier almacén { leer(): registros[], escribir(registros[]), fijas(): { grupo: personas } }.
 // `solicitud` es lo que se le pasa al entrenador (con contacto): se queda en el servidor, nunca va en la respuesta.
+// `plaza` sí va: es la llave de su propia plaza.
 export async function registrar(body, almacen, ahora = Date.now()) {
   const val = validar(body, ahora);
   if (!val.ok) return { status: 400, cuerpo: { error: val.error } };
@@ -94,40 +98,39 @@ export async function registrar(body, almacen, ahora = Date.now()) {
   const nuevos = sinDuplicados(crearRegistros(val.valor, new Date(ahora)), existentes);
   if (!nuevos.length) return { status: 409, cuerpo: { codigo: 'repetida', error: 'Ya tengo tu solicitud para ese día y esa hora. No hace falta repetirla.' } };
   const g = val.valor.grupo && grupoActivo(val.valor.grupo);
-  if (g && cuenta(existentes, nuevos[0]) >= g.capacidad - g.ocupadas) return { status: 409, cuerpo: { codigo: 'llena', error: 'Ese día se acaba de llenar. Elige otro.' } };
+  if (g && cuenta(existentes, nuevos[0]) >= plazasDe(g, await almacen.fijas?.())) return { status: 409, cuerpo: { codigo: 'llena', error: 'Ese día se acaba de llenar. Elige otro.' } };
   const todos = [...existentes, ...nuevos];
   await almacen.escribir(todos);
   // El día en el que más cerca está de formarse el grupo.
   const [mejor] = nuevos.map((r) => ({ dia: r.dia, solicitudes: cuenta(todos, r) })).sort((a, b) => b.solicitudes - a.solicitudes);
-  return { status: 201, cuerpo: { ok: true, registradas: nuevos.length, ...(g ? {} : { mejor }) }, solicitud: { ...val.valor, dias: nuevos.map((r) => r.dia), envio: nuevos[0].envio, fecha: nuevos[0].fecha, mejor } };
+  return { status: 201, cuerpo: { ok: true, registradas: nuevos.length, ...(g ? { plaza: nuevos[0].envio } : { mejor }) }, solicitud: { ...val.valor, dias: nuevos.map((r) => r.dia), envio: nuevos[0].envio, fecha: nuevos[0].fecha, mejor } };
 }
 
-// PARA EL ENTRENADOR: quién empieza cada día y quién busca grupo en cada barrio. Lleva contactos: solo sale por su panel privado.
-const mayuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-export function paraEntrenador(registros, ahora = Date.now()) {
-  const hoy = relojMadrid(ahora).slice(0, 10);
-  const envios = new Map(); // un envío = una persona, aunque haya marcado varios días
-  registros.filter(vale).forEach((r) => { const e = envios.get(r.envio) ?? { ...r, dias: [] }; e.dias.push(r.dia); envios.set(r.envio, e); });
-  const juntar = (lista, clave) => [...lista.reduce((m, e) => m.set(clave(e), [...(m.get(clave(e)) ?? []), e]), new Map()).entries()];
-  const persona = (e, pide) => ({ envio: e.envio, nombre: e.nombre, contacto: e.contacto, ...(pide ? { pide } : {}) });
-  const todos = [...envios.values()];
-  return {
-    clases: juntar(todos.filter((e) => e.grupo && e.empieza >= hoy), claveDe).map(([id, gente]) => {
-      const [{ grupo, empieza, hora, zona }] = gente;
-      const g = grupoActivo(grupo);
-      return { id, orden: `${empieza}T${hora}`, titulo: `${mayuscula(fechaLarga(empieza))}, de ${hora} a ${horaFin(hora)}`, detalle: `${g?.ubicacion ?? zonaNombre(zona)} · ${gente.length} de ${g ? g.capacidad - g.ocupadas : CAPACIDAD} plazas`, personas: gente.map((e) => persona(e)) };
-    }).sort((a, b) => a.orden.localeCompare(b.orden)),
-    zonas: juntar(todos.filter((e) => !e.grupo), (e) => e.zona).map(([zona, gente]) => ({
-      id: zona, titulo: `Buscan grupo en ${zonaNombre(zona)}`, detalle: `${gente.length} ${gente.length === 1 ? 'persona' : 'personas'}`,
-      personas: gente.map((e) => persona(e, [`${mayuscula(new Intl.ListFormat('es').format(e.dias.map((d) => diaNombre(d).toLowerCase())))} a las ${e.hora}`, frecuenciaNombre(e.frecuencia), e.sitio].filter(Boolean).join(' · '))),
-    })).sort((a, b) => b.personas.length - a.personas.length),
-  };
+// LA PLAZA DE CADA UNO. Al apuntarse, cada persona recibe la llave de su plaza (su `envio`, que nadie más conoce).
+// Con ella la ve al volver a la web, cambia de día o la deja libre: no tiene que escribir a nadie para avisar.
+const conPlaza = (r) => r.grupo && vale(r);
+export const misPlazas = (registros, llaves) => registros.filter((r) => conPlaza(r) && llaves.includes(r.envio)).map((r) => r.envio);
+
+export async function cambiarPlaza({ plaza, grupo, empieza }, almacen, ahora = Date.now()) {
+  const registros = await almacen.leer();
+  const r = registros.find((x) => conPlaza(x) && x.envio === plaza);
+  if (!r || `${r.empieza}T${r.hora}` <= relojMadrid(ahora)) return { status: 404, cuerpo: { codigo: 'sin-plaza', error: 'Esa plaza ya no está a tu nombre.' } };
+  const resto = registros.filter((x) => x !== r);
+  const tarde = `${r.empieza}T${r.hora}` < relojMadrid(ahora + 24 * HORA); // para que el entrenador lo sepa
+  if (!empieza) {
+    await almacen.escribir(resto);
+    return { status: 200, cuerpo: { ok: true }, solicitud: { ...r, dias: [r.dia], fecha: new Date(ahora).toISOString(), deja: true, tarde } };
+  }
+  // Cambio de día: se guarda todo de una vez, así que la plaza vieja solo se suelta si la nueva está libre.
+  const nueva = await registrar({ nombre: r.nombre, contacto: r.contacto, consentimiento: true, grupo: grupo ?? r.grupo, empieza }, { ...almacen, leer: async () => resto }, ahora);
+  return nueva.solicitud ? { ...nueva, status: 200, solicitud: { ...nueva.solicitud, antes: { grupo: r.grupo, empieza: r.empieza }, tarde } } : nueva;
 }
-// Quita a esa persona y libera su plaza (o su solicitud). null si ya no estaba.
-export const quitar = (registros, envio) => (envio && registros.some((r) => r.envio === envio) ? registros.filter((r) => r.envio !== envio) : null);
+// Lo que llega por POST: alguien nuevo, o alguien que cambia la plaza que ya tiene.
+export const atenderSolicitud = (body, almacen, ahora) => (typeof body?.plaza === 'string' ? cambiarPlaza : registrar)(body, almacen, ahora);
 
 // La clase en formato de calendario (.ics): quien se apunta la guarda en su móvil y no se le olvida.
-export function calendario(clase, ahora = Date.now()) {
+// Con su llave, la cita lleva el enlace para cambiar de día o dejar la plaza libre.
+export function calendario(clase, { llave = '', origen = 'https://strikingmotionlab.com', ahora = Date.now() } = {}) {
   const [id, dia, ...sobra] = String(clase ?? '').split('|');
   const g = grupoActivo(id);
   if (!g || sobra.length || !/^\d{4}-\d{2}-\d{2}$/.test(dia ?? '')) return null;
@@ -136,9 +139,10 @@ export function calendario(clase, ahora = Date.now()) {
   if (!inicio) return null;
   const utc = (ms) => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, '');
   const limpio = (t) => t.replace(/([,;\\])/g, '\\$1');
+  const suya = /^[\w-]{8,60}$/.test(llave ?? '') ? `\\n\\n¿Te surge algo? Cambia de día o deja tu plaza libre aquí: ${origen}/?plaza=${encodeURIComponent(`${clase}|${llave}`)}` : '';
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Striking Motion Lab//Grupos//ES', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
     `UID:${g.id}-${dia}@strikingmotionlab.com`, `DTSTAMP:${utc(ahora)}`, `DTSTART:${utc(inicio)}`, `DTEND:${utc(inicio + HORA)}`,
-    'SUMMARY:Entrenamiento en grupo · SML', `LOCATION:${limpio(g.mapa)}`, 'DESCRIPTION:Ropa cómoda y agua. El material lo llevo yo.', `URL:${comoLlegar(g)}`,
+    'SUMMARY:Entrenamiento en grupo · SML', `LOCATION:${limpio(g.mapa)}`, `DESCRIPTION:Ropa cómoda y agua. El material lo llevo yo.${suya}`, `URL:${comoLlegar(g)}`,
     'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT3H', `DESCRIPTION:Hoy entrenas a las ${g.hora}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', '']
     .map((l) => l.replace(/(.{70})(?=.)/g, '$1\r\n ')).join('\r\n'); // las líneas largas se parten, como pide el formato
 }

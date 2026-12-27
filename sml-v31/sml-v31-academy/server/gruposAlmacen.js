@@ -9,5 +9,9 @@ export function almacenGrupos() {
     return (await leer({ consistency: 'strong' }).catch((error) => { if (error?.name !== 'BlobsConsistencyError') throw error; return leer(); })) ?? [];
   };
   const guardar = (clave, valor) => store.setJSON(clave, valor);
-  return { lista, guardar, leer: () => lista('solicitudes'), escribir: (r) => guardar('solicitudes', r) };
+  return {
+    lista, guardar,
+    leer: () => lista('solicitudes'), escribir: (r) => guardar('solicitudes', r),
+    fijas: () => lista('fijas'), guardarFijas: (f) => guardar('fijas', f), // gente que ya viene cada semana: { 'metro-sabado': 2 }
+  };
 }

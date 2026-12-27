@@ -155,9 +155,14 @@ Todos los archivos presentes están referenciados desde `Data/Media.js` o el 3D.
 Preparar clips nuevos: `scripts/prepare-media.sh` (requiere ffmpeg). `Assets/3D` y `Assets/Audio` están vacíos (sin uso).
 
 ## 10. Grupos reducidos (backend)
-Buscador por demanda acumulada: `Experience/Slot/GrupoFinder.jsx` → `Data/gruposApi.js` → `/api/grupos` (`netlify/functions/grupos.mjs`, Netlify Blobs). Lógica única en `server/demand.js`
+Nadie tiene que escribir por WhatsApp: todo se cierra en la web.
+- **Grupo abierto** (`GRUPOS_ACTIVOS` en `Data/Grupos.js`): `Experience/Slot/Apuntarse.jsx`. Eliges día y dejas nombre y contacto. Quien se apunta recibe la llave de su plaza (`Data/misPlazas.js`, en su dispositivo, y en el enlace de su calendario: `/?plaza=…`): con ella vuelve, cambia de día o la deja libre.
+- **Plazas de cada día** = capacidad − gente fija − apuntados. La gente fija la pone el entrenador en su panel de MI SML (`Client/GruposAdmin.jsx` → `/api/mi-sml/admin/groups`, `server/gruposPanel.js`), donde también ve quién viene cada día.
+- **CRM**: cada alta, cambio o baja se anota sola en Airtable, tabla `Contactos` (`server/gruposCrm.js`). Si no responde, espera y se reintenta.
+
+Zona sin grupo, por demanda acumulada: `Experience/Slot/GrupoFinder.jsx` → `Data/gruposApi.js` → `/api/grupos` (`netlify/functions/grupos.mjs`, Netlify Blobs). Lógica única en `server/demand.js`
 (clave = barrio + día + franja + frecuencia; capacidad 4). Estados `abierto` (<4), `completo` (4/4, pendiente de SML), `confirmado` (lo marca SML). `GET` solo devuelve demanda agregada.
-Administración: definir `SML_ADMIN_TOKEN` en Netlify; `GET /api/grupos?vista=admin` (cabecera `x-sml-admin`) y `PUT {clave, confirmado}`. En `npm run dev` la API es en memoria y empieza vacía.
+Marcar un grupo por formar como confirmado: definir `SML_ADMIN_TOKEN` en Netlify; `GET /api/grupos?vista=admin` (cabecera `x-sml-admin`) y `PUT {clave, confirmado}`. En `npm run dev` la API es en memoria y empieza vacía.
 
 ## 11. Estado de cada módulo
 | Módulo | Estado |
@@ -165,7 +170,7 @@ Administración: definir `SML_ADMIN_TOKEN` en Netlify; `GET /api/grupos?vista=ad
 | Inicio + Bridge + Explore | Completo (flujo de selección, 3D, cámara, responsive). |
 | Método | Completo (escritorio con pin, móvil en flujo). |
 | Entrenamiento | Completo, incluida la máquina híbrida (tambor, palanca, clic y piloto responden a +/−). |
-| Grupos reducidos | Completo en front y función Netlify; requiere `SML_ADMIN_TOKEN` en producción para la vista de administración. |
+| Grupos reducidos | Completo: alta, cambio de día, baja, plazas, CRM y panel del entrenador. `SML_ADMIN_TOKEN` solo hace falta para confirmar grupos por formar. |
 | Sobre Chen | Completo. |
 | Reserva | Completo (Calendly inline; confirmación por `postMessage`). |
 | Experiences / B2B | Completo con el único caso documentado; el resto de datos del caso no se inventa (`null`). |

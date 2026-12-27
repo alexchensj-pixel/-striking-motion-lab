@@ -70,6 +70,9 @@
 .gf__ok:focus { outline: none; }
 .gf__ok > strong { font-size: 20px; line-height: 1.25; }
 :is(.gf__row, .grupos-abiertos__alta) .gf__ok { padding: 0; border: 0; background: none; } /* ya va dentro de un recuadro */
+.gf__plaza { display: grid; gap: 10px; justify-items: start; width: 100%; }
+.gf__plaza > :is(.gf__dias, .gf__btns) { width: 100%; }
+.gf__plaza + .gf__plaza { padding-top: 14px; border-top: 1px solid var(--gf-linea); }
 .gf__cita { color: #d3d7de; }
 .gf__cita a { white-space: nowrap; }
 .gf__cita b { display: block; color: #fff; font-size: 17px; }

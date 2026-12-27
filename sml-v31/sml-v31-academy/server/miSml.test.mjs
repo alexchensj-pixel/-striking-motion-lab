@@ -158,19 +158,19 @@ test('PUBLICAR RUTINA: solo admin y únicamente una rutina vinculada al alumno',
   assert.equal(calls, 1);
 });
 
-test('ADMIN: los apuntados a grupos solo los ve y los quita el entrenador', async () => {
-  const { atender, RUTA_ADMIN_GRUPOS, RUTA_ADMIN_QUITAR_DE_GRUPO } = await import('./miSml.js');
+test('ADMIN: los grupos (apuntados y gente fija) solo los ve y los cambia el entrenador', async () => {
+  const { atender, RUTA_ADMIN_GRUPOS } = await import('./miSml.js');
   const llamadas = [];
-  const fuente = { listarGrupos: async () => { llamadas.push('ver'); return { clases: [{ id: 'c1' }], zonas: [] }; }, quitarDeGrupo: async (envio) => { llamadas.push(envio); return envio === 'e1' ? { clases: [], zonas: [] } : null; } };
+  const fuente = { verGrupos: async () => { llamadas.push('ver'); return { clases: [{ id: 'c1' }] }; }, cambiarGrupos: async (cambio) => { llamadas.push(cambio); return cambio.quitar === 'e1' ? { clases: [] } : null; } };
   const como = (sub) => ({ verify: async () => ({ sub }), adminSub: 'auth0|admin', fuente });
-  const pide = (method, pathname, body, sub = 'auth0|admin') => atender({ method, pathname, authorization: 'Bearer token', body }, como(sub));
-  const ver = await pide('GET', RUTA_ADMIN_GRUPOS); assert.deepEqual([ver.status, ver.body.groups.clases.length], [200, 1]);
-  const sale = await pide('POST', RUTA_ADMIN_QUITAR_DE_GRUPO, { envio: 'e1' }); assert.deepEqual([sale.status, sale.body.groups.clases], [200, []]);
-  assert.equal((await pide('POST', RUTA_ADMIN_QUITAR_DE_GRUPO, { envio: 'otro' })).status, 404);
-  assert.equal((await pide('POST', RUTA_ADMIN_QUITAR_DE_GRUPO, {})).status, 400);
+  const pide = (method, body, sub = 'auth0|admin') => atender({ method, pathname: RUTA_ADMIN_GRUPOS, authorization: 'Bearer token', body }, como(sub));
+  const ver = await pide('GET'); assert.deepEqual([ver.status, ver.body.data, ver.body.groups.clases.length], [200, 'groups', 1]);
+  const sale = await pide('POST', { quitar: 'e1' }); assert.deepEqual([sale.status, sale.body.groups.clases], [200, []]);
+  assert.equal((await pide('POST', { quitar: 'otro' })).status, 404);
+  for (const mal of [undefined, null, [], 'x']) assert.equal((await pide('POST', mal)).status, 400);
   llamadas.length = 0;
-  assert.equal((await pide('GET', RUTA_ADMIN_GRUPOS, undefined, 'auth0|alumno')).status, 403);
-  assert.equal((await pide('POST', RUTA_ADMIN_QUITAR_DE_GRUPO, { envio: 'e1' }, 'auth0|alumno')).status, 403);
+  assert.equal((await pide('GET', undefined, 'auth0|alumno')).status, 403);
+  assert.equal((await pide('POST', { quitar: 'e1' }, 'auth0|alumno')).status, 403);
   assert.equal((await atender({ method: 'GET', pathname: RUTA_ADMIN_GRUPOS }, como('auth0|admin'))).status, 401);
   assert.deepEqual(llamadas, []); // a quien no es el entrenador ni se le buscan los datos
 });

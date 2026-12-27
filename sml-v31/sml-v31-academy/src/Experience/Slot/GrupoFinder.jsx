@@ -4,6 +4,7 @@ import {
   grupos, GRUPOS_ACTIVOS, zonaNombre, diaNombre, DIAS, HORAS, FRECUENCIAS, frecuenciaNombre,
 } from '../../Data/Grupos.js';
 import { MAPA, MAPA_PUNTOS, MAPA_VIEWBOX } from '../../Data/MapaMadrid.js';
+import { leerPlazas } from '../../Data/misPlazas.js';
 import Apuntarse, { aTuContacto, Hecho, nombrePila, Persona, persona } from './Apuntarse.jsx';
 import './grupos.css';
 
@@ -170,7 +171,7 @@ export default function GrupoFinder({ onClose, onPlanes, onReservar, frecuencia 
                 {onReservar && <p>¿Prefieres no esperar? <button type="button" className="gf__link" onClick={onReservar}>Reserva una sesión individual, donde tú digas</button></p>}
               </Hecho>}
               {!hecho && <>
-              {activos.length > 0 && <section className="gf__activeSection"><p className="sx__pK gf__k">{grupos.activosK}</p><ul className="gf__list">{activos.map((g) => { const abierta = accion?.tipo === 'plaza' && accion.grupo === g.id; return <li key={g.id} className="gf__row gf__activeRow"><div className="gf__rowMain"><div className="gf__slot"><b>{g.diasTexto} · {g.hora}</b><small>{g.ubicacion}</small></div><div className="gf__activeStatus"><strong>PLAZAS DISPONIBLES</strong><small>Grupo activo · máximo {g.capacidad}</small></div>{!abierta && <button type="button" className="sx__cta gf__join" aria-label={`Apuntarme: ${g.diasTexto.toLowerCase()} a las ${g.hora}, ${g.ubicacion}`} onClick={() => { setHecho(null); setAccion({ tipo: 'plaza', grupo: g.id }); }}>{grupos.apuntarme}</button>}</div>{abierta && <Apuntarse lista={[g]} llenas={llenas} onCancel={() => setAccion(null)} />}</li>; })}</ul></section>}
+              {activos.length > 0 && <section className="gf__activeSection"><p className="sx__pK gf__k">{grupos.activosK}</p><ul className="gf__list">{activos.map((g) => { const abierta = accion?.tipo === 'plaza' && accion.grupo === g.id; const tengo = leerPlazas().some((p) => p.clase.grupo.id === g.id); return <li key={g.id} className="gf__row gf__activeRow"><div className="gf__rowMain"><div className="gf__slot"><b>{g.diasTexto} · {g.hora}</b><small>{g.ubicacion}</small></div><div className="gf__activeStatus"><strong>PLAZAS DISPONIBLES</strong><small>Grupo activo · máximo {g.capacidad}</small></div>{!abierta && <button type="button" className="sx__cta gf__join" aria-label={`${tengo ? 'Ver mi plaza' : 'Apuntarme'}: ${g.diasTexto.toLowerCase()} a las ${g.hora}, ${g.ubicacion}`} onClick={() => { setHecho(null); setAccion({ tipo: 'plaza', grupo: g.id }); }}>{tengo ? 'VER MI PLAZA' : grupos.apuntarme}</button>}</div>{abierta && <Apuntarse lista={[g]} llenas={llenas} onCancel={() => setAccion(null)} />}</li>; })}</ul></section>}
               {lista.length > 0 && <section className="gf__demandSection"><p className="sx__pK gf__k">{grupos.demandaK}</p><p className="gf__nota">Solicitudes de personas que buscan coincidir en esta zona; no son grupos confirmados.</p></section>}
               {lista.length === 0 && activos.length === 0 && <p className="gf__nota">{grupos.vacioZona}</p>}
               {lista.length > 0 && <p className="sx__pK gf__k">{grupos.listaK}</p>}

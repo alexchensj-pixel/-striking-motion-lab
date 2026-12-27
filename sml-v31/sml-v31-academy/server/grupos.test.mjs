@@ -4,15 +4,17 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { BlobsServer } from '@netlify/blobs/server';
-import { agregar, calendario, paraEntrenador, quitar, registrar, validar } from './demand.js';
+import { agregar, atenderSolicitud, calendario, misPlazas, registrar, validar } from './demand.js';
 import { almacenGrupos } from './gruposAlmacen.js';
 import { apunte, ficha, filtro } from './gruposCrm.js';
-import { GRUPOS_ACTIVOS, proximasClases } from '../src/Data/Grupos.js';
+import { cambiarGrupos, verGrupos } from './gruposPanel.js';
+import { claseDe, GRUPOS_ACTIVOS, proximasClases } from '../src/Data/Grupos.js';
 
 const AHORA = Date.parse('2026-12-28T10:00:00Z');
 const plaza = { nombre: 'Marta', contacto: '600 000 001', consentimiento: true, grupo: 'metro-sabado', empieza: '2027-01-02' };
 const zona = { nombre: 'Luis', contacto: 'luis@ejemplo.com', consentimiento: true, zona: 'chamberi', dias: ['miercoles', 'lunes'], hora: '19:00', frecuencia: 1 };
-const memoria = (datos = []) => ({ datos, async leer() { return this.datos; }, async escribir(r) { this.datos = r; } });
+const memoria = (datos = [], gente = {}) => { const a = { datos, gente, leer: async () => a.datos, escribir: async (r) => { a.datos = r; }, fijas: async () => a.gente, guardarFijas: async (f) => { a.gente = f; } }; return a; };
+const publico = (a, ahora = AHORA) => agregar(a.datos, { fijas: a.gente, ahora });
 
 test('fechas: las próximas clases salen en hora de Madrid y con un día de margen', () => {
   const dias = (iso) => proximasClases(GRUPOS_ACTIVOS.slice(0, 2), 3, Date.parse(iso)).map((c) => c.fecha);
@@ -54,16 +56,16 @@ test('plazas: a la cuarta persona se cierra ese día y solo ese día', async () 
   for (let i = 1; i <= 4; i += 1) assert.equal((await registrar({ ...plaza, contacto: `60000000${i}` }, a, AHORA)).status, 201);
   const quinta = await registrar({ ...plaza, contacto: '600000005' }, a, AHORA);
   assert.deepEqual([quinta.status, quinta.cuerpo.codigo], [409, 'llena']);
-  assert.deepEqual(agregar(a.datos).llenas, ['metro-sabado|2027-01-02']);
+  assert.deepEqual(publico(a).llenas, ['metro-sabado|2027-01-02']);
   assert.equal((await registrar({ ...plaza, contacto: '600000005', empieza: '2027-01-09' }, a, AHORA)).status, 201);
   a.datos[0].estado = 'descartada'; // alguien se cae: su plaza vuelve a salir
-  assert.deepEqual(agregar(a.datos).llenas, []);
+  assert.deepEqual(publico(a).llenas, []);
 });
 
 test('lo público no lleva nombres ni contactos, y quien ya tiene grupo no cuenta como demanda', async () => {
   const a = memoria();
   await registrar(plaza, a, AHORA); await registrar(zona, a, AHORA); await registrar({ ...zona, contacto: '600000009', dias: ['lunes'] }, a, AHORA);
-  const p = agregar(a.datos);
+  const p = publico(a);
   assert.deepEqual(p.combinaciones.map((c) => [c.zona, c.dia, c.solicitudes, c.estado]), [['chamberi', 'lunes', 2, 'abierto'], ['chamberi', 'miercoles', 1, 'abierto']]);
   assert.doesNotMatch(JSON.stringify(p), /Marta|Luis|ejemplo|6000/);
 });
@@ -76,10 +78,10 @@ test('freno: treinta solicitudes en una hora y se para', async () => {
 });
 
 test('calendario del móvil: hora correcta en invierno y en verano', () => {
-  assert.match(calendario('metro-sabado|2027-01-02', AHORA), /DTSTART:20270102T090000Z\r\nDTEND:20270102T100000Z/);
-  assert.match(calendario('roma-sabado|2027-07-03', AHORA), /DTSTART:20270703T090000Z/);
-  assert.ok(calendario('metro-sabado|2027-01-02', AHORA).split('\r\n').every((l) => Buffer.byteLength(l) <= 75));
-  for (const mala of ['', 'metro-sabado', 'otro|2027-01-02', 'metro-sabado|2027-13-40', 'metro-sabado|2027-01-02|x', null]) assert.equal(calendario(mala, AHORA), null);
+  assert.match(calendario('metro-sabado|2027-01-02', { ahora: AHORA }), /DTSTART:20270102T090000Z\r\nDTEND:20270102T100000Z/);
+  assert.match(calendario('roma-sabado|2027-07-03', { ahora: AHORA }), /DTSTART:20270703T090000Z/);
+  assert.ok(calendario('metro-sabado|2027-01-02', { ahora: AHORA }).split('\r\n').every((l) => Buffer.byteLength(l) <= 75));
+  for (const mala of ['', 'metro-sabado', 'otro|2027-01-02', 'metro-sabado|2027-13-40', 'metro-sabado|2027-01-02|x', null]) assert.equal(calendario(mala, { ahora: AHORA }), null);
 });
 
 test('CRM: la ficha usa las opciones que ya tiene la tabla y nunca da acceso a Mi SML', async () => {
@@ -97,17 +99,65 @@ test('panel del entrenador: quién empieza cada día, quién busca grupo en cada
   for (let i = 1; i <= 4; i += 1) await registrar({ ...plaza, nombre: `Persona ${i}`, contacto: `60000000${i}` }, a, AHORA);
   await registrar({ ...plaza, grupo: 'roma-domingo', empieza: '2027-01-03' }, a, AHORA);
   await registrar({ ...zona, sitio: 'Parque Santander' }, a, AHORA);
-  const v = paraEntrenador(a.datos, AHORA);
+  const v = await verGrupos(a, AHORA);
   assert.deepEqual(v.clases.map((c) => [c.titulo, c.detalle, c.personas.length]), [
     ['Sábado 2 de enero, de 10:00 a 11:00', 'Estadio Metropolitano · 4 de 4 plazas', 4],
     ['Domingo 3 de enero, de 11:00 a 12:00', 'Parque de Roma · Sainz de Baranda · 1 de 4 plazas', 1],
   ]);
   assert.deepEqual(v.zonas.map((z) => [z.titulo, z.detalle, z.personas[0].nombre, z.personas[0].contacto, z.personas[0].pide]), [['Buscan grupo en Chamberí', '1 persona', 'Luis', 'luis@ejemplo.com', 'Lunes y miércoles a las 19:00 · 1 día/semana · Parque Santander']]);
-  assert.deepEqual(agregar(a.datos).llenas, ['metro-sabado|2027-01-02']);
-  const quedan = quitar(a.datos, v.clases[0].personas[1].envio);
-  assert.deepEqual([quedan.length, agregar(quedan).llenas, paraEntrenador(quedan, AHORA).clases[0].personas.map((p) => p.nombre)], [a.datos.length - 1, [], ['Persona 1', 'Persona 3', 'Persona 4']]);
-  assert.equal(quitar(quedan, 'no-existe'), null); assert.equal(quitar(quedan, ''), null);
-  assert.deepEqual(paraEntrenador(a.datos, Date.parse('2027-01-03T20:00:00Z')).clases.map((c) => c.id), ['roma-domingo|2027-01-03']); // lo de ayer ya no sale
+  assert.deepEqual(publico(a).llenas, ['metro-sabado|2027-01-02']);
+  const sin = await cambiarGrupos({ quitar: v.clases[0].personas[1].envio }, a, AHORA);
+  assert.deepEqual([publico(a).llenas, sin.clases[0].personas.map((p) => p.nombre)], [[], ['Persona 1', 'Persona 3', 'Persona 4']]);
+  assert.equal(await cambiarGrupos({ quitar: 'no-existe' }, a, AHORA), null);
+  assert.deepEqual((await verGrupos(a, Date.parse('2027-01-03T20:00:00Z'))).clases.map((c) => c.id), ['roma-domingo|2027-01-03']); // lo de ayer ya no sale
+});
+
+test('gente fija: el entrenador la pone en su panel y la web solo ofrece las plazas que quedan, todos los días', async () => {
+  const a = memoria();
+  const v = await cambiarGrupos({ grupo: 'metro-sabado', fijas: 3 }, a, AHORA);
+  assert.deepEqual(v.fijas.find((g) => g.id === 'metro-sabado'), { id: 'metro-sabado', sitio: 'Estadio Metropolitano', cuando: 'Sábados · 10:00', fijas: 3, capacidad: 4 });
+  assert.equal((await registrar(plaza, a, AHORA)).status, 201);
+  assert.equal((await registrar({ ...plaza, contacto: '600000002' }, a, AHORA)).cuerpo.codigo, 'llena');
+  assert.deepEqual(publico(a).llenas, ['metro-sabado|2027-01-02']);
+  assert.equal((await verGrupos(a, AHORA)).clases[0].detalle, 'Estadio Metropolitano · 1 de 1 plazas');
+  await cambiarGrupos({ grupo: 'roma-sabado', fijas: 4 }, a, AHORA); // completo sin que se haya apuntado nadie por la web
+  assert.deepEqual(publico(a).llenas.filter((id) => id.startsWith('roma-sabado')).slice(0, 2), ['roma-sabado|2027-01-02', 'roma-sabado|2027-01-09']);
+  for (const mal of [{ grupo: 'otro', fijas: 1 }, { grupo: 'metro-sabado', fijas: 5 }, { grupo: 'metro-sabado', fijas: -1 }, { grupo: 'metro-sabado', fijas: '2' }, {}]) assert.equal(await cambiarGrupos(mal, a, AHORA), null);
+  assert.deepEqual(a.gente, { 'metro-sabado': 3, 'roma-sabado': 4 });
+});
+
+test('mi plaza: con su llave la ve, cambia de día o la deja libre; sin ella, nada', async () => {
+  const a = memoria();
+  const alta = await registrar(plaza, a, AHORA); const llave = alta.cuerpo.plaza;
+  assert.match(llave, /^[0-9a-f-]{36}$/);
+  assert.deepEqual([misPlazas(a.datos, [llave, 'otra']), misPlazas(a.datos, [''])], [[llave], []]);
+  // el domingo está lleno: el cambio no sale y el sábado sigue siendo suyo
+  for (let i = 1; i <= 4; i += 1) await registrar({ ...plaza, grupo: 'metro-domingo', empieza: '2027-01-03', contacto: `61000000${i}` }, a, AHORA);
+  const lleno = await atenderSolicitud({ plaza: llave, grupo: 'metro-domingo', empieza: '2027-01-03' }, a, AHORA);
+  assert.deepEqual([lleno.status, lleno.cuerpo.codigo, lleno.solicitud, misPlazas(a.datos, [llave])], [409, 'llena', undefined, [llave]]);
+  // otro sábado: cambia de una vez, con llave nueva, y el día viejo queda libre
+  const cambio = await atenderSolicitud({ plaza: llave, grupo: 'metro-sabado', empieza: '2027-01-09' }, a, AHORA);
+  assert.deepEqual([cambio.status, a.datos.filter((r) => r.grupo === 'metro-sabado').map((r) => [r.nombre, r.contacto, r.empieza])], [200, [['Marta', '600 000 001', '2027-01-09']]]);
+  assert.notEqual(cambio.cuerpo.plaza, llave);
+  assert.equal(apunte(cambio.solicitud), 'Web, 28/12/2026. Cambia de día en el grupo de Estadio Metropolitano: del sábado 2 de enero al sábado 9 de enero a las 10:00.');
+  assert.doesNotMatch(JSON.stringify(cambio.cuerpo), /Marta|600/);
+  // la deja libre, a última hora
+  const tarde = Date.parse('2027-01-09T07:00:00Z');
+  const fuera = await atenderSolicitud({ plaza: cambio.cuerpo.plaza }, a, tarde);
+  assert.deepEqual([fuera.status, fuera.cuerpo, a.datos.some((r) => r.nombre === 'Marta' && r.grupo === 'metro-sabado')], [200, { ok: true }, false]);
+  assert.equal(apunte(fuera.solicitud), 'Web, 09/01/2027. Deja libre su plaza del grupo de Estadio Metropolitano: no viene el sábado 9 de enero. Avisa con menos de 24 h.');
+  for (const nada of [llave, 'x', '']) assert.deepEqual([(await atenderSolicitud({ plaza: nada }, a, AHORA)).status, (await atenderSolicitud({ plaza: nada }, a, AHORA)).cuerpo.codigo], [404, 'sin-plaza']);
+  // una clase que ya ha empezado no se toca
+  const otra = (await registrar(plaza, a, AHORA)).cuerpo.plaza;
+  assert.equal((await atenderSolicitud({ plaza: otra }, a, Date.parse('2027-01-02T09:00:00Z'))).status, 404);
+  assert.deepEqual([claseDe('metro-sabado|2027-01-02', AHORA).fecha, claseDe('metro-sabado|2027-01-02', Date.parse('2027-01-02T09:00:00Z')), claseDe('otro|2027-01-02', AHORA), claseDe(undefined, AHORA)], ['2027-01-02', null, null, null]);
+});
+
+test('calendario: con la llave, la cita lleva el enlace para cambiar de día; una llave rara no se cuela', () => {
+  const con = calendario('metro-sabado|2027-01-02', { ahora: AHORA, llave: '3f2b8c1e-0000-4000-8000-000000000000', origen: 'https://sml.test' });
+  assert.ok(con.split('\r\n').every((l) => Buffer.byteLength(l) <= 75));
+  assert.ok(con.replace(/\r\n /g, '').includes('aquí: https://sml.test/?plaza=metro-sabado%7C2027-01-02%7C3f2b8c1e-0000-4000-8000-000000000000\r\n'));
+  for (const llave of ['corta', 'x\r\nATTENDEE:mal@ejemplo.com', 'a'.repeat(80), null]) assert.doesNotMatch(calendario('metro-sabado|2027-01-02', { ahora: AHORA, llave }), /plaza=|ATTENDEE/);
 });
 
 // La función de verdad, con el almacén de Netlify en local y un Airtable de mentira: aquí no sale nada a internet.
@@ -137,7 +187,8 @@ test('función: guarda, avisa al CRM, no pisa fichas y reintenta si el CRM estab
     const real = { ...plaza, empieza: clase.fecha };
 
     const alta = await pide(real);
-    assert.deepEqual([alta.status, JSON.parse(alta.texto)], [201, { ok: true, registradas: 1 }]);
+    const { plaza: llave, ...resto } = JSON.parse(alta.texto);
+    assert.deepEqual([alta.status, resto, llave.length], [201, { ok: true, registradas: 1 }, 36]);
     assert.deepEqual(crm.map(([m, ruta, f]) => [m, ruta, f.Nombre, f.Estado]), [['POST', 'appPrueba/Contactos', 'Marta', 'Nuevo']]);
     assert.equal((await pide({ ...real, contacto: '+34600000001' })).status, 409);
     assert.equal(crm.length, 1);
@@ -162,12 +213,24 @@ test('función: guarda, avisa al CRM, no pisa fichas y reintenta si el CRM estab
     await pide(); assert.equal(crm.length, 4); // y no se repite
     assert.doesNotMatch(registro.join(' '), /Nora|6000/); // el registro interno no lleva datos personales
 
-    // Lo mismo que hace el panel del entrenador: ve a Marta con su día y libera su plaza.
-    const almacen = almacenGrupos(); const [dia] = paraEntrenador(await almacen.leer()).clases;
-    assert.deepEqual([dia.id, dia.personas.map((p) => p.nombre)], [clase.id, ['Marta']]);
-    await almacen.escribir(quitar(await almacen.leer(), dia.personas[0].envio));
-    assert.equal(paraEntrenador(await almacen.leer()).clases.length, 0);
-    assert.equal((await pide(real)).status, 201); // y puede volver a apuntarse
+    // Marta vuelve a la web: ve su plaza, cambia de día y después la deja libre. Todo queda anotado en su ficha, sin fichas nuevas.
+    modo = 'existe';
+    assert.deepEqual(JSON.parse((await pide(null, `?plazas=${llave},inventada`)).texto).mias, [llave]);
+    assert.equal('mias' in JSON.parse((await pide()).texto), false);
+    const [, siguiente] = proximasClases([GRUPOS_ACTIVOS[0]], 2);
+    const cambio = await pide({ plaza: llave, grupo: 'metro-sabado', empieza: siguiente.fecha });
+    assert.deepEqual([cambio.status, crm.length, crm[4][0], /Cambia de día/.test(crm[4][2].Notas)], [200, 5, 'PATCH', true]);
+    assert.doesNotMatch(cambio.texto, /Marta|6000/);
+    const almacen = almacenGrupos();
+    assert.deepEqual((await verGrupos(almacen)).clases.map((c) => [c.id, c.personas.map((p) => p.nombre)]), [[siguiente.id, ['Marta']]]); // lo ve el entrenador
+    const nueva = JSON.parse(cambio.texto).plaza;
+    assert.deepEqual([(await pide({ plaza: llave })).status, (await pide({ plaza: nueva })).status, crm.length, /Deja libre su plaza/.test(crm[5][2].Notas)], [404, 200, 6, true]);
+    modo = 'bien'; assert.equal((await pide(real)).status, 201); // y puede volver a apuntarse
+    const [dia] = (await verGrupos(almacen)).clases;
+    assert.equal((await cambiarGrupos({ quitar: dia.personas[0].envio }, almacen)).clases.length, 0);
+    await cambiarGrupos({ grupo: 'metro-sabado', fijas: 4 }, almacen);
+    assert.ok(JSON.parse((await pide()).texto).llenas.includes(clase.id)); // la gente fija que pone en su panel cierra el grupo en la web
+    assert.equal((await pide(real)).status, 409);
 
     const ics = await pide(null, `?clase=${encodeURIComponent(clase.id)}`);
     assert.deepEqual([ics.status, ics.tipo], [200, 'text/calendar; charset=utf-8']);

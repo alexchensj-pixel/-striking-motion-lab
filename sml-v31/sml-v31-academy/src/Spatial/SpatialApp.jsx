@@ -6,6 +6,7 @@ import {
 import { image, eci, entrenamientoMedia, fotosSesion } from '../Data/Media.js';
 import { existingPlans, kitInicio } from '../Data/Programs.js';
 import { gruposPorSitio } from '../Data/Grupos.js';
+import { leerPlazas, plazaDelEnlace } from '../Data/misPlazas.js';
 import { RUTAS } from '../Data/Legal.js';
 import CredentialGallery from './CredentialGallery.jsx';
 import Calendly from '../Experience/Reserva/Calendly.jsx';
@@ -178,6 +179,7 @@ function App() {
   const [showMore, setShowMore] = useState(false);
   const [showGroupFinder, setShowGroupFinder] = useState(false);
   const [apuntando, setApuntando] = useState(null); // grupo abierto con el formulario desplegado en la tarjeta
+  const [conPlaza, setConPlaza] = useState([]); // sitios donde esta persona ya tiene plaza
   const [personas, setPersonas] = useState(1); // para cuántos es la reserva del calendario
   const [activeService, setActiveService] = useState('individual');
   const [kitGloveColor, setKitGloveColor] = useState('black');
@@ -277,10 +279,19 @@ function App() {
       document.getElementById('planes-mensuales')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   };
+  useEffect(() => {
+    const ver = () => setConPlaza(leerPlazas().map((p) => p.clase.grupo.ubicacion));
+    ver();
+    window.addEventListener('sml:plazas', ver);
+    return () => window.removeEventListener('sml:plazas', ver);
+  }, []);
   // Llegada con enlace directo (/#calendario desde /metodo, /#empresas…): abre el bloque si hace falta y baja hasta él.
+  // Desde el calendario del móvil (/?plaza=…) se abre la plaza que esa persona tiene.
   useEffect(() => {
     document.documentElement.dataset.lista = 'si';
-    const pedido = window.location.hash.slice(1);
+    const plaza = plazaDelEnlace();
+    if (plaza) { setActiveService('grupos'); setApuntando(plaza.grupo.ubicacion); }
+    const pedido = plaza ? 'grupos' : window.location.hash.slice(1);
     const id = ['individual', 'parejas', 'grupos'].includes(pedido) ? 'entrenamiento' : pedido;
     if (!id || !document.getElementById(id)) return undefined;
     abrirOpcional(id);
@@ -290,7 +301,7 @@ function App() {
     const gestos = ['wheel', 'touchstart', 'keydown', 'mousedown'];
     gestos.forEach((gesto) => window.addEventListener(gesto, parar, { passive: true }));
     const ir = () => {
-      const nodo = document.getElementById(id);
+      const nodo = (plaza && document.getElementById('grupos-abiertos')) || document.getElementById(id);
       if (quieto) (nodo?.querySelector(':scope > details[data-principal]') || nodo)?.scrollIntoView({ block: 'start', behavior: 'instant' });
     };
     const tiempos = [0, 250, 700, 1500].map((ms) => window.setTimeout(ir, ms));
@@ -524,7 +535,7 @@ function App() {
           <Modalidad activa={activeService === 'grupos'}>
             <article className="format-detail-card format-detail-card--group">
               <div className="format-detail-media">{activeService === 'grupos' && <video autoPlay muted loop playsInline webkit-playsinline="true" preload="metadata" poster="/Grupo_parejas_poster.jpg" aria-label="Vídeo de entrenamiento al aire libre en grupo reducido"><source src="/Grupo_parejas_12s_safari.mp4" type="video/mp4" /></video>}<span>ENTRENAMIENTO EN EQUIPO · MÁXIMO 4 PERSONAS</span></div>
-              <div className="format-detail-copy"><p className="eyebrow">GRUPO REDUCIDO</p><h3>Entrena en equipo.</h3><div className="format-service-price">{money(groupFormat.precio)} <span>/ persona / sesión</span></div><p>Muay Thai, boxeo y kickboxing en grupos de hasta 4 personas. Puedes empezar desde cero: adapto los ejercicios a tu nivel y corrijo tu técnica durante la sesión.</p><p className="format-bonuses">Al mes: 55{'\u00a0'}€ con 1 día por semana · 95{'\u00a0'}€ con 2 días</p><div className="grupos-abiertos"><p>Grupos abiertos ahora</p>{gruposPorSitio.map((g) => { const abierto = apuntando === g.ubicacion; return <React.Fragment key={g.ubicacion}><button type="button" aria-expanded={abierto} onClick={() => setApuntando(abierto ? null : g.ubicacion)}><span><strong>{g.ubicacion}</strong><small>{g.cuando}</small></span><em>{abierto ? 'Cerrar' : 'Apuntarme'}</em></button>{abierto && <div className="gf grupos-abiertos__alta"><SpatialBoundary fallback={<p className="format-map-wait">No se ha podido abrir. Recarga la página y vuelve a intentarlo.</p>}><React.Suspense fallback={<p className="format-map-wait" role="status">Abriendo…</p>}><Apuntarse lista={g.grupos} onCancel={() => setApuntando(null)} /></React.Suspense></SpatialBoundary></div>}</React.Fragment>; })}</div><button type="button" className="format-group-toggle" aria-expanded={showGroupFinder} onClick={() => setShowGroupFinder((value) => !value)}>{showGroupFinder ? 'Cerrar mapa de grupos' : 'Buscar o pedir grupo en otra zona'} <span aria-hidden="true">{showGroupFinder ? '−' : '+'}</span></button><small>Sin permanencia · plazas sujetas a zona y disponibilidad. Si no hay grupo en tu zona, puedes apuntarte para formarlo.</small></div>
+              <div className="format-detail-copy"><p className="eyebrow">GRUPO REDUCIDO</p><h3>Entrena en equipo.</h3><div className="format-service-price">{money(groupFormat.precio)} <span>/ persona / sesión</span></div><p>Muay Thai, boxeo y kickboxing en grupos de hasta 4 personas. Puedes empezar desde cero: adapto los ejercicios a tu nivel y corrijo tu técnica durante la sesión.</p><p className="format-bonuses">Al mes: 55{'\u00a0'}€ con 1 día por semana · 95{'\u00a0'}€ con 2 días</p><div className="grupos-abiertos" id="grupos-abiertos"><p>Grupos abiertos ahora</p>{gruposPorSitio.map((g) => { const abierto = apuntando === g.ubicacion; return <React.Fragment key={g.ubicacion}><button type="button" aria-expanded={abierto} onClick={() => setApuntando(abierto ? null : g.ubicacion)}><span><strong>{g.ubicacion}</strong><small>{g.cuando}</small></span><em>{abierto ? 'Cerrar' : conPlaza.includes(g.ubicacion) ? 'Ver mi plaza' : 'Apuntarme'}</em></button>{abierto && <div className="gf grupos-abiertos__alta"><SpatialBoundary fallback={<p className="format-map-wait">No se ha podido abrir. Recarga la página y vuelve a intentarlo.</p>}><React.Suspense fallback={<p className="format-map-wait" role="status">Abriendo…</p>}><Apuntarse lista={g.grupos} onCancel={() => setApuntando(null)} /></React.Suspense></SpatialBoundary></div>}</React.Fragment>; })}</div><button type="button" className="format-group-toggle" aria-expanded={showGroupFinder} onClick={() => setShowGroupFinder((value) => !value)}>{showGroupFinder ? 'Cerrar mapa de grupos' : 'Buscar o pedir grupo en otra zona'} <span aria-hidden="true">{showGroupFinder ? '−' : '+'}</span></button><small>Sin permanencia · plazas sujetas a zona y disponibilidad. Si no hay grupo en tu zona, puedes apuntarte para formarlo.</small></div>
               {showGroupFinder && <div className="format-inline-map"><SpatialBoundary fallback={<p className="format-map-wait">No se ha podido abrir el mapa. <a href={waLink('Hola, quiero entrenar en un grupo reducido. ¿Qué grupos hay cerca de mi zona?')} target="_blank" rel="noopener noreferrer">Pregúntame por WhatsApp</a>.</p>}><React.Suspense fallback={<p className="format-map-wait" role="status">Abriendo el mapa…</p>}><GrupoFinder onClose={() => setShowGroupFinder(false)} onPlanes={() => { setShowGroupFinder(false); chooseService('individual'); }} onReservar={irAlCalendario} frecuencia={1} /></React.Suspense></SpatialBoundary></div>}
             </article>
           </Modalidad>

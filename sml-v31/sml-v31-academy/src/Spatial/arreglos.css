@@ -240,7 +240,7 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
 #tab-individual img, #service-pricing-panel > .format-detail-media img { object-position: 50% 38% !important; } /* sin cabezas cortadas */
 #tab-grupos img, .format-detail-card--group .format-detail-media video { object-position: 50% 100% !important; }
 #tab-grupos img { transform-origin: 34% 88%; scale: 1.7; } /* que se vea a las personas y no solo el cielo */
-.grupos-abiertos { width: 100%; }
+.grupos-abiertos { width: 100%; scroll-margin-top: 96px; }
 .spatial-chapter--pricing .grupos-abiertos > p { margin: 0 0 8px; color: #fff; font-size: 15px; font-weight: 700; line-height: 1.4; }
 .grupos-abiertos > button { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 60px; margin: 0; padding: 10px 14px; box-sizing: border-box; border: 1px solid rgba(224,90,43,.5); border-radius: 4px; background: rgba(224,90,43,.09); color: #f4f1ec; font: inherit; text-align: left; cursor: pointer; }
 .grupos-abiertos > button:not(:first-of-type) { margin-top: 8px; }

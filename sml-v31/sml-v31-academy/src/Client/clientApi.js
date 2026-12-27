@@ -326,16 +326,14 @@ export async function getAdminClient(contactoId) {
   return body.client;
 }
 
-// Apuntados a los grupos desde la web. Quitar a alguien devuelve la lista ya al día.
-async function grupos(ruta, opciones) {
+// Apuntados a los grupos desde la web. Sin cambio, solo los lee; con { quitar } o { grupo, fijas }, lo cambia y devuelve la lista ya al día.
+export async function adminGroups(cambio) {
   const token = await getAccessToken();
-  const res = await fetch(`${API_BASE}/admin/groups${ruta}`, { ...opciones, headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' }, cache: 'no-store', credentials: 'omit' });
+  const res = await fetch(`${API_BASE}/admin/groups`, { ...(cambio && { method: 'POST', body: JSON.stringify(cambio) }), headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' }, cache: 'no-store', credentials: 'omit' });
   const body = res.ok ? await res.json().catch(() => null) : null;
   if (body?.data !== 'groups' || !body.groups) throw new ClientApiError(res.status === 403 ? 'forbidden' : 'request-failed');
   return body.groups;
 }
-export const getAdminGroups = () => grupos('');
-export const removeAdminGroupRequest = (envio) => grupos('/remove', { method: 'POST', body: JSON.stringify({ envio }) });
 
 export async function generateAdminRoutine(payload) {
   const token = await getAccessToken();

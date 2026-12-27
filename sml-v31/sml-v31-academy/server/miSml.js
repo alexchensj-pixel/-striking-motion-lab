@@ -7,7 +7,6 @@ export const RUTA_ADMIN_INFORME_SESION = '/api/mi-sml/admin/sessions/report';
 export const RUTA_ADMIN_ANALISIS = '/api/mi-sml/admin/movement-analysis';
 export const RUTA_ADMIN_PUBLICAR_ANALISIS = '/api/mi-sml/admin/movement-analysis/publish';
 export const RUTA_ADMIN_GRUPOS = '/api/mi-sml/admin/groups';
-export const RUTA_ADMIN_QUITAR_DE_GRUPO = '/api/mi-sml/admin/groups/remove';
 export const sinFuenteDeDatos = { async obtener() { return { estado: 'not-connected' }; } };
 
 export function tokenDe(authorization) {
@@ -24,8 +23,8 @@ export async function atender({ method, pathname, authorization, body }, { verif
   const informeSesionPost = method === 'POST' && pathname === RUTA_ADMIN_INFORME_SESION;
   const analisisPost = method === 'POST' && pathname === RUTA_ADMIN_ANALISIS;
   const publicarAnalisisPost = method === 'POST' && pathname === RUTA_ADMIN_PUBLICAR_ANALISIS;
-  const quitarDeGrupoPost = method === 'POST' && pathname === RUTA_ADMIN_QUITAR_DE_GRUPO;
-  if (method !== 'GET' && !quitarDeGrupoPost && !generarRutinaPost && !publicarRutinaPost && !informeSesionPost && !analisisPost && !publicarAnalisisPost) return cuerpo(405, { error: 'method-not-allowed' }, { allow: [RUTA_ADMIN_GENERAR_RUTINA, RUTA_ADMIN_PUBLICAR_RUTINA, RUTA_ADMIN_INFORME_SESION, RUTA_ADMIN_ANALISIS, RUTA_ADMIN_PUBLICAR_ANALISIS].includes(pathname) ? 'POST' : 'GET' });
+  const gruposPost = method === 'POST' && pathname === RUTA_ADMIN_GRUPOS;
+  if (method !== 'GET' && !gruposPost && !generarRutinaPost && !publicarRutinaPost && !informeSesionPost && !analisisPost && !publicarAnalisisPost) return cuerpo(405, { error: 'method-not-allowed' }, { allow: [RUTA_ADMIN_GENERAR_RUTINA, RUTA_ADMIN_PUBLICAR_RUTINA, RUTA_ADMIN_INFORME_SESION, RUTA_ADMIN_ANALISIS, RUTA_ADMIN_PUBLICAR_ANALISIS].includes(pathname) ? 'POST' : 'GET' });
   const token = tokenDe(authorization);
   if (!token) return cuerpo(401, { error: 'unauthenticated' }, NO_AUTH);
 
@@ -78,13 +77,6 @@ export async function atender({ method, pathname, authorization, body }, { verif
       return cuerpo(500, { error: 'internal' });
     }
 
-    if (quitarDeGrupoPost) {
-      if (!isAdmin) return cuerpo(403, { error: 'forbidden' });
-      if (typeof body?.envio !== 'string' || !body.envio) return cuerpo(400, { error: 'invalid-input' });
-      const r = await fuente.quitarDeGrupo(body.envio);
-      return r ? cuerpo(200, { session: 'valid', data: 'groups', groups: r }) : cuerpo(404, { error: 'not-found' });
-    }
-
     if (generarRutinaPost) {
       if (!isAdmin) return cuerpo(403, { error: 'forbidden' });
       if (!body || typeof body !== 'object' || Array.isArray(body)) return cuerpo(400, { error: 'invalid-input' });
@@ -112,7 +104,9 @@ export async function atender({ method, pathname, authorization, body }, { verif
 
     if (pathname === RUTA_ADMIN_GRUPOS) {
       if (!isAdmin) return cuerpo(403, { error: 'forbidden' });
-      return cuerpo(200, { session: 'valid', data: 'groups', groups: await fuente.listarGrupos() });
+      if (gruposPost && (!body || typeof body !== 'object' || Array.isArray(body))) return cuerpo(400, { error: 'invalid-input' });
+      const r = await (gruposPost ? fuente.cambiarGrupos(body) : fuente.verGrupos());
+      return r ? cuerpo(200, { session: 'valid', data: 'groups', groups: r }) : cuerpo(404, { error: 'not-found' });
     }
 
     const m = /^\/api\/mi-sml\/admin\/clients\/([^/]+)$/.exec(pathname || '');

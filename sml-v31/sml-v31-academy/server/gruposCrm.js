@@ -2,7 +2,7 @@
 // Así el cliente termina en la web y no tiene que escribir a nadie.
 // Regla: una ficha que ya existe NUNCA se cambia; solo se le añade una línea en «Notas».
 import { CAPACIDAD } from './demand.js';
-import { diaNombre, fechaLarga, frecuenciaNombre, grupoActivo, relojMadrid, zonaNombre } from '../src/Data/Grupos.js';
+import { diaNombre, fechaLarga, frecuenciaNombre, grupoActivo, GRUPOS_ACTIVOS, relojMadrid, zonaNombre } from '../src/Data/Grupos.js';
 
 const esMail = (c) => c.includes('@');
 const nueve = (c) => c.replace(/\D/g, '').slice(-9);
@@ -12,12 +12,15 @@ const comillas = (t) => t.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
 const van = ({ dia, solicitudes: n }) => (n < 2 ? 'Es la primera persona en ese horario.' : `Ya son ${n}${n < CAPACIDAD ? ` de ${CAPACIDAD}` : ''} los ${diaNombre(dia).toLowerCase()}${/o$/.test(dia) ? 's' : ''}${n < CAPACIDAD ? '' : ': ya hay gente para el grupo'}.`);
 
-// Lo que lee el entrenador en «Notas»: qué ha pedido, cuándo y dónde.
+// Lo que lee el entrenador en «Notas»: qué ha pedido, cuándo y dónde. También si después cambia de día o deja su plaza.
 export function apunte(s) {
   const hoy = relojMadrid(Date.parse(s.fecha)).slice(0, 10).split('-').reverse().join('/');
-  const g = s.grupo && grupoActivo(s.grupo);
+  const g = GRUPOS_ACTIVOS.find((x) => x.id === s.grupo);
   const pide = g
-    ? [`Se apunta al grupo de ${g.ubicacion}. Empieza el ${fechaLarga(s.empieza)} a las ${g.hora}.`]
+    ? [s.deja ? `Deja libre su plaza del grupo de ${g.ubicacion}: no viene el ${fechaLarga(s.empieza)}.`
+      : s.antes ? `Cambia de día en el grupo de ${g.ubicacion}: del ${fechaLarga(s.antes.empieza)} al ${fechaLarga(s.empieza)} a las ${g.hora}.`
+        : `Se apunta al grupo de ${g.ubicacion}. Empieza el ${fechaLarga(s.empieza)} a las ${g.hora}.`,
+      s.tarde && 'Avisa con menos de 24 h.']
     : [`Busca grupo en ${zonaNombre(s.zona)}: ${enLista(s.dias)} a las ${s.hora}, ${frecuenciaNombre(s.frecuencia)}.`,
       s.sitio && `Sitio que le viene bien: ${s.sitio}.`,
       s.mejor && van(s.mejor)];
@@ -77,6 +80,7 @@ export async function guardarEnCrm(s) {
     if (!notas.includes(linea)) await airtable(`/${encodeURIComponent(ya.id)}`, 'PATCH', { Notas: notas ? `${notas}\n\n${linea}` : linea });
     return 'anotada';
   }
+  if (s.deja) return 'anotada'; // ya no hay ficha que anotar: no se crea una para alguien que no viene
   const campos = ficha(s);
   try { await airtable('', 'POST', campos); }
   catch (error) {

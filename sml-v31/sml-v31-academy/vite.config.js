@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { readFileSync } from 'node:fs';
-import { agregar, calendario, registrar } from './server/demand.js';
+import { agregar, atenderSolicitud, calendario, misPlazas } from './server/demand.js';
 import { atender, cabeceras } from './server/miSml.js';
 import { configurado, crearVerificador } from './server/miSmlAuth.js';
 import * as airtable from './server/miSmlAirtable.js';
@@ -17,15 +17,15 @@ const devGrupos = () => {
     name: 'sml-dev-grupos',
     configureServer(server) {
       server.middlewares.use('/api/grupos', (req, res) => {
-        const clase = new URL(req.url || '/', 'http://local').searchParams.get('clase');
-        if (req.method === 'GET' && clase) { const ics = calendario(clase); if (!ics) return send(res, 404, { error: 'Esa clase no existe.' }); res.setHeader('content-type', 'text/calendar; charset=utf-8'); return res.end(ics); }
-        if (req.method === 'GET') return send(res, 200, agregar(registros));
+        const q = new URL(req.url || '/', 'http://local').searchParams; const clase = q.get('clase');
+        if (req.method === 'GET' && clase) { const ics = calendario(clase, { llave: q.get('plaza'), origen: `http://${req.headers.host}` }); if (!ics) return send(res, 404, { error: 'Esa clase no existe.' }); res.setHeader('content-type', 'text/calendar; charset=utf-8'); return res.end(ics); }
+        if (req.method === 'GET') return send(res, 200, { ...agregar(registros), mias: misPlazas(registros, (q.get('plazas') || '').split(',')) });
         if (req.method !== 'POST') return send(res, 405, { error: 'Método no permitido.' });
         let raw = '';
         req.on('data', (c) => { raw += c; });
         req.on('end', async () => {
           let body = null; try { body = JSON.parse(raw); } catch { /* inválido */ }
-          const r = await registrar(body, almacen);
+          const r = await atenderSolicitud(body, almacen);
           send(res, r.status, r.cuerpo);
         });
       });
