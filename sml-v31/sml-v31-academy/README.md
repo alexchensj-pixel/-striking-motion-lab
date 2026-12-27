@@ -198,14 +198,17 @@ NAVEGADOR → MI SML → clientApi.js → GET /api/mi-sml/me → valida la sesi�
 - **Una sola capa en el frontend** (`clientApi.js`): habla solo con `/api/mi-sml/me`, con el token en la cabecera `Authorization` (nunca en la URL).
 - **Variables** (ver `.env.example`): públicas `VITE_AUTH0_DOMAIN`, `VITE_AUTH0_CLIENT_ID`, `VITE_AUTH0_AUDIENCE`; de servidor (sin `VITE_`) `AUTH0_DOMAIN`, `AUTH0_AUDIENCE`. Sin secretos en el navegador.
 - **Auth0 (externo)**: aplicación SPA con *Allowed Callback URLs*, *Allowed Logout URLs* y *Allowed Web Origins* = `https://<dominio>/mi-sml` (y `http://localhost:5173/mi-sml`); una **API** registrada con su *Identifier* (= audiencia) y algoritmo RS256. Recomendado un dominio propio de Auth0 (restauración silenciosa de sesión en Safari/Firefox).
-- **Pruebas**: `npm run test:mi-sml` (lógica de autorización, sin red ni dependencias).
+- **Pantallas**: `MiSMLDashboard` (la ficha: la del alumno y la del entrenador), `LearnerExperience` (entrenador IA), `Rutina`, `Demo3D`. El diseño está en `miSml.css` y `learner-experience.css`; lo añadido después, en `mejoras.css`.
+- **Para verla sin entrar**: `/mi-sml?ejemplo` y `/mi-sml?ejemplo=nuevo`, con datos inventados. Solo en las vistas previas y en local.
+- **Pruebas**: `npm run test:mi-sml` (lógica de autorización, sin red ni dependencias) y `npm run test:mi-sml-all` (todas).
 
 ## SML Academy (`/academia`)
 
 Curso de boxeo y Muay Thai desde cero: 4 semanas, 16 lecciones y 4 entrenamientos guiados. Qué contiene, cómo está pensado y qué falta por grabar: [`ACADEMY.md`](ACADEMY.md).
 
 - **Textos**: todo el curso sale de `server/academyContent.mjs`. El entrenador de MI SML lee del mismo archivo.
-- **Pantallas**: `src/Academy/` (`Curso` inicio, `Leccion`, `Entreno`, `Reproductor`, `Cronometro`). No carga la escena 3D.
+- **Pantallas**: `src/Academy/` (`Academia` inicio, `Programa` temario, `Leccion`, `Entreno`). El diseño está en `academia.css`; lo añadido después, en `mejoras.css`. No carga la escena 3D.
+- **Laboratorio 3D**: `/guardia-3d.html` (`src/guardia3d.jsx`). Se abre también dentro de las lecciones y de MI SML con `?embed=1&move=<técnica>`. El muñeco, en [`scripts/muneco/LEEME.md`](scripts/muneco/LEEME.md).
 - **Vídeos**: `src/Assets/Video/academy/`. Los clips cortos se recortan de los originales con `node scripts/clips-academy.mjs` (necesita ffmpeg). Los originales que ya no salen en la web y los dibujos sin rótulos están en `material/`.
 - **Progreso**: se guarda en el dispositivo y, con la sesión de MI SML iniciada, también en la ficha del alumno (`/api/academy/progress`).
-- **Pruebas**: `npm run test:academy`.
+- **Pruebas**: `npm run test:academy` y, para el laboratorio, `npm run test:combat`.

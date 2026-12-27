@@ -79,12 +79,6 @@
   to = "/index.html"
   status = 200
 
-# El laboratorio 3D antiguo: ahora cada técnica se gira desde su lección y desde Mi SML.
-[[redirects]]
-  from = "/guardia-3d.html"
-  to = "/academia?lesson=La%20guardia"
-  status = 301
-
 # Los archivos y directorios estáticos existentes se sirven antes de esta regla.
 # Cualquier otra URL inexistente debe devolver un 404 HTTP real.
 [[redirects]]

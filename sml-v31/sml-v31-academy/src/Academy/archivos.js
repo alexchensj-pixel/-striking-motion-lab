@@ -10,4 +10,3 @@ export const enFrase = (lista, mayuscula) => {
   const nombres = lista.map((l, i) => (l.tipo || (mayuscula && !i) ? l.nombre : l.nombre.toLocaleLowerCase('es')));
   return nombres.join(nombres.some((n) => n.includes(' y ')) ? ', y ' : ' y ');
 };
-export const enlaceLeccion = (leccion) => `/academia?lesson=${encodeURIComponent(leccion.title)}`;

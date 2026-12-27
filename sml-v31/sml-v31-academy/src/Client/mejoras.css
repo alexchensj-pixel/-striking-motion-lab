@@ -1,0 +1,42 @@
+/* Mejoras de Mi SML. El diseño es el de miSml.css y learner-experience.css; aquí van solo las piezas nuevas, hechas con sus mismos colores, letras y bordes. */
+.msml{scroll-padding-top:16px}
+.msml a.msml__btn{text-decoration:none}
+.msml__hero-actions{display:flex;flex-wrap:wrap;gap:0 10px}
+.msml__note+.msml__hero-actions{gap:10px}
+.msml__student-focus .msml__refresh{justify-self:start;margin-top:4px}
+.msml__section .msml__refresh{justify-self:start;margin-top:0}
+.msml__student-focus .msml__analysis-fields{margin-top:4px;border-top:1px solid rgba(255,255,255,.1)}
+.msml__student-focus .msml__analysis-field p{max-width:none;margin:0;color:var(--fg,#f5f5f5)}
+.msml__example{margin:0;padding:10px 14px;border:1px dashed rgba(232,90,36,.6);border-radius:12px;color:#c0c3ca;font-size:.875rem;line-height:1.6}
+.msml__example a{color:#f5f5f5}
+
+/* Ver en 3D: un botón por técnica; al tocarlo se abre la demostración ahí mismo */
+.msml__en3d{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:6px}
+.msml .msml-ai-visual-tabs button,.msml .msml-ai-visual-head button{min-height:40px;padding:8px 14px;font-size:12px}
+.msml-ai-visual-head button{border:1px solid rgba(255,255,255,.16);border-radius:999px;background:transparent;color:#c8cbd0;font:inherit;cursor:pointer;white-space:nowrap}
+.msml-ai-visual-tabs button:hover,.msml-ai-visual-head button:hover{border-color:#e05a2b;color:#fff}
+.msml__analysis-card .msml-ai-visual-demo,.msml__student-focus .msml-ai-visual-demo,.msml__routine-card .msml-ai-visual-demo{margin-top:14px}
+.msml .msml-ai-visual-demo>p{color:rgba(255,255,255,.66);font-size:12px}
+.msml .msml-ai-visual-head span{font-size:10px}
+
+/* La rutina se va marcando */
+.msml__routine-content--live{display:grid;gap:20px;white-space:normal}
+.msml__routine-content--live section{display:grid;gap:4px}
+.msml__routine-content--live h4{margin:0 0 4px;font-size:1rem;font-weight:700}
+.msml__routine-content--live h5{margin:8px 0 2px;color:#f08b62;font-size:.8rem;font-weight:600}
+.msml__routine-content--live p{margin:0;color:#c0c3ca}
+.msml__routine-content--live label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);line-height:1.55;cursor:pointer}
+.msml__routine-content--live input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--msml-orange);color-scheme:dark}
+.msml__routine-content--live input:checked+span{color:#9da1a8}
+
+/* Entrenador IA */
+.msml-ai-welcome .msml-learn__ai-mark{margin:0 auto}
+.msml-ai-exercise-card-head h3{margin-top:4px}
+.msml-ai-exercise-card .msml-ai-exercise-dose{margin:0;color:#dcdde0;line-height:1.5}
+.msml-ai-exercise-body :is(li,p) strong:not(:first-child),.msml-ai-exercise-body li strong{display:inline;margin:0;color:#fff;font-size:inherit;letter-spacing:0}
+.msml-ai-source{display:inline-block;padding:1px 7px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#c0c3ca;font-size:11px}
+.msml .msml-ai-disclaimer{color:rgba(255,255,255,.62);font-size:12px}
+.msml-ai-disclaimer a,.msml-ai-disclaimer button{padding:0;border:0;background:none;color:#e7e8eb;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.msml .msml-learn__error{margin:0 14px 14px}
+.msml .msml-ai-message>span{color:rgba(255,255,255,.6);font-size:10px}
+@media(max-width:600px){.msml .msml-ai-exercise-state{font-size:9px}}

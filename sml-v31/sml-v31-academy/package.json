@@ -10,11 +10,12 @@
     "test:mi-sml": "node --test server/miSml.test.mjs",
     "test:mi-sml-auth": "node --test server/miSmlAuth.test.mjs",
     "test:mi-sml-airtable": "node --test server/miSmlAirtable.test.mjs",
-    "test:mi-sml-all": "npm run test:mi-sml && npm run test:mi-sml-auth && npm run test:mi-sml-airtable && npm run test:mi-sml-routines && npm run test:academy && npm run test:academy-progress && npm run test:alumno",
+    "test:mi-sml-all": "npm run test:mi-sml && npm run test:mi-sml-auth && npm run test:mi-sml-airtable && npm run test:mi-sml-routines && npm run test:academy && npm run test:academy-progress && npm run test:alumno && npm run test:combat",
     "test:mi-sml-routines": "node --test server/miSmlRutinas.test.mjs",
     "test:academy": "node --test server/academyContent.test.mjs",
     "test:academy-progress": "node --test server/academyProgress.test.mjs",
-    "test:alumno": "node --test server/miSmlAlumno.test.mjs"
+    "test:alumno": "node --test server/miSmlAlumno.test.mjs",
+    "test:combat": "node --test server/combatMoves.test.mjs"
   },
   "dependencies": {
     "@auth0/auth0-spa-js": "^2.1.3",

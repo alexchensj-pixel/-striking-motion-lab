@@ -13,7 +13,7 @@
 // `quita`: tramo que se salta porque el cuerpo está quieto. `funde`: segundos del final que se mezclan con los de antes de `de`, para que
 // un trozo corto se repita sin que se note el corte. `px`: ancho (600 si no se indica).
 // `foto`: segundo de la portada; `cerca`: centro y ancho de su miniatura, solo en los que se usan en un entrenamiento.
-// `pasos`: fotos de cada paso (`id-1`, `id-2`…): segundo del clip y encuadre. `mini`: imagen de la lección en el temario.
+// `pasos`: fotos de cada paso (`id-1`, `id-2`…): segundo del clip y encuadre.
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -30,26 +30,26 @@ export const CLIPS = {
     [4.133, 7.99, 'La pierna trasera mirando un poco hacia fuera en diagonal para permitirnos patear más rápido y el pie de alante hacia delante', 5.933],
     [8.467, 12.32, 'Bajamos un poco nuestro centro de gravedad flexionando un poco las rodillas y trata como si te pusieras una cinta alrededor de tu cabeza y los codos cerrados tocando las costillas para protegernos la zona media', 10.733],
     [13.067, 18.9, 'Cargamos el 70-80% de nuestro peso en la pierna de atrás de manera que la pierna delante la tenemos más ligera lo que nos permite bloquear más facil las low kick o mantener distancia con el teep', 15],
-  ], pasos: [[2.64, 40, 57.8, 38], [5.94, 39, 66.5, 28], [12.07, 41, 53.5, 27], [26.54, 41, 57.8, 38]], mini: ['guardia', 15, 41, 57.3, 31] },
+  ], pasos: [[2.64, 40, 57.8, 38], [5.94, 39, 66.5, 28], [12.07, 41, 53.5, 27], [26.54, 41, 57.8, 38]] },
   'desplazamientos': { v: 'desplazamientos', de: 0.1, a: 5.5, en: [50, 40.25, 83.5], px: 960, foto: 3.067, rotulos: [
     [0.1, 5.5, 'Para desplazarme primero se mueve el pie más cercano a la dirección hacia la que vas. Después acompaña el otro pie para recuperar la postura.'],
-  ], pasos: [[2.97, 46, 57.5, 38], [3.44, 48, 57.5, 38]], mini: ['desplazamientos', 3.07, 46, 57.3, 31] },
+  ], pasos: [[2.97, 46, 57.5, 38], [3.44, 48, 57.5, 38]] },
   'jab-1': { v: 'jab-1', de: 0, a: 11.6, en: [50, 41.25, 88], px: 720, foto: 1.9, rotulos: [
     [0, 2.2, 'Avanzamos con un pasito corto mientras sacamos el jab con la mano delantera como si tratáramos de impulsarnos hacia delante', 1.9],
     [3.533, 7.07, 'Los nudillos deben de quedar alineado con tu hombro a la altura de tu barbilla para cubrirte el mentón', 4.6],
     [7.733, 11.6, 'Y giramos ligeramente el puño al final para poder conectar con los 2 primeros nudillos (dedo corazón e índice)', 9.5],
-  ], pasos: [[1.57, 45, 58.2, 42], [7.17, 40, 51.5, 30], [12.47, 36, 50.5, 24], [14.04, 50, 65.5, 30]], mini: ['jab', 2, 43, 58.3, 38] },
+  ], pasos: [[1.57, 45, 58.2, 42], [7.17, 40, 51.5, 30], [12.47, 36, 50.5, 24], [14.04, 50, 65.5, 30]] },
   'jab-2': { v: 'jab-2', de: 0, a: 5.7, en: [57, 65.25, 62], px: 720, foto: 2.433, rotulos: [
     [0, 5.7, 'Mantén tu rodilla por detrás de tu pie adelantado. Doy un pasito corto acompañando el jab'],
   ], pasos: [[2.44, 39, 69, 27]] },
   'cross': { v: 'cross-1', de: 0, a: 8.5, en: [50, 43, 95], px: 720, foto: 1, rotulos: [
     [0, 3.67, 'Empujo la fuerza con el hombro derecho hacia delante metiendo cintura y rodando el golpe de manera que mi brazo quede en extensión completa', 1.5],
     [4, 8.5, 'La fuerza empieza empujando el suelo con la pierna trasera. Secuencia: 1. Empuje del pie trasero. 2. Giro de cadera. 3. Rotación del torso. 4. Sale el hombro. 5. Extensión del brazo. 6. Impacto.', 5.5],
-  ], pasos: [[11.74, 31, 70.5, 28], [11.8, 33, 62.5, 32], [11.87, 36, 54, 30], [12.1, 38, 61.5, 46]], mini: ['cross', 1, 38, 61.8, 40] },
+  ], pasos: [[11.74, 31, 70.5, 28], [11.8, 33, 62.5, 32], [11.87, 36, 54, 30], [12.1, 38, 61.5, 46]] },
   'crochet': { v: 'crochet', de: 0, a: 10, en: [50.3, 43.75, 89.5], px: 960, foto: 2, rotulos: [
     [0, 3.03, 'Empuja el suelo con el pie delantero y gira la cadera, transfiriendo el peso del pie adelantado al pie de atrás', 2],
     [4.533, 10, 'El brazo debe de estar a la altura de tu barbilla aprox'],
-  ], pasos: [[1.24, 44, 70.5, 24], [1.4, 42, 64, 38], [7.2, 39, 57, 26]], mini: ['crochet', 5.267, 41, 63.3, 33] },
+  ], pasos: [[1.24, 44, 70.5, 24], [1.4, 42, 64, 38], [7.2, 39, 57, 26]] },
   'crochet-atras': { v: 'crochet-atras', de: 0, a: 7.1, en: [50, 42, 87], px: 960, foto: 2.932, rotulos: [
     [0, 3.63, 'La potencia viene de la cadena: pie → cadera → torso → brazo'],
     [3.7, 7.1, '1. Gira el pie trasero. 2. La cadera rota fuerte. 3. El hombro derecho acompaña el golpe. No empujes el golpe solo con el brazo', 4.933],
@@ -57,17 +57,17 @@ export const CLIPS = {
   'teep': { v: 'teep', de: 0, a: 6.6, en: [50, 41.25, 96], px: 960, foto: 1.4, rotulos: [
     [0, 1.77, '1. Cargo el 80-90% de mi peso en el pie de atrás inclinando ligeramente mi tronco hacia atrás para poder mantenerme en equilibrio y levanto el pie adelantado de manera que mi rodilla esté a la altura de mi cintura', 1.4],
     [2, 6.6, '2. Estiro la pierna tratando de impactar con la bola del pie con un golpe seco'],
-  ], pasos: [[1, 57, 62, 40], [1.4, 54.5, 60, 35], [9.47, 41, 57.6, 58], [9.84, 54.5, 58, 36]], mini: ['teep', 1.967, 41, 57.8, 58] },
+  ], pasos: [[1, 57, 62, 40], [1.4, 54.5, 60, 35], [9.47, 41, 57.6, 58], [9.84, 54.5, 58, 36]] },
   'low-kick': { v: 'low-kick', de: 0, a: 14.9, en: [50, 45.75, 97], px: 960, foto: 9.434, rotulos: [
     [0, 14.9, 'Para pegar una low kick avanzamos con el pie adelantado saliendo en diagonal hacia fuera cargando el 90% de nuestro peso en esa pie'],
-  ], pasos: [[6.8, 46, 64, 58], [7, 40.5, 67, 23], [9.4, 31, 60.4, 42], [10.9, 30, 60.5, 44]], mini: ['low-kick', 9.434, 33, 60.4, 37] },
+  ], pasos: [[6.8, 46, 64, 58], [7, 40.5, 67, 23], [9.4, 31, 60.4, 42], [10.9, 30, 60.5, 44]] },
   'middle-kick': { v: 'middle-kick', de: 0, a: 15.9, en: [50.5, 41.25, 94], px: 960, foto: 2.25, rotulos: [
     [0, 3.53, '1. Avanzo con el pie adelantado'], [3.6, 7.13, '2. Me elevo de puntillas'], [7.333, 10.13, '3. Meto y roto la cintura hacia la dirección de la patada'], [10.267, 15.37, '4. Suelto la pierna'],
-  ], pasos: [[2.24, 47, 58.7, 40], [5.64, 47, 66, 24], [7.7, 47, 58.7, 40], [14.5, 57, 58.7, 40]], mini: ['middle-kick', 14.5, 57, 58.5, 36] },
+  ], pasos: [[2.24, 47, 58.7, 40], [5.64, 47, 66, 24], [7.7, 47, 58.7, 40], [14.5, 57, 58.7, 40]] },
   'rodillas': { v: 'rodillas', de: 0, a: 11.8, en: [50, 43.25, 93.5], px: 960, foto: 2.8, rotulos: [
     [0, 2.87, 'Avanzo con el pie adelantado mientras me elevo de puntillas cargando el 60-70% del peso en ese pie', 2.8],
     [3.5, 11.8, 'Meto cintura e impacto con la rodilla tratando de “afilar” mi rodilla tocando mi trasero con el talón'],
-  ], pasos: [[2.8, 39.5, 61, 52], [6.74, 42, 61, 50], [9.94, 42, 61, 32], [11.64, 39.5, 61, 52]], mini: ['rodillas', 5.3, 43, 61, 44] },
+  ], pasos: [[2.8, 39.5, 61, 52], [6.74, 42, 61, 50], [9.94, 42, 61, 32], [11.64, 39.5, 61, 52]] },
   // Trozos cortos y de cerca de esos mismos vídeos, para los entrenamientos.
   'desplazamientos-serie': { v: 'desplazamientos', de: .3, a: 5, funde: .2, en: [42, 57.3, 34], px: 720, foto: 3.07, cerca: [45, 57.5, 38] },
   'cross-serie': { v: 'cross-1', de: .2, a: 5, quita: [1.633, 3.767], funde: .2, en: [37, 61.3, 43], px: 720, foto: 1, cerca: [38, 61.5, 46] },
@@ -85,14 +85,14 @@ export const CLIPS = {
   'nivel-1': { v: 'sincronizacion', de: 2.5, a: 4.667, en: [54, 62, 52], foto: 3.6, cerca: [53, 60, 38] },
   'nivel-2': { v: 'sincronizacion', de: 5.033, a: 7.8, en: [53, 62, 54], foto: 5.2, cerca: [52, 59, 40] },
   'nivel-3': { v: 'sincronizacion', de: 8.967, a: 13.967, en: [54, 62, 56], foto: 9.3, cerca: [53, 60, 42] },
-  'nivel-4': { v: 'sincronizacion', de: 16.267, a: 19.833, en: [59, 62, 58], foto: 17.45, cerca: [60, 60, 42], pasos: [[.4, 63, 60.3, 44], [.77, 63, 60.3, 44], [1.13, 64, 60.3, 44], [1.67, 66, 60.3, 44]], mini: ['combinaciones', 17.03, 62, 60, 46] },
+  'nivel-4': { v: 'sincronizacion', de: 16.267, a: 19.833, en: [59, 62, 58], foto: 17.45, cerca: [60, 60, 42], pasos: [[.4, 63, 60.3, 44], [.77, 63, 60.3, 44], [1.13, 64, 60.3, 44], [1.67, 66, 60.3, 44]] },
   'nivel-5': { v: 'sincronizacion', de: 23.167, a: 26.2, en: [55, 62, 60], foto: 25.15, cerca: [54, 60, 42] },
-  'uppercut': { v: 'transferencia', de: 40.1, a: 44.067, en: [50, 57, 50], foto: 42.03, cerca: [50, 52, 32], pasos: [[1.55, 51, 57.8, 44], [1.67, 51, 57.8, 44], [1.8, 52, 57.8, 44], [1.93, 53, 57.8, 44]], mini: ['uppercut', 42.03, 52, 57, 40] },
+  'uppercut': { v: 'transferencia', de: 40.1, a: 44.067, en: [50, 57, 50], foto: 42.03, cerca: [50, 52, 32], pasos: [[1.55, 51, 57.8, 44], [1.67, 51, 57.8, 44], [1.8, 52, 57.8, 44], [1.93, 53, 57.8, 44]] },
   'uppercut-lado': { v: 'sincronizacion', de: 21.4, a: 22.733, en: [54, 62, 56], foto: 21.9 },
-  'pivote': { v: 'transferencia', de: 47.367, a: 53, en: [52, 57, 54], foto: 49.17, pasos: [[1.1, 58, 57.5, 42], [1.7, 52, 58, 42], [2, 45, 58, 42], [2.3, 40, 58, 42]], mini: ['salir', 49.17, 53, 57.5, 40] },
+  'pivote': { v: 'transferencia', de: 47.367, a: 53, en: [52, 57, 54], foto: 49.17, pasos: [[1.1, 58, 57.5, 42], [1.7, 52, 58, 42], [2, 45, 58, 42], [2.3, 40, 58, 42]] },
   'paso-lateral-jab': { v: 'transferencia', de: 55.367, a: 58.5, en: [44, 57, 52], foto: 56.13, pasos: [[.7, 38, 58, 42]] },
-  'bloqueo': { v: 'rutina', de: 24.3, a: 27.267, en: [53, 59, 90], foto: 25.6, cerca: [50, 52, 70], pasos: [[1, 50, 56.5, 100], [1.23, 50, 56.5, 100], [1.6, 50, 56.5, 100], [2, 50, 56.5, 100]], mini: ['bloqueo', 25.53, 48, 59, 94] },
-  'manos-y-piernas': { v: 'rutina', de: 32.267, a: 37.233, en: [29, 57, 54], foto: 33.7, cerca: [26, 53, 38], pasos: [[.35, 26, 54, 42], [1.03, 25, 54, 42], [1.43, 22, 54, 42], [1.8, 24, 54, 42]], mini: ['manos-y-piernas', 33.7, 22, 55, 40] },
+  'bloqueo': { v: 'rutina', de: 24.3, a: 27.267, en: [53, 59, 90], foto: 25.6, cerca: [50, 52, 70], pasos: [[1, 50, 56.5, 100], [1.23, 50, 56.5, 100], [1.6, 50, 56.5, 100], [2, 50, 56.5, 100]] },
+  'manos-y-piernas': { v: 'rutina', de: 32.267, a: 37.233, en: [29, 57, 54], foto: 33.7, cerca: [26, 53, 38], pasos: [[.35, 26, 54, 42], [1.03, 25, 54, 42], [1.43, 22, 54, 42], [1.8, 24, 54, 42]] },
   'rodilla-y-crochet': { v: 'rutina', de: 46.6, a: 48.9, en: [23, 59, 46], foto: 47.35, pasos: [[1.3, 18, 59.5, 35]] },
   'fuerza': { v: 'transferencia', de: 0, a: 38.85, entero: true },
 };
@@ -146,6 +146,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const miniatura = (segundo, encuadre, alto, nombre) => imagen(segundo, `${recorte(encuadre, alto, wh)},${luz}scale=240:${240 * alto}:flags=lanczos,unsharp=5:5:.6`, ['-c:v', 'libwebp', '-quality', 82], `${nombre}.webp`);
     if (c.cerca) miniatura(c.foto, c.cerca, 1, id);
     c.pasos?.forEach(([t, ...encuadre], i) => miniatura(enOriginal(c, Math.floor(t * 30 + 1e-6) / 30), encuadre, 1, `${id}-${i + 1}`)); // el mismo fotograma en el que se para el vídeo
-    if (c.mini) miniatura(c.mini[1], c.mini.slice(2), 1.25, `mini-${c.mini[0]}`);
   }
 }

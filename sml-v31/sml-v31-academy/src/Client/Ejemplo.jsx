@@ -1,5 +1,4 @@
-import Alumno from './Alumno.jsx';
-import Marco from './Marco.jsx';
+import { Cabecera, ClientView } from './MiSMLDashboard.jsx';
 
 // La zona del alumno con datos inventados, para verla sin cuenta. Solo existe en las vistas previas (ver MiSML.jsx).
 const dia = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -21,12 +20,13 @@ const CON_CLASES = {
 };
 const CHARLA = [
   { role: 'user', at: 'ejemplo-1', text: 'Hoy tengo 20 minutos y no tengo saco. ¿Qué hago?' },
-  { role: 'assistant', at: 'ejemplo-2', text: 'Con 20 minutos y sin material te da para el **low kick** en sombra y un poco de jab.\n\n### EJERCICIO 1: Jab con pasito\n**DOSIS:** 3 rondas de 2 minutos, 1 de descanso\n- El pasito y la mano salen a la vez.\n- La otra mano no se mueve de la mejilla.\n\n### EJERCICIO 2: Low kick en diagonal\n**DOSIS:** 3 series de 8 por lado\n1. Sal en diagonal con el pie de delante.\n2. Patea sin bajar las manos.\n3. Vuelve a la guardia antes de repetir.\n\nPatea a la altura que controles.' },
+  { role: 'assistant', at: 'ejemplo-2', text: 'Con 20 minutos y sin material te da para el **low kick** en sombra y un poco de jab.\n\n## EJERCICIO: Jab con pasito\n**DOSIS:** 3 rondas de 2 minutos, 1 de descanso\n- El pasito y la mano salen a la vez.\n- La otra mano no se mueve de la mejilla.\n\n## EJERCICIO: Low kick en diagonal\n**DOSIS:** 3 series de 8 por lado\n1. Sal en diagonal con el pie de delante.\n2. Patea sin bajar las manos.\n3. Vuelve a la guardia antes de repetir.\n\n## Al terminar\nEstira un poco y cuéntame cómo te ha ido.' },
 ];
 
 export default function Ejemplo({ nuevo }) {
-  return <Marco>
-    <aside className="ms-aviso" aria-label="Aviso"><strong>Ejemplo con datos inventados.</strong> <a href={nuevo ? '?ejemplo' : '?ejemplo=nuevo'}>{nuevo ? 'Ver a alguien con clases' : 'Ver a alguien que acaba de llegar'}</a></aside>
-    <Alumno client={nuevo ? NUEVO : CON_CLASES} ejemplo={nuevo ? [] : CHARLA} />
-  </Marco>;
+  return <section className="msml__panel msml__dashboard" aria-label="Mi SML">
+    <p className="msml__example"><strong>Ejemplo con datos inventados.</strong> <a href={nuevo ? '?ejemplo' : '?ejemplo=nuevo'}>{nuevo ? 'Ver a alguien con clases' : 'Ver a alguien que acaba de llegar'}</a></p>
+    <Cabecera titulo="Tu progreso" subtitulo="Tu entrenamiento. Tu evolución. Tu sistema." alSalir={() => window.location.assign('/mi-sml')} />
+    <ClientView client={nuevo ? NUEVO : CON_CLASES} ejemplo={nuevo ? [] : CHARLA} />
+  </section>;
 }

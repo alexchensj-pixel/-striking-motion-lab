@@ -10,3 +10,4 @@ export const LECCIONES = MODULES.flatMap((semana) => semana.lessons.map((l) => {
   return { ...l, semana, nombre: l.nombre || l.title, clave: l.clave || l.id, numero: cuenta ? numero : 0, sigla: cuenta ? String(numero).padStart(2, '0') : l.tipo ? `E${entreno}` : '+' };
 }));
 export const TOTAL = numero;
+export const enlaceLeccion = (leccion) => `/academia?lesson=${encodeURIComponent(leccion.title)}`;

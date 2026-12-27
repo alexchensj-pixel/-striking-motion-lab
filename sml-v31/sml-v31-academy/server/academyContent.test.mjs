@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { MODULES } from './academyContent.mjs';
 import { retrieveAcademyKnowledge } from './academyCoachKnowledge.mjs';
 import { CLIPS, enOriginal, esperas } from '../scripts/clips-academy.mjs';
-import { tiene3D } from '../src/Muneco/momentos.js';
+import { MOVE_ORDER } from '../src/combat/moves.js';
 
 const TODAS = MODULES.flatMap((semana) => semana.lessons.map((l) => ({ ...l, semana })));
 const LECCIONES = TODAS.filter((l) => !l.tipo);
@@ -85,17 +85,16 @@ test('en los vídeos del entrenador, cada paso se ve con su texto en pantalla y 
   }
 });
 
-test('cada técnica enseña su fallo en vídeo: lo promete el inicio del curso', () => {
+test('cada técnica enseña su fallo en vídeo y está en el laboratorio 3D', () => {
   for (const l of LECCIONES.filter(({ id }) => id !== 'movilidad' && id !== 'fuerza')) { // esas dos no son técnicas de combate
     assert.deepEqual(l.commonErrors.flatMap((e) => e.clip || []), [`error-${l.id}`]);
+    assert.ok(MOVE_ORDER.includes(l.id), `${l.id}: su botón abre el laboratorio 3D`);
   }
 });
 
 test('no falta ni sobra ningún vídeo ni imagen', () => {
   const usados = new Set();
   for (const l of LECCIONES) {
-    usados.add(`mini-${l.id}.webp`);
-    if (tiene3D(l)) usados.add(`muneco-${l.id}.webp`);
     for (const { id } of l.clips) for (const ext of ['mp4', 'jpg']) usados.add(`${id}.${ext}`);
     for (const { foto } of l.steps) if (foto) usados.add(`${foto}.webp`);
     for (const { clip } of l.commonErrors) if (clip) for (const ext of ['mp4', 'webp']) usados.add(`${clip}.${ext}`);

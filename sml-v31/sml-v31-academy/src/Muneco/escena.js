@@ -1,15 +1,18 @@
-// El muñeco en 3D: carga sus archivos (los hace scripts/muneco/web.py), lo mueve y lo dibuja. Los botones están en Tecnica3D.jsx.
+// El muñeco en 3D: carga sus archivos (los hace scripts/muneco/web.py), lo mueve y lo dibuja sobre un fondo transparente.
+// La pantalla y los botones están en guardia3d.jsx; las líneas, las marcas y los rótulos, en combat/render.js.
 import * as THREE from 'three';
 import figura from '../Assets/Muneco/figura.json';
+import { movimiento } from './movimiento.js';
 
 const ARCHIVOS = import.meta.glob(['../Assets/Muneco/*.bin', '../Assets/Muneco/*.webp'], { eager: true, query: '?url', import: 'default' });
 const direccion = (nombre) => ARCHIVOS[`../Assets/Muneco/${nombre}`];
 const { huesos: HUESOS, fps: FPS, reposo: REPOSO, centro: CENTRO, corrige: CORRIGE } = figura;
 export const TECNICAS = figura.tecnicas;
+export const LADO = { L: '#2f6fe0', R: '#d71935' }; // izquierda azul y derecha roja, como la leyenda
 const N = HUESOS.length;
 const RAD = Math.PI / 180;
 const SOMBRA = 0.18; // lo más oscuro que llega a quedar un surco
-export const FONDO = '#131418';
+const LADO_SOMBRA = 3.8; // metros
 // Lo que abulta cada parte alrededor de su hueso: para que nada quede fuera de la imagen.
 const BULTO = { head: 0.15, hand: 0.10, lowerarm: 0.05, upperarm: 0.09, thigh: 0.12, calf: 0.07, foot: 0.05, ball: 0.10 };
 const ABULTA = HUESOS.map((h) => BULTO[h.replace(/_[lr]$/, '')] || 0);
@@ -72,12 +75,12 @@ function reflejos(render) {
   return luz;
 }
 
-// El suelo: un círculo de luz que se funde con el fondo y, encima, la sombra del muñeco. Para la sombra se mira el muñeco desde debajo del suelo, en negro, y se difumina.
+// La sombra en el suelo: se mira el muñeco desde debajo del suelo, en negro, y se difumina.
 function suelo(render, escena) {
-  const LADO = 3.8, PX = 256;
+  const PX = 256;
   const nueva = () => new THREE.WebGLRenderTarget(PX, PX);
   const a = nueva(), b = nueva();
-  const camara = new THREE.OrthographicCamera(-LADO / 2, LADO / 2, LADO / 2, -LADO / 2, 0.01, 1.9);
+  const camara = new THREE.OrthographicCamera(-LADO_SOMBRA / 2, LADO_SOMBRA / 2, LADO_SOMBRA / 2, -LADO_SOMBRA / 2, 0.01, 1.9);
   camara.position.y = -0.015; camara.rotation.x = Math.PI / 2;
   const negro = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide, depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor });
   negro.onBeforeCompile = (s) => { // en la transparencia, el bulto entero (lo de cerca del suelo pesa más); en el rojo, solo lo que lo toca
@@ -90,42 +93,92 @@ function suelo(render, escena) {
   });
   const hoja = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), difumina); hoja.frustumCulled = false;
   const sola = new THREE.Scene(); sola.add(hoja);
-  const plano = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.ShaderMaterial({
-    uniforms: { t: { value: a.texture }, c: { value: new THREE.Vector2() }, fondo: { value: new THREE.Color(FONDO).convertLinearToSRGB() }, luz: { value: new THREE.Color('#2f2f31').convertLinearToSRGB() } },
-    vertexShader: 'varying vec2 p; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); p = w.xz; gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: `uniform sampler2D t; uniform vec2 c; uniform vec3 fondo; uniform vec3 luz; varying vec2 p;
+  const plano = new THREE.Mesh(new THREE.PlaneGeometry(LADO_SOMBRA, LADO_SOMBRA), new THREE.ShaderMaterial({
+    uniforms: { t: { value: a.texture } }, transparent: true, depthWrite: false,
+    vertexShader: 'varying vec2 u; void main(){ u = vec2(uv.x, 1.0 - uv.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D t; varying vec2 u;
       void main(){
-        vec2 q = p - c; float k = 1.0 - smoothstep(0.0, 2.3, length(q)); k = k * k * (3.0 - 2.0 * k);
-        vec2 u = q / ${LADO.toFixed(1)} + 0.5; vec2 e = smoothstep(vec2(0.0), vec2(0.06), u) * smoothstep(vec2(0.0), vec2(0.06), 1.0 - u);
+        vec2 e = smoothstep(vec2(0.0), vec2(0.06), u) * smoothstep(vec2(0.0), vec2(0.06), 1.0 - u);
         vec2 s = texture2D(t, u).ar * e.x * e.y;
-        float grano = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
-        gl_FragColor = vec4(mix(fondo, luz, k) * (1.0 - 0.86 * min(1.0, s.x * 1.25)) * (1.0 - 0.8 * s.y) + grano / 200.0, 1.0);
+        gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0 - (1.0 - 0.86 * min(1.0, s.x * 1.25)) * (1.0 - 0.8 * s.y));
       }`,
   }));
   plano.rotation.x = -Math.PI / 2;
-  const claro = new THREE.Color();
   return {
     plano,
     sombra(x, z) {
-      camara.position.x = plano.position.x = x; camara.position.z = plano.position.z = z; plano.material.uniforms.c.value.set(x, z);
-      const fondo = escena.background; render.getClearColor(claro); const alfa = render.getClearAlpha();
-      render.shadowMap.autoUpdate = false; plano.visible = false; escena.background = null; escena.overrideMaterial = negro; render.setClearColor(0x000000, 0);
+      camara.position.x = plano.position.x = x; camara.position.z = plano.position.z = z;
+      render.shadowMap.autoUpdate = false; plano.visible = false; escena.overrideMaterial = negro;
       render.setRenderTarget(a); render.render(escena, camara);
-      escena.overrideMaterial = null; escena.background = fondo; plano.visible = true;
+      escena.overrideMaterial = null; plano.visible = true;
       for (const r of [2.6, 1.2]) for (const [de, x_, y_] of [[a, r / PX, 0], [b, 0, r / PX]]) {
         difumina.uniforms.t.value = de.texture; difumina.uniforms.d.value.set(x_, y_); render.setRenderTarget(de === a ? b : a); render.render(sola, camara);
       }
-      render.setRenderTarget(null); render.setClearColor(claro, alfa); render.shadowMap.autoUpdate = true;
+      render.setRenderTarget(null); render.shadowMap.autoUpdate = true;
     },
     suelta() { [a, b, negro, difumina, hoja.geometry, plano.geometry, plano.material].forEach((x) => x.dispose()); },
   };
 }
 
+// Izquierda y derecha: el guante cambia su naranja por el color de su lado y la piel lleva una tobillera. Se mira dónde está cada punto en reposo.
+function porLados(material, { guante = false } = {}) {
+  material.onBeforeCompile = (s) => {
+    s.uniforms.izq = { value: new THREE.Color(LADO.L) }; s.uniforms.der = { value: new THREE.Color(LADO.R) };
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vReposo;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvReposo = position;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vReposo; uniform vec3 izq; uniform vec3 der;')
+      .replace('#include <map_fragment>', `#include <map_fragment>
+        vec3 lado = vReposo.x > 0.0 ? izq : der;
+        ${guante ? 'diffuseColor.rgb = mix(diffuseColor.rgb, lado, clamp((diffuseColor.r - diffuseColor.b) * 1.15, 0.0, 1.0));'
+    : 'float ancho = fwidth(vReposo.y); diffuseColor.rgb = mix(diffuseColor.rgb, lado * 0.92, smoothstep(0.072 - ancho, 0.072 + ancho, vReposo.y) * (1.0 - smoothstep(0.172 - ancho, 0.172 + ancho, vReposo.y)));'}`);
+  };
+  return material;
+}
+
+// El brazo del rival, para la esquiva: el brazo izquierdo del muñeco, en gris, recto y apuntando a él. Se desvanece hacia el hombro.
+function brazoRival(piezas, reflejo) {
+  const donde = (n) => new THREE.Vector3(...REPOSO[HUESOS.indexOf(n)]);
+  const hombro = donde('upperarm_l'), codo = donde('lowerarm_l'), centro = donde('hand_l').add(new THREE.Vector3(...CENTRO.hand_l));
+  const DE = ['upperarm_l', 'lowerarm_l', 'hand_l'].map((n) => HUESOS.indexOf(n));
+  const eje = centro.clone().sub(codo).normalize(); // en reposo el codo está algo doblado: la parte de arriba se endereza
+  const recto = new THREE.Quaternion().setFromUnitVectors(hombro.clone().sub(codo).normalize(), eje.clone().negate());
+  const lado = new THREE.Vector3().crossVectors(eje, hombro.clone().sub(codo)).normalize(); // y todo se gira para que el puño vaya hacia -z con la palma hacia abajo
+  const hacia = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)).multiply(new THREE.Matrix4().makeBasis(eje, lado, new THREE.Vector3().crossVectors(eje, lado)).transpose());
+  const grupo = new THREE.Group(), materiales = []; const v = new THREE.Vector3(), w = new THREE.Vector3();
+  for (const [n, g] of Object.entries(piezas)) {
+    const { position, normal, uv, color, skinIndex, skinWeight } = g.attributes; const cara = g.index.array;
+    const peso = (i, h) => [0, 1, 2, 3].reduce((s, k) => s + (skinIndex.array[i * 4 + k] === h ? skinWeight.array[i * 4 + k] / 255 : 0), 0);
+    const suyo = (i) => DE.reduce((s, h) => s + peso(i, h), 0) > 0.55;
+    const nuevo = new Map(), P = [], Nm = [], U = [], C = [], I = [];
+    for (let k = 0; k < cara.length; k += 3) if (suyo(cara[k]) && suyo(cara[k + 1]) && suyo(cara[k + 2])) for (let c = 0; c < 3; c++) {
+      const i = cara[k + c];
+      if (!nuevo.has(i)) {
+        nuevo.set(i, nuevo.size); const arriba = peso(i, DE[0]) / (DE.reduce((s, h) => s + peso(i, h), 0) || 1);
+        v.fromBufferAttribute(position, i).sub(codo); w.copy(v).applyQuaternion(recto); v.lerp(w, arriba).add(codo).sub(centro).applyMatrix4(hacia); P.push(v.x, v.y, v.z);
+        v.fromBufferAttribute(normal, i); w.copy(v).applyQuaternion(recto); v.lerp(w, arriba).applyMatrix4(hacia).normalize(); Nm.push(v.x, v.y, v.z);
+        U.push(uv.getX(i), uv.getY(i)); C.push(color.getX(i), color.getY(i), color.getZ(i));
+      }
+      I.push(nuevo.get(i));
+    }
+    const q = new THREE.BufferGeometry(); for (const [a, x, t] of [['position', P, 3], ['normal', Nm, 3], ['uv', U, 2], ['color', C, 3]]) q.setAttribute(a, new THREE.Float32BufferAttribute(x, t)); q.setIndex(I);
+    const cuero = n === 'guante'; const ve = { value: 0 };
+    const m = new THREE.MeshStandardMaterial({ color: cuero ? 0x9aa0a8 : n === 'piel' ? 0x6a6d73 : 0x33363b, roughness: cuero ? 0.4 : 0.6, envMap: cuero ? reflejo : null, envMapIntensity: 0.5, vertexColors: true, transparent: true });
+    m.onBeforeCompile = (s) => {
+      s.uniforms.ve = ve;
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vHombro;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvHombro = position.z;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float ve; varying float vHombro;').replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.a *= ve * (1.0 - smoothstep(0.26, 0.52, vHombro));');
+    };
+    materiales.push({ m, ve, q }); const malla = new THREE.Mesh(q, m); malla.frustumCulled = false; grupo.add(malla);
+  }
+  return { grupo, ve(k) { grupo.visible = k > 0.01; materiales.forEach(({ ve }) => { ve.value = k; }); }, suelta() { materiales.forEach(({ m, q }) => { m.dispose(); q.dispose(); }); } };
+}
+
 const suave = (k) => k * k * (3 - 2 * k);
 const vuelta = (de, a) => { const d = ((a - de + 540) % 360 + 360) % 360 - 180; return de + d; }; // el camino corto para girar
 
-export async function montaMuneco(lienzo, { tecnica, aviso = () => {}, dibujado = () => {}, quieto = false }) {
-  const render = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' }); // sin WebGL lanza un error y se enseña el vídeo
+// `dibujado` se llama después de cada imagen, para pintar encima y debajo lo que haga falta con las mismas medidas.
+// `rival(mov)`: en la esquiva, por dónde llega su puño.
+export async function montaMuneco(lienzo, { tecnica, lado: l0 = -37, alto: a0 = 11, dibujado = () => {}, rival: trayecto = () => null, quieto = false }) {
+  const render = new THREE.WebGLRenderer({ canvas: lienzo, alpha: true, antialias: true, powerPreference: 'high-performance' }); // sin WebGL lanza un error
   render.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   render.toneMapping = THREE.LinearToneMapping; render.toneMappingExposure = 0.78;
   render.shadowMap.enabled = true; render.shadowMap.type = THREE.PCFShadowMap;
@@ -134,23 +187,23 @@ export async function montaMuneco(lienzo, { tecnica, aviso = () => {}, dibujado 
   for (const d of dibujos) { d.colorSpace = THREE.SRGBColorSpace; d.anisotropy = Math.min(8, render.capabilities.getMaxAnisotropy()); }
   const [pantalon, cinta, guante, tira] = dibujos;
 
-  const escena = new THREE.Scene(); escena.background = new THREE.Color(FONDO);
+  const escena = new THREE.Scene();
   const entorno = reflejos(render);
   escena.environment = entorno.texture; escena.environmentIntensity = 0.36;
   const MATERIAL = {
-    piel: new THREE.MeshStandardMaterial({ color: 0xb9b2a9, roughness: 0.56, vertexColors: true }),
+    piel: porLados(new THREE.MeshStandardMaterial({ color: 0xb9b2a9, roughness: 0.56, vertexColors: true })),
     tela: new THREE.MeshStandardMaterial({ map: pantalon, roughness: 0.52, side: THREE.DoubleSide, vertexColors: true }),
     cinta: new THREE.MeshStandardMaterial({ map: cinta, roughness: 0.62, side: THREE.DoubleSide, vertexColors: true }),
-    guante: new THREE.MeshStandardMaterial({ map: guante, roughness: 0.34, envMap: entorno.texture, envMapIntensity: 0.62, vertexColors: true }), // el cuero brilla más
+    guante: porLados(new THREE.MeshStandardMaterial({ map: guante, roughness: 0.34, envMap: entorno.texture, envMapIntensity: 0.62, vertexColors: true }), { guante: true }), // el cuero brilla más
     tira: new THREE.MeshStandardMaterial({ map: tira, roughness: 0.55, vertexColors: true }),
   };
   Object.values(MATERIAL).forEach((m) => { if (m.side === THREE.FrontSide) m.shadowSide = THREE.BackSide; }); // si no, la piel se hace sombra a sí misma
   const huesos = HUESOS.map(() => new THREE.Bone());
   const esqueleto = new THREE.Skeleton(huesos, REPOSO.map(([x, y, z]) => new THREE.Matrix4().makeTranslation(-x, -y, -z)));
   const cuerpo = new THREE.Group(); cuerpo.add(...huesos);
-  const seCorrigen = [];
+  const seCorrigen = [], piezas = {};
   for (const [n, pieza] of Object.entries(figura.piezas)) {
-    const m = new THREE.SkinnedMesh(geometria(bin, pieza), MATERIAL[n]);
+    const m = new THREE.SkinnedMesh(piezas[n] = geometria(bin, pieza), MATERIAL[n]);
     m.bind(esqueleto, new THREE.Matrix4()); m.frustumCulled = false; m.castShadow = m.receiveShadow = true;
     cuerpo.add(m);
     if (m.morphTargetInfluences) seCorrigen.push(m.morphTargetInfluences);
@@ -169,17 +222,17 @@ export async function montaMuneco(lienzo, { tecnica, aviso = () => {}, dibujado 
   foco(THREE.DirectionalLight, 2.0, 1.3, 3.2, 0xe4f0ff, 0.22);
   const piso = suelo(render, escena);
   escena.add(cuerpo, luces, piso.plano);
+  let rival = null; // se hace la primera vez que se pide la esquiva
   const camara = new THREE.PerspectiveCamera(29, 1, 0.1, 40);
 
-  // Estado: qué técnica, en qué momento, desde dónde se mira y, si se está parando en un paso, dónde.
-  let mov = null, puntos = null, t = 0, andando = false, ritmo = 1, hasta = null, mezcla = 1, haciaMezcla = 1, marca = null, aviso_ = null, cerca = 0;
-  let lado = 0, alto = 6, haciaLado = 0, haciaAlto = 6, cuadro = null, turno = 0, antes = 0, vivo = true, visible = true;
-  const dura = () => mov.cuadros / FPS;
+  // Estado: qué técnica, en qué momento (de 0 a 1), del fallo (0) a la forma correcta (1) y desde dónde se mira.
+  let mov = null, puntos = null, t = 0, andando = false, ritmo = 1, mezcla = 1, haciaMezcla = 1, pedido = 0, llega = null;
+  let lado = l0, alto = a0, haciaLado = l0, haciaAlto = a0, cuadro = null, turno = 0, antes = 0, vivo = true, visible = true;
 
   const va = new THREE.Vector3(), vb = new THREE.Vector3(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
   const lee = (l, i, h, v, q) => { const k = ((l * mov.cuadros + i) * N + h) * 7, d = mov.datos; v.set(d[k], d[k + 1], d[k + 2]).multiplyScalar(3 / 32767); q.set(d[k + 3], d[k + 4], d[k + 5], d[k + 6]).normalize(); };
-  const va2 = new THREE.Vector3(), vc = new THREE.Vector3(), qa2 = new THREE.Quaternion(), mira = new THREE.Vector3();
-  const fotograma = () => ((t * FPS) % mov.cuadros + mov.cuadros) % mov.cuadros;
+  const va2 = new THREE.Vector3(), qa2 = new THREE.Quaternion();
+  const fotograma = () => ((t * mov.cuadros) % mov.cuadros + mov.cuadros) % mov.cuadros;
   const enMomento = (l, h, v, q) => {
     const f = fotograma(); const i = Math.floor(f);
     lee(l, i, h, v, q); lee(l, (i + 1) % mov.cuadros, h, vb, qb);
@@ -205,12 +258,14 @@ export async function montaMuneco(lienzo, { tecnica, aviso = () => {}, dibujado 
       lee(l, i, h, va, qa); const c = CENTRO[HUESOS[h]]; if (c) va.add(vb.set(...c).applyQuaternion(qa));
       q.push(va.x, va.y, va.z, ABULTA[h]);
     }
+    if (mov.rival) q.push(...mov.rival.entra, 0.1); // y un poco del brazo del rival
     puntos = new Float32Array(q);
   };
   const encuadra = () => {
     const f = lado * RAD, e = alto * RAD;
     const ejes = [[Math.cos(f), 0, -Math.sin(f)], [-Math.sin(e) * Math.sin(f), Math.cos(e), -Math.sin(e) * Math.cos(f)], [Math.cos(e) * Math.sin(f), Math.sin(e), Math.cos(e) * Math.cos(f)]]; // derecha, arriba y hacia la cámara
-    const tv = Math.tan(camara.fov * RAD / 2) * 0.97, th = tv * camara.aspect;
+    const T = Math.tan(camara.fov * RAD / 2), aire = Math.min(34, tam.y * 0.075); // arriba y abajo queda sitio para la leyenda
+    const tv = T * (1 - 2 * aire / tam.y), th = T * camara.aspect * (1 - 2 * Math.min(12, tam.x * 0.03) / tam.x);
     // cada lado de la imagen es un plano que pasa por la cámara: se busca el que deja todos los puntos dentro
     let ar = -1e9, ab = -1e9, de = -1e9, iz = -1e9;
     for (let i = 0; i < puntos.length; i += 4) {
@@ -240,14 +295,21 @@ export async function montaMuneco(lienzo, { tecnica, aviso = () => {}, dibujado 
     return { x: (va.x + 1) / 2 * tam.x, y: (1 - va.y) / 2 * tam.y, r: radio / lejos / Math.tan(camara.fov * RAD / 2) * tam.y / 2 };
   };
 
+  const postura = () => { // la que se ve ahora mismo
+    const m = suave(mezcla); if (m <= 0 || m >= 1) return mov.pose(m >= 1 ? 1 : 0, t);
+    const junta = (a, b) => (typeof a === 'number' ? a + (b - a) * m : Array.isArray(a) ? a.map((v, i) => junta(v, b[i])) : Object.fromEntries(Object.keys(a).map((k) => [k, junta(a[k], b[k])])));
+    return junta(mov.pose(0, t), mov.pose(1, t));
+  };
+  const proyecta = (p) => { // un punto en metros, a píxeles: x, y, lo lejos que está y lo que mide ahí un metro
+    va.set(p[0], p[1], p[2]).applyMatrix4(camara.matrixWorldInverse); const d = -va.z; va.applyMatrix4(camara.projectionMatrix);
+    return { x: (va.x + 1) / 2 * tam.x, y: (1 - va.y) / 2 * tam.y, d, s: tam.y / 2 / Math.tan(camara.fov * RAD / 2) / Math.max(0.2, d) };
+  };
+
   const pinta = (ahora) => {
     turno = 0; if (!vivo || !mov || !visible) return;
     const dt = Math.min(0.05, antes ? (ahora - antes) / 1000 : 0); antes = ahora;
     let sigue = false;
-    if (andando) {
-      t += dt * ritmo; sigue = true;
-      if (hasta !== null && t >= hasta) { t = hasta; hasta = null; andando = false; aviso({ andando }); } else if (t >= dura()) t %= dura();
-    }
+    if (andando) { t = (t + dt * ritmo / mov.dura) % 1; sigue = true; }
     if (mezcla !== haciaMezcla) { mezcla = quieto ? haciaMezcla : haciaMezcla ? Math.min(1, mezcla + dt / 0.28) : Math.max(0, mezcla - dt / 0.28); sigue = true; }
     const k = quieto ? 1 : 1 - Math.exp(-dt * 7);
     if (Math.abs(haciaLado - lado) > 0.05 || Math.abs(haciaAlto - alto) > 0.05) { lado += (haciaLado - lado) * k; alto += (haciaAlto - alto) * k; sigue = true; } else { lado = haciaLado; alto = haciaAlto; }
@@ -256,55 +318,46 @@ export async function montaMuneco(lienzo, { tecnica, aviso = () => {}, dibujado 
     const e = encuadra();
     if (!cuadro) cuadro = { x: e.x, y: e.y, d: e.d };
     else for (const c of ['x', 'y', 'd']) { if (Math.abs(e[c] - cuadro[c]) > 0.0005) { cuadro[c] += (e[c] - cuadro[c]) * (quieto ? 1 : 1 - Math.exp(-dt * 9)); sigue = true; } }
-    // parado en un paso, la cámara se acerca a lo que se señala sin dejar de ver casi todo el cuerpo
-    const lejos = marca ? Math.max(0, ...marca.map((m) => parte(m.huesos, va).distanceTo(parte(marca[0].huesos, vc)))) : 0; // con dos partes separadas, menos
-    const quiere = marca ? Math.min(1, Math.max(0, 1.25 - lejos)) : 0; if (Math.abs(quiere - cerca) > 0.002) { cerca += (quiere - cerca) * (quieto ? 1 : 1 - Math.exp(-dt * 6)); sigue = true; } else cerca = quiere;
-    if (marca) { mira.set(0, 0, 0); marca.forEach((m) => mira.addScaledVector(parte(m.huesos, va), 1 / marca.length)); }
-    const z = suave(cerca); const [cx, cy, fondo] = e.ejes.map((n) => n[0] * mira.x + n[1] * mira.y + n[2] * mira.z);
-    const x = cuadro.x + (cx - cuadro.x) * 0.55 * z, y = cuadro.y + (cy - cuadro.y) * 0.55 * z, d = cuadro.d + (fondo * 0.55 - cuadro.d * 0.29) * z;
+    const { x, y, d } = cuadro;
     camara.position.set(...[0, 1, 2].map((i) => e.ejes[0][i] * x + e.ejes[1][i] * y + e.ejes[2][i] * d));
     camara.up.set(...e.ejes[1]); camara.lookAt(va.set(...[0, 1, 2].map((i) => e.ejes[0][i] * x + e.ejes[1][i] * y)));
     camara.updateMatrixWorld();
     const p = huesos[0].position;
     luces.position.set(p.x, 0, p.z); luces.rotation.y = lado * RAD; escena.environmentRotation.y = MATERIAL.guante.envMapRotation.y = lado * RAD;
+    const puno = mov.rival?.donde(t); rival?.ve(puno ? puno[3] : 0); if (puno) rival.grupo.position.set(puno[0], puno[1], puno[2]);
     escena.updateMatrixWorld(); esqueleto.update(); // three.js no lo pone al día en el primero de los dos dibujos, y la sombra iba una postura por detrás
     piso.sombra(p.x, p.z);
     render.render(escena, camara);
-    const ahi = marca || (aviso_ && t >= aviso_.de && t <= aviso_.a ? aviso_.marca : null);
-    dibujado({ t, dura: dura(), andando, marca: ahi ? ahi.map(aLaPantalla) : null });
+    const { aro, foco: cuando } = mov; const ahi = !haciaMezcla && t * mov.dura >= cuando[0] && t * mov.dura <= cuando[1] ? aro.mal : [];
+    dibujado({ t, andando, w: tam.x, h: tam.y, mov, l: haciaMezcla, postura: postura(), proyecta, ojo: camara.position.toArray(), aros: ahi.map(([quien, radio]) => aLaPantalla({ huesos: quien, radio: radio * 1.9 })) });
     if (sigue) repite(); else antes = 0;
   };
   const repite = () => { if (!turno && vivo) turno = requestAnimationFrame(pinta); };
   const observa = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(repite); observa?.observe(lienzo);
   const asoma = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver((a) => { visible = a.at(-1).isIntersecting; antes = 0; if (visible) repite(); }); asoma?.observe(lienzo);
 
-  const pon = async (id) => {
-    const datos = new Int16Array(await pide(`${id}.bin`)); if (!vivo) return;
-    mov = { ...TECNICAS[id], datos }; mide(); cuadro = null; t = 0; hasta = null; marca = aviso_ = null; cerca = 0;
-    lado = haciaLado = mov.lado; alto = haciaAlto = mov.alto; repite();
+  // Cambia de técnica. Si mientras carga se pide otro momento, se queda en ese.
+  const pon = async (id, desde = 0) => {
+    const mio = pedido += 1; llega = desde; const datos = new Int16Array(await pide(`${id}.bin`)); if (!vivo || mio !== pedido) return;
+    mov = { ...TECNICAS[id], id, datos, ...movimiento(figura, id, datos) }; mov.rival = trayecto(mov); mide();
+    if (mov.rival && !rival) { rival = brazoRival({ piel: piezas.piel, guante: piezas.guante, tira: piezas.tira }, entorno.texture); escena.add(rival.grupo); render.compile(escena, camara); }
+    cuadro = null; t = llega; llega = null; antes = 0; repite();
   };
   await pon(tecnica);
 
   return {
     pon,
-    anda(si) { andando = si; hasta = null; marca = si ? null : marca; antes = 0; aviso({ andando }); repite(); },
+    anda(si) { andando = si; antes = 0; repite(); },
     ritmo(x) { ritmo = x; },
-    lleva(x) { t = x * dura(); andando = false; hasta = null; marca = null; aviso({ andando }); repite(); }, // la barra
-    gira(dx, dy) { haciaLado -= dx * 0.55; haciaAlto = Math.max(-2, Math.min(75, haciaAlto + dy * 0.35)); lado = haciaLado; alto = haciaAlto; repite(); },
+    lleva(x) { if (llega === null) t = x; else llega = x; antes = 0; repite(); }, // la barra y las fases
+    gira(dx, dy) { haciaLado -= dx * 0.57; haciaAlto = Math.max(1, Math.min(86, haciaAlto + dy * 0.34)); lado = haciaLado; alto = haciaAlto; repite(); },
     mira(l, a) { haciaLado = vuelta(lado, l); haciaAlto = a; antes = 0; repite(); },
-    // De la forma correcta al fallo y al revés, sin saltos. `marca`: lo que se señala ahí parado; `aviso`: lo mismo, mientras se mueve, entre dos segundos.
-    bien(si, { marca: m, aviso: a } = {}) { haciaMezcla = si ? 1 : 0; if (m !== undefined) marca = m; aviso_ = a || null; antes = 0; repite(); },
-    // Un paso: el movimiento llega despacio a ese momento, se para y se señala la parte.
-    paso({ t: cuando, lado: l, alto: a, marca: m }) {
-      marca = m || null; if (l !== undefined) { haciaLado = vuelta(lado, l); haciaAlto = a; }
-      if (quieto) { t = cuando; andando = false; hasta = null; } else { t = Math.max(0, cuando - 0.55); hasta = cuando; andando = true; }
-      ritmo = quieto ? ritmo : 0.6; antes = 0; aviso({ andando }); repite();
-    },
-    estado: () => ({ t, lado: haciaLado, alto: haciaAlto, andando }),
+    bien(si) { haciaMezcla = si ? 1 : 0; antes = 0; repite(); }, // de la forma correcta al fallo y al revés, sin saltos
+    repinta() { antes = 0; repite(); },
     suelta() {
       vivo = false; cancelAnimationFrame(turno); observa?.disconnect(); asoma?.disconnect();
       cuerpo.traverse((o) => { o.geometry?.dispose(); }); Object.values(MATERIAL).forEach((m) => m.dispose()); dibujos.forEach((d) => d.dispose());
-      piso.suelta(); entorno.dispose(); esqueleto.dispose(); render.dispose(); render.forceContextLoss();
+      rival?.suelta(); piso.suelta(); entorno.dispose(); esqueleto.dispose(); render.dispose(); render.forceContextLoss();
     },
   };
 }

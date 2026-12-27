@@ -32,18 +32,11 @@ export function partesDe(texto) {
   return partes.filter((p) => p.lineas.length || p.titulo);
 }
 
-const aDia = (fecha) => new Date(`${String(fecha).slice(0, 10)}T12:00:00`);
-export const fechaLarga = (fecha, hoy = new Date()) => {
-  const d = aDia(fecha); if (Number.isNaN(d.getTime())) return '';
-  return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', ...(d.getFullYear() !== hoy.getFullYear() && { year: 'numeric' }) });
-};
-// «Esta semana», «Tu próxima semana» o, si ya pasó, «Tu última rutina»; y sus fechas.
+// «Esta semana», «Tu próxima semana» o, si ya pasó, «Tu última rutina».
 export const cuando = ({ semanaInicio, semanaFin }, hoy = new Date()) => {
-  const de = semanaInicio && aDia(semanaInicio), a = semanaFin && aDia(semanaFin);
-  if (!de || Number.isNaN(de.getTime())) return { titulo: 'Tu rutina', fechas: '' };
-  const fin = a && !Number.isNaN(a.getTime()) ? a : new Date(de.getTime() + 6 * 864e5);
-  const dia = (d) => d.getFullYear() * 1e4 + d.getMonth() * 100 + d.getDate();
-  const titulo = dia(hoy) < dia(de) ? 'Tu próxima semana' : dia(hoy) > dia(fin) ? 'Tu última rutina' : 'Esta semana';
-  const mismoMes = de.getMonth() === fin.getMonth();
-  return { titulo, fechas: `Del ${mismoMes ? de.getDate() : de.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })} al ${fin.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}` };
+  const dia = (f) => String(f || '').slice(0, 10); const de = dia(semanaInicio); if (!/^\d{4}-\d\d-\d\d$/.test(de)) return 'Tu rutina';
+  const local = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const seis = new Date(`${de}T12:00:00`); seis.setDate(seis.getDate() + 6);
+  const fin = dia(semanaFin) || local(seis); const ahora = local(hoy);
+  return ahora < de ? 'Tu próxima semana' : ahora > fin ? 'Tu última rutina' : 'Esta semana';
 };

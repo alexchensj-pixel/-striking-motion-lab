@@ -7,14 +7,13 @@
 //
 // - `title` es la clave de los enlaces (?lesson=…) y del progreso guardado en la ficha: no cambiarlo. Para mostrar otro nombre, `nombre`.
 // - `clave` es la del progreso guardado en el dispositivo. Las que llevan números vienen de la primera versión: no cambiarlas.
-// - `id` da nombre a su miniatura (mini-id.webp). `dia`: día de la semana en el que toca.
+// - `id`: con él se busca su muñeco en el laboratorio 3D (src/combat/moves.js). `dia`: día de la semana en el que toca.
 // - `clips`: `id` es el archivo (id.mp4 / id.jpg). Salen de scripts/clips-academy.mjs. Los de las técnicas son los vídeos del entrenador
-//   con sus textos y sus flechas. `cerca`: centro del cuerpo (x, y en %) y aumento del botón «De cerca». `lento`: empieza a media
-//   velocidad. Los que se guardan verticales enteros llevan `y`, qué parte se ve (0 = arriba, 100 = abajo), y a veces `ratio`.
+//   con sus textos y sus flechas. `lento`: empieza a media velocidad.
 // - `steps[].t`: segundo del vídeo en el que se ve ese paso; `clip`, en qué vídeo (0 si no se indica); `foto`, su miniatura;
 //   `quieto`: al tocarlo, el vídeo se para en esa postura.
 // - `lamina.marcas`: rótulos escritos sobre el dibujo, con el número de su paso. `x`,`y` = sitio del número; `a` = punto del
-//   cuerpo que señala (en %). El texto cae hacia fuera. `cadena`: une los puntos con una línea, en orden.
+//   cuerpo que señala (en %). El texto cae hacia fuera.
 // - `commonErrors`: los dos fallos típicos. El que lleva `clip` se ve en vídeo, el fallo a la izquierda y cómo se hace a la derecha
 //   (error-id.mp4 / error-id.webp), con `error` y `correction` debajo de cada mitad.
 // - `lema`: las palabras que van debajo del título en el cuaderno. `test`: su prueba de control.
@@ -35,7 +34,7 @@ export const MODULES = [
         objective: 'Colocarte de forma que puedas protegerte, moverte y pegar sin perder el equilibrio.',
         lema: 'Base de todo el combate',
         test: 'Desde tu guardia, levanta apenas el pie de delante, sin saltar ni inclinarte. Si pierdes el equilibrio, lleva más peso atrás y repite.',
-        clips: [{ id: 'guardia', title: 'La guardia en cuatro pasos', cerca: [38.6, 79.4, 2.3] }],
+        clips: [{ id: 'guardia', title: 'La guardia en cuatro pasos' }],
         steps: [
           { title: 'Abre la pierna dominante', text: 'Es con la que chutarías un balón. Se queda detrás, con los hombros alineados con las rodillas.', t: 0, foto: 'guardia-1' },
           { title: 'Orienta los pies', text: 'El de atrás mira un poco hacia fuera, en diagonal: así patearás más rápido. El de delante, al frente.', t: 4.14, foto: 'guardia-2' },
@@ -71,7 +70,7 @@ export const MODULES = [
         objective: 'Ir hacia delante, hacia atrás y a los lados sin cruzar los pies.',
         lema: 'Movilidad · Oportunidad',
         test: 'Haz tres pasos cortos hacia delante, hacia atrás y a cada lado. Para después de cada uno: los pies no se cruzan y las manos siguen arriba.',
-        clips: [{ id: 'desplazamientos', title: 'Primero el pie más cercano', cerca: [40.4, 77.2, 2.3] }],
+        clips: [{ id: 'desplazamientos', title: 'Primero el pie más cercano' }],
         steps: [
           { title: 'Mueve el pie más cercano', text: 'Si vas hacia delante, el de delante. Si vas hacia atrás, el de atrás. A un lado, el de ese lado.', t: 2.97, foto: 'desplazamientos-1', quieto: true },
           { title: 'Acompaña con el otro', text: 'Avanza lo mismo que el primero para recuperar la postura. Vuelves a estar en guardia.', t: 3.44, foto: 'desplazamientos-2', quieto: true },
@@ -100,8 +99,8 @@ export const MODULES = [
         lema: 'Distancia · Velocidad · Control',
         test: 'Haz 6 jabs lentos en el sitio y 6 con el pasito. Después de cada uno, la mano vuelve a la guardia y no te has inclinado para llegar.',
         clips: [
-          { id: 'jab-1', title: 'El jab con pasito corto', cerca: [43.2, 77.2, 2.2] },
-          { id: 'jab-2', title: 'La rodilla y el paso', cerca: [8, 41, 1.5] },
+          { id: 'jab-1', title: 'El jab con pasito corto' },
+          { id: 'jab-2', title: 'La rodilla y el paso' },
         ],
         steps: [
           { title: 'Da un pasito corto', text: 'Avanza a la vez que sacas la mano de delante, como si te impulsaras hacia delante.', t: 1.57, foto: 'jab-1-1', quieto: true },
@@ -140,14 +139,14 @@ export const MODULES = [
         objective: 'Pegar con todo el cuerpo, empezando por el pie de atrás.',
         lema: 'Potencia · Rotación · Impacto',
         test: 'Haz 6 crosses lentos. Termina cada uno en guardia y con los pies quietos. Si necesitas un paso de más, gira más despacio.',
-        clips: [{ id: 'cross', title: 'La secuencia completa', cerca: [36.3, 75.7, 2.2] }],
+        clips: [{ id: 'cross', title: 'La secuencia completa' }],
         steps: [
           { title: 'Pie', text: 'Empuja el suelo con la pierna de atrás y gira el pie. El talón se levanta. Ahí empieza la fuerza.', t: 11.74, foto: 'cross-1', quieto: true },
           { title: 'Cadera', text: 'Rota fuerte. Es lo que arrastra al resto del cuerpo.', t: 11.8, foto: 'cross-2', quieto: true },
           { title: 'Torso y hombro', text: 'El torso sigue a la cadera y el hombro de atrás sale hacia delante, acompañando el golpe. La espalda sigue recta.', t: 11.87, foto: 'cross-3', quieto: true },
           { title: 'Brazo', text: 'Gira el puño mientras el brazo se estira del todo. Impacta y vuelve a la guardia.', t: 12.1, foto: 'cross-4', quieto: true },
         ],
-        lamina: { img: 'cross', cadena: true, marcas: [
+        lamina: { img: 'cross', marcas: [
           { n: 1, t: 'El pie empuja y gira', x: 24, y: 74, a: [22, 95] },
           { n: 2, t: 'La cadera rota', x: 66, y: 68, a: [38, 70] },
           { n: 3, t: 'Sale el hombro', x: 26, y: 26, a: [43.6, 41] },
@@ -206,8 +205,8 @@ export const MODULES = [
         lema: 'Cercanía · Rotación · Contacto',
         test: 'Haz 5 crochets lentos con cada mano. El brazo no se abre, el pie gira sin molestias y vuelves a la guardia en equilibrio.',
         clips: [
-          { id: 'crochet', title: 'Con la mano de delante', cerca: [39.1, 79.3, 2.3] },
-          { id: 'crochet-atras', title: 'Con la mano de atrás', cerca: [25.9, 81.9, 2.3] },
+          { id: 'crochet', title: 'Con la mano de delante' },
+          { id: 'crochet-atras', title: 'Con la mano de atrás' },
         ],
         steps: [
           { title: 'Empuja con el pie de delante', text: 'Apriétalo contra el suelo: el talón se levanta y ahí empieza el giro.', t: 1.24, foto: 'crochet-1', quieto: true },
@@ -316,7 +315,7 @@ export const MODULES = [
         lema: 'Entrar · Golpear · Salir',
         test: 'Haz tres repeticiones seguidas de cada nivel. Pasa al siguiente solo si terminas en equilibrio y con la guardia puesta.',
         material: 'Una escalera de suelo. Si no tienes, pega dos tiras de cinta en el suelo.',
-        clips: [{ id: 'sincronizacion', title: 'Los cinco niveles', y: 36, cerca: [58, 62, 2.1] }],
+        clips: [{ id: 'sincronizacion', title: 'Los cinco niveles' }],
         steps: [
           { title: 'Nivel 1 · Entra y sal', text: 'Pisa dentro con el pie de delante y vuelve fuera, siempre en guardia.', t: 2.3, foto: 'sincronizacion-1' },
           { title: 'Nivel 2 · Entra con jab', text: 'El pie pisa y el jab sale a la vez.', t: 4.8, foto: 'sincronizacion-2' },
@@ -377,7 +376,7 @@ export const MODULES = [
         lema: 'Abrir · Girar · Respirar',
         test: 'Elige dos ejercicios y haz 8 repeticiones lentas por lado. Debes poder respirar con normalidad. Si notas un dolor agudo u hormigueo, para.',
         material: 'Una pared y un apoyo firme a la altura de la cadera: una barra, una mesa o una encimera.',
-        clips: [{ id: 'movilidad', title: 'Cinco ejercicios seguidos', y: 32, ratio: '2/3' }],
+        clips: [{ id: 'movilidad', title: 'Cinco ejercicios seguidos' }],
         steps: [
           { title: 'Mariposa · 20 veces', text: 'Siéntate con la espalda recta contra la pared y las plantas de los pies juntas. Empuja las rodillas hacia abajo, con suavidad, para abrir y estirar los aductores.', t: 3.3, foto: 'movilidad-1' },
           { title: 'Pierna en barra · 20 veces', text: 'Apoya la pierna en algo firme y gira la cadera y el hombro como si patearas. Después, la otra.', t: 8.2, foto: 'movilidad-2' },
@@ -408,7 +407,7 @@ export const MODULES = [
         objective: 'Empujar con la planta del pie y mantener a la otra persona lejos.',
         lema: 'Distancia · Control · Equilibrio',
         test: 'Haz 5 frontales lentos con cada pierna y para después de cada uno. La pierna vuelve a la guardia: no la dejes caer.',
-        clips: [{ id: 'teep', title: 'Carga y extensión', cerca: [40.3, 72.7, 1.7] }],
+        clips: [{ id: 'teep', title: 'Carga y extensión' }],
         steps: [
           { title: 'Carga el peso atrás', text: 'Entre el 80 y el 90 % en el pie de atrás. Inclina un poco el tronco hacia atrás para mantener el equilibrio.', t: 1, foto: 'teep-1', quieto: true },
           { title: 'Sube la rodilla', text: 'La de delante, a la altura de la cintura.', t: 1.4, foto: 'teep-2', quieto: true },
@@ -442,7 +441,7 @@ export const MODULES = [
         objective: 'Salir en diagonal, cargar el peso y patear con la tibia.',
         lema: 'Potencia · Rotación · Impacto',
         test: 'Haz 5 patadas lentas al aire con cada pierna. Primero sale el pie en diagonal y, al acabar, vuelves a la guardia sin tropezar.',
-        clips: [{ id: 'low-kick', title: 'La salida en diagonal y la patada', cerca: [46.9, 74.9, 1.9] }],
+        clips: [{ id: 'low-kick', title: 'La salida en diagonal y la patada' }],
         steps: [
           { title: 'Sal en diagonal', text: 'Avanza con el pie de delante hacia fuera, no recto. Apóyalo ya abierto, con la punta hacia fuera.', t: 6.8, foto: 'low-kick-1', quieto: true },
           { title: 'Carga el peso en ese pie', text: 'El 90 % va ahí, con la rodilla doblada. La otra pierna queda libre para patear.', t: 7, foto: 'low-kick-2', quieto: true },
@@ -477,7 +476,7 @@ export const MODULES = [
         objective: 'Patear a media altura con la fuerza de la cadera.',
         lema: 'Cintura · Giro · Equilibrio',
         test: 'Haz 5 patadas lentas al aire con cada pierna. El pie de apoyo gira de puntillas y recuperas la base sin saltitos.',
-        clips: [{ id: 'middle-kick', title: 'La patada en cuatro tiempos', cerca: [55.3, 75.5, 2.3] }],
+        clips: [{ id: 'middle-kick', title: 'La patada en cuatro tiempos' }],
         steps: [
           { title: 'Avanza con el pie de delante', text: 'Un paso corto. Ese pie va a ser tu apoyo.', t: 0, foto: 'middle-kick-1' },
           { title: 'Elévate de puntillas', text: 'Así el pie puede girar y la cadera sube.', t: 3.6, foto: 'middle-kick-2' },
@@ -544,7 +543,7 @@ export const MODULES = [
         objective: 'Dar un rodillazo con la cadera, no solo con la pierna.',
         lema: 'Cadera · Punta · Cercanía',
         test: 'Haz 5 rodillas lentas con cada pierna y vuelve a la guardia después de cada una. Si pierdes el equilibrio, súbela menos.',
-        clips: [{ id: 'rodillas', title: 'La entrada y la rodilla', cerca: [42.1, 75.6, 2] }],
+        clips: [{ id: 'rodillas', title: 'La entrada y la rodilla' }],
         steps: [
           { title: 'Avanza y elévate', text: 'Da un paso con el pie de delante mientras subes de puntillas. Entre el 60 y el 70 % del peso va a ese pie.', t: 0, foto: 'rodillas-1' },
           { title: 'Mete la cintura', text: 'La cadera entra hacia delante y el tronco se echa hacia atrás. Ahí está la fuerza.', t: 4.94, foto: 'rodillas-2' },
@@ -708,7 +707,7 @@ export const MODULES = [
         lema: 'Velocidad · Coordinación · Fuerza',
         test: 'Empieza por el swing y las zancadas sin saltar. Añade los ejercicios explosivos solo si controlas el aterrizaje y no te duele nada.',
         material: 'Pesa rusa, balón medicinal y un par de mancuernas ligeras.',
-        clips: [{ id: 'fuerza', title: 'Los siete ejercicios', y: 22 }],
+        clips: [{ id: 'fuerza', title: 'Los siete ejercicios' }],
         steps: [
           { title: 'Sentadilla con pesa', text: 'Baja con la espalda recta y sube empujando el suelo.', t: 0, foto: 'transferencia-1' },
           { title: 'Power slam', text: 'Sube el balón por encima de la cabeza y estréllalo contra el suelo. Conecta piernas, cadera y torso.', t: 8.1, foto: 'transferencia-2' },

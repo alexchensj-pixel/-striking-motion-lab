@@ -597,6 +597,33 @@ def pivota(mal):
     return m(T=fin, clave=1.25, pistas={c: v[:-1] + [(fin, v[-1][1])] for c, v in q.items()})
 
 
+# ---------------------------------------------------------------- esquiva a la derecha: te doblas y dejas de mirar / bajan las rodillas y sales de la línea
+def esquiva(mal):
+    if mal:
+        p = dict(
+            pelvis=[(0.34, (-0.02, -0.175, 0.896)), *quieto((-0.05, -0.27, 0.885), 0.76, 1.30), (1.85, G['pelvis'])],
+            cadera=[(0.34, (-37, 5, -2)), *quieto((-40, 22, -8), 0.76, 1.30), (1.82, G['cadera'])],
+            pecho=[(0.36, (-41, 8, -4)), *quieto((-46, 58, -16), 0.80, 1.30), (1.82, G['pecho'])],
+            cabeza=[(0.40, (-6, 14, 0)), *quieto((-10, 62, -10), 0.80, 1.30), (1.82, G['cabeza'])],
+            mano_l=[(0.36, ML), *quieto(('k', (0.22, 0.34, 0.16)), 0.80, 1.32), (1.86, ML)],
+            mano_r=[(0.36, MR), *quieto(('k', (0.20, 0.32, 0.12)), 0.82, 1.32), (1.88, MR)],
+            codo_l=[(0.36, G['codo_l']), *quieto((0.55, -0.4, -0.9), 0.80, 1.32), (1.86, G['codo_l'])],
+            codo_r=[(0.36, G['codo_r']), *quieto((0.55, -0.4, -0.9), 0.82, 1.32), (1.88, G['codo_r'])],
+            pron_l=[(0.36, 12), *quieto(34, 0.80, 1.32), (1.86, 12)],
+            pron_r=[(0.36, 8), *quieto(34, 0.82, 1.32), (1.88, 8)],
+        )
+    else:
+        p = dict(
+            pelvis=[(0.34, (-0.025, -0.175, 0.890)), *quieto((-0.095, -0.185, 0.808), 0.74, 1.24), (1.76, G['pelvis'])],
+            cadera=[(0.34, (-37, 3, -2)), *quieto((-46, 5, -5), 0.74, 1.24), (1.74, G['cadera'])],
+            pecho=[(0.36, (-41, 5, -4)), *quieto((-54, 13, -25), 0.76, 1.24), (1.74, G['pecho'])],
+            cabeza=[(0.36, (-6, 10, -1)), *quieto((-2, 13, -13), 0.76, 1.24), (1.74, G['cabeza'])],
+            pie_r=[(0.36, s(-0.15, -0.29, -47, 10)), *quieto(s(-0.15, -0.29, -42, 20), 0.76, 1.24), (1.74, PR)],
+        )
+    return m(T=FIN, clave=1.0, pistas=pistas(**p))
+
+
+
 def par(f, **k):
     return dict(mal=lambda: f(True), bien=lambda: f(False), **k)
 
@@ -665,6 +692,9 @@ TECNICAS = dict(
         cam=((3.5, 2.5, 1.35), (0.05, 0.2, 0.95), 60),
         foco=(0.98, 1.42),
         aro=dict(mal=[('guante_l', 0.085)], bien=[('guante_l', 0.085)]),
+    ),
+    esquiva=par(
+        esquiva, cam=((-1.7, 3.9, 1.4), (-0.06, -0.06, 0.98), 66), foco=(0.78, 1.36), aro=dict(mal=[('cabeza', 0.105)], bien=[('cabeza', 0.105)])
     ),
     juego_de_pies=par(
         pisa_y_pega,

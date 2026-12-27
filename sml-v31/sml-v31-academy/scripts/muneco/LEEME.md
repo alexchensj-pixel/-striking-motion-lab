@@ -1,6 +1,6 @@
 # El muñeco de «Fallos típicos»
 
-En cada lección se ve el fallo al lado de cómo se hace. Lo hace un muñeco 3D propio, con los colores de SML. El mismo muñeco se puede girar en la lección y en Mi SML. Aquí está todo lo necesario para corregir una postura o añadir una técnica.
+En cada lección se ve el fallo al lado de cómo se hace. Lo hace un muñeco 3D propio, con los colores de SML. El mismo muñeco está en el laboratorio 3D, que se abre desde la lección y desde Mi SML. Aquí está todo lo necesario para corregir una postura o añadir una técnica.
 
 ## Corregir una postura
 
@@ -16,7 +16,9 @@ Los textos de debajo de cada mitad no están aquí: son los `commonErrors` con `
 
 ## El muñeco que se gira
 
-Está en `src/Muneco`. `escena.js` lo dibuja, `Tecnica3D.jsx` pone los botones y `Ventana3D.jsx` lo abre a pantalla completa. En `momentos.js` está en qué segundo se ve cada paso de la lección, qué parte se señala y desde dónde se mira: si cambias los pasos de una lección o la animación, revísalo. Las miniaturas `muneco-<técnica>.webp` de Mi SML son capturas de ese mismo muñeco. `npm run test:alumno` avisa si falta algo o no cuadra.
+Es el laboratorio 3D (`guardia-3d.html`). Su pantalla y sus botones están en `src/guardia3d.jsx`; `src/Muneco/escena.js` dibuja el muñeco y `src/combat/render.js`, lo que va encima: trayectoria, objetivo, etiquetas y equilibrio. En `src/combat/moves.js` están las fases de cada técnica: en qué segundo empieza cada una, qué se explica y qué parte se señala. Si cambias una animación, revísalo. `npm run test:combat` avisa si algo no cuadra.
+
+La esquiva solo está en el laboratorio: no tiene lección ni vídeo del fallo.
 
 ## De dónde salen las posturas
 

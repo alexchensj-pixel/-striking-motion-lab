@@ -8,6 +8,7 @@ const NOMBRES = {
   jab: ['jab', 'directo adelantado'],
   cross: ['cross', 'directo', 'directo trasero'],
   crochet: ['crochet', 'hook', 'gancho'],
+  esquiva: ['esquiva', 'esquivar', 'slip'],
   uppercut: ['uppercut', 'upper', 'gancho'],
   combinaciones: ['1-2', '1-2-3', 'uno dos'],
   'juego-de-pies': ['juego de pies'],
@@ -23,7 +24,7 @@ const NOMBRES = {
 };
 // Sin tildes, sin signos y en singular, para que «Patadas bajas» y «patada baja» sean lo mismo.
 const llano = (texto) => ` ${String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/([a-z]{3})s\b/g, '$1')} `;
-const LECCIONES = MODULES.flatMap((m) => m.lessons).filter((l) => NOMBRES[l.id]).map((l) => ({
+const LECCIONES = [...MODULES.flatMap((m) => m.lessons), { id: 'esquiva', title: 'Esquiva' }].filter((l) => NOMBRES[l.id]).map((l) => ({ // la esquiva aún no tiene lección, pero sí muñeco
   id: l.id, nombres: NOMBRES[l.id].map(llano),
   suelto: llano((l.nombre || l.title).split(' ')[0]), // «Rodillas» o «Bloqueo», escritos solos en una lista: «jab, bloqueo»
 }));
