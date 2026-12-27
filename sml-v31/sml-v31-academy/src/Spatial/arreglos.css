@@ -1,6 +1,7 @@
 /* Portada: arreglos de lectura y reserva, sección «8 semanas» y bloques opcionales, sobre el diseño de siempre. */
 #calendario { scroll-margin-top: 0; }
 html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace directo se aparece en el sitio, sin recorrer la página */
+@media (max-width: 760px) { .hero:not(#x):not(#x) { overflow-x: clip !important; } } /* el brillo del fondo sobresalía 125 px y la página podía quedarse corrida de lado */
 .hero-resena { display: grid; gap: 3px; max-width: 520px; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid rgba(255,255,255,.16); color: #f2efe8; text-decoration: none; }
 .hero-resena q { font-size: 14px; line-height: 1.45; quotes: "“" "”"; }
 .hero-resena small { font-size: 12px; color: rgba(255,255,255,.7); text-decoration: underline; text-underline-offset: 3px; }
@@ -241,14 +242,15 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
 #tab-grupos img { transform-origin: 34% 88%; scale: 1.7; } /* que se vea a las personas y no solo el cielo */
 .grupos-abiertos { width: 100%; }
 .spatial-chapter--pricing .grupos-abiertos > p { margin: 0 0 8px; color: #fff; font-size: 15px; font-weight: 700; line-height: 1.4; }
-.grupos-abiertos a { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 60px; padding: 10px 14px; box-sizing: border-box; border: 1px solid rgba(224,90,43,.5); border-radius: 4px; background: rgba(224,90,43,.09); color: #f4f1ec; text-decoration: none; }
-.grupos-abiertos a + a { margin-top: 8px; }
-.grupos-abiertos a:hover { background: rgba(224,90,43,.18); }
-.grupos-abiertos :is(strong, small) { display: block; line-height: 1.35; }
-.grupos-abiertos strong { font-size: 15px; }
-.grupos-abiertos small { font-size: 13px; color: #cfc9c1; }
+.grupos-abiertos > button { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 60px; margin: 0; padding: 10px 14px; box-sizing: border-box; border: 1px solid rgba(224,90,43,.5); border-radius: 4px; background: rgba(224,90,43,.09); color: #f4f1ec; font: inherit; text-align: left; cursor: pointer; }
+.grupos-abiertos > button:not(:first-of-type) { margin-top: 8px; }
+.grupos-abiertos > button:hover { background: rgba(224,90,43,.18); }
+.grupos-abiertos > button[aria-expanded="true"] { border-color: var(--orange); border-radius: 4px 4px 0 0; }
+.grupos-abiertos > button :is(strong, small) { display: block; line-height: 1.35; }
+.grupos-abiertos > button strong { font-size: 15px; }
+.grupos-abiertos > button small { font-size: 13px; color: #cfc9c1; }
 .grupos-abiertos em { flex: none; color: #ff8b5c; font-size: 13px; font-style: normal; font-weight: 700; }
-@media (max-width: 760px) { .grupos-abiertos a { flex-direction: column; align-items: flex-start; gap: 5px; } }
+.grupos-abiertos__alta { padding: 16px 14px; box-sizing: border-box; border: 1px solid var(--orange); border-top: 0; border-radius: 0 0 4px 4px; }
 /* Ordenador: la foto o el vídeo llena su lado de la tarjeta, sin un hueco negro debajo */
 @media (min-width: 761px) {
   .spatial-chapter--pricing .format-detail-card > .format-detail-media:not(#x) { min-height: 390px; max-height: none; }

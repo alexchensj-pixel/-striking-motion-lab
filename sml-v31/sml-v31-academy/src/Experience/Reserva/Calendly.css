@@ -33,6 +33,15 @@
 .sml-booking__form label{display:grid;gap:.35rem;color:rgba(242,239,232,.82);font-size:.88rem}
 .sml-booking__form input{width:100%;min-height:3rem;box-sizing:border-box;padding:.7rem .75rem;border:1px solid rgba(242,239,232,.28);border-radius:2px;background:rgba(255,255,255,.035);color:inherit;font:inherit;font-size:16px} /* menos de 16 px y el iPhone amplía la página al escribir */
 .sml-booking__form input::placeholder{color:rgba(242,239,232,.5)}
+.sml-booking__form small{color:rgba(242,239,232,.7);font-size:.82rem;line-height:1.4}
+.sml-booking__opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.4rem,1fr));gap:.5rem;min-width:0;margin:0;padding:0;border:0}
+.sml-booking__opciones legend{padding:0;margin-bottom:.35rem;color:rgba(242,239,232,.82);font-size:.88rem;line-height:1.4}
+.sml-booking__form .sml-booking__opciones label{position:relative;display:grid;cursor:pointer}
+.sml-booking__form .sml-booking__opciones input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.sml-booking__opciones span{display:grid;place-items:center;min-height:2.75rem;box-sizing:border-box;padding:.4rem .5rem;border:1px solid rgba(242,239,232,.24);border-radius:2px;color:var(--text,#f2efe8);font-size:.95rem;line-height:1.2;text-align:center}
+.sml-booking__opciones input:checked+span{border-color:var(--accent,#c58a52);background:var(--accent,#c58a52);color:#171411;font-weight:700}
+.sml-booking__opciones input:focus-visible+span{outline:2px solid var(--accent,#c58a52);outline-offset:3px}
+.sml-booking__dos{margin:0 0 1rem;padding:.7rem .9rem;border-left:2px solid var(--accent,#c58a52);background:rgba(197,138,82,.1);font-size:.95rem;line-height:1.4}
 .sml-booking__form .sml-booking__privacy{display:flex;align-items:center;gap:.7rem;min-height:2.75rem;cursor:pointer}
 .sml-booking__privacy input{flex:0 0 22px;width:22px;height:22px;min-height:0;margin:0;accent-color:var(--accent,#c58a52)}
 .sml-booking__privacy a{color:inherit}

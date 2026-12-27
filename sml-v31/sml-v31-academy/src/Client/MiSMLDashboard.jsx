@@ -49,9 +49,10 @@ export default function MiSMLDashboard({ onSessionEnded }) {
   };
   const salir = async () => { try { await signOut(); } catch {} };
 
-  const filteredClients = clients.filter(c => `${c.nombre || ''} ${c.estado || ''} ${c.zona || ''}`.toLocaleLowerCase('es').includes(search.toLocaleLowerCase('es')));
+  const esNuevo = c => String(c.estado || '').toLocaleLowerCase('es').includes('nuev');
+  const filteredClients = clients.filter(c => `${c.nombre || ''} ${c.estado || ''} ${c.zona || ''}`.toLocaleLowerCase('es').includes(search.toLocaleLowerCase('es'))).sort((a, b) => esNuevo(b) - esNuevo(a)); // las solicitudes nuevas, arriba
   const activeCount = clients.filter(c => String(c.estado || '').toLocaleLowerCase('es').includes('activ')).length;
-  const pendingCount = clients.filter(c => String(c.estado || '').toLocaleLowerCase('es').includes('pend')).length;
+  const pendingCount = clients.filter(c => esNuevo(c) || String(c.estado || '').toLocaleLowerCase('es').includes('pend')).length;
   return <section className="msml__panel msml__dashboard" aria-label="Mi SML">
     {mode === 'client' || comoAlumno ? <Cabecera titulo="Tu progreso" subtitulo="Tu entrenamiento. Tu evolución. Tu sistema." salir={comoAlumno ? 'Volver a la ficha' : undefined} alSalir={comoAlumno ? () => setComoAlumno(false) : salir} />
       : <Cabecera titulo={mode === 'admin' ? 'Panel de control' : mode === 'admin-detail' ? 'Ficha del alumno' : 'Mi SML'} subtitulo={mode === 'admin' ? 'Todo el seguimiento de tus alumnos, en un solo lugar.' : 'Seguimiento técnico y planificación.'} alSalir={salir} />}
@@ -136,6 +137,11 @@ export function ClientView({ client, admin = false, soloVer = false, ejemplo, on
   };
   return <div className="msml__data" aria-label={admin ? 'Ficha de cliente' : 'Datos de cliente'}>
     <div className="msml__client-hero"><div><span className="msml__eyebrow">{admin ? 'PERFIL DEL ALUMNO' : 'ESTE ES TU ESPACIO SML'}</span><h2>{client.nombre || 'Tu entrenamiento'}</h2><p>{admin ? 'Datos, seguimiento técnico y planificación individual.' : 'Aquí se reúne tu plan, las sesiones y tu evolución técnica.'}</p><div className="msml__hero-actions"><button type="button" className="msml__btn msml__btn--ghost msml__refresh" onClick={refreshDashboard} disabled={refreshBusy}>{refreshBusy ? 'Actualizando…' : '↻ Actualizar seguimiento'}</button>{admin ? <button type="button" className="msml__btn msml__btn--ghost msml__refresh" onClick={alVerComoAlumno}>Ver como lo ve el alumno</button> : <a className="msml__btn msml__btn--ghost msml__refresh" href={waLink(`Hola${client.nombre ? `, soy ${client.nombre}` : ''}. ¿Qué hueco tienes para ${conClases ? 'mi próxima' : 'una'} clase?`)} target="_blank" rel="noopener noreferrer">{conClases ? 'Reservar mi próxima clase ↗' : 'Reservar una clase ↗'}</a>}</div>{refreshMessage && <small className="msml__refresh-status" role="status">{refreshMessage}</small>}{refreshError && <small className="msml__note" role="alert">{refreshError}</small>}</div><span className="msml__hero-emblem" aria-hidden="true">SML<span>+</span></span></div>
+    {admin && client._admin?.notas && <section className="msml__section" aria-labelledby="msml-notas-title">
+      <div className="msml__section-heading"><div><span className="msml__eyebrow">EN TU CRM · SOLO LO VES TÚ</span><h2 id="msml-notas-title">Notas</h2></div></div>
+      <div className="msml__routine-content">{client._admin.notas}</div>
+      {client._admin.telefono && <a className="msml__btn msml__btn--ghost msml__refresh" href={`tel:${String(client._admin.telefono).replace(/[^\d+]/g, '')}`}>Llamar al {client._admin.telefono}</a>}
+    </section>}
     {!admin && <section className="msml__student-focus" aria-label="Tu progreso de entrenamiento">
       <div className="msml__student-focus-head"><div><span className="msml__eyebrow">TU ENTRENAMIENTO</span><h3>Progreso y continuidad</h3>{!ahora && <p>Después de cada clase verás aquí tu siguiente objetivo y qué corregir.{!conClases && ' Mientras tanto, empieza por la guardia: todo sale de ahí y todo vuelve ahí.'}</p>}</div><span className="msml__student-focus-value">{totalClases > 0 ? `${progressPct}%` : '—'}</span></div>
       <div className="msml__student-progress" role="progressbar" aria-label="Sesiones realizadas del bono" aria-valuemin={0} aria-valuemax={totalClases || 1} aria-valuenow={Math.min(realizadas, totalClases || realizadas)}><span style={{ width: `${progressPct}%` }} /></div>
@@ -184,7 +190,7 @@ export function ClientView({ client, admin = false, soloVer = false, ejemplo, on
         </article>;
       }}</Recientes></div> : <div className="msml__empty-state"><span className="msml__empty-mark" aria-hidden="true">+</span><h3>Tu próxima rutina aparecerá aquí</h3><p>Las rutinas se mostrarán cuando estén publicadas por tu entrenador. Así tendrás el trabajo semanal, su objetivo y las indicaciones en un único lugar.</p></div>}
     </section>
-    {admin && client._admin && <p>Zona: {client._admin.zona || '—'} · Formato: {client._admin.formato || '—'} · Frecuencia: {client._admin.frecuencia || '—'}</p>}
+    {admin && client._admin && <p>Zona: {client._admin.zona || '—'} · Formato: {client._admin.formato || '—'} · Frecuencia: {client._admin.frecuencia || '—'} · Disponibilidad: {client._admin.disponibilidad || '—'}</p>}
     {admin && <section className="msml__section" aria-labelledby="msml-movement-create-title">
       <div className="msml__section-heading"><div><span className="msml__eyebrow">OBSERVAR · REGISTRAR · CORREGIR</span><h2 id="msml-movement-create-title">Nuevo Movement Analysis</h2></div></div>
       <p className="msml__routine-help">Registra la evaluación técnica. Se guarda como borrador privado; solo se muestra al alumno cuando pulses publicar.</p>

@@ -66,7 +66,15 @@
 .gf__alt { display: grid; gap: 8px; justify-items: start; padding-top: 14px; border-top: 1px solid var(--gf-linea); }
 .gf .gf__altT { color: #fff; font-size: 17px; font-weight: 700; }
 .gf__ok { display: grid; gap: 10px; justify-items: start; padding: 16px; border: 1px solid rgba(224,90,43,.6); border-radius: 6px; background: rgba(224,90,43,.12); color: #fff; }
-.gf__ok strong { font-size: 17px; }
+.gf__ok { scroll-margin: 96px 0 24px; }
+.gf__ok:focus { outline: none; }
+.gf__ok > strong { font-size: 20px; line-height: 1.25; }
+:is(.gf__row, .grupos-abiertos__alta) .gf__ok { padding: 0; border: 0; background: none; } /* ya va dentro de un recuadro */
+.gf__cita { color: #d3d7de; }
+.gf__cita a { white-space: nowrap; }
+.gf__cita b { display: block; color: #fff; font-size: 17px; }
+.gf .gf__ok ul { display: grid; gap: 6px; padding-left: 18px; list-style: disc; overflow-wrap: anywhere; }
+.gf .gf__ok .gf__link { text-align: left; }
 .gf .gf__err { color: #ffb199; }
 
 /* Formulario */
@@ -76,6 +84,11 @@
 .gf__f :is(input, select) { width: 100%; min-height: 48px; padding: 0 12px; box-sizing: border-box; border: 1px solid rgba(255,255,255,.3); border-radius: 4px; background: rgba(5,6,8,.7); color: #fff; font: inherit; font-size: 16px; color-scheme: dark; }
 .gf__chips { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 5px; }
 .gf__chips button { min-height: 44px; border: 1px solid rgba(255,255,255,.3); border-radius: 4px; font-size: 15px; }
+.gf__dias, .gf__f--ancho { grid-column: 1 / -1; }
+.gf__chips--dias { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.gf__chips--dias button { padding: 4px; line-height: 1.2; }
+.gf__chips--dias button small { display: block; font-size: 12px; }
+.gf .gf__chips--dias button:disabled { opacity: .5; cursor: default; }
 .gf__chips button[aria-pressed="true"] { border-color: var(--orange); background: var(--orange); color: #fff; font-weight: 700; }
 .gf__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .gf__check, .gf__form > :is(.gf__nota, .gf__err), .gf__btns { grid-column: 1 / -1; }
@@ -95,5 +108,6 @@
   .gf__activeRow .gf__join { grid-column: 1; grid-row: auto; }
   .gf .sx__cta { width: 100%; }
   .gf__form { grid-template-columns: minmax(0,1fr); }
+  .gf__chips--dias { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .gf__zone path, .gf .sx__cta { transition: none; } }

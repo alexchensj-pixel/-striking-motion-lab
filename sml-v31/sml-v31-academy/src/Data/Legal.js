@@ -28,8 +28,8 @@ export const legal = {
       {
         h: 'Qué datos recogemos y para qué',
         items: [
-          ['Reserva de sesión individual', 'Nombre, email y, si la indicas, la zona de Madrid que te viene bien. Finalidad: confirmar la sesión y acordar dónde se hace. La gestiona Calendly, un servicio de terceros que te envía la confirmación; esos datos se rigen también por su política de privacidad.'],
-          ['Formulario de grupo reducido', 'Nombre, WhatsApp o email, barrio, días, franja horaria y frecuencia. Finalidad: contactarte sobre el grupo y valorar si puede formarse. La demanda se muestra en el mapa solo de forma agregada; tu nombre y tu contacto nunca aparecen en la parte pública.'],
+          ['Reserva de sesión individual', 'Nombre, email, teléfono, el sitio donde quieres entrenar (por ejemplo, tu dirección) y cuántos sois. Finalidad: confirmar la sesión, ir al sitio y localizarte ese día si hace falta. La gestiona Calendly, un servicio de terceros que te envía la confirmación; esos datos se rigen también por su política de privacidad.'],
+          ['Formulario de grupo reducido', 'Nombre, WhatsApp o email y el grupo y el día en que empiezas; o, si no hay grupo en tu zona, barrio, días, franja horaria, frecuencia y, si lo indicas, un sitio que te venga bien. Finalidad: guardar tu plaza, avisarte y valorar si puede formarse un grupo. La demanda se muestra en el mapa solo de forma agregada; tu nombre y tu contacto nunca aparecen en la parte pública.'],
           ['Botones de WhatsApp', 'Tu número y lo que escribas en el mensaje, también si preguntas para una empresa, un hotel o un evento. Finalidad: responder a tu consulta.'],
           ['Zona de alumnos (Mi SML)', 'Tu cuenta de acceso y lo que tu entrenador registra de tus clases: plan, pagos, informes de cada sesión, análisis de tu técnica y rutinas. Finalidad: que puedas consultar tu seguimiento.'],
           ['Entrenador IA (dentro de Mi SML)', 'Lo que le escribes y el perfil que rellenas: disciplina, nivel, objetivo, días, material, cómo estás ese día y, si lo indicas, dolor, lesiones o limitaciones. Finalidad: prepararte la respuesta, que genera una inteligencia artificial. Puedes borrar la conversación y el perfil desde la propia página.'],
@@ -39,9 +39,9 @@ export const legal = {
       {
         h: 'Cómo se envían los datos',
         texto: [
-          'Reserva: al pulsar «Confirmar reserva», tu nombre, tu email y la zona se envían a Calendly. La web no guarda una copia.',
-          'Formulario de grupo reducido: los datos se envían a SML y se almacenan en un servicio de almacenamiento en la nube (Netlify Blobs) para gestionar la formación de grupos.',
-          'WhatsApp: los botones abren WhatsApp con un mensaje ya escrito, a veces con lo que acabas de rellenar. No se envía nada hasta que tú pulsas enviar, y el tratamiento posterior en esa aplicación depende de sus propias condiciones.',
+          'Reserva: al pulsar «Confirmar reserva», tu nombre, tu email, tu teléfono, el sitio y cuántos sois se envían a Calendly, y con esa reserva llegan al calendario de tu entrenador. La web no guarda una copia.',
+          'Formulario de grupo reducido: los datos se guardan en Netlify Blobs, para contar las plazas y la demanda de cada zona, y en el registro de contactos de SML en Airtable, que es donde los ve tu entrenador.',
+          'WhatsApp: los botones abren WhatsApp con un mensaje ya escrito. No se envía nada hasta que tú pulsas enviar, y el tratamiento posterior en esa aplicación depende de sus propias condiciones.',
           'Mi SML: el acceso con tu cuenta lo gestiona Auth0. Los datos de tus clases y tu avance en SML Academy se guardan en Airtable. La conversación con el entrenador IA y su perfil, en Netlify Blobs.',
           'Entrenador IA: cada vez que le preguntas, tu mensaje, los últimos de la conversación, el perfil y tu avance en SML Academy se envían a Google (Gemini) para generar la respuesta.',
           'Rutinas: tu entrenador puede preparar el borrador con OpenAI a partir del objetivo, el nivel, las sesiones, el material, el foco técnico y las limitaciones que escribe, sin tu nombre. Lo revisa antes de publicártelo.',
@@ -52,7 +52,7 @@ export const legal = {
         texto: [`Tu consentimiento, que otorgas marcando la casilla correspondiente antes de enviar cada formulario. Base jurídica adicional (si procede): ${PENDIENTE}`],
       },
       { h: 'Plazo de conservación', texto: [`${PENDIENTE}`] },
-      { h: 'Destinatarios y encargados del tratamiento', texto: [`Proveedores tecnológicos que intervienen según lo descrito arriba (alojamiento y almacenamiento: Netlify; reservas: Calendly; mensajería: WhatsApp; acceso de alumnos: Auth0; datos de las clases y avance en la Academy: Airtable; entrenador IA: Google; borradores de rutinas: OpenAI). Listado definitivo de encargados y, si procede, transferencias internacionales: ${PENDIENTE}`] },
+      { h: 'Destinatarios y encargados del tratamiento', texto: [`Proveedores tecnológicos que intervienen según lo descrito arriba (alojamiento y almacenamiento: Netlify; reservas: Calendly; mensajería: WhatsApp; acceso de alumnos: Auth0; registro de contactos, datos de las clases y avance en la Academy: Airtable; entrenador IA: Google; borradores de rutinas: OpenAI). Listado definitivo de encargados y, si procede, transferencias internacionales: ${PENDIENTE}`] },
       {
         h: 'Tus derechos',
         texto: [`Puedes solicitar el acceso, la rectificación, la supresión, la oposición, la limitación y la portabilidad de tus datos, y retirar tu consentimiento en cualquier momento, escribiendo a ${CORREO}.`, 'Si crees que no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).'],

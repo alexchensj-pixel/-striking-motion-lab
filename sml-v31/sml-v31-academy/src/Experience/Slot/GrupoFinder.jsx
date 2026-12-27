@@ -4,25 +4,20 @@ import {
   grupos, GRUPOS_ACTIVOS, zonaNombre, diaNombre, DIAS, HORAS, FRECUENCIAS, frecuenciaNombre,
 } from '../../Data/Grupos.js';
 import { MAPA, MAPA_PUNTOS, MAPA_VIEWBOX } from '../../Data/MapaMadrid.js';
-import { RUTAS } from '../../Data/Legal.js';
-import { waLink } from '../../Data/Content.js';
-import LegalLinks from '../../UI/Legal/LegalLinks.jsx';
+import Apuntarse, { aTuContacto, Hecho, nombrePila, Persona, persona } from './Apuntarse.jsx';
 import './grupos.css';
 
-// GRUPALES → BUSCAR MI GRUPO → mapa de barrios → barrio → franja → UNIRME / PROPONER MI DISPONIBILIDAD.
+// GRUPALES → BUSCAR MI GRUPO → mapa de barrios → barrio → grupo abierto (APUNTARME) o franja (UNIRME / PROPONER MI DISPONIBILIDAD) → hecho.
 // El mapa es solo la interfaz de la demanda AGREGADA que devuelve la API. Sin marcadores de personas, sin contadores propios.
-const vacio = { nombre: '', contacto: '', consent: false, web: '' };
 const enLista = (dias) => new Intl.ListFormat('es').format(dias.map((d) => diaNombre(d).toLowerCase()));
-// Guardar la solicitud no avisa a nadie: el último paso es este mensaje, con todo escrito.
-const avisoWhatsApp = (d) => waLink(`Hola, soy ${d.nombre.trim()}. Quiero entrenar en grupo en ${zonaNombre(d.zona)}: ${enLista(d.dias)}, a las ${d.hora}, ${frecuenciaNombre(d.frecuencia)}.`);
 
 function Formulario({ combo, zona, frecuenciaInicial, onDone, onCancel }) {
   const propone = !combo;
-  const [f, setF] = useState({ ...vacio, zona: zona || '', dias: [], hora: '19:00', frecuencia: frecuenciaInicial || 1 });
+  const [f, setF] = useState({ ...persona, zona: zona || '', dias: [], hora: '19:00', frecuencia: frecuenciaInicial || 1, sitio: '' });
   const [err, setErr] = useState(null);
   const [envio, setEnvio] = useState(false);
   const set = (k, v) => { setErr(null); setF((x) => ({ ...x, [k]: v })); };
-  const toggleDia = (d) => set('dias', f.dias.includes(d) ? f.dias.filter((x) => x !== d) : [...f.dias, d]);
+  const toggleDia = (d) => set('dias', DIAS.map(([id]) => id).filter((id) => (id === d) !== f.dias.includes(id))); // siempre en orden de semana
 
   const enviar = async (e) => {
     e.preventDefault();
@@ -34,7 +29,7 @@ function Formulario({ combo, zona, frecuenciaInicial, onDone, onCancel }) {
       : { ...f, zona: combo.zona, dias: [combo.dia], hora: combo.hora, frecuencia: combo.frecuencia, consentimiento: f.consent };
     const r = await enviarSolicitud(datos);
     setEnvio(false);
-    if (r.ok) onDone(datos); else setErr(r.error);
+    if (r.ok) onDone({ ...datos, mejor: r.mejor, espera: Boolean(combo) && combo.estado !== 'abierto' }); else setErr(r.error);
   };
 
   return (
@@ -60,16 +55,13 @@ function Formulario({ combo, zona, frecuenciaInicial, onDone, onCancel }) {
           <label className="gf__f"><span>Frecuencia</span>
             <select value={f.frecuencia} onChange={(e) => set('frecuencia', Number(e.target.value))}>{FRECUENCIAS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
           </label>
+          <label className="gf__f gf__f--ancho"><span>¿Te viene bien algún sitio? (opcional)</span><input value={f.sitio} onChange={(e) => set('sitio', e.target.value)} autoComplete="off" maxLength={120} placeholder="Un parque, una plaza o una calle" /></label>
         </>
       )}
-      <label className="gf__f"><span>Nombre</span><input value={f.nombre} onChange={(e) => set('nombre', e.target.value)} autoComplete="given-name" required /></label>
-      <label className="gf__f"><span>WhatsApp o email</span><input value={f.contacto} onChange={(e) => set('contacto', e.target.value)} autoComplete="email" required /></label>
-      <input className="gf__hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.web} onChange={(e) => set('web', e.target.value)} />
-      <label className="gf__check"><input type="checkbox" checked={f.consent} onChange={(e) => set('consent', e.target.checked)} /><span>{grupos.consent} <a href={RUTAS.privacidad} target="_blank" rel="noopener noreferrer">{grupos.consentEnlace}</a>.</span></label>
-      <p className="gf__nota">{grupos.privacidad} <LegalLinks /></p>
+      <Persona f={f} set={set} />
       {err && <p className="gf__err" role="alert">{err}</p>}
       <div className="gf__btns">
-        <button type="submit" className="sx__cta" disabled={envio}>{envio ? 'ENVIANDO…' : propone ? grupos.proponer : combo.estado === 'abierto' ? grupos.unirme : grupos.espera}</button>
+        <button type="submit" className="sx__cta sx__cta--lleno" disabled={envio}>{envio ? 'ENVIANDO…' : propone ? grupos.proponer : combo.estado === 'abierto' ? grupos.unirme : grupos.espera}</button>
         <button type="button" className="gf__link" onClick={onCancel}>Cancelar</button>
       </div>
     </form>
@@ -82,15 +74,16 @@ const Pips = ({ n, cap }) => (
 
 // `frecuencia` (opcional, 1..3): precarga el campo «Frecuencia» al proponer disponibilidad (la elegida en Training). No cambia la demanda:
 // sigue siendo zona + día + hora + frecuencia.
-export default function GrupoFinder({ onClose, onPlanes, frecuencia }) {
+export default function GrupoFinder({ onClose, onPlanes, onReservar, frecuencia }) {
   const [combos, setCombos] = useState(null); // null = cargando
+  const [llenas, setLlenas] = useState([]); // clases de grupos abiertos sin plazas
   const [fallo, setFallo] = useState(false);
   const [zona, setZona] = useState(null);
-  const [accion, setAccion] = useState(null); // null | { tipo:'unir', combo } | { tipo:'proponer' }
+  const [accion, setAccion] = useState(null); // null | { tipo:'plaza', grupo } | { tipo:'unir', combo } | { tipo:'proponer' }
   const [hecho, setHecho] = useState(null); // solicitud recién guardada
 
   const cargar = useCallback(async () => {
-    try { setCombos(await cargarDemanda()); setFallo(false); } catch { setFallo(true); setCombos((c) => c ?? []); }
+    try { const d = await cargarDemanda(); setCombos(d.combinaciones); setLlenas(d.llenas); setFallo(false); } catch { setFallo(true); setCombos((c) => c ?? []); }
   }, []);
   // Se vuelve a consultar al abrir, tras cada solicitud y cuando la persona regresa a la pestaña.
   useEffect(() => { cargar(); window.addEventListener('focus', cargar); return () => window.removeEventListener('focus', cargar); }, [cargar]);
@@ -167,8 +160,17 @@ export default function GrupoFinder({ onClose, onPlanes, frecuencia }) {
           {zona && (
             <>
               <h3 className="gf__zt">{zonaNombre(zona)}</h3>
-              {hecho && <div className="gf__ok" role="status"><strong>{grupos.avisoT}</strong><p>{grupos.aviso}</p><a className="sx__cta sx__cta--lleno" href={avisoWhatsApp(hecho)} target="_blank" rel="noopener noreferrer">{grupos.avisoCta}</a></div>}
-              {activos.length > 0 && <section className="gf__activeSection"><p className="sx__pK gf__k">{grupos.activosK}</p><ul className="gf__list">{activos.map((g) => <li key={g.id} className="gf__row gf__activeRow"><div className="gf__rowMain"><div className="gf__slot"><b>{g.diasTexto} · {g.hora}</b><small>{g.ubicacion}</small></div><div className="gf__activeStatus"><strong>PLAZAS DISPONIBLES</strong><small>Grupo activo · máximo {g.capacidad}</small></div><a className="sx__cta gf__join" href={waLink(`Hola, me interesa el grupo de ${g.ubicacion} (${g.diasTexto.toLowerCase()} · ${g.hora}). ¿Queda plaza?`)} target="_blank" rel="noopener noreferrer">{grupos.preguntarPlaza}</a></div></li>)}</ul></section>}
+              {hecho && <Hecho titulo={`Hecho, ${nombrePila(hecho.nombre)}.`}>
+                <p className="gf__cita"><b>{enLista(hecho.dias).replace(/^./, (l) => l.toUpperCase())}, a las {hecho.hora}</b>{zonaNombre(hecho.zona)} · {frecuenciaNombre(hecho.frecuencia)}</p>
+                <ul>
+                  {!hecho.espera && hecho.mejor?.solicitudes > 1 && <li>Con esta solicitud ya sois {hecho.mejor.solicitudes} de 4 los {diaNombre(hecho.mejor.dia).toLowerCase()}{/o$/.test(hecho.mejor.dia) ? 's' : ''}.</li>}
+                  <li>{hecho.espera ? 'Es lista de espera: si queda una plaza, te aviso yo' : 'Cuando haya grupo te aviso yo, con el día y el sitio,'} {aTuContacto(hecho.contacto)}.</li>
+                  <li>No tienes que escribirme ni hacer nada más.</li>
+                </ul>
+                {onReservar && <p>¿Prefieres no esperar? <button type="button" className="gf__link" onClick={onReservar}>Reserva una sesión individual, donde tú digas</button></p>}
+              </Hecho>}
+              {!hecho && <>
+              {activos.length > 0 && <section className="gf__activeSection"><p className="sx__pK gf__k">{grupos.activosK}</p><ul className="gf__list">{activos.map((g) => { const abierta = accion?.tipo === 'plaza' && accion.grupo === g.id; return <li key={g.id} className="gf__row gf__activeRow"><div className="gf__rowMain"><div className="gf__slot"><b>{g.diasTexto} · {g.hora}</b><small>{g.ubicacion}</small></div><div className="gf__activeStatus"><strong>PLAZAS DISPONIBLES</strong><small>Grupo activo · máximo {g.capacidad}</small></div>{!abierta && <button type="button" className="sx__cta gf__join" aria-label={`Apuntarme: ${g.diasTexto.toLowerCase()} a las ${g.hora}, ${g.ubicacion}`} onClick={() => { setHecho(null); setAccion({ tipo: 'plaza', grupo: g.id }); }}>{grupos.apuntarme}</button>}</div>{abierta && <Apuntarse lista={[g]} llenas={llenas} onCancel={() => setAccion(null)} />}</li>; })}</ul></section>}
               {lista.length > 0 && <section className="gf__demandSection"><p className="sx__pK gf__k">{grupos.demandaK}</p><p className="gf__nota">Solicitudes de personas que buscan coincidir en esta zona; no son grupos confirmados.</p></section>}
               {lista.length === 0 && activos.length === 0 && <p className="gf__nota">{grupos.vacioZona}</p>}
               {lista.length > 0 && <p className="sx__pK gf__k">{grupos.listaK}</p>}
@@ -200,6 +202,7 @@ export default function GrupoFinder({ onClose, onPlanes, frecuencia }) {
                   <button type="button" className="sx__cta" onClick={() => { setHecho(null); setAccion({ tipo: 'proponer' }); }}>{grupos.proponer}</button>
                 </div>
               )}
+              </>}
             </>
           )}
 

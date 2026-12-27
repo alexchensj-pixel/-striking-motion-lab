@@ -287,6 +287,8 @@ async function buildClient(
       zona: cf['Zona'] ?? null,
       formato: cf['Formato'] ?? null,
       frecuencia: cf['Frecuencia'] ?? null,
+      disponibilidad: cf['Disponibilidad'] ?? null,
+      notas: cf['Notas'] ?? null,
     };
     client.adminMovementAnalysis = visibleAnalysis.map(record => ({
       id: record.id,
@@ -389,8 +391,16 @@ export async function listarClientes(deps = {}) {
   ]) {
     params.append('fields[]', field);
   }
-  const data = await get(CONTACTOS, params.toString());
-  const clients = (data.records || []).map(record => ({
+  // Airtable da 100 fichas por página: con las solicitudes de la web pueden pasar de ahí y no debe quedarse nadie fuera.
+  const records = [];
+  let offset;
+  do {
+    if (offset) params.set('offset', offset);
+    const data = await get(CONTACTOS, params.toString());
+    records.push(...(data.records || []));
+    offset = data.offset;
+  } while (offset && records.length < 1000);
+  const clients = records.map(record => ({
     id: record.id,
     nombre: String(record.fields?.Nombre ?? '').trim(),
     estado: record.fields?.Estado ?? null,
@@ -421,6 +431,8 @@ export async function obtenerPorContactoId(contactoId, deps = {}) {
     'Zona',
     'Formato',
     'Frecuencia',
+    'Disponibilidad',
+    'Notas',
     'Auth0 ID',
     'Email Mi SML',
     'Bonos y planes',

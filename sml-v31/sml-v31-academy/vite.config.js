@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { readFileSync } from 'node:fs';
-import { agregar, registrar } from './server/demand.js';
+import { agregar, calendario, registrar } from './server/demand.js';
 import { atender, cabeceras } from './server/miSml.js';
 import { configurado, crearVerificador } from './server/miSmlAuth.js';
 import * as airtable from './server/miSmlAirtable.js';
@@ -17,6 +17,8 @@ const devGrupos = () => {
     name: 'sml-dev-grupos',
     configureServer(server) {
       server.middlewares.use('/api/grupos', (req, res) => {
+        const clase = new URL(req.url || '/', 'http://local').searchParams.get('clase');
+        if (req.method === 'GET' && clase) { const ics = calendario(clase); if (!ics) return send(res, 404, { error: 'Esa clase no existe.' }); res.setHeader('content-type', 'text/calendar; charset=utf-8'); return res.end(ics); }
         if (req.method === 'GET') return send(res, 200, agregar(registros));
         if (req.method !== 'POST') return send(res, 405, { error: 'Método no permitido.' });
         let raw = '';

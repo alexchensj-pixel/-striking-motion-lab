@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { obtener, obtenerPorContactoId, crearAnalisisMovimiento, publicarAnalisisMovimiento, publicarRutina } from './miSmlAirtable.js';
+import { obtener, obtenerPorContactoId, listarClientes, crearAnalisisMovimiento, publicarAnalisisMovimiento, publicarRutina } from './miSmlAirtable.js';
 
 test('Airtable: identidad Auth0 devuelve solo sus datos y filtra análisis visibles', async () => {
   process.env.AIRTABLE_BASE_ID = 'appTest'; process.env.AIRTABLE_TOKEN = 'pat_test';
@@ -73,7 +73,7 @@ test('Airtable: campos internos del análisis solo salen por la ruta de detalle 
   process.env.AIRTABLE_BASE_ID = 'appTest'; process.env.AIRTABLE_TOKEN = 'pat_test';
   const fake = async (table) => {
     if (table === 'Contactos') return { records: [{ id: 'recAdmin', fields: {
-      Nombre: 'Ana', Teléfono: '600000000', Estado: 'Cliente activo', Zona: 'Centro', Formato: '1:1', Frecuencia: '2x',
+      Nombre: 'Ana', Teléfono: '600000000', Estado: 'Cliente activo', Zona: 'Centro', Formato: '1:1', Frecuencia: '2x', Disponibilidad: 'Sábado 10:00', Notas: 'Web, 27/12/2026. Se apunta al grupo.',
       'Bonos y planes': [{ id: 'recP' }], Pagos: [], Sesiones: [], 'SML — Movement Analysis': [{ id: 'recM' }],
     } }] };
     if (table === 'Bonos y planes') return { records: [{ id: 'recP', fields: { Tipo: 'Progresión', 'Clases contratadas': 8, 'Clases realizadas': 2, 'Estado pago': 'Pagado' } }] };
@@ -83,6 +83,9 @@ test('Airtable: campos internos del análisis solo salen por la ruta de detalle 
   const r = await obtenerPorContactoId('recAdmin', { fetchTable: fake });
   assert.equal(r.estado, 'connected');
   assert.equal(r.client._admin.zona, 'Centro');
+  assert.deepEqual([r.client._admin.disponibilidad, r.client._admin.notas], ['Sábado 10:00', 'Web, 27/12/2026. Se apunta al grupo.']);
+  const alumno = await obtener({ sub: 'auth0|A' }, { fetchTable: fake });
+  assert.doesNotMatch(JSON.stringify(alumno.client), /Se apunta al grupo|Sábado 10:00|600000000/, 'las notas del entrenador nunca llegan al alumno');
   assert.equal(r.client.adminMovementAnalysis[0]['Hipótesis entrenador'], 'Solo administración');
   assert.equal(r.client.movementAnalysis[0]['Hipótesis entrenador'], undefined);
 });
@@ -167,4 +170,16 @@ test('Rutinas: publica solo si la rutina está vinculada al contacto', async () 
   const denied = await publicarRutina({ contactId, routineId: 'recOTHERABCDEFGHI' }, { fetchTable, updateRecord });
   assert.equal(denied.estado, 'not-found');
   assert.equal(updates.length, 1);
+});
+
+test('Airtable: el panel del entrenador trae todas las fichas, también a partir de la 100', async () => {
+  process.env.AIRTABLE_BASE_ID = 'appTest'; process.env.AIRTABLE_TOKEN = 'pat_test';
+  const pedidas = [];
+  const fake = async (table, query) => {
+    const q = new URLSearchParams(query); pedidas.push(q.get('offset'));
+    const desde = Number(q.get('offset') || 0);
+    return { records: Array.from({ length: desde < 200 ? 100 : 7 }, (_, i) => ({ id: `rec${desde + i}`, fields: { Nombre: `N${desde + i}`, Estado: 'Nuevo' } })), ...(desde < 200 ? { offset: String(desde + 100) } : {}) };
+  };
+  const { clients } = await listarClientes({ fetchTable: fake });
+  assert.deepEqual([clients.length, new Set(clients.map((c) => c.id)).size, pedidas], [207, 207, [null, '100', '200']]);
 });

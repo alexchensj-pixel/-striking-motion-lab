@@ -1,0 +1,155 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { BlobsServer } from '@netlify/blobs/server';
+import { agregar, calendario, registrar, validar } from './demand.js';
+import { apunte, ficha, filtro } from './gruposCrm.js';
+import { GRUPOS_ACTIVOS, proximasClases } from '../src/Data/Grupos.js';
+
+const AHORA = Date.parse('2026-12-28T10:00:00Z');
+const plaza = { nombre: 'Marta', contacto: '600 000 001', consentimiento: true, grupo: 'metro-sabado', empieza: '2027-01-02' };
+const zona = { nombre: 'Luis', contacto: 'luis@ejemplo.com', consentimiento: true, zona: 'chamberi', dias: ['miercoles', 'lunes'], hora: '19:00', frecuencia: 1 };
+const memoria = (datos = []) => ({ datos, async leer() { return this.datos; }, async escribir(r) { this.datos = r; } });
+
+test('fechas: las próximas clases salen en hora de Madrid y con un día de margen', () => {
+  const dias = (iso) => proximasClases(GRUPOS_ACTIVOS.slice(0, 2), 3, Date.parse(iso)).map((c) => c.fecha);
+  assert.deepEqual(dias('2027-01-01T08:59:00Z'), ['2027-01-02', '2027-01-03', '2027-01-09']);
+  assert.deepEqual(dias('2027-01-01T09:01:00Z'), ['2027-01-03', '2027-01-09', '2027-01-10']);
+  assert.deepEqual(dias('2027-03-27T23:30:00Z'), ['2027-04-03', '2027-04-04', '2027-04-10']); // noche del cambio de hora
+});
+
+test('apuntarse a un grupo abierto: el sitio, la hora y la zona los pone el grupo, no el formulario', () => {
+  const v = validar({ ...plaza, zona: 'latina', hora: '07:00' }, AHORA);
+  assert.deepEqual([v.valor.zona, v.valor.hora, v.valor.dias, v.valor.empieza], ['metropolitano', '10:00', ['sabado'], '2027-01-02']);
+  assert.match(validar({ ...plaza, grupo: 'otro' }, AHORA).error, /ya no está abierto/);
+  for (const empieza of ['2027-01-03', '2026-12-26', '2030-01-05', undefined, 'x']) assert.match(validar({ ...plaza, empieza }, AHORA).error, /Ese día/);
+  assert.match(validar({ ...plaza, consentimiento: false }, AHORA).error, /consentimiento/);
+  assert.match(validar({ ...plaza, contacto: '12345' }, AHORA).error, /teléfono o un email/);
+  assert.match(validar({ ...plaza, web: 'spam' }, AHORA).error, /no válida/);
+});
+
+test('zona sin grupo: guarda barrio, días en orden y el sitio que le viene bien', async () => {
+  const a = memoria();
+  const r = await registrar({ ...zona, sitio: '  Parque   Santander ' }, a, AHORA);
+  assert.equal(r.status, 201);
+  assert.deepEqual(a.datos.map((x) => [x.dia, x.sitio]), [['lunes', 'Parque Santander'], ['miercoles', 'Parque Santander']]);
+  assert.deepEqual(r.cuerpo, { ok: true, registradas: 2, mejor: { dia: 'lunes', solicitudes: 1 } });
+  assert.match(validar({ ...zona, dias: [] }, AHORA).error, /un día/);
+  assert.match(validar({ ...zona, zona: '' }, AHORA).error, /barrio/);
+});
+
+test('la misma persona no ocupa dos plazas, escriba como escriba su teléfono', async () => {
+  const a = memoria();
+  assert.equal((await registrar(plaza, a, AHORA)).status, 201);
+  const otra = await registrar({ ...plaza, contacto: '+34 600000001' }, a, AHORA);
+  assert.deepEqual([otra.status, otra.cuerpo.codigo, a.datos.length], [409, 'repetida', 1]);
+  assert.equal((await registrar({ ...plaza, empieza: '2027-01-09' }, a, AHORA)).status, 201); // otro día, sí
+});
+
+test('plazas: a la cuarta persona se cierra ese día y solo ese día', async () => {
+  const a = memoria();
+  for (let i = 1; i <= 4; i += 1) assert.equal((await registrar({ ...plaza, contacto: `60000000${i}` }, a, AHORA)).status, 201);
+  const quinta = await registrar({ ...plaza, contacto: '600000005' }, a, AHORA);
+  assert.deepEqual([quinta.status, quinta.cuerpo.codigo], [409, 'llena']);
+  assert.deepEqual(agregar(a.datos).llenas, ['metro-sabado|2027-01-02']);
+  assert.equal((await registrar({ ...plaza, contacto: '600000005', empieza: '2027-01-09' }, a, AHORA)).status, 201);
+  a.datos[0].estado = 'descartada'; // alguien se cae: su plaza vuelve a salir
+  assert.deepEqual(agregar(a.datos).llenas, []);
+});
+
+test('lo público no lleva nombres ni contactos, y quien ya tiene grupo no cuenta como demanda', async () => {
+  const a = memoria();
+  await registrar(plaza, a, AHORA); await registrar(zona, a, AHORA); await registrar({ ...zona, contacto: '600000009', dias: ['lunes'] }, a, AHORA);
+  const p = agregar(a.datos);
+  assert.deepEqual(p.combinaciones.map((c) => [c.zona, c.dia, c.solicitudes, c.estado]), [['chamberi', 'lunes', 2, 'abierto'], ['chamberi', 'miercoles', 1, 'abierto']]);
+  assert.doesNotMatch(JSON.stringify(p), /Marta|Luis|ejemplo|6000/);
+});
+
+test('freno: treinta solicitudes en una hora y se para', async () => {
+  const a = memoria();
+  for (let i = 10; i < 40; i += 1) await registrar({ ...zona, contacto: `6000000${i}` }, a, AHORA);
+  assert.equal((await registrar({ ...zona, contacto: '600000099' }, a, AHORA)).status, 429);
+  assert.equal((await registrar({ ...zona, contacto: '600000099' }, a, AHORA + 37e5)).status, 201);
+});
+
+test('calendario del móvil: hora correcta en invierno y en verano', () => {
+  assert.match(calendario('metro-sabado|2027-01-02', AHORA), /DTSTART:20270102T090000Z\r\nDTEND:20270102T100000Z/);
+  assert.match(calendario('roma-sabado|2027-07-03', AHORA), /DTSTART:20270703T090000Z/);
+  assert.ok(calendario('metro-sabado|2027-01-02', AHORA).split('\r\n').every((l) => Buffer.byteLength(l) <= 75));
+  for (const mala of ['', 'metro-sabado', 'otro|2027-01-02', 'metro-sabado|2027-13-40', 'metro-sabado|2027-01-02|x', null]) assert.equal(calendario(mala, AHORA), null);
+});
+
+test('CRM: la ficha usa las opciones que ya tiene la tabla y nunca da acceso a Mi SML', async () => {
+  const a = memoria();
+  const uno = (await registrar(plaza, a, AHORA)).solicitud; const dos = (await registrar({ ...zona, sitio: 'Parque Santander' }, a, AHORA)).solicitud;
+  assert.deepEqual(ficha(uno), { Nombre: 'Marta', 'Teléfono': '600 000 001', Zona: 'Estadio Metropolitano', Disponibilidad: 'Sábados 10:00', Notas: 'Web, 28/12/2026. Se apunta al grupo de Estadio Metropolitano. Empieza el sábado 2 de enero a las 10:00.', Origen: 'Web', Estado: 'Nuevo', Formato: 'Grupo reducido', Frecuencia: '1x semana' });
+  assert.equal(apunte(dos), 'Web, 28/12/2026. Busca grupo en Chamberí: lunes y miércoles a las 19:00, 1 día/semana. Sitio que le viene bien: Parque Santander. Es la primera persona en ese horario. Email: luis@ejemplo.com');
+  assert.deepEqual(['Teléfono', 'Email Mi SML'].filter((k) => k in ficha(dos)), []);
+  assert.match(apunte((await registrar({ ...zona, contacto: '600000009' }, a, AHORA)).solicitud), /Ya son 2 de 4 los lunes\./);
+  assert.match(filtro("o'neil@ejemplo.com"), /o\\'neil/);
+});
+
+// La función de verdad, con el almacén de Netlify en local y un Airtable de mentira: aquí no sale nada a internet.
+test('función: guarda, avisa al CRM, no pisa fichas y reintenta si el CRM estaba caído', async () => {
+  const carpeta = await mkdtemp(join(tmpdir(), 'sml-grupos-'));
+  const blobs = new BlobsServer({ directory: carpeta, token: 't' });
+  const { port } = await blobs.start();
+  const antes = { fetch: globalThis.fetch, contexto: process.env.NETLIFY_BLOBS_CONTEXT, base: process.env.AIRTABLE_BASE_ID, token: process.env.AIRTABLE_TOKEN, error: console.error };
+  const url = `http://localhost:${port}`;
+  process.env.NETLIFY_BLOBS_CONTEXT = Buffer.from(JSON.stringify({ edgeURL: url, uncachedEdgeURL: url, siteID: 's', token: 't' })).toString('base64');
+  process.env.AIRTABLE_BASE_ID = 'appPrueba'; process.env.AIRTABLE_TOKEN = 'pat_prueba';
+  let modo = 'bien'; const crm = []; const registro = [];
+  console.error = (...x) => registro.push(x.join(' '));
+  globalThis.fetch = async (destino, o = {}) => {
+    if (!String(destino).startsWith('https://api.airtable.com/')) { assert.ok(String(destino).startsWith(url)); return antes.fetch(destino, o); }
+    const cuerpo = o.body ? JSON.parse(o.body).fields : null;
+    if (modo === 'caido') return Response.json({}, { status: 503 });
+    if (modo === 'opciones' && cuerpo?.Origen) return Response.json({ error: { type: 'INVALID_MULTIPLE_CHOICE_OPTIONS' } }, { status: 422 });
+    if (cuerpo) crm.push([o.method, String(destino).split('/v0/')[1], cuerpo]);
+    if (o.method === 'GET') return Response.json({ records: modo === 'existe' ? [{ id: 'recYA', fields: { Notas: 'Prefiere tardes.' } }] : [] });
+    return Response.json({ id: 'recNUEVA' });
+  };
+  try {
+    const { default: funcion } = await import('../netlify/functions/grupos.mjs');
+    const pide = async (body, extra = '') => { const r = await funcion(new Request(`https://sml.test/api/grupos${extra}`, body ? { method: 'POST', body: JSON.stringify(body) } : {})); return { status: r.status, tipo: r.headers.get('content-type'), texto: await r.text() }; };
+    const [clase] = proximasClases([GRUPOS_ACTIVOS[0]], 1);
+    const real = { ...plaza, empieza: clase.fecha };
+
+    const alta = await pide(real);
+    assert.deepEqual([alta.status, JSON.parse(alta.texto)], [201, { ok: true, registradas: 1 }]);
+    assert.deepEqual(crm.map(([m, ruta, f]) => [m, ruta, f.Nombre, f.Estado]), [['POST', 'appPrueba/Contactos', 'Marta', 'Nuevo']]);
+    assert.equal((await pide({ ...real, contacto: '+34600000001' })).status, 409);
+    assert.equal(crm.length, 1);
+
+    modo = 'existe';
+    assert.equal((await pide({ ...zona, contacto: '600000002' })).status, 201);
+    assert.deepEqual([crm[1][0], crm[1][1], Object.keys(crm[1][2])], ['PATCH', 'appPrueba/Contactos/recYA', ['Notas']]);
+    assert.match(crm[1][2].Notas, /^Prefiere tardes\.\n\nWeb, .*Chamberí/);
+
+    modo = 'opciones';
+    assert.equal((await pide({ ...zona, contacto: '600000003' })).status, 201);
+    assert.deepEqual(['Origen', 'Estado', 'Formato', 'Frecuencia'].filter((k) => k in crm[2][2]), []);
+
+    modo = 'caido';
+    assert.equal((await pide({ ...zona, nombre: 'Nora', contacto: '600000004' })).status, 201); // el cliente ha terminado igual
+    assert.equal(crm.length, 3);
+    const publico = await pide(); // sigue caído: el mapa funciona y la solicitud sigue esperando
+    assert.equal(publico.status, 200);
+    assert.doesNotMatch(publico.texto, /Marta|Nora|6000|ejemplo/);
+    modo = 'bien'; await pide();
+    assert.equal(crm[3][2].Nombre, 'Nora');
+    await pide(); assert.equal(crm.length, 4); // y no se repite
+    assert.doesNotMatch(registro.join(' '), /Nora|6000/); // el registro interno no lleva datos personales
+
+    const ics = await pide(null, `?clase=${encodeURIComponent(clase.id)}`);
+    assert.deepEqual([ics.status, ics.tipo], [200, 'text/calendar; charset=utf-8']);
+    assert.equal((await pide(null, '?clase=nada')).status, 404);
+    assert.equal((await pide(null, '?vista=admin')).status, 401);
+  } finally {
+    globalThis.fetch = antes.fetch; console.error = antes.error;
+    for (const [k, v] of [['NETLIFY_BLOBS_CONTEXT', antes.contexto], ['AIRTABLE_BASE_ID', antes.base], ['AIRTABLE_TOKEN', antes.token]]) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+    await blobs.stop(); await rm(carpeta, { recursive: true, force: true });
+  }
+});

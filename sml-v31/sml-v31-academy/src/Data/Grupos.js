@@ -4,7 +4,7 @@ export const grupos = {
   titulo: 'GRUPO REDUCIDO',
   linea: 'Hasta 4 personas · grupos compatibles',
   texto: 'Los grupos se forman por zona, disponibilidad y frecuencia.',
-  intro: 'Elige tu barrio. Si ya hay grupo, me preguntas por la plaza. Si no, dejas tu disponibilidad y lo formamos cuando coincidas con otras personas.',
+  intro: 'Elige tu barrio. Si ya hay grupo, te apuntas aquí mismo. Si no, me dices cuándo puedes y te aviso yo cuando haya gente para formarlo.',
   cta: 'CONSULTAR DISPONIBILIDAD',
   verPlanes: 'Ver precios',
   listaK: 'Personas que buscan grupo',
@@ -12,16 +12,17 @@ export const grupos = {
   demandaK: 'Demanda de la zona',
   mapaK: 'Elige tu barrio',
   mapaAyuda: 'Los puntos naranjas marcan los grupos que ya están abiertos.',
-  vacioZona: 'Todavía no hay grupo en esta zona. Deja tu disponibilidad y lo formamos cuando coincidas con otras personas.',
+  vacioZona: 'Todavía no hay grupo en esta zona. Dime cuándo puedes y te aviso yo cuando haya gente para formarlo.',
   noHorarioT: '¿No encuentras tu horario?',
-  noHorario: 'Dime tu barrio, qué días puedes y a qué hora. Cuando coincidas con otras personas, formamos el grupo.',
+  noHorario: 'Dime tu barrio, qué días puedes y a qué hora. Cuando coincidas con otras personas, te aviso yo con el día y el sitio.',
   proponer: 'PROPONER MI DISPONIBILIDAD',
   unirme: 'UNIRME A ESTE GRUPO',
-  preguntarPlaza: 'Preguntar plaza ↗',
+  apuntarme: 'APUNTARME',
   espera: 'APUNTARME EN LISTA DE ESPERA',
-  avisoT: 'Guardado. Falta un paso.',
-  aviso: 'Mándame este mensaje, ya está escrito, y te contesto por WhatsApp. El grupo se confirma cuando lo hablemos.',
-  avisoCta: 'Enviar por WhatsApp ↗',
+  diaK: '¿Qué día empiezas?',
+  precio: 'Son 15 € la sesión. Ahora no pagas nada.',
+  material: 'Trae ropa cómoda y agua. El material lo llevo yo.',
+  sinDias: 'Ahora mismo no quedan plazas en los próximos días. Elige otro grupo o dime cuándo puedes.',
   privacidad: 'Tus datos son privados: nunca aparecen en el mapa. Solo los usa SML para contactarte.',
   consent: 'Acepto que SML use mis datos para contactarme sobre este grupo. Más información en la',
   consentEnlace: 'Política de Privacidad',
@@ -65,15 +66,41 @@ export const FRECUENCIAS = [[1, '1 día/semana'], [2, '2 días/semana'], [3, '3 
 export const frecuenciaNombre = (n) => `${n} ${n === 1 ? 'día' : 'días'}/semana`;
 
 // Horarios publicados y gestionados por el entrenador. No se deducen de las solicitudes.
+// `ocupadas`: personas fijas que ya hay en el grupo; la web ofrece las plazas que quedan. `mapa`: lo que se abre en «Cómo llegar».
 export const GRUPOS_ACTIVOS = [
-  { id: 'metro-sabado', zona: 'metropolitano', dia: 'sabado', hora: '10:00', frecuencia: 1, capacidad: 4, estado: 'abierto', ubicacion: 'Estadio Metropolitano', diasTexto: 'Sábados' },
-  { id: 'metro-domingo', zona: 'metropolitano', dia: 'domingo', hora: '10:00', frecuencia: 1, capacidad: 4, estado: 'abierto', ubicacion: 'Estadio Metropolitano', diasTexto: 'Domingos' },
-  { id: 'roma-sabado', zona: 'retiro', dia: 'sabado', hora: '11:00', frecuencia: 1, capacidad: 4, estado: 'abierto', ubicacion: 'Parque de Roma · Sainz de Baranda', diasTexto: 'Sábados' },
-  { id: 'roma-domingo', zona: 'retiro', dia: 'domingo', hora: '11:00', frecuencia: 1, capacidad: 4, estado: 'abierto', ubicacion: 'Parque de Roma · Sainz de Baranda', diasTexto: 'Domingos' },
+  { id: 'metro-sabado', zona: 'metropolitano', dia: 'sabado', hora: '10:00', frecuencia: 1, capacidad: 4, ocupadas: 0, estado: 'abierto', ubicacion: 'Estadio Metropolitano', mapa: 'Estadio Metropolitano, Madrid', diasTexto: 'Sábados' },
+  { id: 'metro-domingo', zona: 'metropolitano', dia: 'domingo', hora: '10:00', frecuencia: 1, capacidad: 4, ocupadas: 0, estado: 'abierto', ubicacion: 'Estadio Metropolitano', mapa: 'Estadio Metropolitano, Madrid', diasTexto: 'Domingos' },
+  { id: 'roma-sabado', zona: 'retiro', dia: 'sabado', hora: '11:00', frecuencia: 1, capacidad: 4, ocupadas: 0, estado: 'abierto', ubicacion: 'Parque de Roma · Sainz de Baranda', mapa: 'Parque de Roma, Madrid', diasTexto: 'Sábados' },
+  { id: 'roma-domingo', zona: 'retiro', dia: 'domingo', hora: '11:00', frecuencia: 1, capacidad: 4, ocupadas: 0, estado: 'abierto', ubicacion: 'Parque de Roma · Sainz de Baranda', mapa: 'Parque de Roma, Madrid', diasTexto: 'Domingos' },
 ];
+export const grupoActivo = (id) => GRUPOS_ACTIVOS.find((g) => g.id === id && g.estado === 'abierto');
+export const comoLlegar = (g) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g.mapa)}`;
 // Los mismos grupos, juntos por sitio y hora: «Sábados y domingos · 10:00». Es lo que se lee en la tarjeta sin abrir el mapa.
 export const gruposPorSitio = Object.values(GRUPOS_ACTIVOS.filter((g) => g.estado === 'abierto').reduce((sitios, g) => {
   const clave = `${g.ubicacion}|${g.hora}`;
-  (sitios[clave] ??= { ubicacion: g.ubicacion, hora: g.hora, dias: [] }).dias.push(g.diasTexto);
+  (sitios[clave] ??= { ubicacion: g.ubicacion, hora: g.hora, grupos: [] }).grupos.push(g);
   return sitios;
-}, {})).map(({ dias, ...g }) => ({ ...g, cuando: `${[dias[0], ...dias.slice(1).map((d) => d.toLowerCase())].join(' y ')} · ${g.hora}` }));
+}, {})).map((s) => ({ ...s, cuando: `${s.grupos.map((g, i) => (i ? g.diasTexto.toLowerCase() : g.diasTexto)).join(' y ')} · ${s.hora}` }));
+
+// FECHAS. Todo en hora de Madrid, esté donde esté quien mira la web.
+const partes = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+export const relojMadrid = (ms) => { const p = Object.fromEntries(partes.formatToParts(ms).map((x) => [x.type, x.value])); return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`; };
+const HORA_MS = 36e5;
+const fecha = (opciones) => { const f = new Intl.DateTimeFormat('es-ES', { timeZone: 'UTC', ...opciones }); return (dia) => f.format(new Date(`${dia}T12:00:00Z`)).replace(',', ''); };
+export const fechaLarga = fecha({ weekday: 'long', day: 'numeric', month: 'long' }); // «sábado 2 de enero»
+export const fechaCorta = fecha({ weekday: 'short', day: 'numeric', month: 'short' }); // «sáb 2 ene»
+export const horaFin = (hora) => `${String(Number(hora.slice(0, 2)) + 1).padStart(2, '0')}${hora.slice(2)}`; // 60 minutos
+
+// Próximas clases de uno o varios grupos, con un día de margen para que dé tiempo a contar con quien se apunta.
+export function proximasClases(lista, cuantas = 4, ahora = Date.now()) {
+  const desde = relojMadrid(ahora + 24 * HORA_MS);
+  const dia = new Date(`${relojMadrid(ahora).slice(0, 10)}T12:00:00Z`);
+  const clases = [];
+  for (let i = 0; clases.length < cuantas && i < 60; i += 1) {
+    const f = dia.toISOString().slice(0, 10);
+    const nombre = DIAS[(dia.getUTCDay() + 6) % 7][0];
+    lista.forEach((g) => { if (g.dia === nombre && `${f}T${g.hora}` >= desde) clases.push({ id: `${g.id}|${f}`, grupo: g, fecha: f }); });
+    dia.setUTCDate(dia.getUTCDate() + 1);
+  }
+  return clases.slice(0, cuantas);
+}

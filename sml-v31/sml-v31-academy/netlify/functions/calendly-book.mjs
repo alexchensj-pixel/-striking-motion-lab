@@ -1,5 +1,5 @@
 // POST /api/calendly/book → crea la reserva en Calendly. Calendly manda la confirmación al correo del cliente.
-import { API, cuerpo, diagnostico, rechazo, sobraLaZona, validar } from '../../server/reserva.mjs';
+import { API, cuerpo, diagnostico, enlaces, rechazo, sobraLaNota, validar } from '../../server/reserva.mjs';
 
 const json = (status, data) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
 
@@ -21,9 +21,10 @@ export default async (request) => {
   };
 
   let respuesta;
+  let sinNota = false; // la reserva entra, pero sin el sitio ni el teléfono: la web se lo dice al cliente
   try {
     respuesta = await pedir(cuerpo(datos));
-    if (!respuesta.ok && datos.zona && sobraLaZona(respuesta.status, respuesta.payload)) respuesta = await pedir(cuerpo({ ...datos, zona: '' }));
+    if (!respuesta.ok && sobraLaNota(respuesta.status, respuesta.payload)) { sinNota = true; respuesta = await pedir(cuerpo(datos, '')); }
   } catch (error) {
     console.error('[calendly-book] Sin conexión con Calendly', { error_name: typeof error?.name === 'string' ? error.name.slice(0, 80) : 'Error' });
     return json(502, { codigo: 'calendly', error: 'No se ha podido confirmar la reserva desde aquí.' });
@@ -35,5 +36,5 @@ export default async (request) => {
     console.error('[calendly-book] Calendly rechazó la reserva', motivo);
     return json(respuesta.status >= 500 ? 502 : respuesta.status, { ...rechazo(respuesta.status, respuesta.payload), diagnostic: { provider: 'Calendly', ...motivo } });
   }
-  return json(201, { ok: true, message: 'Tu sesión está reservada. Recibirás la confirmación en tu correo.' });
+  return json(201, { ok: true, sinNota, ...enlaces(respuesta.payload) });
 };

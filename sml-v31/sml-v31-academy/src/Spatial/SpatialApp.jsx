@@ -22,6 +22,7 @@ import './arreglos.css';
 // Lo que no hace falta para leer ni para reservar se descarga después: el fondo 3D y el mapa de grupos.
 const LegacyWorld = React.lazy(() => import('./LegacyWorld.jsx'));
 const GrupoFinder = React.lazy(() => import('../Experience/Slot/GrupoFinder.jsx'));
+const Apuntarse = React.lazy(() => import('../Experience/Slot/Apuntarse.jsx'));
 
 const trainingSteps = [
   { time: '03–05', minutes: '3–5 MIN APROX.', title: 'Calentamiento y movilidad', short: 'Preparamos el cuerpo.', detail: 'Movilidad y preparación física general para comenzar el entrenamiento.' },
@@ -176,6 +177,8 @@ function App() {
   const [showPlanComparison, setShowPlanComparison] = useState(false);
   const [showMore, setShowMore] = useState(false);
   const [showGroupFinder, setShowGroupFinder] = useState(false);
+  const [apuntando, setApuntando] = useState(null); // grupo abierto con el formulario desplegado en la tarjeta
+  const [personas, setPersonas] = useState(1); // para cuántos es la reserva del calendario
   const [activeService, setActiveService] = useState('individual');
   const [kitGloveColor, setKitGloveColor] = useState('black');
   const kitGloveImages = { black: '/images/kit/venum-black.webp', blue: '/images/kit/venum-blue.webp' };
@@ -322,7 +325,7 @@ function App() {
       <a className="top-index" href={waLink('Hola, quiero información sobre los entrenamientos.')} target="_blank" rel="noopener noreferrer">WHATSAPP {site.whatsappVisible}</a>
     </header>
 
-    {!reservaALaVista && !showGroupFinder && <button className="quick-booking" type="button" onClick={irAlCalendario}><span>VER HORARIOS</span><span aria-hidden="true">↗</span></button>}
+    {!reservaALaVista && !showGroupFinder && !apuntando && <button className="quick-booking" type="button" onClick={irAlCalendario}><span>VER HORARIOS</span><span aria-hidden="true">↗</span></button>}
     <main id="contenido">
       <>
       <Chapter id="entrada" className="spatial-chapter spatial-chapter--entry">
@@ -515,14 +518,14 @@ function App() {
           <Modalidad activa={activeService === 'parejas'}>
             <article className="format-detail-card">
               <div className="format-detail-media"><img src={fotosSesion.parejas[0].src} width={fotosSesion.parejas[0].width} height={fotosSesion.parejas[0].height} alt="Sesión de entrenamiento en pareja" loading="lazy"/><span>ENTRENAMIENTO COMPARTIDO · 2 PERSONAS</span></div>
-              <div className="format-detail-copy"><p className="eyebrow">ENTRENAMIENTO COMPARTIDO</p><h3>Entrenad juntos.</h3><div className="format-service-price">{money(coupleFormat.precio)} <span>/ persona / sesión</span></div><p>{coupleFormat.texto}</p><a className="format-detail-cta" href={waLink('Hola, quiero consultar disponibilidad para entrenar en pareja.')} target="_blank" rel="noopener noreferrer">Preguntar por WhatsApp <span>↗</span></a><small>Sin permanencia · cambios con 24 h de antelación. Los 35{'\u00a0'}€ de una sesión individual no se descuentan en este formato.</small></div>
+              <div className="format-detail-copy"><p className="eyebrow">ENTRENAMIENTO COMPARTIDO</p><h3>Entrenad juntos.</h3><div className="format-service-price">{money(coupleFormat.precio)} <span>/ persona / sesión</span></div><p>{coupleFormat.texto}</p><a className="format-detail-cta" href="#calendario" onClick={(event) => { setPersonas(2); irAlCalendario(event); }}>Reservar para dos · {money(coupleFormat.precio * 2)} <span>↗</span></a><small>Sin permanencia · cambios con 24 h de antelación. Los 35{'\u00a0'}€ de una sesión individual no se descuentan en este formato.</small></div>
             </article>
           </Modalidad>
           <Modalidad activa={activeService === 'grupos'}>
             <article className="format-detail-card format-detail-card--group">
               <div className="format-detail-media">{activeService === 'grupos' && <video autoPlay muted loop playsInline webkit-playsinline="true" preload="metadata" poster="/Grupo_parejas_poster.jpg" aria-label="Vídeo de entrenamiento al aire libre en grupo reducido"><source src="/Grupo_parejas_12s_safari.mp4" type="video/mp4" /></video>}<span>ENTRENAMIENTO EN EQUIPO · MÁXIMO 4 PERSONAS</span></div>
-              <div className="format-detail-copy"><p className="eyebrow">GRUPO REDUCIDO</p><h3>Entrena en equipo.</h3><div className="format-service-price">{money(groupFormat.precio)} <span>/ persona / sesión</span></div><p>Muay Thai, boxeo y kickboxing en grupos de hasta 4 personas. Puedes empezar desde cero: adapto los ejercicios a tu nivel y corrijo tu técnica durante la sesión.</p><p className="format-bonuses">Al mes: 55{'\u00a0'}€ con 1 día por semana · 95{'\u00a0'}€ con 2 días</p><div className="grupos-abiertos"><p>Grupos abiertos ahora</p>{gruposPorSitio.map((g) => <a key={g.ubicacion} href={waLink(`Hola, me interesa el grupo de ${g.ubicacion} (${g.cuando.toLowerCase()}). ¿Queda plaza?`)} target="_blank" rel="noopener noreferrer"><span><strong>{g.ubicacion}</strong><small>{g.cuando}</small></span><em>Preguntar plaza ↗</em></a>)}</div><button type="button" className="format-group-toggle" aria-expanded={showGroupFinder} onClick={() => setShowGroupFinder((value) => !value)}>{showGroupFinder ? 'Cerrar mapa de grupos' : 'Buscar o pedir grupo en otra zona'} <span aria-hidden="true">{showGroupFinder ? '−' : '+'}</span></button><small>Sin permanencia · plazas sujetas a zona y disponibilidad. Si no hay grupo en tu zona, puedes apuntarte para formarlo.</small></div>
-              {showGroupFinder && <div className="format-inline-map"><SpatialBoundary fallback={<p className="format-map-wait">No se ha podido abrir el mapa. <a href={waLink('Hola, quiero entrenar en un grupo reducido. ¿Qué grupos hay cerca de mi zona?')} target="_blank" rel="noopener noreferrer">Pregúntame por WhatsApp</a>.</p>}><React.Suspense fallback={<p className="format-map-wait" role="status">Abriendo el mapa…</p>}><GrupoFinder onClose={() => setShowGroupFinder(false)} onPlanes={() => { setShowGroupFinder(false); chooseService('individual'); }} frecuencia={1} /></React.Suspense></SpatialBoundary></div>}
+              <div className="format-detail-copy"><p className="eyebrow">GRUPO REDUCIDO</p><h3>Entrena en equipo.</h3><div className="format-service-price">{money(groupFormat.precio)} <span>/ persona / sesión</span></div><p>Muay Thai, boxeo y kickboxing en grupos de hasta 4 personas. Puedes empezar desde cero: adapto los ejercicios a tu nivel y corrijo tu técnica durante la sesión.</p><p className="format-bonuses">Al mes: 55{'\u00a0'}€ con 1 día por semana · 95{'\u00a0'}€ con 2 días</p><div className="grupos-abiertos"><p>Grupos abiertos ahora</p>{gruposPorSitio.map((g) => { const abierto = apuntando === g.ubicacion; return <React.Fragment key={g.ubicacion}><button type="button" aria-expanded={abierto} onClick={() => setApuntando(abierto ? null : g.ubicacion)}><span><strong>{g.ubicacion}</strong><small>{g.cuando}</small></span><em>{abierto ? 'Cerrar' : 'Apuntarme'}</em></button>{abierto && <div className="gf grupos-abiertos__alta"><SpatialBoundary fallback={<p className="format-map-wait">No se ha podido abrir. Recarga la página y vuelve a intentarlo.</p>}><React.Suspense fallback={<p className="format-map-wait" role="status">Abriendo…</p>}><Apuntarse lista={g.grupos} onCancel={() => setApuntando(null)} /></React.Suspense></SpatialBoundary></div>}</React.Fragment>; })}</div><button type="button" className="format-group-toggle" aria-expanded={showGroupFinder} onClick={() => setShowGroupFinder((value) => !value)}>{showGroupFinder ? 'Cerrar mapa de grupos' : 'Buscar o pedir grupo en otra zona'} <span aria-hidden="true">{showGroupFinder ? '−' : '+'}</span></button><small>Sin permanencia · plazas sujetas a zona y disponibilidad. Si no hay grupo en tu zona, puedes apuntarte para formarlo.</small></div>
+              {showGroupFinder && <div className="format-inline-map"><SpatialBoundary fallback={<p className="format-map-wait">No se ha podido abrir el mapa. <a href={waLink('Hola, quiero entrenar en un grupo reducido. ¿Qué grupos hay cerca de mi zona?')} target="_blank" rel="noopener noreferrer">Pregúntame por WhatsApp</a>.</p>}><React.Suspense fallback={<p className="format-map-wait" role="status">Abriendo el mapa…</p>}><GrupoFinder onClose={() => setShowGroupFinder(false)} onPlanes={() => { setShowGroupFinder(false); chooseService('individual'); }} onReservar={irAlCalendario} frecuencia={1} /></React.Suspense></SpatialBoundary></div>}
             </article>
           </Modalidad>
         </div>
@@ -633,8 +636,8 @@ function App() {
       <div id="reserva-content" className="journey-section content-section booking-section">
         <p className="eyebrow">{reserva.subtitulo}</p><h2>{reserva.titulo}</h2><p className="lead">{reserva.texto}</p>
         <div id="calendario" className="booking-calendar" aria-label="Calendario de disponibilidad y reservas">
-          <div className="booking-calendar-heading"><span className="eyebrow">DISPONIBILIDAD EN TIEMPO REAL</span><h3>Elige día y hora.</h3></div>
-          <Calendly />
+          <div className="booking-calendar-heading"><span className="eyebrow">DISPONIBILIDAD EN TIEMPO REAL</span><h3>Elige día, hora y sitio.</h3></div>
+          <Calendly personas={personas} onPersonas={setPersonas} />
         </div>
         <div className="booking-grid booking-grid--secondary"><article><h3>¿No encuentras un horario que te encaje?</h3><p>Escríbeme y buscamos una alternativa. También puedo orientarte si todavía no sabes qué modalidad elegir.</p><a className="secondary-cta" href={waLink('Hola, he visto el calendario pero no encuentro un horario que me encaje. ¿Podemos buscar una alternativa?')} target="_blank" rel="noopener noreferrer">Consultar otro horario por WhatsApp ↗</a></article></div>
         <h3 className="subsection-title">Antes, durante y después</h3><ol className="booking-steps">{reserva.despues.map(([cuando, texto]) => <li key={cuando}><strong>{cuando}</strong>{texto}</li>)}</ol>

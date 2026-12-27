@@ -1,10 +1,12 @@
-// API de demanda grupal (Netlify Functions + Netlify Blobs). Ruta pública: /api/grupos (ver netlify.toml).
-//   GET                → demanda AGREGADA (sin datos personales).
-//   POST               → registra una solicitud.
+// API de grupos (Netlify Functions + Netlify Blobs). Ruta pública: /api/grupos (ver netlify.toml).
+//   GET                → demanda AGREGADA y clases sin plazas (sin datos personales).
+//   GET  ?clase=…      → esa clase en formato de calendario (.ics).
+//   POST               → registra una solicitud y la pasa al CRM de SML (server/gruposCrm.js).
 //   GET  ?vista=admin  → solicitudes con contacto. Requiere cabecera x-sml-admin = SML_ADMIN_TOKEN.
 //   PUT  (admin)       → { clave, confirmado: true|false } marca/desmarca «grupo confirmado por SML».
 import { getStore } from '@netlify/blobs';
-import { agregar, registrar, ZONAS, DIAS, HORAS, FRECUENCIAS } from '../../server/demand.js';
+import { agregar, calendario, registrar, ZONAS, DIAS, HORAS, FRECUENCIAS } from '../../server/demand.js';
+import { guardarEnCrm } from '../../server/gruposCrm.js';
 
 const json = (status, data, extra = {}) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...extra } });
 const MAX_BODY_BYTES = 16 * 1024;
@@ -18,27 +20,46 @@ const readBody = async (req) => {
 
 export default async (req) => {
   const store = getStore('sml-grupos');
-  const almacen = {
-    leer: async () => (await store.get('solicitudes', { type: 'json' })) ?? [],
-    escribir: (r) => store.setJSON('solicitudes', r),
+  // Lectura al momento: con la normal, una solicitud recién guardada puede tardar un minuto en verse y la siguiente la borraría.
+  const lista = async (clave) => {
+    const leer = (opciones) => store.get(clave, { type: 'json', ...opciones });
+    return (await leer({ consistency: 'strong' }).catch((error) => { if (error?.name !== 'BlobsConsistencyError') throw error; return leer(); })) ?? [];
   };
-  const leerConf = async () => (await store.get('confirmados', { type: 'json' })) ?? [];
+  const almacen = { leer: () => lista('solicitudes'), escribir: (r) => store.setJSON('solicitudes', r) };
+  const leerConf = () => lista('confirmados');
   const token = process.env.SML_ADMIN_TOKEN;
   const esAdmin = !!token && req.headers.get('x-sml-admin') === token;
   const url = new URL(req.url);
 
+  // Al CRM. Si no responde, la solicitud espera en «pendientes» y se vuelve a intentar con la siguiente visita al mapa.
+  const alCrm = async (solicitudes) => {
+    const fallan = [];
+    for (const s of solicitudes) {
+      try { await guardarEnCrm(s); } catch (error) { fallan.push(s); console.error('grupos: una solicitud no ha llegado al CRM', error?.code || error?.name || 'desconocido'); }
+    }
+    return fallan;
+  };
+  const reintentar = async ([primera, ...resto]) => { if (!(await alCrm([primera])).length) await store.setJSON('pendientes', resto); };
+
   try {
     if (req.method === 'GET') {
+      if (url.searchParams.has('clase')) {
+        const ics = calendario(url.searchParams.get('clase'));
+        return ics ? new Response(ics, { headers: { 'content-type': 'text/calendar; charset=utf-8', 'content-disposition': 'inline; filename="grupo-sml.ics"', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } }) : json(404, { error: 'Esa clase no existe.' });
+      }
       if (url.searchParams.get('vista') === 'admin') {
         if (!esAdmin) return json(401, { error: 'No autorizado.' });
-        return json(200, { solicitudes: await almacen.leer(), confirmados: await leerConf() });
+        return json(200, { solicitudes: await almacen.leer(), confirmados: await leerConf(), pendientes: (await lista('pendientes')).length });
       }
-      return json(200, agregar(await almacen.leer(), await leerConf()));
+      const [registros, confirmados, pendientes] = await Promise.all([almacen.leer(), leerConf(), lista('pendientes')]);
+      if (pendientes.length) await reintentar(pendientes);
+      return json(200, agregar(registros, confirmados));
     }
     if (req.method === 'POST') {
       const parsed = await readBody(req);
       if (parsed.error) return json(parsed.error, { error: parsed.error === 413 ? 'Solicitud demasiado grande.' : 'Solicitud no válida.' });
       const r = await registrar(parsed.value, almacen);
+      if (r.solicitud && (await alCrm([r.solicitud])).length) await store.setJSON('pendientes', [...await lista('pendientes'), r.solicitud]);
       return json(r.status, r.cuerpo);
     }
     if (req.method === 'PUT') {
@@ -58,7 +79,7 @@ export default async (req) => {
     }
     return json(405, { error: 'Método no permitido.' });
   } catch (err) {
-    console.error(err);
+    console.error('grupos:', err?.name || 'error', String(err?.message || '').slice(0, 160));
     return json(500, { error: 'No se pudo procesar la solicitud.' });
   }
 };
