@@ -73,7 +73,7 @@ const clave = (texto) => Object.keys(piezas).find((k) => k === texto || piezas[k
 
 const guardar = async (archivo, html) => { await mkdir(dirname(archivo), { recursive: true }); await writeFile(archivo, html, 'utf8'); console.log(`Página: ${archivo} (${Math.round(html.length / 1024)} KB)`); };
 
-await guardar('dist/index.html', conContenido(precarga(plantilla, clave('SpatialApp'), ['dm-sans', 'barlow-condensed-800']), '/'));
+await guardar('dist/index.html', conContenido(precarga(plantilla, clave('SpatialApp'), ['dm-sans', 'inter-tight-800']), '/'));
 
 await guardar('dist/metodo/index.html', conContenido(precarga(cabecera({
   ruta: '/metodo/',
@@ -82,7 +82,7 @@ await guardar('dist/metodo/index.html', conContenido(precarga(cabecera({
   tituloCompartir: 'Un entrenamiento que evoluciona contigo | Striking Motion Lab',
   imagen: '/compartir-metodo.jpg',
   imagenAlt: 'Sesión individual con guantes y manoplas en un parque de Madrid.',
-}), clave('src/Spatial/MethodPage.jsx'), ['dm-sans', 'barlow-condensed-800']), '/metodo'));
+}), clave('src/Spatial/MethodPage.jsx'), ['dm-sans', 'inter-tight-800']), '/metodo'));
 
 await guardar('dist/academia/index.html', cabecera({
   ruta: '/academia/',

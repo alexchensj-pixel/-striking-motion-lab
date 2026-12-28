@@ -1,17 +1,19 @@
 /* Títulos: una sola letra en la portada, el método, la reserva y los grupos, igual en móvil y en ordenador. Sin mayúsculas
    sostenidas y con un tamaño para cada nivel. La Academia y MI SML tienen su propia letra de títulos. */
 :root {
-  --titulo-portada: clamp(38px, 12.4vw, 76px);
-  --titulo-seccion: clamp(32px, 10.2vw, 60px);
-  --titulo-bloque: clamp(26px, 8vw, 42px);
-  --titulo-tarjeta: clamp(23px, 6.4vw, 28px);
+  --letra-titulos: "Inter Tight Titulos", "Inter Tight espera", "Helvetica Neue", Arial, sans-serif;
+  --titulo-portada: clamp(39.2px, 9.2vw, 53.6px);
+  --titulo-seccion: clamp(27px, 7.7vw, 38px);
+  --titulo-bloque: clamp(22px, 6.1vw, 30px);
+  --titulo-tarjeta: clamp(18.5px, 5vw, 22px);
 }
+@media (max-width: 374px) { :root { --titulo-portada: 34px; } } /* en los móviles más pequeños, el botón de reservar cabe sin bajar */
 @media (min-width: 761px) {
   :root {
-    --titulo-portada: clamp(48px, 5.2vw, 92px);
-    --titulo-seccion: clamp(42px, 4.3vw, 76px);
-    --titulo-bloque: clamp(32px, 3vw, 48px);
-    --titulo-tarjeta: clamp(25px, 1.9vw, 30px);
+    --titulo-portada: clamp(40px, 4vw, 66px);
+    --titulo-seccion: clamp(32px, 2.9vw, 50px);
+    --titulo-bloque: clamp(24px, 2vw, 33px);
+    --titulo-tarjeta: clamp(18.5px, 1.4vw, 22px);
   }
 }
 :is(
@@ -20,16 +22,24 @@
   .semanas-titulo, .start-choice-heading h3, .subsection-title, .plan-card h3, .session-card-heading h3, .format-detail-copy h3, .kit-upsell-heading h3, .training-experience-coach-copy h3, .founder-booking-cta h3, .booking-calendar-heading h3, .faq > h3, .sml-booking__success h3, .gf__zt, .method-closing-panel h3, .method-booking-copy h3,
   .semanas-fases h4, .proof-card h3, .booking-grid--secondary h3, .b2b-offer h3, .b2b-proposal h3, .training-level-heading h3, .gf__ok > strong, .method-step-text strong
 ):not(#x) {
-  font-family: "Barlow Condensed", "Barlow Condensed espera", "Arial Narrow", sans-serif !important;
+  font-family: var(--letra-titulos) !important;
   font-weight: 800 !important;
-  letter-spacing: 0 !important;
+  letter-spacing: -.025em !important;
   text-transform: none !important;
   text-wrap: balance;
 }
-:is(.hero h1, .method-intro h1):not(#x) { max-width: none !important; font-size: var(--titulo-portada) !important; line-height: 1 !important; }
-:is(.semanas-section h2, .semanas-dame, .pricing-format-intro h3, .training-experience-heading h2, .founder-section h2, .booking-section h2, .business-section h2):not(#x) { max-width: none !important; font-size: var(--titulo-seccion) !important; line-height: 1.02 !important; }
-:is(.semanas-titulo, .start-choice-heading h3, .subsection-title, .plan-card h3, .session-card-heading h3, .format-detail-copy h3, .kit-upsell-heading h3, .training-experience-coach-copy h3, .founder-booking-cta h3, .booking-calendar-heading h3, .faq > h3, .sml-booking__success h3, .gf__zt, .method-closing-panel h3, .method-booking-copy h3):not(#x) { font-size: var(--titulo-bloque) !important; line-height: 1.06 !important; }
-:is(.semanas-fases h4, .proof-card h3, .booking-grid--secondary h3, .b2b-offer h3, .b2b-proposal h3, .training-level-heading h3, .gf__ok > strong, .method-step-text strong):not(#x) { font-size: var(--titulo-tarjeta) !important; line-height: 1.1 !important; }
+.hero h1:not(#x) { max-width: 12ch !important; } /* «Aprende / Muay Thai / en 8 semanas.» */
+:is(.hero h1, .method-intro h1):not(#x) { font-size: var(--titulo-portada) !important; line-height: 1.02 !important; letter-spacing: -.03em !important; }
+.method-intro h1:not(#x) { max-width: none !important; }
+:is(.semanas-section h2, .semanas-dame, .pricing-format-intro h3, .training-experience-heading h2, .founder-section h2, .booking-section h2, .business-section h2):not(#x) { max-width: none !important; font-size: var(--titulo-seccion) !important; line-height: 1.08 !important; }
+:is(.semanas-titulo, .start-choice-heading h3, .subsection-title, .plan-card h3, .session-card-heading h3, .format-detail-copy h3, .kit-upsell-heading h3, .training-experience-coach-copy h3, .founder-booking-cta h3, .booking-calendar-heading h3, .faq > h3, .sml-booking__success h3, .gf__zt, .method-closing-panel h3, .method-booking-copy h3):not(#x) { font-size: var(--titulo-bloque) !important; line-height: 1.14 !important; letter-spacing: -.022em !important; }
+:is(.semanas-fases h4, .proof-card h3, .booking-grid--secondary h3, .b2b-offer h3, .b2b-proposal h3, .training-level-heading h3, .gf__ok > strong, .method-step-text strong):not(#x) { font-size: var(--titulo-tarjeta) !important; line-height: 1.2 !important; letter-spacing: -.016em !important; }
+
+/* Con la misma letra: el puesto y la federación del entrenador, la insignia de cada plan y los rótulos del pie */
+:is(.credential-gallery__proofhead > strong, .plan-skill-emblem, .footer-complete strong):not(#x) { font-family: var(--letra-titulos) !important; font-weight: 800 !important; }
+.credential-gallery__proofhead > strong:not(#x) { font-size: 40px !important; line-height: 1 !important; }
+.credential-gallery__item--fekm .credential-gallery__proofhead > strong:not(#x) { font-size: 25px !important; letter-spacing: -.02em !important; }
+.footer-complete strong:not(#x) { font-size: 14.5px !important; line-height: 1.3 !important; letter-spacing: .035em !important; }
 
 /* El rótulo naranja y el texto que sigue, a la misma distancia del título según su nivel (sección, bloque y tarjeta) */
 .pricing-format-intro h3:not(#x) { margin: 20px 0 14px !important; }

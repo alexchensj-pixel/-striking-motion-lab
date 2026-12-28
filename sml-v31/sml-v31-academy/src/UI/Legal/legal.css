@@ -4,10 +4,10 @@
 .legal a:hover { color: #f15a24; }
 .legal :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .legal__back { display: inline-block; padding: 10px 0; font-size: 15px; }
-.legal__h1 { margin: 26px 0 16px; color: #fff; font: 800 clamp(40px, 9vw, 60px)/1 'Barlow Condensed', 'Arial Narrow', sans-serif; }
+.legal__h1 { margin: 26px 0 16px; color: #fff; font: 800 var(--titulo-portada)/1.02 var(--letra-titulos); letter-spacing: -.03em; }
 .legal__aviso { padding: 14px 16px; border-left: 3px solid #f15a24; background: rgba(241,90,36,.1); font-size: 16px; }
 .legal__sec { margin-top: 44px; }
-.legal__h2 { margin-bottom: 14px; color: #fff; font: 800 30px/1.1 'Barlow Condensed', 'Arial Narrow', sans-serif; }
+.legal__h2 { margin-bottom: 14px; color: #fff; font: 800 var(--titulo-bloque)/1.14 var(--letra-titulos); letter-spacing: -.025em; }
 .legal__sec p + p, .legal__ul li + li { margin-top: 14px; }
 .legal__ul b { color: #fff; }
 .legal__dl > div { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.14); }
