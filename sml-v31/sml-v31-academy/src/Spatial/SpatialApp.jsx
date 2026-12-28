@@ -231,8 +231,8 @@ function App() {
   }, []);
 
   useEffect(() => {
-    // El botón flotante sobra cuando ya se ve el botón de la portada, la comparación, los horarios (el calendario o los grupos), los packs o el bloque de empresas.
-    const nodos = ['.hero-actions', '.comparar', '#calendario', '.booking-grid--secondary', '#grupos-abiertos', '#packs', '#empresas'].map((s) => document.querySelector(s)).filter(Boolean);
+    // El botón flotante sobra cuando ya se ve otro de reservar, la comparación, los horarios (el calendario o los grupos), los packs o el bloque de empresas.
+    const nodos = ['.hero-actions', '.semanas-cierre .primary-cta', '.comparar', '.session-booking-cta', '.founder-booking-cta', '#calendario', '.booking-grid--secondary', '#grupos-abiertos', '#packs', '#empresas'].map((s) => document.querySelector(s)).filter(Boolean);
     if (!('IntersectionObserver' in window)) { setReservaALaVista(false); return undefined; }
     const enPantalla = new Set();
     const observer = new IntersectionObserver((entries) => {
