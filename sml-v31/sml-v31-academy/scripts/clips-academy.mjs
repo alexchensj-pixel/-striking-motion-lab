@@ -5,8 +5,8 @@
 // hay en la web salen de los que exportó el entrenador, con el mismo nombre y casi todos a 1080p.
 //
 // Los 17 vídeos de las técnicas van ENTEROS, con los textos, círculos y flechas que puso el entrenador: esa es la explicación, y no se
-// recorta nunca. Los 6 de defensa salen de su vídeo de esquivas, partido por ejercicios. Los entrenamientos usan trozos cortos sin
-// texto (`-serie`), que se repiten durante la ronda.
+// recorta nunca. Los 6 de defensa salen de su vídeo de esquivas, partido por ejercicios, y el de la pared, del de los codos. Los
+// entrenamientos usan trozos cortos sin texto (`-serie`), que se repiten durante la ronda.
 //
 // `de`/`a`: segundos del original. `en`: centro (x, y) y ancho del recorte, en % del original (el recorte es 3:4).
 // `rotulos`: cada texto del vídeo: segundo en que aparece, en que se va, qué dice y dónde esperar. Si no da tiempo a leerlo, la imagen se
@@ -88,6 +88,13 @@ export const CLIPS = {
   'media-luna-crochet': { v: 'media-luna-crochet', de: 0, a: 7.767, en: [50, 50.5, 100], px: 960, foto: 5.767, rotulos: [
     [0, 7.767, 'Media luna + crochet. Enlaza el movimiento de cintura con el golpe.'],
   ], pasos: [[5.07, 50, 65.6, 74], [5.77, 50, 65.6, 74]] },
+  // El ejercicio de la pared: su vídeo «¿Abres los codos al golpear?», con el pasillo sin el efecto espejo y la parte oscura aclarada.
+  'pared': { v: 'pared', de: 0, a: 12.533, en: [50, 50, 100], px: 960, foto: 5, rotulos: [
+    [0, 3.4, 'Utiliza una pared. Ponte de lado, con la mano de atrás junto a ella.'],
+    [3.4, 6.467, 'Primero, el puño. El codo va por debajo y no toca la pared.'],
+    [6.467, 9.267, 'Vuelve por el mismo camino. La otra mano, en la cara.'],
+    [9.267, 12.533, 'Repite con intención. Si el codo toca la pared, lo estás abriendo.'],
+  ], pasos: [[.2, 62, 54.5, 74], [5, 47, 61, 74], [6.2, 47, 61, 74], [7.6, 57, 61, 74]] },
   // Trozos cortos y de cerca de esos mismos vídeos, para los entrenamientos.
   'desplazamientos-serie': { v: 'desplazamientos', de: .3, a: 5, funde: .2, en: [42, 57.3, 34], px: 720, foto: 3.07, cerca: [45, 57.5, 38] },
   'cross-serie': { v: 'cross-1', de: .2, a: 5, quita: [1.633, 3.767], funde: .2, en: [37, 61.3, 43], px: 720, foto: 1, cerca: [38, 61.5, 46] },

@@ -35,6 +35,8 @@ Antes de practicar está el cuaderno, que es el resumen de la lección. Al final
 
 **Fallos típicos**: el fallo al lado de cómo se hace, en un vídeo que se repite, y debajo qué cambiar. Lo llevan 19 de las 20 lecciones; la de movilidad es un estiramiento y lleva solo el texto. Lo hace un muñeco 3D propio: para corregir una postura, ver `scripts/muneco/LEEME.md`.
 
+**Ejercicio para corregirlo**: algunos fallos llevan debajo cómo quitárselo. En Jab y Cross es «Abres el codo», visto de frente, y se corrige junto a una pared: si el codo se abre, la toca. Sale del vídeo del entrenador «¿Abres los codos al golpear?». Ahí todas las repeticiones son con la mano de atrás, así que el vídeo está en el Cross; en el Jab lo hace el muñeco con la de delante. Para practicar sin pared se usa su «ventana imaginaria».
+
 **Laboratorio 3D**: el mismo muñeco, para girarlo con el dedo, pararlo en cada fase y ver el fallo típico con «Así no». Se abre desde esas 19 lecciones y desde Mi SML. En las defensas se ve también el golpe que llega.
 
 **Entrenamiento**: a pantalla completa, con el móvil en el suelo. El entrenador hace cada ronda en el vídeo, el reloj avisa de los descansos y al final hay tres señales para saber si pasar de semana. En la semana 1 se graba medio minuto de 1-2; en la 5 se repite y se comparan los dos vídeos.
@@ -53,6 +55,7 @@ En este orden:
 
 1. **Vídeo propio, con textos y flechas como los demás, para cinco lecciones** que ahora usan trozos de otros vídeos: uppercut, combinaciones, bloqueo de patada, manos y piernas, y salir por el lado.
 2. **Parar golpes con las manos.** El curso enseña a esquivarlos, pero no a bloquearlos.
+3. **El ejercicio de la pared con la mano de delante**, para la lección del Jab.
 
 Para que se vea mejor que ahora: a 1080p y 60 fotogramas por segundo (a cámara lenta va fluido), con la ventana detrás de la cámara y no detrás de quien enseña, y con el móvil a la altura de la cintura, sin moverlo.
 

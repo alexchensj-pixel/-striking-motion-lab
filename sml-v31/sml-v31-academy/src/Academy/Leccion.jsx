@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { enFrase } from './archivos.js';
 import Comparacion from './Comparacion.jsx';
 import Cronometro from './Cronometro.jsx';
@@ -51,7 +51,7 @@ function Tecnica({ leccion, progreso }) {
   const { clave, clips, commonErrors, drill } = leccion;
   const [que, para, cuando, como] = TITULOS[leccion.plural ? 'varios' : 'uno'];
   const pasos = leccion.steps.map((p, i) => ({ ...p, n: i + 1 }));
-  const comparado = commonErrors.find((e) => e.clip); const otros = commonErrors.filter((e) => e !== comparado);
+  const comparados = commonErrors.filter((e) => e.clip); const otros = commonErrors.filter((e) => !e.clip);
   const practica = progreso.practicas[clave] || {};
   const [en3D, setEn3D] = useState(false);
   return <>
@@ -67,9 +67,12 @@ function Tecnica({ leccion, progreso }) {
       {clips.map((clip, i) => <Demostracion key={clip.id} clip={clip} rotulo={clips.length > 1 ? `EJERCICIO ${i + 1} DE ${clips.length}` : 'PASO A PASO'} pasos={pasos.filter((p) => (p.clip || 0) === i)} />)}
     </section>
     <section className="academy__correct"><Parte n="05" rotulo="CORRECCIÓN" titulo="Errores habituales"><p className="academy__stageintro">Léelos antes de practicar. Así los reconoces si te pasan.</p></Parte>
-      {comparado && <Comparacion {...comparado} nombre={leccion.nombre} />}
-      {otros.map(({ error, porque, correction }) => <div className="academy__callout" key={error}><strong>{comparado ? 'También pasa' : 'Si te pasa'}</strong><p><b>{error}</b> {porque}</p><p className="academy__fix"><b>Cómo se corrige:</b> {correction}</p></div>)}
-      {comparado && (en3D ? <iframe className="academy__lab" src={`/guardia-3d.html?embed=1&move=${leccion.id}`} title={`Laboratorio 3D: ${leccion.nombre}`} />
+      {comparados.map((e) => <Fragment key={e.clip}>
+        <Comparacion {...e} nombre={e.vista ? `${leccion.nombre}, ${e.vista}` : leccion.nombre} />
+        {e.ejercicio && <Demostracion clip={e.ejercicio} rotulo="EJERCICIO PARA CORREGIRLO" pasos={e.ejercicio.steps.map((p, i) => ({ ...p, n: i + 1 }))} />}
+      </Fragment>)}
+      {otros.map(({ error, porque, correction }) => <div className="academy__callout" key={error}><strong>{comparados.length ? 'También pasa' : 'Si te pasa'}</strong><p><b>{error}</b> {porque}</p><p className="academy__fix"><b>Cómo se corrige:</b> {correction}</p></div>)}
+      {comparados.length > 0 && (en3D ? <iframe className="academy__lab" src={`/guardia-3d.html?embed=1&move=${leccion.id}`} title={`Laboratorio 3D: ${leccion.nombre}`} />
         : <button className="academy__button" onClick={() => setEn3D(true)}>Ver en el laboratorio 3D <span>↗︎</span></button>)}
     </section>
     <Cuaderno leccion={leccion} />

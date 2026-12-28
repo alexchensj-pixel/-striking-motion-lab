@@ -1,4 +1,4 @@
-# revisa.py : busca saltos, pies que resbalan o se hunden, guantes dentro de la cabeza y piernas que se atraviesan
+# revisa.py : busca saltos, pies que resbalan o se hunden, guantes dentro de la cabeza, piernas o paredes que se atraviesan y codos que se abren en los golpes rectos
 import bpy, sys
 
 import pose, tecnicas, numpy as np
@@ -43,9 +43,20 @@ for n in sys.argv[1:] or list(tecnicas.TECNICAS):
                     pon('pierna ' + s + ' no llega', J['alcance_p' + s], i)
                 if J['bola_' + s][2] < -0.004 or J['tobillo_' + s][2] < 0.06:
                     pon('pie ' + s + ' hundido', 0.1 - min(J['bola_' + s][2], J['tobillo_' + s][2] - 0.07), i)
+                # un golpe recto (el brazo acaba estirado): a mitad de camino, el codo va por debajo del puño y no a un lado
+                if l == 'bien' and 0.45 < J['alcance_' + s] < 0.93 and max(x['alcance_' + s] for x in Js[max(0, i - 12) : i + 13]) > 0.97:
+                    d = J['muneca_' + s] - J['hombro_' + s]
+                    q = np.dot(J['codo_' + s] - J['hombro_' + s], np.array([-d[1], d[0], 0]) / np.hypot(d[0], d[1])) * (1 if s == 'l' else -1)
+                    if q > 0.08 and d[2] > -0.1:
+                        pon('codo ' + s + ' abierto', q, i)
                 r = np.linalg.norm(M.contra_la_cara(s, Ts[i]['hand_' + s], Ts[i]['head'], 0.01))
                 if r > 0:
                     pon('guante ' + s + ' en la cabeza', r, i)
+                if 'pared' in X:
+                    for j, r in (('codo_', 0.045), ('guante_', 0.075), ('hombro_', 0.07)):
+                        q = np.sign(X['pared']) * J[j + s][0] + r - abs(X['pared'])
+                        if q > 0.004:
+                            pon(j + s + ' atraviesa la pared', q, i)
             g = np.linalg.norm(J['guante_l'] - J['guante_r'])
             if g < 0.105:
                 pon('guantes juntos', 0.105 - g, i)

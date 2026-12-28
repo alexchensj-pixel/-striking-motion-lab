@@ -335,6 +335,20 @@ class Muneco:
             pb[n].matrix_basis = Matrix(B.tolist())
 
 
+def pesos(ts, pasa, t):
+    """Cuánto pesa cada clave en el instante t. En cada clave la mano se para, menos en las que solo son un punto de paso: esas las cruza con la velocidad de un solo gesto."""
+    n = len(ts)
+    I = np.eye(n)
+    V = np.zeros((n, n))
+    for j in pasa:
+        f = (ts[j] - ts[j - 1]) / (ts[j + 1] - ts[j - 1])
+        V[j] = 6 * f * (1 - f) * (I[j + 1] - I[j - 1]) / (ts[j + 1] - ts[j - 1])
+    i = max(0, min(int(np.searchsorted(ts, t, 'right')) - 1, n - 2))
+    h = ts[i + 1] - ts[i]
+    k = max(0.0, min(1.0, (t - ts[i]) / h))
+    return (1 + 2 * k) * (1 - k) ** 2 * I[i] + k * (1 - k) ** 2 * h * V[i] + k * k * (3 - 2 * k) * I[i + 1] + k * k * (k - 1) * h * V[i + 1]
+
+
 # ---------- una técnica: pistas por canal ----------
 class Tecnica:
     def __init__(s, base, pistas):
@@ -346,8 +360,9 @@ class Tecnica:
         for k, pi in s.p.items():
             ts = [x[0] for x in pi]
             if k.startswith('mano'):  # cada clave en su marco; se mezclan los puntos del mundo
+                pasa = [j for j, x in enumerate(pi) if 'pasa' in x[1]]
                 I = np.eye(len(ts))
-                w = [float(pchip(ts, I[:, j], t)[0]) for j in range(len(ts))]
+                w = pesos(ts, pasa, t) if pasa else [float(pchip(ts, I[:, j], t)[0]) for j in range(len(ts))]
                 P[k] = [(wj, x[1][0], x[1][1]) for wj, x in zip(w, pi) if abs(wj) > 1e-9]
             elif k.startswith('pie'):
                 i = max(0, min(np.searchsorted(ts, t, 'right') - 1, len(ts) - 2)) if len(ts) > 1 else 0

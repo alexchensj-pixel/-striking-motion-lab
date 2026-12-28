@@ -91,6 +91,12 @@ if __name__ == '__main__':
     with Pool(3) as varios:
         varios.map(guarda, range(N), chunksize=4)
     cuadro(CLAVE, True).save(salida + '.webp', quality=82, method=6)
+    for k, (t, x, y, ancho) in enumerate(X.get('fotos', ()), 1):  # las fotos de los pasos: segundo, centro y ancho en % de la mitad «bien»
+        im = cuadro(round(t * FPS) % N)
+        w, h = im.width // 2, im.height
+        a = round(w * ancho / 100)
+        x, y = w + min(max(round(w * x / 100 - a / 2), 0), w - a), min(max(round(h * y / 100 - a / 2), 0), h - a)
+        im.crop((x, y, x + a, y + a)).resize((240, 240), Image.LANCZOS).save(f'{salida}-{k}.webp', quality=82, method=6)
     # El color va escrito en el archivo: sin eso, en iPhone el vídeo no saldría igual que la portada.
     color = '-vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc iec61966-2-1 -color_range tv'
     orden = f'ffmpeg -v error -y -framerate {FPS} -i {tmp}/%04d.png {color} -c:v libx264 -preset veryslow -crf 25 -movflags +faststart -an'

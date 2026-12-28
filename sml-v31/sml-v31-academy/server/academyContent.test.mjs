@@ -16,6 +16,9 @@ const duracion = (archivo) => {
   const b = readFileSync(ruta(archivo)); const i = b.indexOf('mvhd') + 4; const larga = b[i] === 1;
   return (larga ? Number(b.readBigUInt64BE(i + 24)) : b.readUInt32BE(i + 16)) / b.readUInt32BE(i + (larga ? 20 : 12));
 };
+// Los vídeos de una lección con los pasos de cada uno: los de la ejecución y los de los ejercicios para corregir un fallo.
+const ejercicios = (l) => l.commonErrors.flatMap((e) => e.ejercicio || []);
+const videos = (l) => [...l.clips.map((clip, i) => ({ ...clip, steps: l.steps.filter((s) => (s.clip || 0) === i) })), ...ejercicios(l).filter(({ id }) => id)];
 const unicos = (lista) => assert.equal(new Set(lista).size, lista.length, `repetido en ${lista}`);
 
 test('el curso son 5 semanas de 3 días: dos lecciones, dos lecciones y un entrenamiento', () => {
@@ -64,6 +67,19 @@ test('el texto explica la técnica por sí solo: qué es, para qué, cuándo, c�
   }
 });
 
+test('el ejercicio para corregir un fallo se explica por sí solo, tenga vídeo o no', () => {
+  assert.deepEqual(LECCIONES.filter((l) => ejercicios(l).length).map((l) => l.id), ['jab', 'cross']);
+  for (const l of LECCIONES) for (const e of ejercicios(l)) {
+    assert.ok(e.title && palabras(e.explica) >= 20 && palabras(e.despues) >= 15, `${l.title} · ${e.title}: sin explicación`);
+    assert.ok(e.steps.length >= 3, `${l.title} · ${e.title}: pasos`); unicos(e.steps.map((s) => s.title));
+    for (const s of e.steps) {
+      assert.ok(palabras(s.text) >= 15 && palabras(s.text) <= 55, `${l.title} · ${s.title}: ${palabras(s.text)} palabras`);
+      assert.equal(s.t !== undefined, Boolean(e.id), `${l.title} · ${s.title}: solo hay segundo si hay vídeo`);
+    }
+    assert.equal(Boolean(e.fijate?.length >= 2), Boolean(e.id), `${l.title} · ${e.title}: en qué fijarse`);
+  }
+});
+
 test('cada entrenamiento está completo y dura lo que una sesión corta', () => {
   assert.deepEqual(ENTRENOS.map((e) => Math.round((e.steps.length * e.trabajo + (e.steps.length - 1) * e.descanso) / 60)), [6, 7, 8, 9, 12]);
   for (const e of ENTRENOS) {
@@ -74,16 +90,16 @@ test('cada entrenamiento está completo y dura lo que una sesión corta', () => 
 });
 
 test('cada paso señala un segundo que existe en su vídeo, y en orden', () => {
-  for (const l of LECCIONES) {
-    const segundos = l.clips.map((clip) => duracion(`${clip.id}.mp4`));
-    l.steps.forEach((s) => { if (s.t !== undefined) assert.ok(s.t < segundos[s.clip || 0] - 0.3, `${l.title} · ${s.title}: ${s.t} s de ${segundos[s.clip || 0]} s`); });
-    l.clips.forEach((_, c) => { const t = l.steps.filter((s) => s.t !== undefined && (s.clip || 0) === c).map((s) => s.t); assert.deepEqual(t, [...t].sort((a, b) => a - b), l.title); });
+  for (const l of LECCIONES) for (const { id, steps } of videos(l)) {
+    const segundos = duracion(`${id}.mp4`); const con = steps.filter((s) => s.t !== undefined);
+    for (const s of con) assert.ok(s.t < segundos - 0.3, `${l.title} · ${s.title}: ${s.t} s de ${segundos} s`);
+    assert.deepEqual(con.map((s) => s.t), con.map((s) => s.t).sort((a, b) => a - b), l.title);
   }
 });
 
 test('la foto de cada paso es el fotograma en el que se para su vídeo', () => {
-  for (const l of LECCIONES) for (const s of l.steps.filter(({ quieto }) => quieto)) {
-    const { id } = l.clips[s.clip || 0]; const n = Number(s.foto.slice(id.length + 1));
+  for (const l of LECCIONES) for (const { id, steps } of videos(l)) for (const s of steps.filter(({ quieto }) => quieto)) {
+    const n = Number(s.foto.slice(id.length + 1));
     assert.equal(s.foto, `${id}-${n}`, `${l.title} · ${s.title}`);
     assert.equal(CLIPS[id].pasos[n - 1][0], s.t, `${l.title} · ${s.title}`);
   }
@@ -91,23 +107,24 @@ test('la foto de cada paso es el fotograma en el que se para su vídeo', () => {
 
 test('en los vídeos del entrenador, cada paso se ve con su texto en pantalla y ninguno se corta', () => {
   const conTexto = Object.entries(CLIPS).filter(([, c]) => c.rotulos);
-  assert.equal(conTexto.length, 17); // los 11 que grabó con textos, círculos y flechas, y los 6 ejercicios de su vídeo de esquivas
+  assert.equal(conTexto.length, 18); // los 11 que grabó con textos, círculos y flechas, los 6 ejercicios de su vídeo de esquivas y el de la pared
   for (const [id, c] of conTexto) {
     const dura = c.a - c.de + esperas(c).reduce((suma, [, segundos]) => suma + segundos, 0);
     assert.ok(Math.abs(duracion(`${id}.mp4`) - dura) < 0.07, `${id}: dura ${duracion(`${id}.mp4`)} s y debería durar ${dura.toFixed(2)} s`);
     for (const [ini, fin, texto] of c.rotulos) assert.ok(c.de <= ini + 0.01 && fin <= c.a + 0.01, `${id}: se corta «${texto.slice(0, 40)}…»`);
-    const lecciones = LECCIONES.filter((l) => l.clips.some((clip) => clip.id === id));
-    assert.equal(lecciones.length, 1, id);
-    for (const s of lecciones[0].steps.filter((s) => lecciones[0].clips[s.clip || 0].id === id)) {
+    const usos = LECCIONES.flatMap(videos).filter((video) => video.id === id);
+    assert.equal(usos.length, 1, id);
+    for (const s of usos[0].steps) {
       const t = enOriginal(c, s.t);
-      assert.ok(c.rotulos.some(([ini, fin]) => t >= ini - 0.02 && t <= fin), `${lecciones[0].title} · ${s.title}: sin texto en el segundo ${s.t}`);
+      assert.ok(c.rotulos.some(([ini, fin]) => t >= ini - 0.02 && t <= fin), `${id} · ${s.title}: sin texto en el segundo ${s.t}`);
     }
   }
 });
 
 test('cada técnica enseña su fallo en vídeo y está en el laboratorio 3D', () => {
   for (const l of LECCIONES.filter(({ id }) => id !== 'movilidad' && id !== 'fuerza')) { // esas dos no son técnicas de combate
-    assert.deepEqual(l.commonErrors.flatMap((e) => e.clip || []), [`error-${l.id}`]);
+    // el primero es el que se enseña fuera de la lección; el jab y el cross tienen otro, el del codo, visto de frente
+    assert.deepEqual(l.commonErrors.flatMap((e) => e.clip || []), [`error-${l.id}`, ...(['jab', 'cross'].includes(l.id) ? [`error-codo-${l.id}`] : [])]);
     assert.ok(MOVE_ORDER.includes(l.id), `${l.id}: su botón abre el laboratorio 3D`);
   }
 });
@@ -115,8 +132,8 @@ test('cada técnica enseña su fallo en vídeo y está en el laboratorio 3D', ()
 test('no falta ni sobra ningún vídeo ni imagen', () => {
   const usados = new Set();
   for (const l of LECCIONES) {
-    for (const { id } of l.clips) for (const ext of ['mp4', 'jpg']) usados.add(`${id}.${ext}`);
-    for (const { foto } of l.steps) if (foto) usados.add(`${foto}.webp`);
+    for (const { id } of videos(l)) for (const ext of ['mp4', 'jpg']) usados.add(`${id}.${ext}`);
+    for (const { foto } of [...l.steps, ...ejercicios(l).flatMap((e) => e.steps)]) if (foto) usados.add(`${foto}.webp`);
     for (const { clip } of l.commonErrors) if (clip) for (const ext of ['mp4', 'webp']) usados.add(`${clip}.${ext}`);
     if (l.lamina?.marcas) usados.add(`lamina-${l.lamina.img}.webp`);
     for (const { img } of l.lamina?.figuras || []) usados.add(`lamina-${img}.webp`);
@@ -132,6 +149,10 @@ test('el entrenador de MI SML encuentra las lecciones nuevas', () => {
     assert.ok(retrieveAcademyKnowledge(pregunta).startsWith(`LECCIÓN: ${titulo}`), `${pregunta} → ${retrieveAcademyKnowledge(pregunta).slice(0, 60)}`);
   }
   assert.ok(retrieveAcademyKnowledge('¿cómo esquivo un jab?').includes('LECCIÓN: Esquiva lateral')); // el golpe y su defensa
+  for (const pregunta of ['¿cómo dejo de abrir los codos?', 'abro el codo al pegar', 'se me abren los codos']) {
+    const sabe = retrieveAcademyKnowledge(pregunta);
+    assert.ok(sabe.startsWith('LECCIÓN: Jab') && sabe.includes('LECCIÓN: Cross') && sabe.includes('La pared te corrige') && sabe.includes('La ventana imaginaria'), pregunta);
+  }
 });
 
 test('el entrenador de MI SML sabe para qué y cuándo se usa cada técnica, y su consigna nunca se corta', () => {

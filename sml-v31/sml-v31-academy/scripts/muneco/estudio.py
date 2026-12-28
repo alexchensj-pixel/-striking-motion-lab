@@ -20,7 +20,7 @@ def foco(n, loc, hacia, ang, w, mezcla=0.6, radio=0.12, color=(1, 1, 1)):
     return o
 
 
-def monta(cam, hacia, lente, w=540, h=675, muestras=32, linea=None, espejo=1):
+def monta(cam, hacia, lente, w=540, h=675, muestras=32, linea=None, pared=None):
     s = luz.escena(w, h, muestras, Fv(cam), Fv(hacia), lente)
     W = s.world.node_tree.nodes['Background']
     W.inputs[0].default_value = (0.0105, 0.0112, 0.0135, 1)
@@ -85,6 +85,52 @@ def monta(cam, hacia, lente, w=540, h=675, muestras=32, linea=None, espejo=1):
         b.inputs['Emission Color'].default_value = mat.hexa('#f15a24')
         b.inputs['Emission Strength'].default_value = 0.9
         li.data.materials.append(ml)
+    if pared is not None:  # una pared al lado de la mano que pega, que se funde con el fondo por los bordes
+        me = bpy.data.meshes.new('Pared')
+        me.from_pydata([(pared, -1.75, 0), (pared, 3.05, 0), (pared, 3.05, 2.6), (pared, -1.75, 2.6)], [], [(0, 1, 2, 3)])
+        pa = bpy.data.objects.new('Pared', me)
+        pa.visible_shadow = False  # no tapa la luz del muñeco
+        mp = mat.bsdf('Pared', '#6d6f76', 0.85, Specular_IOR_Level=0.2)
+        me.materials.append(mp)
+        nt = mp.node_tree
+        co = nt.nodes.new('ShaderNodeTexCoord')
+        sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+        nt.links.new(co.outputs['Generated'], sep.inputs[0])
+        tapa = None
+        for canal, a, b_ in (('Y', 0, 0.16), ('Y', 1, 0.36), ('Z', 1, 0.80)):  # delante, detrás y arriba
+            r = nt.nodes.new('ShaderNodeMapRange')
+            r.interpolation_type = 'SMOOTHERSTEP'
+            r.inputs['From Min'].default_value, r.inputs['From Max'].default_value = a, b_
+            nt.links.new(sep.outputs[canal], r.inputs['Value'])
+            if tapa is None:
+                tapa = r.outputs[0]
+            else:
+                x = nt.nodes.new('ShaderNodeMath')
+                x.operation = 'MULTIPLY'
+                nt.links.new(tapa, x.inputs[0])
+                nt.links.new(r.outputs[0], x.inputs[1])
+                tapa = x.outputs[0]
+        nt.links.new(tapa, nt.nodes['Principled BSDF'].inputs['Alpha'])
+        on = nt.nodes.new('ShaderNodeMath')
+        on.operation = 'FRACT'
+        mu = nt.nodes.new('ShaderNodeMath')
+        mu.operation = 'MULTIPLY'
+        mu.inputs[1].default_value = 5.2  # una junta cada medio metro
+        nt.links.new(sep.outputs['Z'], mu.inputs[0])
+        nt.links.new(mu.outputs[0], on.inputs[0])
+        ju = nt.nodes.new('ShaderNodeValToRGB')
+        ju.color_ramp.interpolation = 'LINEAR'
+        e = ju.color_ramp.elements
+        e[0].position, e[0].color = 0.010, mat.hexa('#2c2d32')
+        e[1].position, e[1].color = 0.028, mat.hexa('#70727a')
+        nt.links.new(on.outputs[0], ju.inputs[0])
+        nt.links.new(ju.outputs[0], nt.nodes['Principled BSDF'].inputs['Base Color'])
+        sp = bpy.data.collections.new('SoloPared')
+        s.collection.children.link(sp)
+        sp.objects.link(pa)
+        g = 1 if pared > 0 else -1
+        lu = luz.area('LuzPared', (pared - g * 2.3, -1.1, 2.7), (pared, 0.25, 1.25), 1.5, 150, (1, 0.96, 0.92))  # grande: la sombra del brazo en la pared es suave
+        lu.light_linking.receiver_collection = sp
     s.view_settings.view_transform = 'Standard'
     s.view_settings.look = 'None'
     s.view_settings.exposure = -0.42

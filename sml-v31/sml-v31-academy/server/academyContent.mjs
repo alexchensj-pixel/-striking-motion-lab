@@ -20,7 +20,8 @@
 //     4 ¿Cómo se ejecuta? `antes` (lo que hay que entender antes de practicar), `nota` (derecha o izquierda; null si no hace falta) y,
 //       por cada vídeo, `clips[].explica` (qué haces y por qué), `cambia` (en qué se diferencia del anterior), sus pasos y `fijate`
 //     5 Errores habituales `commonErrors`: qué haces mal, `porque` (qué te pasa por eso) y `correction`. El que lleva `clip` se ve en vídeo,
-//       el fallo a la izquierda y cómo se hace a la derecha (error-id.mp4 / error-id.webp)
+//       el fallo a la izquierda y cómo se hace a la derecha (error-id.mp4 / error-id.webp). Si hay varios, el primero es el que se enseña
+//       fuera de la lección. `vista`: desde dónde se ve. `ejercicio`: cómo quitarse ese fallo, con sus pasos; si lleva `id`, tiene vídeo
 //     6 Aplicación práctica: `momento` (cómo reconocerlo), `drill` (el reloj), `conAlguien` e `integrate`
 //   Al final, `test` y `check`: cómo saber si te sale. El vídeo es la referencia visual; el texto lo explica todo por sí solo.
 //   Se escribe para quien no conoce los nombres: la primera vez que sale un golpe en una lección, se dice cuál es.
@@ -211,7 +212,7 @@ export const MODULES = [
         steps: [
           { title: 'Da un pasito corto', text: 'Avanza el pie de delante y saca a la vez la mano de ese lado, como si te impulsaras hacia delante. El paso te acerca: así no tienes que estirarte ni inclinarte para llegar.', t: 1.57, foto: 'jab-1-1', quieto: true },
           { title: 'Cubre el mentón', text: 'Al estirar el brazo, el hombro sube y te tapa la barbilla. Los nudillos quedan a la misma altura, en línea recta con el hombro. La otra mano sigue en la mejilla: con una golpeas y con la otra te cubres.', t: 7.17, foto: 'jab-1-2', quieto: true },
-          { title: 'Gira el puño al final', text: 'El puño sale tal como está en la guardia y gira solo un poco justo antes de llegar. Ese giro hace que conectes con los dos primeros nudillos, el del índice y el del corazón, que son los más firmes.', t: 12.47, foto: 'jab-1-3', quieto: true },
+          { title: 'Gira el puño al final', text: 'El puño sale primero y el codo lo sigue por debajo. Justo antes de llegar, el puño gira un poco. Ese giro hace que conectes con los dos primeros nudillos, el del índice y el del corazón, que son los más firmes.', t: 12.47, foto: 'jab-1-3', quieto: true },
           { title: 'Impúlsate con el pie de atrás', text: 'Empuja el suelo con la punta del pie de atrás; el talón se levanta. Ese empujón lleva todo el cuerpo detrás del puño. Si solo estiras el brazo, el golpe llega flojo.', t: 14.04, foto: 'jab-1-4', quieto: true },
           { title: 'Vigila la rodilla', text: 'La de delante se queda por detrás del pie. Si la pasa, el paso ha sido demasiado largo: el peso se te cae hacia delante y tardas más en volver a la guardia.', clip: 1, t: 2.44, foto: 'jab-2-1', quieto: true },
         ],
@@ -224,6 +225,22 @@ export const MODULES = [
         ] },
         commonErrors: [
           { clip: 'error-jab', error: 'Te inclinas para llegar más lejos.', porque: 'Acercas la cara a la otra persona y te quedas sin equilibrio para seguir.', correction: 'Acércate con el pasito, no con la cabeza.' },
+          {
+            clip: 'error-codo-jab', vista: 'de frente', error: 'Abres el codo al sacar la mano.',
+            porque: 'Sube hacia un lado; si hay una pared, la toca. El golpe se ve venir, no va recto y te destapa las costillas.',
+            correction: 'Saca primero el puño. El codo va detrás, por debajo y mirando al suelo. Solo sube al final, cuando el brazo se estira.',
+            ejercicio: {
+              title: 'La pared te corrige',
+              explica: 'Con una pared al lado sabes al momento si abres el codo, porque la toca. No necesitas guantes ni a nadie que te mire. Hazlo despacio, solo con la mano, sin el pasito.',
+              steps: [
+                { title: 'Ponte de lado a la pared', text: 'En guardia, con la mano de delante junto a ella. Entre el hombro y la pared deja un palmo: lo justo para golpear sin rozarla. Los pies no se mueven en todo el ejercicio.', foto: 'codo-jab-1' },
+                { title: 'Saca primero el puño', text: 'Muy despacio y recto, en paralelo a la pared. El codo va detrás, por debajo del puño. Si toca la pared, lo estás abriendo: vuelve a la guardia y repite más lento.', foto: 'codo-jab-2' },
+                { title: 'Estira el brazo y gira el puño', text: 'Solo ahora, con el brazo casi estirado, sube el codo y gira el puño. El hombro te tapa la barbilla, igual que en el jab con paso.', foto: 'codo-jab-3' },
+                { title: 'Vuelve por el mismo camino', text: 'El codo baja y la mano vuelve recta a la cara, otra vez sin tocar la pared. La mano de atrás no se separa de la mejilla en ningún momento.', foto: 'codo-jab-4' },
+              ],
+              despues: 'Cuando te salgan diez seguidos sin tocarla, apártate. Imagina una ventana a la altura de tu barbilla y saca el golpe por ese hueco: si abres el codo, chocas con el marco. En la lección del cross verás este mismo ejercicio en vídeo, con la mano de atrás.',
+            },
+          },
           { error: 'Dejas la mano fuera después de pegar.', porque: 'Ese lado de la cara se queda sin protección.', correction: 'Recógela por el mismo camino y tan rápido como la has sacado.' },
           { error: 'Echas la mano hacia atrás antes de pegar.', porque: 'Es un aviso: la otra persona ve venir el golpe.', correction: 'El puño sale directo desde la guardia. El impulso lo pone el pie.' },
           { error: 'Bajas la mano que no pega.', porque: 'Si te responden, esa mejilla está libre.', correction: 'Apóyala en la mejilla y no la muevas hasta que la otra haya vuelto.' },
@@ -235,6 +252,7 @@ export const MODULES = [
         ],
         drill: { text: 'Primero cada parte por separado. Después, juntas.', trabajo: 40, descanso: 20, series: [
           { title: 'Solo la mano, sin paso', text: 'Sale recta, gira al final y vuelve a la cara.' },
+          { title: 'Solo la mano, junto a la pared', text: 'A un palmo de ella. Si el codo la toca, repite más despacio.' },
           { title: 'Solo el pasito', text: 'Con las manos en guardia. Empuja con el pie de atrás y vigila la rodilla.' },
           { title: 'Mano y pasito a la vez', text: 'Que lleguen juntos: el brazo se estira cuando el pie pisa.' },
           { title: 'Paso, jab y un paso atrás', text: 'Entras, pegas y sales. Acabas donde empezaste.' },
@@ -283,7 +301,7 @@ export const MODULES = [
           { title: 'Pie', text: 'Empuja el suelo con la pierna de atrás y gira el pie hacia delante. El talón se levanta. Ahí empieza la fuerza: sin ese empujón, pega solo el brazo.', t: 11.74, foto: 'cross-1', quieto: true },
           { title: 'Cadera', text: 'El giro del pie se lleva la cadera: el lado de atrás pasa hacia delante, como si cerraras una puerta con ella. Rota fuerte. Es lo que arrastra al resto del cuerpo.', t: 11.8, foto: 'cross-2', quieto: true },
           { title: 'Torso y hombro', text: 'El torso sigue a la cadera y el hombro de atrás sale hacia delante, acompañando el golpe, hasta la altura de la barbilla. La espalda sigue recta: giras, no te inclinas.', t: 11.87, foto: 'cross-3', quieto: true },
-          { title: 'Brazo', text: 'Es lo último. El brazo se estira del todo y el puño gira al llegar. En cuanto llega, deshaz el camino: la mano vuelve a la cara y la cadera, a su sitio.', t: 12.1, foto: 'cross-4', quieto: true },
+          { title: 'Brazo', text: 'Es lo último. Sale el puño, con el codo por debajo, y el brazo se estira del todo. Al llegar, el puño gira. En cuanto toca, deshaz el camino: la mano vuelve a la cara y la cadera, a su sitio.', t: 12.1, foto: 'cross-4', quieto: true },
         ],
         lamina: { img: 'cross', marcas: [
           { n: 1, t: 'El pie empuja y gira', x: 24, y: 74, a: [22, 95] },
@@ -293,6 +311,23 @@ export const MODULES = [
         ] },
         commonErrors: [
           { clip: 'error-cross', error: 'Bajas la otra mano al pegar.', porque: 'Si te responden, esa mejilla está libre.', correction: 'Déjala en la mejilla todo el recorrido.' },
+          {
+            clip: 'error-codo-cross', vista: 'de frente', error: 'Abres el codo al sacar la mano de atrás.',
+            porque: 'Sube hacia un lado; si hay una pared, la toca. El golpe se ve venir, llega torcido y pierde la fuerza que traías desde el pie.',
+            correction: 'Saca primero el puño, con el codo detrás y por debajo, cerca de las costillas. Solo sube al final, cuando el brazo se estira.',
+            ejercicio: {
+              id: 'pared', title: 'La pared te corrige',
+              explica: 'Con una pared al lado sabes al momento si abres el codo, porque la toca. No necesitas guantes ni a nadie que te mire. Hazlo despacio: aquí no cuenta la fuerza, cuenta el camino que hace la mano.',
+              fijate: ['El puño sale antes que el codo.', 'El codo va por debajo del puño hasta que el brazo se estira.', 'La mano de delante no se mueve de la cara.'],
+              steps: [
+                { title: 'Ponte de lado a la pared', text: 'En guardia, con la mano de atrás junto a ella. Entre el hombro y la pared deja un palmo: lo justo para golpear sin rozarla. No des pasos; solo gira el pie de atrás, como siempre.', t: 0.2, foto: 'pared-1', quieto: true },
+                { title: 'Saca primero el puño', text: 'Muy despacio y recto, en paralelo a la pared. El codo va detrás, por debajo del puño. Si toca la pared, lo estás abriendo: vuelve a la guardia y repite más lento.', t: 5, foto: 'pared-2', quieto: true },
+                { title: 'Estira el brazo y gira el puño', text: 'Solo ahora, con el brazo casi estirado, sube el codo y gira el puño. El pie, la cadera y el hombro hacen lo mismo de antes; la pared solo vigila el codo.', t: 6.2, foto: 'pared-3', quieto: true },
+                { title: 'Vuelve por el mismo camino', text: 'El codo baja y la mano vuelve recta a la cara, otra vez sin tocar la pared. La mano de delante no se separa de la mejilla en ningún momento.', t: 7.6, foto: 'pared-4', quieto: true },
+              ],
+              despues: 'Cuando te salgan diez seguidos sin tocarla, apártate. Imagina una ventana a la altura de tu barbilla y saca el golpe por ese hueco: si abres el codo, chocas con el marco.',
+            },
+          },
           { error: 'Empujas el golpe solo con el brazo.', porque: 'Llega flojo y te cansa el hombro.', correction: 'Empieza por el pie. Si el pie no gira, para y repite más despacio.' },
           { error: 'Te vas hacia delante con el golpe.', porque: 'Si fallas, pierdes el equilibrio y no puedes ni seguir ni salir.', correction: 'Gira como una puerta sobre su bisagra. Al acabar, los pies siguen donde estaban.' },
           { error: 'Echas el puño hacia atrás para coger fuerza.', porque: 'Se ve venir y llega más tarde.', correction: 'La fuerza la pone el giro. El puño sale directo desde la mejilla.' },
@@ -305,6 +340,7 @@ export const MODULES = [
         drill: { text: 'Lento. Nota cada parte: pie, cadera, torso y brazo.', trabajo: 40, descanso: 20, series: [
           { title: 'Solo el pie y la cadera', text: 'Con las manos en la cara. Nota cómo el pie tira de la cadera.' },
           { title: 'Cross muy lento', text: 'Cuenta en voz alta: pie, cadera, hombro, brazo.' },
+          { title: 'Cross junto a la pared', text: 'A un palmo de ella. El puño sale primero y el codo no la toca.' },
           { title: 'Cross y vuelta a la guardia', text: 'La vuelta cuenta igual: acabas con el peso otra vez atrás.' },
           { title: 'Jab y cross', text: 'Cuando una mano vuelve, la otra sale.' },
         ] },

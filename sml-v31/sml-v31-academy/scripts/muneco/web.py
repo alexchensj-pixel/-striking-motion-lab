@@ -70,6 +70,8 @@ de_hueso = lambda n: 'head' if n == 'cabeza' else A_HUESO[n[:-2]] + n[-2:]
 datos = dict(huesos=HUESOS, fps=FPS, piezas={}, reposo=[np.round(GIRO @ T0[h].a, 5).tolist() for h in HUESOS], centro={}, tecnicas={})
 posturas, movimiento = [], {}  # (técnica, mal o bien, fotograma, huesos, cuánto cuenta)
 for n, X in tecnicas.TECNICAS.items():
+    if 'pared' in X:  # las que llevan pared solo son para el vídeo de su lección
+        continue
     b = b''
     for l in ('mal', 'bien'):
         d = X[l]()

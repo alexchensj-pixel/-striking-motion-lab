@@ -62,6 +62,25 @@ def CODO_FRENTE(a, b):
     return [(0.34, G['codo_r']), (0.62, (0.7, 0.0, -0.8)), *quieto((0.55, 0.2, -0.8), a, b), (1.76, G['codo_r'])]
 
 
+# Los golpes rectos: el puño va en línea recta de la cara al objetivo y vuelve igual. El codo va por debajo y solo sube al final, cuando el brazo se estira.
+# Por dónde pasa la muñeca a mitad de camino, visto desde el hombro, y a qué altura del gesto; `pasa`: no se para ahí.
+MEDIO = dict(l=(('w', (-0.05, 0.30, 0.045), 'pasa'), 0.48), r=(('w', (-0.045, 0.31, 0.03), 'pasa'), 0.45))
+ARRIBA = (0.95, 0, -0.55)
+
+
+def recto(l, objetivo, sale, llega, espera, vuelve, donde=None):
+    """Mano y codo de un golpe recto: sale, llega, espera estirado y vuelve a la guardia (o a `donde`)."""
+    va = lambda k: sale + (llega - sale) * k
+    de = lambda k: espera + (vuelve - espera) * k
+    medio, k = MEDIO[l]
+    ida = [(llega, objetivo)] if espera == llega else quieto(objetivo, llega, espera)
+    alto = [(llega, ARRIBA)] if espera == llega else quieto(ARRIBA, llega, espera)
+    return {
+        'mano_' + l: [(sale, G['mano_' + l]), (va(k), medio), *ida, (de(1 - k), medio), (vuelve, donde or G['mano_' + l])],
+        'codo_' + l: [(sale, G['codo_' + l]), (va(0.36), (0.10, 0, -1)), (va(0.67), (0.30, 0, -1)), *alto, (de(0.33), (0.30, 0, -1)), (de(0.64), (0.10, 0, -1)), (vuelve, G['codo_' + l])],
+    }
+
+
 # ---------------------------------------------------------------- guardia: se caen las manos / se quedan
 def guardia(mal):
     p = dict(
@@ -94,7 +113,7 @@ def jab(mal):
             cadera=[(0.30, (-38, 5, 0)), (0.74, (-42, 24, 0)), (1.30, (-42, 25, 0)), (1.76, G['cadera'])],
             pecho=[(0.34, (-39, 10, 0)), (0.78, (-55, 43, 4)), (1.30, (-55, 45, 4)), (1.76, G['pecho'])],
             cabeza=[(0.40, (-6, 10, 0)), (0.78, (-6, 14, 0)), (1.30, (-6, 15, 0)), (1.76, G['cabeza'])],
-            mano_l=[(0.38, ML), *quieto(('m', (0.0, 1.04, 1.37)), 0.78, 1.28), (1.70, ML)],
+            **recto('l', ('m', (0.0, 1.04, 1.37)), 0.38, 0.78, 1.28, 1.70),
             encoge_l=[(0.4, 0), (0.76, 4), (1.28, 4), (1.6, 0)],
             pie_r=[
                 (0.42, s(-0.15, -0.29, -46, 14)),
@@ -115,7 +134,7 @@ def jab(mal):
             cadera=[(0.30, (-39, 3, -1)), *quieto((-44, 5, -1), 0.68, 1.30), (1.70, G['cadera'])],
             pecho=[(0.30, (-38, 7, -2)), *quieto((-56, 10, 0), 0.68, 1.30), (1.68, G['pecho'])],
             cabeza=[*quieto((-8, 14, 0), 0.68, 1.30), (1.70, G['cabeza'])],
-            mano_l=[(0.34, ML), (0.48, ('w', (0.02, 0.30, 0.02))), *quieto(('m', (0.02, 0.885, 1.465)), 0.67, 1.28), (1.62, ML)],
+            **recto('l', ('m', (0.02, 0.885, 1.465)), 0.34, 0.67, 1.28, 1.62),
             encoge_l=[(0.36, 0), (0.67, 9), (1.28, 9), (1.6, 0)],
             pie_l=[
                 (0.34, s(0.10, 0.27, -4, 2)),
@@ -128,13 +147,8 @@ def jab(mal):
             ],
             pie_r=[(0.42, s(-0.15, -0.29, -46, 11)), *quieto(s(-0.15, -0.29, -42, 17), 0.76, 1.28), (1.75, s(-0.15, -0.29, -47, 12))],
         )
-    if mal:
-        codo = [(0.42, (0.35, 0, -1)), (0.74, (0.95, 0, -0.55))]
-        gira = [(0.52, 14), (0.76, 62)]
-    else:
-        codo = [(0.20, (0.35, 0, -1)), (0.47, (0.95, 0.1, -0.30)), (0.66, (0.95, 0, -0.55))]
-        gira = [(0.28, 14), (0.68, 62)]
-    p.update(codo_l=[*codo, (1.28, (0.95, 0, -0.55)), (1.60, (0.35, 0.1, -1))], pron_l=[*gira, (1.28, 62), (1.55, 16)])
+    a = 0.09 if mal else 0
+    p.update(pron_l=[(0.52 + a, 16), (0.68 + a, 62), (1.28, 62), (1.55, 16)])
     return m(T=FIN, clave=1.0, pistas=pistas(**p))
 
 
@@ -145,8 +159,7 @@ def cross(mal):
         cadera=[(0.28, (-40, 3, -2)), *quieto((26, 0, 0), 0.68, 1.28), (1.68, G['cadera'])],
         pecho=[(0.34, (-46, 3, -3)), *quieto((50, 0, 2), 0.75, 1.30), (1.72, G['pecho'])],
         cabeza=[*quieto((2, 14, 0), 0.76, 1.30), (1.70, G['cabeza'])],
-        mano_r=[(0.38, MR), *quieto(('m', (-0.03, 0.86, 1.455)), 0.78, 1.28), (1.64, MR)],
-        codo_r=[(0.44, (0.40, 0, -1)), *quieto((0.95, 0, -0.55), 0.76, 1.28), (1.62, (0.36, 0, -1))],
+        **recto('r', ('m', (-0.03, 0.86, 1.455)), 0.38, 0.78, 1.28, 1.64),
         pron_r=[(0.54, 10), *quieto(62, 0.78, 1.28), (1.56, 10)],
         encoge_r=[(0.4, 0), (0.78, 8), (1.28, 8), (1.6, 0)],
         pie_r=[(0.30, s(-0.15, -0.29, -46, 12)), *quieto(s(-0.14, -0.27, 6, 62), 0.70, 1.30), (1.74, s(-0.15, -0.29, -47, 11))],
@@ -539,17 +552,17 @@ def pisa_y_pega(mal):
 # ---------------------------------------------------------------- combinaciones: tras el 1-2-3 se caen las manos / vuelven a la guardia
 def uno_dos_tres(mal):
     fin = 3.4
+    uno = recto('l', ('m', (0.02, 0.74, 1.475)), 0.22, 0.52, 0.52, 0.86, ('c', (0.088, 0.140, -0.160)))
     p = dict(
         pelvis=[(0.20, (-0.02, -0.185, 0.888)), (0.52, (-0.02, -0.07, 0.888)), (0.97, (0.005, -0.03, 0.874)), (1.20, (0.02, -0.08, 0.878)), (1.46, (-0.03, -0.16, 0.886)), (1.90, G['pelvis'])],
         cadera=[(0.20, (-38, 3, -2)), (0.52, (-46, 4, -1)), (0.95, (22, 7, 0)), (1.42, (-80, 2, -3)), (1.86, G['cadera'])],
         pecho=[(0.22, (-38, 6, -2)), (0.54, (-58, 6, 0)), (0.97, (46, 10, 2)), (1.44, (-96, 4, -4)), (1.88, G['pecho'])],
         cabeza=[(0.54, (-8, 13, 0)), (0.97, (2, 13, 0)), (1.44, (-10, 12, 0)), (1.86, G['cabeza'])],
-        mano_l=[(0.22, ML), (0.52, ('m', (0.02, 0.74, 1.475))), (0.86, ('c', (0.088, 0.140, -0.160))), (1.02, ('c', (0.105, 0.150, -0.170))), (1.22, ('m', (0.235, 0.27, 1.42))), *quieto(('m', (0.035, 0.425, 1.455)), 1.44, 1.52), (1.86, ML)],
-        codo_l=[(0.24, (0.35, 0, -1)), (0.52, (0.95, 0, -0.55)), (0.84, G['codo_l']), (1.02, (0.6, 0, -1)), (1.20, (0.5, -1, -0.25)), *quieto((0.05, -1, 0.06), 1.42, 1.52), (1.86, G['codo_l'])],
+        mano_l=[*uno['mano_l'], (1.02, ('c', (0.105, 0.150, -0.170))), (1.22, ('m', (0.235, 0.27, 1.42))), *quieto(('m', (0.035, 0.425, 1.455)), 1.44, 1.52), (1.86, ML)],
+        codo_l=[*uno['codo_l'], (1.02, (0.6, 0, -1)), (1.20, (0.5, -1, -0.25)), *quieto((0.05, -1, 0.06), 1.42, 1.52), (1.86, G['codo_l'])],
         pron_l=[(0.30, 14), (0.52, 62), (0.84, 12), (1.20, 8), (1.44, 4), (1.86, 12)],
         encoge_l=[(0.25, 0), (0.52, 8), (0.80, 0)],
-        mano_r=[(0.62, MR), (0.97, ('m', (-0.03, 0.85, 1.455))), (1.34, MR)],
-        codo_r=[(0.64, (0.40, 0, -1)), (0.96, (0.95, 0, -0.55)), (1.32, G['codo_r'])],
+        **recto('r', ('m', (-0.03, 0.85, 1.455)), 0.62, 0.97, 0.97, 1.34),
         pron_r=[(0.70, 10), (0.97, 62), (1.28, 8)],
         encoge_r=[(0.65, 0), (0.97, 8), (1.26, 0)],
         pie_r=[(0.24, s(-0.15, -0.29, -46, 12)), (0.54, s(-0.15, -0.29, -42, 20)), (0.95, s(-0.14, -0.27, 6, 58)), (1.44, s(-0.15, -0.29, -58, 3)), (1.88, PR)],
@@ -651,17 +664,17 @@ def media_luna(mal):
 
 # el 1-2 de «pegar y esquivar»: hasta que el cross llega
 def uno_dos(vuelve):
+    uno = recto('l', ('m', (0.02, 0.74, 1.475)), 0.22, 0.52, 0.52, 0.80, ('c', (0.112, 0.140, -0.165)))
     return dict(
         pelvis=[(0.20, (-0.02, -0.185, 0.888)), (0.52, (-0.02, -0.07, 0.888)), (0.97, (0.005, -0.03, 0.874))],
         cadera=[(0.20, (-38, 3, -2)), (0.52, (-46, 4, -1)), (0.95, (22, 7, 0))],
         pecho=[(0.22, (-38, 6, -2)), (0.54, (-58, 6, 0)), (0.97, (46, 10, 2))],
         cabeza=[(0.54, (-8, 13, 0)), (0.97, (2, 13, 0))],
-        mano_l=[(0.22, ML), (0.52, ('m', (0.02, 0.74, 1.475))), (0.80, ('c', (0.112, 0.140, -0.165))), (1.10, ML)],
-        codo_l=[(0.24, (0.35, 0, -1)), (0.52, (0.95, 0, -0.55)), (0.80, G['codo_l'])],
+        mano_l=[*uno['mano_l'], (1.10, ML)],
+        codo_l=uno['codo_l'],
         pron_l=[(0.30, 14), (0.52, 62), (0.84, 12)],
         encoge_l=[(0.25, 0), (0.52, 8), (0.80, 0)],
-        mano_r=[(0.62, MR), *quieto(('m', (-0.03, 0.85, 1.455)), 0.97, vuelve - 0.36), (vuelve, MR)],
-        codo_r=[(0.64, (0.40, 0, -1)), *quieto((0.95, 0, -0.55), 0.96, vuelve - 0.36), (vuelve, G['codo_r'])],
+        **recto('r', ('m', (-0.03, 0.85, 1.455)), 0.62, 0.97, vuelve - 0.36, vuelve),
         pron_r=[(0.70, 10), *quieto(62, 0.97, vuelve - 0.36), (vuelve, 8)],
         encoge_r=[(0.65, 0), *quieto(8, 0.97, vuelve - 0.36), (vuelve, 0)],
         pie_r=[(0.24, s(-0.15, -0.29, -46, 12)), (0.54, s(-0.15, -0.29, -42, 20)), (0.95, s(-0.14, -0.27, 6, 58))],
@@ -696,6 +709,42 @@ def responde(mal):
     return m(T=fin, clave=1.2, pistas={c: v[:-1] + [(fin, v[-1][1])] for c, v in q.items()})
 
 
+# ---------------------------------------------------------------- el codo en los golpes rectos: se abre y toca la pared / va por debajo del puño
+# Es el ejercicio de la pared del entrenador: se pega a su lado, sin mover los pies de sitio. A mitad del golpe se para un momento, que es donde se nota.
+def codo_recto(mano, mal):
+    fin, medio, llega = 3.2, (0.80, 1.52), (1.80, 2.06)
+    if mano == 'l':  # jab
+        p = dict(
+            pelvis=[(0.34, (-0.02, -0.185, 0.890)), *quieto((-0.02, -0.12, 0.888), *medio), *quieto((-0.015, -0.06, 0.886), *llega), (2.62, G['pelvis'])],
+            cadera=[*quieto((-40, 3, -1), *medio), *quieto((-45, 4, -1), *llega), (2.60, G['cadera'])],
+            pecho=[*quieto((-46, 6, -2), *medio), *quieto((-56, 8, 0), *llega), (2.60, G['pecho'])],
+            cabeza=[*quieto((-8, 13, 0), medio[0], llega[1]), (2.60, G['cabeza'])],
+            pie_r=[*quieto(s(-0.15, -0.29, -44, 14), medio[0], llega[1]), (2.60, PR)],
+        )
+        dentro, fuera, hasta = -0.055, (0.72, -0.69, -0.12), ('m', (0.03, 0.80, 1.47))
+    else:  # cross
+        p = dict(
+            pelvis=[(0.34, (-0.03, -0.185, 0.886)), *quieto((-0.01, -0.10, 0.874), *medio), *quieto((0.01, 0.0, 0.864), *llega), (2.62, G['pelvis'])],
+            cadera=[*quieto((-8, 2, -1), *medio), *quieto((26, 0, 0), *llega), (2.60, G['cadera'])],
+            pecho=[*quieto((0, 3, 0), *medio), *quieto((50, 0, 2), *llega), (2.60, G['pecho'])],
+            cabeza=[*quieto((-2, 13, 0), *medio), *quieto((2, 14, 0), *llega), (2.60, G['cabeza'])],
+            pie_r=[*quieto(s(-0.145, -0.28, -20, 36), *medio), *quieto(s(-0.14, -0.27, 6, 60), *llega), (2.60, PR)],
+        )
+        dentro, fuera, hasta = -0.090, (1, 0, -0.12), ('m', (-0.03, 0.84, 1.46))
+    # el puño pasa por el mismo sitio en los dos: lo único que cambia es el codo (con el codo fuera, la muñeca queda más hacia fuera que el puño)
+    if mal:
+        dentro = -0.02
+    codo = [(0.54, (0.50, -0.20, -0.95)), (0.68, (0.66, -0.40, -0.62)), *quieto(fuera, 0.84, medio[1]), (llega[0], (0.95, 0, -0.30))] if mal else [(0.56, (0.10, 0, -1)), *quieto((0.10, 0, -1), *medio), (llega[0], (0.95, 0, -0.55))]
+    p.update({
+        'mano_' + mano: [(0.36, G['mano_' + mano]), *quieto(('w', (dentro, 0.33, 0.055)), *medio), *quieto(hasta, *llega), (2.33, MEDIO[mano][0]), (2.56, G['mano_' + mano])],
+        'codo_' + mano: [(0.36, G['codo_' + mano]), *codo, (llega[1], codo[-1][1]), (2.30, (0.20, 0, -1)), (2.56, G['codo_' + mano])],
+        'pron_' + mano: [(0.36, G['pron_' + mano]), *quieto(48 if mal else 14, *medio), *quieto(62, *llega), (2.52, G['pron_' + mano])],
+        'encoge_' + mano: [(0.36, 0), *quieto(7 if mal else 2, *medio), *quieto(8, *llega), (2.56, 0)],
+    })
+    q = pistas(**p)
+    return m(T=fin, clave=1.2, pistas={c: v[:-1] + [(fin, v[-1][1])] for c, v in q.items()})
+
+
 def par(f, **k):
     return dict(mal=lambda: f(True), bien=lambda: f(False), **k)
 
@@ -705,7 +754,7 @@ def patada_brazos(mal):
 
 
 # Cada pareja: `cam` (dónde está la cámara, hacia dónde mira y objetivo), `foco` (cuándo se ve la marca), `aro` (qué parte señala y su radio),
-# `linea` (línea naranja en el suelo), `traza` (dibuja el camino de una parte entre dos momentos) y `nitidez` (por cuánto se multiplican las muestras). El nombre es el `id` de la lección, con _ en vez de -.
+# `linea` (línea naranja en el suelo), `pared` (una pared a ese lado, en metros), `traza` (dibuja el camino de una parte entre dos momentos) y `nitidez` (por cuánto se multiplican las muestras). El nombre es el `id` de la lección, con _ en vez de -.
 TECNICAS = dict(
     guardia=par(
         guardia,
@@ -799,6 +848,23 @@ TECNICAS = dict(
         cam=((-2.7, -2.9, 2.1), (0.3, 0.05, 0.8), 62),
         foco=(0.86, 1.72),
         aro=dict(mal=[(('tobillo_l', 'tobillo_r'), 0.105)], bien=[('bola_l', 0.07), ('bola_r', 0.07)]),
+    ),
+    codo_jab=par(
+        lambda mal: codo_recto('l', mal),
+        cam=((-0.55, 4.3, 1.75), (0.16, 0.0, 1.16), 84),
+        encuadre=dict(partes=('cabeza', 'guante', 'codo', 'hombro', 'cadera'), margen=(0.08, 0.08, 0.10, 0.04)),
+        pared=0.346,
+        foco=(0.84, 1.62),
+        fotos=((0.0, 56, 42, 86), (1.2, 56, 42, 86), (1.95, 56, 42, 86), (2.36, 56, 42, 86)),
+        aro=dict(mal=[('codo_l', 0.080)], bien=[('codo_l', 0.080)]),
+    ),
+    codo_cross=par(
+        lambda mal: codo_recto('r', mal),
+        cam=((0.55, 4.3, 1.75), (-0.16, 0.0, 1.16), 84),
+        encuadre=dict(partes=('cabeza', 'guante', 'codo', 'hombro', 'cadera'), margen=(0.08, 0.08, 0.10, 0.04)),
+        pared=-0.456,
+        foco=(0.84, 1.62),
+        aro=dict(mal=[('codo_r', 0.080)], bien=[('codo_r', 0.080)]),
     ),
 )
 TECNICAS = {n.replace('_', '-'): x for n, x in TECNICAS.items()}

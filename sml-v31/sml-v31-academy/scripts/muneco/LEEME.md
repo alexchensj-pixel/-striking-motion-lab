@@ -18,9 +18,15 @@ Los textos de debajo de cada mitad no están aquí: son los `commonErrors` con `
 
 Es el laboratorio 3D (`guardia-3d.html`). Su pantalla y sus botones están en `src/guardia3d.jsx`; `src/Muneco/escena.js` dibuja el muñeco y `src/combat/render.js`, lo que va encima: trayectoria, objetivo, etiquetas y equilibrio. En `src/combat/moves.js` están las fases de cada técnica: en qué segundo empieza cada una, qué se explica y qué parte se señala. En las defensas, también el golpe del rival (`incoming`). Si cambias una animación, revísalo. `npm run test:combat` avisa si algo no cuadra.
 
+## Los que llevan una pared
+
+`codo-jab` y `codo-cross` enseñan el fallo «Abres el codo». `pared` pone una pared a ese lado, en metros desde el centro: en el fallo, el codo la toca; bien hecho, queda un palmo. `revisa` avisa si algo la atraviesa. Solo son para el vídeo de su lección: `web` se los salta. `fotos` saca además las de los pasos del ejercicio (`codo-jab-1.webp`…): segundo, centro y ancho en % de la mitad de la derecha.
+
 ## De dónde salen las posturas
 
 Las de guardia, desplazamientos, jab, cross, crochet, las cuatro de esquivas, teep, low kick, middle kick y rodillas están medidas en los vídeos del entrenador: inclinación del tronco, ángulo de las rodillas, separación de los pies y altura de las manos. Las demás son una propuesta. El fallo de cada pareja también.
+
+Todos los jabs y los cross salen de `recto`: el puño va en línea recta de la cara al objetivo y el codo, por debajo, hasta que el brazo se estira. Si cambias uno, cambia ahí y vuelve a dibujar todos los que lo usan: `jab`, `cross`, `juego-de-pies`, `combinaciones` y `pegar-y-esquivar`. `revisa` avisa si a mitad de camino el codo se abre más de 8 cm.
 
 ## Qué hay en cada archivo
 

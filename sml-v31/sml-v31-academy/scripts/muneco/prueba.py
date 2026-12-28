@@ -6,7 +6,7 @@ import estudio, pose, tecnicas
 n, salida = sys.argv[1:3]
 X = tecnicas.TECNICAS[n]
 bpy.ops.wm.open_mainfile(filepath='figura.blend')
-s = estudio.monta(*X['cam'], 280, 350, 6, linea=X.get('linea'))
+s = estudio.monta(*X['cam'], 280, 350, 6, linea=X.get('linea'), pared=X.get('pared'))
 s.cycles.adaptive_threshold = 0.2
 M = pose.Muneco()
 estudio.encuadra(s, M, X, lambda p: pose.Tecnica(tecnicas.GUARDIA, p), **X.get('encuadre', {}))

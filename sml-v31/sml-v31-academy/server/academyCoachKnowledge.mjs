@@ -50,6 +50,7 @@ function formatLesson(lesson, entera) {
   if (entera) { pon('Para qué sirve', lesson.para); pon('Cuándo se usa', lesson.cuando); pon('Cuándo no', lesson.cuandoNo); pon('Antes de practicar', lesson.antes); }
   pon('Pasos', lesson.steps.map((step) => `${step.title}: ${step.text}`).join(' | '));
   pon('Errores y correcciones', (lesson.commonErrors || []).map((item) => `${item.error} ${entera ? `${item.porque} ` : ''}→ ${item.correction}`).join(' | '));
+  for (const { error, ejercicio: e } of (entera && lesson.commonErrors) || []) if (e) pon('Ejercicio para corregirlo', `«${error}» ${e.title}. ${e.explica} ${e.steps.map((step) => `${step.title}: ${step.text}`).join(' ')} Después, sin pared: ${e.despues}`);
   if (entera) { pon('Cómo reconocer el momento', lesson.momento); pon('Comprobaciones', lesson.check.join(' | ')); pon('Prueba', lesson.test); }
   pon('Idea clave', lesson.key);
   return lines.join('\n');
@@ -58,6 +59,7 @@ function formatLesson(lesson, entera) {
 export function retrieveAcademyKnowledge(query, limit = 3) {
   const queryTokens = [...new Set(normalize(query))];
   const nombradas = mencionadas(query); // «patada baja» es el low kick: su lección va la primera
+  if (!nombradas.length && /\bcodos?\b/i.test(query) && /\bab(r|ie)/i.test(query)) nombradas.push('jab', 'cross'); // «abro los codos al pegar»: se corrige en los dos rectos
   const extra = (id) => { const sitio = nombradas.indexOf(id); return sitio < 0 ? 0 : Math.max(10, 30 - 5 * sitio); };
   const matches = LESSONS.map((lesson) => ({ lesson, score: scoreLesson(queryTokens, lesson) + extra(lesson.id) }))
     .filter((item) => item.score > 0)

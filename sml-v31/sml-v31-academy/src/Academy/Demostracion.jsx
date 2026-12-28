@@ -5,7 +5,7 @@ const sinMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 const dos = (n) => String(n).padStart(2, '0');
 
 // Un ejercicio de la lección: qué vas a hacer y por qué, sus pasos por escrito con la foto de cada uno y, al final, el vídeo para verlo en movimiento.
-// Al tocar «Ver en el vídeo», va a ese momento. Con `quieto` se para en esa postura.
+// Al tocar «Ver en el vídeo», va a ese momento. Con `quieto` se para en esa postura. Sin `id` no hay vídeo: solo el texto y las fotos.
 export default function Demostracion({ clip, rotulo, pasos }) {
   const video = useRef(null); const parando = useRef(false); const lista = useRef(null);
   const [n, setN] = useState(null); // paso que se está viendo
@@ -29,17 +29,18 @@ export default function Demostracion({ clip, rotulo, pasos }) {
   const volver = () => llevarA(lista.current.children[pasos.indexOf(paso)], 12);
   const alAvanzar = () => { if (!cortos && pasos.length) setN(pasos.filter((p) => p.t <= video.current.currentTime + 0.05).at(-1)?.n ?? null); };
 
-  return <article className="academy__demo">
+  return <article className={`academy__demo${clip.id ? '' : ' is-text'}`}>
     <div className="academy__demotext">
       <p className="academy__eyebrow">{rotulo}</p><h3>{clip.title}</h3>
       <p>{clip.explica}</p>
       {clip.cambia && <p><strong>Qué cambia:</strong> {clip.cambia}</p>}
       {pasos.length > 0 && <ol ref={lista} className="academy__steps">{pasos.map((p) => <li key={p.n} className={p.n === n ? 'is-current' : undefined}>
-        <div className="academy__stephead"><img src={archivo(`${p.foto}.webp`)} alt="" width="240" height="240" loading="lazy" /><div><b>{dos(p.n)}</b><h4>{p.title}</h4><button type="button" aria-pressed={p.n === n} aria-label={`Ver en el vídeo: ${p.title}`} onClick={() => ver(p)}>Ver en el vídeo</button></div></div>
+        <div className="academy__stephead"><img src={archivo(`${p.foto}.webp`)} alt="" width="240" height="240" loading="lazy" /><div><b>{dos(p.n)}</b><h4>{p.title}</h4>{clip.id && <button type="button" aria-pressed={p.n === n} aria-label={`Ver en el vídeo: ${p.title}`} onClick={() => ver(p)}>Ver en el vídeo</button>}</div></div>
         <p>{p.text}</p>
       </li>)}</ol>}
+      {clip.despues && <p className="academy__after"><strong>Después, sin pared:</strong> {clip.despues}</p>}
     </div>
-    <div className="academy__demovideo">
+    {clip.id && <div className="academy__demovideo">
       <div className="academy__watch"><strong>Ahora, en el vídeo, fíjate en esto</strong><ul className="academy__points">{clip.fijate.map((punto) => <li key={punto}>{punto}</li>)}</ul></div>
       <figure className="academy__videoplace">
         <video ref={video} className="academy__video" controls loop playsInline preload="metadata" poster={archivo(`${clip.id}.jpg`)} src={archivo(`${clip.id}.mp4`)} aria-label={clip.title}
@@ -48,6 +49,6 @@ export default function Demostracion({ clip, rotulo, pasos }) {
       {fallo && <p className="academy__stepnow" role="alert">El vídeo no carga. Puede ser la conexión. <button type="button" onClick={() => video.current.load()}>Volver a intentarlo</button></p>}
       <div className="academy__timerlabels"><span aria-live="polite">{paso ? `${dos(paso.n)} · ${paso.title}` : 'EN MOVIMIENTO'}</span><button type="button" aria-pressed={lento} onClick={() => setLento((v) => !v)}>Cámara lenta: {lento ? 'sí' : 'no'}</button></div>
       {paso && cortos && <button type="button" className="academy__backstep" onClick={volver}>↑ Volver al paso {dos(paso.n)}</button>}
-    </div>
+    </div>}
   </article>;
 }
