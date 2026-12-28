@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { waLink } from '../Data/Content.js';
+import { PRIORIDADES } from '../Data/Prioridades.js';
 import Demo3D from './Demo3D.jsx';
 import GruposAdmin from './GruposAdmin.jsx';
 import LearnerExperience from './LearnerExperience.jsx';
@@ -8,6 +9,7 @@ import { cuando } from './rutina.js';
 import { createAdminMovementAnalysis, publishAdminMovementAnalysis, createAdminSessionReport, generateAdminRoutine, publishAdminRoutine, getAdminClient, getAdminClients, getCurrentClient, signOut } from './clientApi.js';
 
 const SIN_FICHA = 'Has entrado bien, pero tu cuenta todavía no está unida a tu ficha. Escríbeme y lo arreglo.';
+const FALLO_WEB = 'Ha fallado la web, no tu conexión. Vuelve a intentarlo en un minuto.';
 
 export default function MiSMLDashboard({ onSessionEnded }) {
   const [mode, setMode] = useState('loading');
@@ -26,9 +28,9 @@ export default function MiSMLDashboard({ onSessionEnded }) {
       } catch (e) {
         if (e?.code === 'forbidden') {
           try { const client = await getCurrentClient(); if (vivo) { setMode('client'); setSelected(client); } }
-          catch (inner) { if (inner?.code === 'unauthenticated') onSessionEnded?.(); else if (vivo) { setMode('error'); setErrorMessage(['forbidden', 'not-connected'].includes(inner?.code) ? SIN_FICHA : 'No hemos podido cargar tu espacio. Puede ser la conexión: vuelve a intentarlo.'); } }
+          catch (inner) { if (inner?.code === 'unauthenticated') onSessionEnded?.(); else if (vivo) { setMode('error'); setErrorMessage(['forbidden', 'not-connected'].includes(inner?.code) ? SIN_FICHA : inner?.code === 'server-error' ? `${FALLO_WEB} Si sigue igual, escríbeme y lo miro.` : 'No hemos podido cargar tu espacio. Puede ser la conexión: vuelve a intentarlo.'); } }
         } else if (e?.code === 'unauthenticated') onSessionEnded?.();
-        else if (vivo) { setMode('error'); setErrorMessage('No hemos podido cargar el panel. Comprueba tu conexión e inténtalo de nuevo.'); }
+        else if (vivo) { setMode('error'); setErrorMessage(e?.code === 'server-error' ? FALLO_WEB : 'No hemos podido cargar el panel. Comprueba tu conexión e inténtalo de nuevo.'); }
       }
     })();
     return () => { vivo = false; };
@@ -112,7 +114,7 @@ export function ClientView({ client, admin = false, soloVer = false, ejemplo, on
   const [reportMessage, setReportMessage] = useState('');
   const [reportError, setReportError] = useState('');
   const [createdReport, setCreatedReport] = useState(null);
-  const [analysisForm, setAnalysisForm] = useState({ fecha: new Date().toISOString().slice(0,10), disciplina: 'Muay Thai', observacion: '', hipotesis: '', prioridad: 'Media', intervencion: '', siguientePrueba: '', textoObservacion: '', porQueImporta: '', queTrabajamos: '', evolucion: '', siguienteObjetivo: '' });
+  const [analysisForm, setAnalysisForm] = useState({ fecha: new Date().toISOString().slice(0,10), disciplina: 'Muay Thai', observacion: '', hipotesis: '', prioridad: PRIORIDADES[1], intervencion: '', siguientePrueba: '', textoObservacion: '', porQueImporta: '', queTrabajamos: '', evolucion: '', siguienteObjetivo: '' });
   const [analysisBusy, setAnalysisBusy] = useState(false);
   const [analysisError, setAnalysisError] = useState('');
   const [analysisMessage, setAnalysisMessage] = useState('');
@@ -197,7 +199,7 @@ export function ClientView({ client, admin = false, soloVer = false, ejemplo, on
       <div className="msml__section-heading"><div><span className="msml__eyebrow">OBSERVAR · REGISTRAR · CORREGIR</span><h2 id="msml-movement-create-title">Nuevo Movement Analysis</h2></div></div>
       <p className="msml__routine-help">Registra la evaluación técnica. Se guarda como borrador privado; solo se muestra al alumno cuando pulses publicar.</p>
       <form className="msml__routine-form" onSubmit={async (event) => { event.preventDefault(); setAnalysisBusy(true); setAnalysisError(''); setAnalysisMessage(''); setDraftAnalysis(null); try { const result = await createAdminMovementAnalysis({ contactId: client._meta?.contactoId || client.id, ...analysisForm }); setDraftAnalysis(result); setAnalysisMessage('Borrador guardado. Revisa el texto para el alumno antes de publicarlo.'); } catch (e) { setAnalysisError(e?.code === 'forbidden' ? 'Tu cuenta no tiene permiso.' : e?.code === 'invalid-input' ? 'Completa fecha, observación y siguiente objetivo.' : 'No se ha podido guardar el análisis. Comprueba Airtable.'); } finally { setAnalysisBusy(false); } }}>
-        <div className="msml__routine-form-grid"><label>Fecha<input type="date" required value={analysisForm.fecha} onChange={e => setAnalysisForm(v => ({...v, fecha:e.target.value}))} /></label><label>Disciplina<select value={analysisForm.disciplina} onChange={e => setAnalysisForm(v => ({...v, disciplina:e.target.value}))}><option>Muay Thai</option><option>Boxeo</option><option>Kickboxing</option><option>K1</option></select></label><label>Prioridad<select value={analysisForm.prioridad} onChange={e => setAnalysisForm(v => ({...v, prioridad:e.target.value}))}><option>Alta</option><option>Media</option><option>Baja</option></select></label></div>
+        <div className="msml__routine-form-grid"><label>Fecha<input type="date" required value={analysisForm.fecha} onChange={e => setAnalysisForm(v => ({...v, fecha:e.target.value}))} /></label><label>Disciplina<select value={analysisForm.disciplina} onChange={e => setAnalysisForm(v => ({...v, disciplina:e.target.value}))}><option>Muay Thai</option><option>Boxeo</option><option>Kickboxing</option><option>K1</option></select></label><label>Prioridad<select value={analysisForm.prioridad} onChange={e => setAnalysisForm(v => ({...v, prioridad:e.target.value}))}>{PRIORIDADES.map(p => <option key={p}>{p}</option>)}</select></label></div>
         <label>Observación técnica<textarea required maxLength="2000" rows={3} value={analysisForm.observacion} onChange={e => setAnalysisForm(v => ({...v, observacion:e.target.value}))} placeholder="Qué has observado en el movimiento…" /></label>
         <label>Hipótesis del entrenador<textarea maxLength="1200" rows={2} value={analysisForm.hipotesis} onChange={e => setAnalysisForm(v => ({...v, hipotesis:e.target.value}))} /></label>
         <label>Intervención / corrección<textarea maxLength="1200" rows={2} value={analysisForm.intervencion} onChange={e => setAnalysisForm(v => ({...v, intervencion:e.target.value}))} /></label>

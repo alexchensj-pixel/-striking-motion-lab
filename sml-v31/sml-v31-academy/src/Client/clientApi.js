@@ -226,6 +226,8 @@ export async function getAccessToken() {
 // ------------------------------------------------------------
 // DATOS DEL CLIENTE AUTENTICADO
 // ------------------------------------------------------------
+// 5xx: ha fallado el servidor, no la conexión de quien entra, y así se le dice.
+const falloDe = (res) => res.status >= 500 ? 'server-error' : 'request-failed';
 export async function getCurrentClient() {
   const session = await getSession();
   if (!session.authenticated) {
@@ -253,7 +255,7 @@ export async function getCurrentClient() {
     throw new ClientApiError('forbidden');
   }
   if (!res.ok) {
-    throw new ClientApiError('request-failed');
+    throw new ClientApiError(falloDe(res));
   }
   let body = null;
   try {
@@ -286,7 +288,7 @@ export async function getAdminClients() {
     throw new ClientApiError('forbidden');
   }
   if (!res.ok) {
-    throw new ClientApiError('request-failed');
+    throw new ClientApiError(falloDe(res));
   }
   const body = await res.json();
   if (body?.data !== 'admin') {
