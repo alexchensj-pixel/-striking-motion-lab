@@ -500,6 +500,7 @@ export async function obtenerPorContactoId(contactoId, deps = {}) {
       get,
       { includeAdmin: true }
     ),
+    sub: String(rows[0].fields?.['Auth0 ID'] ?? '').trim(), // solo para el servidor: al navegador va `client`
   };
 }
 export async function crearBorradorRutina(input, deps = {}) {

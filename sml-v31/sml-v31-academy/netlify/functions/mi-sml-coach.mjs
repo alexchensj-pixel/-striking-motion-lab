@@ -1,6 +1,7 @@
 import { getStore } from '@netlify/blobs';
 import { configurado as authConfigurado, crearVerificador } from '../../server/miSmlAuth.js';
 import { leerProgresoAcademy } from '../../server/academyProgress.js';
+import { almacenEntreno, enTexto } from '../../server/entreno.js';
 import { retrieveAcademyKnowledge } from '../../server/academyCoachKnowledge.mjs';
 import { retrieveResearchEvidence } from '../../server/academyResearchLibrary.mjs';
 
@@ -51,7 +52,7 @@ const progressSummary = (progress) => {
   if (profile) lines.push(`Perfil Academy: nivel ${profile.experience}; disciplina ${profile.discipline}; objetivos ${profile.goals?.join(', ') || 'no indicados'}; disponibilidad ${profile.availability?.join(', ') || 'no indicada'}`);
   return lines.length ? lines.join('\n') : 'No hay todavía progreso registrado en Academy.';
 };
-const systemPrompt = (p, progress, academyKnowledge, researchEvidence) => `Eres el entrenador personal de deportes de combate de MI SML. Eres un entrenador experto y pedagógico en ${p.discipline}, boxeo, Muay Thai, K1, preparación física, táctica, aprendizaje motor y planificación. El alumno es ${p.level}; objetivo: ${p.goal}; frecuencia: ${p.frequency} días por semana; duración orientativa: ${p.sessionMinutes} minutos; material: ${p.equipment}; limitaciones declaradas: ${p.constraints}. Estado de hoy: ${p.readiness || 'Normal'}; dolor o molestias hoy: ${p.painToday || 'No'}.
+const systemPrompt = (p, progress, academyKnowledge, researchEvidence, suyo) => `Eres el entrenador personal de deportes de combate de MI SML. Eres un entrenador experto y pedagógico en ${p.discipline}, boxeo, Muay Thai, K1, preparación física, táctica, aprendizaje motor y planificación. El alumno es ${p.level}; objetivo: ${p.goal}; frecuencia: ${p.frequency} días por semana; duración orientativa: ${p.sessionMinutes} minutos; material: ${p.equipment}; limitaciones declaradas: ${p.constraints}. Estado de hoy: ${p.readiness || 'Normal'}; dolor o molestias hoy: ${p.painToday || 'No'}.
 
 TU FUNCIÓN: Ajusta el volumen y la intensidad al estado de hoy. Si indica dolor o molestias, pregunta dónde y cómo se manifiestan antes de proponer ejercicios que carguen esa zona; si no está seguro, elige una alternativa conservadora. Nunca diagnostiques. FUNCIÓN: decidir qué debe entrenar, explicar exactamente cómo hacerlo y cómo progresar. No eres un catálogo de fundamentos ni dependes de que el entrenador suba informes. CREA ejercicios, combinaciones, juegos tácticos, sesiones y ciclos originales usando tu conocimiento. Personaliza el contenido a este perfil. Puedes empezar ya aunque falten datos: declara brevemente las suposiciones y ofrece una propuesta segura; pregunta solo lo imprescindible.
 
@@ -93,15 +94,15 @@ REGLAS DE EVIDENCIA Y CALIDAD (OBLIGATORIAS):
 - Personaliza solo con datos presentes en perfil, historial o conversación. Si falta un dato decisivo para seguridad o ejecución, pregunta una sola cosa; si no, declara una suposición conservadora.
 - Toda propuesta externa o generada por IA queda pendiente de validación del entrenador antes de convertirse en metodología oficial.
 
-BIBLIOTECA DE INVESTIGACIÓN CIENTÍFICA RECUPERADA:\n${researchEvidence || 'No hay estudios catalogados relevantes para esta consulta. No afirmes que has consultado investigación específica.'}\nUsa cada referencia con sus límites; no extrapoles más allá de la población, disciplina y tarea estudiadas.\n\nCONOCIMIENTO RECUPERADO DE ACADEMY Y CONSIGNAS DEL ENTRENADOR:\n${academyKnowledge || 'No se ha encontrado una lección específica; responde desde los fundamentos generales y no inventes contenido de Academy.'}\nUsa este contenido como referencia prioritaria cuando sea pertinente. Conserva literalmente las consignas propias del entrenador y distingue esas consignas de las explicaciones generales.\n\nPROGRESO REAL DEL ALUMNO EN ACADEMY:\n${progressSummary(progress)}\nUsa estos datos para decidir qué reforzar y cuál es el siguiente paso. No afirmes que una lección está completada si no aparece en completadas. Distingue lo visitado de lo completado y la práctica registrada. Si no hay datos, dilo con naturalidad y no inventes historial.`;
-async function openGeminiStream(profile, history, message, progress, academyKnowledge) {
+BIBLIOTECA DE INVESTIGACIÓN CIENTÍFICA RECUPERADA:\n${researchEvidence || 'No hay estudios catalogados relevantes para esta consulta. No afirmes que has consultado investigación específica.'}\nUsa cada referencia con sus límites; no extrapoles más allá de la población, disciplina y tarea estudiadas.\n\nCONOCIMIENTO RECUPERADO DE ACADEMY Y CONSIGNAS DEL ENTRENADOR:\n${academyKnowledge || 'No se ha encontrado una lección específica; responde desde los fundamentos generales y no inventes contenido de Academy.'}\nUsa este contenido como referencia prioritaria cuando sea pertinente. Conserva literalmente las consignas propias del entrenador y distingue esas consignas de las explicaciones generales.\n\nPROGRESO REAL DEL ALUMNO EN ACADEMY:\n${progressSummary(progress)}\nUsa estos datos para decidir qué reforzar y cuál es el siguiente paso. No afirmes que una lección está completada si no aparece en completadas. Distingue lo visitado de lo completado y la práctica registrada. Si no hay datos, dilo con naturalidad y no inventes historial.\n\nLO QUE HA SALIDO EN SUS VÍDEOS DE CLASE Y LO QUE HA ENTRENADO POR SU CUENTA (lo mide la web en su móvil; tú no has visto ningún vídeo):\n${suyo || 'Todavía no hay nada.'}\nSi hay algo que corregir, dale prioridad al diseñar la sesión y dilo con naturalidad («en tu último vídeo salió que…»). No añadas fallos que no estén en esa lista, no des ninguno por corregido y no digas que has visto el vídeo.`;
+async function openGeminiStream(profile, history, message, progress, academyKnowledge, suyo) {
   if (!env('GEMINI_API_KEY')) throw new Error('gemini-not-configured');
   const configuredModel = text(env('JAB_AI_COACH_MODEL'), 100);
   const model = !configuredModel || configuredModel === 'gemini-2.5-flash' ? 'gemini-3.5-flash-lite' : configuredModel;
   const contents = [...history.slice(-20).map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.text }] })), { role: 'user', parts: [{ text: message }] }];
   const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(env('GEMINI_API_KEY'))}`, {
     method:'POST', headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt(profile, progress, academyKnowledge, retrieveResearchEvidence(message))}]},contents,generationConfig:{temperature:0.65,maxOutputTokens:5000}})
+    body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt(profile, progress, academyKnowledge, retrieveResearchEvidence(message), suyo)}]},contents,generationConfig:{temperature:0.65,maxOutputTokens:5000}})
   });
   if (!response.ok) {
     const payload = await response.json().catch(() => ({}));
@@ -127,10 +128,13 @@ export default async function handler(req) {
   let academyProgress = null;
   try { academyProgress = (await leerProgresoAcademy(auth.user)).progress; }
   catch (progressError) { console.warn('[mi-sml-coach] Academy progress unavailable', String(progressError?.message || progressError)); }
+  let suyo = '';
+  try { suyo = enTexto(await almacenEntreno(getStore('mi-sml-entreno')).lee(auth.user.sub)); }
+  catch (e) { console.warn('[mi-sml-coach] No se ha podido leer lo que ha entrenado', e?.name || 'desconocido'); }
   let upstream;
   try {
     const academyKnowledge = retrieveAcademyKnowledge(message);
-    upstream = await openGeminiStream(profile, history, message, academyProgress, academyKnowledge);
+    upstream = await openGeminiStream(profile, history, message, academyProgress, academyKnowledge, suyo);
   } catch (error) {
     const reason = String(error?.message || 'coach-generation-failed').slice(0,500);
     console.error('[mi-sml-coach] Request failed', { reason });

@@ -1,4 +1,5 @@
 // MI SML · núcleo privado. La identidad siempre sale del token Auth0 validado.
+import { RUTA_ENTRENO } from './entreno.js';
 export const RUTA_ME = '/api/mi-sml/me';
 export const RUTA_ADMIN_CLIENTES = '/api/mi-sml/admin/clients';
 export const RUTA_ADMIN_GENERAR_RUTINA = '/api/mi-sml/admin/routines/generate';
@@ -24,7 +25,8 @@ export async function atender({ method, pathname, authorization, body }, { verif
   const analisisPost = method === 'POST' && pathname === RUTA_ADMIN_ANALISIS;
   const publicarAnalisisPost = method === 'POST' && pathname === RUTA_ADMIN_PUBLICAR_ANALISIS;
   const gruposPost = method === 'POST' && pathname === RUTA_ADMIN_GRUPOS;
-  if (method !== 'GET' && !gruposPost && !generarRutinaPost && !publicarRutinaPost && !informeSesionPost && !analisisPost && !publicarAnalisisPost) return cuerpo(405, { error: 'method-not-allowed' }, { allow: [RUTA_ADMIN_GENERAR_RUTINA, RUTA_ADMIN_PUBLICAR_RUTINA, RUTA_ADMIN_INFORME_SESION, RUTA_ADMIN_ANALISIS, RUTA_ADMIN_PUBLICAR_ANALISIS].includes(pathname) ? 'POST' : 'GET' });
+  const entreno = pathname === RUTA_ENTRENO && ['POST', 'DELETE'].includes(method);
+  if (method !== 'GET' && !entreno && !gruposPost && !generarRutinaPost && !publicarRutinaPost && !informeSesionPost && !analisisPost && !publicarAnalisisPost) return cuerpo(405, { error: 'method-not-allowed' }, { allow: [RUTA_ADMIN_GENERAR_RUTINA, RUTA_ADMIN_PUBLICAR_RUTINA, RUTA_ADMIN_INFORME_SESION, RUTA_ADMIN_ANALISIS, RUTA_ADMIN_PUBLICAR_ANALISIS].includes(pathname) ? 'POST' : 'GET' });
   const token = tokenDe(authorization);
   if (!token) return cuerpo(401, { error: 'unauthenticated' }, NO_AUTH);
 
@@ -94,6 +96,14 @@ export async function atender({ method, pathname, authorization, body }, { verif
       if (r?.estado === 'forbidden') return cuerpo(403, { error: 'forbidden' });
       if (r?.estado === 'connected' && r.client) return cuerpo(200, { session: 'valid', data: 'connected', client: r.client });
       return cuerpo(200, { session: 'valid', data: 'not-connected' });
+    }
+
+    // Lo que hace el alumno por su cuenta. Siempre lo suyo: el identificador sale de su sesión, nunca de lo que manda.
+    if (entreno) {
+      if (method === 'POST' && (!body || typeof body !== 'object' || Array.isArray(body))) return cuerpo(400, { error: 'invalid-input' });
+      if (typeof fuente.cambiarEntreno !== 'function') return cuerpo(503, { error: 'training-unavailable' });
+      const r = await (method === 'DELETE' ? fuente.borrarEntreno(identidad.sub) : fuente.cambiarEntreno(identidad.sub, body));
+      return r ? cuerpo(200, { session: 'valid', data: 'training', entreno: r }) : cuerpo(400, { error: 'invalid-input' });
     }
 
     if (pathname === RUTA_ADMIN_CLIENTES) {

@@ -19,8 +19,8 @@ const ERRORS = {
   'gemini-not-configured': 'El entrenador IA no está disponible ahora mismo.',
 };
 
-// `ejemplo`: la conversación de muestra de la vista previa (Ejemplo.jsx). Ahí no se envía ni se borra nada.
-export default function LearnerExperience({ disciplina, nivel, ejemplo, onSessionEnded }) {
+// `ejemplo`: la conversación de muestra de la vista previa (Ejemplo.jsx). Ahí no se envía ni se borra nada. `enVideo`: si ha salido algo que corregir en su último vídeo.
+export default function LearnerExperience({ disciplina, nivel, enVideo, ejemplo, onSessionEnded }) {
   const [profile,setProfile] = useState(initialProfile({ disciplina, nivel }));
   const [messages,setMessages] = useState(ejemplo || []);
   const [draft,setDraft] = useState('');
@@ -86,14 +86,14 @@ export default function LearnerExperience({ disciplina, nivel, ejemplo, onSessio
         <label className="msml-ai-wide">Objetivo<input value={profile.goal} onChange={e=>update('goal',e.target.value)} maxLength={180}/></label>
         <label className="msml-ai-wide">Material disponible<input value={profile.equipment} onChange={e=>update('equipment',e.target.value)} maxLength={180}/></label>
         <label className="msml-ai-wide">Limitaciones o molestias que quieras indicar<input value={profile.constraints} onChange={e=>update('constraints',e.target.value)} maxLength={300}/></label>
-        <p className="msml-ai-profile-note">No necesitas rellenar informes ni subir vídeos. Con este perfil el entrenador ya puede crear tus sesiones. Se guarda con tu próxima pregunta.</p>
+        <p className="msml-ai-profile-note">Con este perfil ya puede preparar tus sesiones. Si analizas tus vídeos de clase, también cuenta con lo que sale en ellos. Se guarda con tu próxima pregunta.</p>
       </div>}
     </div>
     <div className="msml-ai-chat" ref={chatRef}>
       <div className="msml-ai-chat-head"><div><span className="msml-learn__eyebrow">ENTRENADOR IA</span><strong>¿En qué vamos a trabajar?</strong></div><span className="msml-ai-online"><i/> ACTIVO</span></div>
       <div className="msml-ai-messages" ref={boxRef} role="log" aria-label="Conversación con el entrenador IA" aria-busy={busy} tabIndex={0} onWheel={stopFollowing} onTouchStart={stopFollowing}>
         {status==='loading' && <p className="msml-learn__state">Recuperando tu entrenador…</p>}
-        {!messages.length && status==='ready' && <div className="msml-ai-welcome"><span className="msml-learn__ai-mark" aria-hidden="true">AI</span><h3>Vamos a entrenar.</h3><p>Puedo prepararte una sesión completa, diseñar un ciclo de mejora, enseñarte combinaciones y explicarte cómo trabajar cada detalle.</p><div className="msml-ai-starters">{starters.map(item=><button type="button" key={item} onClick={()=>send(item)} disabled={busy}>{item}</button>)}</div></div>}
+        {!messages.length && status==='ready' && <div className="msml-ai-welcome"><span className="msml-learn__ai-mark" aria-hidden="true">AI</span><h3>Vamos a entrenar.</h3><p>Puedo prepararte una sesión completa, diseñar un ciclo de mejora, enseñarte combinaciones y explicarte cómo trabajar cada detalle.</p><div className="msml-ai-starters">{(enVideo ? ['¿Cómo corrijo lo que salió en mi último vídeo?', ...starters.slice(0, 3)] : starters).map(item=><button type="button" key={item} onClick={()=>send(item)} disabled={busy}>{item}</button>)}</div></div>}
         {messages.map((m,i)=>{
           const last = i === messages.length - 1, user = m.role === 'user';
           return <article className={`msml-ai-message ${user?'is-user':'is-coach'}`} key={`${m.at||i}-${i}`} ref={i === lastQuestion ? questionRef : undefined}><span>{user?'TÚ':'ENTRENADOR IA'}</span>
@@ -104,7 +104,7 @@ export default function LearnerExperience({ disciplina, nivel, ejemplo, onSessio
       </div>
       {error && <p className="msml-learn__error" role="alert">{error}</p>}
       <form className="msml-ai-composer" onSubmit={e=>{e.preventDefault();send();}}><textarea aria-label="Tu pregunta para el entrenador IA" value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{ if (e.key === 'Enter' && !e.shiftKey && window.matchMedia('(pointer: fine)').matches) { e.preventDefault(); send(); } }} placeholder="Pregúntame qué entrenar o cómo mejorar…" rows={2} maxLength={4000} disabled={busy}/><button type="submit" disabled={busy||status!=='ready'||!draft.trim()}>{busy?'…':'Enviar ↑'}</button></form>
-      <p className="msml-ai-disclaimer">El entrenador genera propuestas de entrenamiento. No puede evaluar tu técnica real sin observarla ni sustituye la supervisión presencial. Lo que escribes aquí y tu perfil se envían a Google para poder responderte. <a href="/privacidad">Privacidad</a>{messages.length > 0 && !busy && (deleting
+      <p className="msml-ai-disclaimer">El entrenador genera propuestas de entrenamiento. No ve tus vídeos ni sustituye la supervisión presencial. Lo que escribes aquí, tu perfil y lo que ha salido en tus vídeos (el texto, nunca el vídeo) se envían a Google para poder responderte. <a href="/privacidad">Privacidad</a>{messages.length > 0 && !busy && (deleting
         ? <> · ¿Borrar la conversación y tu perfil? <button type="button" onClick={remove}>Sí, borrar</button> <button type="button" onClick={()=>setDeleting(false)}>No</button></>
         : <> · <button type="button" onClick={()=>setDeleting(true)}>Borrar la conversación</button></>)}</p>
     </div>

@@ -7,13 +7,14 @@ export const minutosDe = (rondas, trabajo, descanso) => Math.round((rondas * tra
 
 // Rondas de trabajo y descanso, con avisos de sonido y vibración para no tener que mirar la pantalla.
 // Durante el descanso, `ronda` sigue siendo la que se acaba de hacer. `alTerminar(minutos)` recibe el tiempo que ha pasado de verdad.
-export function useCrono({ rondas, trabajo, descanso, preparacion = 5, alTerminar }) {
+// `contexto`: si el sonido ya se ha despertado en otro sitio, se usa ese. `mudo`: sin pitidos, si quien lo usa lleva su propio botón de sonido.
+export function useCrono({ rondas, trabajo, descanso, preparacion = 5, alTerminar, contexto, mudo = false }) {
   const inicio = { fase: 'listo', ronda: 1, queda: trabajo };
   const [estado, setEstado] = useState(inicio);
   const [activo, setActivo] = useState(false);
   const [sonido, setSonido] = useState(true);
   const vivo = useRef(inicio); const fin = useRef(0); const segundos = useRef(0);
-  const audio = useRef(null); const oir = useRef(true); oir.current = sonido;
+  const audio = useRef(null); const oir = useRef(true); oir.current = sonido && !mudo;
 
   const pitido = (tono, dura = 0.18) => {
     if (!oir.current || !audio.current) return;
@@ -55,7 +56,7 @@ export function useCrono({ rondas, trabajo, descanso, preparacion = 5, alTermina
     alternarSonido: () => setSonido((v) => !v),
     alternar: () => {
       if (activo) { setActivo(false); return; }
-      try { audio.current ||= new (window.AudioContext || window.webkitAudioContext)(); audio.current.resume(); } catch { /* sin sonido */ }
+      try { audio.current ||= contexto?.() || new (window.AudioContext || window.webkitAudioContext)(); audio.current.resume(); } catch { /* sin sonido */ }
       if (estado.fase === 'listo' || estado.fase === 'hecho') { segundos.current = 0; poner({ fase: 'preparate', ronda: 1, queda: preparacion }); }
       setActivo(true);
     },

@@ -172,6 +172,9 @@ function brazoRival(piezas, reflejo) {
   return { grupo, ve(k) { grupo.visible = k > 0.01; materiales.forEach(({ ve }) => { ve.value = k; }); }, suelta() { materiales.forEach(({ m, q }) => { m.dispose(); q.dispose(); }); } };
 }
 
+// Lo que también usa el entrenador con manoplas (Client/entrenador/manoplas.js): el mismo cuerpo, con otra ropa y otros movimientos.
+export { HUESOS, REPOSO, direccion, figura, geometria, pide, reflejos };
+
 const suave = (k) => k * k * (3 - 2 * k);
 const vuelta = (de, a) => { const d = ((a - de + 540) % 360 + 360) % 360 - 180; return de + d; }; // el camino corto para girar
 
