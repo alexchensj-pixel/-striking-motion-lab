@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cuerpo, enlaces, rechazo, sobraLaNota, tramo, validar, PREGUNTA } from './reserva.mjs';
-import { notaReserva } from '../src/Data/Reserva.js';
+import { lugarElegido, notaReserva } from '../src/Data/Reserva.js';
+import { existingPlans, kitInicio, packs } from '../src/Data/Programs.js';
 
 const AHORA = Date.parse('2026-12-27T10:00:00Z');
 const bien = { name: 'Marta', email: 'Marta@Ejemplo.com ', start_time: '2026-12-29T09:00:00Z', privacyAccepted: true };
@@ -38,6 +39,25 @@ test('cuerpo: el sitio, el teléfono y si son dos viajan en la pregunta del even
   assert.equal(notaReserva({ personas: 1, donde: 'casa', sitio: '', telefono: '' }), 'Sitio: en casa');
   assert.equal('questions_and_answers' in cuerpo(validar(bien, AHORA)), false);
   assert.equal('location' in cuerpo(validar(bien, AHORA)), false); // el evento no tiene sitio: Calendly pide no mandarlo
+});
+
+test('plan mensual: la primera sesión llega con el plan apuntado, para uno, y solo si el plan existe', () => {
+  const d = validar({ ...bien, plan: 'striker', personas: 2, donde: 'casa', sitio: 'Calle Mayor 1', telefono: '600000001' }, AHORA);
+  assert.equal(cuerpo(d).questions_and_answers[0].answer, 'Plan: Striker (2 sesiones por semana, 200 €/mes) · Sitio: en casa, Calle Mayor 1 · Teléfono: 600000001');
+  assert.match(notaReserva({ plan: 'arsenal' }), /^Plan: Arsenal \(1 sesión por semana, 110 €\/mes\)$/);
+  for (const plan of ['1-1', 'duo', 'private', 'nada', 'constructor', 7, {}]) assert.deepEqual([validar({ ...bien, plan, personas: 2 }, AHORA)].map((x) => [x.plan, x.personas]), [['', 2]], String(plan));
+});
+
+test('desde Mi SML: el entrenador lee que es su alumno y que va donde siempre, sin teléfono ni dirección', () => {
+  const d = validar({ ...bien, alumno: true, donde: 'siempre', sitio: '', telefono: '' }, AHORA);
+  assert.equal(cuerpo(d).questions_and_answers[0].answer, 'Reserva desde Mi SML · Sitio: donde siempre');
+  assert.equal(lugarElegido('siempre', ''), 'Donde siempre');
+  assert.equal(validar({ ...bien, alumno: 'sí' }, AHORA).alumno, false);
+});
+
+test('packs: cada uno lleva una sesión que existe y cuesta menos que el kit y esa sesión por separado, como dice la web', () => {
+  assert.deepEqual(packs.map((p) => [p.id, p.precio]), [['starter', 79], ['private', 99]]);
+  for (const p of packs) assert.ok(p.precio < kitInicio.precio + existingPlans.find((x) => x.tipo === 'formato' && x.id === p.formato).precio, p.id);
 });
 
 test('rechazo: el cliente nunca lee texto técnico', () => {

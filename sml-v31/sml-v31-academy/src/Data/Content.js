@@ -1,7 +1,7 @@
 // Estructura de la experiencia + contenido real (procedente de la web anterior, STRIKING_MOTION_LAB_PLANES_v8).
 // Lo que la web anterior no tenía no se muestra: nada de texto provisional en pantalla (ver README → Huecos abiertos).
 import { video, image, poster } from './Media.js';
-import { kitInicio } from './Programs.js';
+import { kitInicio, packs } from './Programs.js';
 
 // --- Datos de negocio (contacto, enlaces) ---
 export const site = {
@@ -365,10 +365,10 @@ export const faq = [
   { q: '¿Dónde entrenamos?', a: 'Las sesiones individuales y en pareja, donde te venga bien en Madrid: en tu casa, en un parque o en otro espacio de tu zona. Voy yo, con todo el material incluido. El sitio lo eliges tú al reservar. Los grupos entrenan en puntos fijos, que ves en «Grupos reducidos».' },
   { q: '¿Cuánto cuesta?', a: 'La sesión individual, 35 €. En pareja, 20 € por persona y sesión. En grupo reducido, 15 € por sesión o desde 55 € al mes. Los planes individuales empiezan en 110 € al mes.' },
   { q: '¿Qué ocurre en mi primera sesión?', a: 'Evaluamos tu nivel y tu objetivo, y empezamos a trabajar fundamentos. Solo necesitas ropa deportiva cómoda y agua — el material técnico lo llevo yo.' },
-  { q: '¿Tengo que comprar material?', a: `${materialTexto} El Kit de Inicio (${kitInicio.precio} €: guantes + vendas + bucal) es opcional.` },
+  { q: '¿Tengo que comprar material?', a: `${materialTexto} El Kit de Inicio (${kitInicio.precio} €: guantes + vendas + bucal) es opcional. Y si quieres empezar o regalar con todo, hay packs con el kit, una comba y la primera sesión: ${packs.map((p) => `${p.precio} € ${p.formato === 'grupo' ? 'en grupo' : 'individual'}`).join(' o ')}.` },
   { q: '¿Tengo que hacer sparring o competir?', a: 'No. El sparring no es obligatorio ni es para el primer día: se introduce poco a poco, se adapta a tu nivel y es una forma de aprender, no una pelea. Y puedes entrenar solo por técnica y bienestar, sin ninguna intención de competir.' },
   { q: '¿Y si no sé qué disciplina elegir?', a: 'No necesitas saberlo. En la primera sesión vemos tu nivel y lo que buscas, y te oriento entre boxeo, kickboxing, K1 y Muay Thai.' },
-  { q: '¿Cómo funciona la reserva?', a: 'Todo en la web. Para una sesión individual o en pareja eliges día, hora y sitio, y confirmas. Para un grupo, eliges el día y te apuntas. No hace falta que me escribas. Si ningún horario te encaja, entonces sí: escríbeme por WhatsApp y buscamos otro. El pago de la sesión se gestiona aparte, no online.' },
+  { q: '¿Cómo funciona la reserva?', a: 'Todo en la web. Para una sesión individual o en pareja eliges día, hora y sitio, y confirmas. Para un plan mensual, eliges el plan y reservas igual tu primera sesión. Para un grupo, eliges el día y te apuntas. No hace falta que me escribas. Si ningún horario te encaja, entonces sí: escríbeme por WhatsApp y buscamos otro. El pago de la sesión se gestiona aparte, no online.' },
   { q: '¿Y si no puedo ir?', a: 'Lo cambias tú en la web, con 24 horas de antelación. En una sesión individual o en pareja, con el enlace para cambiar la hora que te sale al reservar. En un grupo, entra en tu plaza y elige otro día o déjala libre.' },
   { q: '¿Cómo sé qué plan elegir?', a: 'No hace falta decidirlo antes de empezar. Después de tu primera sesión te oriento sobre el plan que mejor encaja contigo, y siempre puedes cambiar de plan más adelante. Los 35 € de esa sesión se descuentan del primer mes.' },
 ];

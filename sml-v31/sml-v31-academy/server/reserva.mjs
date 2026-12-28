@@ -1,9 +1,9 @@
 // Reserva de la sesión privada en Calendly. Lo que comparten las dos funciones de Netlify, sin claves ni red, para poder probarlo.
-import { notaReserva, sitioDe } from '../src/Data/Reserva.js';
+import { notaReserva, planDe, sitioDe } from '../src/Data/Reserva.js';
 
 export const API = 'https://api.calendly.com';
 export const EVENTO = `${API}/event_types/f186c458-fd6d-46cc-bcc3-9992e7d7e3c5`;
-// Pregunta opcional del evento «Entrenamiento 1:1» en Calendly. Ahí llegan el sitio, el teléfono y si vienen dos.
+// Pregunta opcional del evento «Entrenamiento 1:1» en Calendly. Ahí llegan el sitio, el teléfono, el plan y si vienen dos.
 export const PREGUNTA = 'Cuéntenos algo que nos ayude a prepararnos para la reunión.';
 const DIA = 24 * 60 * 60 * 1000;
 export const MAX_DIAS = 31; // límite de Calendly por consulta
@@ -29,13 +29,14 @@ export function validar(body, ahora = Date.now()) {
   const telefono = limpio(body?.telefono, 24);
   const sitio = limpio(body?.sitio, 160);
   const donde = sitioDe(body?.donde)?.id || '';
-  const personas = Number(body?.personas) === 2 ? 2 : 1;
+  const plan = planDe(body?.plan)?.id || '';
+  const personas = !plan && Number(body?.personas) === 2 ? 2 : 1; // los planes son individuales
   const start = new Date(body?.start_time || '');
   if (name.length < 2 || name.length > 120) return { error: 'Escribe tu nombre.' };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return { error: 'Revisa tu correo: ahí te llega la confirmación.' };
   if (telefono && (/[^\d\s+().-]/.test(telefono) || telefono.replace(/\D/g, '').length < 9)) return { error: 'Revisa tu teléfono: falta algún número.' };
   if (!Number.isFinite(start.getTime()) || start.getTime() <= ahora) return { error: 'Esa hora ya ha pasado. Elige otra.' };
-  return { name, email, telefono, donde, sitio, personas, start };
+  return { name, email, telefono, donde, sitio, plan, personas, alumno: body?.alumno === true, start };
 }
 
 export const cuerpo = ({ name, email, start, ...datos }, nota = notaReserva(datos)) => ({

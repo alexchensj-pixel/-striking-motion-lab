@@ -5,6 +5,7 @@ import { FALLOS } from './clase/fallos.js';
 import Demo3D from './Demo3D.jsx';
 import GruposAdmin from './GruposAdmin.jsx';
 import LearnerExperience from './LearnerExperience.jsx';
+import ReservaClase from './ReservaClase.jsx';
 import Rutina from './Rutina.jsx';
 import { cuando } from './rutina.js';
 import { getAdminClient, getAdminClients, getCurrentClient, signOut } from './clientApi.js';
@@ -110,6 +111,7 @@ export function ClientView({ client, admin = false, soloVer = false, ejemplo, on
   const progressPct = totalClases > 0 ? Math.max(0, Math.min(100, Math.round((realizadas / totalClases) * 100))) : 0;
   const { entreno, apunta, borra, sinGuardar, reintenta } = useEntreno(client.entreno, { guarda: !admin && !soloVer && !ejemplo, alCaducar: onSessionEnded });
   const [pide, setPide] = useState(null); // lo que se le pide al entrenador online: { fallo }
+  const [reserva, setReserva] = useState(0); // cuántas veces ha pulsado «Reservar»; 0, cerrado
   const entrena = (fallo) => { despierta('Prepárate.'); setPide({ fallo }); }; // la voz se pide aquí, con el dedo en el botón: después, el iPhone ya no deja
   const analysisSource = admin && Array.isArray(client.adminMovementAnalysis) ? client.adminMovementAnalysis : client.movementAnalysis;
   const analysis = Array.isArray(analysisSource)
@@ -134,7 +136,8 @@ export function ClientView({ client, admin = false, soloVer = false, ejemplo, on
     finally { setRefreshBusy(false); }
   };
   return <div className="msml__data" aria-label={admin ? 'Ficha de cliente' : 'Datos de cliente'}>
-    <div className="msml__client-hero"><div><span className="msml__eyebrow">{admin ? 'PERFIL DEL ALUMNO' : 'ESTE ES TU ESPACIO SML'}</span><h2>{client.nombre || 'Tu entrenamiento'}</h2><p>{admin ? 'Sus datos, lo que le sale en sus vídeos y lo que entrena por su cuenta.' : 'Sube el vídeo de tu clase, mira qué corregir y entrénalo aquí.'}</p><div className="msml__hero-actions"><button type="button" className="msml__btn msml__btn--ghost msml__refresh" onClick={refreshDashboard} disabled={refreshBusy}>{refreshBusy ? 'Actualizando…' : '↻ Actualizar seguimiento'}</button>{admin ? <button type="button" className="msml__btn msml__btn--ghost msml__refresh" onClick={alVerComoAlumno}>Ver como lo ve el alumno</button> : <a className="msml__btn msml__btn--ghost msml__refresh" href={waLink(`Hola${client.nombre ? `, soy ${client.nombre}` : ''}. ¿Qué hueco tienes para ${conClases ? 'mi próxima' : 'una'} clase?`)} target="_blank" rel="noopener noreferrer">{conClases ? 'Reservar mi próxima clase ↗︎' : 'Reservar una clase ↗︎'}</a>}</div>{refreshMessage && <small className="msml__refresh-status" role="status">{refreshMessage}</small>}{refreshError && <small className="msml__note" role="alert">{refreshError}</small>}</div><span className="msml__hero-emblem" aria-hidden="true">SML<span>+</span></span></div>
+    <div className="msml__client-hero"><div><span className="msml__eyebrow">{admin ? 'PERFIL DEL ALUMNO' : 'ESTE ES TU ESPACIO SML'}</span><h2>{client.nombre || 'Tu entrenamiento'}</h2><p>{admin ? 'Sus datos, lo que le sale en sus vídeos y lo que entrena por su cuenta.' : 'Sube el vídeo de tu clase, mira qué corregir y entrénalo aquí.'}</p><div className="msml__hero-actions"><button type="button" className="msml__btn msml__btn--ghost msml__refresh" onClick={refreshDashboard} disabled={refreshBusy}>{refreshBusy ? 'Actualizando…' : '↻ Actualizar seguimiento'}</button>{admin ? <button type="button" className="msml__btn msml__btn--ghost msml__refresh" onClick={alVerComoAlumno}>Ver como lo ve el alumno</button> : client.enGrupo ? <a className="msml__btn msml__btn--ghost msml__refresh" href="/#grupos">Ver los horarios de los grupos ↗︎</a> : <button type="button" className="msml__btn msml__btn--ghost msml__refresh" onClick={() => setReserva(reserva + 1)}>{conClases ? 'Reservar mi próxima clase ↓' : 'Reservar una clase ↓'}</button>}</div>{refreshMessage && <small className="msml__refresh-status" role="status">{refreshMessage}</small>}{refreshError && <small className="msml__note" role="alert">{refreshError}</small>}</div><span className="msml__hero-emblem" aria-hidden="true">SML<span>+</span></span></div>
+    {!admin && reserva > 0 && <ReservaClase nombre={client.nombre} conClases={conClases} veces={reserva} prueba={ejemplo ? 'Es un ejemplo: no se ha reservado nada.' : soloVer ? 'Lo ves como tu alumno: no se ha reservado nada.' : ''} alCerrar={() => setReserva(0)} />}
     {admin && client._admin?.notas && <section className="msml__section" aria-labelledby="msml-notas-title">
       <div className="msml__section-heading"><div><span className="msml__eyebrow">EN TU CRM · SOLO LO VES TÚ</span><h2 id="msml-notas-title">Notas</h2></div></div>
       <div className="msml__routine-content">{client._admin.notas}</div>

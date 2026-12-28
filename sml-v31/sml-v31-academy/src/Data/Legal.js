@@ -28,7 +28,7 @@ export const legal = {
       {
         h: 'Qué datos recogemos y para qué',
         items: [
-          ['Reserva de sesión individual', 'Nombre, email, teléfono, el sitio donde quieres entrenar (por ejemplo, tu dirección) y cuántos sois. Finalidad: confirmar la sesión, ir al sitio y localizarte ese día si hace falta. La gestiona Calendly, un servicio de terceros que te envía la confirmación; esos datos se rigen también por su política de privacidad.'],
+          ['Reserva de sesión individual', 'Nombre, email, teléfono, el sitio donde quieres entrenar (por ejemplo, tu dirección), cuántos sois y, si eliges uno, el plan mensual que te interesa. Si reservas desde Mi SML, tu nombre y tu correo salen de tu cuenta y no se te pide el teléfono. Finalidad: confirmar la sesión, ir al sitio y localizarte ese día si hace falta. La gestiona Calendly, un servicio de terceros que te envía la confirmación; esos datos se rigen también por su política de privacidad.'],
           ['Formulario de grupo reducido', 'Nombre, WhatsApp o email y el grupo y el día en que empiezas; o, si no hay grupo en tu zona, barrio, días, franja horaria, frecuencia y, si lo indicas, un sitio que te venga bien. Finalidad: guardar tu plaza, avisarte y valorar si puede formarse un grupo. En tu dispositivo se guarda qué plaza tienes, sin tu nombre ni tu contacto, para que puedas verla, cambiarla o dejarla libre. La demanda se muestra en el mapa solo de forma agregada; tu nombre y tu contacto nunca aparecen en la parte pública.'],
           ['Botones de WhatsApp', 'Tu número y lo que escribas en el mensaje, también si preguntas para una empresa, un hotel o un evento. Finalidad: responder a tu consulta.'],
           ['Zona de alumnos (Mi SML)', 'Tu cuenta de acceso y lo que tu entrenador registra de tus clases: plan, pagos, informes de cada sesión, análisis de tu técnica y rutinas. Finalidad: que puedas consultar tu seguimiento.'],
@@ -40,7 +40,7 @@ export const legal = {
       {
         h: 'Cómo se envían los datos',
         texto: [
-          'Reserva: al pulsar «Confirmar reserva», tu nombre, tu email, tu teléfono, el sitio y cuántos sois se envían a Calendly, y con esa reserva llegan al calendario de tu entrenador. La web no guarda una copia.',
+          'Reserva: al pulsar «Confirmar reserva», tu nombre, tu email, tu teléfono, el sitio, cuántos sois y el plan que hayas elegido se envían a Calendly, y con esa reserva llegan al calendario de tu entrenador. La web no guarda una copia.',
           'Formulario de grupo reducido: los datos se guardan en Netlify Blobs, para contar las plazas y la demanda de cada zona, y en el registro de contactos de SML en Airtable. Con tu nombre y tu contacto solo los ve tu entrenador, en su panel privado.',
           'WhatsApp: los botones abren WhatsApp con un mensaje ya escrito. No se envía nada hasta que tú pulsas enviar, y el tratamiento posterior en esa aplicación depende de sus propias condiciones.',
           'Mi SML: el acceso con tu cuenta lo gestiona Auth0. Los datos de tus clases y tu avance en SML Academy se guardan en Airtable. Lo que ha salido en tus vídeos, los combos que entrenas, la conversación con el entrenador IA y su perfil, en Netlify Blobs.',

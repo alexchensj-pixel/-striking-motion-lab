@@ -373,3 +373,27 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
 /* «Método» en el menú: siempre en el del móvil; en ordenador, donde cabe. */
 @media (min-width: 761px) and (max-width: 1359px) { .topbar .nav .nav-metodo:not(#x) { display: none !important; } }
 .spatial-chapter--pricing .kit-picker-label b { margin-right: 6px; color: #ff7a3d; font: inherit; font-weight: 700; }
+
+/* Packs: se eligen con los mismos botones que el color de los guantes, y lo que suman al kit sigue su numeración (04, 05…) */
+#packs { scroll-margin-top: 8px; }
+.kit-packs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 20px; }
+.kit-packs > .kit-picker-label, .kit-included-list { grid-column: 1/-1; }
+.spatial-chapter--pricing .kit-packs .kit-color-option:not(#x) { flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; padding: 11px 12px !important; line-height: 1.3; }
+.kit-packs strong { font-size: 16px; }
+.kit-packs small { color: #cfc9c1; font-size: 13px; }
+.kit-packs b { margin-top: auto; padding-top: 5px; color: #f07843; font-size: 20px; letter-spacing: -.03em; }
+.kit-included-list { display: grid; gap: 8px; margin: 2px 0; padding: 0; list-style: none; }
+.spatial-chapter--pricing .kit-included-list li:not(#x) { display: flex; gap: 7px; margin: 0; padding: 0; color: #f1f1ee; font-size: 14px; line-height: 1.4; }
+.kit-included-list b { flex: 0 0 17px; color: #ff7a3d; font-size: 12px; line-height: 1.65; }
+.kit-included-list small { display: block; color: #bdb7af; font-size: 13px; }
+.spatial-chapter--pricing .kit-upsell-offer > div { align-items: center; text-align: center; }
+.spatial-chapter--pricing .kit-upsell-offer > .kit-pedir:not(#x) { min-height: 48px; padding: 10px 20px !important; border-color: var(--orange) !important; background: var(--orange) !important; color: #fff !important; font-size: 14px !important; }
+@media (max-width: 640px) { .kit-packs { gap: 8px; } .spatial-chapter--pricing .kit-packs .kit-color-option:not(#x) { padding: 10px !important; } .kit-packs strong { font-size: 15px; } }
+@media (max-width: 374px) { .kit-packs strong { font-size: 13.5px; } .kit-packs small { font-size: 12px; } .kit-packs b { font-size: 18px; } }
+/* En ordenador, con más cosas dentro, las fotos del pack van juntas como en el móvil: así no queda un hueco al lado */
+@media (min-width: 641px) {
+  .kit-included--pack { display: grid; grid-template-columns: 1fr 1fr; align-content: start; }
+  .kit-included--pack > :is(.kit-picker-label, .kit-included-note) { grid-column: 1/-1; }
+  .kit-included--pack .kit-included-item { flex-direction: column; align-items: flex-start; gap: 7px; min-height: 0; }
+  .kit-included--pack .kit-included-item img { width: 100%; }
+}

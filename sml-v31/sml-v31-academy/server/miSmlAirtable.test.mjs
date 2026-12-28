@@ -34,6 +34,14 @@ test('Airtable: identidad Auth0 devuelve solo sus datos y filtra análisis visib
   }
 });
 
+test('Airtable: al alumno se le dice si entrena en grupo, y nada más de su formato', async () => {
+  process.env.AIRTABLE_BASE_ID = 'appTest'; process.env.AIRTABLE_TOKEN = 'pat_test';
+  for (const [Formato, enGrupo] of [['Grupo reducido', true], [['1:1', 'Grupo reducido'], true], [{ name: 'Grupo reducido' }, true], ['1:1', false], [undefined, false]]) {
+    const { client } = await obtener({ sub: 'auth0|A' }, { fetchTable: async (table) => ({ records: table === 'Contactos' ? [{ id: 'recC', fields: { Nombre: 'Ana', 'Auth0 ID': 'auth0|A', Formato } }] : [] }) });
+    assert.equal(client.enGrupo, enGrupo, String(Formato)); assert.equal('formato' in client, false);
+  }
+});
+
 test('Airtable: primer acceso por email verificado vincula Auth0 ID', async () => {
   process.env.AIRTABLE_BASE_ID = 'appTest'; process.env.AIRTABLE_TOKEN = 'pat_test';
   const calls = [];

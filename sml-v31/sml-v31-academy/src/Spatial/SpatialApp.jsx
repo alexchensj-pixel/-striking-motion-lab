@@ -4,7 +4,7 @@ import {
   dossierItems, reserva, faq, empresas, cierre, waLink
 } from '../Data/Content.js';
 import { image, eci, entrenamientoMedia, fotosSesion } from '../Data/Media.js';
-import { existingPlans, kitInicio } from '../Data/Programs.js';
+import { existingPlans, kitInicio, packs } from '../Data/Programs.js';
 import { gruposPorSitio } from '../Data/Grupos.js';
 import { leerPlazas, plazaDelEnlace } from '../Data/misPlazas.js';
 import { RUTAS } from '../Data/Legal.js';
@@ -152,7 +152,7 @@ const monthlyPlanCopy = {
     identity: 'Añade planificación personalizada y una biblioteca de ejercicios para dar continuidad al trabajo entre sesiones.',
     intro: 'TODO ARSENAL +',
     highlights: ['Cada sesión, planificada según lo que necesitas.', 'Elegidos para ti, para practicar entre sesiones.', 'Trabajo específico para lo que quieres conseguir.'],
-    cta: 'Reservar Striker',
+    cta: 'Empezar con Striker',
     popular: true,
   },
   'fight-iq': {
@@ -160,7 +160,7 @@ const monthlyPlanCopy = {
     identity: 'Para desarrollar estrategia, estilo y preparación específica de combate con seguimiento técnico.',
     intro: 'TODO STRIKER +',
     highlights: ['Trabajo específico si quieres competir.', 'Leer al rival, elegir el momento y responder.', 'Tu forma de pelear y sparring supervisado, a tu nivel. No es obligatorio para empezar.'],
-    cta: 'Reservar Fight IQ',
+    cta: 'Empezar con Fight IQ',
   },
 };
 
@@ -181,8 +181,10 @@ function App() {
   const [apuntando, setApuntando] = useState(null); // grupo abierto con el formulario desplegado en la tarjeta
   const [conPlaza, setConPlaza] = useState([]); // sitios donde esta persona ya tiene plaza
   const [personas, setPersonas] = useState(1); // para cuántos es la reserva del calendario
+  const [planElegido, setPlanElegido] = useState(null); // el plan mensual con el que se llega al calendario
   const [activeService, setActiveService] = useState('individual');
   const [kitGloveColor, setKitGloveColor] = useState('black');
+  const [packElegido, setPackElegido] = useState(null); // sin elegir: el de la modalidad que se está mirando
   const kitGloveImages = { black: '/images/kit/venum-black.webp', blue: '/images/kit/venum-blue.webp' };
   const [reservaALaVista, setReservaALaVista] = useState(true);
   const [worldReady, setWorldReady] = useState(false);
@@ -223,8 +225,8 @@ function App() {
   }, []);
 
   useEffect(() => {
-    // El botón flotante sobra cuando ya se ve el botón de la portada, el calendario o el bloque de empresas.
-    const nodos = ['.hero-actions', '#calendario', '#empresas'].map((s) => document.querySelector(s)).filter(Boolean);
+    // El botón flotante sobra cuando ya se ve el botón de la portada, los horarios (el calendario o los grupos), los packs o el bloque de empresas.
+    const nodos = ['.hero-actions', '#calendario', '#grupos-abiertos', '.kit-upsell', '#empresas'].map((s) => document.querySelector(s)).filter(Boolean);
     if (!('IntersectionObserver' in window)) { setReservaALaVista(false); return undefined; }
     const enPantalla = new Set();
     const observer = new IntersectionObserver((entries) => {
@@ -233,7 +235,7 @@ function App() {
     });
     nodos.forEach((nodo) => observer.observe(nodo));
     return () => observer.disconnect();
-  }, []);
+  }, [activeService]); // la lista de grupos se vuelve a poner en la página al cambiar de modalidad
 
   useEffect(() => {
     const validTabs = new Set(['individual', 'parejas', 'grupos']);
@@ -266,10 +268,19 @@ function App() {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   };
-  // Todos los botones «Reservar sesión» llevan al calendario propio.
-  const irAlCalendario = (event) => {
+  const bajarA = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Todos los botones de reservar llevan al calendario propio, con lo que pone el botón ya marcado: la sesión suelta, dos personas o un plan.
+  const irAlCalendario = (event, { dos = false, plan = null } = {}) => {
     event?.preventDefault();
-    document.getElementById('calendario')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setPersonas(dos ? 2 : 1);
+    setPlanElegido(plan);
+    bajarA('calendario');
+  };
+  // El botón flotante, a los horarios de lo que se está mirando. En 1:1 no cambia nada de lo que ya se haya elegido abajo.
+  const verHorarios = () => {
+    if (activeService === 'grupos') bajarA('grupos-abiertos');
+    else if (activeService === 'parejas') irAlCalendario(null, { dos: true });
+    else bajarA('calendario');
   };
   const verPlanes = (event) => {
     event.preventDefault();
@@ -313,8 +324,11 @@ function App() {
   const individualFormat = formatPlans.find((plan) => plan.id === '1-1');
   const coupleFormat = formatPlans.find((plan) => plan.id === 'duo');
   const groupFormat = formatPlans.find((plan) => plan.id === 'grupo');
+  const pack = packElegido === 'kit' ? null : packs.find((p) => p.id === packElegido) || packs.find((p) => (p.formato === 'grupo') === (activeService === 'grupos'));
+  const guantes = kitGloveColor === 'black' ? 'negro' : 'azul';
   const chooseService = (id) => {
     setActiveService(id);
+    if (id === 'individual') setPersonas(1); // quien venía de mirar «Parejas» vuelve a reservar para uno
     window.history.replaceState(null, '', `#${id}`);
   };
 
@@ -336,7 +350,7 @@ function App() {
       <a className="top-index" href={waLink('Hola, quiero información sobre los entrenamientos.')} target="_blank" rel="noopener noreferrer">WHATSAPP {site.whatsappVisible}</a>
     </header>
 
-    {!reservaALaVista && !showGroupFinder && !apuntando && <button className="quick-booking" type="button" onClick={irAlCalendario}><span>VER HORARIOS</span><span aria-hidden="true">↗︎</span></button>}
+    {!reservaALaVista && !showGroupFinder && !apuntando && <button className="quick-booking" type="button" onClick={verHorarios}><span>VER HORARIOS</span><span aria-hidden="true">↗︎</span></button>}
     <main id="contenido">
       <>
       <Chapter id="entrada" className="spatial-chapter spatial-chapter--entry">
@@ -490,8 +504,8 @@ function App() {
                       return <div className="plan-feature-tile" key={item}><span className="plan-feature-index">0{index + 1}</span><span className="plan-feature-mark">{featureMarks[index]}</span><div className="plan-feature-copy"><strong>{featureNames[index]}</strong><p>{item}</p></div><span className="plan-feature-unlock">INCLUIDO</span></div>;
                     })}</div>
                   </div>
-                  <a className="plan-card-action" href={waLink(`Hola, quiero información sobre el plan ${plan.nombre} y consultar disponibilidad.`)} target="_blank" rel="noopener noreferrer"><span>Pedir plan {plan.nombre} por WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
-                  <p className="plan-card-footnote">Sin permanencia · cambios con 24 h y recuperación en el mismo mes según disponibilidad.</p>
+                  <a className="plan-card-action" href="#calendario" onClick={(event) => irAlCalendario(event, { plan: plan.id })}><span>{card.cta}</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                  <p className="plan-card-footnote">Reservas tu primera sesión y ahora no pagas nada. Sin permanencia · cambios con 24 h y recuperación en el mismo mes según disponibilidad.</p>
                 </article>;
               })}
             </PlanDeck></div>
@@ -529,7 +543,7 @@ function App() {
           <Modalidad activa={activeService === 'parejas'}>
             <article className="format-detail-card">
               <div className="format-detail-media"><img src={fotosSesion.parejas[0].src} width={fotosSesion.parejas[0].width} height={fotosSesion.parejas[0].height} alt="Sesión de entrenamiento en pareja" loading="lazy"/><span>ENTRENAMIENTO COMPARTIDO · 2 PERSONAS</span></div>
-              <div className="format-detail-copy"><p className="eyebrow">ENTRENAMIENTO COMPARTIDO</p><h3>Entrenad juntos.</h3><div className="format-service-price">{money(coupleFormat.precio)} <span>/ persona / sesión</span></div><p>{coupleFormat.texto}</p><a className="format-detail-cta" href="#calendario" onClick={(event) => { setPersonas(2); irAlCalendario(event); }}>Reservar para dos · {money(coupleFormat.precio * 2)} <span>↗︎</span></a><small>Sin permanencia · cambios con 24 h de antelación. Los 35{'\u00a0'}€ de una sesión individual no se descuentan en este formato.</small></div>
+              <div className="format-detail-copy"><p className="eyebrow">ENTRENAMIENTO COMPARTIDO</p><h3>Entrenad juntos.</h3><div className="format-service-price">{money(coupleFormat.precio)} <span>/ persona / sesión</span></div><p>{coupleFormat.texto}</p><a className="format-detail-cta" href="#calendario" onClick={(event) => irAlCalendario(event, { dos: true })}>Reservar para dos · {money(coupleFormat.precio * 2)} <span>↗︎</span></a><small>Sin permanencia · cambios con 24 h de antelación. Los 35{'\u00a0'}€ de una sesión individual no se descuentan en este formato.</small></div>
             </article>
           </Modalidad>
           <Modalidad activa={activeService === 'grupos'}>
@@ -540,12 +554,16 @@ function App() {
             </article>
           </Modalidad>
         </div>
-        <Opcional titulo="Kit de material" texto="Opcional: para empezar no lo necesitas, el material lo llevo yo">
+        <Opcional id="packs" titulo="Packs y kit de material" texto={`Kit completo y tu primera sesión, desde ${money(Math.min(...packs.map((p) => p.precio)))} · para ti o para regalar`}>
         <aside className="what-to-bring kit-upsell" aria-label="Equipamiento personal opcional">
           <div className="kit-upsell-heading">
             <p className="eyebrow">EXTRA OPCIONAL · NO NECESARIO PARA EMPEZAR</p>
             <h3>Tu propio equipo. Tu elección.</h3>
-            <p>Si quieres tener tu propio material, puedes añadir este kit. Para empezar no necesitas comprar nada: yo llevo el equipo a las sesiones.</p>
+            <p>El kit completo y tu primera sesión, juntos: para ti o para regalar. Si solo quieres entrenar, no necesitas comprar nada: yo llevo el equipo a las sesiones.</p>
+          </div>
+          <div className="kit-packs" role="group" aria-label="Elige un pack o solo el kit">
+            <span className="kit-picker-label">ELIGE TU PACK</span>
+            {[...packs, { id: 'kit', nombre: 'Solo el kit', sesion: 'Sin sesión', precio: kitInicio.precio }].map((p) => { const elegido = p.id === (pack?.id || 'kit'); return <button key={p.id} type="button" className={`kit-color-option ${elegido ? 'is-selected' : ''}`} aria-pressed={elegido} onClick={() => setPackElegido(p.id)}><strong>{p.nombre}</strong><small>{p.sesion}</small><b>{money(p.precio)}</b></button>; })}
           </div>
           <div className="kit-product-layout">
             <div className="kit-product-gallery">
@@ -558,16 +576,17 @@ function App() {
                 <button type="button" className={`kit-color-option ${kitGloveColor === 'blue' ? 'is-selected' : ''}`} aria-pressed={kitGloveColor === 'blue'} onClick={() => setKitGloveColor('blue')}><img src={kitGloveImages.blue} alt="" /><span>Azul</span></button>
               </div>
             </div>
-            <div className="kit-included">
-              <p className="kit-picker-label">EL KIT INCLUYE</p>
+            <div className={`kit-included ${pack ? 'kit-included--pack' : ''}`}>
+              <p className="kit-picker-label">{pack ? `EL PACK ${pack.nombre.toUpperCase()} INCLUYE` : 'EL KIT INCLUYE'}</p>
               <div className="kit-included-item"><img src="/images/kit/wolon-wraps.webp" alt="Vendas de boxeo naranjas" loading="lazy" /><span><b>02</b> Vendas naranjas</span></div>
               <div className="kit-included-item"><img src="/images/kit/skore-mouthguard.webp" alt="Protector bucal negro con caja" loading="lazy" /><span><b>03</b> Protector bucal</span></div>
-              <div className="kit-included-note">Un par de guantes + vendas + protector bucal</div>
+              {pack && <ul className="kit-included-list">{pack.ademas.map(([titulo, detalle], i) => <li key={titulo}><b>{String(i + 4).padStart(2, '0')}</b><span>{titulo}{detalle && <small>{detalle}</small>}</span></li>)}</ul>}
+              <div className="kit-included-note">{pack ? `${pack.formato === 'grupo' ? `Puedes traer a un amigo a la sesión por solo ${money(groupFormat.precio)}. ` : ''}Por separado, el kit y la sesión son ${money(kitInicio.precio + formatPlans.find((p) => p.id === pack.formato).precio)}, sin comba ni rutinas.` : 'Un par de guantes + vendas + protector bucal'}</div>
             </div>
           </div>
           <div className="kit-upsell-offer">
-            <div><strong className="kit-upsell-price">{money(kitInicio.precio)}</strong><span>Pago único · kit completo</span></div>
-            <a href={waLink(`Hola, quiero consultar el kit personal de entrenamiento de ${kitInicio.precio} €. Elijo los guantes de color ${kitGloveColor === 'black' ? 'negro' : 'azul'}.`)} target="_blank" rel="noopener noreferrer">Ver disponibilidad del kit {kitGloveColor === 'black' ? 'negro' : 'azul'} <span aria-hidden="true">↗︎</span></a>
+            <div><strong className="kit-upsell-price">{money(pack ? pack.precio : kitInicio.precio)}</strong><span>Pago único · {pack ? 'kit, comba y primera sesión' : 'kit completo'}</span></div>
+            <a className={pack ? 'kit-pedir' : undefined} href={waLink(pack ? `Hola, quiero el pack ${pack.nombre} de ${pack.precio} €, con los guantes de color ${guantes}. ¿Cuándo me lo puedes dar?` : `Hola, quiero consultar el kit personal de entrenamiento de ${kitInicio.precio} €. Elijo los guantes de color ${guantes}.`)} target="_blank" rel="noopener noreferrer">{pack ? `Pedir el pack ${pack.nombre}` : `Ver disponibilidad del kit ${guantes}`} <span aria-hidden="true">↗︎</span></a>
             <small>Se entrega y se abona en persona, en efectivo.</small>
           </div>
         </aside>
@@ -648,7 +667,7 @@ function App() {
         <p className="eyebrow">{reserva.subtitulo}</p><h2>{reserva.titulo}</h2><p className="lead">{reserva.texto}</p>
         <div id="calendario" className="booking-calendar" aria-label="Calendario de disponibilidad y reservas">
           <div className="booking-calendar-heading"><span className="eyebrow">DISPONIBILIDAD EN TIEMPO REAL</span><h3>Elige día, hora y sitio.</h3></div>
-          <Calendly personas={personas} onPersonas={setPersonas} />
+          <Calendly personas={personas} onPersonas={setPersonas} plan={planElegido} onPlan={setPlanElegido} />
         </div>
         <div className="booking-grid booking-grid--secondary"><article><h3>¿No encuentras un{'\u00a0'}horario que te{'\u00a0'}encaje?</h3><p>Escríbeme y buscamos una alternativa. También puedo orientarte si todavía no sabes qué modalidad elegir.</p><a className="secondary-cta" href={waLink('Hola, he visto el calendario pero no encuentro un horario que me encaje. ¿Podemos buscar una alternativa?')} target="_blank" rel="noopener noreferrer">Consultar otro horario por WhatsApp ↗︎</a></article></div>
         <h3 className="subsection-title">Antes, durante y después</h3><ol className="booking-steps">{reserva.despues.map(([cuando, texto]) => <li key={cuando}><strong>{cuando}</strong>{texto}</li>)}</ol>

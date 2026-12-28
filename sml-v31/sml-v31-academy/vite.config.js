@@ -5,7 +5,7 @@ import { agregar, atenderSolicitud, calendario, misPlazas } from './server/deman
 import { atender, cabeceras } from './server/miSml.js';
 import { configurado, crearVerificador } from './server/miSmlAuth.js';
 import * as airtable from './server/miSmlAirtable.js';
-import { existingPlans } from './src/Data/Programs.js';
+import { existingPlans, packs } from './src/Data/Programs.js';
 
 // Solo `npm run dev`: API de demanda EN MEMORIA con la misma lógica que la función de Netlify (server/demand.js).
 // Empieza vacía y se pierde al reiniciar. No carga datos de ejemplo. En producción se usa netlify/functions/grupos.mjs.
@@ -82,9 +82,9 @@ const preciosHtml = () => ({
     handler(html) {
       const sueltas = { '1-1': 'Sesión individual 1:1, 60 minutos', duo: 'Sesión en pareja, por persona', grupo: 'Sesión en grupo reducido, por persona' };
       const formatos = existingPlans.filter((p) => p.tipo === 'formato').map((p) => p.precio);
-      const ofertas = existingPlans.map((p) => ({
+      const ofertas = [...existingPlans, ...packs].map((p) => ({
         '@type': 'Offer',
-        name: sueltas[p.id] || `Plan mensual ${p.nombre}, ${p.sesionesSemana} ${p.sesionesSemana === 1 ? 'sesión' : 'sesiones'} 1:1 por semana`,
+        name: sueltas[p.id] || (p.ademas ? `Pack ${p.nombre}: guantes, vendas, protector bucal, comba y primera sesión ${p.formato === 'grupo' ? 'en grupo' : '1:1'}` : `Plan mensual ${p.nombre}, ${p.sesionesSemana} ${p.sesionesSemana === 1 ? 'sesión' : 'sesiones'} 1:1 por semana`),
         price: p.precio,
         priceCurrency: 'EUR',
       }));

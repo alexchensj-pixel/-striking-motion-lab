@@ -307,6 +307,7 @@ async function buildClient(
   }).sort((a, b) => String(b.fields?.['Semana inicio'] || '').localeCompare(String(a.fields?.['Semana inicio'] || '')));
   const client = {
     nombre: String(cf['Nombre'] ?? '').trim(),
+    enGrupo: /grupo/i.test(JSON.stringify(cf['Formato'] ?? '')), // su próxima clase no se reserva en el calendario: el grupo tiene su día
     plan: {
       tipo: plan['Tipo'] ?? plan['Registro'] ?? null,
       frecuencia: plan['Frecuencia'] ?? null,

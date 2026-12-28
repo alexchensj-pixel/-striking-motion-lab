@@ -223,6 +223,11 @@ export async function getAccessToken() {
     throw new ClientApiError('unauthenticated');
   }
 }
+// El correo de la cuenta con la que ha entrado: ahí le llega la confirmación de la clase que reserva. '' si la cuenta no lo da.
+export async function getMyEmail() {
+  const client = await iniciar();
+  return (await client.getUser())?.email || '';
+}
 // ------------------------------------------------------------
 // DATOS DEL CLIENTE AUTENTICADO
 // ------------------------------------------------------------

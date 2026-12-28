@@ -203,3 +203,8 @@
 .msml__sala-botones button:disabled{opacity:.4;cursor:default}
 /* con el móvil tumbado: el combo a la izquierda, él en el centro y los botones a la derecha */
 @media(orientation:landscape) and (max-height:520px){.msml.msml__sala{grid-template:minmax(0,1fr)/minmax(0,1fr) 250px}.msml__sala-panel{display:grid;align-content:center;padding-top:max(14px,env(safe-area-inset-top));border-top:0;border-left:1px solid rgba(255,255,255,.12)}.msml__sala-panel>*{width:100%}.msml__sala-panel p{white-space:normal}.msml__etapas{grid-template-columns:1fr 1fr}.msml__sala-botones{grid-template-columns:1fr}.msml__sala-combo{right:auto;left:max(16px,env(safe-area-inset-left));width:30%}.msml__sala-combo .msml__fichas{--letra:.76rem;justify-content:flex-start}.msml__sala-nombre{font-size:clamp(2rem,5.4vw,3rem);text-align:left}.msml__sala-descanso{gap:8px;padding-top:44px}.msml__sala-descanso>strong{font-size:3.6rem}}
+
+/* Reservar la siguiente clase: el calendario de la web, con los colores de aquí */
+.msml__reserva{scroll-margin-top:14px}
+.msml__reserva .sml-booking{--accent:var(--msml-orange);margin-top:18px}
+.msml__reserva a{color:inherit}
