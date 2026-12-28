@@ -1,27 +1,30 @@
-// Cada solicitud de grupo entra sola en el CRM de SML (Airtable, tabla «Contactos»), que es donde la ve el entrenador.
+// Cada solicitud que llega por la web (de grupo, o de otra hora para la sesión individual) entra sola en el CRM de SML (Airtable, tabla «Contactos»), que es donde la ve el entrenador.
 // Así el cliente termina en la web y no tiene que escribir a nadie.
 // Regla: una ficha que ya existe NUNCA se cambia; solo se le añade una línea en «Notas».
-import { CAPACIDAD } from './demand.js';
-import { diaNombre, fechaLarga, frecuenciaNombre, grupoActivo, GRUPOS_ACTIVOS, relojMadrid, zonaNombre } from '../src/Data/Grupos.js';
+import { comoEra } from './demand.js';
+import { ABRE, diaDe, enLista, enPlural, fechaLarga, frecuenciaNombre, mayuscula, relojMadrid, zonaNombre } from '../src/Data/Grupos.js';
+import { PARTES } from '../src/Data/Reserva.js';
 
 const esMail = (c) => c.includes('@');
 const nueve = (c) => c.replace(/\D/g, '').slice(-9);
-const mayuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-const enLista = (dias) => new Intl.ListFormat('es').format(dias.map((d) => diaNombre(d).toLowerCase()));
+const susDias = (s) => enLista(s.dias.map(enPlural));
+// Cuándo puede quien no encuentra hora: «martes y jueves, por la noche».
+export const cuandoPuede = (s) => `${s.dias.length === 7 ? 'cualquier día' : susDias(s)}, ${enLista(PARTES.filter((p) => s.partes.includes(p.id)).map((p) => p.nota))}`;
 const comillas = (t) => t.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
-const van = ({ dia, solicitudes: n }) => (n < 2 ? 'Es la primera persona en ese horario.' : `Ya son ${n}${n < CAPACIDAD ? ` de ${CAPACIDAD}` : ''} los ${diaNombre(dia).toLowerCase()}${/o$/.test(dia) ? 's' : ''}${n < CAPACIDAD ? '' : ': ya hay gente para el grupo'}.`);
+const van = ({ dia, solicitudes: n }) => (n < 2 ? 'Es la primera persona en ese horario.' : n < ABRE ? `Ya son ${n} de ${ABRE} los ${enPlural(dia)}.` : `Ya son ${n} los ${enPlural(dia)}: hay gente para abrir el grupo.`);
 
 // Lo que lee el entrenador en «Notas»: qué ha pedido, cuándo y dónde. También si después cambia de día o deja su plaza.
 export function apunte(s) {
   const hoy = relojMadrid(Date.parse(s.fecha)).slice(0, 10).split('-').reverse().join('/');
-  const g = GRUPOS_ACTIVOS.find((x) => x.id === s.grupo);
-  const pide = g
-    ? [s.deja ? `Deja libre su plaza del grupo de ${g.ubicacion}: no viene el ${fechaLarga(s.empieza)}.`
-      : s.antes ? `Cambia de día en el grupo de ${g.ubicacion}: del ${fechaLarga(s.antes.empieza)} al ${fechaLarga(s.empieza)} a las ${g.hora}.`
-        : `Se apunta al grupo de ${g.ubicacion}. Empieza el ${fechaLarga(s.empieza)} a las ${g.hora}.`,
+  const { fecha, hora, ubicacion } = s.grupo ? comoEra(s) : {};
+  const pide = s.grupo
+    ? [s.deja ? `Deja libre su plaza del grupo de ${ubicacion}: no viene el ${fechaLarga(fecha)}.`
+      : s.antes ? `Cambia de día en el grupo de ${ubicacion}: del ${fechaLarga(s.antes.fecha ?? s.antes.empieza)} al ${fechaLarga(fecha)} a las ${hora}.`
+        : `Se apunta al grupo de ${ubicacion}. Empieza el ${fechaLarga(fecha)} a las ${hora}.`,
       s.tarde && 'Avisa con menos de 24 h.']
-    : [`Busca grupo en ${zonaNombre(s.zona)}: ${enLista(s.dias)} a las ${s.hora}, ${frecuenciaNombre(s.frecuencia)}.`,
+    : s.partes ? [`No encuentra hora para la sesión individual. Puede: ${cuandoPuede(s)}.`, s.nota && `Dice: ${s.nota.replace(/\.$/, '')}.`]
+    : [`Busca grupo en ${zonaNombre(s.zona)}: ${susDias(s)} a las ${s.hora}, ${frecuenciaNombre(s.frecuencia)}.`,
       s.sitio && `Sitio que le viene bien: ${s.sitio}.`,
       s.mejor && van(s.mejor)];
   return [`Web, ${hoy}.`, ...pide, esMail(s.contacto) && `Email: ${s.contacto}`].filter(Boolean).join(' ');
@@ -30,17 +33,20 @@ export function apunte(s) {
 // Ficha nueva. Los nombres de las opciones son los que ya tiene la tabla: no se crea ninguna.
 // El email no va en «Email Mi SML»: ese campo da acceso a la zona de alumnos.
 export function ficha(s) {
-  const g = s.grupo && grupoActivo(s.grupo);
+  const c = s.grupo && comoEra(s);
+  const suyo = s.partes ? { Disponibilidad: mayuscula(cuandoPuede(s)), Formato: '1:1' } : {
+    Zona: c ? c.ubicacion : zonaNombre(s.zona),
+    Disponibilidad: `${mayuscula(c ? enPlural(diaDe(c.fecha)) : susDias(s))} ${s.hora}`,
+    Formato: 'Grupo reducido',
+    Frecuencia: `${s.frecuencia}x semana`,
+  };
   return {
     Nombre: s.nombre,
     ...(esMail(s.contacto) ? {} : { 'Teléfono': s.contacto }),
-    Zona: g ? g.ubicacion : zonaNombre(s.zona),
-    Disponibilidad: g ? `${g.diasTexto} ${g.hora}` : `${mayuscula(enLista(s.dias))} ${s.hora}`,
     Notas: apunte(s),
     Origen: 'Web',
     Estado: 'Nuevo',
-    Formato: 'Grupo reducido',
-    Frecuencia: `${s.frecuencia}x semana`,
+    ...suyo,
   };
 }
 const OPCIONES = ['Origen', 'Estado', 'Formato', 'Frecuencia'];

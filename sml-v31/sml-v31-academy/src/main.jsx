@@ -13,6 +13,7 @@ const LegalPage = lazy(() => import('./UI/Legal/LegalPage.jsx'));
 const YA_ESCRITAS = {
   '/': () => import('./Spatial/SpatialApp.jsx'),
   '/metodo': () => import('./Spatial/MethodPage.jsx'),
+  '/muay-thai-san-blas-canillejas': () => import('./Spatial/SanBlasPage.jsx'),
 };
 
 function NotFound() {

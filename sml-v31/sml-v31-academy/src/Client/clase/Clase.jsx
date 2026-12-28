@@ -4,29 +4,19 @@ import { FALLOS, ORDEN, PARTES, paraGuardar, resumen, vecesDe } from './fallos.j
 import { mide } from './medir.js';
 import { ajusta, enElMomento, encuadre, esqueleto, foto, marca, minuto, pinta, recuadro, retrato } from './pintar.js';
 import { hasta as lejosDe } from './seguir.js';
+import Comparar from './Comparar.jsx';
+import { AVISOS, Elegir } from './Elegir.jsx';
 import Repaso from './Repaso.jsx';
 import { Anterior, Asi, Resultado, Titular } from './Resultado.jsx';
 
-const AVISOS = {
-  'no-se-abre': 'Este vídeo no se puede abrir en este navegador. Prueba desde el móvil en el que lo recibiste.',
-  tarda: 'El vídeo está tardando mucho en abrirse. Vuelve a elegirlo.',
-  'sin-red': 'No se ha podido preparar el análisis: falla la conexión.',
-  'no-puede': 'Aquí no puedo analizar el vídeo. Puedes repasarlo tú: te pregunto yo.',
-  nadie: 'Ahí no encuentro a nadie. Toca encima de ti, o mueve la barra hasta que se te vea entero.',
-  'no-avanza': 'El vídeo se ha quedado parado. Vuelve a elegirlo.',
-};
 const APARATO = window.matchMedia('(pointer: coarse)').matches ? 'móvil' : 'ordenador';
 const quieto = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const luego = (s) => (s < 90 ? `${Math.max(5, Math.ceil(s / 5) * 5)} segundos` : `${Math.round(s / 60)} minutos`);
 
-function Elegir({ alElegir, alIr, fantasma, children }) {
-  return <label className={`msml__btn msml__elegir${fantasma ? ' msml__btn--ghost' : ''}`} onPointerDown={alIr}>{children}<input type="file" accept="video/*" onChange={(e) => { const [f] = e.target.files; e.target.value = ''; if (f) alElegir(f); }} /></label>;
-}
-
 // Analiza tu clase. El alumno elige el vídeo, toca dónde sale y ve qué corregir primero. Todo pasa en su dispositivo: lo único que se guarda son los números.
-// `clases`: lo que salió en sus vídeos anteriores, del más nuevo al más viejo. `alEntrenar(fallo)`: a entrenar justo eso.
-export default function Clase({ clases = [], alGuardar, alBorrar, alEntrenar }) {
-  const [paso, setPaso] = useState('inicio'); // inicio · abriendo · toca · quien · mirando · resultado · repaso
+// `clases`: lo que salió en sus vídeos anteriores, del más nuevo al más viejo. `alEntrenar(fallo)`: a entrenar justo eso. `conClases`: ya ha dado alguna, así que tiene vídeos suyos que comparar.
+export default function Clase({ clases = [], conClases, alGuardar, alBorrar, alEntrenar, alReservar }) {
+  const [paso, setPaso] = useState('inicio'), [viene, setViene] = useState('inicio'); // inicio · abriendo · toca · quien · mirando · resultado · repaso · comparar (y de dónde ha venido)
   const [aviso, setAviso] = useState('');
   const [baja, setBaja] = useState(null); // de 0 a 1 mientras se descarga lo que hace falta para analizar
   const [momento, setMomento] = useState(0);
@@ -35,7 +25,7 @@ export default function Clase({ clases = [], alGuardar, alBorrar, alEntrenar }) 
   const [va, setVa] = useState(null); // cómo va el análisis
   const [medida, setMedida] = useState(null), [quitados, setQuitados] = useState([]), [repasado, setRepasado] = useState(null);
   const [cual, setCual] = useState(0), [fotos, setFotos] = useState({}); // qué momento se está viendo, y una foto de cada uno
-  const caja = useRef(null), video = useRef(null), lienzo = useRef(null), mirador = useRef(null), url = useRef(''), para = useRef({}), turno = useRef(0), pedido = useRef(null), trozo = useRef(90), visto = useRef(null);
+  const caja = useRef(null), video = useRef(null), lienzo = useRef(null), mirador = useRef(null), url = useRef(''), para = useRef({}), turno = useRef(0), pedido = useRef(null), trozo = useRef(90), visto = useRef(null), archivo = useRef(null);
   const r = repasado || (medida && resumen(medida, quitados)), primero = r?.primero, fallo = primero && FALLOS[primero.fallo], largo = video.current?.duration || 0;
 
   const suelta = () => { para.current.ya = para.current.fuera = true; turno.current += 1; mirador.current?.cierra(); mirador.current = null; if (url.current) URL.revokeObjectURL(url.current); url.current = ''; };
@@ -49,7 +39,7 @@ export default function Clase({ clases = [], alGuardar, alBorrar, alEntrenar }) 
   };
 
   const elige = async (f) => {
-    para.current.ya = para.current.fuera = true; turno.current += 1; if (url.current) URL.revokeObjectURL(url.current); url.current = URL.createObjectURL(f);
+    para.current.ya = para.current.fuera = true; turno.current += 1; if (url.current) URL.revokeObjectURL(url.current); url.current = URL.createObjectURL(f); archivo.current = f;
     limpia(); setPaso('abriendo'); prepara();
     try { await abre(video.current, url.current); } catch (e) { if (e?.codigo === 'toca') setPaso('toca'); else falla(e, 'inicio'); return; }
     ensena(Math.min(2, video.current.duration / 4));
@@ -89,6 +79,7 @@ export default function Clase({ clases = [], alGuardar, alBorrar, alEntrenar }) 
       if (['fallo', 'bien'].includes(q.estado)) alGuardar?.(paraGuardar(nueva, q, visto.current.fecha));
     } catch (e) { if (!esta.fuera) falla(e, 'quien'); } finally { setTocado(false); pantalla?.release().catch(() => {}); }
   };
+  const compara = () => { setViene(paso); setPaso('comparar'); };
   const quita = () => { const nuevos = [...quitados, primero.momentos[Math.min(cual, primero.momentos.length - 1)].t]; setQuitados(nuevos); setCual(0); alGuardar?.(paraGuardar(medida, resumen(medida, nuevos), visto.current.fecha)); };
   const acaba = (q) => { visto.current = { puntos: [], fecha: new Date().toISOString() }; setRepasado(q); setCual(0); setPaso('resultado'); alGuardar?.({ fecha: visto.current.fecha, dura: Math.round(largo), visto: 100, aMano: true, ven: q.ven, primero: q.primero?.fallo || null, veces: Object.fromEntries([q.primero, ...q.despues].filter(Boolean).map((g) => [g.fallo, g.momentos.length])) }); };
 
@@ -103,7 +94,7 @@ export default function Clase({ clases = [], alGuardar, alBorrar, alEntrenar }) 
     return () => { vivo = false; cancelAnimationFrame(id); clearTimeout(reloj); v.pause(); v.playbackRate = 1; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clave]);
-  useEffect(() => { if (['quien', 'mirando', 'resultado', 'repaso'].includes(paso)) caja.current.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' }); }, [paso]);
+  useEffect(() => { if (['quien', 'mirando', 'resultado', 'repaso', 'comparar'].includes(paso)) caja.current.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' }); }, [paso]);
 
   const proporcion = video.current?.videoWidth ? video.current.videoWidth / video.current.videoHeight : 1, entero = { aspectRatio: String(proporcion), width: `min(100%, ${Math.round(60 * proporcion)}vh)` }, elegir = { alElegir: elige, alIr: prepara };
   const cartel = paso === 'quien' && !personas ? (baja !== null ? `Preparando el análisis · ${Math.round(baja * 100)} %` : 'Buscando quién sale…') : paso === 'quien' && tocado ? 'Te sigo a ti' : '', ultimo = paso === 'mirando' && va?.momentos.findLast((x) => Math.abs(x.t - va.t) < 0.9);
@@ -115,9 +106,11 @@ export default function Clase({ clases = [], alGuardar, alBorrar, alEntrenar }) 
       <p className="msml__clase-idea">{clases.length ? 'Sube tu último vídeo y mira si te sigue pasando lo mismo.' : 'Sube el vídeo que te mando al acabar la clase. Te digo qué corregir primero, con los segundos exactos, y lo entrenas aquí mismo.'}</p>
       <div className="msml__subir" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); if (e.dataTransfer.files[0]) elige(e.dataTransfer.files[0]); }}><svg width="50" height="50" viewBox="0 0 54 54" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><rect x="5" y="11" width="32" height="32" rx="3" /><path d="M37 23l12-7v22l-12-7M21 35V20M14.500 26l6.500-6.500 6.500 6.500" /></svg><Elegir {...elegir}>Sube tu vídeo</Elegir><small>¿Te llegó por WhatsApp? Guárdalo antes en tus fotos.</small><small>El vídeo no sale de tu {APARATO}: aquí solo se guarda qué te ha salido.</small></div>
       {clases.length > 0 && <Anterior clases={clases} alEntrenar={alEntrenar} alBorrar={alBorrar} />}
+      {(conClases || clases.length > 1) && <div className="msml__cambio"><div className="msml__clase-texto"><h3>Así empezaste, así entrenas hoy</h3><p>Pon uno de tus primeros vídeos al lado del último y mira lo que has cambiado.</p></div><div className="msml__clase-botones"><button type="button" className="msml__btn msml__btn--ghost" onClick={compara}>Ver mi cambio</button></div></div>}
     </>}
+    {paso === 'comparar' && <Comparar ultimo={viene === 'resultado' ? archivo.current : null} clases={clases} alVolver={() => setPaso(viene)} alReservar={alReservar} />}
 
-    <div className={`msml__clase-paso is-${paso}`} hidden={paso === 'inicio'}>
+    <div className={`msml__clase-paso is-${paso}`} hidden={paso === 'inicio' || paso === 'comparar'}>
       {paso === 'abriendo' && <p className="msml__clase-idea" role="status">Abriendo tu vídeo…</p>}
       {paso === 'toca' && <button type="button" className="msml__btn" onClick={() => despierta(video.current).then(() => ensena(Math.min(2, video.current.duration / 4)), (e) => falla(e, 'inicio'))}>Toca para empezar</button>}
       {paso === 'quien' && <div className="msml__clase-texto"><h3>Toca dónde sales tú</h3><p>Te sigo solo a ti, aunque haya más gente.</p></div>}
@@ -147,7 +140,7 @@ export default function Clase({ clases = [], alGuardar, alBorrar, alEntrenar }) 
         <ul className="msml__filas">{ORDEN.map((x) => <li key={x} className={va.cuenta[x] ? 'is-mal' : ''}><span>{PARTES[x].nombre}</span><em>{va.cuenta[x] ? `${va.cuenta[x]} ${va.cuenta[x] === 1 ? 'aviso' : 'avisos'}` : 'mirando…'}</em></li>)}</ul>
         <button type="button" className="msml__btn msml__btn--ghost msml__refresh" disabled={va.hecho < 0.05} onClick={() => { para.current.ya = true; }}>Parar y ver el resultado</button>
       </>}
-      {paso === 'resultado' && r && <Resultado r={r} medida={medida} fotos={fotos} clases={clases.filter((c) => c.fecha !== visto.current.fecha)} cual={q ? Math.min(cual, primero.momentos.length - 1) : 0} setCual={setCual} quita={medida ? quita : null} queda={Boolean(medida) && largo > medida.dura + 5} alEntrenar={alEntrenar} alRepaso={() => { limpia(); setPaso('repaso'); }} otroMomento={() => { setMedida(null); ensena(momento); }}><Elegir {...elegir} fantasma>Analizar otro vídeo</Elegir></Resultado>}
+      {paso === 'resultado' && r && <Resultado r={r} medida={medida} fotos={fotos} clases={clases.filter((c) => c.fecha !== visto.current.fecha)} cual={q ? Math.min(cual, primero.momentos.length - 1) : 0} setCual={setCual} quita={medida ? quita : null} queda={Boolean(medida) && largo > medida.dura + 5} alEntrenar={alEntrenar} alRepaso={() => { limpia(); setPaso('repaso'); }} otroMomento={() => { setMedida(null); ensena(momento); }}><Elegir {...elegir} fantasma>Analizar otro vídeo</Elegir>{(conClases || clases.length > 1) && <button type="button" className="msml__btn msml__btn--ghost" onClick={compara}>Compararlo con el primero</button>}</Resultado>}
       {paso === 'repaso' && <Repaso video={video} alAcabar={acaba} alCancelar={alInicio} />}
     </div>
   </section>;

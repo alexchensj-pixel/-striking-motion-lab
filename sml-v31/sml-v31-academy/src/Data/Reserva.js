@@ -7,6 +7,12 @@ export const SITIOS = [
   { id: 'parque', nombre: 'Un parque', nota: 'en un parque', pregunta: '¿Qué parque?', ejemplo: 'Nombre del parque', autocompletar: 'off', ayuda: '¿No sabes cuál? Pon tu barrio y te digo yo uno cerca.' },
   { id: 'otro', nombre: 'Otro sitio', nota: 'en otro sitio', pregunta: '¿Qué sitio?', ejemplo: 'Nombre o dirección', autocompletar: 'off' },
 ];
+// Las partes del día del calendario: de qué hora a qué hora va cada una.
+export const PARTES = [
+  { id: 'manana', nombre: 'Mañana', nota: 'por la mañana', de: 0, a: 14 },
+  { id: 'tarde', nombre: 'Tarde', nota: 'por la tarde', de: 14, a: 20 },
+  { id: 'noche', nombre: 'Noche', nota: 'por la noche', de: 20, a: 24 },
+];
 // Solo para el alumno que ya entrena y reserva desde Mi SML: su entrenador ya sabe cuál es.
 export const SIEMPRE = { id: 'siempre', nombre: 'Donde siempre', nota: 'donde siempre' };
 export const sitioDe = (id) => [...SITIOS, SIEMPRE].find((s) => s.id === id);

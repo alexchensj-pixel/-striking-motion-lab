@@ -25,4 +25,4 @@ export const MAPA = [
 ];
 export const MAPA_VIEWBOX = `0 0 120 104`;
 
-export const MAPA_PUNTOS = [{ id: 'metropolitano', nombre: 'Estadio Metropolitano', x: 89.57, y: 63.75 }, { id: 'parque-roma', nombre: 'Parque de Roma', x: 70.53, y: 72.63 }];
+export const MAPA_PUNTOS = [{ id: 'metropolitano', zona: 'metropolitano', nombre: 'Estadio Metropolitano', x: 89.57, y: 63.75 }, { id: 'parque-roma', zona: 'retiro', nombre: 'Parque de Roma', x: 70.53, y: 72.63 }];

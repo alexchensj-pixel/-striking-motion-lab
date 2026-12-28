@@ -14,6 +14,7 @@ test('un vídeo guarda solo números; con la misma fecha, se corrige en vez de r
   assert.equal(otra.clases.length, 1); assert.equal(otra.clases[0].primero, null);
   let muchas = VACIO; for (let i = 0; i < 25; i += 1) muchas = cambia(muchas, { clase: clase({ fecha: `2026-11-${String(i + 1).padStart(2, '0')}T10:00:00.000Z` }) }, AHORA);
   assert.equal(muchas.clases.length, 20); assert.equal(muchas.clases[0].fecha, '2026-11-25T10:00:00.000Z'); // el más nuevo, primero
+  assert.deepEqual(muchas.clases.slice(-2).map((c) => c.fecha.slice(8, 10)), ['07', '01']); // el primero de todos no se olvida: es con el que se compara
 });
 
 test('lo que no tiene sentido no se guarda', () => {

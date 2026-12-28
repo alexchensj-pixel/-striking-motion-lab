@@ -1980,37 +1980,37 @@ article.format-service-card::before,article.format-service-card::after{display:n
   }
 
   /* Make the optional kit visibly secondary and reduce its vertical footprint. */
-  .spatial-chapter--pricing .kit-upsell {
+  .spatial-chapter .kit-upsell {
     margin-top: 24px !important;
     padding: 18px !important;
   }
-  .spatial-chapter--pricing .kit-upsell-heading > p:last-child {
+  .spatial-chapter .kit-upsell-heading > p:last-child {
     font-size: 14px !important;
     line-height: 1.5 !important;
   }
-  .spatial-chapter--pricing .kit-product-layout {
+  .spatial-chapter .kit-product-layout {
     gap: 16px !important;
     margin-top: 16px !important;
   }
-  .spatial-chapter--pricing .kit-product-main-image {
+  .spatial-chapter .kit-product-main-image {
     max-height: 260px !important;
     overflow: hidden !important;
   }
-  .spatial-chapter--pricing .kit-product-main-image img {
+  .spatial-chapter .kit-product-main-image img {
     width: 100% !important;
     max-height: 260px !important;
     object-fit: cover !important;
     object-position: center !important;
   }
-  .spatial-chapter--pricing .kit-included {
+  .spatial-chapter .kit-included {
     padding: 14px !important;
     gap: 10px !important;
   }
-  .spatial-chapter--pricing .kit-included-item img {
+  .spatial-chapter .kit-included-item img {
     aspect-ratio: 1.35 / 1 !important;
     object-fit: cover !important;
   }
-  .spatial-chapter--pricing .kit-upsell-offer {
+  .spatial-chapter .kit-upsell-offer {
     margin-top: 16px !important;
     padding-top: 16px !important;
   }

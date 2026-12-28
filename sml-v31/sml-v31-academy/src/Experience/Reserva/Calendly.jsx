@@ -1,42 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { site, waLink } from "../../Data/Content.js";
 import { existingPlans } from "../../Data/Programs.js";
-import { SIEMPRE, SITIOS, lugarElegido, notaReserva, planDe, porSemana } from "../../Data/Reserva.js";
+import { PARTES, SIEMPRE, SITIOS, lugarElegido, notaReserva, planDe, porSemana } from "../../Data/Reserva.js";
+import { paso as contar } from "../../Data/visita.js";
+import { cargar, claveDia, cuando, DIA, diaTexto, MADRID, mediodia, mesTexto, porDia, unaPorHora } from "./horas.js";
 import "./Calendly.css";
 
-const MADRID = "Europe/Madrid";
 const WEEKDAYS = ["L", "M", "X", "J", "V", "S", "D"];
-const DIA = 86_400_000;
-const MAX_TRAMO = 31 * DIA; // lo máximo que Calendly devuelve de una vez
 const EVENTO = `${site.calendlyBase}/entrenamiento-1-1`;
-const formato = (opciones) => { const f = new Intl.DateTimeFormat("es-ES", { timeZone: MADRID, ...opciones }); return (fecha) => f.format(fecha); };
-const mesTexto = formato({ month: "long", year: "numeric" });
-const diaTexto = formato({ weekday: "long", day: "numeric", month: "long" });
-const horaTexto = formato({ hour: "2-digit", minute: "2-digit", hour12: false });
-const claveDia = (() => { const f = new Intl.DateTimeFormat("en-CA", { timeZone: MADRID, year: "numeric", month: "2-digit", day: "2-digit" }); return (fecha) => f.format(fecha); })();
 const mayuscula = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
-const mediodia = (clave) => new Date(`${clave}T12:00:00Z`); // a mediodía el cambio de hora no mueve el día
-const cuando = (iso) => `${diaTexto(new Date(iso)).replace(",", "")} a las ${horaTexto(new Date(iso))}`;
 const lunesDe = (fecha) => { const d = new Date(fecha); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; };
 const hoyEnMadrid = () => new Date(new Date().toLocaleString("en-US", { timeZone: MADRID }));
 const primeroDeMes = (fecha, delta = 0) => new Date(fecha.getFullYear(), fecha.getMonth() + delta, 1, 12);
-const PARTES = [["Mañana", 0, 14], ["Tarde", 14, 20], ["Noche", 20, 24]];
 const precioDe = (id) => existingPlans.find((plan) => plan.id === id).precio;
 const PRECIO = { 1: precioDe("1-1"), 2: precioDe("duo") * 2 }; // en pareja, 20 € cada persona
 
-async function pedir(desde, hasta, signal) {
-  const response = await fetch(`/api/calendly/availability?start=${encodeURIComponent(new Date(desde).toISOString())}&end=${encodeURIComponent(new Date(hasta).toISOString())}`, { signal, headers: { Accept: "application/json" } });
-  if (!response.ok) throw new Error("calendario");
-  return (await response.json()).collection || [];
-}
-// Todo lo que se ve en el calendario, de una vez y siempre desde ahora.
-async function cargar(inicio, fin, signal) {
-  const tramos = [];
-  for (let t = Math.max(inicio.getTime(), Date.now() + 60_000); t < fin.getTime(); t += MAX_TRAMO) tramos.push(pedir(t, Math.min(t + MAX_TRAMO, fin.getTime()), signal));
-  return (await Promise.all(tramos)).flat()
-    .filter((x) => x.status === "available" && new Date(x.start_time) > new Date())
-    .sort((a, b) => new Date(a.start_time) - new Date(b.start_time));
-}
 // La misma hora en la página de Calendly, con los datos ya puestos.
 const enCalendly = ({ start, name, email, nota }) => {
   const q = new URLSearchParams();
@@ -48,6 +26,8 @@ const enCalendly = ({ start, name, email, nota }) => {
 
 // El calendario depende de qué día es hoy: en el HTML del build va este aviso y, en cuanto la página está lista, el calendario.
 // `personas` (1 o 2) y `plan` los guarda la página: los botones de «En pareja» y de cada plan mensual traen aquí la reserva ya marcada.
+// `hora`: la que ha tocado en «¿No encuentras un horario que te encaje?» (OtraHora.jsx), como { iso }. El calendario se abre en ella.
+// `barrio`: el que ha elegido en el buscador de grupos. Queda puesto como sitio (un parque de ese barrio) y se puede cambiar.
 // `alumno`: reserva desde Mi SML, con { nombre, email, conClases }. Ya se sabe quién es: solo elige día, hora y sitio.
 // `prueba`: no se envía nada; al terminar se lee esa frase.
 export default function Calendly({ personas, onPersonas, ...resto }) {
@@ -60,7 +40,7 @@ export default function Calendly({ personas, onPersonas, ...resto }) {
   </section>;
 }
 
-function Calendario({ elegidas, onPersonas, plan, onPlan, alumno, prueba }) {
+function Calendario({ elegidas, onPersonas, plan, onPlan, barrio = "", hora, alumno, prueba }) {
   const [month, setMonth] = useState(() => primeroDeMes(hoyEnMadrid()));
   const [slots, setSlots] = useState([]);
   const [selectedDay, setSelectedDay] = useState("");
@@ -79,6 +59,8 @@ function Calendario({ elegidas, onPersonas, plan, onPlan, alumno, prueba }) {
   const [sitio, setSitio] = useState("");
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const saltos = useRef(2); // al entrar, si este mes ya no tiene horas se pasa solo al siguiente
+  const pedida = useRef(null); // la hora que trae puesta, hasta que se abre su mes
+  const deLejos = useRef(false); // viene de más abajo de la página: hay que subir hasta el principio del formulario
   const panel = useRef(null);
   const lugar = SITIOS.find((s) => s.id === donde);
   const elPlan = planDe(plan);
@@ -86,6 +68,8 @@ function Calendario({ elegidas, onPersonas, plan, onPlan, alumno, prueba }) {
   const datos = { alumno: Boolean(alumno), plan: elPlan?.id, personas, donde, sitio: lugar ? sitio.trim() : "", name: (alumno?.nombre || name).trim(), email: (alumno?.email || email).trim(), telefono: telefono.trim() };
   const nota = notaReserva(datos);
   const esteMes = month <= primeroDeMes(hoyEnMadrid());
+  useEffect(() => { if (barrio) { setDonde("parque"); setSitio(barrio); } }, [barrio]);
+  const elegirSitio = (id) => { setDonde(id); if (sitio === barrio) setSitio(id === "parque" ? barrio : ""); }; // el barrio solo vale como parque
 
   const monthDays = useMemo(() => {
     const first = new Date(month.getFullYear(), month.getMonth(), 1);
@@ -106,32 +90,40 @@ function Calendario({ elegidas, onPersonas, plan, onPlan, alumno, prueba }) {
     cargar(new Date(a.getFullYear(), a.getMonth(), a.getDate()), new Date(b.getFullYear(), b.getMonth(), b.getDate() + 1), controller.signal)
       .then((libres) => {
         const delMes = libres.filter((x) => Number(claveDia(new Date(x.start_time)).slice(5, 7)) === month.getMonth() + 1);
+        const suya = delMes.find((x) => x.start_time === pedida.current);
+        pedida.current = null;
         if (!delMes.length && saltos.current > 0) { saltos.current -= 1; setMonth((m) => primeroDeMes(m, 1)); return; }
         saltos.current = 0;
         setSlots(libres);
-        if (delMes.length) setSelectedDay(claveDia(new Date(delMes[0].start_time))); // primer hueco ya abierto
+        if (delMes.length) setSelectedDay(claveDia(new Date((suya || delMes[0]).start_time))); // primer hueco ya abierto
+        if (suya) setSelectedSlot(suya.start_time);
         setLoading(false);
       })
       .catch((e) => { if (e.name !== "AbortError") { setSinCalendario(true); setLoading(false); } });
     return () => controller.abort();
   }, [monthDays, intento]);
 
-  const slotsByDay = useMemo(() => {
-    const map = new Map();
-    slots.forEach((slot) => { const key = claveDia(new Date(slot.start_time)); map.set(key, [...(map.get(key) || []), slot]); });
-    return map;
-  }, [slots]);
-  // Calendly ofrece una hora cada 15 minutos. De entrada se enseña la primera libre de cada hora; el resto, si se pide.
+  // Trae una hora ya elegida: se abre su mes y queda puesta, con el formulario debajo.
+  useEffect(() => { if (!hora) return; setReservado(null); pedida.current = hora.iso; deLejos.current = true; setMonth(primeroDeMes(mediodia(claveDia(new Date(hora.iso))))); setIntento((n) => n + 1); }, [hora]);
+
+  const slotsByDay = useMemo(() => porDia(slots), [slots]);
+  // De entrada se enseña la primera libre de cada hora; el resto, si se pide.
   const horas = useMemo(() => {
-    const delDia = (slotsByDay.get(selectedDay) || []).map((s) => ({ iso: s.start_time, texto: horaTexto(new Date(s.start_time)) }));
-    const cortas = delDia.filter((s, i) => i === 0 || s.texto.slice(0, 2) !== delDia[i - 1].texto.slice(0, 2));
+    const delDia = slotsByDay.get(selectedDay) || [];
+    const cortas = unaPorHora(delDia);
     const lista = todas || delDia.length <= 12 ? delDia : cortas;
-    return { hayMas: delDia.length > 12 && cortas.length < delDia.length, partes: PARTES.map(([nombre, de, a]) => [nombre, lista.filter((s) => Number(s.texto.slice(0, 2)) >= de && Number(s.texto.slice(0, 2)) < a)]).filter(([, l]) => l.length) };
+    return { hayMas: delDia.length > 12 && cortas.length < delDia.length, partes: PARTES.map(({ nombre, de, a }) => [nombre, lista.filter((s) => s.hora >= de && s.hora < a)]).filter(([, l]) => l.length) };
   }, [slotsByDay, selectedDay, todas]);
 
   // Al elegir hora (y al confirmar) el siguiente paso sale en el mismo sitio y queda a la vista.
   const paso = reservado ? "hecho" : selectedSlot ? "datos" : "";
-  useEffect(() => { if (paso) panel.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }); if (paso === "hecho") panel.current?.focus({ preventScroll: true }); }, [paso]);
+  useEffect(() => { if (selectedSlot) contar("hora"); }, [selectedSlot]);
+  useEffect(() => {
+    if (!paso) return;
+    const lejos = deLejos.current; deLejos.current = false;
+    panel.current?.scrollIntoView({ behavior: "smooth", block: lejos ? "start" : "nearest" });
+    if (lejos || paso === "hecho") panel.current?.focus({ preventScroll: true });
+  }, [paso]);
 
   const elegirDia = (key) => { setSelectedDay(key); setSelectedSlot(""); setFallo(null); setReservado(null); };
   const quitar = (iso) => setSlots((actual) => actual.filter((s) => s.start_time !== iso));
@@ -146,10 +138,10 @@ function Calendario({ elegidas, onPersonas, plan, onPlan, alumno, prueba }) {
         body: JSON.stringify({ ...datos, start_time: selectedSlot, privacyAccepted, website }),
       });
       const payload = await response.json().catch(() => ({}));
-      if (response.ok) { quitar(selectedSlot); setReservado({ ...datos, start: selectedSlot, lugar: lugarElegido(donde, datos.sitio), nota, sinNota: payload.sinNota, cambiar: payload.cambiar }); setSelectedSlot(""); return; }
+      if (response.ok) { contar("reserva"); quitar(selectedSlot); setReservado({ ...datos, start: selectedSlot, lugar: lugarElegido(donde, datos.sitio), nota, sinNota: payload.sinNota, cambiar: payload.cambiar }); setSelectedSlot(""); return; }
       setFallo({ codigo: payload.codigo || "calendly", texto: payload.error || "No se ha podido confirmar la reserva desde aquí." });
-      if (payload.codigo === "ocupada") { quitar(selectedSlot); setSelectedSlot(""); }
-    } catch { setFallo({ codigo: "calendly", texto: "No se ha podido enviar. Comprueba tu conexión y vuelve a intentarlo." }); }
+      if (payload.codigo === "ocupada") { quitar(selectedSlot); setSelectedSlot(""); } else contar("fallo");
+    } catch { contar("fallo"); setFallo({ codigo: "calendly", texto: "No se ha podido enviar. Comprueba tu conexión y vuelve a intentarlo." }); }
     finally { setBooking(false); }
   };
 
@@ -181,9 +173,9 @@ function Calendario({ elegidas, onPersonas, plan, onPlan, alumno, prueba }) {
           {loading && <p className="sml-booking__muted" role="status">Cargando las horas libres…</p>}
           {sinCalendario && <div role="alert">
             <p className="sml-booking__muted">No se ha podido cargar el calendario.</p>
-            <div className="sml-booking__salidas"><button className="sml-booking__submit" type="button" onClick={() => setIntento((n) => n + 1)}>Volver a intentarlo</button><a href={EVENTO} target="_blank" rel="noopener noreferrer">Abrir en Calendly ↗︎</a></div>
+            <div className="sml-booking__salidas"><button className="sml-booking__submit" type="button" onClick={() => setIntento((n) => n + 1)}>Volver a intentarlo</button><a href={EVENTO} target="_blank" rel="noopener noreferrer" onClick={() => contar("calendly")}>Abrir en Calendly ↗︎</a></div>
           </div>}
-          {!loading && !sinCalendario && slots.length === 0 && <p className="sml-booking__muted">No hay horas libres este mes. Prueba con el siguiente o escríbeme y buscamos una.</p>}
+          {!loading && !sinCalendario && slots.length === 0 && <p className="sml-booking__muted">No hay horas libres este mes. Prueba con el siguiente{alumno ? " o escríbeme y buscamos una" : " o dime aquí debajo cuándo puedes"}.</p>}
 
           {!loading && selectedDay && !selectedSlot && !reservado && <>
             <h3>{mayuscula(diaTexto(mediodia(selectedDay)))}</h3>
@@ -203,7 +195,7 @@ function Calendario({ elegidas, onPersonas, plan, onPlan, alumno, prueba }) {
               {[1, 2].map((n) => <label key={n}><input type="radio" name="personas" value={n} checked={personas === n} onChange={() => onPersonas(n)} /><span>{n === 1 ? "1 persona" : "2 personas"} · {PRECIO[n]}{"\u00a0"}€</span></label>)}
             </fieldset>}
             <fieldset className="sml-booking__opciones"><legend>¿Dónde entrenamos? Voy yo, en todo Madrid</legend>
-              {(alumno?.conClases ? [SIEMPRE, ...SITIOS] : SITIOS).map((s) => <label key={s.id}><input type="radio" name="donde" required value={s.id} checked={donde === s.id} onChange={() => setDonde(s.id)} /><span>{s.nombre}</span></label>)}
+              {(alumno?.conClases ? [SIEMPRE, ...SITIOS] : SITIOS).map((s) => <label key={s.id}><input type="radio" name="donde" required value={s.id} checked={donde === s.id} onChange={() => elegirSitio(s.id)} /><span>{s.nombre}</span></label>)}
             </fieldset>
             {lugar && <label>{lugar.pregunta}<input key={lugar.id} name="sitio" required minLength={3} maxLength={160} autoComplete={lugar.autocompletar} value={sitio} onChange={(e) => setSitio(e.target.value)} placeholder={lugar.ejemplo} />{lugar.ayuda && <small>{lugar.ayuda}</small>}</label>}
             {!alumno?.nombre && <label>Nombre<input name="name" autoComplete="name" required minLength={2} maxLength={120} value={name} onChange={(e) => setName(e.target.value)} placeholder="Tu nombre" /></label>}
@@ -211,7 +203,7 @@ function Calendario({ elegidas, onPersonas, plan, onPlan, alumno, prueba }) {
             {!alumno && <label>Teléfono<input name="telefono" type="tel" inputMode="tel" autoComplete="tel" required pattern="[+]?[0-9 .\(\)\-]{9,24}" title="Al menos 9 números" maxLength={24} value={telefono} onChange={(e) => setTelefono(e.target.value)} placeholder="600 000 000" /><small>Solo lo uso para esta sesión.</small></label>}
             {alumno?.nombre && alumno.email && <p className="sml-booking__foot">Va a tu nombre, {alumno.nombre}. La confirmación te llega a {alumno.email}.</p>}
             <label className="sml-booking__privacy"><input type="checkbox" required checked={privacyAccepted} onChange={(e) => setPrivacyAccepted(e.target.checked)} /><span>He leído y acepto la <a href="/privacidad" target="_blank" rel="noopener noreferrer">política de privacidad</a>.</span></label>
-            {fallo && <div className="sml-booking__error" role="alert"><p>{fallo.texto}</p>{fallo.codigo === "calendly" && <a href={enCalendly({ start: selectedSlot, name: datos.name, email: datos.email, nota })} target="_blank" rel="noopener noreferrer">Terminar en Calendly, con tu hora ya puesta ↗︎</a>}</div>}
+            {fallo && <div className="sml-booking__error" role="alert"><p>{fallo.texto}</p>{fallo.codigo === "calendly" && <a href={enCalendly({ start: selectedSlot, name: datos.name, email: datos.email, nota })} target="_blank" rel="noopener noreferrer" onClick={() => contar("calendly")}>Terminar en Calendly, con tu hora ya puesta ↗︎</a>}</div>}
             <button className="sml-booking__submit" type="submit" disabled={booking}>{booking ? "Confirmando…" : `Confirmar reserva${alumno ? "" : ` · ${PRECIO[personas]} €`}`}</button>
             <p className="sml-booking__foot">{!alumno && "Ahora no pagas nada: el pago es aparte, no online. "}Puedes cambiar la hora avisando con 24{"\u00a0"}h.</p>
           </form>}

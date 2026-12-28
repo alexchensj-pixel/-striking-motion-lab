@@ -1,5 +1,6 @@
 // POST /api/calendly/book → crea la reserva en Calendly. Calendly manda la confirmación al correo del cliente.
-import { API, cuerpo, diagnostico, enlaces, rechazo, sobraLaNota, validar } from '../../server/reserva.mjs';
+import { clasesDeGrupo } from '../../server/gruposAlmacen.js';
+import { API, cuerpo, diagnostico, enlaces, OCUPADA, rechazo, sinGrupo, sobraLaNota, validar } from '../../server/reserva.mjs';
 
 const json = (status, data) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
 
@@ -14,6 +15,8 @@ export default async (request) => {
   if (String(body?.website || '').trim()) return json(202, { ok: true });
   const datos = validar(body);
   if (datos.error) return json(400, { codigo: 'datos', error: datos.error });
+  // La página puede llevar un rato abierta y el entrenador haber puesto un grupo a esa hora.
+  if (!sinGrupo(datos.start, await clasesDeGrupo())) return json(409, OCUPADA);
 
   const pedir = async (contenido) => {
     const response = await fetch(`${API}/invitees`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(contenido) });

@@ -19,7 +19,7 @@
 :is(
   .hero h1, .method-intro h1,
   .semanas-section h2, .semanas-dame, .pricing-format-intro h3, .training-experience-heading h2, .founder-section h2, .booking-section h2, .business-section h2,
-  .semanas-titulo, .start-choice-heading h3, .subsection-title, .plan-card h3, .session-card-heading h3, .format-detail-copy h3, .kit-upsell-heading h3, .training-experience-coach-copy h3, .founder-booking-cta h3, .booking-calendar-heading h3, .faq > h3, .sml-booking__success h3, .gf__zt, .method-closing-panel h3, .method-booking-copy h3,
+  .semanas-titulo, .subsection-title, .plan-card h3, .session-card-heading h3, .format-detail-copy h3, .kit-upsell-heading h3, .training-experience-coach-copy h3, .founder-booking-cta h3, .booking-calendar-heading h3, .faq > h3, .sml-booking__success h3, .gf__zt, .method-closing-panel h3, .method-booking-copy h3,
   .semanas-fases h4, .proof-card h3, .booking-grid--secondary h3, .b2b-offer h3, .b2b-proposal h3, .training-level-heading h3, .gf__ok > strong, .method-step-text strong
 ):not(#x) {
   font-family: var(--letra-titulos) !important;
@@ -32,7 +32,7 @@
 :is(.hero h1, .method-intro h1):not(#x) { font-size: var(--titulo-portada) !important; line-height: 1.02 !important; letter-spacing: -.03em !important; }
 .method-intro h1:not(#x) { max-width: none !important; }
 :is(.semanas-section h2, .semanas-dame, .pricing-format-intro h3, .training-experience-heading h2, .founder-section h2, .booking-section h2, .business-section h2):not(#x) { max-width: none !important; font-size: var(--titulo-seccion) !important; line-height: 1.08 !important; }
-:is(.semanas-titulo, .start-choice-heading h3, .subsection-title, .plan-card h3, .session-card-heading h3, .format-detail-copy h3, .kit-upsell-heading h3, .training-experience-coach-copy h3, .founder-booking-cta h3, .booking-calendar-heading h3, .faq > h3, .sml-booking__success h3, .gf__zt, .method-closing-panel h3, .method-booking-copy h3):not(#x) { font-size: var(--titulo-bloque) !important; line-height: 1.14 !important; letter-spacing: -.022em !important; }
+:is(.semanas-titulo, .subsection-title, .plan-card h3, .session-card-heading h3, .format-detail-copy h3, .kit-upsell-heading h3, .training-experience-coach-copy h3, .founder-booking-cta h3, .booking-calendar-heading h3, .faq > h3, .sml-booking__success h3, .gf__zt, .method-closing-panel h3, .method-booking-copy h3):not(#x) { font-size: var(--titulo-bloque) !important; line-height: 1.14 !important; letter-spacing: -.022em !important; }
 :is(.semanas-fases h4, .proof-card h3, .booking-grid--secondary h3, .b2b-offer h3, .b2b-proposal h3, .training-level-heading h3, .gf__ok > strong, .method-step-text strong):not(#x) { font-size: var(--titulo-tarjeta) !important; line-height: 1.2 !important; letter-spacing: -.016em !important; }
 
 /* Con la misma letra: el puesto y la federación del entrenador, la insignia de cada plan y los rótulos del pie */
@@ -45,7 +45,7 @@
 .pricing-format-intro h3:not(#x) { margin: 20px 0 14px !important; }
 .training-experience-heading .eyebrow:not(#x) { margin-bottom: 20px !important; }
 .training-experience-heading h2:not(#x) { margin-bottom: 20px !important; }
-.start-choice-heading .eyebrow:not(#x), .b2b-case .eyebrow:not(#x) { margin-bottom: 9px !important; }
+.b2b-case .eyebrow:not(#x) { margin-bottom: 9px !important; }
 .b2b-case .subsection-title:not(#x) { margin: 0 0 10px !important; }
 :is(.session-card-heading > small, .training-experience-coach-copy > .eyebrow):not(#x) { margin-bottom: 12px !important; }
 :is(.founder-booking-cta h3, .booking-calendar-heading h3):not(#x) { margin-top: 11px !important; }

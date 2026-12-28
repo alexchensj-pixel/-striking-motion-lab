@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { deRespaldo } from './agenda.js';
 import { cuerpo, enlaces, rechazo, sobraLaNota, tramo, validar, PREGUNTA } from './reserva.mjs';
 import { lugarElegido, notaReserva } from '../src/Data/Reserva.js';
 import { existingPlans, kitInicio, packs } from '../src/Data/Programs.js';
@@ -73,7 +74,8 @@ test('después de reservar: enlaces para cambiar la hora, y solo si son de Calen
   assert.deepEqual(enlaces(null), { cambiar: undefined, cancelar: undefined });
 });
 
-// La función de verdad con un Calendly de mentira: no se crea ninguna reserva.
+// Las funciones de verdad con un Calendly de mentira: no se crea ninguna reserva. Mañana de madrugada nunca hay grupo.
+const deMadrugada = `${new Date(Date.now() + 864e5).toISOString().slice(0, 10)}T03:00:00.000Z`;
 test('función: reserva con el sitio dentro y, si Calendly no reconoce la pregunta, reserva igual y lo avisa', async () => {
   const antes = { fetch: globalThis.fetch, Netlify: globalThis.Netlify, error: console.error }; const pedidos = []; let modo = 'bien';
   globalThis.Netlify = { env: { get: () => 'token_prueba' } }; console.error = () => {};
@@ -84,11 +86,28 @@ test('función: reserva con el sitio dentro y, si Calendly no reconoce la pregun
   };
   try {
     const { default: funcion } = await import('../netlify/functions/calendly-book.mjs');
-    const pide = async (extra) => { const r = await funcion(new Request('https://sml.test/api/calendly/book', { method: 'POST', body: JSON.stringify({ ...bien, start_time: new Date(Date.now() + 864e5).toISOString(), donde: 'casa', sitio: 'Calle Mayor 1', telefono: '600000001', ...extra }) })); return [r.status, await r.json()]; };
+    const pide = async (extra) => { const r = await funcion(new Request('https://sml.test/api/calendly/book', { method: 'POST', body: JSON.stringify({ ...bien, start_time: deMadrugada, donde: 'casa', sitio: 'Calle Mayor 1', telefono: '600000001', ...extra }) })); return [r.status, await r.json()]; };
     assert.deepEqual(await pide(), [201, { ok: true, sinNota: false, cambiar: 'https://calendly.com/reschedulings/A' }]);
     assert.match(pedidos[0].questions_and_answers[0].answer, /^Sitio: en casa, Calle Mayor 1 · Teléfono: 600000001$/);
     modo = 'pregunta'; const r = await pide(); assert.deepEqual([r[0], r[1].sinNota, pedidos.length, 'questions_and_answers' in pedidos[2]], [201, true, 3, false]);
     assert.ok(sobraLaNota(400, { details: [{ parameter: 'questions_and_answers' }] }));
     assert.deepEqual(await pide({ website: 'spam' }), [202, { ok: true }]); assert.equal(pedidos.length, 3);
+  } finally { globalThis.fetch = antes.fetch; globalThis.Netlify = antes.Netlify; console.error = antes.error; }
+});
+
+test('horario: las horas que chocan con una clase de grupo no se ofrecen ni se pueden reservar', async () => {
+  const antes = { fetch: globalThis.fetch, Netlify: globalThis.Netlify, error: console.error }; let pedidos = 0;
+  globalThis.Netlify = { env: { get: () => 'token_prueba' } }; console.error = () => {};
+  const clase = deRespaldo().find((c, _, todas) => c.inicio > Date.now() + 864e5 && todas.every((x) => x === c || x.acaba <= c.inicio - 36e5 || x.inicio >= c.acaba)); // con la hora de antes libre
+  const [antesDe, encima, casi, despues] = [clase.inicio - 36e5, clase.inicio, clase.acaba - 9e5, clase.acaba].map((t) => new Date(t).toISOString());
+  globalThis.fetch = async (url) => { pedidos += 1; assert.ok(String(url).startsWith('https://api.calendly.com/')); return Response.json({ collection: [antesDe, encima, casi, despues].map((start_time) => ({ start_time, status: 'available', invitees_remaining: 1 })) }); };
+  try {
+    const { default: horas } = await import('../netlify/functions/calendly-availability.mjs');
+    const { default: reservar } = await import('../netlify/functions/calendly-book.mjs');
+    const r = await horas(new Request(`https://sml.test/api/calendly/availability?start=${antesDe}&end=${despues}`));
+    const quedan = (await r.json()).collection;
+    assert.deepEqual([r.status, quedan.some((h) => [encima, casi].includes(h.start_time)), quedan[0]], [200, false, { start_time: antesDe, status: 'available' }]);
+    const choca = await reservar(new Request('https://sml.test/api/calendly/book', { method: 'POST', body: JSON.stringify({ ...bien, start_time: casi }) }));
+    assert.deepEqual([choca.status, (await choca.json()).codigo, pedidos], [409, 'ocupada', 1]); // a Calendly ni se le pregunta
   } finally { globalThis.fetch = antes.fetch; globalThis.Netlify = antes.Netlify; console.error = antes.error; }
 });

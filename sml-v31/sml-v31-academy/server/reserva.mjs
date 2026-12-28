@@ -19,6 +19,10 @@ export function tramo(inicio, fin, ahora = Date.now()) {
   return { start: new Date(start), end: new Date(hasta) };
 }
 
+// Una sesión privada dura 60 minutos. No se ofrece si coincide con una clase de grupo (server/agenda.js): el entrenador no puede estar en dos sitios.
+const SESION = 60 * 60_000;
+export const sinGrupo = (inicio, clases) => { const t = new Date(inicio).getTime(); return !clases.some((c) => t < c.acaba && t + SESION > c.inicio); };
+
 const limpio = (v, max) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, max);
 // Lo que manda el formulario, limpio. { error } con una frase para el cliente si falta algo.
 // El sitio y el teléfono los exige el formulario; aquí, si no vienen, no se pierde la reserva.
@@ -52,11 +56,12 @@ const partes = (payload) => (Array.isArray(payload?.details) ? payload.details.s
 // Calendly no reconoce la pregunta (por ejemplo, si se cambia su texto): se reserva igual, sin esa nota.
 export const sobraLaNota = (status, payload) => status === 400 && partes(payload).some((d) => /question/i.test(d.parameter));
 
+export const OCUPADA = { codigo: 'ocupada', error: 'Esa hora acaba de ocuparse. Elige otra.' };
 // Rechazo de Calendly → frase para el cliente, sin texto técnico. `codigo` le dice a la web qué ofrecer después.
 export function rechazo(status, payload) {
   const detalle = partes(payload);
   if (detalle.some((d) => /start_time/.test(d.parameter) || d.code === 'already_filled') || status === 404 || status === 409) {
-    return { codigo: 'ocupada', error: 'Esa hora acaba de ocuparse. Elige otra.' };
+    return OCUPADA;
   }
   if (detalle.some((d) => /email/.test(d.parameter))) return { codigo: 'datos', error: 'Revisa tu correo: ahí te llega la confirmación.' };
   return { codigo: 'calendly', error: 'No se ha podido confirmar la reserva desde aquí.' };

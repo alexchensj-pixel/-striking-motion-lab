@@ -43,3 +43,10 @@ export function mejora(fallo, ahora, antes) {
   const cada = (q, veces) => (veces ? Math.max(1, Math.round(q.dura / veces)) : null); const a = cada(previo, v), b = cada(ahora, n);
   return { antes: a, ahora: b, mejor: b === null || b >= a * 1.25 };
 }
+
+// Qué ha cambiado del primer vídeo analizado al último: lo que entonces se le repetía, si esa parte del cuerpo se ve en los dos. Los que repasa él mismo no se cuentan por segundos.
+export function cambios(clases = []) {
+  const medidas = clases.filter((c) => !c.aMano && c.dura >= 5), [ultima] = medidas, primera = medidas.at(-1); if (medidas.length < 2) return null;
+  const lista = Object.entries(primera.veces || {}).filter(([f, n]) => n > 1 && ultima.ven.includes(FALLOS[f].parte)).map(([fallo]) => ({ fallo, ...mejora(fallo, ultima, [primera]) })).sort((a, b) => b.mejor - a.mejor);
+  return lista.length ? { de: primera.fecha, a: ultima.fecha, dura: ultima.dura, lista } : null;
+}

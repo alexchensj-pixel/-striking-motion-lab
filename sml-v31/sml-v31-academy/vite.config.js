@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { readFileSync } from 'node:fs';
+import { deRespaldo } from './server/agenda.js';
 import { agregar, atenderSolicitud, calendario, misPlazas } from './server/demand.js';
 import { atender, cabeceras } from './server/miSml.js';
 import { configurado, crearVerificador } from './server/miSmlAuth.js';
@@ -8,18 +9,20 @@ import * as airtable from './server/miSmlAirtable.js';
 import { existingPlans, packs } from './src/Data/Programs.js';
 
 // Solo `npm run dev`: API de demanda EN MEMORIA con la misma lógica que la función de Netlify (server/demand.js).
-// Empieza vacía y se pierde al reiniciar. No carga datos de ejemplo. En producción se usa netlify/functions/grupos.mjs.
+// Empieza vacía y se pierde al reiniciar. No carga datos de ejemplo ni lee Google: usa los grupos de respaldo. En producción se usa netlify/functions/grupos.mjs.
 const devGrupos = () => {
   let registros = [];
-  const almacen = { leer: async () => registros, escribir: async (r) => { registros = r; } };
+  let horas = [];
+  const almacen = { leer: async () => registros, escribir: async (r) => { registros = r; }, clases: async () => deRespaldo(), fijas: async () => ({}), horas: async () => horas, guardarHoras: async (h) => { horas = h; } };
   const send = (res, status, data) => { res.statusCode = status; res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(data)); };
   return {
     name: 'sml-dev-grupos',
     configureServer(server) {
+      server.middlewares.use('/api/visitas', (req, res) => { req.resume(); res.statusCode = 204; res.end(); }); // aquí las visitas no se cuentan
       server.middlewares.use('/api/grupos', (req, res) => {
         const q = new URL(req.url || '/', 'http://local').searchParams; const clase = q.get('clase');
-        if (req.method === 'GET' && clase) { const ics = calendario(clase, { llave: q.get('plaza'), origen: `http://${req.headers.host}` }); if (!ics) return send(res, 404, { error: 'Esa clase no existe.' }); res.setHeader('content-type', 'text/calendar; charset=utf-8'); return res.end(ics); }
-        if (req.method === 'GET') return send(res, 200, { ...agregar(registros), mias: misPlazas(registros, (q.get('plazas') || '').split(',')) });
+        if (req.method === 'GET' && clase) { const ics = calendario(clase, { clases: deRespaldo(), llave: q.get('plaza'), origen: `http://${req.headers.host}` }); if (!ics) return send(res, 404, { error: 'Esa clase no existe.' }); res.setHeader('content-type', 'text/calendar; charset=utf-8'); return res.end(ics); }
+        if (req.method === 'GET') return send(res, 200, { ...agregar(registros, { clases: deRespaldo() }), mias: misPlazas(registros, (q.get('plazas') || '').split(','), deRespaldo()) });
         if (req.method !== 'POST') return send(res, 405, { error: 'Método no permitido.' });
         let raw = '';
         req.on('data', (c) => { raw += c; });

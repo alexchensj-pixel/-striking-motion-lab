@@ -1,6 +1,7 @@
-import './method-page.css';
 import React, { useEffect, useRef, useState } from 'react';
-import { advisorySubstages, evaluacionInicial, waLink } from '../Data/Content.js';
+import { advisorySubstages, evaluacionInicial } from '../Data/Content.js';
+import { contarVisita } from '../Data/visita.js';
+import { Cabecera, Pie } from './PaginaAparte.jsx';
 
 const spatialEvaluationText = 'No es una clase de prueba: es una sesión privada para analizar tu punto de partida, observar cómo te mueves y definir qué necesitas trabajar.';
 const methodStepMedia = [
@@ -36,6 +37,7 @@ function DeferredMethodVideo({ media }) {
 
 export default function MethodPage() {
   const [activeMethodIndex, setActiveMethodIndex] = useState(0);
+  useEffect(() => contarVisita(), []);
   const selectMethodTab = (event, index) => {
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();
@@ -45,16 +47,7 @@ export default function MethodPage() {
     }
   };
   return <>
-    <a className="skip-link" href="#metodo">Saltar al método</a>
-    <header className="topbar method-page-topbar">
-      <a className="brand" href="/" aria-label="Volver al inicio">
-        <span className="brand-mark">S<span>/</span>ML</span>
-        <span className="brand-caption">STRIKING MOTION LAB<br/>MADRID</span>
-      </a>
-      <nav className="nav" aria-label="Navegación">
-        <a href="/">Inicio</a><a href="/#entrenamiento">Precios</a><a className="method-nav-reservar" href="/#calendario">Reservar</a>
-      </nav>
-    </header>
+    <Cabecera saltar="Saltar al método" a="metodo" />
     <main className="method-page-main">
       <section className="spatial-chapter spatial-chapter--method">
           <div id="metodo" className="method-section journey-section">
@@ -98,11 +91,6 @@ export default function MethodPage() {
 </section>
 
     </main>
-    <footer className="site-footer method-page-footer">
-      <a href="/">← Volver al inicio</a>
-      <a href={waLink('Hola, he visto cómo entrenáis y quiero preguntar por una primera sesión.')} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      <a href="/privacidad">Privacidad</a>
-      <a href="/aviso-legal">Aviso legal</a>
-    </footer>
+    <Pie mensaje="Hola, he visto cómo entrenáis y quiero preguntar por una primera sesión." />
   </>;
 }

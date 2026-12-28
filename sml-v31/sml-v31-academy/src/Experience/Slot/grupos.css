@@ -14,6 +14,14 @@
 .gf__grid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 20px clamp(20px,3vw,40px); align-items: start; }
 .gf__mapWrap, .gf__panel { display: grid; gap: 12px; align-content: start; min-width: 0; }
 
+/* Tu barrio, escrito: se toca uno de los que salen debajo */
+.gf__buscar input::placeholder { color: rgba(255,255,255,.6); }
+.gf__sugeridos { display: grid; gap: 4px; }
+.gf .gf__sugeridos button { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 10px 12px; box-sizing: border-box; border: 1px solid var(--gf-linea); border-radius: 4px; background: rgba(255,255,255,.05); text-align: left; }
+.gf .gf__sugeridos button:hover { border-color: var(--orange); }
+.gf__sugeridos b { color: #fff; }
+.gf__sugeridos small { color: #b9bfc9; font-size: 13px; text-align: right; }
+
 /* Mapa */
 .gf__map { display: block; width: 100%; height: auto; }
 .gf__zone { cursor: pointer; outline: none; }
@@ -89,6 +97,8 @@
 .gf__chips button { min-height: 44px; border: 1px solid rgba(255,255,255,.3); border-radius: 4px; font-size: 15px; }
 .gf__dias, .gf__f--ancho { grid-column: 1 / -1; }
 .gf__chips--dias { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.gf__chips--tres { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.gf__chips--horas { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
 .gf__chips--dias button { padding: 4px; line-height: 1.2; }
 .gf__chips--dias button small { display: block; font-size: 12px; }
 .gf .gf__chips--dias button:disabled { opacity: .5; cursor: default; }
@@ -102,9 +112,9 @@
 
 @media (max-width: 900px) {
   .gf__grid { grid-template-columns: minmax(0,1fr); }
-  .gf__panel { scroll-margin-top: 92px; }
 }
 @media (max-width: 760px) {
+  .gf__panel { scroll-margin-top: -66px; } /* la página deja 90px para la cabecera, que en el móvil no se queda fija: así el grupo se ve entero, con su botón */
   .gf__zn { font-size: 4.6px; stroke-width: 1.4px; }
   .gf__districtPicker { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .gf__rowMain { grid-template-columns: minmax(0,1fr); }

@@ -154,15 +154,28 @@ Todos los archivos presentes están referenciados desde `Data/Media.js` o el 3D.
 | Entrenamiento | `Video/entrenamiento/{sala,exterior}.mp4` + pósters | `EnPractica` (se detectan por nombre) |
 Preparar clips nuevos: `scripts/prepare-media.sh` (requiere ffmpeg). `Assets/3D` y `Assets/Audio` están vacíos (sin uso).
 
-## 10. Grupos reducidos (backend)
+## 10. Grupos, horario y visitas (backend)
 Nadie tiene que escribir por WhatsApp: todo se cierra en la web.
-- **Grupo abierto** (`GRUPOS_ACTIVOS` en `Data/Grupos.js`): `Experience/Slot/Apuntarse.jsx`. Eliges día y dejas nombre y contacto. Quien se apunta recibe la llave de su plaza (`Data/misPlazas.js`, en su dispositivo, y en el enlace de su calendario: `/?plaza=…`): con ella vuelve, cambia de día o la deja libre.
-- **Plazas de cada día** = capacidad − gente fija − apuntados. La gente fija la pone el entrenador en su panel de MI SML (`Client/GruposAdmin.jsx` → `/api/mi-sml/admin/groups`, `server/gruposPanel.js`), donde también ve quién viene cada día.
-- **CRM**: cada alta, cambio o baja se anota sola en Airtable, tabla `Contactos` (`server/gruposCrm.js`). Si no responde, espera y se reintenta.
 
-Zona sin grupo, por demanda acumulada: `Experience/Slot/GrupoFinder.jsx` → `Data/gruposApi.js` → `/api/grupos` (`netlify/functions/grupos.mjs`, Netlify Blobs). Lógica única en `server/demand.js`
-(clave = barrio + día + franja + frecuencia; capacidad 4). Estados `abierto` (<4), `completo` (4/4, pendiente de SML), `confirmado` (lo marca SML). `GET` solo devuelve demanda agregada.
-Marcar un grupo por formar como confirmado: definir `SML_ADMIN_TOKEN` en Netlify; `GET /api/grupos?vista=admin` (cabecera `x-sml-admin`) y `PUT {clave, confirmado}`. En `npm run dev` la API es en memoria y empieza vacía.
+**El horario sale de Google Calendar.** El entrenador tiene un calendario aparte, público y sin nombres de alumnos, «Grupos SML». Lo que pone ahí (sitio, día, hora y repetición) es lo que ofrece la web: si mueve o quita una clase, la web cambia sola en unos minutos.
+- `server/agenda.js` lee ese calendario por su dirección pública (.ics), sin claves. Su identificador va en la constante `CALENDARIO`; vacía, se ofrecen los grupos de `RESPALDO`, los mismos que salen si Google no responde y no queda copia.
+- Las horas de los grupos dejan de ofrecerse para las sesiones individuales (`server/reserva.mjs`).
+- «N plazas» en el título o la descripción cambia el tamaño de ese grupo; si no pone nada, son 4. El título no se enseña.
+
+**Altas** (`/api/grupos`, `netlify/functions/grupos.mjs`; lógica en `server/demand.js`, guardado en Netlify Blobs con `server/gruposAlmacen.js`):
+- **Grupo abierto**: `Experience/Slot/GruposAbiertos.jsx` y `Apuntarse.jsx`. Eliges día y dejas nombre y contacto. Quien se apunta recibe la llave de su plaza (`Data/misPlazas.js`, en su dispositivo, y en el enlace de su calendario: `/?plaza=…`): con ella vuelve, cambia de día o la deja libre. Si el entrenador mueve la clase, ahí ve el cambio.
+- **Barrio sin grupo**: `Experience/Slot/GrupoFinder.jsx`. Se busca el barrio por su nombre (`Data/Barrios.js`) o en el mapa y se dejan los días y la hora. Quien coincide en barrio, día y hora se junta; con 3 personas (`ABRE`, en `Data/Grupos.js`) el entrenador abre el grupo. Cada uno puede invitar a su gente: `/?grupo=zona|día|hora`.
+- **Ninguna hora individual le va bien**: `Experience/Reserva/OtraHora.jsx`, debajo del calendario. Dice qué días puede y se le enseñan las horas libres de esos días; si ninguna le sirve, deja su contacto.
+- `GET` solo devuelve clases y demanda sumada: nunca un nombre ni un contacto.
+
+**Plazas de cada día** = tamaño del grupo − gente fija − apuntados. La gente fija la pone el entrenador en su panel de MI SML (`Client/GruposAdmin.jsx` → `/api/mi-sml/admin/groups`, `server/gruposPanel.js`), donde también ve quién viene cada día, quién busca hora y a quién avisar si una clase ha cambiado, con el mensaje escrito.
+**CRM**: cada alta, cambio o baja se anota sola en Airtable, tabla `Contactos` (`server/gruposCrm.js`). Si no responde, espera y se reintenta.
+
+**De la visita a la reserva** (`/api/visitas`, `server/visitas.js`; el entrenador lo ve en `Client/Visitas.jsx`): cuánta gente entra, llega a los precios, mira el calendario, elige hora y reserva. Sin cookies, sin IP y sin guardar nada en el dispositivo de quien entra (`Data/visita.js`). Se cuentan la portada, el método y la página de San Blas-Canillejas; quien pasa de una a otra cuenta una vez. Las vistas previas van aparte.
+
+**Página de un barrio**: `/muay-thai-san-blas-canillejas/` (`Spatial/SanBlasPage.jsx`), con su grupo y una foto de allí. Solo la tiene un barrio con contenido propio: Google penaliza las páginas casi iguales en las que solo cambia el nombre. Una nueva se añade en `src/main.jsx`, `src/servidor.jsx`, `scripts/generate-route-seo.mjs`, `public/sitemap.xml` y `CUENTAN` (`Data/visita.js`).
+
+En `npm run dev` todo esto es en memoria y empieza vacío.
 
 ## 11. Estado de cada módulo
 | Módulo | Estado |
@@ -170,9 +183,9 @@ Marcar un grupo por formar como confirmado: definir `SML_ADMIN_TOKEN` en Netlify
 | Inicio + Bridge + Explore | Completo (flujo de selección, 3D, cámara, responsive). |
 | Método | Completo (escritorio con pin, móvil en flujo). |
 | Entrenamiento | Completo, incluida la máquina híbrida (tambor, palanca, clic y piloto responden a +/−). |
-| Grupos reducidos | Completo: alta, cambio de día, baja, plazas, CRM y panel del entrenador. `SML_ADMIN_TOKEN` solo hace falta para confirmar grupos por formar. |
+| Grupos reducidos | Completo: horario desde Google Calendar, alta, cambio de día, baja, plazas, barrios, CRM y panel del entrenador. Falta poner el identificador del calendario en `CALENDARIO` (`server/agenda.js`). |
 | Sobre Chen | Completo. |
-| Reserva | Completo (Calendly inline; confirmación por `postMessage`). |
+| Reserva | Completo: calendario propio sobre Calendly (`Experience/Reserva/Calendly.jsx`, `server/reserva.mjs`) y «¿No encuentras un horario que te encaje?» debajo. |
 | Experiences / B2B | Completo con el único caso documentado; el resto de datos del caso no se inventa (`null`). |
 | Footer, legales, CTA fijo | Completo. |
 
@@ -203,7 +216,7 @@ NAVEGADOR → MI SML → clientApi.js → GET /api/mi-sml/me → valida la sesi�
 - **Una sola capa en el frontend** (`clientApi.js`): habla solo con `/api/mi-sml/me`, con el token en la cabecera `Authorization` (nunca en la URL).
 - **Variables** (ver `.env.example`): públicas `VITE_AUTH0_DOMAIN`, `VITE_AUTH0_CLIENT_ID`, `VITE_AUTH0_AUDIENCE`; de servidor (sin `VITE_`) `AUTH0_DOMAIN`, `AUTH0_AUDIENCE`. Sin secretos en el navegador.
 - **Auth0 (externo)**: aplicación SPA con *Allowed Callback URLs*, *Allowed Logout URLs* y *Allowed Web Origins* = `https://<dominio>/mi-sml` (y `http://localhost:5173/mi-sml`); una **API** registrada con su *Identifier* (= audiencia) y algoritmo RS256. Recomendado un dominio propio de Auth0 (restauración silenciosa de sesión en Safari/Firefox).
-- **Pantallas**: `MiSMLDashboard` (la ficha: la del alumno y la del entrenador), `LearnerExperience` (entrenador IA), `Rutina`, `Demo3D`. El diseño está en `miSml.css` y `learner-experience.css`; lo añadido después, en `mejoras.css`.
+- **Pantallas**: `MiSMLDashboard` (la ficha: la del alumno y la del entrenador), `clase/Clase.jsx` («Analiza tu clase»: el vídeo se mira en el propio dispositivo y no sale de él; `clase/Comparar.jsx` pone el primero y el último a la vez), `LearnerExperience` (entrenador IA), `Rutina`, `Demo3D`. El diseño está en `miSml.css` y `learner-experience.css`; lo añadido después, en `mejoras.css`.
 - **Para verla sin entrar**: `/mi-sml?ejemplo` y `/mi-sml?ejemplo=nuevo`, con datos inventados. Solo en las vistas previas y en local.
 - **Pruebas**: `npm run test:mi-sml` (lógica de autorización, sin red ni dependencias) y `npm run test:mi-sml-all` (todas).
 

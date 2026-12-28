@@ -52,6 +52,7 @@ export const existingPlans = [
   },
   {
     id: 'grupo', tipo: 'formato', nombre: 'Grupo reducido', precio: 15, unidad: '€ / sesión', desde: 'desde 55€/mes',
+    alMes: [55, 95], // con 1 y con 2 días por semana
     texto: 'Entrenamiento en grupos pequeños, máximo 4 personas, con más interacción sin perder la corrección individual. Si hay demanda en tu zona, podemos crear un grupo ahí.',
   },
   {

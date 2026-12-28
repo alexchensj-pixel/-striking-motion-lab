@@ -1,5 +1,5 @@
 // Después de `vite build`: deja cada página con su propio HTML.
-//  · La portada y /metodo llevan ya escrito su contenido: se leen antes de que cargue nada más y Google lo ve todo.
+//  · La portada, /metodo y la página de un barrio llevan ya escrito su contenido: se leen antes de que cargue nada más y Google lo ve todo.
 //  · Cada página tiene su título, su descripción y su imagen al compartir.
 //  · Mi SML y las páginas legales tienen un HTML sin contenido de la portada y fuera de los buscadores.
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -83,6 +83,15 @@ await guardar('dist/metodo/index.html', conContenido(precarga(cabecera({
   imagen: '/compartir-metodo.jpg',
   imagenAlt: 'Sesión individual con guantes y manoplas en un parque de Madrid.',
 }), clave('src/Spatial/MethodPage.jsx'), ['dm-sans', 'inter-tight-800']), '/metodo'));
+
+await guardar('dist/muay-thai-san-blas-canillejas/index.html', conContenido(precarga(cabecera({
+  ruta: '/muay-thai-san-blas-canillejas/',
+  titulo: 'Muay Thai y boxeo en San Blas-Canillejas, Madrid | SML',
+  descripcion: 'Entrena junto al Estadio Metropolitano en un grupo de 4 personas como máximo, 15 € la sesión y desde cero. O a solas con el entrenador, en tu barrio.',
+  tituloCompartir: 'Muay Thai y boxeo junto al Metropolitano | Striking Motion Lab',
+  imagen: '/compartir-san-blas.jpg',
+  imagenAlt: 'Entrenamiento con manoplas en el césped, con el Estadio Metropolitano al fondo.',
+}), clave('src/Spatial/SanBlasPage.jsx'), ['dm-sans', 'inter-tight-800']), '/muay-thai-san-blas-canillejas'));
 
 await guardar('dist/academia/index.html', cabecera({
   ruta: '/academia/',

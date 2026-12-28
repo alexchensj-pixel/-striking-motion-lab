@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cambia, VACIO } from './entreno.js';
-import { FALLOS, mejora, NOMBRES, ORDEN, paraGuardar, PARTES, resumen } from '../src/Client/clase/fallos.js';
+import { cambios, FALLOS, mejora, NOMBRES, ORDEN, paraGuardar, PARTES, resumen } from '../src/Client/clase/fallos.js';
 import { mide } from '../src/Client/clase/medir.js';
 import { gente, PT, seguidor, tronco } from '../src/Client/clase/seguir.js';
 
@@ -66,6 +66,14 @@ test('se puede quitar un momento que no era, y dice si va a mejor', () => {
   const antes = [{ dura: 40, ven: ['manos'], veces: { guardia: 10 } }], ahora = (n) => ({ dura: 40, ven: ['manos'], veces: n ? { guardia: n } : {} });
   assert.deepEqual(mejora('guardia', ahora(2), antes), { antes: 4, ahora: 20, mejor: true }); assert.equal(mejora('guardia', ahora(0), antes).mejor, true); assert.equal(mejora('guardia', ahora(10), antes).mejor, false);
   assert.equal(mejora('cruzar', ahora(0), antes), null); assert.equal(mejora('guardia', ahora(3), []), null); // si antes no se veía o no pasaba, no se compara
+});
+
+test('lo que ha cambiado del primer vídeo al último: solo lo que se repetía y se ve en los dos', () => {
+  const c = (dia, dura, ven, veces, mas = {}) => ({ fecha: `2026-12-${dia}T10:00:00.000Z`, dura, ven, veces, primero: null, ...mas });
+  const primera = c('01', 40, ORDEN, { guardia: 8, llegar: 4, cruzar: 5, juntos: 1 }), medio = c('10', 40, ORDEN, { guardia: 20 }), ultima = c('20', 60, ['manos', 'cuerpo'], { llegar: 6 });
+  assert.deepEqual(cambios([ultima, medio, primera]), { de: primera.fecha, a: ultima.fecha, dura: 60, lista: [{ fallo: 'guardia', antes: 5, ahora: null, mejor: true }, { fallo: 'llegar', antes: 10, ahora: 10, mejor: false }] });
+  assert.equal(cambios([ultima]), null); assert.equal(cambios([]), null); assert.equal(cambios([ultima, { ...primera, aMano: true }]), null); // con uno solo, o repasados a mano, no hay con qué comparar
+  assert.equal(cambios([ultima, c('01', 40, ORDEN, { juntos: 1 })]), null);
 });
 
 test('lo que sale del análisis es justo lo que acepta el servidor', () => {

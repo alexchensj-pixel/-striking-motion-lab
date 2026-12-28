@@ -5,7 +5,7 @@ import { escrito, TODOS } from '../src/Client/entrenador/combos.js';
 
 export const RUTA_ENTRENO = '/api/mi-sml/entreno';
 export const VACIO = { clases: [], combos: {}, va: null, sesiones: 0, ultima: null }; // `va`: el último combo nuevo que ha trabajado
-const CLASES = 20; // los últimos vídeos; los de antes se olvidan solos
+const CLASES = 20; // el primer vídeo, para ver cuánto ha cambiado, y los últimos; los de en medio se olvidan solos
 const entero = (v, min, max) => (Number.isInteger(v) && v >= min && v <= max ? v : null);
 const esFecha = (v, ahora) => typeof v === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d{1,3})?Z$/.test(v) && Date.parse(v) <= Date.parse(ahora) + 864e5;
 
@@ -19,7 +19,11 @@ function clase(c, ahora) {
 // Un cambio: { clase } guarda lo que ha salido en un vídeo (con la misma fecha, lo corrige); { combos, nuevo, sesion } apunta lo que ha entrenado. Si no es válido, null.
 export function cambia(antes, cambio, ahora = new Date().toISOString()) {
   const e = { ...VACIO, ...antes }; if (!cambio || typeof cambio !== 'object') return null;
-  if (cambio.clase) { const c = clase(cambio.clase, ahora); return c && { ...e, clases: [c, ...e.clases.filter((x) => x.fecha !== c.fecha)].sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, CLASES) }; }
+  if (cambio.clase) {
+    const c = clase(cambio.clase, ahora); if (!c) return null;
+    const todas = [c, ...e.clases.filter((x) => x.fecha !== c.fecha)].sort((a, b) => b.fecha.localeCompare(a.fecha));
+    return { ...e, clases: todas.filter((_, i) => i < CLASES - 1 || i === todas.length - 1) };
+  }
   if (!Array.isArray(cambio.combos) || !cambio.combos.length || cambio.combos.length > 30 || cambio.combos.some((id) => !TODOS.some((c) => c.id === id)) || (cambio.nuevo && !cambio.combos.includes(cambio.nuevo))) return null;
   const combos = { ...e.combos }; new Set(cambio.combos).forEach((id) => { combos[id] = { veces: (combos[id]?.veces || 0) + 1, fecha: ahora }; });
   return { ...e, combos, va: cambio.nuevo || e.va, sesiones: e.sesiones + (cambio.sesion === true ? 1 : 0), ultima: ahora };

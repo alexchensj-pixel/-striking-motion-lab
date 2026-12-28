@@ -158,7 +158,7 @@ export function ClientView({ client, admin = false, soloVer = false, ejemplo, on
       <article className="msml__metric"><span className="msml__eyebrow">ESTADO DEL PAGO</span><strong>{client.pago?.estado || 'Por confirmar'}</strong><small>{Number(client.pago?.importePendiente || 0) > 0 ? `Pendiente: ${Number(client.pago.importePendiente).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })}` : /pagad/i.test(client.pago?.estado || '') ? 'Sin importes pendientes' : 'Consulta aquí cualquier actualización con tu entrenador'}</small></article>
     </div>
     {!admin && sinGuardar && <div className="msml__note" role="alert">No se ha podido guardar lo último que has hecho.<button type="button" className="msml__btn msml__btn--ghost msml__refresh" onClick={reintenta}>Volver a guardar</button></div>}
-    {!admin && <Clase clases={entreno.clases} alGuardar={(clase) => apunta({ clase })} alBorrar={borra} alEntrenar={entrena} />}
+    {!admin && <Clase clases={entreno.clases} conClases={conClases} alReservar={client.enGrupo ? null : () => setReserva(reserva + 1)} alGuardar={(clase) => apunta({ clase })} alBorrar={borra} alEntrenar={entrena} />}
     {!admin && <Entrenador entreno={entreno} pide={pide} alEntrenar={apunta} />}
     {admin && client.entreno && <Hecho entreno={entreno} />}
     {!admin && !soloVer && <LearnerExperience disciplina={sessionReports[0]?.disciplina} nivel={rutinas[0]?.nivel} enVideo={Boolean(enVideo)} ejemplo={ejemplo} onSessionEnded={onSessionEnded} />}

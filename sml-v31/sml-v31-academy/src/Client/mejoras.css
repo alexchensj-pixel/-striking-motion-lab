@@ -58,6 +58,18 @@
 .msml__apuntados-seguro{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .msml__apuntados-seguro small{flex:1 1 100%}
 @media(min-width:700px){.msml__apuntados-seguro small{flex:none}}
+.msml__apuntados-aviso{margin:10px 0 0;padding:10px 14px;border-left:3px solid #e05a2b;border-radius:0 10px 10px 0;background:rgba(224,90,43,.1);color:#f2f3f5;font-size:.92rem;line-height:1.45}
+/* Panel del entrenador: de la visita a la reserva. Una barra por paso, todas desde el mismo borde y con su cifra al lado */
+.msml__periodo{display:flex;gap:6px}
+.msml__periodo button{min-height:44px;padding:8px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:none;color:#f2f3f5;font:inherit;font-size:.85rem;white-space:nowrap;cursor:pointer}
+.msml__periodo button[aria-pressed=true]{border-color:#e05a2b;background:rgba(224,90,43,.16)}
+.msml__camino{display:grid;gap:14px;margin:18px 0;padding:0;list-style:none}
+.msml__camino li{display:grid;grid-template-columns:1fr auto;gap:6px 14px;color:#d8dade;line-height:1.3}
+.msml__camino b{color:#fff;font-variant-numeric:tabular-nums}
+.msml__camino li>i{grid-column:1/-1;height:10px;background:rgba(255,255,255,.07)}
+.msml__camino i>i{display:block;height:100%;min-width:2px;border-radius:0 4px 4px 0;background:#e05a2b}
+.msml__camino-mas{display:grid;gap:5px;margin:14px 0 0;padding:0;list-style:none;color:#a6a8ad;font-size:.92rem;line-height:1.5}
+@media(min-width:900px){.msml__camino li{grid-template-columns:190px 1fr 52px;align-items:center}.msml__camino li>i{grid-column:2;grid-row:1}.msml__camino b{grid-column:3;text-align:right}}
 
 
 /* Analiza tu clase */
@@ -125,6 +137,23 @@
 .msml__anterior li strong{font-size:.96rem;font-weight:600;line-height:1.35}
 .msml__anterior li small{display:block;margin-top:4px;color:#a6a8ad;font-size:.84rem;font-weight:400;line-height:1.4}
 .msml__repaso{display:grid;gap:12px}
+/* Uno de sus primeros vídeos al lado de uno de ahora */
+.msml__cambio{display:grid;justify-items:start;gap:14px;margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+.msml__lados{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;max-width:640px;margin-inline:auto}
+.msml__lado{display:grid;align-content:start;gap:4px;min-width:0}
+.msml__lado .msml__quita{display:grid;place-items:center}
+.msml__hueco{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;width:100%;padding:14px;border:1px dashed rgba(232,90,36,.5);border-radius:14px;background:#0f1216;color:#f08b62;font:inherit;text-align:center;cursor:pointer}
+.msml__hueco.msml__elegir{position:absolute}
+.msml__hueco b{color:#f2f3f5;font-weight:600;line-height:1.4}
+.msml__clase-marca.is-antes{background:#d8dade}
+.msml__empieza{display:grid;gap:4px;width:100%;max-width:640px;margin-inline:auto}
+.msml__empieza>div{display:grid;grid-template-columns:52px 44px minmax(0,1fr) 44px 4ch;align-items:center;gap:6px;color:#c0c3ca;font:.78rem var(--font-mono,monospace)}
+.msml__empieza button{height:44px;padding:0;border:0;background:none;color:#f2f3f5;font-size:1.5rem;line-height:1;cursor:pointer}
+.msml__empieza input{width:100%;height:36px;margin:0;accent-color:var(--msml-orange);color-scheme:dark}
+.msml__cambios{display:grid;gap:10px}
+.msml__cambios strong{font-weight:600}
+@media(max-width:699px){.msml__lados.is-apaisado{grid-template-columns:1fr}}
+@media(min-width:700px){.msml__lados.is-apaisado{max-width:none}}
 .msml__repaso h4{margin:0;font-size:1.2rem;line-height:1.3}
 .msml__repaso-modo{display:flex;align-items:center;justify-content:space-between;white-space:nowrap;color:#a6a8ad;font:.78rem var(--font-mono,monospace)}
 
