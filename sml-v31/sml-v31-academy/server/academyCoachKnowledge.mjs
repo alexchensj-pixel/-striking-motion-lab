@@ -14,34 +14,25 @@ const TRAINER_CUES = [
   },
 ];
 
+const MAXIMO = 10500; // letras que se le pasan en cada pregunta
+
+// Palabras de la pregunta que están en todas las lecciones y no dicen cuál es: «¿para qué sirve…?», «¿cuándo se usa…?».
+const VACIAS = new Set('que para como cuando con los las del una uno por sin mas muy sirve hace hago uso usa puedo hay esta este'.split(' '));
 const normalize = (value) => String(value || '')
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .toLowerCase().replace(/[^a-z0-9ñ ]/g, ' ')
-  .split(/\s+/).filter((word) => word.length > 2);
+  .split(/\s+/).filter((word) => word.length > 2 && !VACIAS.has(word));
 
+// Las palabras por las que se encuentra una lección: lo que explica, no los consejos de práctica.
 function lessonText(lesson) {
-  return [lesson.title, lesson.short, lesson.objective, lesson.foundation,
+  return [lesson.title, lesson.short, lesson.objective, lesson.que, lesson.para,
     lesson.steps?.map((step) => `${step.title}: ${step.text}`),
     lesson.commonErrors?.map((item) => `${item.error} ${item.correction}`),
-    lesson.rule, lesson.check, lesson.test, lesson.key]
+    lesson.check, lesson.test, lesson.key]
     .flat(Infinity).filter(Boolean).join(' ');
 }
 
-const LESSONS = MODULES.flatMap((module) => (module.lessons || []).map((lesson) => ({
-  id: lesson.id,
-  module: module.title,
-  title: lesson.title,
-  short: lesson.short,
-  objective: lesson.objective,
-  foundation: lesson.foundation || [],
-  steps: lesson.steps || [],
-  commonErrors: lesson.commonErrors || [],
-  rule: lesson.rule || '',
-  check: lesson.check || [],
-  test: lesson.test || '',
-  key: lesson.key || '',
-  tokens: new Set(normalize(lessonText(lesson))),
-})));
+const LESSONS = MODULES.flatMap((module) => module.lessons.map((lesson) => ({ ...lesson, tokens: new Set(normalize(lessonText(lesson))) })));
 
 function scoreLesson(queryTokens, lesson) {
   let score = 0;
@@ -51,15 +42,16 @@ function scoreLesson(queryTokens, lesson) {
   return score;
 }
 
-function formatLesson(lesson) {
-  const lines = [`LECCIÓN: ${lesson.title}`, `Objetivo: ${lesson.objective || 'No especificado.'}`];
-  if (lesson.foundation.length) lines.push(`Fundamentos: ${lesson.foundation.join(' ')}`);
-  if (lesson.steps.length) lines.push(`Pasos: ${lesson.steps.map((step) => `${step.title}: ${step.text}`).join(' | ')}`);
-  if (lesson.commonErrors.length) lines.push(`Errores y correcciones: ${lesson.commonErrors.map((item) => `${item.error} → ${item.correction}`).join(' | ')}`);
-  if (lesson.rule) lines.push(`Regla: ${lesson.rule}`);
-  if (lesson.check.length) lines.push(`Comprobaciones: ${lesson.check.join(' | ')}`);
-  if (lesson.test) lines.push(`Prueba: ${lesson.test}`);
-  if (lesson.key) lines.push(`Idea clave: ${lesson.key}`);
+// La primera lección va entera; las demás, solo con lo que hace falta para relacionarlas.
+function formatLesson(lesson, entera) {
+  const lines = [`LECCIÓN: ${lesson.title}`, `Objetivo: ${lesson.objective}`];
+  const pon = (rotulo, valor) => { const texto = [valor].flat().filter(Boolean).join(' '); if (texto) lines.push(`${rotulo}: ${texto}`); };
+  pon('Qué es', lesson.que);
+  if (entera) { pon('Para qué sirve', lesson.para); pon('Cuándo se usa', lesson.cuando); pon('Cuándo no', lesson.cuandoNo); pon('Antes de practicar', lesson.antes); }
+  pon('Pasos', lesson.steps.map((step) => `${step.title}: ${step.text}`).join(' | '));
+  pon('Errores y correcciones', (lesson.commonErrors || []).map((item) => `${item.error} ${entera ? `${item.porque} ` : ''}→ ${item.correction}`).join(' | '));
+  if (entera) { pon('Cómo reconocer el momento', lesson.momento); pon('Comprobaciones', lesson.check.join(' | ')); pon('Prueba', lesson.test); }
+  pon('Idea clave', lesson.key);
   return lines.join('\n');
 }
 
@@ -71,10 +63,14 @@ export function retrieveAcademyKnowledge(query, limit = 3) {
     .filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, Math.max(1, Math.min(4, limit)));
-  const sections = matches.map(({ lesson }) => formatLesson(lesson));
+  const sections = matches.map(({ lesson }, i) => formatLesson(lesson, i === 0));
+  const cues = [];
   const cueTokens = new Set(normalize(query));
   if (['jab', 'cross', 'directo', 'golpe', 'golpes', 'codo', 'codos', 'recto', 'rectos', 'guardia'].some((word) => cueTokens.has(word))) {
-    for (const cue of TRAINER_CUES) sections.push(`CONSIGNA PROPIA DEL ENTRENADOR: ${cue.title}\nConsigna literal: «${cue.cue}»\nExplicación: ${cue.explanation}\nProcedencia: ${cue.provenance}`);
+    for (const cue of TRAINER_CUES) cues.push(`CONSIGNA PROPIA DEL ENTRENADOR: ${cue.title}\nConsigna literal: «${cue.cue}»\nExplicación: ${cue.explanation}\nProcedencia: ${cue.provenance}`);
   }
-  return sections.join('\n\n').slice(0, 10500);
+  // La consigna del entrenador siempre cabe: si no hay sitio para todo, se queda fuera la lección menos parecida, entera.
+  const largo = (partes) => partes.join('\n\n').length;
+  while (sections.length > 1 && largo([...sections, ...cues]) > MAXIMO) sections.pop();
+  return [...sections, ...cues].join('\n\n').slice(0, MAXIMO);
 }

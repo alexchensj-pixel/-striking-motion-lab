@@ -4,9 +4,10 @@ import { archivo } from './archivos.js';
 const sinMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dos = (n) => String(n).padStart(2, '0');
 
-// El vídeo de la lección con sus pasos: al tocar uno, el vídeo va a ese momento. Con `quieto` se para en esa postura.
+// Un ejercicio de la lección: qué vas a hacer y por qué, sus pasos por escrito con la foto de cada uno y, al final, el vídeo para verlo en movimiento.
+// Al tocar «Ver en el vídeo», va a ese momento. Con `quieto` se para en esa postura.
 export default function Demostracion({ clip, rotulo, pasos }) {
-  const video = useRef(null); const parando = useRef(false);
+  const video = useRef(null); const parando = useRef(false); const lista = useRef(null);
   const [n, setN] = useState(null); // paso que se está viendo
   const [lento, setLento] = useState(Boolean(clip.lento));
   const [fallo, setFallo] = useState(false);
@@ -15,30 +16,38 @@ export default function Demostracion({ clip, rotulo, pasos }) {
   const ritmo = () => { if (video.current) video.current.playbackRate = lento ? 0.5 : 1; };
   useEffect(ritmo, [lento]);
 
+  const llevarA = (elemento, hueco) => { const { top, height } = elemento.getBoundingClientRect(); if (top < 0 || top + height > window.innerHeight) window.scrollTo({ top: window.scrollY + top - hueco, behavior: sinMovimiento() ? 'auto' : 'smooth' }); };
   const ver = (p) => {
-    const v = video.current; const { top, height } = v.getBoundingClientRect();
-    if (top < 0 || top + height > window.innerHeight) window.scrollTo({ top: window.scrollY + top - 12, behavior: sinMovimiento() ? 'auto' : 'smooth' });
+    const v = video.current;
+    llevarA(v, 12);
     setN(p.n);
     if (!p.quieto) { v.currentTime = p.t; v.play().catch(() => {}); return; }
     parando.current = true;
     const fijar = () => { v.pause(); v.currentTime = p.t; parando.current = false; };
     v.play().then(fijar, fijar); // Safari no pinta el fotograma si el vídeo no ha llegado a arrancar
   };
+  const volver = () => llevarA(lista.current.children[pasos.indexOf(paso)], 12);
   const alAvanzar = () => { if (!cortos && pasos.length) setN(pasos.filter((p) => p.t <= video.current.currentTime + 0.05).at(-1)?.n ?? null); };
 
-  return <div className="academy__demo">
-    <figure className="academy__videoplace">
-      <video ref={video} className="academy__video" controls loop playsInline preload="metadata" poster={archivo(`${clip.id}.jpg`)} src={archivo(`${clip.id}.mp4`)} aria-label={clip.title}
-        onLoadedMetadata={() => { setFallo(false); ritmo(); }} onPlay={() => { ritmo(); if (cortos && !parando.current) setN(null); }} onTimeUpdate={alAvanzar} onError={() => setFallo(true)} />
-      <figcaption><span>{rotulo}{clip.title.toLocaleUpperCase('es')}</span></figcaption>
-    </figure>
-    <div className="academy__steps">
-      {fallo && <p className="academy__stepnow" role="alert">El vídeo no carga. Puede ser la conexión. <button type="button" onClick={() => video.current.load()}>Volver a intentarlo</button></p>}
-      <div className="academy__timerlabels"><span>{pasos.length > 1 ? 'PASO A PASO' : 'VELOCIDAD'}</span><button type="button" aria-pressed={lento} onClick={() => setLento((v) => !v)}>Cámara lenta: {lento ? 'sí' : 'no'}</button></div>
-      {pasos.length > 0 && <>
-        <ol aria-label="Pasos">{pasos.map((p) => <li key={p.n}><button type="button" aria-pressed={p.n === n} onClick={() => ver(p)}><b>{dos(p.n)}</b><span><strong>{p.title}</strong><small>{p.text}</small></span></button></li>)}</ol>
-        <p className="academy__stepnow is-mobile" aria-live="polite">{paso ? <><strong>{paso.title}</strong>{paso.text}</> : 'Toca un número y el vídeo va a ese paso.'}</p>
-      </>}
+  return <article className="academy__demo">
+    <div className="academy__demotext">
+      <p className="academy__eyebrow">{rotulo}</p><h3>{clip.title}</h3>
+      <p>{clip.explica}</p>
+      {clip.cambia && <p><strong>Qué cambia:</strong> {clip.cambia}</p>}
+      {pasos.length > 0 && <ol ref={lista} className="academy__steps">{pasos.map((p) => <li key={p.n} className={p.n === n ? 'is-current' : undefined}>
+        <div className="academy__stephead"><img src={archivo(`${p.foto}.webp`)} alt="" width="240" height="240" loading="lazy" /><div><b>{dos(p.n)}</b><h4>{p.title}</h4><button type="button" aria-pressed={p.n === n} aria-label={`Ver en el vídeo: ${p.title}`} onClick={() => ver(p)}>Ver en el vídeo</button></div></div>
+        <p>{p.text}</p>
+      </li>)}</ol>}
     </div>
-  </div>;
+    <div className="academy__demovideo">
+      <div className="academy__watch"><strong>Ahora, en el vídeo, fíjate en esto</strong><ul className="academy__points">{clip.fijate.map((punto) => <li key={punto}>{punto}</li>)}</ul></div>
+      <figure className="academy__videoplace">
+        <video ref={video} className="academy__video" controls loop playsInline preload="metadata" poster={archivo(`${clip.id}.jpg`)} src={archivo(`${clip.id}.mp4`)} aria-label={clip.title}
+          onLoadedMetadata={() => { setFallo(false); ritmo(); }} onPlay={() => { ritmo(); if (cortos && !parando.current) setN(null); }} onTimeUpdate={alAvanzar} onError={() => setFallo(true)} />
+      </figure>
+      {fallo && <p className="academy__stepnow" role="alert">El vídeo no carga. Puede ser la conexión. <button type="button" onClick={() => video.current.load()}>Volver a intentarlo</button></p>}
+      <div className="academy__timerlabels"><span aria-live="polite">{paso ? `${dos(paso.n)} · ${paso.title}` : 'EN MOVIMIENTO'}</span><button type="button" aria-pressed={lento} onClick={() => setLento((v) => !v)}>Cámara lenta: {lento ? 'sí' : 'no'}</button></div>
+      {paso && cortos && <button type="button" className="academy__backstep" onClick={volver}>↑ Volver al paso {dos(paso.n)}</button>}
+    </div>
+  </article>;
 }

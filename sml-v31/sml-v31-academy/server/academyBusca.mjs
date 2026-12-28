@@ -21,7 +21,7 @@ const NOMBRES = {
   'middle-kick': ['middle kick', 'middle', 'patada media', 'patada circular'],
   rodillas: ['rodillazo', 'golpe de rodilla'],
   bloqueo: ['bloqueo de patada', 'bloquear la patada', 'bloquear una patada', 'bloquear patadas'],
-  'manos-y-piernas': ['manos y piernas'],
+  'manos-y-piernas': ['manos y piernas', 'combinaciones con patada', 'combinacion con patada'],
   salir: ['pivote', 'pivotar', 'paso lateral'],
   fuerza: ['transferencia de fuerza'],
 };

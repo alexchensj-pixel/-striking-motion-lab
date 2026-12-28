@@ -31,7 +31,7 @@ export default function Programa({ lecciones, total, progreso, siguiente, empeza
       <div className="academy__passportstats"><span><strong>{vistas.length}</strong> visitadas</span><span><strong>{practicadas.length}</strong> con práctica registrada</span><span><strong>{entrenos.filter(hecha).length}/{entrenos.length}</strong> entrenamientos</span><span><strong>{minutos}</strong> minutos de práctica</span></div>
       {siguiente && <div className="academy__heroactions"><button className="academy__button academy__button--accent" onClick={() => abrir(siguiente)}>{empezado ? 'Seguir' : 'Empezar'}: {siguiente.nombre} <span>→</span></button></div>}
     </div><img src={chenRing} alt="Entrenamiento de combate de Striking Motion Lab"/></div>
-    <div className="academy__moduleshead"><h2>Tu recorrido de aprendizaje</h2><p>{total} lecciones y {entrenos.length} entrenamientos en {SEMANAS.length} semanas: tres días por semana, unos 15 minutos. Recomendación: avanza en orden para construir la base antes de integrar las técnicas. Solo necesitas un hueco de dos metros.</p></div>
+    <div className="academy__moduleshead"><h2>Tu recorrido de aprendizaje</h2><p>{total} lecciones y {entrenos.length} entrenamientos en {SEMANAS.length} semanas: tres días por semana, unos 20 minutos. Recomendación: avanza en orden para construir la base antes de integrar las técnicas. Solo necesitas un hueco de dos metros.</p></div>
     <div className="academy__modules">{MODULES.map((modulo) => {
       const suyas = lecciones.filter((l) => l.semana === modulo);
       return <article className="academy__module" key={modulo.id}>

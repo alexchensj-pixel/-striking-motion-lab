@@ -7,7 +7,7 @@ export default function Cronometro({ drill: { series, trabajo, descanso }, alTer
   return <div className="academy__timer">
     <div className="academy__timerlabels"><span>{rotuloDe(c, series.length)}</span><button type="button" aria-pressed={c.sonido} onClick={c.alternarSonido}>{c.sonido ? 'Sonido: sí' : 'Sonido: no'}</button></div>
     <strong role="timer">{reloj(c.queda)}</strong>
-    <ol className="academy__timerounds">{series.map((serie, i) => <li key={serie} className={c.fase === 'hecho' || i < toca ? 'is-done' : i === toca ? 'is-current' : undefined} aria-current={c.fase !== 'hecho' && i === toca ? 'step' : undefined}>{serie}</li>)}</ol>
+    <ol className="academy__timerounds">{series.map(({ title, text }, i) => <li key={title} className={c.fase === 'hecho' || i < toca ? 'is-done' : i === toca ? 'is-current' : undefined} aria-current={c.fase !== 'hecho' && i === toca ? 'step' : undefined}><div><strong>{title}</strong><span>{text}</span></div></li>)}</ol>
     <div className="academy__timeractions">
       <button type="button" onClick={c.alternar}>{c.activo ? 'Pausar' : { listo: 'Iniciar', hecho: 'Repetir' }[c.fase] || 'Seguir'}</button>
       <button type="button" onClick={c.reiniciar} disabled={c.fase === 'listo'}>Reiniciar</button>

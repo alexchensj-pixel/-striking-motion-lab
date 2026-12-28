@@ -34,14 +34,33 @@ test('los nombres y claves de la primera versión no cambian: de ellos dependen 
   unicos(TODAS.map((l) => l.id)); unicos(TODAS.map((l) => l.clave || l.id)); unicos(TODAS.map((l) => l.title.toLocaleLowerCase('es')));
 });
 
+const palabras = (texto) => texto.split(/\s+/).length;
+
 test('cada lección está completa', () => {
   for (const l of LECCIONES) {
     for (const campo of ['short', 'key', 'objective', 'lema', 'test', 'integrate']) assert.ok(l[campo], `${l.title}: falta ${campo}`);
-    assert.ok(l.steps.length >= 2 && l.commonErrors.length === 2 && l.check.length === 3 && l.foundation.length, l.title);
+    assert.ok(l.steps.length >= 2 && l.check.length === 3, l.title);
     assert.ok(l.drill.text && l.drill.trabajo > 0 && l.drill.descanso > 0 && l.drill.series.length >= 4, l.title);
-    unicos(l.steps.map((s) => s.title)); unicos(l.drill.series);
+    unicos(l.steps.map((s) => s.title)); unicos(l.drill.series.map((s) => s.title));
     if (l.lamina?.casos) assert.deepEqual(l.lamina.casos.map(({ lado }) => lado), [1, -1], `${l.title}: los dos lados`);
     for (const m of l.lamina?.marcas || []) assert.ok(m.n >= 1 && m.n <= l.steps.length, `${l.title}: marca ${m.n} sin paso`);
+  }
+});
+
+test('el texto explica la técnica por sí solo: qué es, para qué, cuándo, cómo, errores y práctica', () => {
+  for (const l of LECCIONES) {
+    for (const campo of ['que', 'para']) assert.ok(l[campo].length === 2 && palabras(l[campo].join(' ')) >= 35, `${l.title}: ${campo} se queda corto`);
+    assert.ok(l.cuando.length === 3 && palabras(l.cuandoNo) >= 15, `${l.title}: cuándo`);
+    assert.ok(l.antes.length === 4 && l.momento.length === 3, `${l.title}: antes de practicar o cómo reconocer el momento`);
+    // Ningún vídeo ni ningún paso sin su explicación, y en cada vídeo, qué cambia respecto al anterior.
+    l.clips.forEach((clip, i) => {
+      assert.ok(palabras(clip.explica) >= 20 && clip.fijate.length >= 2, `${l.title} · ${clip.title}: sin explicación`);
+      assert.equal(Boolean(clip.cambia), i > 0, `${l.title} · ${clip.title}: qué cambia respecto al anterior`);
+    });
+    for (const s of l.steps) assert.ok(palabras(s.text) >= 15 && palabras(s.text) <= 55, `${l.title} · ${s.title}: ${palabras(s.text)} palabras`);
+    assert.ok(l.commonErrors.length >= 3, `${l.title}: errores`);
+    for (const e of l.commonErrors) assert.ok(e.error && e.porque && e.correction, `${l.title} · ${e.error}: falta qué pasa o cómo se corrige`);
+    for (const ronda of l.drill.series) assert.ok(ronda.title && ronda.text, `${l.title} · ${ronda.title}: ronda sin explicar`);
   }
 });
 
@@ -113,4 +132,14 @@ test('el entrenador de MI SML encuentra las lecciones nuevas', () => {
     assert.ok(retrieveAcademyKnowledge(pregunta).startsWith(`LECCIÓN: ${titulo}`), `${pregunta} → ${retrieveAcademyKnowledge(pregunta).slice(0, 60)}`);
   }
   assert.ok(retrieveAcademyKnowledge('¿cómo esquivo un jab?').includes('LECCIÓN: Esquiva lateral')); // el golpe y su defensa
+});
+
+test('el entrenador de MI SML sabe para qué y cuándo se usa cada técnica, y su consigna nunca se corta', () => {
+  for (const l of LECCIONES) {
+    const sabe = retrieveAcademyKnowledge(`¿para qué sirve y cuándo uso ${l.title}?`);
+    assert.ok(sabe.startsWith(`LECCIÓN: ${l.title}`), l.title);
+    for (const rotulo of ['Qué es', 'Para qué sirve', 'Cuándo se usa', 'Pasos', 'Errores y correcciones', 'Idea clave']) assert.ok(sabe.includes(`\n${rotulo}: `), `${l.title}: ${rotulo}`);
+  }
+  const conGolpes = retrieveAcademyKnowledge('guardia, jab, cross y golpes rectos');
+  assert.ok(conGolpes.length <= 10500 && conGolpes.endsWith('Procedencia: Consigna explicada directamente por el entrenador de MI SML.'));
 });

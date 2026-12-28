@@ -87,14 +87,14 @@ const Dibujo = ({ lamina: { img, marcas }, nombre }) => <>
 
 // El cuaderno de la lección: el dibujo con sus notas y, debajo, el principio, la secuencia, la autoevaluación y el apunte del entrenador.
 export default function Cuaderno({ leccion }) {
-  const { title, nombre, numero, short, objective, key: idea, steps, check, commonErrors, test, lamina, lema } = leccion;
+  const { title, nombre, numero, objective, key: idea, steps, check, commonErrors, test, lamina, lema } = leccion;
   const apunte = commonErrors.find((e) => e.clip) || commonErrors[0];
   return <section className="academy__lessonboard" aria-label={`Lámina didáctica de ${title}`}>
     <div className="academy__lessonboardtop">
       <div className="academy__notebookbrand"><span>SML</span><div><strong>ACADEMY</strong><small>ESTUDIO DE MOVIMIENTO</small></div></div>
       <span className="academy__boardtag">CUADERNO BIOMECÁNICO · {dos(steps.length)} CLAVES</span>
     </div>
-    <div className="academy__boardtitle"><p className="academy__eyebrow">LECTURA TÉCNICA · {short}</p><h2>{title}</h2><p>{objective}</p></div>
+    <div className="academy__boardtitle"><p className="academy__eyebrow">RESUMEN · TENLO DELANTE MIENTRAS PRACTICAS</p><h2>{title}</h2><p>{objective}</p></div>
     <figure className="academy__boardillustration">
       <div className="academy__sheet">
         <p className="academy__sheettitle"><b>{numero ? `${numero}. ` : ''}{nombre}</b><small>{lema}</small></p>
@@ -109,7 +109,7 @@ export default function Cuaderno({ leccion }) {
     <div className="academy__boardgrid">
       <section className="academy__boardfocus"><span className="academy__boardsectionno">01 / PRINCIPIO</span><h3>Qué debes entender</h3><p>{idea}</p><div className="academy__boardtest"><strong>PRUEBA DE CONTROL</strong><p>{test}</p></div></section>
       <section className="academy__boardsequence"><div className="academy__boardsectionhead"><span className="academy__boardsectionno">02 / MÉTODO</span><h3>SECUENCIA DE EJECUCIÓN</h3></div>
-        <ol className="academy__boardsteps">{steps.map((step, i) => <li key={step.title}><span className="academy__boardstepnum">{dos(i + 1)}</span><div><h4>{step.title}</h4><p>{step.text}</p></div>{i < steps.length - 1 && <span className="academy__boardarrow" aria-hidden="true">↘︎</span>}</li>)}</ol></section>
+        <ol className="academy__boardsteps">{steps.map((step, i) => <li key={step.title}><span className="academy__boardstepnum">{dos(i + 1)}</span><h4>{step.title}</h4>{i < steps.length - 1 && <span className="academy__boardarrow" aria-hidden="true">↘︎</span>}</li>)}</ol></section>
       <section className="academy__boardchecks"><span className="academy__boardsectionno">03 / AUTOEVALUACIÓN</span><h3>Señales de una buena ejecución</h3><ul>{check.map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></section>
       <section className="academy__boardcoach"><span className="academy__boardsectionno">04 / APUNTE DEL ENTRENADOR</span><h3>Corrige una cosa cada vez</h3><p>{apunte.correction}</p><div className="academy__boardnote"><span>CLAVE</span><p>Calidad de movimiento antes que potencia. Si aparece dolor, detén la práctica.</p></div></section>
     </div>

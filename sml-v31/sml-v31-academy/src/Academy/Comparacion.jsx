@@ -5,7 +5,7 @@ const sinMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 
 // El error y la forma correcta, lado a lado y en bucle. Es un solo vídeo con las dos mitades, para que vayan siempre a la vez.
 // Arranca al entrar en pantalla y se para al salir. Si no puede arrancar, queda la portada, que ya lleva las dos marcas.
-export default function Comparacion({ clip, error, correction, nombre }) {
+export default function Comparacion({ clip, error, porque, correction, nombre }) {
   const video = useRef(null); const parado = useRef(false);
   const [andando, setAndando] = useState(false);
   const reproducir = () => video.current?.play()?.catch(() => {});
@@ -24,7 +24,7 @@ export default function Comparacion({ clip, error, correction, nombre }) {
       <figcaption><span>{nombre.toLocaleUpperCase('es')}</span><button type="button" onClick={alternar}>{andando ? 'Pausar' : 'Ver en movimiento'}</button></figcaption>
     </figure>
     <div className="academy__comparetext">
-      <div className="academy__callout academy__callout--no"><strong>Así no</strong><p>{error}</p></div>
+      <div className="academy__callout academy__callout--no"><strong>Así no</strong><p><b>{error}</b> {porque}</p></div>
       <div className="academy__callout academy__callout--yes"><strong>Así sí</strong><p>{correction}</p></div>
     </div>
   </div>;
