@@ -158,7 +158,8 @@ Preparar clips nuevos: `scripts/prepare-media.sh` (requiere ffmpeg). `Assets/3D`
 Nadie tiene que escribir por WhatsApp: todo se cierra en la web.
 
 **El horario sale de Google Calendar.** El entrenador tiene un calendario aparte, público y sin nombres de alumnos, «Grupos SML». Lo que pone ahí (sitio, día, hora y repetición) es lo que ofrece la web: si mueve o quita una clase, la web cambia sola en unos minutos.
-- `server/agenda.js` lee ese calendario por su dirección pública (.ics), sin claves. Su identificador va en la constante `CALENDARIO`; vacía, se ofrecen los grupos de `RESPALDO`, los mismos que salen si Google no responde y no queda copia.
+- `server/agenda.js` lee ese calendario por su dirección pública (.ics), sin claves. Su identificador va en la constante `CALENDARIO`. Si Google no responde, la web sigue con la última copia y, si no hay, con los grupos de `RESPALDO`.
+- `SIN_APUNTAR`: grupos que la web ya ofrecía y que aún no están en el calendario (Parque de Roma). Siguen saliendo hasta que el entrenador diga si continúan; entonces se apuntan o se quitan, y la lista se queda vacía.
 - Las horas de los grupos dejan de ofrecerse para las sesiones individuales (`server/reserva.mjs`).
 - «N plazas» en el título o la descripción cambia el tamaño de ese grupo; si no pone nada, son 4. El título no se enseña.
 

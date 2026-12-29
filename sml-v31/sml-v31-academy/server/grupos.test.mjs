@@ -4,7 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { BlobsServer } from '@netlify/blobs/server';
-import { clasesDeIcs, deRespaldo } from './agenda.js';
+import { CALENDARIO, clasesDeIcs } from './agenda.js';
 import { agregar, atenderSolicitud, calendario, misPlazas, registrar, validar } from './demand.js';
 import { almacenGrupos } from './gruposAlmacen.js';
 import { apunte, ficha, filtro } from './gruposCrm.js';
@@ -238,6 +238,7 @@ test('función: guarda, avisa al CRM, no pisa fichas y reintenta si el CRM estab
   let modo = 'bien'; const crm = []; const registro = [];
   console.error = (...x) => registro.push(x.join(' '));
   globalThis.fetch = async (destino, o = {}) => {
+    if (String(destino).startsWith('https://calendar.google.com/')) { assert.ok(String(destino).includes(encodeURIComponent(CALENDARIO))); return new Response(calendarioIcs(...TRES)); }
     if (!String(destino).startsWith('https://api.airtable.com/')) { assert.ok(String(destino).startsWith(url)); return antes.fetch(destino, o); }
     const cuerpo = o.body ? JSON.parse(o.body).fields : null;
     if (modo === 'caido') return Response.json({}, { status: 503 });
@@ -249,9 +250,10 @@ test('función: guarda, avisa al CRM, no pisa fichas y reintenta si el CRM estab
   try {
     const { default: funcion } = await import('../netlify/functions/grupos.mjs');
     const pide = async (body, extra = '') => { const r = await funcion(new Request(`https://sml.test/api/grupos${extra}`, body ? { method: 'POST', body: JSON.stringify(body) } : {})); return { status: r.status, tipo: r.headers.get('content-type'), texto: await r.text() }; };
-    // Sin calendario conectado, la función ofrece los grupos de respaldo.
-    const [clase, siguiente] = JSON.parse((await pide()).texto).clases.filter((c, _, todas) => c.grupo === todas[0].grupo);
-    assert.ok(deRespaldo().some((c) => c.id === clase.id));
+    // La función ofrece lo que hay en el calendario del entrenador, y nada más.
+    const ofrece = JSON.parse((await pide()).texto).clases;
+    const [clase, siguiente] = ofrece.filter((c, _, todas) => c.grupo === todas[0].grupo);
+    assert.deepEqual(new Set(ofrece.map((c) => c.grupo)), new Set([SAB, ROMA, DOM]));
     const real = { ...plaza, grupo: clase.grupo, empieza: clase.fecha };
 
     const alta = await pide(real);

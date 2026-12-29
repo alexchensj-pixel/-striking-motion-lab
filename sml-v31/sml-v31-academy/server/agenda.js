@@ -8,8 +8,8 @@ import ICAL from 'ical.js';
 import { barrioEn, sinTildes } from '../src/Data/Barrios.js';
 import { CAPACIDAD, deMadrid, diaDe, DIAS, enLista, enPlural, fechaLarga, horaFin, mayuscula, relojMadrid, ZONAS } from '../src/Data/Grupos.js';
 
-// La dirección del calendario «Grupos SML» (termina en @group.calendar.google.com). Vacía: la web ofrece los grupos de RESPALDO.
-export const CALENDARIO = '';
+// La dirección del calendario «Grupos SML». Vacía: la web ofrece los grupos de RESPALDO.
+export const CALENDARIO = '9e072880c27986dad4bb3327354100f61b86f8aa383bd92ad978766f275eef33@group.calendar.google.com';
 
 // Lo que se ofrece si no hay calendario o si Google no responde y no queda ninguna copia.
 export const RESPALDO = [
@@ -17,6 +17,9 @@ export const RESPALDO = [
   { id: 'roma-sabado', zona: 'retiro', ubicacion: 'Parque de Roma · Sainz de Baranda', mapa: 'Parque de Roma, Madrid', dia: 'sabado', hora: '11:00' },
   { id: 'roma-domingo', zona: 'retiro', ubicacion: 'Parque de Roma · Sainz de Baranda', mapa: 'Parque de Roma, Madrid', dia: 'domingo', hora: '11:00' },
 ].map((g) => ({ ...g, fin: horaFin(g.hora), dias: mayuscula(enPlural(g.dia)), frecuencia: 1, capacidad: CAPACIDAD }));
+
+// Grupos que la web ya ofrecía y que el entrenador todavía no tiene en su calendario. Siguen saliendo hasta que diga si continúan; si pone uno en ese distrito, manda el suyo.
+const SIN_APUNTAR = ['roma-sabado', 'roma-domingo'];
 
 const DIA = 24 * 36e5;
 const VENTANA = 63 * DIA; // nueve semanas
@@ -113,7 +116,7 @@ export function clasesDeIcs(ics, ahora = Date.now()) {
 const direccion = (id) => `https://calendar.google.com/calendar/ical/${encodeURIComponent(id)}/public/basic.ics`;
 
 // Las clases de los grupos. `copia` es donde se guarda lo último que se leyó ({ leer, guardar }): si Google falla, la web sigue con ello.
-export async function leerAgenda(copia, { ahora = Date.now(), fresca = FRESCA, id = CALENDARIO, pedir = fetch } = {}) {
+export async function leerAgenda(copia, { ahora = Date.now(), fresca = FRESCA, id = CALENDARIO, pedir = fetch, sinApuntar = SIN_APUNTAR } = {}) {
   if (!id) return deRespaldo(ahora);
   const antes = await copia.leer().catch(() => null);
   let clases = antes?.clases;
@@ -128,7 +131,9 @@ export async function leerAgenda(copia, { ahora = Date.now(), fresca = FRESCA, i
       await copia.guardar({ leida: ahora - FRESCA + REINTENTO, clases: clases ?? null }).catch(() => {});
     }
   }
-  return clases ? clases.filter((c) => c.fecha >= hoyEnMadrid(ahora)) : deRespaldo(ahora);
+  if (!clases) return deRespaldo(ahora);
+  const suyas = clases.filter((c) => c.fecha >= hoyEnMadrid(ahora));
+  return enOrden([...suyas, ...deRespaldo(ahora).filter((c) => sinApuntar.includes(c.grupo.id) && !suyas.some((x) => x.grupo.zona === c.grupo.zona))]);
 }
 
 // Enlace que abre Google Calendar con el grupo ya escrito: día, hora, sitio y repetición. El entrenador solo le da a guardar.

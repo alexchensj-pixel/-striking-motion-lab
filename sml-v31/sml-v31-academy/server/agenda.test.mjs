@@ -68,7 +68,7 @@ test('la copia: vale unos minutos, se pone al día sola y aguanta si Google fall
   let guardada = null; let pedidas = 0; let responde = () => new Response(calendarioIcs(evento(metro)));
   const copia = { leer: async () => guardada, guardar: async (c) => { guardada = JSON.parse(JSON.stringify(c)); } };
   const pedir = async (url, { signal }) => { pedidas += 1; assert.ok(signal); assert.equal(url, 'https://calendar.google.com/calendar/ical/x%40group.calendar.google.com/public/basic.ics'); return responde(); };
-  const ver = async (min, extra) => (await leerAgenda(copia, { ahora: AHORA + min * 6e4, id: 'x@group.calendar.google.com', pedir, ...extra })).map((c) => c.hora)[0];
+  const ver = async (min, extra) => (await leerAgenda(copia, { ahora: AHORA + min * 6e4, id: 'x@group.calendar.google.com', pedir, sinApuntar: [], ...extra })).map((c) => c.hora)[0];
   const silencio = console.error; console.error = () => {};
   try {
     responde = () => new Response('Not found', { status: 404 });
@@ -85,9 +85,16 @@ test('la copia: vale unos minutos, se pone al día sola y aguanta si Google fall
     assert.deepEqual([await ver(11), pedidas], ['12:00', 5]);
     responde = () => new Response(calendarioIcs());
     assert.deepEqual([await ver(15), pedidas], [undefined, 6]); // calendario vacío: no hay grupos abiertos, y no se inventan
-    assert.equal((await leerAgenda({ leer: async () => { throw new Error('blobs'); }, guardar: async () => { throw new Error('blobs'); } }, { ahora: AHORA, id: 'x@group.calendar.google.com', pedir: async () => new Response(calendarioIcs(evento(metro))) })).length, 9);
+    assert.equal((await leerAgenda({ leer: async () => { throw new Error('blobs'); }, guardar: async () => { throw new Error('blobs'); } }, { ahora: AHORA, id: 'x@group.calendar.google.com', sinApuntar: [], pedir: async () => new Response(calendarioIcs(evento(metro))) })).length, 9);
   } finally { console.error = silencio; }
   assert.deepEqual(await leerAgenda(copia, { ahora: AHORA, id: '', pedir }), deRespaldo(AHORA)); // sin calendario conectado
+});
+
+test('un grupo que aún no está en el calendario sigue saliendo; cuando el entrenador lo pone, manda el suyo', async () => {
+  const web = async (...eventos) => [...new Set((await leerAgenda({ leer: async () => null, guardar: async () => {} }, { ahora: AHORA, id: 'x@group.calendar.google.com', sinApuntar: ['roma-sabado', 'roma-domingo'], pedir: async () => new Response(calendarioIcs(...eventos.map(evento))) })).map((c) => `${c.ubicacion} · ${c.grupo.dias} · ${c.hora}`))];
+  assert.deepEqual(await web(metro), ['Parque de Roma · Sainz de Baranda · Sábados · 11:00', 'Estadio Metropolitano · Domingos · 09:30', 'Parque de Roma · Sainz de Baranda · Domingos · 11:00']); // por orden de día
+  const roma = { ...metro, uid: 'roma', empieza: '2026-12-12T12:00', acaba: '2026-12-12T13:00', regla: 'FREQ=WEEKLY;BYDAY=SA', sitio: 'Parque de Roma, C. del Dr. Esquerdo, Retiro, 28007 Madrid, España', titulo: 'Grupo' };
+  assert.deepEqual(await web(metro, roma), ['Parque de Roma · Sábados · 12:00', 'Estadio Metropolitano · Domingos · 09:30']);
 });
 
 test('una sesión individual nunca se ofrece encima de un grupo', () => {
