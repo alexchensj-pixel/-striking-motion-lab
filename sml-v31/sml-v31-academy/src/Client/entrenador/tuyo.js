@@ -3,7 +3,7 @@
 // Ejes de quien pega: x hacia su izquierda, y hacia arriba, z hacia el entrenador. En metros, grados y segundos.
 import { Vector3 } from 'three';
 import { PIEZA } from './combos.js';
-import { ejes, PISA, postura, repeticion } from './guion.js';
+import { BARRIGA, ejes, enElCuerpo, ESCUDO, PISA, postura, repeticion } from './guion.js';
 
 export const LEJOS = 1.62; // lo que hay entre los dos al empezar
 const V = (v) => new Vector3(...v), suave = (k) => { const x = Math.min(1, Math.max(0, k)); return x * x * (3 - 2 * x); };
@@ -73,8 +73,8 @@ const HACE = {
     mano_l: [[-0.24, G.mano_l], ...quieto(['m', [0.215, 1.13, 0.11]], 0, 0.08), [0.40, G.mano_l]], codo_l: [[-0.24, G.codo_l], ...quieto([0.7, -0.4, -0.8], 0, 0.08), [0.40, G.codo_l]], pron_l: [[-0.24, 12], ...quieto(45, 0, 0.08), [0.40, 12]],
   }),
   low: () => ({
-    pelvis: [[-0.62, [-0.03, 0.892, -0.18]], [-0.34, [0.20, 0.868, 0.13]], ...quieto([0.30, 0.838, 0.27], 0, 0.08), [0.40, [0.23, 0.875, 0.17]]], cadera: [[-0.56, [-38, 3, -2]], [-0.34, [-18, 3, 2]], ...quieto([74, -4, 9], 0, 0.08), [0.44, [4, 0, 2]]], pecho: [[-0.56, [-44, 6, -3]], [-0.32, [-20, 6, 2]], ...quieto([46, -2, 13], 0, 0.08), [0.48, [-10, 4, 2]]], cabeza: quieto([-2, 10, 0], 0, 0.1),
-    pie_l: [[-0.40, pisa(0.42, 0.51, 50)], [-0.28, pisa(0.42, 0.51, 58, 4)], ...quieto(pisa(0.42, 0.51, 82, 10), 0, 0.08), [0.38, pisa(0.42, 0.51, 46, 4)], [0.56, pisa(0.42, 0.51, 34, 2)]],
+    pelvis: [[-0.62, [-0.03, 0.892, -0.18]], [-0.34, [0.14, 0.868, 0.13]], ...quieto([0.24, 0.838, 0.27], 0, 0.08), [0.40, [0.17, 0.875, 0.17]]], cadera: [[-0.56, [-38, 3, -2]], [-0.34, [-18, 3, 2]], ...quieto([74, -4, 9], 0, 0.08), [0.44, [4, 0, 2]]], pecho: [[-0.56, [-44, 6, -3]], [-0.32, [-20, 6, 2]], ...quieto([46, -2, 13], 0, 0.08), [0.48, [-10, 4, 2]]], cabeza: quieto([-2, 10, 0], 0, 0.1),
+    pie_l: [[-0.40, pisa(0.36, 0.51, 50)], [-0.28, pisa(0.36, 0.51, 58, 4)], ...quieto(pisa(0.36, 0.51, 82, 10), 0, 0.08), [0.38, pisa(0.36, 0.51, 46, 4)], [0.56, pisa(0.36, 0.51, 34, 2)]],
     pie_r: [[-0.38, pisa(-0.13, -0.24, -34, 38)], [-0.21, aire(-0.22, 0.34, 0.04, { flex: 30, polo: [0.6, 0.1, 1] })], ...quieto(aire(0.20, 0.47, 1.10, { flex: 46, polo: [0.2, 0.25, 1] }), 0, 0.06), [0.32, aire(-0.14, 0.30, 0.22, { flex: 26, polo: [0.4, 0.1, 1] })], [0.56, pisa(-0.10, -0.16, -38, 14)]],
     mano_r: [[-0.58, G.mano_r], [-0.32, ['c', [-0.06, -0.10, 0.26]]], ...quieto(['p', [0.62, -0.02, 0.16]], 0, 0.08), [0.46, G.mano_r]], codo_r: [[-0.58, G.codo_r], [-0.32, [0.8, -0.6, 0.2]], ...quieto([0.4, -0.7, -0.7], 0, 0.08), [0.46, G.codo_r]],
   }),
@@ -156,9 +156,14 @@ function caminoDelCodo(tuya, desde, dura, resuelve) {
 }
 
 // Dónde le da cada golpe: qué parte del cuerpo tuyo y en qué manoplas suyas.
-const DA = { 1: ['mano', 'l'], 3: ['mano', 'l'], upi: ['mano', 'l'], 2: ['mano', 'r'], crd: ['mano', 'r'], up: ['mano', 'r'], teep: ['planta', 'l'], low: ['espinilla', 'r'], mid: ['espinilla', 'r'], dev: ['espinilla', 'l'], rod: ['rodilla', 'r'] };
+const DA = { 1: ['mano', 'l'], 3: ['mano', 'l'], upi: ['mano', 'l'], 2: ['mano', 'r'], crd: ['mano', 'r'], up: ['mano', 'r'], teep: ['planta', 'l'], low: ['espinilla', 'r', 0.76], mid: ['espinilla', 'r'], dev: ['espinilla', 'l'], rod: ['rodilla', 'r'] }; // con la espinilla, a qué altura: de la rodilla (0) al tobillo (1)
 const GRUESO = { mano: 0.076, espinilla: 0.046, rodilla: 0.062, planta: 0.018 }; // del hueso (o del centro del guante) a lo que toca
 const APOYA = { mid: -0.44, dev: -0.44, low: -0.40, rod: -0.50, 3: -0.14, upi: -0.14 }; // cuándo está ya en su sitio nuevo el primer pie; en los demás, a la vez que llega el golpe
+// Los sitios donde le das, vistos desde él: el centro de la manopla, el escudo a la altura del muslo o el centro del peto. De cada uno, dónde está y hacia dónde mira.
+function dianas({ peto, manos }, s, resuelve) {
+  if (peto) { const { p, q } = resuelve(enElCuerpo(s)).spine_01; return [[V(BARRIGA).applyQuaternion(q).add(p), V([0, 0, 1]).applyQuaternion(q)]]; }
+  return manos.map((k) => { const { no, ar } = ejes(s.normal[k], s.arriba[k]), n = V(no), c = V(s.mano[k]); return [k === 'l' && s.escudo ? c.addScaledVector(V(ar), ESCUDO.diana).addScaledVector(n, ESCUDO.grueso / 2 + ESCUDO.abomba) : c.addScaledVector(n, 0.03), n]; });
+}
 const enSitio = (canal, v, z) => (canal === 'pelvis' ? [v[0], v[1], v[2] + z] : v[0] === 's' ? [v[0], [v[1][0], v[1][1] + z], ...v.slice(2)] : v[1] === 'm' ? [v[0], v[1], [v[2][0], v[2][1], v[2][2] + z], v[3]] : v[0] === 'm' ? [v[0], [v[1][0], v[1][1], v[1][2] + z]] : v);
 
 // El combo entero, con los dos. `resuelve`: el cálculo de cuerpo.js. `centro`: dónde queda el centro del guante desde la muñeca. `ritmo`: 1 es el normal; más, más lento.
@@ -175,16 +180,16 @@ export function combina(piezas, { resuelve, centro, ritmo: r = 1 }) {
     if (van.length && van[0][0] - fin[0] > tarda + 0.06) k.push([van[0][0] - tarda, fin[1]]); // hasta que le toca, ni la mano se va de la oreja ni el cuerpo se adelanta
     k.push(...van);
   };
-  const toca = (S, parte, l) => { if (parte === 'mano') return S[`hand_${l}`].p.clone().add(V(centro[`hand_${l}`]).applyQuaternion(S[`hand_${l}`].q)); if (parte === 'planta') return S[`ball_${l}`].p.clone(); const ro = S[`calf_${l}`].p; return parte === 'rodilla' ? ro.clone() : ro.clone().lerp(S[`foot_${l}`].p, 0.66); };
+  const toca = (S, parte, l, donde = 0.66) => { if (parte === 'mano') return S[`hand_${l}`].p.clone().add(V(centro[`hand_${l}`]).applyQuaternion(S[`hand_${l}`].q)); if (parte === 'planta') return S[`ball_${l}`].p.clone(); const ro = S[`calf_${l}`].p; return parte === 'rodilla' ? ro.clone() : ro.clone().lerp(S[`foot_${l}`].p, donde); };
 
   piezas.forEach((x, i) => {
     const golpe = el.golpes[i], { t } = golpe, antes = raiz, claves = structuredClone(HACE[x]?.(i ? !['2', 'crd', 'up'].includes(piezas[i - 1]) : true) || {}); let hacia = raiz;
     if (x === 'fuera') hacia = raiz - 0.44; if (x === 'entra') hacia = raiz + 0.26;
-    if (DA[x]) { // cuánto hay que acercarse, y hacia dónde va la mano o el pie para dar justo en la manopla
-      const [parte, l] = DA[x], s = postura(el.en(t), 0), meta = V([0, 0, 0]), n = V([0, 0, 0]), mano = parte === 'mano', canal = `${mano ? 'mano' : 'pie'}_${l}`;
-      for (const k of golpe.manos) { const { no } = ejes(s.normal[k], s.arriba[k]), c = s.mano[k].map((v, j) => v + no[j] * 0.03); meta.add(V([-c[0], c[1], LEJOS - c[2]])); n.add(V([-no[0], no[1], -no[2]])); } meta.divideScalar(golpe.manos.length); n.normalize(); meta.addScaledVector(n, GRUESO[parte]);
+    if (DA[x]) { // cuánto hay que acercarse, y hacia dónde va la mano o el pie para dar justo en su sitio
+      const [parte, l, donde] = DA[x], s = postura(el.en(t), 0), meta = V([0, 0, 0]), n = V([0, 0, 0]), mano = parte === 'mano', canal = `${mano ? 'mano' : 'pie'}_${l}`;
+      const sitios = dianas(golpe, s, resuelve); for (const [c, h] of sitios) { meta.add(V([-c.x, c.y, LEJOS - c.z])); n.add(V([-h.x, h.y, -h.z])); } meta.divideScalar(sitios.length); n.normalize(); meta.addScaledVector(n, GRUESO[parte]);
       const P = Object.fromEntries(CANALES.map((c) => { const v = (claves[c]?.find(([q]) => q >= -0.05) || [0, G[c]])[1]; return [c, /mano|pie/.test(c) ? [[1, ...structuredClone(v)]] : structuredClone(v)]; }));
-      const mueve = (z) => { for (const c of CANALES) if (/mano|pie/.test(c)) P[c] = [[1, ...enSitio(c, P[c][0].slice(1), z)]]; P.pelvis = enSitio('pelvis', P.pelvis, z); }, error = () => meta.clone().sub(toca(resuelve(enLaOreja({ ...P })), parte, l)), falta = error().z;
+      const mueve = (z) => { for (const c of CANALES) if (/mano|pie/.test(c)) P[c] = [[1, ...enSitio(c, P[c][0].slice(1), z)]]; P.pelvis = enSitio('pelvis', P.pelvis, z); }, error = () => meta.clone().sub(toca(resuelve(enLaOreja({ ...P })), parte, l, donde)), falta = error().z;
       let lean = 0; if (!mano || Math.abs(falta - raiz) > 0.13) hacia = falta; mueve(hacia); if (mano) { lean = Math.max(-0.09, Math.min(0.09, (falta - hacia) * 0.8)); P.pelvis = enSitio('pelvis', P.pelvis, lean); } // con las manos, si falta poco basta con echar el cuerpo; con las piernas, el paso es exacto
       const de = P[canal][0][mano ? 2 : 3], inicio = [...de], h0 = hacia; for (let j = 0; j < 16; j += 1) { const f = error(), p = P[canal][0][mano ? 2 : 3]; if (!mano) resuelve(enLaOreja({ ...P }))[`foot_${l}`].p.toArray().forEach((v, q) => { p[q] = v; }); p[0] += f.x; p[1] += f.y; if (!mano) { mueve(f.z); hacia += f.z; } else if (j < 8) p[2] += f.z; else { P.pelvis = enSitio('pelvis', P.pelvis, f.z); lean += f.z; } }
       const p = P[canal][0][mano ? 2 : 3], va = [p[0] - inicio[0], p[1] - inicio[1], p[2] - inicio[2] - (hacia - h0)]; golpe.falla = error().length(); if (lean) claves.pelvis = claves.pelvis.map(([q, v]) => [q, q > -0.05 && q < 0.1 ? enSitio('pelvis', v, lean) : v]);

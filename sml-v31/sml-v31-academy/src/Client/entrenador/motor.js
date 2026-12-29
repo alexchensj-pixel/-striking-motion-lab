@@ -1,6 +1,6 @@
 // EL MOTOR DEL ENTRENADOR: qué repetición toca, cuándo la canta y cuándo la hace. No dibuja: dice cómo está él en cada instante y avisa de lo que cambia.
-import { combo, PIEZA } from './combos.js';
-import { mezcla, postura, QUIETO, repeticion, suave } from './guion.js';
+import { combo, llevaEscudo, PIEZA } from './combos.js';
+import { mezcla, postura, QUIETO, QUIETO_E, repeticion, suave } from './guion.js';
 import { ladoDelToque, pasosDe } from './sesion.js';
 import { canta, tarda } from './voz.js';
 
@@ -19,7 +19,8 @@ const NADA = { piezas: [], hay: 0, encendidas: 0, ahora: null, voz: '', etapa: 1
 
 // `di(texto, alAcabar)`, `golpe(tipo)`: la voz y el sonido. `alCambiar(estado)`: qué fichas hay, cuántas están encendidas, qué movimiento toca y qué dice.
 export function motor({ di = () => {}, golpe = () => {}, alCambiar = () => {}, azar = Math.random }) {
-  let ronda = null, parada = null, veces = 0, sueltas = 0, paso = 0, pasos = [], fase = 'quieto', rep = null, inicio = 0, sale = 0, turno = 0, marcados = 0, sonados = 0, factor = 1, corte = null, ultima = QUIETO, estado = NADA, repite = null, espera = false;
+  let ronda = null, parada = null, veces = 0, sueltas = 0, paso = 0, pasos = [], fase = 'quieto', rep = null, inicio = 0, sale = 0, turno = 0, marcados = 0, sonados = 0, factor = 1, corte = null, ultima = QUIETO, estado = NADA, repite = null, espera = false, escudo = false, viene = null; // `escudo`: si lo lleva en esta ronda; lo coge y lo deja en el descanso
+  const reposo = () => (escudo ? QUIETO_E : QUIETO), pide = (r) => r.ids.some((id) => llevaEscudo(combo(id).p));
   const pon = (x) => { estado = { ...estado, ...x }; alCambiar(estado); };
   const corta = (ya) => { corte = { de: ultima, ya }; };
   // Lo dice y, cuando acaba, empieza. Si el móvil no avisa de que ha acabado, empieza igual al rato.
@@ -32,8 +33,8 @@ export function motor({ di = () => {}, golpe = () => {}, alCambiar = () => {}, a
     if (!ronda || queda < 2) { cierra(queda); return; } const cabe = (canto) => canto + rep.golpes[rep.golpes.length - 1].t <= queda + 0.5; // el último golpe, antes de la campana
     const { modo, ids, aviso, toque } = ronda; veces += 1; marcados = sonados = 0;
     if (modo === 'sorpresa' && !repite) {
-      const { p } = combo(ids[Math.floor(azar() * ids.length)]); rep = repeticion(p, { ritmo: RITMO.sorpresa * factor, avisa: false }); if (!cabe(1)) { cierra(queda); return; }
-      if (veces === 1) habla('Sin avisar. Mira las manoplas y responde.', ya, { piezas: p, hay: p.length, encendidas: 0, ahora: null, etapa: 3, oculto: true });
+      const { p } = combo(ids[Math.floor(azar() * ids.length)]); rep = repeticion(p, { ritmo: RITMO.sorpresa * factor, avisa: false, escudo }); if (!cabe(1)) { cierra(queda); return; }
+      if (veces === 1) habla('Sin avisar. Mira lo que te pongo y responde.', ya, { piezas: p, hay: p.length, encendidas: 0, ahora: null, etapa: 3, oculto: true });
       else { turno += 1; fase = 'canta'; sale = ya + 0.5 + azar() * 1.1; pon({ piezas: p, hay: p.length, encendidas: 0, ahora: null, voz: '', etapa: 3, oculto: true }); }
       return;
     }
@@ -46,7 +47,7 @@ export function motor({ di = () => {}, golpe = () => {}, alCambiar = () => {}, a
       if (sueltas === 1) texto = { suave: `Calentamos. ${frase(todo)}. Suelto.`, piezas: `Ahora, seguido. ${frase(todo)}.`, rapido: `Más rápido. ${frase(todo)}.` }[modo] || `${frase(todo)}.`;
       else if (sueltas % 4 === 0) texto = aviso && sueltas % 8 === 4 ? aviso.split(/(?<=[.:])\s/)[0] : PISTA[p[(sueltas / 4 - 1) % p.length]]; else { texto = SIGUE[sueltas % SIGUE.length]; larga = false; }
     }
-    const q = p.slice(0, hay); rep = repeticion(q, { ritmo: ritmo * factor, toque: toque && hay === p.length ? ladoDelToque(p) : null });
+    const q = p.slice(0, hay); rep = repeticion(q, { ritmo: ritmo * factor, toque: toque && hay === p.length ? ladoDelToque(p) : null, escudo });
     if (larga && veces > 1 && !cabe(tarda(texto))) { texto = 'Una más.'; larga = false; } if (!cabe(larga ? 0 : 0.22)) { cierra(queda); return; }
     const fichas = { piezas: p, hay, encendidas: 0, ahora: null, etapa, oculto: false };
     if (larga) habla(texto, ya, fichas); else { turno += 1; di(texto); pon({ ...fichas, voz: texto }); fase = 'canta'; sale = ya + 0.22; }
@@ -54,21 +55,22 @@ export function motor({ di = () => {}, golpe = () => {}, alCambiar = () => {}, a
 
   return {
     // `conVoz`: si la voz suena, se espera a que acabe; si no, basta con el tiempo de leerlo.
-    empieza(r, ya, conVoz = true) { ronda = r; espera = conVoz; veces = sueltas = paso = 0; pasos = r.modo === 'piezas' ? pasosDe(combo(r.ids[0]).p) : []; repite = null; corta(ya); siguiente(ya, Infinity); },
-    quieto() { fase = 'quieto'; rep = null; turno += 1; ultima = QUIETO; }, // se cambia de vista: lo que estuviera haciendo, lo deja
-    para() { parada = ronda || parada; ronda = null; turno += 1; if (fase !== 'hace') { fase = 'quieto'; rep = null; } pon({ voz: '' }); }, // lo que está a medias, lo acaba
+    empieza(r, ya, conVoz = true) { ronda = r; espera = conVoz; viene = null; escudo = pide(r); veces = sueltas = paso = 0; pasos = r.modo === 'piezas' ? pasosDe(combo(r.ids[0]).p) : []; repite = null; corta(ya); siguiente(ya, Infinity); },
+    quieto(r) { fase = 'quieto'; rep = null; turno += 1; if (r) escudo = pide(r); viene = null; ultima = reposo(); }, // se cambia de vista: lo que estuviera haciendo, lo deja
+    para(r) { parada = ronda || parada; ronda = null; viene = r || null; turno += 1; if (fase !== 'hace') { fase = 'quieto'; rep = null; } pon({ voz: '' }); }, // lo que está a medias, lo acaba, y se prepara para la ronda `r`
     sigue(ya, queda = Infinity) { if (!ronda && parada) { ronda = parada; if (fase === 'quieto') siguiente(ya, queda); } }, // después de una pausa, por donde iba
     otra(ya, queda = Infinity) { if (!ronda) return; corta(ya); if (ronda.modo === 'sorpresa') { repite = estado.piezas; pasos = []; sueltas = 0; } else { ronda = { ...ronda, modo: 'piezas' }; pasos = pasosDe(combo(ronda.ids[0]).p); paso = sueltas = 0; } siguiente(ya, queda); },
     ritmo(mas) { factor = Math.min(1.75, Math.max(0.6, factor * (mas > 0 ? 0.87 : 1.15))); return factor; },
     // Cómo está el entrenador en el segundo `ya`. `queda`: lo que falta de ronda; si otra no cabe, no la empieza.
     en(ya, queda = Infinity) {
       reloj = ya; if (fase === 'canta' && ya >= sale) { fase = 'hace'; inicio = ya; }
-      let s = QUIETO;
+      if (viene && fase === 'quieto') { if (pide(viene) !== escudo) { corta(ya); escudo = !escudo; } viene = null; }
+      let s = reposo();
       if (fase === 'hace') {
         const t = ya - inicio; s = rep.en(t); const antes = estado.oculto ? 0 : 0.2;
         while (marcados < rep.golpes.length && t >= rep.golpes[marcados].t - antes) { const { x } = rep.golpes[marcados]; marcados += 1; pon({ encendidas: Math.min(marcados, estado.hay), ahora: x, ...(marcados === 1 && { voz: '' }) }); }
         while (sonados < rep.golpes.length && t >= rep.golpes[sonados].t - 0.01) { const { x } = rep.golpes[sonados]; sonados += 1; if (x === 'toque') golpe('toque'); else if (x === 'blo' || PIEZA[x].clase === 'pierna') golpe('pierna'); else if (PIEZA[x].clase === 'mano') golpe('mano'); else if (PIEZA[x].clase === 'defensa') golpe('pasa'); }
-        if (t >= rep.dura) { s = QUIETO; siguiente(ya, queda); }
+        if (t >= rep.dura) { s = reposo(); siguiente(ya, queda); }
       }
       const { brillo, agita, ...forma } = s; const hecha = corte && ya - corte.ya < 0.3 ? mezcla(corte.de, forma, suave(0, 0.3, ya - corte.ya)) : forma; ultima = hecha;
       return postura({ ...hecha, brillo, agita }, ya);

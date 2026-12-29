@@ -1,6 +1,6 @@
 // QUÉ SE ENTRENA HOY. Lo decide lo que ha salido en el vídeo del alumno y lo que ya ha hecho: el entrenador no tiene que preparar nada.
 import { FALLOS } from '../clase/fallos.js';
-import { combo, CORRIGE, PIEZA, TODOS } from './combos.js';
+import { combo, CORRIGE, llevaEscudo, PIEZA, TODOS } from './combos.js';
 
 export const TRABAJO = 40, DESCANSO = 20; // segundos
 export const minutos = (rondas) => Math.round((rondas.length * TRABAJO + (rondas.length - 1) * DESCANSO) / 60);
@@ -22,6 +22,10 @@ export function apuntes(rondas, hechas) {
 // Uno que ya sabe, para repasar: el que menos ha hecho de los que no toca hoy.
 const repaso = (entreno, hoy) => TODOS.filter((c) => hechos(entreno, c.id) && !hoy.includes(c.id)).sort((a, b) => hechos(entreno, a.id) - hechos(entreno, b.id))[0];
 
+// En una misma ronda no cambia de material. Con el escudo en la izquierda recibe el jab, el cross, el uppercut de atrás, el teep y el low; para lo demás necesita las dos manoplas.
+const ESCUDO_VALE = new Set(['1', '2', 'up', 'teep', 'low', 'fuera', 'entra']);
+const juntos = (nuevo, p) => (llevaEscudo(nuevo) ? p.every((x) => ESCUDO_VALE.has(x)) : !llevaEscudo(p));
+
 const ronda = (que, id, modo, mas = {}) => ({ que, ids: [id], modo, ...mas });
 const corrige = (fallo, id, modo) => ronda('Tu corrección', id, modo, { fallo, aviso: CORRIGE[fallo].aviso, ...(CORRIGE[fallo].toque && { toque: true }) });
 
@@ -30,7 +34,7 @@ export function sesionDe(entreno, { fallo = null, elegido = null } = {}) {
   const nuevo = combo(elegido) || siguiente(entreno); const [a, b] = fallo ? CORRIGE[fallo].combos : []; const base = combo(nuevo.de) || combo('1c'), empieza = !Object.keys(entreno?.combos || {}).length;
   const antes = fallo ? [corrige(fallo, a, hechos(entreno, a) > 1 ? 'seguido' : 'piezas'), corrige(fallo, b, hechos(entreno, b) > 1 ? 'seguido' : 'piezas')] : empieza && !elegido ? [ronda('Para empezar', '1a', 'piezas', { nuevo: combo('1a').nuevo }), ronda('Para empezar', '1a', 'seguido', { nuevo: combo('1a').nuevo })] : [ronda('Repaso', base.id, 'seguido'), ronda('Repaso', base.id, 'rapido')];
   const hoy = [nuevo.id, ...antes.flatMap((r) => r.ids)], otra = repaso(entreno, hoy) || [base.de, base.id, '1b', '1c'].map(combo).find((x) => x && !hoy.includes(x.id)); const nota = { nuevo: nuevo.nuevo };
-  const sabe = [...new Set(['1c', ...hoy, otra.id])].slice(0, 5);
+  const sabe = [...new Set(['1c', ...hoy, otra.id])].filter((id) => juntos(nuevo.p, combo(id).p)).slice(0, 5);
   return [ronda('Calentar', '1c', 'suave'), ...antes, ronda('Combo nuevo', nuevo.id, 'piezas', nota), ronda('Combo nuevo', nuevo.id, 'seguido', nota), ronda('Combo nuevo', nuevo.id, 'rapido', nota), ronda('Repaso', otra.id, 'seguido'), { que: 'Sin avisar', ids: sabe, modo: 'sorpresa' }];
 }
 // Solo la corrección, en 4 rondas: es lo que se abre desde el resultado del vídeo.

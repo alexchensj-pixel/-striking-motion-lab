@@ -1,5 +1,6 @@
 // LOS COMBOS DEL ENTRENADOR SML. No salen de ningún vídeo ajeno: salen de las lecciones y de sus propias reglas.
 // Cada combo es: ENTRA o PEGA → (defiende) → SAL. Lados de una persona diestra, con la pierna izquierda delante.
+// Para el low, el entrenador lleva el escudo en la mano izquierda: en esos combos no hay nada que tenga que hacer con ella (ni crochet tuyo ni ataque suyo).
 //   p: piezas en orden · nuevo: lo único que se añade · de: el combo del que viene · lec: la lección de donde sale cada cosa · mio: no sale tal cual en ninguna lección, es una mezcla de las suyas
 export const PIEZA = {
   '1': { n: '1', que: 'jab', lado: 'I', clase: 'mano', lec: 'jab' }, '2': { n: '2', que: 'cross', lado: 'D', clase: 'mano', lec: 'cross' }, '3': { n: '3', que: 'crochet de delante', lado: 'I', clase: 'mano', lec: 'crochet' },
@@ -36,17 +37,18 @@ export const NIVELES = [
     { id: '4c', p: ['1', '2', 'low'], de: '1c', nuevo: 'La patada baja' },
     { id: '4d', p: ['1', '2', 'mid'], de: '4c', nuevo: 'La misma entrada, patada al cuerpo' },
     { id: '4e', p: ['1', '2', '3', 'mid'], de: '4d', nuevo: 'El crochet antes de la patada' },
-    { id: '4f', p: ['1', '2', '3', 'low', 'fuera'], de: '4e', nuevo: 'Terminas abajo y sales', mio: true } ] },
+    { id: '4f', p: ['1', '2', 'low', 'fuera'], de: '4c', nuevo: 'Terminas abajo y sales', mio: true } ] },
   { n: 5, titulo: 'Todo junto', idea: 'Atacas, te contestan, defiendes y vuelves a atacar.', pide: ['rodillas', 'bloqueo', 'salir'], combos: [
     { id: '5a', p: ['1', '2', 'rod', 'fuera'], de: '1d', nuevo: 'La rodilla, de cerca' },
     { id: '5b', p: ['rod', '3'], de: '5a', nuevo: 'Al apoyar el pie, el crochet' },
     { id: '5c', p: ['1', '2', 'blo', 'dev'], de: '4d', nuevo: 'Paras su patada y se la devuelves' },
     { id: '5d', p: ['1', '2', 'piv', '1', '2'], de: '1c', nuevo: 'Cambias de sitio y repites' },
     { id: '5e', p: ['1', '2', '3', 'esi', 'upi', 'mid'], de: '3e', nuevo: 'Contestas y acabas con la pierna', mio: true },
-    { id: '5f', p: ['1', '2', 'mld', 'crd', '3', 'low'], de: '3f', nuevo: 'El más completo: ataque, defensa y remate', mio: true } ] },
+    { id: '5f', p: ['1', '2', 'mld', 'crd', '3', 'mid'], de: '3f', nuevo: 'El más completo: ataque, defensa y remate', mio: true } ] },
 ];
 export const TODOS = NIVELES.flatMap((n) => n.combos.map((c) => ({ ...c, nivel: n.n })));
 export const combo = (id) => TODOS.find((c) => c.id === id);
+export const llevaEscudo = (piezas) => piezas.includes('low'); // el low se recibe en el escudo
 export const escrito = (c) => c.p.map((x) => PIEZA[x].n).join(' · ');
 
 // Qué combos corrigen cada fallo que se ve en su vídeo, y en qué se nota. El último movimiento, «toque», es la manopla que va a buscarle justo donde falla.

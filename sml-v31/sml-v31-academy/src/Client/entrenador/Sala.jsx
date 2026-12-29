@@ -3,12 +3,12 @@ import { createPortal } from 'react-dom';
 import { useCrono } from '../../Academy/crono.js';
 import foto from '../../Assets/Clase/entrenador.webp';
 import { combo, PIEZA } from './combos.js';
+import { CABEZA } from './guion.js';
 import { ETAPAS, motor, muestra, NOMBRE, PISTA } from './motor.js';
 import { apuntes, DESCANSO, minutos, titulo, TRABAJO } from './sesion.js';
 import { calla, callate, canta, contexto, despierta, di, golpe } from './voz.js';
 
 const ahora = () => performance.now() / 1000;
-const CABEZA = 0.278; // a qué altura de la imagen le empieza la cabeza
 const REVES = { esd: 'esi', esi: 'esd' };
 // Cómo se llama cada ficha. Para un zurdo todo va del otro lado.
 export const ficha = (x, zurdo) => (!zurdo ? PIEZA[x].n : x === 'mld' ? '← media luna' : PIEZA[REVES[x] || x].n);
@@ -21,7 +21,7 @@ const Fichas = ({ piezas, zurdo, hay = piezas.length, encendidas = 0, oculto }) 
 
 // Lo que se dice en el descanso: qué viene ahora. Así, al empezar la ronda, ya se sabe.
 function presenta(r, anterior) {
-  if (r.modo === 'sorpresa') return 'La última, sin avisar. Mira las manoplas y responde.';
+  if (r.modo === 'sorpresa') return 'La última, sin avisar. Mira lo que te pongo y responde.';
   const { p, nuevo } = combo(r.ids[0]); if (anterior && anterior.que === r.que && anterior.ids[0] === r.ids[0]) return r.modo === 'rapido' ? 'Ahora, lo mismo más rápido.' : 'Ahora, lo mismo, seguido.';
   if (r.fallo) return anterior?.fallo ? `Ahora con ${canta(p)}.` : `Ahora, tu corrección. ${r.aviso}`;
   return `${r.que === 'Combo nuevo' ? 'Ahora, el combo nuevo' : 'Ahora, repaso'}: ${canta(p)}. ${r.que === 'Combo nuevo' ? `${nuevo}.` : ''}`;
@@ -61,13 +61,13 @@ export default function Sala({ rondas, fallo, zurdo, callado, alCallar, alCerrar
   useEffect(() => {
     if (!mira && !demo.current) return undefined; setCambia(true);
     const alMarcar = (x) => { if (mirando.current === mira) setE(x); }; // en cuanto le toca a él, las fichas son de su ronda
-    const id = setTimeout(() => { if (mira) m.current.quieto(); demo.current = mira && dibuja.current ? muestra(mira, dibuja.current.combina, alMarcar) : null; setDeLado(!!demo.current); setCambia(false); }, 190); return () => clearTimeout(id);
+    const id = setTimeout(() => { if (mira) m.current.quieto(mira); demo.current = mira && dibuja.current ? muestra(mira, dibuja.current.combina, alMarcar) : null; setDeLado(!!demo.current); setCambia(false); }, 190); return () => clearTimeout(id);
   }, [mira]);
 
   // Qué hace en cada momento de la sesión.
   useEffect(() => {
     if (fase === 'trabajo' && activo) { if (ultima.current === n) m.current.sigue(ahora(), crono.queda); else { ultima.current = n; m.current.empieza(ronda, ahora(), !callado); } return undefined; }
-    m.current.para(); if (fase === 'descanso' && activo) hechas.current.add(n);
+    m.current.para(fase === 'descanso' ? viene : fase === 'preparate' ? ronda : null); if (fase === 'descanso' && activo) hechas.current.add(n);
     const texto = !activo ? '' : fase === 'preparate' ? (fallo ? ronda.aviso : ver ? MIRALO : '') : fase === 'descanso' && viene ? `Descansa. ${presenta(viene, ronda)}` : ''; if (!texto) { if (!activo && fase !== 'hecho') callate(); return undefined; }
     const id = setTimeout(() => di(texto), fase === 'preparate' ? 1300 : 900); return () => clearTimeout(id);
   }, [fase, n, activo]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -102,7 +102,7 @@ export default function Sala({ rondas, fallo, zurdo, callado, alCallar, alCerrar
       {espera && !ensena && <div className="msml__sala-descanso">
         <span className="msml__eyebrow">{fase === 'preparate' ? 'Prepárate' : 'Descansa'}</span><strong>{crono.queda}</strong>
         <div><span className="msml__eyebrow">{fase === 'preparate' ? 'Empiezas con' : 'Ahora viene'} · {r.que.toLocaleLowerCase('es')}</span>
-          {r.modo === 'sorpresa' ? <h3>Sale la manopla y respondes</h3> : <Fichas piezas={combo(r.ids[0]).p} zurdo={zurdo} />}
+          {r.modo === 'sorpresa' ? <h3>Mira lo que te pongo y responde</h3> : <Fichas piezas={combo(r.ids[0]).p} zurdo={zurdo} />}
           {frase && <p>{frase}</p>}</div>
         {fase === 'descanso' && <button type="button" className="msml__btn msml__btn--ghost" onClick={crono.saltar}>Saltar el descanso</button>}
       </div>}

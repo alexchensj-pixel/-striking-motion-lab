@@ -2,13 +2,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { Vector3 } from 'three';
+import { PerspectiveCamera, Vector3 } from 'three';
 import { MODULES } from './academyContent.mjs';
 import { cambia, VACIO } from './entreno.js';
 import { FALLOS } from '../src/Client/clase/fallos.js';
-import { combo, CORRIGE, escrito, NIVELES, PIEZA, TODOS } from '../src/Client/entrenador/combos.js';
+import { combo, CORRIGE, escrito, llevaEscudo, NIVELES, PIEZA, TODOS } from '../src/Client/entrenador/combos.js';
 import { cuerpo } from '../src/Client/entrenador/cuerpo.js';
-import { hueco, postura, QUIETO, repeticion } from '../src/Client/entrenador/guion.js';
+import { BARRIGA, CABEZA, ejes, enElCuerpo, ESCUDO, hueco, LO_MAS_BAJO, postura, QUIETO, QUIETO_E, repeticion } from '../src/Client/entrenador/guion.js';
 import { ETAPAS, motor, muestra, NOMBRE, PISTA } from '../src/Client/entrenador/motor.js';
 import { agrupa, apuntes, comboDe, correccionDe, minutos, pasosDe, sesionDe, siguiente } from '../src/Client/entrenador/sesion.js';
 import { combina, LEJOS } from '../src/Client/entrenador/tuyo.js';
@@ -39,7 +39,7 @@ test('los movimientos van en orden, no saltan y siempre vuelven a la guardia', (
     const r = repeticion(c.p, { ritmo, toque }), sitio = `${c.id} ${ritmo} ${toque}`; assert.equal(r.golpes.length, c.p.length + (toque ? 1 : 0)); r.golpes.reduce((a, g) => { assert.ok(g.t > a, sitio); return g.t; }, 0);
     for (const k of Object.values(r.pistas)) k.reduce((a, [t]) => { assert.ok(t >= a - 1e-9, `${sitio}: claves desordenadas`); return t; }, -2);
     let antes = null; for (let t = 0; t <= r.dura + 0.02; t += 0.02) { const p = postura(r.en(t), 0); assert.ok(numeros(p).every(Number.isFinite), sitio); if (antes) for (const l of ['l', 'r']) assert.ok(Math.hypot(...p.mano[l].map((v, i) => v - antes.mano[l][i])) / 0.02 < 8.5, `${sitio}: la mano salta en ${t.toFixed(2)}`); antes = p; }
-    const fin = r.en(r.dura); for (const l of ['l', 'r']) assert.ok(Math.hypot(...fin[l].m.map((v, i) => v - QUIETO[l].m[i])) < 0.02, `${sitio}: no vuelve`);
+    const fin = r.en(r.dura); for (const l of ['l', 'r']) assert.ok(Math.hypot(...fin[l].m.map((v, i) => v - r.quieto[l].m[i])) < 0.02, `${sitio}: no vuelve`); assert.equal(r.quieto, llevaEscudo(c.p) ? QUIETO_E : QUIETO);
   }
   for (const c of TODOS) for (let i = 1; i < c.p.length; i += 1) assert.ok(hueco(c.p[i - 1], c.p[i]) >= 0.5, `${c.p[i - 1]} → ${c.p[i]}`); // da tiempo a hacerlo
 });
@@ -52,7 +52,7 @@ test('con las manos se pega en cruz: tu izquierda a su izquierda y tu derecha a 
     const r = repeticion([x]), [g] = r.golpes, k = suya(x), { m, n } = r.en(g.t)[k]; assert.deepEqual(g.manos, [k], x); assert.ok(MIRA[x](n), `${x}: hacia dónde mira`);
     assert.ok(m[0] * (k === 'l' ? 1 : -1) > 0 && Math.abs(m[0]) <= 0.1, `${x}: delante de su cara`); sola[x] = m;
   }
-  for (const c of TODOS) for (const ritmo of [0.7, 1, 1.45]) {
+  for (const c of TODOS.filter((q) => !llevaEscudo(q.p))) for (const ritmo of [0.7, 1, 1.45]) { // con el escudo solo queda una manopla: tiene su propia prueba
     const r = repeticion(c.p, { ritmo }), sitio = (i) => `${c.id} ${ritmo}: ${c.p[i]}`;
     c.p.forEach((x, i) => {
       const s = r.en(r.golpes[i].t); if (esMano(x)) assert.ok(lejos(s[suya(x)].m, sola[x]) < 0.03, `${sitio(i)}: la manopla no está en su sitio cuando llegas`);
@@ -69,7 +69,43 @@ test('las manoplas: una recibe y la otra espera en la barriga; con la rodilla y 
   const alto = (x) => { const r = repeticion([x]), [g] = r.golpes; return r.en(g.t)[g.manos[0]].m[1]; }; assert.ok(alto('up') < alto('3') - 0.05 && alto('upi') < alto('3') - 0.05, 'el uppercut se recibe más abajo que el crochet');
   for (const x of ['rod', 'mid', 'dev']) { const r = repeticion([x]), [g] = r.golpes, s = r.en(g.t); assert.equal(g.manos.length, 2, x); assert.ok(Math.hypot(...s.l.m.map((v, i) => v - s.r.m[i])) < 0.24, `${x}: las dos juntas`); }
 });
-test('de lado: cada golpe llega a su manopla, la mano que no pega se queda en la oreja y los pies no resbalan', () => {
+test('el low: de pie, al escudo pegado al muslo; el jab y el cross, a la otra manopla, que baja a la cintura cuando llega la patada', () => {
+  const con = TODOS.filter((c) => llevaEscudo(c.p)); assert.deepEqual(con.map((c) => c.id), ['4c', '4f']); const lejos = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
+  for (const c of con) assert.ok(c.p.every((x) => ['1', '2', 'low', 'fuera'].includes(x)), `${c.id}: con el escudo en la izquierda no puede dar ni recibir nada con ella`);
+  for (const c of con) for (const ritmo of [0.7, 1, 1.45]) for (const lado of [false, true]) {
+    const r = repeticion(c.p, { ritmo, lado }), sitio = `${c.id} ${ritmo}`, golpe = (x) => r.golpes.find((g) => g.x === x), S = (t) => { const p = postura(r.en(t), 0); return { p, s: resuelve(enElCuerpo(p)) }; };
+    for (const x of ['1', '2']) { const g = golpe(x), { r: m } = r.en(g.t); assert.deepEqual(g.manos, ['r'], sitio); assert.ok(m.n[2] > 0.9 && m.m[1] > 1.45 && Math.abs(m.m[0]) < 0.1, `${sitio}: la manopla no está delante de su cara en el ${x}`); }
+    const g = golpe('low'); assert.deepEqual(g.manos, ['l'], sitio); assert.ok(r.en(g.t).brillo.l > 0.7 && r.en(g.t).brillo.r === 0, `${sitio}: se enciende el escudo`); assert.ok(r.en(g.t).r.m[1] < 1.15, `${sitio}: la manopla baja a la cintura`);
+    for (let t = 0; t < r.dura; t += 0.05) {
+      const { p, s } = S(t), { no, ar } = ejes(p.normal.l, p.arriba.l), centro = new Vector3(...p.mano.l), n = new Vector3(...no); assert.equal(p.escudo, 1); assert.ok(s.head.p.y > 1.5, `${sitio}: se agacha en ${t.toFixed(2)}`);
+      const separa = Math.min(...Array.from({ length: 11 }, (_, i) => centro.clone().sub(s.thigh_l.p.clone().lerp(s.calf_l.p, i / 10)).dot(n) - ESCUDO.grueso / 2 - 0.085 + 0.0023 * i)); assert.ok(separa > -0.03 && separa < 0.04, `${sitio}: el escudo no va pegado a la pierna en ${t.toFixed(2)} (${(separa * 100).toFixed(1)} cm)`);
+      const diana = centro.addScaledVector(new Vector3(...ar), ESCUDO.diana); assert.ok(diana.y > s.calf_l.p.y && diana.y < s.thigh_l.p.y, `${sitio}: la diana no está a la altura del muslo`);
+    }
+    assert.ok(lejos(r.en(r.dura).l.m, QUIETO_E.l.m) < 0.02);
+  }
+});
+test('el teep: directo al peto, con las manos apartadas y la barriga libre', () => {
+  for (const id of ['4a', '4b']) for (const ritmo of [0.7, 1, 1.45]) for (const escudo of [false, true]) {
+    const r = repeticion(combo(id).p, { ritmo, escudo }), [g] = r.golpes; assert.ok(g.peto && !g.manos, id); assert.ok(r.en(g.t).brillo.peto > 0.7 && r.en(g.t).brillo.l + r.en(g.t).brillo.r === 0, `${id}: se enciende el peto`);
+    for (const t of [g.t - 0.05, g.t, g.t + 0.08]) { const q = r.en(t); for (const l of escudo ? ['r'] : ['l', 'r']) assert.ok(q[l].m[1] > 1.35 && Math.abs(q[l].m[0]) > 0.2, `${id} ${ritmo}: la manopla ${l} tapa la barriga`); }
+    const p = postura(r.en(g.t), 0), { p: donde, q } = resuelve(enElCuerpo(p)).spine_01, peto = new Vector3(...BARRIGA).applyQuaternion(q).add(donde); assert.ok(peto.y > 0.95 && peto.y < 1.1, `${id}: el peto, a la altura de la barriga`);
+  }
+});
+test('desde tus ojos: cuando llega el teep o el low, en la imagen caben su cabeza y lo que tienes que golpear', () => {
+  const enImagen = (p, punto) => { const c = new PerspectiveCamera(42, 1, 0.05, 30); c.position.set(...p.ojo); c.lookAt(...p.mira); c.updateMatrixWorld(); return 0.5 - punto.project(c).y / 2; };
+  for (const [id, x] of [['4a', 'teep'], ['4b', 'teep'], ['4c', 'low'], ['4f', 'low']]) for (const ritmo of [0.7, 1, 1.45]) {
+    const r = repeticion(combo(id).p, { ritmo }), g = r.golpes.find((q) => q.x === x), p = postura(r.en(g.t + 0.06), 0), s = resuelve(enElCuerpo(p)); assert.ok(p.abajo > 0.5, `${id}: no se aleja en una pantalla corta`);
+    const bajo = x === 'low' ? new Vector3(...p.mano.l).addScaledVector(new Vector3(...ejes(p.normal.l, p.arriba.l).ar), ESCUDO.diana - 0.055) : new Vector3(BARRIGA[0], BARRIGA[1] - 0.10, BARRIGA[2]).applyQuaternion(s.spine_01.q).add(s.spine_01.p);
+    const y = enImagen(p, bajo), alta = enImagen(p, s.head.p.clone().add(new Vector3(0, 0.13, 0))); assert.ok(y < LO_MAS_BAJO + 0.01 && y > LO_MAS_BAJO - 0.12, `${id} ${ritmo}: lo que golpeas acaba en ${y.toFixed(3)}`); assert.ok(alta > CABEZA - 0.05, `${id} ${ritmo}: el nombre del golpe le tapa la cabeza (${alta.toFixed(3)})`);
+  }
+});
+test('el escudo no cambia a mitad de ronda: lo coge o lo deja en el descanso', () => {
+  for (const c of TODOS) for (const s of [sesionDe(VACIO, { elegido: c.id }), sesionDe(VACIO, { elegido: c.id, fallo: 'patear' }), sesionDe(VACIO, { elegido: c.id, fallo: 'apoyar' })]) { const { ids } = s[7]; assert.ok(ids.includes(c.id) && ids.length >= 2, `${c.id}: ${ids}`); if (llevaEscudo(c.p)) assert.ok(ids.every((id) => combo(id).p.every((x) => ['1', '2', 'up', 'teep', 'low', 'fuera', 'entra'].includes(x))), `${c.id}: ${ids}`); else assert.ok(!ids.some((id) => llevaEscudo(combo(id).p)), `${c.id}: ${ids}`); }
+  const [, , , nueva] = sesionDe(VACIO, { elegido: '4c' }), otra = sesionDe(VACIO)[3], m = motor({}), lleva = []; let ya = 0; const va = (hasta) => { for (; ya < hasta; ya += 1 / 30) lleva.push([ya, m.en(ya, hasta - ya).escudo]); };
+  m.empieza(nueva, 0, false); va(40); m.para(otra); va(60); m.empieza(otra, ya, false); va(100); m.para(nueva); va(120); m.empieza(nueva, ya, false); va(130);
+  const en = (a, b) => lleva.filter(([t]) => t > a && t < b).map(([, e]) => e); assert.ok(en(0.5, 40).every((e) => e === 1) && en(63, 100).every((e) => e === 0) && en(120.5, 130).every((e) => e === 1)); assert.ok(en(45, 60).at(-1) === 0 && en(105, 120).at(-1) === 1, 'cambia en el descanso, no al empezar');
+});
+test('de lado: cada golpe llega a su sitio, la mano que no pega se queda en la oreja y los pies no resbalan', () => {
   for (const c of TODOS) {
     const x = junto(c.p), sitio = `${c.id}: ${escrito(c)}`; let antes = null, resbala = { l: 0, r: 0 };
     for (const g of x.golpes) {
@@ -126,7 +162,7 @@ test('cada ronda da para varias repeticiones, y nunca habla mientras él pega', 
   }
 });
 test('«sin avisar» no canta el combo: solo se ve lo que ya ha salido', () => {
-  const x = ronda(sesionDe(VACIO)[7]); assert.ok(x.estados.every(([, e]) => e.oculto)); assert.deepEqual(x.dice.map(([, t]) => t), ['Sin avisar. Mira las manoplas y responde.']);
+  const x = ronda(sesionDe(VACIO)[7]); assert.ok(x.estados.every(([, e]) => e.oculto)); assert.deepEqual(x.dice.map(([, t]) => t), ['Sin avisar. Mira lo que te pongo y responde.']);
 });
 test('la corrección avisa al empezar, y con las manos la manopla va a buscarle la cara', () => {
   const x = ronda(correccionDe('guardia')[1]); assert.ok(x.sonidos.some(([, t]) => t === 'toque')); assert.ok(x.dice.some(([, t]) => CORRIGE.guardia.aviso.startsWith(t))); assert.ok(!ronda(correccionDe('esquivar')[1]).sonidos.some(([, t]) => t === 'toque'));
