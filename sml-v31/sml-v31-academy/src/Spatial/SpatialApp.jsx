@@ -17,6 +17,7 @@ import './mobile-header-refinement.css';
 import './inline-group-map.css';
 import './training-step-visuals.css';
 import './mobile-refinement.css';
+import Etapas from './Etapas.jsx';
 import { trainingStepVisual } from './trainingVisuals.js';
 import Comparacion from './Comparacion.jsx';
 import PlanDeck from './PlanDeck.jsx';
@@ -414,9 +415,7 @@ function App() {
           </div>
         </div>
         <h3 className="semanas-titulo">Tu cambio empieza mucho antes de dominar una técnica.</h3>
-        <ol className="semanas-fases">
-          {etapas.map((etapa, i) => <li key={etapa.semanas}><img src={etapa.foto} style={{ objectPosition: etapa.foco }} alt="" loading="lazy" decoding="async" /><div><span>SEMANAS {etapa.semanas}</span><h4>{etapa.titulo}</h4><p>{etapa.texto}</p><p className="semanas-logro"><b>Al acabar la semana {etapa.semanas.at(-1)}</b>{tecnicaPorDias[1].fases[i]}</p></div></li>)}
-        </ol>
+        <Etapas etapas={etapas} logros={tecnicaPorDias[1].fases} />
         <p className="semanas-nota">Es una guía con una sesión por semana: adapto el ritmo a tu punto de partida y a cómo avances.</p>
         <div className="semanas-sentido">
           <div className="semanas-texto">

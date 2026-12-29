@@ -41,6 +41,7 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
 .semanas-titulo { margin: 0; color: #fff; }
 .semanas-section > .semanas-titulo { margin: 48px 0 20px; }
 .semanas-fases { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.semanas-mandos { display: none; }
 .semanas-fases li { display: flex; flex-direction: column; position: relative; padding: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: 6px; background: rgba(12,14,18,.9); }
 .semanas-fases li::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; width: 25%; height: 4px; background: var(--orange); } /* el avance crece con cada etapa */
 .semanas-fases li:nth-child(2)::before { width: 50%; } .semanas-fases li:nth-child(3)::before { width: 75%; } .semanas-fases li:nth-child(4)::before { width: 100%; }
@@ -89,8 +90,14 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
 .semanas-plan { display: inline-block; padding: 8px 0; color: #fff; font-size: 15px; text-decoration-color: var(--orange); text-underline-offset: 4px; }
 @media (max-width: 760px) {
   .semanas-inicio, .semanas-sentido, .semanas-cierre { grid-template-columns: minmax(0, 1fr); }
-  .semanas-fases, .semanas-tecnica { grid-template-columns: 1fr; gap: 12px; }
+  .semanas-tecnica { grid-template-columns: 1fr; gap: 12px; }
+  /* En fila y con el dedo: apiladas ocupaban casi tres pantallas. Llega a los dos bordes y siempre asoma la siguiente. */
+  .semanas-fases { display: flex; gap: 12px; max-width: none; margin: 0 -20px; padding: 0 0 0 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none; pointer-events: auto; }
+  .semanas-fases::-webkit-scrollbar { display: none; }
+  .semanas-fases::after { content: ""; flex: 0 0 8px; } /* con la separación, el mismo margen que a la izquierda */
+  .semanas-fases li { flex: 0 0 clamp(268px, 100% - 75px, 340px); scroll-snap-align: start; scroll-snap-stop: always; }
   .semanas-fases img { aspect-ratio: 2/1; }
+  .semanas-mandos { display: flex; margin: 10px auto 0; }
   .semanas-section .semanas-fases p { font-size: 16px; }
   .semanas-section > .semanas-titulo { margin-top: 40px; }
   .semanas-sentido { margin-top: 40px; gap: 14px; }
