@@ -20,7 +20,7 @@ const CON_CLASES = {
 };
 const CHARLA = [
   { role: 'user', at: 'ejemplo-1', text: 'Hoy tengo 20 minutos y no tengo saco. ¿Qué hago?' },
-  { role: 'assistant', at: 'ejemplo-2', text: 'Con 20 minutos y sin material te da para el **low kick** en sombra y un poco de jab.\n\n## EJERCICIO: Jab con pasito\n**DOSIS:** 3 rondas de 2 minutos, 1 de descanso\n- El pasito y la mano salen a la vez.\n- La otra mano no se mueve de la mejilla.\n\n## EJERCICIO: Low kick en diagonal\n**DOSIS:** 3 series de 8 por lado\n1. Sal en diagonal con el pie de delante.\n2. Patea sin bajar las manos.\n3. Vuelve a la guardia antes de repetir.\n\n## Al terminar\nEstira un poco y cuéntame cómo te ha ido.' },
+  { role: 'assistant', at: 'ejemplo-2', text: 'Con 20 minutos y sin material te da para el **low kick** en sombra y un poco de jab.\n\n## EJERCICIO: Jab con pasito\n**DOSIS:** 3 rondas de 2 minutos, 1 de descanso\n- El pasito y la mano salen a la vez.\n- La otra mano no se mueve de la oreja.\n\n## EJERCICIO: Low kick en diagonal\n**DOSIS:** 3 series de 8 por lado\n1. Sal en diagonal con el pie de delante.\n2. Patea sin bajar las manos.\n3. Vuelve a la guardia antes de repetir.\n\n## Al terminar\nEstira un poco y cuéntame cómo te ha ido.' },
 ];
 
 export default function Ejemplo({ nuevo }) {

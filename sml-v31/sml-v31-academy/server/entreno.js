@@ -1,6 +1,6 @@
 // LO QUE EL ALUMNO HACE POR SU CUENTA EN MI SML: qué salió en sus vídeos y qué ha entrenado después.
 // Solo números y nombres: ni vídeos, ni imágenes, ni los puntos de su cuerpo. Eso no sale nunca de su móvil.
-import { ademas, FALLOS, NOMBRES, ORDEN } from '../src/Client/clase/fallos.js';
+import { ademas, cuantas, FALLOS, NOMBRES, ORDEN } from '../src/Client/clase/fallos.js';
 import { escrito, TODOS } from '../src/Client/entrenador/combos.js';
 
 export const RUTA_ENTRENO = '/api/mi-sml/entreno';
@@ -13,7 +13,7 @@ function clase(c, ahora) {
   if (!c || typeof c !== 'object' || !esFecha(c.fecha, ahora) || !Array.isArray(c.ven) || !(c.primero === null || NOMBRES.includes(c.primero))) return null;
   const dura = entero(c.dura, 1, 3600), visto = entero(c.visto, 0, 100), ven = ORDEN.filter((p) => c.ven.includes(p)); if (dura === null || visto === null || ven.length !== c.ven.length) return null;
   const veces = Object.entries(c.veces && typeof c.veces === 'object' ? c.veces : {}); if (veces.some(([f, n]) => !NOMBRES.includes(f) || entero(n, 1, 999) === null)) return null;
-  return { fecha: c.fecha, dura, visto, ven, primero: c.primero, veces: Object.fromEntries(veces), ...(c.aMano === true && { aMano: true }) };
+  return { fecha: c.fecha, dura, visto, ven, primero: c.primero, veces: Object.fromEntries(veces), ...(c.aMano === true && { aMano: true }), ...(entero(c.reglas, 1, 99) && { reglas: c.reglas }) };
 }
 
 // Un cambio: { clase } guarda lo que ha salido en un vídeo (con la misma fecha, lo corrige); { combos, nuevo, sesion } apunta lo que ha entrenado. Si no es válido, null.
@@ -48,7 +48,7 @@ const veces = (n) => `${n} ${n === 1 ? 'vez' : 'veces'}`;
 function porEscrito(c) {
   const otros = ademas(c), mal = [c.primero, ...otros.map(([f]) => f)].filter(Boolean).map((f) => FALLOS[f].parte);
   const bien = c.ven.filter((p) => !mal.includes(p)), noVen = ORDEN.filter((p) => !c.ven.includes(p));
-  return `- Vídeo del ${c.fecha.slice(0, 10)} (${c.dura} segundos${c.aMano ? ', repasado por el propio alumno' : ''}). ${c.primero ? `Lo primero que corregir: ${FALLOS[c.primero].suyo} (${veces(c.veces[c.primero] || 1)}).` : 'No se le repite ningún fallo.'}${otros.length ? ` También: ${otros.map(([f, n]) => `${FALLOS[f].suyo} (${veces(n)})`).join('; ')}.` : ''}${bien.length ? ` Sin fallos repetidos en: ${bien.join(', ')}.` : ''}${noVen.length ? ` No se veían bien y no se han mirado: ${noVen.join(', ')}.` : ''}`;
+  return `- Vídeo del ${c.fecha.slice(0, 10)} (${c.dura} segundos${c.aMano ? ', repasado por el propio alumno' : ''}). ${c.primero ? `Lo primero que corregir: ${FALLOS[c.primero].suyo} (${veces(cuantas(c.veces, c.primero) || 1)}).` : 'No se le repite ningún fallo.'}${otros.length ? ` También: ${otros.map(([f, n]) => `${FALLOS[f].suyo} (${veces(n)})`).join('; ')}.` : ''}${bien.length ? ` Sin fallos repetidos en: ${bien.join(', ')}.` : ''}${noVen.length ? ` No se veían bien y no se han mirado: ${noVen.join(', ')}.` : ''}`;
 }
 export function enTexto(e) {
   const clases = (e?.clases || []).slice(0, 3).map(porEscrito);

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { FALLOS, NOMBRES, ORDEN } from './fallos.js';
 
 // Cuando el vídeo no se puede analizar solo, lo repasa el alumno: una pregunta cada vez, con el vídeo despacio.
-const PREGUNTAS = NOMBRES.filter((f) => f !== 'apoyar');
+const PREGUNTAS = NOMBRES.filter((f) => FALLOS[f].pregunta);
 export default function Repaso({ video, alAcabar, alCancelar }) {
   const [dice, setDice] = useState({}), [n, setN] = useState(0), [despacio, setDespacio] = useState(true); const fallo = PREGUNTAS[n];
   useEffect(() => { const v = video.current; v.playbackRate = v.defaultPlaybackRate = despacio ? 0.4 : 1; return () => { v.playbackRate = v.defaultPlaybackRate = 1; }; }, [video, despacio]);

@@ -1,4 +1,5 @@
 // Lo que se dibuja encima del vídeo: el alumno de cerca, sus líneas y la marca de lo que hay que mirar. Nunca se cambia la imagen: solo se pinta encima.
+import { FALLOS } from './fallos.js';
 import { PT, tronco } from './seguir.js';
 
 const LINEAS = [[5, 6], [5, 11], [6, 12], [11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [5, 7], [7, 9], [6, 8], [8, 10]];
@@ -29,16 +30,18 @@ export function esqueleto(g, p, z, r, color = COLOR.tu) {
   for (const [a, b] of LINEAS) if (Math.min(p[a][2], p[b][2]) > (b > 6 && b < 11 ? 0.24 : 0.12)) linea(g, [z(p[a]), z(p[b])], color, r);
   g.fillStyle = '#fff'; for (const n of [5, 6, 11, 12, 13, 14, 15, 16]) if (p[n][2] > 0.12) { g.beginPath(); g.arc(...z(p[n]), r * 0.95, 0, 7); g.fill(); }
 }
-// La marca del fallo: la espalda, la mano que se ha caído y adónde va, o los dos pies.
-export function marca(g, parte, p, z, r, mano) {
-  const k = tronco(p);
+// La marca de un momento: la espalda, la mano que se ha caído y adónde va (a su oreja), hacia dónde mira, la pierna o los dos pies.
+export function marca(g, { fallo, mano }, p, z, r) {
+  const k = tronco(p), { parte } = FALLOS[fallo];
+  if (fallo === 'mirar') { const o = [(p[PT.orejaI][0] + p[PT.orejaD][0]) / 2, (p[PT.orejaI][1] + p[PT.orejaD][1]) / 2], v = [p[PT.nariz][0] - o[0], p[PT.nariz][1] - o[1]], e = k.T * 1.1 / Math.max(0.001, Math.hypot(...v)); guion(g, z(o), z([o[0] + Math.sign(v[0] || 1) * k.T * 1.1, o[1]]), r); linea(g, [z(o), z([o[0] + v[0] * e, o[1] + v[1] * e])], COLOR.mal, r); return; }
+  if (fallo === 'estirar') { const L = p[PT.pieI][1] < p[PT.pieD][1] ? 'I' : 'D', q = ['cadera', 'rodilla', 'pie'].map((x) => z(p[PT[x + L]])); linea(g, q, COLOR.mal, r * 1.4); aro(g, q[1], r * 3.2, COLOR.mal, r); return; }
   if (parte === 'cuerpo') { const c = z(k.c), h = z(k.h), b = [c[0] + (h[0] - c[0]) * 1.4, c[1] + (h[1] - c[1]) * 1.4]; guion(g, c, [c[0], c[1] - Math.hypot(b[0] - c[0], b[1] - c[1])], r); linea(g, [c, b], COLOR.mal, r * 1.4); }
-  if (parte === 'manos') for (const j of mano ? [mano === 'I' ? PT.manoI : PT.manoD] : [PT.manoI, PT.manoD]) { if (p[j][2] < 0.2) continue; const q = z(p[j]), cara = z([p[PT.nariz][0] * 0.7 + p[j][0] * 0.3, p[PT.nariz][1]]); guion(g, q, cara, r); aro(g, q, r * 4.2, COLOR.mal, r); }
+  if (parte === 'manos') for (const j of mano ? [mano === 'I' ? PT.manoI : PT.manoD] : [PT.manoI, PT.manoD]) { if (p[j][2] < 0.2) continue; const q = z(p[j]), suya = p[j === PT.manoI ? PT.orejaI : PT.orejaD], oreja = suya[2] < 0.1 ? p[j === PT.manoI ? PT.orejaD : PT.orejaI] : suya; guion(g, q, z(oreja), r); aro(g, q, r * 4.2, COLOR.mal, r); }
   if (parte === 'pies') { const a = z(p[PT.pieI]), b = z(p[PT.pieD]); linea(g, [a, b], COLOR.mal, r); aro(g, a, r * 3.2, COLOR.mal, r); aro(g, b, r * 3.2, COLOR.mal, r); }
 }
 // Una foto pequeña de un momento, con su marca.
-export function foto(video, p, { parte, mano }, lado = 200) {
-  const l = document.createElement('canvas'); l.width = l.height = lado; if (!p) return ''; const { zona } = encuadre(p, video.videoHeight, 1, null, 3.9), { g, z } = pinta(l, video, zona); marca(g, parte, p, z, lado / 60, mano); return l.toDataURL('image/jpeg', 0.8);
+export function foto(video, p, q, lado = 200) {
+  const l = document.createElement('canvas'); l.width = l.height = lado; if (!p) return ''; const { zona } = encuadre(p, video.videoHeight, 1, null, 3.9), { g, z } = pinta(l, video, zona); marca(g, q, p, z, lado / 60); return l.toDataURL('image/jpeg', 0.8);
 }
 // Su retrato, de la cabeza a la cadera, para que se reconozca.
 export function retrato(video, p, lado = 220) {

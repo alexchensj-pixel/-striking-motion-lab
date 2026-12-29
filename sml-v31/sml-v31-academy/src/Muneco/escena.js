@@ -295,7 +295,7 @@ export async function montaMuneco(lienzo, { tecnica, lado: l0 = -37, alto: a0 = 
   const tam = new THREE.Vector2();
   const ajusta = () => {
     const w = lienzo.clientWidth, h = lienzo.clientHeight; if (!w || !h) return false;
-    render.getSize(tam); if (tam.x !== w || tam.y !== h) { render.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix(); cuadro = null; }
+    render.getSize(tam); if (tam.x !== w || tam.y !== h) { render.setSize(w, h, false); tam.set(w, h); camara.aspect = w / h; camara.updateProjectionMatrix(); cuadro = null; }
     return true;
   };
   const parte = (quien, donde) => { // el centro de una parte del cuerpo (o de varias)

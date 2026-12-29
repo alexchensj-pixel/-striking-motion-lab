@@ -5,14 +5,14 @@ import math
 GUARDIA = dict(
     pelvis=(-0.02, -0.17, 0.898),
     cadera=(-36, 3, -2),
-    pecho=(-40, 5, -3),
+    pecho=(-32, 10, -3),
     cabeza=(-6, 10, 0),
-    mano_l=('c', (0.080, 0.165, -0.165)),
-    mano_r=('c', (0.092, 0.085, -0.160)),
-    codo_l=(0.30, 0.10, -1),
-    codo_r=(0.34, 0.02, -1),
-    pron_l=12,
-    pron_r=8,
+    mano_l=('c', (0.135, 0.110, -0.080)),  # cada guante toca su oreja, con el codo debajo
+    mano_r=('c', (0.115, 0.070, -0.080)),
+    codo_l=(0.15, -0.09, -1),
+    codo_r=(0.00, 0.17, -1),
+    pron_l=30,
+    pron_r=25,
     muneca_l=(0, 0),
     muneca_r=(0, 0),
     pie_l=('s', (0.10, 0.27), -4, 0),
@@ -51,9 +51,12 @@ PL = G['pie_l']
 PR = G['pie_r']
 ML = G['mano_l']
 MR = G['mano_r']
+# La mano que no pega no se separa de la oreja. Cuando el cuerpo gira, el hombro cambia de sitio y hay que recolocar la muñeca o el codo para que el guante siga tocándola.
+GIRADO = ('c', (0.100, 0.050, -0.100))  # la izquierda, con el hombro izquierdo atrás: en el cross, en el uppercut y en las patadas de la pierna de atrás
+AGACHADO = dict(mano_l=('c', (0.085, 0.110, -0.100)), codo_l=(0.30, 0.0, -1))  # la izquierda, con el tronco echado hacia la derecha: en las esquivas
 
 
-# En la patada media y en la rodilla, la mano de atrás se estira hacia el rival a la altura del hombro; la otra no deja la cara.
+# En la patada media y en la rodilla, la mano de atrás se estira hacia el rival a la altura del hombro; la otra no deja la oreja.
 def MANO_FRENTE(a, b, z=0.0):
     return [(0.34, MR), (0.62, ('c', (0.06, 0.24, -0.06))), *quieto(('w', (0.07, 0.42, z)), a, b), (1.76, MR)]
 
@@ -62,7 +65,7 @@ def CODO_FRENTE(a, b):
     return [(0.34, G['codo_r']), (0.62, (0.7, 0.0, -0.8)), *quieto((0.55, 0.2, -0.8), a, b), (1.76, G['codo_r'])]
 
 
-# Los golpes rectos: el puño va en línea recta de la cara al objetivo y vuelve igual. El codo va por debajo y solo sube al final, cuando el brazo se estira.
+# Los golpes rectos: el puño va en línea recta de la oreja al objetivo y vuelve igual. El codo va por debajo y solo sube al final, cuando el brazo se estira.
 # Por dónde pasa la muñeca a mitad de camino, visto desde el hombro, y a qué altura del gesto; `pasa`: no se para ahí.
 MEDIO = dict(l=(('w', (-0.05, 0.30, 0.045), 'pasa'), 0.48), r=(('w', (-0.045, 0.31, 0.03), 'pasa'), 0.45))
 ARRIBA = (0.95, 0, -0.55)
@@ -98,8 +101,8 @@ def guardia(mal):
             mano_r=[(0.25, MR), (0.90, ('c', (0.14, 0.13, -0.41))), (1.45, ('c', (0.14, 0.13, -0.43))), (1.95, MR)],
             codo_l=[(0.85, (0.45, -0.35, -1)), (1.45, (0.45, -0.35, -1)), (1.95, G['codo_l'])],
             codo_r=[(0.85, (0.45, -0.35, -1)), (1.45, (0.45, -0.35, -1)), (1.95, G['codo_r'])],
-            pron_l=[(0.85, 40), (1.45, 40), (1.95, 12)],
-            pron_r=[(0.85, 40), (1.45, 40), (1.95, 8)],
+            pron_l=[(0.85, 40), (1.45, 40), (1.95, G['pron_l'])],
+            pron_r=[(0.85, 40), (1.45, 40), (1.95, G['pron_r'])],
         )
     return m(T=FIN, clave=1.2, pistas=pistas(**p))
 
@@ -152,7 +155,7 @@ def jab(mal):
     return m(T=FIN, clave=1.0, pistas=pistas(**p))
 
 
-# ---------------------------------------------------------------- cross: baja la otra mano / se queda en la mejilla
+# ---------------------------------------------------------------- cross: baja la otra mano / se queda en la oreja
 def cross(mal):
     p = dict(
         pelvis=[(0.30, (-0.03, -0.185, 0.886)), *quieto((0.01, 0.01, 0.862), 0.74, 1.30), (1.75, G['pelvis'])],
@@ -168,10 +171,10 @@ def cross(mal):
         p.update(
             mano_l=[(0.36, ML), *quieto(('k', (0.24, 0.27, 0.20)), 0.76, 1.34), (1.78, ML)],
             codo_l=[(0.36, (0.30, 0.10, -1)), *quieto((0.35, -0.8, -0.7), 0.76, 1.34), (1.78, G['codo_l'])],
-            pron_l=[(0.36, 12), *quieto(35, 0.76, 1.34), (1.78, 12)],
+            pron_l=[(0.36, G['pron_l']), *quieto(35, 0.76, 1.34), (1.78, G['pron_l'])],
         )
     else:
-        p.update(mano_l=[*quieto(('c', (0.088, 0.125, -0.160)), 0.72, 1.30), (1.74, ML)])
+        p.update(mano_l=[(0.30, ML), *quieto(GIRADO, 0.72, 1.30), (1.74, ML)])
     return m(T=FIN, clave=1.0, pistas=pistas(**p))
 
 
@@ -196,7 +199,7 @@ def crochet(mal):
                 (1.88, s(0.10, 0.27, -6, 2)),
             ],
             mano_l=[
-                (0.34, ('c', (0.115, 0.150, -0.185))),
+                (0.34, ('c', (0.120, 0.110, -0.115))),
                 (0.58, ('m', (0.50, 0.13, 1.31))),
                 *quieto(('m', (0.665, 0.40, 1.36)), 0.80, 1.34),
                 (1.52, ('m', (0.10, 0.66, 1.43))),
@@ -209,18 +212,18 @@ def crochet(mal):
                 (1.54, (0.05, -1, -0.2)),
                 (1.92, G['codo_l']),
             ],
-            pron_l=[(0.5, 20), *quieto(20, 0.80, 1.5), (1.9, 12)],
+            pron_l=[(0.5, 20), *quieto(20, 0.80, 1.5), (1.9, G['pron_l'])],
         )
     else:
         p.update(
             mano_l=[
-                (0.36, ('c', (0.105, 0.150, -0.170))),
+                (0.36, ('c', (0.110, 0.105, -0.110))),
                 (0.60, ('m', (0.235, 0.27, 1.42))),
                 *quieto(('m', (0.035, 0.425, 1.455)), 0.80, 1.34),
                 (1.72, ML),
             ],
             codo_l=[(0.36, (0.6, 0.0, -1)), (0.58, (0.5, -1, -0.25)), *quieto((0.05, -1, 0.06), 0.78, 1.34), (1.72, G['codo_l'])],
-            pron_l=[(0.5, 8), *quieto(4, 0.80, 1.34), (1.72, 12)],
+            pron_l=[(0.5, 8), *quieto(4, 0.80, 1.34), (1.72, G['pron_l'])],
         )
     return m(T=FIN, clave=1.05, pistas=pistas(**p))
 
@@ -233,8 +236,9 @@ def uppercut(mal):
         pecho=[*quieto((-52, 10, -11), 0.48, 1.00), *quieto((38, -3, 2), 1.24, 1.44), (1.90, G['pecho'])],
         cabeza=[*quieto((-6, 12, -3), 0.48, 1.0), *quieto((0, 8, 0), 1.24, 1.44), (1.9, G['cabeza'])],
         pie_r=[*quieto(s(-0.15, -0.29, -46, 6), 0.48, 0.98), *quieto(s(-0.14, -0.28, -8, 40), 1.20, 1.42), (1.86, PR)],
-        pron_r=[*quieto(-50, 0.48, 0.98), *quieto(-78, 1.22, 1.44), (1.8, 8)],
-        mano_l=[*quieto(('c', (0.088, 0.130, -0.160)), 0.5, 1.5), (1.9, ML)],
+        pron_r=[*quieto(-50, 0.48, 0.98), *quieto(-78, 1.22, 1.44), (1.8, G['pron_r'])],
+        mano_l=[*quieto(AGACHADO['mano_l'], 0.48, 0.98), *quieto(('c', (0.115, 0.080, -0.100)), 1.22, 1.50), (1.9, ML)],
+        codo_l=[*quieto(AGACHADO['codo_l'], 0.48, 0.98), *quieto(G['codo_l'], 1.22, 1.50)],
     )
     alto = ('m', (-0.055, 0.335, 1.455))
     if mal:
@@ -270,9 +274,11 @@ def teep(mal):
         pecho=[*quieto((-34, -8, -3), 0.62, 1.02), *quieto((-26, -50, -3), 1.26, 1.46), (1.74, (-34, -12, -3)), (2.12, G['pecho'])],
         cabeza=[*quieto((-4, 8, 0), 0.62, 1.02), *quieto((-4, 4, 0), 1.26, 1.46), (2.1, G['cabeza'])],
         pie_r=[(0.4, s(-0.15, -0.29, -50, 3)), *quieto(s(-0.15, -0.29, -56, 10), 1.26, 1.46), (1.9, s(-0.15, -0.29, -50, 5))],
-        mano_l=[(1.04, ML), *quieto(('m', (0.215, 0.11, 1.13)), 1.25, 1.46), (1.76, ML)],
+        mano_l=[(0.98, ML), (1.13, ('c', (0.20, 0.27, -0.17), 'pasa')), *quieto(('m', (0.215, 0.11, 1.13)), 1.28, 1.45), (1.64, ('c', (0.17, 0.30, -0.16), 'pasa')), (1.80, ML)],  # por delante del hombro
         codo_l=[(1.04, G['codo_l']), *quieto((0.7, -0.8, -0.4), 1.25, 1.46), (1.76, G['codo_l'])],
-        pron_l=[(1.04, 12), *quieto(45, 1.25, 1.46), (1.76, 12)],
+        pron_l=[(1.04, G['pron_l']), *quieto(45, 1.25, 1.46), (1.76, G['pron_l'])],
+        mano_r=[(1.02, MR), *quieto(('c', (0.115, 0.080, -0.100)), 1.26, 1.46), (1.74, MR)],
+        codo_r=[(1.02, G['codo_r']), *quieto((0.30, -0.30, -1), 1.26, 1.46), (1.74, G['codo_r'])],
     )
     if mal:
         p.update(
@@ -348,9 +354,10 @@ def lowkick(mal):
     p.update(
         mano_r=[(0.30, MR), (0.62, ('c', (-0.06, 0.26, -0.10))), *quieto(('p', (0.62, 0.16, -0.02)), 1.0, 1.34), (1.72, MR)],
         codo_r=[(0.30, G['codo_r']), (0.62, (0.8, 0.2, -0.6)), *quieto((0.4, -0.7, -0.7), 1.0, 1.34), (1.72, G['codo_r'])],
-        mano_l=[*quieto(('c', (0.085, 0.150, -0.155)), 0.9, 1.4), (1.8, ML)],
         cabeza=[*quieto((-2, 10, 0), 0.98, 1.34), (1.9, G['cabeza'])],
     )
+    if not mal:
+        p.update(mano_l=[(0.40, ML), *quieto(GIRADO, 0.9, 1.4), (1.8, ML)], codo_l=[(0.40, G['codo_l']), *quieto((0.30, 0.0, -1), 0.9, 1.4), (1.8, G['codo_l'])])
     return m(T=FIN, clave=1.16, pistas=pistas(**p))
 
 
@@ -420,7 +427,8 @@ def middle(mal, brazos='bien'):
         p.update(
             mano_r=MANO_FRENTE(1.02, 1.38, -0.05),
             codo_r=CODO_FRENTE(1.02, 1.38),
-            mano_l=[*quieto(('c', (0.088, 0.135, -0.155)), 0.9, 1.4), (1.8, ML)],
+            mano_l=[(0.40, ML), *quieto(('c', (0.085, 0.110, -0.100)) if mal else ('c', (0.115, 0.050, -0.100)), 0.9, 1.4), (1.8, ML)],
+            codo_l=[(0.40, G['codo_l']), *quieto(G['codo_l'] if mal else (0.60, 0.0, -1), 0.9, 1.4), (1.8, G['codo_l'])],
         )
     else:
         p.update(
@@ -491,15 +499,15 @@ def bloqueo(mal):
             pie_l=[(0.36, s(0.10, 0.27, -4, 14)), *quieto(a(0.16, 0.13, 0.27, flex=22, polo=(0.35, 1, 0.2)), 0.72, 1.36), (1.86, PL)],
             mano_l=[(0.30, ML), *quieto(('k', (0.31, 0.24, 0.035)), 0.72, 1.38), (1.84, ML)],
             codo_l=[(0.30, G['codo_l']), *quieto((0.9, -0.5, -0.3), 0.72, 1.38), (1.84, G['codo_l'])],
-            pron_l=[(0.3, 12), *quieto(40, 0.72, 1.38), (1.84, 12)],
-            mano_r=[*quieto(('c', (0.062, 0.092, -0.190)), 0.50, 1.66), (2.0, MR)],  # más cerca: tapa el brillo del otro hombro
+            pron_l=[(0.3, G['pron_l']), *quieto(40, 0.72, 1.38), (1.84, G['pron_l'])],
         )
     else:
         p.update(
             cadera=[*quieto((-22, -3, -3), 0.70, 1.36), (1.8, G['cadera'])],
             pecho=[*quieto((-30, 5, -1), 0.72, 1.36), (1.8, G['pecho'])],
             pie_l=[(0.34, s(0.10, 0.27, -4, 16)), *quieto(a(0.235, 0.070, 0.715, flex=10, polo=(0.55, 1, 0.6)), 0.72, 1.36), (1.86, PL)],
-            mano_l=[*quieto(('c', (0.095, 0.145, -0.165)), 0.72, 1.36), (1.8, ML)],
+            mano_l=[*quieto(('c', (0.130, 0.110, -0.100)), 0.72, 1.36), (1.8, ML)],
+            codo_l=[*quieto((0.30, -0.60, -1), 0.72, 1.36), (1.8, G['codo_l'])],
         )
     return m(T=FIN, clave=1.05, pistas=pistas(**p))
 
@@ -552,18 +560,18 @@ def pisa_y_pega(mal):
 # ---------------------------------------------------------------- combinaciones: tras el 1-2-3 se caen las manos / vuelven a la guardia
 def uno_dos_tres(mal):
     fin = 3.4
-    uno = recto('l', ('m', (0.02, 0.74, 1.475)), 0.22, 0.52, 0.52, 0.86, ('c', (0.088, 0.140, -0.160)))
+    uno = recto('l', ('m', (0.02, 0.74, 1.475)), 0.22, 0.52, 0.52, 0.86, GIRADO)
     p = dict(
         pelvis=[(0.20, (-0.02, -0.185, 0.888)), (0.52, (-0.02, -0.07, 0.888)), (0.97, (0.005, -0.03, 0.874)), (1.20, (0.02, -0.08, 0.878)), (1.46, (-0.03, -0.16, 0.886)), (1.90, G['pelvis'])],
         cadera=[(0.20, (-38, 3, -2)), (0.52, (-46, 4, -1)), (0.95, (22, 7, 0)), (1.42, (-80, 2, -3)), (1.86, G['cadera'])],
         pecho=[(0.22, (-38, 6, -2)), (0.54, (-58, 6, 0)), (0.97, (46, 10, 2)), (1.44, (-96, 4, -4)), (1.88, G['pecho'])],
         cabeza=[(0.54, (-8, 13, 0)), (0.97, (2, 13, 0)), (1.44, (-10, 12, 0)), (1.86, G['cabeza'])],
-        mano_l=[*uno['mano_l'], (1.02, ('c', (0.105, 0.150, -0.170))), (1.22, ('m', (0.235, 0.27, 1.42))), *quieto(('m', (0.035, 0.425, 1.455)), 1.44, 1.52), (1.86, ML)],
-        codo_l=[*uno['codo_l'], (1.02, (0.6, 0, -1)), (1.20, (0.5, -1, -0.25)), *quieto((0.05, -1, 0.06), 1.42, 1.52), (1.86, G['codo_l'])],
-        pron_l=[(0.30, 14), (0.52, 62), (0.84, 12), (1.20, 8), (1.44, 4), (1.86, 12)],
+        mano_l=[*uno['mano_l'], (1.02, ('c', (0.110, 0.090, -0.110))), (1.22, ('m', (0.235, 0.27, 1.42))), *quieto(('m', (0.035, 0.425, 1.455)), 1.44, 1.52), (1.86, ML)],
+        codo_l=[*uno['codo_l'], (1.02, (0.35, 0, -1)), (1.20, (0.5, -1, -0.25)), *quieto((0.05, -1, 0.06), 1.42, 1.52), (1.86, G['codo_l'])],
+        pron_l=[(0.30, 14), (0.52, 62), (0.84, G['pron_l']), (1.20, 8), (1.44, 4), (1.86, G['pron_l'])],
         encoge_l=[(0.25, 0), (0.52, 8), (0.80, 0)],
         **recto('r', ('m', (-0.03, 0.85, 1.455)), 0.62, 0.97, 0.97, 1.34),
-        pron_r=[(0.70, 10), (0.97, 62), (1.28, 8)],
+        pron_r=[(0.70, 10), (0.97, 62), (1.28, G['pron_r'])],
         encoge_r=[(0.65, 0), (0.97, 8), (1.26, 0)],
         pie_r=[(0.24, s(-0.15, -0.29, -46, 12)), (0.54, s(-0.15, -0.29, -42, 20)), (0.95, s(-0.14, -0.27, 6, 58)), (1.44, s(-0.15, -0.29, -58, 3)), (1.88, PR)],
         pie_l=[(1.00, s(0.10, 0.27, -4, 3)), (1.42, s(0.10, 0.27, -74, 52)), (1.88, PL)],
@@ -574,8 +582,8 @@ def uno_dos_tres(mal):
         p['mano_r'] = p['mano_r'][:-1] + [(1.34, MR), (1.62, MR), *quieto(('c', (0.14, 0.13, -0.43)), baja + 0.04, sube), (3.24, MR)]
         p['codo_l'] = p['codo_l'][:-1] + [*quieto((0.45, -0.35, -1), baja, sube), (3.24, G['codo_l'])]
         p['codo_r'] = p['codo_r'] + [(1.62, G['codo_r']), *quieto((0.45, -0.35, -1), baja, sube), (3.24, G['codo_r'])]
-        p['pron_l'] = p['pron_l'][:-1] + [*quieto(40, baja, sube), (3.24, 12)]
-        p['pron_r'] = p['pron_r'] + [(1.62, 8), *quieto(40, baja, sube), (3.24, 8)]
+        p['pron_l'] = p['pron_l'][:-1] + [*quieto(40, baja, sube), (3.24, G['pron_l'])]
+        p['pron_r'] = p['pron_r'] + [(1.62, G['pron_r']), *quieto(40, baja, sube), (3.24, G['pron_r'])]
     q = pistas(**p)
     return m(T=fin, clave=2.4, pistas={c: v[:-1] + [(fin, v[-1][1])] for c, v in q.items()})
 
@@ -602,7 +610,7 @@ def pivota(mal):
         medio = 1 - abs(2 * k - 1)
         p['pelvis'].append((t, (*en(g, cx, cy), cz - 0.012 * medio)))
         p['cadera'].append((t, (G['cadera'][0] + g, 3, -2 + (5 * k if mal else 0))))
-        p['pecho'].append((t, (G['pecho'][0] + g, 5 - (2 * k if mal else 0), -3 + (9 * k if mal else 0))))
+        p['pecho'].append((t, (G['pecho'][0] + g, G['pecho'][1] - (7 * k if mal else 0), -3 + (9 * k if mal else 0))))
         p['cabeza'].append((t, (G['cabeza'][0] + g, 10, 3 * k if mal else 0)))
         p['pie_l'].append((t, s(ex, ey, -4 + g, 16 * medio + 2 * k)))
         p['pie_r'].append((t, s(*en(g, ax, ay), -48 + g, 9 + 14 * medio, 0, 0.018 * medio)))
@@ -633,11 +641,11 @@ def esquiva(mal):
             mano_r=[(0.36, MR), *quieto(('k', (0.20, 0.32, 0.12)), 0.82, 1.32), (1.88, MR)],
             codo_l=[(0.36, G['codo_l']), *quieto((0.55, -0.4, -0.9), 0.80, 1.32), (1.86, G['codo_l'])],
             codo_r=[(0.36, G['codo_r']), *quieto((0.55, -0.4, -0.9), 0.82, 1.32), (1.88, G['codo_r'])],
-            pron_l=[(0.36, 12), *quieto(34, 0.80, 1.32), (1.86, 12)],
-            pron_r=[(0.36, 8), *quieto(34, 0.82, 1.32), (1.88, 8)],
+            pron_l=[(0.36, G['pron_l']), *quieto(34, 0.80, 1.32), (1.86, G['pron_l'])],
+            pron_r=[(0.36, G['pron_r']), *quieto(34, 0.82, 1.32), (1.88, G['pron_r'])],
         )
     else:
-        p = {c: [(0.34, G[c]), *quieto(v, 0.76, 1.24), (1.78, G[c])] for c, v in ABAJO.items()}
+        p = {c: [(0.34, G[c]), *quieto(v, 0.76, 1.24), (1.78, G[c])] for c, v in {**ABAJO, **AGACHADO}.items()}
     return m(T=FIN, clave=1.0, pistas=pistas(**p))
 
 
@@ -657,6 +665,9 @@ def media_luna(mal):
         der = dict(pelvis=(-0.075, -0.175, 0.852), cadera=(-42, 4, -5), pecho=(-50, 8, -14), cabeza=(-4, 11, -6))
         baja = dict(pelvis=hondo, **echa)
         p = {c: [(0.32, izq[c]), (0.64, baja[c]), *quieto(der[c], 0.96, 1.24), (1.54, baja[c]), (1.84, izq[c]), (2.18, G[c])] for c in izq}
+    # al bajar, el guante izquierdo sigue en la oreja
+    for c, v in AGACHADO.items():
+        p[c] = [(0.34, G[c]), (0.60, v), (0.70, v), *(quieto(G[c], 0.96, 1.24) if mal else ()), (1.48, v), (1.60, v), (1.92, G[c])]
     # los pies no se mueven: solo se levanta un poco el talón de atrás al bajar
     p['pie_r'] = [(0.34, PR), (0.64, s(-0.15, -0.29, -44, 30)), *quieto(s(-0.15, -0.29, -46, 13), 0.96, 1.24), (1.54, s(-0.15, -0.29, -44, 30)), (1.92, PR)]
     return m(T=FIN, clave=1.08, pistas=pistas(**p))
@@ -664,18 +675,18 @@ def media_luna(mal):
 
 # el 1-2 de «pegar y esquivar»: hasta que el cross llega
 def uno_dos(vuelve):
-    uno = recto('l', ('m', (0.02, 0.74, 1.475)), 0.22, 0.52, 0.52, 0.80, ('c', (0.112, 0.140, -0.165)))
+    uno = recto('l', ('m', (0.02, 0.74, 1.475)), 0.22, 0.52, 0.52, 0.80, GIRADO)
     return dict(
         pelvis=[(0.20, (-0.02, -0.185, 0.888)), (0.52, (-0.02, -0.07, 0.888)), (0.97, (0.005, -0.03, 0.874))],
         cadera=[(0.20, (-38, 3, -2)), (0.52, (-46, 4, -1)), (0.95, (22, 7, 0))],
         pecho=[(0.22, (-38, 6, -2)), (0.54, (-58, 6, 0)), (0.97, (46, 10, 2))],
         cabeza=[(0.54, (-8, 13, 0)), (0.97, (2, 13, 0))],
-        mano_l=[*uno['mano_l'], (1.10, ML)],
+        mano_l=[*uno['mano_l'], (1.02, GIRADO)],
         codo_l=uno['codo_l'],
-        pron_l=[(0.30, 14), (0.52, 62), (0.84, 12)],
+        pron_l=[(0.30, 14), (0.52, 62), (0.84, G['pron_l'])],
         encoge_l=[(0.25, 0), (0.52, 8), (0.80, 0)],
         **recto('r', ('m', (-0.03, 0.85, 1.455)), 0.62, 0.97, vuelve - 0.36, vuelve),
-        pron_r=[(0.70, 10), *quieto(62, 0.97, vuelve - 0.36), (vuelve, 8)],
+        pron_r=[(0.70, 10), *quieto(62, 0.97, vuelve - 0.36), (vuelve, G['pron_r'])],
         encoge_r=[(0.65, 0), *quieto(8, 0.97, vuelve - 0.36), (vuelve, 0)],
         pie_r=[(0.24, s(-0.15, -0.29, -46, 12)), (0.54, s(-0.15, -0.29, -42, 20)), (0.95, s(-0.14, -0.27, 6, 58))],
     )
@@ -688,6 +699,8 @@ def pega_y_esquiva(mal):
     for c in ('pelvis', 'cadera', 'pecho', 'cabeza', 'pie_r'):
         aqui = p[c][-1][1]
         p[c] += [(1.88, aqui), (2.38, G[c])] if mal else [(1.04, aqui), *quieto(ABAJO[c], 1.50, 1.92), (2.46, G[c])]
+    p['mano_l'] += [(1.88, GIRADO), (2.38, ML)] if mal else [*quieto(AGACHADO['mano_l'], 1.42, 1.98), (2.46, ML)]
+    p['codo_l'] = p['codo_l'] + ([] if mal else [(1.04, G['codo_l']), *quieto(AGACHADO['codo_l'], 1.42, 1.98), (2.46, G['codo_l'])])
     q = pistas(**p)
     return m(T=fin, clave=1.68, pistas={c: v[:-1] + [(fin, v[-1][1])] for c, v in q.items()})
 
@@ -702,9 +715,11 @@ def responde(mal):
     p['mano_r'] = [(0.62, MR), *quieto(('p', (0.150, 0.285, 0.035)), 0.84 + k * 0.94, 0.88 + k * 0.94), *quieto(alto, 1.12 + k, 1.32 + k), (1.74 + k * 0.72, MR)]
     if mal:
         p['mano_r'].insert(1, (1.56, MR))
-    p['mano_l'] = [*quieto(('c', (0.096, 0.135, -0.162)), 0.5, 1.5 + k), (2.0 + k * 0.6, ML)]
+    sube = ('c', (0.115, 0.080, -0.100))
+    for c, arr in (('mano_l', sube), ('codo_l', G['codo_l'])):
+        p[c] = [(0.30, G[c]), *quieto(AGACHADO[c], 0.60, 0.84)] + ([(1.24, G[c]), (1.62, G[c])] if mal else []) + [*quieto(arr, 1.10 + k, 1.40 + k), (1.86 + k * 0.72, G[c])]
     p['codo_r'] = [(0.62 + k * 0.92, G['codo_r']), *quieto((0.30, -0.7, -1), 0.84 + k * 0.94, 0.88 + k * 0.94), *quieto((0.12, 0.35, -1), 1.10 + k, 1.32 + k), (1.74 + k * 0.72, G['codo_r'])]
-    p['pron_r'] = [(0.62 + k * 0.92, 8), *quieto(-50, 0.84 + k * 0.94, 0.88 + k * 0.94), *quieto(-78, 1.10 + k, 1.32 + k), (1.74 + k * 0.72, 8)]
+    p['pron_r'] = [(0.62 + k * 0.92, G['pron_r']), *quieto(-50, 0.84 + k * 0.94, 0.88 + k * 0.94), *quieto(-78, 1.10 + k, 1.32 + k), (1.74 + k * 0.72, G['pron_r'])]
     q = pistas(**p)
     return m(T=fin, clave=1.2, pistas={c: v[:-1] + [(fin, v[-1][1])] for c, v in q.items()})
 
@@ -730,6 +745,7 @@ def codo_recto(mano, mal):
             cabeza=[*quieto((-2, 13, 0), *medio), *quieto((2, 14, 0), *llega), (2.60, G['cabeza'])],
             pie_r=[*quieto(s(-0.145, -0.28, -20, 36), *medio), *quieto(s(-0.14, -0.27, 6, 60), *llega), (2.60, PR)],
         )
+        p['mano_l'] = [*quieto(ML, 0.36, medio[1]), *quieto(GIRADO, *llega), (2.62, ML)]
         dentro, fuera, hasta = -0.090, (1, 0, -0.12), ('m', (-0.03, 0.84, 1.46))
     # el puño pasa por el mismo sitio en los dos: lo único que cambia es el codo (con el codo fuera, la muñeca queda más hacia fuera que el puño)
     if mal:

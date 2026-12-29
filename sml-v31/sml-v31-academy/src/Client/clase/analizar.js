@@ -1,5 +1,5 @@
 // Del vídeo del alumno a sus puntos, imagen a imagen. Se abre y se mira en su propio móvil: ni el vídeo ni las imágenes salen de ahí.
-import { gente, seguidor, PT } from './seguir.js';
+import { gente, seguidor, tronco, PT } from './seguir.js';
 
 export const POR_SEGUNDO = 10; // imágenes que se miran por cada segundo de vídeo
 const COMPLETA = 384, CERCA = 256; // lado de la imagen que se mira: entera, o solo el alumno y quien tiene al lado
@@ -105,4 +105,17 @@ export async function sigue({ video, mirador, todos, toque, en, desde, hasta, po
   }
   const puntos = [...antes.reverse(), { t: en, p: primero }, ...luego];
   return { W, H, porSegundo, desde: puntos[0].t, hasta: puntos[puntos.length - 1].t, puntos, ms: Math.round(gasto / Math.max(1, vistas)) };
+}
+
+// Antes de decirle un fallo se mira dos veces: esos instantes, otra vez y más de cerca. Devuelve sus puntos en cada uno (o null si no se le ve).
+// `momentos`: los que hay que comprobar, por orden. `plazo`: segundos como mucho, para que nadie espere de más. `alVer` recibe cada imagen: { q, t, p }.
+export async function deCerca({ video, mirador, datos, momentos, para = {}, plazo = 20, alVer }) {
+  const W = video.videoWidth, H = video.videoHeight, vistos = new Map(), inicio = performance.now();
+  for (const q of momentos) for (const { t, p } of datos.puntos) {
+    if (!p || vistos.has(t) || Math.abs(t - q.t) > 0.26 || t < q.de - 0.06 || t > q.a + 0.06) continue; if (para.fuera || performance.now() - inicio > plazo * 1000) return vistos;
+    const k = tronco(p), L = k.T * H * 3.8, zona = { x: k.centro[0] * H - L / 2, y: (k.centro[1] + k.T * 0.4) * H - L / 2, ancho: L, alto: L }; let otra = null;
+    if (await ir(video, t)) { const { todos } = await quienes(video, mirador, { zona, ancho: CERCA, alto: CERCA }, 0.08); const lejos = (x) => Math.hypot(x.centro[0] - k.centro[0], x.centro[1] - k.centro[1]) / k.T; otra = todos.filter((x) => lejos(x) < 0.45 && x.T / k.T > 0.55 && x.T / k.T < 1.6).sort((a, b) => lejos(a) - lejos(b))[0]?.p || null; }
+    vistos.set(t, otra); alVer?.({ q, t, p: otra || p });
+  }
+  return vistos;
 }

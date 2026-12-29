@@ -26,7 +26,9 @@ Es el laboratorio 3D (`guardia-3d.html`). Su pantalla y sus botones están en `s
 
 Las de guardia, desplazamientos, jab, cross, crochet, las cuatro de esquivas, teep, low kick, middle kick y rodillas están medidas en los vídeos del entrenador: inclinación del tronco, ángulo de las rodillas, separación de los pies y altura de las manos. Las demás son una propuesta. El fallo de cada pareja también.
 
-Todos los jabs y los cross salen de `recto`: el puño va en línea recta de la cara al objetivo y el codo, por debajo, hasta que el brazo se estira. Si cambias uno, cambia ahí y vuelve a dibujar todos los que lo usan: `jab`, `cross`, `juego-de-pies`, `combinaciones` y `pegar-y-esquivar`. `revisa` avisa si a mitad de camino el codo se abre más de 8 cm.
+La mano que no pega toca siempre la oreja: es la regla del entrenador, y todas las técnicas salen de esa guardia y vuelven a ella. Con la mano ahí el brazo va muy doblado; por eso `pose.py` calcula antes los codos de toda la técnica, los saca del cuerpo y los suaviza (`Tecnica(guardia, pistas, M)`). Si un brazo da un tirón, `revisa` lo avisa: casi siempre es que la muñeca pasa pegada a su hombro, y se arregla con un punto de paso por delante.
+
+Todos los jabs y los cross salen de `recto`: el puño va en línea recta de la oreja al objetivo y el codo, por debajo, hasta que el brazo se estira. Si cambias uno, cambia ahí y vuelve a dibujar todos los que lo usan: `jab`, `cross`, `juego-de-pies`, `combinaciones` y `pegar-y-esquivar`. `revisa` avisa si a mitad de camino el codo se abre más de 8 cm.
 
 ## Qué hay en cada archivo
 

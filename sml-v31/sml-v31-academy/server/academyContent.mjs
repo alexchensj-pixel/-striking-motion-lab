@@ -41,7 +41,7 @@ export const MODULES = [
         id: 'guardia', clave: '0-0', dia: 1,
         title: 'La guardia', short: 'La posición desde la que te proteges, te mueves y pegas sin perder el equilibrio.',
         que: [
-          'La guardia es la forma en la que te colocas: una pierna delante y otra detrás, las rodillas un poco dobladas, las manos a los lados de la cabeza y los codos pegados a las costillas.',
+          'La guardia es la forma en la que te colocas: una pierna delante y otra detrás, las rodillas un poco dobladas, cada mano a la altura de su oreja y los codos pegados a las costillas.',
           'Es tu punto de partida y tu punto de vuelta. Das un paso, lanzas un golpe o paras uno y, al acabar, vuelves a ella.',
         ],
         para: [
@@ -57,7 +57,7 @@ export const MODULES = [
         antes: [
           'La pierna fuerte va detrás.',
           'El peso va casi todo atrás: entre el 70 y el 80 %.',
-          'Las manos protegen la cabeza; los codos, las costillas.',
+          'Las manos, en las orejas, protegen la cabeza; los codos, las costillas.',
           'El cuerpo está preparado, no rígido: tienes que poder moverte ya.',
         ],
         key: 'Todo sale de aquí y todo vuelve aquí: te mueves, pegas y recuperas la guardia.',
@@ -67,12 +67,12 @@ export const MODULES = [
         clips: [{
           id: 'guardia', title: 'La guardia en cuatro pasos',
           explica: 'Vas a montar la guardia de abajo arriba: primero los pies, luego las rodillas y las manos y, al final, el peso. Se hace en ese orden porque, si los pies están mal, nada de lo de arriba se sostiene.',
-          fijate: ['Los hombros quedan alineados con las rodillas: los pies, ni juntos ni muy abiertos.', 'El pie de atrás mira hacia fuera; el de delante, al frente.', 'Las manos están a la altura de la cabeza y los codos no se separan del cuerpo.'],
+          fijate: ['Los hombros quedan alineados con las rodillas: los pies, ni juntos ni muy abiertos.', 'El pie de atrás mira hacia fuera; el de delante, al frente.', 'Cada mano está en su oreja y los codos no se separan del cuerpo.'],
         }],
         steps: [
           { title: 'Abre la pierna dominante', text: 'Es con la que chutarías un balón. Llévala atrás y deja la otra delante. Los hombros quedan alineados con las rodillas: con los pies muy juntos te tambaleas y muy abiertos te cuesta moverte. La pierna fuerte va detrás porque desde ahí coge más impulso para golpear.', t: 0, foto: 'guardia-1' },
           { title: 'Orienta los pies', text: 'El de delante apunta al frente. El de atrás mira un poco hacia fuera, en diagonal: así la base es más estable, la cadera puede girar y la patada sale antes.', t: 4.14, foto: 'guardia-2' },
-          { title: 'Baja y protégete', text: 'Flexiona un poco las rodillas; con las piernas rectas no puedes arrancar. Sube las manos como si te pusieras una cinta alrededor de la cabeza. Cierra los codos hasta tocar las costillas. Las manos cubren la cabeza y los codos, el cuerpo.', t: 9.8, foto: 'guardia-3' },
+          { title: 'Baja y protégete', text: 'Flexiona un poco las rodillas; con las piernas rectas no puedes arrancar. Sube las manos como si te pusieras una cinta alrededor de la cabeza: cada una acaba en su oreja. Cierra los codos hasta tocar las costillas. Las manos cubren la cabeza y los codos, el cuerpo.', t: 9.8, foto: 'guardia-3' },
           { title: 'Carga el peso atrás', text: 'Lleva entre el 70 y el 80 % del peso a la pierna de atrás. La de delante queda ligera y la puedes levantar al instante: para bloquear una patada baja o para mantener la distancia con un teep, la patada frontal de empuje.', t: 18.87, foto: 'guardia-4' },
         ],
         nota: 'Si chutas con la derecha, te queda el pie izquierdo delante, como en el vídeo. Si chutas con la izquierda, es al revés. Todo el curso está explicado con el izquierdo delante: si tú llevas el derecho, cambia izquierda por derecha.',
@@ -83,14 +83,14 @@ export const MODULES = [
           { n: 4, t: 'Esta, ligera: el 70-80 % va atrás', x: 68, y: 60, a: [58.5, 66] },
         ] },
         commonErrors: [
-          { clip: 'error-guardia', error: 'Las manos se te bajan sin darte cuenta.', porque: 'La cara queda descubierta justo cuando dejas de pensar en ella.', correction: 'Vuelve a pensar en la cinta: manos a los lados de la cabeza.' },
+          { clip: 'error-guardia', error: 'Las manos se te bajan sin darte cuenta.', porque: 'La cara queda descubierta justo cuando dejas de pensar en ella.', correction: 'Vuelve a pensar en la cinta: cada mano, a su oreja.' },
           { error: 'Te pones en tensión.', porque: 'Te cansas en un minuto y reaccionas más tarde.', correction: 'Suelta los hombros y respira. Tienes que poder moverte en cualquier momento.' },
           { error: 'Pones los dos pies en la misma línea.', porque: 'Es como andar por una cuerda: cualquier empujón de lado te desequilibra.', correction: 'Imagina una raya en el suelo que pasa entre tus pies. Cada uno se queda a un lado.' },
           { error: 'El peso se te va hacia delante.', porque: 'La pierna de delante se queda clavada y no puedes levantarla cuando hace falta.', correction: 'Despega del suelo el pie de delante. Si no sale sin inclinarte, lleva más peso atrás.' },
         ],
         momento: [
           'Hay alguien delante que podría tocarte si estira el brazo o la pierna: en guardia.',
-          'Acabas de pegar o de dar un paso: comprueba que las manos han vuelto a la cabeza y que los pies siguen separados.',
+          'Acabas de pegar o de dar un paso: comprueba que las manos han vuelto a las orejas y que los pies siguen separados.',
           'Notas que te tambaleas: para, vuelve a montarla desde los pies y sigue.',
         ],
         drill: { text: 'Sin prisa. Si te lías, vuelve al primer paso.', trabajo: 30, descanso: 20, series: [
@@ -128,7 +128,7 @@ export const MODULES = [
           'Empieza siempre el pie más cercano al sitio al que vas.',
           'El segundo pie recorre lo mismo que el primero.',
           'Los pasos son cortos: basta con lo que mide tu pie.',
-          'De cintura para arriba no cambia nada: las manos siguen en la cara.',
+          'De cintura para arriba no cambia nada: las manos siguen en las orejas.',
         ],
         key: 'Primero se mueve el pie más cercano a donde vas. Después acompaña el otro.',
         objective: 'Ir hacia delante, hacia atrás y a los lados sin cruzar los pies.',
@@ -137,7 +137,7 @@ export const MODULES = [
         clips: [{
           id: 'desplazamientos', title: 'Primero el pie más cercano',
           explica: 'Vas a repetir el mismo paso en cuatro direcciones: delante, atrás, izquierda y derecha. Piénsalo siempre igual: un pie abre el camino y el otro lo sigue.',
-          fijate: ['Primero va hacia delante y hacia atrás; después, a los lados.', 'Al acabar cada paso, los pies están tan separados como al empezar.', 'Las manos no se mueven de la cara.'],
+          fijate: ['Primero va hacia delante y hacia atrás; después, a los lados.', 'Al acabar cada paso, los pies están tan separados como al empezar.', 'Las manos no se mueven de las orejas.'],
         }],
         steps: [
           { title: 'Mueve el pie más cercano', text: 'Si vas hacia delante, el de delante. Si vas hacia atrás, el de atrás. Si vas a un lado, el de ese lado: en la foto, el izquierdo hacia la izquierda. Levántalo lo justo; cuanto menos tiempo pase en el aire, antes puedes reaccionar.', t: 2.97, foto: 'desplazamientos-1', quieto: true },
@@ -189,7 +189,7 @@ export const MODULES = [
         antes: [
           'La mano y el paso salen a la vez.',
           'La fuerza viene de empujar con el pie de atrás, no del brazo.',
-          'La otra mano no se mueve de la mejilla.',
+          'La otra mano no se mueve de la oreja.',
           'El golpe no acaba cuando llega: acaba cuando la mano ha vuelto a la guardia.',
         ],
         key: 'La fuerza no sale del brazo: sale de impulsarte con el pie de atrás.',
@@ -211,7 +211,7 @@ export const MODULES = [
         ],
         steps: [
           { title: 'Da un pasito corto', text: 'Avanza el pie de delante y saca a la vez la mano de ese lado, como si te impulsaras hacia delante. El paso te acerca: así no tienes que estirarte ni inclinarte para llegar.', t: 1.57, foto: 'jab-1-1', quieto: true },
-          { title: 'Cubre el mentón', text: 'Al estirar el brazo, el hombro sube y te tapa la barbilla. Los nudillos quedan a la misma altura, en línea recta con el hombro. La otra mano sigue en la mejilla: con una golpeas y con la otra te cubres.', t: 7.17, foto: 'jab-1-2', quieto: true },
+          { title: 'Cubre el mentón', text: 'Al estirar el brazo, el hombro sube y te tapa la barbilla. Los nudillos quedan a la misma altura, en línea recta con el hombro. La otra mano sigue en la oreja: con una golpeas y con la otra te cubres.', t: 7.17, foto: 'jab-1-2', quieto: true },
           { title: 'Gira el puño al final', text: 'El puño sale primero y el codo lo sigue por debajo. Justo antes de llegar, el puño gira un poco. Ese giro hace que conectes con los dos primeros nudillos, el del índice y el del corazón, que son los más firmes.', t: 12.47, foto: 'jab-1-3', quieto: true },
           { title: 'Impúlsate con el pie de atrás', text: 'Empuja el suelo con la punta del pie de atrás; el talón se levanta. Ese empujón lleva todo el cuerpo detrás del puño. Si solo estiras el brazo, el golpe llega flojo.', t: 14.04, foto: 'jab-1-4', quieto: true },
           { title: 'Vigila la rodilla', text: 'La de delante se queda por detrás del pie. Si la pasa, el paso ha sido demasiado largo: el peso se te cae hacia delante y tardas más en volver a la guardia.', clip: 1, t: 2.44, foto: 'jab-2-1', quieto: true },
@@ -236,14 +236,14 @@ export const MODULES = [
                 { title: 'Ponte de lado a la pared', text: 'En guardia, con la mano de delante junto a ella. Entre el hombro y la pared deja un palmo: lo justo para golpear sin rozarla. Los pies no se mueven en todo el ejercicio.', foto: 'codo-jab-1' },
                 { title: 'Saca primero el puño', text: 'Muy despacio y recto, en paralelo a la pared. El codo va detrás, por debajo del puño. Si toca la pared, lo estás abriendo: vuelve a la guardia y repite más lento.', foto: 'codo-jab-2' },
                 { title: 'Estira el brazo y gira el puño', text: 'Solo ahora, con el brazo casi estirado, sube el codo y gira el puño. El hombro te tapa la barbilla, igual que en el jab con paso.', foto: 'codo-jab-3' },
-                { title: 'Vuelve por el mismo camino', text: 'El codo baja y la mano vuelve recta a la cara, otra vez sin tocar la pared. La mano de atrás no se separa de la mejilla en ningún momento.', foto: 'codo-jab-4' },
+                { title: 'Vuelve por el mismo camino', text: 'El codo baja y la mano vuelve recta a la oreja, otra vez sin tocar la pared. La mano de atrás no se separa de la suya en ningún momento.', foto: 'codo-jab-4' },
               ],
               despues: 'Cuando te salgan diez seguidos sin tocarla, apártate. Imagina una ventana a la altura de tu barbilla y saca el golpe por ese hueco: si abres el codo, chocas con el marco. En la lección del cross verás este mismo ejercicio en vídeo, con la mano de atrás.',
             },
           },
           { error: 'Dejas la mano fuera después de pegar.', porque: 'Ese lado de la cara se queda sin protección.', correction: 'Recógela por el mismo camino y tan rápido como la has sacado.' },
           { error: 'Echas la mano hacia atrás antes de pegar.', porque: 'Es un aviso: la otra persona ve venir el golpe.', correction: 'El puño sale directo desde la guardia. El impulso lo pone el pie.' },
-          { error: 'Bajas la mano que no pega.', porque: 'Si te responden, esa mejilla está libre.', correction: 'Apóyala en la mejilla y no la muevas hasta que la otra haya vuelto.' },
+          { error: 'Bajas la mano que no pega.', porque: 'Si te responden, ese lado de la cara está libre.', correction: 'Tócate la oreja con ella y no la muevas hasta que la otra haya vuelto.' },
         ],
         momento: [
           'Estás a un paso de poder tocar: ese pasito corto te pone a la distancia justa.',
@@ -251,7 +251,7 @@ export const MODULES = [
           'Acabas de moverte y los pies están bien puestos: es buen momento para empezar tú.',
         ],
         drill: { text: 'Primero cada parte por separado. Después, juntas.', trabajo: 40, descanso: 20, series: [
-          { title: 'Solo la mano, sin paso', text: 'Sale recta, gira al final y vuelve a la cara.' },
+          { title: 'Solo la mano, sin paso', text: 'Sale recta, gira al final y vuelve a la oreja.' },
           { title: 'Solo la mano, junto a la pared', text: 'A un palmo de ella. Si el codo la toca, repite más despacio.' },
           { title: 'Solo el pasito', text: 'Con las manos en guardia. Empuja con el pie de atrás y vigila la rodilla.' },
           { title: 'Mano y pasito a la vez', text: 'Que lleguen juntos: el brazo se estira cuando el pie pisa.' },
@@ -285,7 +285,7 @@ export const MODULES = [
         antes: [
           'La fuerza sube desde el suelo: pie, cadera, torso, hombro y brazo, en ese orden.',
           'El pie de atrás gira y levanta el talón. Si se queda plano, la cadera no puede girar.',
-          'La otra mano se queda en la mejilla todo el tiempo.',
+          'La otra mano se queda en la oreja todo el tiempo.',
           'Giras, no te caes: la espalda sigue recta y los pies, en su sitio.',
         ],
         key: 'La potencia viene de la cadena: pie, cadera, torso y brazo.',
@@ -301,7 +301,7 @@ export const MODULES = [
           { title: 'Pie', text: 'Empuja el suelo con la pierna de atrás y gira el pie hacia delante. El talón se levanta. Ahí empieza la fuerza: sin ese empujón, pega solo el brazo.', t: 11.74, foto: 'cross-1', quieto: true },
           { title: 'Cadera', text: 'El giro del pie se lleva la cadera: el lado de atrás pasa hacia delante, como si cerraras una puerta con ella. Rota fuerte. Es lo que arrastra al resto del cuerpo.', t: 11.8, foto: 'cross-2', quieto: true },
           { title: 'Torso y hombro', text: 'El torso sigue a la cadera y el hombro de atrás sale hacia delante, acompañando el golpe, hasta la altura de la barbilla. La espalda sigue recta: giras, no te inclinas.', t: 11.87, foto: 'cross-3', quieto: true },
-          { title: 'Brazo', text: 'Es lo último. Sale el puño, con el codo por debajo, y el brazo se estira del todo. Al llegar, el puño gira. En cuanto toca, deshaz el camino: la mano vuelve a la cara y la cadera, a su sitio.', t: 12.1, foto: 'cross-4', quieto: true },
+          { title: 'Brazo', text: 'Es lo último. Sale el puño, con el codo por debajo, y el brazo se estira del todo. Al llegar, el puño gira. En cuanto toca, deshaz el camino: la mano vuelve a la oreja y la cadera, a su sitio.', t: 12.1, foto: 'cross-4', quieto: true },
         ],
         lamina: { img: 'cross', marcas: [
           { n: 1, t: 'El pie empuja y gira', x: 24, y: 74, a: [22, 95] },
@@ -310,7 +310,7 @@ export const MODULES = [
           { n: 4, t: 'El brazo se estira al final', x: 68, y: 20, a: [69.6, 39.5] },
         ] },
         commonErrors: [
-          { clip: 'error-cross', error: 'Bajas la otra mano al pegar.', porque: 'Si te responden, esa mejilla está libre.', correction: 'Déjala en la mejilla todo el recorrido.' },
+          { clip: 'error-cross', error: 'Bajas la otra mano al pegar.', porque: 'Si te responden, ese lado de la cara está libre.', correction: 'Déjala en la oreja todo el recorrido.' },
           {
             clip: 'error-codo-cross', vista: 'de frente', error: 'Abres el codo al sacar la mano de atrás.',
             porque: 'Sube hacia un lado; si hay una pared, la toca. El golpe se ve venir, llega torcido y pierde la fuerza que traías desde el pie.',
@@ -318,19 +318,19 @@ export const MODULES = [
             ejercicio: {
               id: 'pared', title: 'La pared te corrige',
               explica: 'Con una pared al lado sabes al momento si abres el codo, porque la toca. No necesitas guantes ni a nadie que te mire. Hazlo despacio: aquí no cuenta la fuerza, cuenta el camino que hace la mano.',
-              fijate: ['El puño sale antes que el codo.', 'El codo va por debajo del puño hasta que el brazo se estira.', 'La mano de delante no se mueve de la cara.'],
+              fijate: ['El puño sale antes que el codo.', 'El codo va por debajo del puño hasta que el brazo se estira.', 'La mano de delante no se mueve de la oreja.'],
               steps: [
                 { title: 'Ponte de lado a la pared', text: 'En guardia, con la mano de atrás junto a ella. Entre el hombro y la pared deja un palmo: lo justo para golpear sin rozarla. No des pasos; solo gira el pie de atrás, como siempre.', t: 0.2, foto: 'pared-1', quieto: true },
                 { title: 'Saca primero el puño', text: 'Muy despacio y recto, en paralelo a la pared. El codo va detrás, por debajo del puño. Si toca la pared, lo estás abriendo: vuelve a la guardia y repite más lento.', t: 5, foto: 'pared-2', quieto: true },
                 { title: 'Estira el brazo y gira el puño', text: 'Solo ahora, con el brazo casi estirado, sube el codo y gira el puño. El pie, la cadera y el hombro hacen lo mismo de antes; la pared solo vigila el codo.', t: 6.2, foto: 'pared-3', quieto: true },
-                { title: 'Vuelve por el mismo camino', text: 'El codo baja y la mano vuelve recta a la cara, otra vez sin tocar la pared. La mano de delante no se separa de la mejilla en ningún momento.', t: 7.6, foto: 'pared-4', quieto: true },
+                { title: 'Vuelve por el mismo camino', text: 'El codo baja y la mano vuelve recta a la oreja, otra vez sin tocar la pared. La mano de delante no se separa de la suya en ningún momento.', t: 7.6, foto: 'pared-4', quieto: true },
               ],
               despues: 'Cuando te salgan diez seguidos sin tocarla, apártate. Imagina una ventana a la altura de tu barbilla y saca el golpe por ese hueco: si abres el codo, chocas con el marco.',
             },
           },
           { error: 'Empujas el golpe solo con el brazo.', porque: 'Llega flojo y te cansa el hombro.', correction: 'Empieza por el pie. Si el pie no gira, para y repite más despacio.' },
           { error: 'Te vas hacia delante con el golpe.', porque: 'Si fallas, pierdes el equilibrio y no puedes ni seguir ni salir.', correction: 'Gira como una puerta sobre su bisagra. Al acabar, los pies siguen donde estaban.' },
-          { error: 'Echas el puño hacia atrás para coger fuerza.', porque: 'Se ve venir y llega más tarde.', correction: 'La fuerza la pone el giro. El puño sale directo desde la mejilla.' },
+          { error: 'Echas el puño hacia atrás para coger fuerza.', porque: 'Se ve venir y llega más tarde.', correction: 'La fuerza la pone el giro. El puño sale directo desde la oreja.' },
         ],
         momento: [
           'Tu jab ha tocado o la otra persona se ha cubierto por él: el cross sale detrás, sin pausa.',
@@ -338,7 +338,7 @@ export const MODULES = [
           'Acaba de fallar un golpe y tiene el brazo todavía fuera.',
         ],
         drill: { text: 'Lento. Nota cada parte: pie, cadera, torso y brazo.', trabajo: 40, descanso: 20, series: [
-          { title: 'Solo el pie y la cadera', text: 'Con las manos en la cara. Nota cómo el pie tira de la cadera.' },
+          { title: 'Solo el pie y la cadera', text: 'Con las manos en las orejas. Nota cómo el pie tira de la cadera.' },
           { title: 'Cross muy lento', text: 'Cuenta en voz alta: pie, cadera, hombro, brazo.' },
           { title: 'Cross junto a la pared', text: 'A un palmo de ella. El puño sale primero y el codo no la toca.' },
           { title: 'Cross y vuelta a la guardia', text: 'La vuelta cuenta igual: acabas con el peso otra vez atrás.' },
@@ -360,7 +360,7 @@ export const MODULES = [
         trabajo: 40, descanso: 20,
         steps: [
           { title: 'Muévete en guardia', text: 'Adelante, atrás y a los lados. Así entras en calor.', clip: 'desplazamientos-serie' },
-          { title: 'Jab', text: 'La mano va y vuelve a la cara.', clip: 'jab-serie' },
+          { title: 'Jab', text: 'La mano va y vuelve a la oreja.', clip: 'jab-serie' },
           { title: 'Cross', text: 'Empieza en el pie. Si no gira, ve más despacio.', clip: 'cross-serie' },
           { title: 'Entra y sal', text: 'Un paso adelante y otro atrás, siempre en guardia. La escalera no hace falta.', clip: 'nivel-1' },
           { title: '1-2', text: 'Jab y cross, seguidos.', clip: 'uno-dos' },
@@ -402,7 +402,7 @@ export const MODULES = [
           'La fuerza sale del giro, no del brazo.',
           'El pie que empuja es el del mismo lado que la mano.',
           'El codo no se estira: es un golpe corto.',
-          'La mano que no pega se queda en la cara.',
+          'La mano que no pega se queda en la oreja.',
         ],
         key: 'El pie empuja, la cadera gira y el brazo acompaña.',
         objective: 'Dar un golpe curvo y corto con cada mano, usando el giro de la cadera.',
@@ -412,7 +412,7 @@ export const MODULES = [
           {
             id: 'crochet', title: 'Con la mano de delante',
             explica: 'Es el crochet que más vas a usar, porque sale casi solo después de un cross. Empuja el pie de delante y, al girar, el peso pasa a la pierna de atrás.',
-            fijate: ['El círculo del vídeo marca el pie de delante: el talón se levanta y gira antes de que salga la mano.', 'El codo sigue doblado de principio a fin.', 'La otra mano no se separa de la cara.'],
+            fijate: ['El círculo del vídeo marca el pie de delante: el talón se levanta y gira antes de que salga la mano.', 'El codo sigue doblado de principio a fin.', 'La otra mano no se separa de la oreja.'],
           },
           {
             id: 'crochet-atras', title: 'Con la mano de atrás',
@@ -424,7 +424,7 @@ export const MODULES = [
         steps: [
           { title: 'Empuja con el pie de delante', text: 'Aprieta la punta contra el suelo, como si aplastaras algo. El talón se levanta y el pie gira. Ahí empieza el golpe: la mano todavía no se ha movido.', t: 1.24, foto: 'crochet-1', quieto: true },
           { title: 'Gira la cadera', text: 'La cadera sigue al pie y el peso pasa de la pierna de delante a la de atrás. Ese cambio de peso es la fuerza del crochet. Si no lo notas, todavía estás pegando solo con el brazo.', t: 1.4, foto: 'crochet-2', quieto: true },
-          { title: 'Brazo a la altura de la barbilla', text: 'El codo sube doblado y el puño, firme, queda más o menos a la altura de la barbilla. El brazo viaja con el cuerpo y se frena delante de ti, sin seguir de largo. Después vuelve a la cara.', t: 7.2, foto: 'crochet-3', quieto: true },
+          { title: 'Brazo a la altura de la barbilla', text: 'El codo sube doblado y el puño, firme, queda más o menos a la altura de la barbilla. El brazo viaja con el cuerpo y se frena delante de ti, sin seguir de largo. Después vuelve a la oreja.', t: 7.2, foto: 'crochet-3', quieto: true },
           { title: 'Con la otra mano, gira el pie de atrás', text: 'Es lo mismo en el otro lado. Empuja con el pie de atrás y gíralo hasta que se levante el talón. La cadera rota fuerte detrás de él, como en un cross, pero con el codo doblado.', clip: 1, t: 4.54, foto: 'crochet-atras-1', quieto: true },
           { title: 'El hombro acompaña', text: 'El hombro de atrás sale con el golpe. Cadera, hombro y puño llegan a la vez. No lo empujes solo con el brazo: si es lo único que se mueve, vuelve al paso anterior.', clip: 1, t: 4.74, foto: 'crochet-atras-2', quieto: true },
         ],
@@ -445,7 +445,7 @@ export const MODULES = [
           'Acabas de dar un cross: la cadera ya está girada y, al volver, trae el crochet de delante.',
         ],
         drill: { text: 'Primero el giro; el brazo viene después. Nota cómo el peso cambia de pie.', trabajo: 40, descanso: 20, series: [
-          { title: 'Solo el giro, con las manos en la cara', text: 'Empuja con un pie y luego con el otro. El talón se levanta cada vez.' },
+          { title: 'Solo el giro, con las manos en las orejas', text: 'Empuja con un pie y luego con el otro. El talón se levanta cada vez.' },
           { title: 'Crochet con la mano de delante', text: 'Acabas con el peso en la pierna de atrás.' },
           { title: 'Crochet con la mano de atrás', text: 'El pie de atrás gira primero y el hombro sale con el golpe.' },
           { title: 'Cross y crochet de delante', text: 'La vuelta del cross es el impulso del crochet.' },
@@ -479,30 +479,30 @@ export const MODULES = [
           'Empujan las piernas; el brazo solo acompaña.',
           'La mano baja poco: no pasa de las costillas.',
           'El codo sube doblado y cerca del cuerpo.',
-          'La otra mano no se separa de la cara: estás muy cerca y te pueden responder.',
+          'La otra mano no se separa de la oreja: estás muy cerca y te pueden responder.',
         ],
         key: 'Las piernas empujan hacia arriba. El puño solo las acompaña.',
         objective: 'Dar un golpe corto, de abajo arriba, sin separar el codo del cuerpo.',
         lema: 'Corto · Explosivo · Ascendente',
-        test: 'Haz 5 uppercuts lentos con cada mano. El codo no se separa del cuerpo y la otra mano sigue en la cara.',
+        test: 'Haz 5 uppercuts lentos con cada mano. El codo no se separa del cuerpo y la otra mano sigue en la oreja.',
         clips: [
           {
             id: 'uppercut', title: 'Paso lateral y uppercut', lento: true,
             explica: 'Das un paso a un lado y golpeas con la mano contraria: si sale el pie izquierdo, sube el puño derecho. El paso te quita de delante y, a la vez, te deja cargada la pierna que va a empujar. La escalera del suelo no hace falta.',
-            fijate: ['La pierna que no se ha movido se dobla justo antes del golpe.', 'El puño no baja más allá de las costillas.', 'Mientras una mano sube, la otra sigue en la cara.'],
+            fijate: ['La pierna que no se ha movido se dobla justo antes del golpe.', 'El puño no baja más allá de las costillas.', 'Mientras una mano sube, la otra sigue en la oreja.'],
           },
           {
             id: 'uppercut-lado', title: 'Hacia delante, visto de lado', lento: true,
             explica: 'Es el mismo golpe con la mano de atrás. De lado se ve bien lo que en el otro vídeo queda tapado: el pie de atrás empuja, gira y levanta el talón.',
             cambia: 'El paso ya no va a un lado: el pie de delante entra hacia la otra persona. El resto funciona igual que en un cross, pero el puño sube en vez de ir recto.',
-            fijate: ['El codo no llega a estirarse.', 'El pie de atrás acaba sobre la punta.', 'La mano de delante tapa la cara mientras la otra sube.'],
+            fijate: ['El codo no llega a estirarse.', 'El pie de atrás acaba sobre la punta.', 'La mano de delante sigue en la oreja mientras la otra sube.'],
           },
         ],
         steps: [
-          { title: 'Pisa a un lado', text: 'Saca un pie hacia fuera; en la foto, el izquierdo. El otro se queda donde está. Los pies acaban más separados que en la guardia y las manos siguen en la cara.', t: 1.55, foto: 'uppercut-1', quieto: true },
+          { title: 'Pisa a un lado', text: 'Saca un pie hacia fuera; en la foto, el izquierdo. El otro se queda donde está. Los pies acaban más separados que en la guardia y las manos siguen en las orejas.', t: 1.55, foto: 'uppercut-1', quieto: true },
           { title: 'Carga', text: 'El peso cae un momento en la pierna que no se ha movido. Flexiónala y baja la mano de ese lado hasta las costillas. Es como apretar un muelle: cuanto mejor cargas, menos fuerza tienes que hacer después.', t: 1.67, foto: 'uppercut-2', quieto: true },
           { title: 'Empuja y gira', text: 'Estira esa pierna y gira la cadera hacia el pie que has sacado. La fuerza sube desde el suelo. El puño todavía va detrás.', t: 1.8, foto: 'uppercut-3', quieto: true },
-          { title: 'Sube el puño', text: 'Sube con el codo doblado y cerca del cuerpo, con la palma hacia ti, hasta donde estaría la barbilla. La otra mano no se separa de la cara. En cuanto llega, baja por el mismo camino y vuelve a la guardia.', t: 1.93, foto: 'uppercut-4', quieto: true },
+          { title: 'Sube el puño', text: 'Sube con el codo doblado y cerca del cuerpo, con la palma hacia ti, hasta donde estaría la barbilla. La otra mano no se separa de la oreja. En cuanto llega, baja por el mismo camino y vuelve a la guardia.', t: 1.93, foto: 'uppercut-4', quieto: true },
         ],
         commonErrors: [
           { clip: 'error-uppercut', error: 'Bajas mucho la mano para coger impulso.', porque: 'Avisas del golpe y te dejas la cara libre estando muy cerca.', correction: 'No pasa de las costillas. El impulso lo dan las piernas.' },
@@ -515,7 +515,7 @@ export const MODULES = [
           'La otra persona baja la cabeza o se te echa encima.',
         ],
         drill: { text: 'Primero el empujón de las piernas. El puño viene después.', trabajo: 40, descanso: 20, series: [
-          { title: 'Solo el paso y la carga', text: 'Pisa, dobla la otra pierna y vuelve. Las manos no salen de la cara.' },
+          { title: 'Solo el paso y la carga', text: 'Pisa, dobla la otra pierna y vuelve. Las manos no se mueven de las orejas.' },
           { title: 'Uppercut sin moverte del sitio', text: 'Dobla, empuja y sube el puño. Primero una mano y luego la otra.' },
           { title: 'Paso y uppercut, a los dos lados', text: 'Pisa a la izquierda y sube la derecha. Después, al revés.' },
           { title: 'Jab y uppercut de atrás', text: 'El jab (recto, mano de delante) te acerca. El uppercut sube detrás.' },
@@ -524,7 +524,7 @@ export const MODULES = [
         check: [
           'Noto el empujón en las piernas antes que en el brazo.',
           'El codo sube cerca del cuerpo.',
-          'La otra mano sigue en la cara.',
+          'La otra mano sigue en la oreja.',
         ],
         integrate: 'Da un paso a un lado, uppercut, y vuelve a tu sitio en guardia. Después haz lo mismo con un crochet: notarás que el paso sirve para los dos.',
       },
@@ -546,7 +546,7 @@ export const MODULES = [
         ],
         cuandoNo: 'Cuando pierdes el equilibrio a mitad o cuando te responden entre golpe y golpe. Corta, vuelve a la guardia y empieza otra vez.',
         antes: [
-          'Cuando una mano sale, la otra ya está volviendo a la cara.',
+          'Cuando una mano sale, la otra ya está volviendo a la oreja.',
           'Cada golpe gira la cadera y la deja lista para el siguiente.',
           'Encadenar no es correr: es que no haya huecos.',
           'Toda combinación acaba en guardia.',
@@ -559,18 +559,18 @@ export const MODULES = [
           {
             id: 'uno-dos', title: '1-2 en el sitio',
             explica: 'Empieza por la combinación más corta: jab y cross. El jab mide la distancia y tapa la vista; el cross entra detrás. No esperes a que el jab termine de volver: cuando una mano viene, la otra ya va.',
-            fijate: ['El cross sale mientras el jab vuelve a la cara.', 'El pie de atrás gira en cada cross.', 'Entre un 1-2 y el siguiente, las manos pasan por la guardia.'],
+            fijate: ['El cross sale mientras el jab vuelve a la oreja.', 'El pie de atrás gira en cada cross.', 'Entre un 1-2 y el siguiente, las manos pasan por la guardia.'],
           },
           {
             id: 'nivel-4', title: '1-2-3, entrando y saliendo', lento: true,
             explica: 'Al 1-2 le añades el 3, el crochet con la mano de delante. Sale casi solo: el cross ha girado la cadera hacia un lado y el crochet aprovecha la vuelta.',
             cambia: 'Son tres golpes y los pies también trabajan: el de delante pisa con el jab y se retira con el crochet. La escalera no hace falta; imagina una raya en el suelo.',
-            fijate: ['Siempre hay una mano en la cara.', 'La cadera va con el cross y vuelve con el crochet.', 'Al acabar, las manos están arriba y los pies, separados.'],
+            fijate: ['Siempre hay una mano en la oreja.', 'La cadera va con el cross y vuelve con el crochet.', 'Al acabar, las manos están arriba y los pies, separados.'],
           },
         ],
         steps: [
           { title: 'Jab', text: 'El 1. Sale la mano de delante mientras el pie de ese lado pisa. Mide la distancia y tapa la vista a la otra persona. No busca fuerza: abre el camino.', clip: 1, t: 0.4, foto: 'nivel-4-1', quieto: true },
-          { title: 'Cross', text: 'El 2. Sale mientras el jab vuelve a la cara: una mano va y la otra viene. El pie de atrás gira, la cadera va detrás y el golpe lleva todo el cuerpo.', clip: 1, t: 0.77, foto: 'nivel-4-2', quieto: true },
+          { title: 'Cross', text: 'El 2. Sale mientras el jab vuelve a la oreja: una mano va y la otra viene. El pie de atrás gira, la cadera va detrás y el golpe lleva todo el cuerpo.', clip: 1, t: 0.77, foto: 'nivel-4-2', quieto: true },
           { title: 'Crochet', text: 'El 3. El cross ha girado la cadera hacia un lado. Al volver, la mano de delante sale sola, con el codo doblado y a la altura de la barbilla. A la vez, el pie de delante se retira.', clip: 1, t: 1.13, foto: 'nivel-4-3', quieto: true },
           { title: 'Acaba en guardia', text: 'Manos arriba, pies separados y peso atrás. Ahí termina siempre una combinación: si te responden, ya estás en guardia.', clip: 1, t: 1.67, foto: 'nivel-4-4', quieto: true },
         ],
@@ -599,7 +599,7 @@ export const MODULES = [
         conAlguien: 'Pídele que te cante los números sin avisar: «1-2», «1-2-3»… Tú los haces en el aire y vuelves a la guardia. Así dejas de pensar qué mano va antes.',
         check: [
           'Los tres golpes salen seguidos.',
-          'Mientras una mano pega, la otra está en la cara.',
+          'Mientras una mano pega, la otra está en la oreja.',
           'Termino en guardia, sin dar un paso de más.',
         ],
         integrate: 'Haz un 1-2-3 avanzando y otro retrocediendo. Entre los dos, muévete un par de pasos en guardia.',
@@ -635,11 +635,11 @@ export const MODULES = [
         clips: [{
           id: 'sincronizacion', title: 'Los cinco niveles',
           explica: 'El vídeo enseña los cinco niveles seguidos. No intentes hacerlos todos de golpe: mira uno, practícalo y vuelve a por el siguiente. Cada nivel es el anterior más una cosa.',
-          fijate: ['El pie de delante entra y sale; el de atrás se queda fuera.', 'El brazo se estira justo cuando el pie pisa.', 'Después de cada repetición, las manos están otra vez en la cara.'],
+          fijate: ['El pie de delante entra y sale; el de atrás se queda fuera.', 'El brazo se estira justo cuando el pie pisa.', 'Después de cada repetición, las manos están otra vez en las orejas.'],
         }],
         steps: [
           { title: 'Nivel 1 · Entra y sal', text: 'Pisa dentro con el pie de delante y vuelve fuera, siempre en guardia. Es solo un paso, sin golpes. Aquí aprendes a entrar y salir sin que se te bajen las manos.', t: 2.3, foto: 'sincronizacion-1' },
-          { title: 'Nivel 2 · Entra con jab', text: 'El pie pisa y el jab, el golpe recto de la mano de delante, sale a la vez. Cuando el pie vuelve fuera, la mano ya está en la cara.', t: 4.8, foto: 'sincronizacion-2' },
+          { title: 'Nivel 2 · Entra con jab', text: 'El pie pisa y el jab, el golpe recto de la mano de delante, sale a la vez. Cuando el pie vuelve fuera, la mano ya está en la oreja.', t: 4.8, foto: 'sincronizacion-2' },
           { title: 'Nivel 3 · Entra con 1-2', text: 'Jab al pisar, cross (el recto de la mano de atrás) y fuera. En el cross gira el pie de atrás, igual que cuando lo haces en el sitio.', t: 8.5, foto: 'sincronizacion-3' },
           { title: 'Nivel 4 · Sal con crochet', text: 'Jab, cross y un crochet de delante mientras sacas el pie. El crochet acompaña la salida: te vas pegando, y así es más difícil que te sigan.', t: 14.5, foto: 'sincronizacion-4' },
           { title: 'Nivel 5 · Vuelve a entrar', text: 'Lo mismo que en el nivel 4 y, sin parar, entras otra vez con un uppercut de la mano de atrás. Parece que has terminado y vuelves: por eso funciona.', t: 20.2, foto: 'sincronizacion-5' },
@@ -655,7 +655,7 @@ export const MODULES = [
           'Después del último golpe, sal. Quedarte dentro es donde más te pueden dar.',
         ],
         drill: { text: 'Un nivel por ronda. Si te lías, vuelve al anterior.', trabajo: 40, descanso: 20, series: [
-          { title: 'Nivel 1: entra y sal', text: 'Solo el pie. Las manos no se mueven de la cara.' },
+          { title: 'Nivel 1: entra y sal', text: 'Solo el pie. Las manos no se mueven de las orejas.' },
           { title: 'Nivel 2: entra con jab', text: 'La pisada y el jab, a la vez.' },
           { title: 'Nivel 3: entra con 1-2', text: 'Jab al pisar, cross y fuera.' },
           { title: 'Nivel 4: sal con crochet', text: 'El crochet sale mientras el pie se va.' },
@@ -677,7 +677,7 @@ export const MODULES = [
         trabajo: 45, descanso: 20,
         steps: [
           { title: 'Entra con jab', text: 'El pie y la mano llegan a la vez.', clip: 'nivel-2' },
-          { title: '1-2', text: 'Una mano va y la otra vuelve a la cara.', clip: 'uno-dos' },
+          { title: '1-2', text: 'Una mano va y la otra vuelve a la oreja.', clip: 'uno-dos' },
           { title: 'Crochets', text: 'Con las dos manos, girando la cadera en cada uno.', clip: 'crochets-serie' },
           { title: 'Paso lateral y uppercut', text: 'Carga las piernas antes de subir el puño.', clip: 'uppercut' },
           { title: 'Entra con 1-2', text: 'Pisa, jab, cross y fuera.', clip: 'nivel-3' },
@@ -689,7 +689,7 @@ export const MODULES = [
           'Entro y salgo sin mirarme los pies.',
           'En el crochet y el uppercut, el codo sigue doblado.',
         ],
-        despues: 'Graba medio minuto de 1-2-3 y fíjate solo en una cosa: si las manos vuelven a la cara.',
+        despues: 'Graba medio minuto de 1-2-3 y fíjate solo en una cosa: si las manos vuelven a las orejas.',
       },
     ],
   },
@@ -719,7 +719,7 @@ export const MODULES = [
         antes: [
           'La cabeza sale de la trayectoria del golpe. Con un palmo basta.',
           'El cuerpo se mantiene estable: los pies no se mueven de su sitio.',
-          'La guardia se mantiene: las manos siguen en la cara mientras bajas.',
+          'La guardia se mantiene: las manos siguen en las orejas mientras bajas.',
           'Después de esquivar vuelves al centro, en equilibrio.',
         ],
         key: 'La cabeza sale de la línea del golpe. Los pies se quedan donde están.',
@@ -730,19 +730,19 @@ export const MODULES = [
           {
             id: 'esquiva-1', title: 'Simula la esquiva lateral',
             explica: 'Aquí aprendes el movimiento sin pensar todavía en el golpe: con cada mano tocas la rodilla contraria. ¿Por qué la rodilla? Porque para llegar hasta ella tienes que doblar las piernas y girar el cuerpo, que es justo lo que hace la esquiva. La cabeza sale sola.',
-            fijate: ['La raya blanca es el camino del golpe: la cabeza empieza encima y acaba fuera.', 'Las que bajan son las rodillas. La espalda no se cae hacia delante.', 'La mano que no toca se queda en la cara.'],
+            fijate: ['La raya blanca es el camino del golpe: la cabeza empieza encima y acaba fuera.', 'Las que bajan son las rodillas. La espalda no se cae hacia delante.', 'La mano que no toca se queda en la oreja.'],
           },
           {
             id: 'esquiva-2', title: 'Esquiva lateral en guardia',
-            explica: 'Esta ya es la esquiva de verdad. Haces el mismo movimiento con las dos manos en la cara, como si fueras a tocar la rodilla y no llegaras a hacerlo.',
+            explica: 'Esta ya es la esquiva de verdad. Haces el mismo movimiento con cada mano en su oreja, como si fueras a tocar la rodilla y no llegaras a hacerlo.',
             cambia: 'Antes, una mano bajaba y te guiaba. Ahora no baja ninguna, porque detrás de un golpe puede venir otro. Y ya eliges el lado según el golpe que llega.',
-            fijate: ['Las manos no se separan de la cara en ningún momento.', 'La cabeza sale entera de la raya, pero no se va lejos.', 'Pasa por el centro antes de esquivar hacia el otro lado.'],
+            fijate: ['Las manos no se separan de las orejas en ningún momento.', 'La cabeza sale entera de la raya, pero no se va lejos.', 'Pasa por el centro antes de esquivar hacia el otro lado.'],
           },
         ],
         steps: [
           { title: 'Ponte en la línea', text: 'Colócate en guardia, de frente. Imagina una línea recta que sale del puño de la otra persona y llega a tu nariz: es el camino del golpe. En el vídeo es la raya blanca. Ahora mismo tienes la cabeza justo encima.', t: 1.4, foto: 'esquiva-1-1', quieto: true },
-          { title: 'Toca la rodilla contraria', text: 'Lleva la mano izquierda a la rodilla derecha doblando las dos piernas. El cuerpo gira, el peso cae en la pierna derecha y la cabeza sale de la línea. La mano derecha no se mueve de la cara. Sube y hazlo hacia el otro lado, con la otra mano.', t: 2.17, foto: 'esquiva-1-2', quieto: true },
-          { title: 'Si viene un jab, a tu derecha', text: 'De frente, su mano izquierda queda a tu derecha. Sal hacia ese lado: dobla las rodillas, carga el peso en la pierna derecha y gira un poco el cuerpo. El puño pasa por encima de tu hombro izquierdo. Las manos, en la cara; la vista, al frente.', clip: 1, t: 0.64, foto: 'esquiva-2-1', quieto: true },
+          { title: 'Toca la rodilla contraria', text: 'Lleva la mano izquierda a la rodilla derecha doblando las dos piernas. El cuerpo gira, el peso cae en la pierna derecha y la cabeza sale de la línea. La mano derecha no se mueve de la oreja. Sube y hazlo hacia el otro lado, con la otra mano.', t: 2.17, foto: 'esquiva-1-2', quieto: true },
+          { title: 'Si viene un jab, a tu derecha', text: 'De frente, su mano izquierda queda a tu derecha. Sal hacia ese lado: dobla las rodillas, carga el peso en la pierna derecha y gira un poco el cuerpo. El puño pasa por encima de tu hombro izquierdo. Las manos, en las orejas; la vista, al frente.', clip: 1, t: 0.64, foto: 'esquiva-2-1', quieto: true },
           { title: 'Vuelve al centro', text: 'Estira las piernas y deja que te suban. Acabas donde empezaste: en guardia y con los pies en el mismo sitio. No te quedes abajo; ahí no puedes ni pegar ni moverte.', clip: 1, t: 1.1, foto: 'esquiva-2-2', quieto: true },
           { title: 'Si viene un cross, a tu izquierda', text: 'Es lo mismo hacia el otro lado: el peso cae en la pierna izquierda y el puño pasa por encima de tu hombro derecho. La regla vale para los dos golpes: sales siempre por fuera del brazo que pega. Así la otra mano te queda lejos.', clip: 1, t: 1.67, foto: 'esquiva-2-3', quieto: true },
         ],
@@ -761,7 +761,7 @@ export const MODULES = [
         ],
         drill: { text: 'Despacio. Antes de moverte, imagina el golpe que viene.', trabajo: 40, descanso: 20, series: [
           { title: 'Tocando la rodilla, a los dos lados', text: 'Solo el movimiento, sin pensar en el golpe.' },
-          { title: 'Viene un jab: a tu derecha', text: 'Con las manos en la cara. Di «jab» en voz alta y sal.' },
+          { title: 'Viene un jab: a tu derecha', text: 'Con las manos en las orejas. Di «jab» en voz alta y sal.' },
           { title: 'Viene un cross: a tu izquierda', text: 'Igual, hacia el otro lado. Vuelve siempre al centro.' },
           { title: 'Jab y cross: un lado y luego el otro', text: 'Dos golpes seguidos, dos esquivas. Entre una y otra pasas por el centro.' },
         ] },
@@ -769,7 +769,7 @@ export const MODULES = [
         check: [
           'La cabeza sale de la línea y los pies no se mueven.',
           'Miro al frente todo el tiempo.',
-          'Las manos siguen en la cara mientras bajo.',
+          'Las manos siguen en las orejas mientras bajo.',
         ],
         integrate: 'Muévete en guardia por la habitación y, cada tres pasos, párate y esquiva: una vez a cada lado.',
       },
@@ -794,7 +794,7 @@ export const MODULES = [
           'Bajan las rodillas, no la espalda.',
           'Pasas hacia el lado del que viene el golpe.',
           'El peso cambia de pierna mientras estás abajo.',
-          'Las manos siguen en la cara y la vista, al frente.',
+          'Las manos siguen en las orejas y la vista, al frente.',
         ],
         key: 'La cabeza dibuja una U: baja, cruza por debajo del golpe y sube en el otro lado.',
         objective: 'Pasar por debajo de un golpe curvo y salir al otro lado con la guardia puesta.',
@@ -802,12 +802,12 @@ export const MODULES = [
         test: 'Pon una cuerda de lado a lado a la altura de tus hombros, o imagínala. Pasa 5 veces a cada lado sin tocarla, sin bajar las manos y sin mirar al suelo.',
         clips: [{
           id: 'media-luna', title: 'Por debajo, de un lado al otro',
-          explica: 'Imagina una cuerda tensa a la altura de tus hombros. Estás a un lado y quieres pasar al otro sin tocarla y sin quitar las manos de la cara. Eso es la media luna. En el vídeo va de un lado al otro para que cojas el ritmo.',
+          explica: 'Imagina una cuerda tensa a la altura de tus hombros. Estás a un lado y quieres pasar al otro sin tocarla y sin quitar las manos de las orejas. Eso es la media luna. En el vídeo va de un lado al otro para que cojas el ritmo.',
           fijate: ['La cabeza baja, cruza y sube: dibuja una U, no una línea recta.', 'En el punto más bajo, las dos rodillas están dobladas y la cara mira al frente.', 'Los pies no se mueven del sitio.'],
         }],
         steps: [
           { title: 'Mira por dónde viene', text: 'Un crochet de su mano izquierda te llega por la derecha. Vas a pasar por debajo hacia ese mismo lado. Parece raro ir hacia el golpe, pero funciona: si te vas al lado contrario, te mueves en la misma dirección que el puño y te alcanza.', t: 4.77, foto: 'media-luna-1', quieto: true },
-          { title: 'Baja con las rodillas', text: 'Se doblan las dos a la vez, como si fueras a sentarte. El tronco acompaña un poco hacia delante. Las manos no se mueven de la cara y sigues mirando al frente.', t: 5.07, foto: 'media-luna-2', quieto: true },
+          { title: 'Baja con las rodillas', text: 'Se doblan las dos a la vez, como si fueras a sentarte. El tronco acompaña un poco hacia delante. Las manos no se mueven de las orejas y sigues mirando al frente.', t: 5.07, foto: 'media-luna-2', quieto: true },
           { title: 'Cruza por abajo', text: 'El peso pasa de una pierna a la otra; aquí, de la izquierda a la derecha. En ese momento el brazo cruza por encima de tu cabeza. Tienes que notarlo en los muslos, no en la espalda.', t: 5.2, foto: 'media-luna-3', quieto: true },
           { title: 'Sube en el otro lado', text: 'Estira las piernas y sube. Acabas por fuera de su brazo, en guardia y con el peso en la pierna derecha. Desde ahí puedes responder: lo harás en la lección 12.', t: 5.5, foto: 'media-luna-4', quieto: true },
         ],
@@ -817,7 +817,7 @@ export const MODULES = [
           { clip: 'error-media-luna', error: 'Te agachas y subes en el mismo sitio.', porque: 'Vuelves a subir justo donde llega el golpe.', correction: 'Cambia el peso de pierna mientras estás abajo. Tienes que subir en el otro lado.' },
           { error: 'Bajas doblando la espalda.', porque: 'Dejas de ver a la otra persona y cargas los riñones.', correction: 'Bajan las rodillas. Si solo ves el suelo, te has doblado demasiado.' },
           { error: 'Bajas demasiado.', porque: 'Tardas en subir y, mientras, no puedes ni pegar ni salir.', correction: 'Basta con que el brazo te pase rozando el pelo.' },
-          { error: 'Separas las manos de la cara para ayudarte.', porque: 'Subes sin guardia y el siguiente golpe te encuentra.', correction: 'Apoya los nudillos en la cara y no los despegues hasta haber subido.' },
+          { error: 'Separas las manos de las orejas para ayudarte.', porque: 'Subes sin guardia y el siguiente golpe te encuentra.', correction: 'Tócate las orejas con las manos y no las despegues hasta haber subido.' },
         ],
         momento: [
           'Un golpe curvo se abre: el codo de la otra persona se separa del cuerpo antes de llegar. Uno recto sale directo hacia ti.',
@@ -834,7 +834,7 @@ export const MODULES = [
         check: [
           'Subo en un sitio distinto del que he bajado.',
           'Noto cómo el peso pasa de una pierna a la otra.',
-          'Las manos siguen en la cara cuando estoy abajo.',
+          'Las manos siguen en las orejas cuando estoy abajo.',
         ],
         integrate: 'Une las dos defensas: una esquiva, como si viniera un jab, y una media luna, como si detrás llegara un crochet.',
       },
@@ -858,20 +858,20 @@ export const MODULES = [
         antes: [
           'Primero llega el golpe. La esquiva empieza cuando la mano vuelve.',
           'Sales hacia el lado de la última mano.',
-          'Al esquivar, las dos manos están en la cara.',
+          'Al esquivar, cada mano está en su oreja.',
           'Los pies no se mueven: se doblan las rodillas.',
         ],
         key: 'Sal hacia el lado de la última mano que ha pegado.',
-        objective: 'Terminar el 1-2 y el 2-1 fuera de la línea, con las dos manos en la cara.',
+        objective: 'Terminar el 1-2 y el 2-1 fuera de la línea, con cada mano en su oreja.',
         lema: 'Pegar · Recoger · Salir',
-        test: 'Haz cinco veces 1-2 y esquiva, muy despacio. Al final de cada una, las dos manos están en la cara y la cabeza, fuera de la línea.',
+        test: 'Haz cinco veces 1-2 y esquiva, muy despacio. Cada vez que acabas, las manos están en las orejas y la cabeza, fuera de la línea.',
         clips: [{
           id: 'pegar-y-esquivar', title: '1-2 y esquiva, 2-1 y esquiva',
           explica: 'El 1 es el jab (recto, mano de delante) y el 2, el cross (recto, mano de atrás). Primero haces 1-2 y esquivas a la derecha. Después le das la vuelta: 2-1 y esquiva a la izquierda. Así practicas los dos lados.',
-          fijate: ['La cabeza sale a la vez que la mano vuelve.', 'En la esquiva, las dos manos están en la cara.', 'Después de cada esquiva pasa por el centro, en guardia.'],
+          fijate: ['La cabeza sale a la vez que la mano vuelve.', 'En la esquiva, cada mano está en su oreja.', 'Después de cada esquiva pasa por el centro, en guardia.'],
         }],
         steps: [
-          { title: 'Jab', text: 'El 1. Sale la mano de delante y vuelve a la cara. La otra sigue en la mejilla.', t: 5.84, foto: 'pegar-y-esquivar-1', quieto: true },
+          { title: 'Jab', text: 'El 1. Sale la mano de delante y vuelve a la oreja. La otra no se mueve de la suya.', t: 5.84, foto: 'pegar-y-esquivar-1', quieto: true },
           { title: 'Cross', text: 'El 2. El pie de atrás empuja, la cadera gira y el hombro derecho queda delante. Nota cómo ha quedado el cuerpo: girado hacia la izquierda, como un muelle apretado.', t: 6.27, foto: 'pegar-y-esquivar-2', quieto: true },
           { title: 'Esquiva a tu derecha', text: 'La última mano ha sido la derecha. Al recogerla, el muelle se suelta: el cuerpo gira de vuelta y sale hacia ese lado. Dobla las rodillas y deja el peso en la pierna derecha.', t: 6.84, foto: 'pegar-y-esquivar-3', quieto: true },
           { title: 'Ahora al revés: 2-1', text: 'Vuelve al centro. Esta vez empiezas con el cross y terminas con el jab, para que la última mano sea la izquierda.', t: 8.84, foto: 'pegar-y-esquivar-4', quieto: true },
@@ -896,7 +896,7 @@ export const MODULES = [
         conAlguien: 'Pídele que levante las dos manos abiertas, lejos de su cara. Tocas una y otra con el 1-2 y esquivas. Entonces estira el brazo despacio hacia donde estaba tu cabeza: si ya no está ahí, te ha salido.',
         check: [
           'Salgo hacia el lado de la última mano.',
-          'Las dos manos están en la cara cuando esquivo.',
+          'Cada mano está en su oreja cuando esquivo.',
           'Los pies siguen separados al acabar.',
         ],
         integrate: '1-2, esquiva y otro 1-2. La esquiva te deja con el peso cargado para volver a pegar.',
@@ -922,7 +922,7 @@ export const MODULES = [
           'Respondes con la mano del lado al que has ido.',
           'El golpe sale mientras subes, no cuando ya has subido.',
           'La fuerza la pone la pierna que se estira.',
-          'La otra mano sigue en la cara.',
+          'La otra mano sigue en la oreja.',
         ],
         key: 'Responde con la mano del lado al que has ido.',
         objective: 'Enlazar la esquiva con un uppercut y la media luna con un crochet, sin parar en medio.',
@@ -932,7 +932,7 @@ export const MODULES = [
           {
             id: 'esquiva-uppercut', title: 'Esquiva y uppercut',
             explica: 'El uppercut es el golpe que sube por el centro, con el codo doblado. Encaja con la esquiva porque los dos empiezan igual: una pierna doblada y el peso encima de ella.',
-            fijate: ['Al esquivar, una mano baja hasta las costillas y la otra se queda en la cara.', 'La pierna se estira y el puño sube a la vez.', 'Después lo repite hacia el otro lado, con la otra mano.'],
+            fijate: ['Al esquivar, una mano baja hasta las costillas y la otra se queda en la oreja.', 'La pierna se estira y el puño sube a la vez.', 'Después lo repite hacia el otro lado, con la otra mano.'],
           },
           {
             id: 'media-luna-crochet', title: 'Media luna y crochet',
@@ -943,7 +943,7 @@ export const MODULES = [
         ],
         steps: [
           { title: 'Esquiva y carga', text: 'Esquiva a la derecha, como si viniera un jab, el recto de su mano de delante. El peso cae en la pierna derecha, la rodilla se dobla y esa mano baja hasta las costillas. Es la misma carga del uppercut de la semana 2.', t: 2.8, foto: 'esquiva-uppercut-1', quieto: true },
-          { title: 'Uppercut con la derecha', text: 'Estira la pierna y gira la cadera. El puño sube empujado por ellas, con el codo cerca del cuerpo. La mano izquierda no se separa de la cara.', t: 3.14, foto: 'esquiva-uppercut-2', quieto: true },
+          { title: 'Uppercut con la derecha', text: 'Estira la pierna y gira la cadera. El puño sube empujado por ellas, con el codo cerca del cuerpo. La mano izquierda no se separa de la oreja.', t: 3.14, foto: 'esquiva-uppercut-2', quieto: true },
           { title: 'Media luna', text: 'Imagina un crochet por tu derecha. Pasa por debajo hacia ese lado: baja con las rodillas, cruza y empieza a subir con el peso en la pierna derecha.', clip: 1, t: 5.07, foto: 'media-luna-crochet-1', quieto: true },
           { title: 'Crochet con la derecha', text: 'Mientras subes, la cadera gira y arrastra el brazo, con el codo doblado y a la altura de la barbilla. No esperes a estar de pie. Hacia la izquierda es igual, con la otra mano.', clip: 1, t: 5.77, foto: 'media-luna-crochet-2', quieto: true },
         ],
@@ -951,7 +951,7 @@ export const MODULES = [
           { clip: 'error-esquivar-y-responder', error: 'Esquivas, te levantas y entonces pegas.', porque: 'Has perdido el impulso de las piernas y la otra persona ya se ha cubierto.', correction: 'El golpe sale mientras subes: la pierna se estira y el puño va con ella.' },
           { error: 'Respondes con la otra mano.', porque: 'Detrás de esa mano no hay peso y el golpe sale flojo.', correction: 'La que tiene fuerza es la del lado en el que está el peso. Empieza siempre por esa.' },
           { error: 'Dejas caer las dos manos al cargar.', porque: 'Estás cerca y sin protección.', correction: 'Solo baja la mano que va a pegar, y no pasa de las costillas.' },
-          { error: 'Te quedas mirando si ha llegado.', porque: 'Mientras miras, te pueden volver a pegar.', correction: 'Después de responder, manos a la cara y un paso fuera.' },
+          { error: 'Te quedas mirando si ha llegado.', porque: 'Mientras miras, te pueden volver a pegar.', correction: 'Después de responder, manos a las orejas y un paso fuera.' },
         ],
         momento: [
           'El golpe de la otra persona pasa de largo: ese es el aviso. Tiene el brazo fuera y ese lado, sin cubrir.',
@@ -968,7 +968,7 @@ export const MODULES = [
         check: [
           'El golpe sale mientras subo, no después.',
           'Respondo con la mano del lado al que he ido.',
-          'La otra mano no se separa de la cara.',
+          'La otra mano no se separa de la oreja.',
         ],
         integrate: 'Esquiva a la derecha, uppercut con la derecha y crochet con la izquierda. Es tu primera respuesta de dos golpes.',
       },
@@ -1103,7 +1103,7 @@ export const MODULES = [
         }],
         steps: [
           { title: 'Carga el peso atrás', text: 'Lleva entre el 80 y el 90 % del peso al pie de atrás. Inclina un poco el tronco hacia atrás para mantener el equilibrio. La pierna de delante queda tan ligera que podrías levantarla ya.', t: 1, foto: 'teep-1', quieto: true },
-          { title: 'Sube la rodilla', text: 'La de delante, doblada, a la altura de la cintura. Las manos siguen en la cara. Este paso decide la patada: si la rodilla no sube, el pie empuja hacia abajo y no hacia delante.', t: 1.4, foto: 'teep-2', quieto: true },
+          { title: 'Sube la rodilla', text: 'La de delante, doblada, a la altura de la cintura. Las manos siguen en las orejas. Este paso decide la patada: si la rodilla no sube, el pie empuja hacia abajo y no hacia delante.', t: 1.4, foto: 'teep-2', quieto: true },
           { title: 'Estira la pierna', text: 'Empuja hacia delante con un golpe seco, como si abrieras una puerta con el pie. Los dedos miran hacia ti para que toque la bola del pie. El tronco se echa hacia atrás para compensar.', t: 9.47, foto: 'teep-3', quieto: true },
           { title: 'Recoge', text: 'Dobla otra vez la rodilla, baja el pie y recupera la guardia. Si recoges rápido, no te pueden agarrar la pierna y tú puedes seguir.', t: 9.84, foto: 'teep-4', quieto: true },
         ],
@@ -1183,7 +1183,7 @@ export const MODULES = [
           { clip: 'error-low-kick', error: 'Pateas desde el sitio, sin salir.', porque: 'Te quedas en la línea de los golpes y la cadera no tiene sitio para girar.', correction: 'Primero sal en diagonal. Después, patea. Practica diez veces solo el paso.' },
           { error: 'Golpeas con el pie.', porque: 'Sus huesos son pequeños y se lesionan con facilidad.', correction: 'Acércate un poco más: el contacto es con la tibia. En casa, patea siempre al aire.' },
           { error: 'Solo mueves la pierna.', porque: 'La patada llega sin el peso del cuerpo.', correction: 'Piensa en llevar la cadera al otro lado. La pierna va detrás.' },
-          { error: 'Pierdes la guardia al patear.', porque: 'Te quedas sobre una pierna y con la cara libre.', correction: 'Un brazo ayuda al equilibrio; la otra mano no se mueve de la cara.' },
+          { error: 'Pierdes la guardia al patear.', porque: 'Te quedas sobre una pierna y con la cara libre.', correction: 'Un brazo ayuda al equilibrio; la otra mano no se mueve de la oreja.' },
         ],
         momento: [
           'Acabas de pegar un 1-2 (jab y cross) y la otra persona ha subido las manos: la pierna está libre.',
@@ -1237,7 +1237,7 @@ export const MODULES = [
           fijate: ['El talón del pie de apoyo está en el aire cuando sale la pierna.', 'La cintura ha girado antes de que veas la patada.', 'El tronco se echa hacia atrás y los brazos ayudan a equilibrar.'],
         }],
         steps: [
-          { title: 'Avanza con el pie de delante', text: 'Un paso corto. Ese pie va a ser tu apoyo durante toda la patada: písalo firme antes de seguir. Las manos siguen en la cara.', t: 0, foto: 'middle-kick-1' },
+          { title: 'Avanza con el pie de delante', text: 'Un paso corto. Ese pie va a ser tu apoyo durante toda la patada: písalo firme antes de seguir. Las manos siguen en las orejas.', t: 0, foto: 'middle-kick-1' },
           { title: 'Elévate de puntillas', text: 'Sube sobre la punta del pie de apoyo. Así puede girar casi sin roce y la cadera sube. Con el pie plano, el giro se frena y lo sufre la rodilla.', t: 3.6, foto: 'middle-kick-2' },
           { title: 'Mete la cintura', text: 'Rótala hacia donde va la patada. La pierna todavía no ha salido: primero gira la cintura, y ella tira de todo lo demás.', t: 7.34, foto: 'middle-kick-3' },
           { title: 'Suelta la pierna', text: 'Relajada. Para equilibrarte, el tronco se inclina hacia atrás y el brazo de atrás se estira hacia delante. Se golpea con la tibia, el hueso de la espinilla. Después recoge la pierna doblada y vuelve a la guardia.', t: 10.27, foto: 'middle-kick-4' },
@@ -1392,7 +1392,7 @@ export const MODULES = [
         antes: [
           'La patada la para la pierna, no la mano.',
           'La rodilla sube hasta casi tocar el codo.',
-          'El tronco sigue recto y las manos, en la cara.',
+          'El tronco sigue recto y las manos, en las orejas.',
           'El pie baja atrás para poder responder.',
         ],
         key: 'Sube la rodilla y deja las manos donde están.',
@@ -1402,11 +1402,11 @@ export const MODULES = [
         clips: [{
           id: 'bloqueo', title: 'Bloqueas y devuelves la patada', lento: true,
           explica: 'El vídeo enlaza patada, bloqueo y patada con la misma pierna, sin parar. Es más rápido de lo que parece. Míralo a cámara lenta y hazlo por tiempos: peso, rodilla, pie atrás y patada.',
-          fijate: ['La rodilla sube hasta la altura del codo.', 'Al bloquear, las manos están en la cara.', 'El pie toca el suelo por detrás antes de volver a patear.'],
+          fijate: ['La rodilla sube hasta la altura del codo.', 'Al bloquear, las manos están en las orejas.', 'El pie toca el suelo por detrás antes de volver a patear.'],
         }],
         steps: [
           { title: 'Pasa el peso a una pierna', text: 'Todo el peso va a una y la otra, la que va a bloquear, queda ligera y puede subir. En la guardia, la de delante ya lo está. En el vídeo bloquea la misma pierna que acaba de patear; por eso el peso se queda en la otra.', t: 1, foto: 'bloqueo-1', quieto: true },
-          { title: 'Sube la rodilla', text: 'Hasta que casi toque el codo. La tibia es tu escudo. Lleva la punta del pie hacia arriba para que la pierna esté firme. Las manos siguen en la cara.', t: 1.23, foto: 'bloqueo-2', quieto: true },
+          { title: 'Sube la rodilla', text: 'Hasta que casi toque el codo. La tibia es tu escudo. Lleva la punta del pie hacia arriba para que la pierna esté firme. Las manos siguen en las orejas.', t: 1.23, foto: 'bloqueo-2', quieto: true },
           { title: 'Baja el pie atrás', text: 'Pisa por detrás de ti y coge impulso. Si te quedas con la pierna en el aire, pierdes la respuesta. Si la bajas delante, no tienes recorrido para patear.', t: 1.6, foto: 'bloqueo-3', quieto: true },
           { title: 'Devuelve la patada', text: 'Con la misma pierna y metiendo la cintura, como en el middle kick: el otro pie gira de puntillas, la cadera entra y la pierna sale la última.', t: 2, foto: 'bloqueo-4', quieto: true },
         ],
@@ -1429,7 +1429,7 @@ export const MODULES = [
         conAlguien: 'Despacio y con espinilleras los dos. La otra persona marca una patada baja, casi parada, y tú subes la rodilla a tiempo.',
         check: [
           'La rodilla llega cerca del codo.',
-          'Las manos no se separan de la cara.',
+          'Las manos no se separan de las orejas.',
           'Devuelvo la patada sin perder el equilibrio.',
         ],
         integrate: 'Después de cada 1-2, sube la rodilla. Es cuando suele llegar la patada de vuelta.',
@@ -1455,7 +1455,7 @@ export const MODULES = [
           'Las manos abren el camino y la pierna termina.',
           'Un paso corto une las dos partes.',
           'En la patada, el pie de apoyo gira de puntillas.',
-          'Siempre queda una mano en la cara.',
+          'Siempre queda una mano en la oreja.',
         ],
         key: 'Las manos abren el camino y la pierna termina.',
         objective: 'Acabar una combinación con patada o rodilla sin parar en medio.',
@@ -1471,18 +1471,18 @@ export const MODULES = [
             id: 'rodilla-y-crochet', title: 'Rodilla y crochet',
             explica: 'Es una combinación corta, para cuando estás muy cerca. Primero va la rodilla y, al apoyar el pie, sale el crochet, el golpe curvo que entra por el lado.',
             cambia: 'Ahora empieza la pierna y termina la mano. La fuerza del crochet sale de la pisada.',
-            fijate: ['Con la rodilla arriba, las manos están en la cara.', 'El pie pisa y el crochet sale a la vez.'],
+            fijate: ['Con la rodilla arriba, las manos están en las orejas.', 'El pie pisa y el crochet sale a la vez.'],
           },
         ],
         steps: [
           { title: 'Empieza con 1-2-3', text: 'Jab, cross y crochet, como en la semana 2. No busques fuerza: su trabajo es que la otra persona suba las manos.', t: 0.35, foto: 'manos-y-piernas-1', quieto: true },
-          { title: 'Pisa', text: 'Sin pararte, da un paso corto con el pie de delante mientras la última mano vuelve a la cara. Es el apoyo de la patada.', t: 1.03, foto: 'manos-y-piernas-2', quieto: true },
-          { title: 'Middle con la de atrás', text: 'Sube de puntillas, entra la cintura y suelta la pierna, como en la lección 16. Un brazo se estira para equilibrarte; el otro se queda en la cara.', t: 1.43, foto: 'manos-y-piernas-3', quieto: true },
+          { title: 'Pisa', text: 'Sin pararte, da un paso corto con el pie de delante mientras la última mano vuelve a la oreja. Es el apoyo de la patada.', t: 1.03, foto: 'manos-y-piernas-2', quieto: true },
+          { title: 'Middle con la de atrás', text: 'Sube de puntillas, entra la cintura y suelta la pierna, como en la lección 16. Un brazo se estira para equilibrarte; la otra mano se queda en la oreja.', t: 1.43, foto: 'manos-y-piernas-3', quieto: true },
           { title: 'Deja que el cuerpo gire', text: 'Al aire no hay nada que frene la patada. No la pares a la fuerza: da la vuelta entera y vuelve a la guardia.', t: 1.8, foto: 'manos-y-piernas-4', quieto: true },
-          { title: 'Prueba con la rodilla', text: 'Sube la rodilla con las manos en la cara. Al apoyar el pie, saca el crochet: el peso que cae es el que empuja el golpe.', clip: 1, t: 1.3, foto: 'rodilla-y-crochet-1', quieto: true },
+          { title: 'Prueba con la rodilla', text: 'Sube la rodilla con las manos en las orejas. Al apoyar el pie, saca el crochet: el peso que cae es el que empuja el golpe.', clip: 1, t: 1.3, foto: 'rodilla-y-crochet-1', quieto: true },
         ],
         commonErrors: [
-          { clip: 'error-manos-y-piernas', error: 'Al patear bajas las dos manos.', porque: 'Te quedas sobre un pie y con la cara libre.', correction: 'Un brazo te equilibra. El otro se queda en la cara.' },
+          { clip: 'error-manos-y-piernas', error: 'Al patear bajas las dos manos.', porque: 'Te quedas sobre un pie y con la cara libre.', correction: 'Un brazo te equilibra. La otra mano se queda en la oreja.' },
           { error: 'Te paras antes de patear.', porque: 'La otra persona ve venir la patada y le da tiempo a cubrirse.', correction: 'El paso corto une las dos partes: pisa mientras vuelve la última mano.' },
           { error: 'Frenas la patada de golpe.', porque: 'Pierdes el equilibrio y cargas la rodilla de apoyo.', correction: 'Al aire, déjala pasar y gira con ella hasta la guardia.' },
         ],
@@ -1536,7 +1536,7 @@ export const MODULES = [
           {
             id: 'paso-lateral-jab', title: 'Paso lateral y jab', lento: true,
             explica: 'Es el paso a un lado de la primera semana con un golpe encima. Sales hacia un lado y el jab, el recto de la mano de delante, llega cuando pisas.',
-            fijate: ['El jab y la pisada coinciden.', 'Los pies acaban bien separados.', 'La otra mano sigue en la mejilla.'],
+            fijate: ['El jab y la pisada coinciden.', 'Los pies acaban bien separados.', 'La otra mano sigue en la oreja.'],
           },
           {
             id: 'pivote', title: 'Cambio de guardia y pivote', lento: true,
@@ -1557,7 +1557,7 @@ export const MODULES = [
         commonErrors: [
           { clip: 'error-salir', error: 'Al girar se te juntan los pies.', porque: 'Te quedas sin base justo al llegar al sitio nuevo.', correction: 'El pie de atrás acaba separado del otro, como en tu guardia.' },
           { error: 'Giras con el pie plano.', porque: 'Si el pie no gira, lo sufre la rodilla.', correction: 'Levanta un poco el talón y gira sobre la punta.' },
-          { error: 'Bajas las manos al moverte.', porque: 'Has cambiado de sitio, pero sigues cerca.', correction: 'Practica el giro con los nudillos apoyados en la cara.' },
+          { error: 'Bajas las manos al moverte.', porque: 'Has cambiado de sitio, pero sigues cerca.', correction: 'Practica el giro tocándote las orejas con las manos.' },
           { error: 'Sales y te quedas mirando.', porque: 'La ventaja dura un instante: enseguida se recoloca.', correction: 'Nada más pisar, pega o aléjate.' },
         ],
         momento: [

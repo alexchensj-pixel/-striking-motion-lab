@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { abre, despierta, ir, ojo, quienSale, sigue, POR_SEGUNDO } from './analizar.js';
+import { abre, deCerca, despierta, ir, ojo, quienSale, sigue, POR_SEGUNDO } from './analizar.js';
 import { FALLOS, ORDEN, PARTES, paraGuardar, resumen, vecesDe } from './fallos.js';
-import { mide } from './medir.js';
+import { confirma, mide } from './medir.js';
 import { ajusta, enElMomento, encuadre, esqueleto, foto, marca, minuto, pinta, recuadro, retrato } from './pintar.js';
 import { hasta as lejosDe } from './seguir.js';
 import Comparar from './Comparar.jsx';
@@ -70,11 +70,18 @@ export default function Clase({ clases = [], conClases, alGuardar, alBorrar, alE
       const datos = await sigue({ video: v, mirador: m, todos: gente, toque, en, desde, hasta, para: esta, alVer: ({ t, p, hecho, puntos }) => {
         const l = lienzo.current; if (!l || esta.fuera) return; const forma = ajusta(l); n += 1; if (p) ({ q: camara, zona } = encuadre(p, v.videoHeight, forma, camara));
         const { g, z } = pinta(l, v, zona || [0, 0, v.videoWidth]); if (p) esqueleto(g, p, z, l.width / 95);
-        if (n % 8 && hecho < 1) return; const momentos = vecesDe(mide({ puntos: puntos(), porSegundo: POR_SEGUNDO, desde, hasta }));
+        if (n % 12 && hecho < 1) return; const momentos = vecesDe(mide({ puntos: puntos(), porSegundo: POR_SEGUNDO, desde, hasta }));
         setVa({ hecho, t, desde, hasta, momentos, cuenta: Object.fromEntries(ORDEN.map((x) => [x, momentos.filter((q) => FALLOS[q.fallo].parte === x).length])), queda: n > 15 ? (performance.now() - inicio) / 1000 * (1 - hecho) / hecho : null });
       } });
-      if (esta.fuera) return; visto.current = { ...datos, fecha: new Date().toISOString() }; const nueva = mide(datos), q = resumen(nueva), album = {};
-      for (const x of [q.primero, ...q.despues].filter(Boolean).flatMap((g) => g.momentos.slice(0, 8).map((y) => ({ ...y, parte: FALLOS[g.fallo].parte })))) { await ir(v, x.t); if (esta.fuera) return; album[x.t] = foto(v, enElMomento(datos.puntos, x.t), x); }
+      if (esta.fuera) return;
+      // Antes de decirle nada, se vuelve a mirar cada momento, más de cerca. Lo que no sale en las dos miradas no se le dice.
+      const una = mide(datos), sospecha = resumen(una), grupos = [sospecha.primero, ...sospecha.despues].filter(Boolean).map((g) => g.momentos), cola = [sospecha.suelta, ...Array.from({ length: 8 }, (_, i) => grupos.map((g) => g[i])).flat()].filter(Boolean); let vistos = new Map();
+      if (cola.length) {
+        const ver = ({ q, t, p }) => { const l = lienzo.current; if (!l || esta.fuera) return; const { zona: z0 } = encuadre(p, v.videoHeight, ajusta(l), null, 3.9), { g, z } = pinta(l, v, z0); marca(g, q, p, z, l.width / 60); setVa((x) => ({ ...x, repasa: t })); };
+        setVa((x) => ({ ...x, hecho: 1, repasa: cola[0].t })); vistos = await deCerca({ video: v, mirador: m, datos, momentos: cola, para: esta, alVer: ver }).catch(() => vistos); if (esta.fuera) return;
+      }
+      const { medida: nueva, datos: mejores } = confirma(datos, una, vistos), q = resumen(nueva), album = {}; visto.current = { ...mejores, fecha: new Date().toISOString() };
+      for (const x of q.primero?.momentos.slice(0, 8) || []) { await ir(v, x.t); if (esta.fuera) return; album[x.t] = foto(v, enElMomento(mejores.puntos, x.t), x); }
       setFotos(album); setMedida(nueva); setCual(0); setPaso('resultado');
       if (['fallo', 'bien'].includes(q.estado)) alGuardar?.(paraGuardar(nueva, q, visto.current.fecha));
     } catch (e) { if (!esta.fuera) falla(e, 'quien'); } finally { setTocado(false); pantalla?.release().catch(() => {}); }
@@ -86,8 +93,8 @@ export default function Clase({ clases = [], conClases, alGuardar, alBorrar, alE
   // El resultado: su momento, despacio y en bucle, parado un instante donde pasa.
   const q = paso === 'resultado' && primero ? primero.momentos[Math.min(cual, primero.momentos.length - 1)] : null, clave = q ? `${primero.fallo}${q.t}` : '';
   useEffect(() => {
-    if (!q) return undefined; const v = video.current, l = lienzo.current, puntos = visto.current.puntos, a = Math.max(0, q.de - 0.8), b = Math.min(v.duration - 0.05, q.a + 0.6); let vivo = true, id = 0, reloj = 0, camara = null, zona = null, parado = false, volviendo = true;
-    const pon = () => { const t = v.currentTime, p = enElMomento(puntos, t), forma = ajusta(l); if (p) ({ q: camara, zona } = encuadre(p, v.videoHeight, forma, camara, 4.2)); const { g, z } = pinta(l, v, zona || encaja(v, forma)); if (p && t > q.de - 0.12 && t < q.a + 0.12) marca(g, FALLOS[primero.fallo].parte, p, z, l.width / 60, q.mano); };
+    if (!q) return undefined; const v = video.current, l = lienzo.current, puntos = visto.current.puntos, a = Math.max(0, q.de - 0.8), b = Math.min(v.duration - 0.05, q.a + 0.6), tambien = r.momentos.filter((x) => FALLOS[x.fallo].parte !== fallo.parte && x.t > q.de - 0.12 && x.t < q.a + 0.12); let vivo = true, id = 0, reloj = 0, camara = null, zona = null, parado = false, volviendo = true;
+    const pon = () => { const t = v.currentTime, p = enElMomento(puntos, t), forma = ajusta(l); if (p) ({ q: camara, zona } = encuadre(p, v.videoHeight, forma, camara, 4.2)); const { g, z } = pinta(l, v, zona || encaja(v, forma)); if (p && t > q.de - 0.12 && t < q.a + 0.12) [q, ...tambien].forEach((x) => marca(g, x, p, z, l.width / 60)); };
     const vuelve = () => { volviendo = true; v.pause(); ir(v, a).then(() => { if (!vivo) return; volviendo = parado = false; v.playbackRate = 0.4; v.play().catch(() => {}); }); };
     const cada = () => { if (!vivo) return; if (!volviendo) { if (v.currentTime >= b || v.ended) vuelve(); else if (!parado && v.currentTime >= q.t) { parado = true; v.pause(); reloj = setTimeout(() => { if (vivo) v.play().catch(() => {}); }, 900); } } pon(); id = requestAnimationFrame(cada); };
     if (quieto()) ir(v, q.t).then(() => { if (vivo) pon(); }); else { vuelve(); cada(); }
@@ -97,7 +104,7 @@ export default function Clase({ clases = [], conClases, alGuardar, alBorrar, alE
   useEffect(() => { if (['quien', 'mirando', 'resultado', 'repaso', 'comparar'].includes(paso)) caja.current.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' }); }, [paso]);
 
   const proporcion = video.current?.videoWidth ? video.current.videoWidth / video.current.videoHeight : 1, entero = { aspectRatio: String(proporcion), width: `min(100%, ${Math.round(60 * proporcion)}vh)` }, elegir = { alElegir: elige, alIr: prepara };
-  const cartel = paso === 'quien' && !personas ? (baja !== null ? `Preparando el análisis · ${Math.round(baja * 100)} %` : 'Buscando quién sale…') : paso === 'quien' && tocado ? 'Te sigo a ti' : '', ultimo = paso === 'mirando' && va?.momentos.findLast((x) => Math.abs(x.t - va.t) < 0.9);
+  const cartel = paso === 'quien' && !personas ? (baja !== null ? `Preparando el análisis · ${Math.round(baja * 100)} %` : 'Buscando quién sale…') : paso === 'quien' && tocado ? 'Te sigo a ti' : paso === 'mirando' && va?.repasa !== undefined ? `Compruebo el ${minuto(va.repasa)}` : '', ultimo = paso === 'mirando' && va?.repasa === undefined && va?.momentos.findLast((x) => Math.abs(x.t - va.t) < 0.9);
   return <section className="msml__section msml__clase" id="msml-clase" aria-labelledby="msml-clase-title" ref={caja}>
     <div className="msml__section-heading"><div><span className="msml__eyebrow">DESPUÉS DE CADA CLASE</span><h2 id="msml-clase-title">Analiza tu clase</h2></div>{clases.length > 0 && <span className="msml__count">{clases.length} {clases.length === 1 ? 'vídeo' : 'vídeos'}</span>}</div>
     {aviso && <div className="msml__note" role="alert">{AVISOS[aviso] || AVISOS['no-puede']}{(aviso === 'no-puede' || !AVISOS[aviso]) && url.current && <button type="button" className="msml__btn msml__btn--ghost msml__refresh" onClick={() => { setAviso(''); setPaso('repaso'); }}>Repasarlo yo</button>}{aviso === 'sin-red' && url.current && <button type="button" className="msml__btn msml__btn--ghost msml__refresh" onClick={() => ensena(momento)}>Volver a intentarlo</button>}</div>}
@@ -114,7 +121,7 @@ export default function Clase({ clases = [], conClases, alGuardar, alBorrar, alE
       {paso === 'abriendo' && <p className="msml__clase-idea" role="status">Abriendo tu vídeo…</p>}
       {paso === 'toca' && <button type="button" className="msml__btn" onClick={() => despierta(video.current).then(() => ensena(Math.min(2, video.current.duration / 4)), (e) => falla(e, 'inicio'))}>Toca para empezar</button>}
       {paso === 'quien' && <div className="msml__clase-texto"><h3>Toca dónde sales tú</h3><p>Te sigo solo a ti, aunque haya más gente.</p></div>}
-      {paso === 'mirando' && <div className="msml__clase-texto"><h3>Analizando tu clase</h3><p>{va.queda ? `Quedan unos ${luego(va.queda)}. No cierres esta página.` : 'No cierres esta página.'}</p></div>}
+      {paso === 'mirando' && <div className="msml__clase-texto"><h3>{va.repasa === undefined ? 'Analizando tu clase' : 'Lo miro otra vez, más de cerca'}</h3><p>{va.repasa !== undefined ? 'Antes de decirte un fallo, compruebo que lo es.' : va.queda ? `Quedan unos ${luego(va.queda)}. No cierres esta página.` : 'No cierres esta página.'}</p></div>}
       {paso === 'resultado' && r && <Titular r={r} dura={medida?.dura || largo} />}
       {paso === 'repaso' && <div className="msml__clase-texto"><h3>Repásalo tú</h3><p>Mira tu vídeo despacio. Cuando algo te pase, para ahí y toca «Me pasa».</p></div>}
 
@@ -138,7 +145,7 @@ export default function Clase({ clases = [], conClases, alGuardar, alBorrar, alE
       {paso === 'mirando' && <>
         <div className="msml__tira" role="progressbar" aria-label="Análisis de tu vídeo" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(va.hecho * 100)}><i style={{ width: `${va.hecho * 100}%` }} />{va.momentos.map((x) => <b key={`${x.fallo}${x.t}`} style={{ left: `${(x.de - va.desde) / (va.hasta - va.desde) * 100}%`, width: `${Math.max(1.5, (x.a - x.de) / (va.hasta - va.desde) * 100)}%` }} />)}</div>
         <ul className="msml__filas">{ORDEN.map((x) => <li key={x} className={va.cuenta[x] ? 'is-mal' : ''}><span>{PARTES[x].nombre}</span><em>{va.cuenta[x] ? `${va.cuenta[x]} ${va.cuenta[x] === 1 ? 'aviso' : 'avisos'}` : 'mirando…'}</em></li>)}</ul>
-        <button type="button" className="msml__btn msml__btn--ghost msml__refresh" disabled={va.hecho < 0.05} onClick={() => { para.current.ya = true; }}>Parar y ver el resultado</button>
+        {va.repasa === undefined && <button type="button" className="msml__btn msml__btn--ghost msml__refresh" disabled={va.hecho < 0.05} onClick={() => { para.current.ya = true; }}>Parar y ver el resultado</button>}
       </>}
       {paso === 'resultado' && r && <Resultado r={r} medida={medida} fotos={fotos} clases={clases.filter((c) => c.fecha !== visto.current.fecha)} cual={q ? Math.min(cual, primero.momentos.length - 1) : 0} setCual={setCual} quita={medida ? quita : null} queda={Boolean(medida) && largo > medida.dura + 5} alEntrenar={alEntrenar} alRepaso={() => { limpia(); setPaso('repaso'); }} otroMomento={() => { setMedida(null); ensena(momento); }}><Elegir {...elegir} fantasma>Analizar otro vídeo</Elegir>{(conClases || clases.length > 1) && <button type="button" className="msml__btn msml__btn--ghost" onClick={compara}>Compararlo con el primero</button>}</Resultado>}
       {paso === 'repaso' && <Repaso video={video} alAcabar={acaba} alCancelar={alInicio} />}

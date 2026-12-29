@@ -46,7 +46,7 @@ export const MOVES = {
     phases: [
       phase('Guardia', 0.34, 0.15, 'Manos arriba, codos cerrados y el peso en la pierna de atrás.'),
       phase('Extensión', 0.68, 0.52, 'Un pasito corto a la vez que sale la mano de delante. La fuerza viene de impulsarte con el pie de atrás.'),
-      phase('Impacto', 1.3, 1, 'Los nudillos, alineados con el hombro y a la altura de la barbilla. El puño gira un poco al final y la otra mano sigue en la cara.'),
+      phase('Impacto', 1.3, 1, 'Los nudillos, alineados con el hombro y a la altura de la barbilla. El puño gira un poco al final y la otra mano sigue en la oreja.'),
       phase('Retorno', 2.6, 1.5, 'La mano vuelve por el mismo camino y recuperas la guardia antes de repetir.'),
     ],
     labels: [label('Mano delantera', at.glove('L'), 1), label('Impulso', at.heel('R'), -1), label('Rodilla detrás del pie', at.knee('L'), 1)],
@@ -56,8 +56,8 @@ export const MOVES = {
     phases: [
       phase('Guardia', 0.36, 0.15, 'Desde la guardia, con el peso en la pierna de atrás.'),
       phase('Giro', 0.7, 0.54, 'Empujas el suelo con el pie de atrás y lo giras: el talón se levanta. La cadera rota fuerte y arrastra al resto del cuerpo.'),
-      phase('Impacto', 1.3, 1, 'El hombro de atrás sale hacia delante y el brazo se estira del todo. La mano de delante no se mueve de la mejilla.'),
-      phase('Retorno', 2.6, 1.5, 'Se deshace el giro y la mano vuelve a la cara.'),
+      phase('Impacto', 1.3, 1, 'El hombro de atrás sale hacia delante y el brazo se estira del todo. La mano de delante no se mueve de la oreja.'),
+      phase('Retorno', 2.6, 1.5, 'Se deshace el giro y la mano vuelve a la oreja.'),
     ],
     labels: [label('Mano trasera', at.glove('R'), 1), label('Cadera', at.pelvis, -1), label('Pivote', at.heel('R'), -1)],
   },
@@ -66,8 +66,8 @@ export const MOVES = {
     phases: [
       phase('Guardia', 0.4, 0.15, 'De cerca: es un golpe corto.'),
       phase('Giro', 0.74, 0.56, 'Aprietas el pie de delante contra el suelo y el talón se levanta. La cadera gira y el peso pasa al pie de atrás.'),
-      phase('Impacto', 1.36, 1.05, 'Codo doblado, puño firme y brazo más o menos a la altura de la barbilla. La otra mano sigue en la cara.'),
-      phase('Retorno', 2.6, 1.55, 'Se deshace el giro, la mano vuelve a la cara y recuperas la base.'),
+      phase('Impacto', 1.36, 1.05, 'Codo doblado, puño firme y brazo más o menos a la altura de la barbilla. La otra mano sigue en la oreja.'),
+      phase('Retorno', 2.6, 1.55, 'Se deshace el giro, la mano vuelve a la oreja y recuperas la base.'),
     ],
     labels: [label('Codo doblado', at.elbow('L'), 1), label('Cadera', at.pelvis, -1), label('Pivote', at.heel('L'), 1)],
   },
@@ -77,7 +77,7 @@ export const MOVES = {
       phase('Paso', 0.52, 0.36, 'Sacas un pie hacia fuera. El otro se queda donde está.'),
       phase('Carga', 1.02, 0.8, 'El peso cae un momento en la pierna que no se ha movido. La flexionas y bajas la mano de ese lado, no más allá de las costillas.'),
       phase('Impacto', 1.58, 1.35, 'Estiras esa pierna y la cadera gira. El puño sube con el codo doblado y pegado al cuerpo, hacia la barbilla.'),
-      phase('Retorno', 2.6, 1.7, 'La mano vuelve a la cara y los pies, a su sitio.'),
+      phase('Retorno', 2.6, 1.7, 'La mano vuelve a la oreja y los pies, a su sitio.'),
     ],
     labels: [label('Codo pegado', at.elbow('R'), -1), label('Cadera', at.pelvis, 1), label('Empuja el suelo', at.heel('R'), -1)],
   },
@@ -85,7 +85,7 @@ export const MOVES = {
     label: '1-2-3', effectors: [at.glove('L'), at.glove('R')], impacts: [{ t: 0.52 }, { t: 0.97, de: 1 }, { t: 1.48 }], numerados: true,
     phases: [
       phase('Jab', 0.7, 0.52, 'Con la mano de delante. Mide la distancia y tapa la vista.'),
-      phase('Cross', 1.18, 0.97, 'Sale mientras el jab vuelve a la cara. Una mano va y la otra viene.'),
+      phase('Cross', 1.18, 0.97, 'Sale mientras el jab vuelve a la oreja. Una mano va y la otra viene.'),
       phase('Crochet', 1.7, 1.48, 'El cross ha girado la cadera hacia un lado. Al volver, la mano de delante sale sola.'),
       phase('Guardia', 3.4, 2.4, 'Manos arriba y pies separados. Ahí termina siempre una combinación.'),
     ],
@@ -97,7 +97,7 @@ export const MOVES = {
       phase('Guardia', 0.34, 0.15, 'Siempre en guardia, también mientras te mueves.'),
       phase('Pisar y pegar', 0.74, 0.62, 'El pie pisa y el jab sale a la vez. Márcalo en voz alta: pisar y pegar suenan juntos.'),
       phase('Impacto', 1.3, 0.95, 'Pie apoyado y mano estirada en el mismo instante.'),
-      phase('Salir', 2.6, 2, 'La mano vuelve a la cara y el pie sale. Acabas donde empezaste, en guardia.'),
+      phase('Salir', 2.6, 2, 'La mano vuelve a la oreja y el pie sale. Acabas donde empezaste, en guardia.'),
     ],
     labels: [label('Mano', at.glove('L'), 1), label('Pie, a la vez', at.toe('L'), 1)],
   },
@@ -116,7 +116,7 @@ export const MOVES = {
     phases: [
       phase('Detectar', 0.42, 0.32, 'Un crochet de su mano izquierda te llega por la derecha. Vas a pasar por debajo hacia ese lado.'),
       phase('Bajar y cruzar', 0.78, 0.64, 'Se doblan las dos rodillas y el tronco acompaña un poco hacia delante. El peso cambia de pierna mientras el brazo pasa por encima.'),
-      phase('Subir', 1.32, 1.08, 'Subes en el otro lado, por fuera de su brazo, con el peso en la pierna derecha y las manos en la cara.'),
+      phase('Subir', 1.32, 1.08, 'Subes en el otro lado, por fuera de su brazo, con el peso en la pierna derecha y las manos en las orejas.'),
       phase('Y al otro lado', 2.6, 1.54, 'El siguiente crochet llega por la izquierda: pasas por debajo hacia la izquierda.'),
     ],
     labels: [label('Cabeza', at.head, 1), label('Rodillas', at.knee('L'), 1)],
@@ -124,7 +124,7 @@ export const MOVES = {
   'pegar-y-esquivar': {
     label: '1-2 y esquiva', effectors: [at.glove('L'), at.glove('R'), at.head], impacts: [{ t: 0.52 }, { t: 0.97, de: 1 }], numerados: true,
     phases: [
-      phase('Jab', 0.7, 0.52, 'El 1. Sale la mano de delante y vuelve a la cara.'),
+      phase('Jab', 0.7, 0.52, 'El 1. Sale la mano de delante y vuelve a la oreja.'),
       phase('Cross', 1.08, 0.97, 'El 2. La cadera gira y el hombro derecho queda delante.'),
       phase('Esquiva', 2.04, 1.68, 'La última mano ha sido la derecha. Al recogerla, el cuerpo gira de vuelta y sale hacia ese lado.'),
       phase('Volver', 3, 2.5, 'Vuelves al centro, en guardia. Si acabas con la izquierda, sales hacia la izquierda.'),
@@ -137,9 +137,9 @@ export const MOVES = {
       phase('Detectar', 0.34, 0.2, 'Viene un jab. Sales a tu derecha, como en la esquiva lateral.'),
       phase('Esquiva y carga', 0.88, 0.74, 'El golpe pasa y el peso cae en la pierna derecha, con la rodilla doblada. Ahí tienes el impulso.'),
       phase('Uppercut', 1.46, 1.2, 'La pierna se estira, la cadera gira y el puño derecho sube. Sale mientras subes, no después.'),
-      phase('Volver', 2.9, 1.9, 'La mano vuelve a la cara y recuperas la guardia. Hacia la izquierda es igual, con la otra mano.'),
+      phase('Volver', 2.9, 1.9, 'La mano vuelve a la oreja y recuperas la guardia. Hacia la izquierda es igual, con la otra mano.'),
     ],
-    labels: [label('Mano derecha', at.glove('R'), -1), label('La otra, en la cara', at.glove('L'), 1), label('Pierna cargada', at.knee('R'), -1)],
+    labels: [label('Mano derecha', at.glove('R'), -1), label('La otra, en la oreja', at.glove('L'), 1), label('Pierna cargada', at.knee('R'), -1)],
   },
   'low-kick': {
     label: 'Low kick', effectors: [at.shin('R')], impacts: [{ t: 1.16 }], target: { w: 0.2, h: 0.55 },
@@ -156,7 +156,7 @@ export const MOVES = {
     phases: [
       phase('Preparar base', 0.5, 0.4, 'Un paso corto con el pie de delante. Ese pie va a ser tu apoyo.'),
       phase('Cargar y girar', 1, 0.78, 'Te elevas de puntillas, el pie gira y metes la cintura hacia donde va la patada.'),
-      phase('Impacto', 1.4, 1.18, 'Sueltas la pierna, relajada. El tronco se inclina hacia atrás y el brazo de atrás se estira para equilibrarte. La otra mano no deja la cara.'),
+      phase('Impacto', 1.4, 1.18, 'Sueltas la pierna, relajada. El tronco se inclina hacia atrás y el brazo de atrás se estira para equilibrarte. La otra mano no se mueve de la oreja.'),
       phase('Recuperar guardia', 2.6, 1.72, 'Recoges la pierna y vuelves a la guardia sin saltitos.'),
     ],
     labels: [label('Tibia', at.shin('R'), 1), label('Cadera', at.pelvis, -1), label('De puntillas', at.heel('L'), -1)],
@@ -186,20 +186,20 @@ export const MOVES = {
     phases: [
       phase('Pasar el peso', 0.46, 0.36, 'El peso va a la otra pierna. La que bloquea queda ligera, lista para subir.'),
       phase('Subir rodilla', 0.72, 0.6, 'La rodilla sube deprisa. Las manos se quedan donde están.'),
-      phase('Bloquear', 1.42, 1.05, 'La rodilla casi toca el codo: la tibia es tu escudo. El tronco sigue recto y las manos, en la cara.'),
+      phase('Bloquear', 1.42, 1.05, 'La rodilla casi toca el codo: la tibia es tu escudo. El tronco sigue recto y las manos, en las orejas.'),
       phase('Volver', 2.6, 1.62, 'Bajas el pie y vuelves a la guardia, con el impulso listo para devolver la patada.'),
     ],
-    labels: [label('Tibia: tu escudo', at.shin('L', 0.5), 1), label('Manos en la cara', at.glove('R'), -1)],
+    labels: [label('Tibia: tu escudo', at.shin('L', 0.5), 1), label('Manos en las orejas', at.glove('R'), -1)],
   },
   'manos-y-piernas': {
     label: 'Manos y patada', effectors: [at.shin('R')], impacts: [{ t: 1.18 }], target: { w: 0.34, h: 0.4 },
     phases: [
       phase('Pisar', 0.5, 0.42, 'Mientras vuelve la última mano, un paso corto con el pie de delante. Es el apoyo de la patada.'),
       phase('Girar', 1, 0.78, 'De puntillas, entra la cintura.'),
-      phase('Impacto', 1.4, 1.18, 'Sueltas la pierna. Un brazo te equilibra y el otro se queda en la cara.'),
+      phase('Impacto', 1.4, 1.18, 'Sueltas la pierna. Un brazo te equilibra y la otra mano se queda en la oreja.'),
       phase('Recuperar guardia', 2.6, 1.72, 'Vuelves a la guardia con las dos manos arriba.'),
     ],
-    labels: [label('Una mano en la cara', at.glove('L'), 1), label('La otra equilibra', at.glove('R'), -1), label('Tibia', at.shin('R'), 1)],
+    labels: [label('Una mano en la oreja', at.glove('L'), 1), label('La otra equilibra', at.glove('R'), -1), label('Tibia', at.shin('R'), 1)],
   },
   salir: {
     label: 'Pivote', effectors: [at.toe('R')],

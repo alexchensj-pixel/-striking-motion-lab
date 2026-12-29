@@ -22,7 +22,7 @@ for n in sys.argv[1:] or list(tecnicas.TECNICAS):
     X = tecnicas.TECNICAS[n]
     for l in ('mal', 'bien'):
         d = X[l]()
-        k = pose.Tecnica(tecnicas.GUARDIA, d['pistas'])
+        k = pose.Tecnica(tecnicas.GUARDIA, d['pistas'], M)
         N = round(d['T'] * fps)
         Js = []
         Ts = []
@@ -49,7 +49,7 @@ for n in sys.argv[1:] or list(tecnicas.TECNICAS):
                     q = np.dot(J['codo_' + s] - J['hombro_' + s], np.array([-d[1], d[0], 0]) / np.hypot(d[0], d[1])) * (1 if s == 'l' else -1)
                     if q > 0.08 and d[2] > -0.1:
                         pon('codo ' + s + ' abierto', q, i)
-                r = np.linalg.norm(M.contra_la_cara(s, Ts[i]['hand_' + s], Ts[i]['head'], 0.01))
+                r = M.contra_la_cara(s, Ts[i]['hand_' + s], Ts[i]['head'], 0.01)
                 if r > 0:
                     pon('guante ' + s + ' en la cabeza', r, i)
                 if 'pared' in X:

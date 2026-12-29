@@ -117,7 +117,6 @@ class Muneco:
         s.toca = {l: np.array(s.info[l]['toca']) for l in 'lr'}
         z = np.load(cabeza)
         s.hueco, s.origen, s.paso = z['d'], z['origen'], float(z['paso'])
-        s.cuesta = np.stack(np.gradient(s.hueco, s.paso), -1)
         c = s.c
         s.cadera0 = (c['l-upper-leg'] + c['r-upper-leg']) / 2
         s.L = {}
@@ -166,30 +165,50 @@ class Muneco:
         return o + k * x + p * h, o + k * n2, p, n / (a + b)
 
     def contra_la_cara(s, l, mano, cabeza, cede=0.006):
-        """Cuánto hay que apartar el guante para que se apoye en la cara (el acolchado cede un poco)."""
+        """Cuánto entra el guante en la cabeza (el acolchado cede un poco)."""
         q = (s.toca[l] - mano.a) @ mano.R.T + mano.p  # el guante, en el mundo
         q = (q - cabeza.p) @ cabeza.R + cabeza.a  # y visto desde la cabeza en reposo
         g = (q - s.origen) / s.paso
         den = ((g >= 0) & (g <= np.array(s.hueco.shape) - 1.001)).all(1)
         if not den.any():
-            return np.zeros(3)
+            return 0.0
         i = g[den].astype(int)
         f = g[den] - i
-        d, n = np.zeros(len(i)), np.zeros((len(i), 3))
+        d = np.zeros(len(i))
         for e in np.ndindex(2, 2, 2):
-            w = np.prod(np.where(e, f, 1 - f), 1)
-            k = tuple((i + e).T)
-            d += w * s.hueco[k]
-            n += w[:, None] * s.cuesta[k]
-        falta = -cede - d.min()
-        if falta <= 0:
-            return np.zeros(3)
-        w = np.exp(-(d - d.min()) / 0.004)
-        return cabeza.R @ u((w[:, None] * n).sum(0)) * falta
+            d += np.prod(np.where(e, f, 1 - f), 1) * s.hueco[tuple((i + e).T)]
+        return max(0.0, -cede - float(d.min()))
+
+    def codo_fuera(s, hom, cod, mu, po, pe, ejes, tope):
+        """Con la mano en la oreja, el codo baja por delante de las costillas: si se metía en el cuerpo, gira hacia delante lo justo para salir."""
+        a, b = ejes
+        k = u(mu - hom)
+        c0 = hom + k * ((cod - hom) @ k)
+        h = np.linalg.norm(cod - c0)
+
+        def donde(g):  # el codo girado g grados alrededor de la línea hombro-muñeca, y a cuánto queda del tronco (1: tocándolo)
+            q = c0 + eje(k, g) @ po * h
+            w = (q - a) @ (b - a) / ((b - a) @ (b - a))
+            e = pe.R.T @ (q - a - (b - a) * w)
+            return q, float(np.hypot(e[0] / 0.205, e[1] / 0.16)), -e[1]
+
+        if h < 1e-4 or donde(0)[1] >= tope:
+            return cod, po
+        lado = 1 if donde(8)[2] > donde(-8)[2] else -1
+        ant = 0
+        for g in range(4, 150, 4):
+            if donde(lado * g)[1] >= tope:
+                for _ in range(7):
+                    medio = (ant + g) / 2
+                    ant, g = (ant, medio) if donde(lado * medio)[1] >= tope else (medio, g)
+                return donde(lado * g)[0], eje(k, lado * g) @ po
+            ant = g
+        return cod, po
 
     def resuelve(s, P):
         """P: pelvis (pos F), cadera/pecho/cabeza (guiñada, inclinar, lado), mano_l/r, codo_l/r (polo en el pecho), pron_l/r, muneca_l/r, pie_l/r, polo_l/r"""
         T = {}
+        s.brazo = {}
         c = s.c
         Rp = giro(P['cadera'])
         Rt = giro(P['pecho'])
@@ -228,7 +247,8 @@ class Muneco:
                 if marco == 'w':  # desde el hombro, en ejes del mundo: el brazo sigue apuntando al rival aunque el tronco se eche atrás
                     return hom + F(m(v))
 
-            polo = u(Rt @ F(m(P['codo_' + l])))
+            liso = 'liso_' + l in P  # la dirección ya viene calculada y suavizada (ver Tecnica)
+            polo = Rt @ P['liso_' + l] if liso else u(Rt @ F(m(P['codo_' + l])))
             pi = P['mano_' + l]
             hom = pe(q['hombro'])
             Rc = Rt
@@ -238,24 +258,40 @@ class Muneco:
                 d1 = Rt.T @ u(cod - hom)
                 sube = max(0, min(26, (math.degrees(math.acos(max(-1, min(1, -d1[2])))) - 55) * 0.42)) + P.get('encoge_' + l, 0)
                 ade = max(-12, min(24, -d1[1] * 26 - 6 + max(0, al - 0.9) * 60))
+                if liso:
+                    sube, ade = P['hombro_' + l]
                 Rl = eje((0, 0, 1), -sg * ade) @ eje((0, 1, 0), -sg * sube)
                 Rc = Rt @ Rl
                 cl = D(Rc, q['clav'], pe(q['clav']))
                 hom = cl(q['hombro'])
             obj = sum(w * punto(f, v, hom) for w, f, v in pi) if isinstance(pi, list) else punto(pi[0], pi[1], hom)
             cod, mu, po, al = s.dos(hom, obj, q['a'], q['b'], polo)
+            ejes = (np.array(T['spine_01'].p), np.array(T['neck_01'].p))
             pron = P['pron_' + l]
             w = P.get('muneca_' + l, (0, 0))
-            for vuelta in range(8):
-                d1, d2 = u(cod - hom), u(mu - cod)
+
+            def coloca(k):  # la mano, apartada k metros de la cabeza: a su lado si está en la oreja, hacia delante si está ante la cara
+                cod, mu, po, al = s.dos(hom, obj + sale * k, q['a'], q['b'], polo)
+                cerca = (0.34 - np.linalg.norm(mu - ca(cen))) / 0.08  # 1: la mano está en la oreja
+                if cerca > 0 and not liso:
+                    cod, po = s.codo_fuera(hom, cod, mu, po, pe, ejes, 1.04 * min(cerca, 1))
+                d2 = u(mu - cod)
                 t = eje(d2, sg * pron) @ u(perp(-po, d2))
                 um = eje(t, sg * w[1]) @ (eje(np.cross(d2, t), sg * w[0]) @ d2)
-                tm = u(perp(t, um))
-                T['hand_' + l] = mano = D(base(um, tm) @ q['Bm'].T, q['mano'], mu)
-                aparta = s.contra_la_cara(l, mano, ca)
-                if vuelta == 7 or np.linalg.norm(aparta) < 2e-4:
-                    break
-                cod, mu, po, al = s.dos(hom, mu + aparta, q['a'], q['b'], polo)
+                return cod, mu, po, al, um, D(base(um, u(perp(t, um))) @ q['Bm'].T, q['mano'], mu)
+
+            x, y = (ca.R.T @ (obj - ca(cen)))[:2]
+            sale = ca.R @ u(np.array([x, y + 0.06, 0]))
+            r = coloca(0.0)
+            if s.contra_la_cara(l, r[5], ca) > 0:
+                k0, k1 = 0.0, 0.12
+                for _ in range(9):
+                    k = (k0 + k1) / 2
+                    r = coloca(k)
+                    k0, k1 = (k, k1) if s.contra_la_cara(l, r[5], ca) > 0 else (k0, k)
+                r = coloca(k1)
+            cod, mu, po, al, um, T['hand_' + l] = r
+            d1, d2 = u(cod - hom), u(mu - cod)
             n = u(np.cross(po, u(mu - hom)))
             T['clavicle_' + l] = cl
             T['upperarm_' + l] = D(base(d1, n) @ q['Bs'].T, q['hombro'], hom)
@@ -267,6 +303,7 @@ class Muneco:
             J['muneca_' + l] = mu
             J['guante_' + l] = mu + um * 0.10
             J['alcance_' + l] = al
+            s.brazo[l] = (Rt.T @ u(mu - hom), Rt.T @ po, sube, ade)  # la línea hombro-muñeca y hacia dónde sale el codo, vistas desde el pecho, y lo que se mueve el hombro
             # pierna: cada clave del pie es ('s',(izq,del),giro,talón,lado,alto) en el suelo o ('a',marco,punto,{flex,rol,polo,dedos}) en el aire
             pf = P['pie_' + l]
             hi = dp(q['cad'])
@@ -351,12 +388,44 @@ def pesos(ts, pasa, t):
 
 # ---------- una técnica: pistas por canal ----------
 class Tecnica:
-    def __init__(s, base, pistas):
+    """Con M (el muñeco), los codos se calculan antes para toda la técnica y se suavizan: con la mano en la oreja el brazo va muy doblado y, si no, el codo daba tirones."""
+
+    FPS, SUAVE = 30, 3.0  # fotogramas por segundo y cuántos fotogramas pesa cada uno en sus vecinos
+
+    def __init__(s, base, pistas, M=None):
         s.b = base
         s.p = pistas
+        s.liso = {}
+        fin = max((pi[-1][0] for pi in pistas.values()), default=0)
+        if M is None or not fin:
+            return
+        N = round(fin * s.FPS)
+        B = []
+        for i in range(N + 1):
+            M.resuelve(s.en(i / s.FPS))
+            B.append(M.brazo)
+        pesa = np.exp(-0.5 * (np.arange(-9, 10) / s.SUAVE) ** 2)
+        pesa /= pesa.sum()
+        liso, hombro = {}, {}
+        for l in 'lr':
+            r, R, g = B[0][l][1], [], []
+            for b in B:  # el giro del codo alrededor de la línea hombro-muñeca, contado desde una referencia que la acompaña sin girar
+                e, po = b[l][:2]
+                r = u(perp(r, e))
+                R.append((r, np.cross(e, r)))
+                g.append(math.atan2(po @ R[-1][1], po @ r))
+            suave = lambda v: np.convolve(np.pad(v, 9, mode='edge'), pesa, 'valid')
+            liso[l] = np.array([x * math.cos(a) + y * math.sin(a) for (x, y), a in zip(R, suave(np.unwrap(g)))])
+            hombro[l] = np.stack([suave([b[l][k] for b in B]) for k in (2, 3)], 1)
+        s.liso, s.hombro = liso, hombro
 
     def en(s, t):
         P = dict(s.b)
+        for l, v in s.liso.items():
+            x = max(0.0, min(len(v) - 1.0, t * s.FPS))
+            i = min(int(x), len(v) - 2)
+            P['liso_' + l] = u(v[i] * (i + 1 - x) + v[i + 1] * (x - i))
+            P['hombro_' + l] = s.hombro[l][i] * (i + 1 - x) + s.hombro[l][i + 1] * (x - i)
         for k, pi in s.p.items():
             ts = [x[0] for x in pi]
             if k.startswith('mano'):  # cada clave en su marco; se mezclan los puntos del mundo

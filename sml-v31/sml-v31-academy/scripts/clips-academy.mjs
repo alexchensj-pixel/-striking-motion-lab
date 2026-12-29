@@ -92,7 +92,7 @@ export const CLIPS = {
   'pared': { v: 'pared', de: 0, a: 12.533, en: [50, 50, 100], px: 960, foto: 5, rotulos: [
     [0, 3.4, 'Utiliza una pared. Ponte de lado, con la mano de atrás junto a ella.'],
     [3.4, 6.467, 'Primero, el puño. El codo va por debajo y no toca la pared.'],
-    [6.467, 9.267, 'Vuelve por el mismo camino. La otra mano, en la cara.'],
+    [6.467, 9.267, 'Vuelve por el mismo camino. Otra vez, sin tocar la pared.'],
     [9.267, 12.533, 'Repite con intención. Si el codo toca la pared, lo estás abriendo.'],
   ], pasos: [[.2, 62, 54.5, 74], [5, 47, 61, 74], [6.2, 47, 61, 74], [7.6, 57, 61, 74]] },
   // Trozos cortos y de cerca de esos mismos vídeos, para los entrenamientos.

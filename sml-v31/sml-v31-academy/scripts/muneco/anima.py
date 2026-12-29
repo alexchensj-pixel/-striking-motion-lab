@@ -13,10 +13,10 @@ X = tecnicas.TECNICAS[n]
 bpy.ops.wm.open_mainfile(filepath='figura.blend')
 s = estudio.monta(*X['cam'], ancho, alto, muestras * X.get('nitidez', 1), linea=X.get('linea'), pared=X.get('pared'))
 M = pose.Muneco()
-estudio.encuadra(s, M, X, lambda p: pose.Tecnica(tecnicas.GUARDIA, p), **X.get('encuadre', {}))
+estudio.encuadra(s, M, X, lambda p: pose.Tecnica(tecnicas.GUARDIA, p, M), **X.get('encuadre', {}))
 bpy.context.view_layer.update()
 d = X[lado]()
-tecnica = pose.Tecnica(tecnicas.GUARDIA, d['pistas'])
+tecnica = pose.Tecnica(tecnicas.GUARDIA, d['pistas'], M)
 os.makedirs(carpeta, exist_ok=True)
 
 inicio = time.time()

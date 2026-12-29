@@ -55,6 +55,7 @@ export function seguidor() {
       pistas.forEach((q) => gente_.forEach((x, k) => {
         const hueco = t - q.t; const d = lejos(x.centro, donde(q, t)) / q.T, r = x.T / q.T, tono = color(q === yo ? q.primero : q.tono, x.tono);
         if (r < 0.55 || r > 1.8 || d > 0.8 + 2.4 * Math.min(hueco, 1)) return;
+        if (q === yo && (tono > 0.6 || (tono > 0.36 && d > 0.35))) return; // no viste como él y ha dado un salto: es otro que se le ha puesto delante, o los puntos han caído en mal sitio
         pares.push({ q, x, k, z: d + 1.2 * Math.abs(Math.log(r)) + 2.2 * tono });
       }));
       pares.sort((a, b) => a.z - b.z); const conQuien = new Set(), cogido = new Map(); let mio = null;
@@ -62,7 +63,7 @@ export function seguidor() {
       // Se le había perdido (una imagen mala, salió del plano, le tapó alguien). Es él si nadie lo tenía ya de antes de perderle, mide lo mismo y viste igual; si está donde se le perdió, la ropa cuenta menos.
       if (!mio) {
         const libre = gente_.map((x, k) => ({ x, k, d: lejos(x.centro, yo.centro) / yo.T, tono: color(yo.primero, x.tono) }))
-          .filter(({ x, k, d, tono }) => (!cogido.has(k) || cogido.get(k).nace > yo.t) && x.T / yo.T > 0.45 && x.T / yo.T < 2.2 && (d < 2.5 ? tono < 0.4 : tono < 0.2 && t - yo.t > 0.5)).map((q) => ({ ...q, z: q.tono + 0.06 * Math.min(q.d, 6) })).sort((a, b) => a.z - b.z);
+          .filter(({ x, k, d, tono }) => (!cogido.has(k) || cogido.get(k).nace > yo.t) && x.T / yo.T > 0.45 && x.T / yo.T < 2.2 && (d < 2.5 ? tono < 0.3 : tono < 0.2 && t - yo.t > 0.5)).map((q) => ({ ...q, z: q.tono + 0.06 * Math.min(q.d, 6) })).sort((a, b) => a.z - b.z);
         if (libre.length && (libre.length === 1 || libre[1].z - libre[0].z > 0.05)) { const [{ x, k }] = libre; const otra = cogido.get(k); if (otra) pistas.splice(pistas.indexOf(otra), 1); yo.v = [0, 0]; yo.T = x.T; apunta(yo, x, t); cogido.set(k, yo); mio = x; }
       }
       gente_.forEach((x, k) => { if (!cogido.has(k)) pistas.push(nueva(x, t)); });

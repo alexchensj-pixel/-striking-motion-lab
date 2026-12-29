@@ -75,7 +75,7 @@ for n, X in tecnicas.TECNICAS.items():
     b = b''
     for l in ('mal', 'bien'):
         d = X[l]()
-        k = pose.Tecnica(tecnicas.GUARDIA, d['pistas'])
+        k = pose.Tecnica(tecnicas.GUARDIA, d['pistas'], M)
         N = round(d['T'] * FPS)
         A = np.empty((N, len(HUESOS), 7))
         for i in range(N):
