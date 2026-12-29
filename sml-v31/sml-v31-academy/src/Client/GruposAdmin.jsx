@@ -46,7 +46,7 @@ export default function GruposAdmin() {
       </li>)}</ul>
     </div>)}
     {datos?.calendario && <div className="msml__apuntados">
-      <h3>Horarios<small>Salen de tu calendario «Grupos SML». Lo que pongas, muevas o borres ahí cambia solo en la web.</small></h3>
+      <h3>Horarios<small>Salen de tu calendario «Grupos SML»: lo que pongas, muevas o borres ahí cambia solo en la web. Al añadir un grupo, mira que se guarde en ese calendario.</small></h3>
       {datos.calendario.sinSitio.map((g) => <p className="msml__apuntados-aviso" key={g}>{g}: no sale en la web porque no tiene sitio. Pónselo en el calendario.</p>)}
       <p><Fuera href={datos.calendario.nuevo}>Añadir un grupo ↗︎</Fuera></p>
     </div>}
