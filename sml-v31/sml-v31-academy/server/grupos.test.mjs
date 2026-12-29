@@ -79,7 +79,7 @@ test('lo público no lleva nombres ni contactos, y quien ya tiene grupo no cuent
   await registrar(plaza, a, AHORA); await registrar(zona, a, AHORA); await registrar({ ...zona, contacto: '600000009', dias: ['lunes'] }, a, AHORA);
   const p = publico(a);
   assert.deepEqual(p.combinaciones.map((c) => [c.zona, c.dia, c.solicitudes, c.estado]), [['chamberi', 'lunes', 2, 'buscando'], ['chamberi', 'miercoles', 1, 'buscando']]);
-  assert.doesNotMatch(JSON.stringify(p), /Marta|Luis|ejemplo|6000/);
+  assert.doesNotMatch(JSON.stringify(p), /Marta|Luis|ejemplo|600 ?000/);
 });
 
 test('con tres personas que coinciden hay grupo, quieran venir uno o más días por semana; con cuatro, lista de espera', async () => {
@@ -206,7 +206,7 @@ test('mi plaza: con su llave la ve, cambia de día o la deja libre; sin ella, na
   assert.deepEqual([cambio.status, a.datos.filter((r) => r.grupo === SAB).map((r) => [r.nombre, r.contacto, r.empieza])], [200, [['Marta', '600 000 001', '2027-01-09']]]);
   assert.notEqual(cambio.cuerpo.plaza, llave);
   assert.equal(apunte(cambio.solicitud), 'Web, 28/12/2026. Cambia de día en el grupo de Estadio Metropolitano: del sábado 2 de enero al sábado 9 de enero a las 10:00.');
-  assert.doesNotMatch(JSON.stringify(cambio.cuerpo), /Marta|600/);
+  assert.doesNotMatch(JSON.stringify(cambio.cuerpo), /Marta|600 ?000/);
   // la deja libre, a última hora
   const tarde = Date.parse('2027-01-09T07:00:00Z');
   const fuera = await atenderSolicitud({ plaza: cambio.cuerpo.plaza }, a, tarde);
@@ -277,11 +277,11 @@ test('función: guarda, avisa al CRM, no pisa fichas y reintenta si el CRM estab
     assert.equal(crm.length, 3);
     const publico = await pide(); // sigue caído: el mapa funciona y la solicitud sigue esperando
     assert.equal(publico.status, 200);
-    assert.doesNotMatch(publico.texto, /Marta|Nora|6000|ejemplo/);
+    assert.doesNotMatch(publico.texto, /Marta|Nora|600 ?000|ejemplo/);
     modo = 'bien'; await pide();
     assert.equal(crm[3][2].Nombre, 'Nora');
     await pide(); assert.equal(crm.length, 4); // y no se repite
-    assert.doesNotMatch(registro.join(' '), /Nora|6000/); // el registro interno no lleva datos personales
+    assert.doesNotMatch(registro.join(' '), /Nora|600 ?000/); // el registro interno no lleva datos personales
 
     // Marta vuelve a la web: ve su plaza, cambia de día y después la deja libre. Todo queda anotado en su ficha, sin fichas nuevas.
     modo = 'existe';
@@ -289,7 +289,7 @@ test('función: guarda, avisa al CRM, no pisa fichas y reintenta si el CRM estab
     assert.equal('mias' in JSON.parse((await pide()).texto), false);
     const cambio = await pide({ plaza: llave, grupo: siguiente.grupo, empieza: siguiente.fecha });
     assert.deepEqual([cambio.status, crm.length, crm[4][0], /Cambia de día/.test(crm[4][2].Notas)], [200, 5, 'PATCH', true]);
-    assert.doesNotMatch(cambio.texto, /Marta|6000/);
+    assert.doesNotMatch(cambio.texto, /Marta|600 ?000/);
     const almacen = almacenGrupos();
     assert.deepEqual((await verGrupos(almacen)).clases.map((c) => [c.id, c.personas.map((p) => p.nombre)]), [[siguiente.id, ['Marta']]]); // lo ve el entrenador
     const nueva = JSON.parse(cambio.texto).plaza;
