@@ -1,13 +1,17 @@
 // El entrenador con manoplas: los combos, cómo se mueve, qué toca cada día y cuándo habla. Ejecutar: npm run test:entrenador
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { Vector3 } from 'three';
 import { MODULES } from './academyContent.mjs';
 import { cambia, VACIO } from './entreno.js';
 import { FALLOS } from '../src/Client/clase/fallos.js';
 import { combo, CORRIGE, escrito, NIVELES, PIEZA, TODOS } from '../src/Client/entrenador/combos.js';
+import { cuerpo } from '../src/Client/entrenador/cuerpo.js';
 import { hueco, postura, QUIETO, repeticion } from '../src/Client/entrenador/guion.js';
-import { ETAPAS, motor, NOMBRE, PISTA } from '../src/Client/entrenador/motor.js';
+import { ETAPAS, motor, muestra, NOMBRE, PISTA } from '../src/Client/entrenador/motor.js';
 import { agrupa, apuntes, comboDe, correccionDe, minutos, pasosDe, sesionDe, siguiente } from '../src/Client/entrenador/sesion.js';
+import { combina, LEJOS } from '../src/Client/entrenador/tuyo.js';
 import { canta, comoSuena, SE_LEE } from '../src/Client/entrenador/voz.js';
 
 test('los 30 combos cumplen las reglas de las lecciones', () => {
@@ -56,6 +60,35 @@ test('con las manos se pega en cruz: tu izquierda a su izquierda y tu derecha a 
     });
     for (let t = 0; t < r.dura; t += 0.02) { const s = r.en(t), juntas = r.golpes.some((g) => g.manos?.length === 2 && Math.abs(g.t - t) < 0.75 * ritmo); assert.ok(juntas || lejos(s.l.m, s.r.m) > 0.2, `${c.id} ${ritmo}: las manoplas se atraviesan en ${t.toFixed(2)}`); }
   }
+});
+
+// Antes de tu turno, el combo de lado, con los dos muñecos.
+const FIGURA = JSON.parse(readFileSync(new URL('../src/Assets/Muneco/figura.json', import.meta.url))), resuelve = cuerpo(FIGURA), junto = (piezas, ritmo = 1.05) => combina(piezas, { resuelve, centro: FIGURA.centro, ritmo });
+test('las manoplas: una recibe y la otra espera en la barriga; con la rodilla y la patada al cuerpo, las dos juntas', () => {
+  for (const x of ['1', '2', '3', 'crd', 'up', 'upi']) { const r = repeticion([x]), [g] = r.golpes, s = r.en(g.t), otra = g.manos[0] === 'l' ? 'r' : 'l'; assert.ok(s[otra].m[1] < 1.15 && s[otra].m[2] < 0.32, `${x}: la otra no está en la barriga`); assert.ok(s[g.manos[0]].m[1] - s[otra].m[1] > 0.15, x); }
+  const alto = (x) => { const r = repeticion([x]), [g] = r.golpes; return r.en(g.t)[g.manos[0]].m[1]; }; assert.ok(alto('up') < alto('3') - 0.05 && alto('upi') < alto('3') - 0.05, 'el uppercut se recibe más abajo que el crochet');
+  for (const x of ['rod', 'mid', 'dev']) { const r = repeticion([x]), [g] = r.golpes, s = r.en(g.t); assert.equal(g.manos.length, 2, x); assert.ok(Math.hypot(...s.l.m.map((v, i) => v - s.r.m[i])) < 0.24, `${x}: las dos juntas`); }
+});
+test('de lado: cada golpe llega a su manopla, la mano que no pega se queda en la oreja y los pies no resbalan', () => {
+  for (const c of TODOS) {
+    const x = junto(c.p), sitio = `${c.id}: ${escrito(c)}`; let antes = null, resbala = { l: 0, r: 0 };
+    for (const g of x.golpes) {
+      assert.ok(!(g.falla > 0.01), `${sitio}: ${g.x} se queda a ${(g.falla * 100).toFixed(1)} cm`); const S = resuelve(x.en(g.t).tuya), otras = ['l', 'r'].filter((l) => PIEZA[g.x].clase === 'defensa' ? g.x !== 'blo' : PIEZA[g.x].clase === 'mano' ? (PIEZA[g.x].lado === 'I') !== (l === 'l') : PIEZA[g.x].clase === 'pierna' && (PIEZA[g.x].lado === 'I') !== (l === 'l'));
+      for (const l of otras) { const v = new Vector3(...FIGURA.centro[`hand_${l}`]).applyQuaternion(S[`hand_${l}`].q).add(S[`hand_${l}`].p).sub(S.head.p).applyQuaternion(S.head.q.clone().invert()); assert.ok(Math.abs(v.x) > 0.06 && Math.abs(v.x) < 0.2 && Math.abs(v.y) < 0.09 && v.z < 0.2, `${sitio}: en ${g.x}, la otra mano no está en la oreja (${v.toArray().map((q) => (q * 100).toFixed(0))})`); }
+    }
+    for (let t = x.desde; t <= x.dura; t += 1 / 30) { const P = x.en(t).tuya; for (const l of ['l', 'r']) { const [, desde, p, , , , alto = 0] = P[`pie_${l}`][0], suelo = P[`pie_${l}`].length === 1 && desde === 's' && alto < 0.004, a = antes?.[l]; resbala[l] = suelo && a ? resbala[l] + Math.hypot(p[0] - a[0], p[1] - a[1]) : 0; assert.ok(resbala[l] < 0.04, `${sitio}: el pie resbala en ${t.toFixed(2)}`); antes = { ...antes, [l]: suelo ? p : null }; } }
+    const fin = resuelve(x.en(x.dura).tuya), cero = resuelve(x.en(x.desde).tuya); for (const h of ['head', 'hand_l', 'hand_r', 'foot_l', 'foot_r']) assert.ok(fin[h].p.distanceTo(cero[h].p) < 0.03, `${sitio}: ${h} no vuelve a la guardia`); assert.ok(LEJOS > 1.4);
+  }
+});
+test('la muestra: primero despacio, enciende cada ficha con su golpe y se calla en cuanto te toca', () => {
+  for (const r of [...comboDe('5f'), ...comboDe('3a')].filter((q) => q.modo !== 'sorpresa')) {
+    let ya = 0; const estados = [], sigue = muestra(r, junto, (e) => estados.push([ya, e])), { p } = combo(r.ids[0]); for (; ya < 20; ya += 1 / 30) { const [postura_, vista] = sigue(ya); assert.ok(numeros(postura_).every(Number.isFinite) && vista.tuya && vista.plano.ancho > 2); }
+    const enteras = estados.filter(([, e]) => e.encendidas === p.length).map(([t]) => t), vacias = estados.filter(([, e]) => e.encendidas === 0).map(([t]) => t); assert.ok(enteras.length >= 2 && enteras[0] < 11, `${r.modo}: se ve entero antes de que te toque`);
+    assert.ok(enteras[0] - vacias[0] > enteras[1] - vacias[1], 'la primera vez, más despacio'); estados.forEach(([, e], i) => { assert.equal(e.ahora, e.encendidas ? p[e.encendidas - 1] : null); if (i) assert.ok(e.encendidas === 0 || e.encendidas === estados[i - 1][1].encendidas + 1); });
+  }
+});
+test('si te saltas el descanso, la ronda empieza igual', () => {
+  const vistos = []; const m = motor({ di: () => {}, alCambiar: (e) => vistos.push(e) }); m.quieto(); m.para(); m.empieza(comboDe('1c')[1], 0, false); for (let ya = 0; ya < 8; ya += 1 / 30) m.en(ya, 40 - ya); assert.ok(vistos.some((e) => e.encendidas === 2));
 });
 
 test('la sesión: ocho rondas, ocho minutos; el primer día se empieza por lo que ya ha hecho en clase', () => {

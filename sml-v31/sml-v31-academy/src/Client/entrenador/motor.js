@@ -55,6 +55,7 @@ export function motor({ di = () => {}, golpe = () => {}, alCambiar = () => {}, a
   return {
     // `conVoz`: si la voz suena, se espera a que acabe; si no, basta con el tiempo de leerlo.
     empieza(r, ya, conVoz = true) { ronda = r; espera = conVoz; veces = sueltas = paso = 0; pasos = r.modo === 'piezas' ? pasosDe(combo(r.ids[0]).p) : []; repite = null; corta(ya); siguiente(ya, Infinity); },
+    quieto() { fase = 'quieto'; rep = null; turno += 1; ultima = QUIETO; }, // se cambia de vista: lo que estuviera haciendo, lo deja
     para() { parada = ronda || parada; ronda = null; turno += 1; if (fase !== 'hace') { fase = 'quieto'; rep = null; } pon({ voz: '' }); }, // lo que está a medias, lo acaba
     sigue(ya, queda = Infinity) { if (!ronda && parada) { ronda = parada; if (fase === 'quieto') siguiente(ya, queda); } }, // después de una pausa, por donde iba
     otra(ya, queda = Infinity) { if (!ronda) return; corta(ya); if (ronda.modo === 'sorpresa') { repite = estado.piezas; pasos = []; sueltas = 0; } else { ronda = { ...ronda, modo: 'piezas' }; pasos = pasosDe(combo(ronda.ids[0]).p); paso = sueltas = 0; } siguiente(ya, queda); },
@@ -72,5 +73,17 @@ export function motor({ di = () => {}, golpe = () => {}, alCambiar = () => {}, a
       const { brillo, agita, ...forma } = s; const hecha = corte && ya - corte.ya < 0.3 ? mezcla(corte.de, forma, suave(0, 0.3, ya - corte.ya)) : forma; ultima = hecha;
       return postura({ ...hecha, brillo, agita }, ya);
     },
+  };
+}
+
+// LA MUESTRA: mientras descansas, el combo entero visto de lado. La primera vez, despacio; después, como lo vas a hacer tú. `combina`: el de manoplas.js.
+const DESPACIO = { piezas: 1.4, suave: 1.35, seguido: 1.3, rapido: 1.1 }, LUEGO = { ...RITMO, piezas: 1.2 }, PAUSA = 0.55;
+export function muestra({ ids: [id], modo }, combina, alCambiar = () => {}) {
+  const { p } = combo(id), pon = (x) => alCambiar({ ...NADA, piezas: p, hay: p.length, ...x }); let hecho = combina(p, DESPACIO[modo]), veces = 0, inicio = null, marcados = 0; pon({});
+  return (ya) => {
+    inicio ??= ya + 0.15 - hecho.desde; let t = ya - inicio;
+    if (t > hecho.dura + PAUSA) { veces += 1; if (veces === 1) hecho = combina(p, LUEGO[modo]); t = hecho.desde; inicio = ya - t; marcados = 0; pon({}); }
+    if (marcados < p.length && t >= hecho.golpes[marcados].t - 0.2) { marcados += 1; pon({ encendidas: marcados, ahora: p[marcados - 1] }); }
+    const s = hecho.en(Math.min(hecho.dura, Math.max(hecho.desde, t)), ya); return [postura(s.suya, ya), s];
   };
 }

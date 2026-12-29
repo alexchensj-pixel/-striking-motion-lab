@@ -192,6 +192,7 @@
 .msml__sala-figura{position:relative;min-height:0;overflow:hidden;background:radial-gradient(90% 62% at 50% 46%,#2a2e35,#121418 62%,#0c0d10)}
 .msml__sala-3d{position:absolute;inset:0;transition:opacity .25s}
 .msml__sala-3d.is-atras{opacity:.16}
+.msml__sala-3d.is-cambia{opacity:0;transition-duration:.17s}
 .msml__sala-3d canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 .msml__sala-3d img{position:absolute;top:var(--baja,0);left:50%;width:auto;max-width:none;height:100%;transform:translateX(-50%)}
 .msml__sala.is-zurdo .msml__sala-3d{transform:scaleX(-1)}
@@ -200,6 +201,7 @@
 .msml__sala .msml__eyebrow b{display:block;color:#e7e8eb;font-weight:400;letter-spacing:.02em}
 .msml__sala-arriba>strong{grid-column:2;min-width:2ch;font:700 2.5rem/1 var(--font-mono,monospace);font-variant-numeric:tabular-nums;text-align:center}
 .msml__sala-arriba .is-poco{color:#ff8b7e}
+.msml__sala-arriba>strong small{display:block;margin-top:2px;color:#d4d6da;font:600 .82rem/1.2 var(--font-sans,inherit);letter-spacing:0}
 .msml__sala-iconos{grid-column:3;display:flex;justify-content:flex-end;gap:4px;margin-right:-10px}
 .msml__sala-iconos button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:#e7e8eb;cursor:pointer}
 .msml__sala-iconos svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -230,8 +232,16 @@
 .msml__sala-botones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .msml__sala-botones button{min-height:48px;padding:0 2px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.035);color:#f2f3f5;font:inherit;font-size:clamp(.78rem,3.5vw,.88rem);white-space:nowrap;cursor:pointer}
 .msml__sala-botones button:disabled{opacity:.4;cursor:default}
+.msml__sala-botones .is-solo{grid-column:1/-1}
+/* mientras ves el combo de lado: bajo la cuenta atrás va su palabra, y en un móvil bajito los textos dejan más sitio a los dos */
+.is-lado .msml__sala-combo{top:calc(max(12px,env(safe-area-inset-top)) + 66px)}
+.is-lado .msml__sala-arriba>strong{align-self:start;padding-top:4px}
+.is-lado .msml__sala-nombre{min-height:calc(.95em + 1.4rem);margin-top:5px}
+.is-lado .msml__sala-nombre small{margin-top:2px}
+@media(orientation:portrait) and (max-height:640px){.is-lado .msml__sala-arriba>strong{font-size:1.9rem}.is-lado .msml__sala-combo{top:calc(max(12px,env(safe-area-inset-top)) + 52px)}.is-lado .msml__fichas{min-height:34px}.is-lado .msml__fichas span{min-width:min(34px,var(--letra)*2.7);min-height:min(34px,var(--letra)*2.7)}.is-lado .msml__sala-nombre{min-height:.95em;font-size:2.3rem}.is-lado .msml__sala-nombre small{display:none}.is-lado .msml__sala-voz{bottom:10px}.is-lado .msml__sala-voz span{max-width:44ch;padding:7px 14px;font-size:.95rem}}
 /* con el móvil tumbado: el combo a la izquierda, él en el centro y los botones a la derecha */
-@media(orientation:landscape) and (max-height:520px){.msml.msml__sala{grid-template:minmax(0,1fr)/minmax(0,1fr) 250px}.msml__sala-panel{display:grid;align-content:center;padding-top:max(14px,env(safe-area-inset-top));border-top:0;border-left:1px solid rgba(255,255,255,.12)}.msml__sala-panel>*{width:100%}.msml__sala-panel p{white-space:normal}.msml__etapas{grid-template-columns:1fr 1fr}.msml__sala-botones{grid-template-columns:1fr}.msml__sala-combo{right:auto;left:max(16px,env(safe-area-inset-left));width:30%}.msml__sala-combo .msml__fichas{--letra:.76rem;justify-content:flex-start}.msml__sala-nombre{font-size:clamp(2rem,5.4vw,3rem);text-align:left}.msml__sala-descanso{gap:8px;padding-top:44px}.msml__sala-descanso>strong{font-size:3.6rem}}
+@media(orientation:landscape) and (max-height:520px){.msml.msml__sala{grid-template:minmax(0,1fr)/minmax(0,1fr) 250px}.msml__sala-panel{display:grid;align-content:center;padding-top:max(14px,env(safe-area-inset-top));border-top:0;border-left:1px solid rgba(255,255,255,.12)}.msml__sala-panel>*{width:100%}.msml__sala-panel p{white-space:normal}.msml__etapas{grid-template-columns:1fr 1fr}.msml__sala-botones{grid-template-columns:1fr}.msml__sala-combo{right:auto;left:max(16px,env(safe-area-inset-left));width:30%}.msml__sala-combo .msml__fichas{--letra:.76rem;justify-content:flex-start}.msml__sala-nombre{font-size:clamp(2rem,5.4vw,3rem);text-align:left}.msml__sala-descanso{gap:8px;padding-top:44px}.msml__sala-descanso>strong{font-size:3.6rem}.is-lado .msml__sala-combo{top:calc(max(12px,env(safe-area-inset-top)) + 51px)}}
+@media(orientation:landscape) and (max-height:360px){.is-lado .msml__sala-combo .msml__fichas{--letra:.68rem;min-height:0;gap:4px}.is-lado .msml__sala-voz{bottom:8px}.is-lado .msml__sala-voz span{max-width:44ch;padding:6px 14px;font-size:.92rem}}
 
 /* Reservar la siguiente clase: el calendario de la web, con los colores de aquí */
 .msml__reserva{scroll-margin-top:14px}
