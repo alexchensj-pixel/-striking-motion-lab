@@ -40,6 +40,24 @@ test('los movimientos van en orden, no saltan y siempre vuelven a la guardia', (
   for (const c of TODOS) for (let i = 1; i < c.p.length; i += 1) assert.ok(hueco(c.p[i - 1], c.p[i]) >= 0.5, `${c.p[i - 1]} → ${c.p[i]}`); // da tiempo a hacerlo
 });
 
+test('con las manos se pega en cruz: tu izquierda a su izquierda y tu derecha a su derecha', () => {
+  const MIRA = { 1: ([, , z]) => z > 0.9, 2: ([, , z]) => z > 0.9, 3: ([x]) => x < -0.6, crd: ([x]) => x > 0.6, up: ([, y]) => y < -0.6, upi: ([, y]) => y < -0.6 }; // hacia ti, hacia el lado por el que llega el crochet y boca abajo
+  const esMano = (x) => PIEZA[x]?.clase === 'mano', suya = (x) => (PIEZA[x].lado === 'I' ? 'l' : 'r'), lejos = (a, b) => Math.hypot(...a.map((v, i) => v - b[i])), sola = {};
+  assert.deepEqual(Object.keys(PIEZA).filter(esMano).sort(), Object.keys(MIRA).sort());
+  for (const x of Object.keys(MIRA)) {
+    const r = repeticion([x]), [g] = r.golpes, k = suya(x), { m, n } = r.en(g.t)[k]; assert.deepEqual(g.manos, [k], x); assert.ok(MIRA[x](n), `${x}: hacia dónde mira`);
+    assert.ok(m[0] * (k === 'l' ? 1 : -1) > 0 && Math.abs(m[0]) <= 0.1, `${x}: delante de su cara`); sola[x] = m;
+  }
+  for (const c of TODOS) for (const ritmo of [0.7, 1, 1.45]) {
+    const r = repeticion(c.p, { ritmo }), sitio = (i) => `${c.id} ${ritmo}: ${c.p[i]}`;
+    c.p.forEach((x, i) => {
+      const s = r.en(r.golpes[i].t); if (esMano(x)) assert.ok(lejos(s[suya(x)].m, sola[x]) < 0.03, `${sitio(i)}: la manopla no está en su sitio cuando llegas`);
+      if (['esd', 'esi', 'mld'].includes(x) && esMano(c.p[i - 1])) { const d = r.en(r.golpes[i].t + 0.05), viene = d.l.m[2] > d.r.m[2] ? 'l' : 'r'; assert.notEqual(viene, suya(c.p[i - 1]), `${sitio(i)}: ataca con la que acaba de recibir`); }
+    });
+    for (let t = 0; t < r.dura; t += 0.02) { const s = r.en(t), juntas = r.golpes.some((g) => g.manos?.length === 2 && Math.abs(g.t - t) < 0.75 * ritmo); assert.ok(juntas || lejos(s.l.m, s.r.m) > 0.2, `${c.id} ${ritmo}: las manoplas se atraviesan en ${t.toFixed(2)}`); }
+  }
+});
+
 test('la sesión: ocho rondas, ocho minutos; el primer día se empieza por lo que ya ha hecho en clase', () => {
   const hoy = sesionDe(VACIO); assert.equal(hoy.length, 8); assert.equal(minutos(hoy), 8); assert.deepEqual(agrupa(hoy).map((g) => [g.que, g.de, g.a]), [['Calentar', 1, 1], ['Para empezar', 2, 3], ['Combo nuevo', 4, 6], ['Repaso', 7, 7], ['Sin avisar', 8, 8]]); assert.equal(hoy[3].ids[0], '1d');
   for (const fallo of Object.keys(FALLOS)) { const s = sesionDe(VACIO, { fallo }); assert.equal(s.length, 8); assert.ok(s[1].fallo === fallo && s[2].fallo === fallo && s[1].aviso); const c = correccionDe(fallo); assert.equal(c.length, 4); assert.ok(c.every((r) => r.fallo === fallo && ['piezas', 'seguido'].includes(r.modo))); }

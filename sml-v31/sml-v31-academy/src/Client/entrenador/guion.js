@@ -14,23 +14,25 @@ export const QUIETO = {
   r: { m: [-0.165, 1.35, 0.35], n: [0.38, 0.12, 1], u: [0.35, 1, 0] }, l: { m: [0.175, 1.31, 0.32], n: [-0.38, 0.12, 1], u: [-0.35, 1, 0] },
   torso: 0, inclina: 0, ladea: 0, paso: 0, giro: 0, ojo: [0, 1.50, 1.74], mira: [0, 1.40, 0], rueda: 0,
 };
-const JAB = { m: [-0.085, 1.475, 0.50], n: [0.12, 0, 1], u: [0.28, 1, 0] };
-const GANCHO = { m: [0.215, 1.455, 0.47], n: [0.86, 0.02, 0.55], u: [-0.22, 1, 0.05] }; // para un crochet que llega por tu derecha
-const DEBAJO = { m: [0.10, 1.36, 0.50], n: [0, -0.92, 0.40], u: [0, 0.40, 0.92] }; // boca abajo, para el uppercut
+// Con las manos se pega EN CRUZ: tu izquierda a su izquierda y tu derecha a su derecha. Por eso las pone cerca del centro, delante de su cara. Aquí, su izquierda; la derecha es el espejo.
+const RECTO = { m: [0.080, 1.485, 0.50], n: [-0.20, 0, 1], u: [-0.28, 1, 0] };
+const GANCHO = { m: [0.060, 1.465, 0.47], n: [-0.88, 0.02, 0.48], u: [-0.12, 1, 0.12] }; // la palma hacia dentro: el crochet le llega por ese lado
+const DEBAJO = { m: [0.095, 1.36, 0.50], n: [0, -0.92, 0.40], u: [0, 0.40, 0.92] }; // boca abajo, para el uppercut
 const COSTADO = { l: { m: [0.33, 1.25, 0.32], n: [0.90, 0, 0.42], u: [-0.05, 1, 0] }, r: { m: [0.20, 1.33, 0.42], n: [0.80, 0, 0.60], u: [-0.10, 1, 0] } }; // las dos juntas, a la altura de las costillas
 const LUNA = [{ m: [0.315, 1.47, 0.36], n: [-0.55, 0, 0.85], u: [-0.12, 1, 0.1] }, { m: [0.03, 1.565, 0.72], n: [-0.80, -0.12, 0.60], u: [-0.80, 0.42, 0.25] }, { m: [-0.315, 1.51, 0.46], n: [-0.85, 0, 0.12], u: [-0.75, 0.55, 0.05] }]; // su crochet: sale por tu derecha, pasa por encima y acaba a tu izquierda
+const RECOGE = { m: [-0.05, 1.67, 0.21], n: [-0.30, 0, 1], u: [-0.30, 1, 0] }; // y vuelve por delante de su cara, para dejar sitio a la derecha
 const BARRE = [{ m: [-0.42, 0.98, 0.30], n: [0.70, 0, 0.72], u: [-0.25, -1, 0.10] }, { m: [-0.16, 1.00, 0.80], n: [0.90, 0.10, 0.42], u: [0.10, -1, 0.55] }]; // su patada: entra baja, por tu izquierda
 const APARTE = { m: [-0.205, 1.255, 0.31], n: [0.30, 0.18, 1], u: [0.35, 1, 0] };
 
 // Lo que se ve en cada movimiento. `t`: el instante en que llega tu golpe (o el suyo); `r`: el ritmo (1, normal; más, más lento); `pon(qué, llega, hasta, cómo, tarda)`; `antes`: con cuánto tiempo enseña la manopla.
 const recibe = (t, r, pon, antes, manos, torso, cede) => { for (const [k, p] of Object.entries(manos)) pon(k, t - antes, t + 0.06, p, 0.25 * r); pon('torso', t - 0.03, t + 0.03, torso, 0.28 * r); return { cede, manos: Object.keys(manos) }; };
 const HACE = {
-  1: (t, r, pon, a) => recibe(t, r, pon, a, { r: JAB }, 0.26, [0, 0.004, -0.06]),
-  2: (t, r, pon, a) => recibe(t, r, pon, a, { l: espejo(JAB) }, -0.26, [0, 0.004, -0.06]),
-  3: (t, r, pon, a) => recibe(t, r, pon, a, { r: espejo(GANCHO) }, 0.12, [0.07, 0.004, -0.02]),
-  crd: (t, r, pon, a) => recibe(t, r, pon, a, { l: GANCHO }, -0.12, [-0.07, 0.004, -0.02]),
-  up: (t, r, pon, a) => recibe(t, r, pon, a, { l: DEBAJO }, -0.18, [0, 0.07, -0.01]),
-  upi: (t, r, pon, a) => recibe(t, r, pon, a, { r: espejo(DEBAJO) }, 0.18, [0, 0.07, -0.01]),
+  1: (t, r, pon, a) => recibe(t, r, pon, a, { l: RECTO }, -0.26, [0, 0.004, -0.06]),
+  2: (t, r, pon, a) => recibe(t, r, pon, a, { r: espejo(RECTO) }, 0.26, [0, 0.004, -0.06]),
+  3: (t, r, pon, a) => recibe(t, r, pon, a, { l: GANCHO }, -0.12, [0.07, 0.004, -0.02]),
+  crd: (t, r, pon, a) => recibe(t, r, pon, a, { r: espejo(GANCHO) }, 0.12, [-0.07, 0.004, -0.02]),
+  up: (t, r, pon, a) => recibe(t, r, pon, a, { r: espejo(DEBAJO) }, 0.18, [0, 0.07, -0.01]),
+  upi: (t, r, pon, a) => recibe(t, r, pon, a, { l: DEBAJO }, -0.18, [0, 0.07, -0.01]),
   teep: (t, r, pon, a) => { // las dos en la barriga: te empujan y se va un poco atrás
     pon('inclina', t - 0.05, t + 0.1, 0.10, 0.4 * r); pon('mira', t - 0.12, t + 0.22 * r, [0, 1.28, 0], 0.4 * r); pon('ojo', t, t + 0.12, [0.02, 1.49, 1.82], 0.35 * r); pon('paso', t + 0.10, t + 0.18, -0.12, 0.09);
     const p = { m: [0.082, 1.11, 0.36], n: [-0.10, 0.02, 1], u: [-0.18, 1, 0] }; return recibe(t, r, pon, a, { l: p, r: espejo(p) }, 0, [0, 0.01, -0.10]);
@@ -54,8 +56,8 @@ const HACE = {
     pon('ojo', t - 0.02, t + 0.14 * r, [-0.27, 1.37, 1.70], 0.30 * r); pon('mira', t - 0.02, t + 0.14 * r, [-0.07, 1.42, 0], 0.30 * r); pon('rueda', t - 0.02, t + 0.10 * r, -0.09, 0.30 * r); return { suyo: true };
   },
   mld: (t, r, pon) => { // su crochet pasa por encima: bajas, cruzas por debajo y subes en el otro lado
-    pon('l', t - 0.22 * r, t - 0.22 * r, LUNA[0], 0.30 * r); pon('l', t + 0.19 * r, t + 0.24 * r, LUNA[2], 0.41 * r, LUNA[1]); pon('torso', t - 0.22 * r, t - 0.22 * r, 0.16, 0.2 * r); pon('torso', t + 0.19 * r, t + 0.22 * r, -0.62, 0.41 * r); pon('r', t - 0.2 * r, t + 0.26 * r, APARTE, 0.25 * r); pon('paso', t - 0.06, t + 0.10, 0.23, 0.30 * r);
-    pon('ojo', t - 0.03, t + 0.07 * r, [0.08, 1.135, 1.715], 0.37 * r); pon('ojo', t + 0.44 * r, t + 0.80 * r, [0.24, 1.48, 1.70], 0.36 * r); pon('mira', t - 0.03, t + 0.07 * r, [0.03, 1.36, 0], 0.37 * r); pon('mira', t + 0.44 * r, t + 0.80 * r, [0.10, 1.41, 0], 0.36 * r); pon('rueda', t, t + 0.05 * r, -0.07, 0.38 * r); return { suyo: true };
+    pon('l', t - 0.22 * r, t - 0.22 * r, LUNA[0], 0.30 * r); pon('l', t + 0.19 * r, t + 0.24 * r, LUNA[2], 0.41 * r, LUNA[1]); pon('l', t + 0.52 * r, t + 0.54 * r, QUIETO.l, 0.28 * r, RECOGE); pon('torso', t - 0.22 * r, t - 0.22 * r, 0.16, 0.2 * r); pon('torso', t + 0.19 * r, t + 0.22 * r, -0.62, 0.41 * r); pon('r', t - 0.2 * r, t + 0.26 * r, APARTE, 0.25 * r); pon('paso', t - 0.06, t + 0.10, 0.23, 0.30 * r);
+    pon('ojo', t - 0.03, t + 0.07 * r, [0.08, 1.135, 1.715], 0.37 * r); pon('ojo', t + 0.44 * r, t + 0.80 * r, [0.24, 1.48, 1.70], 0.36 * r); pon('mira', t - 0.03, t + 0.07 * r, [0.03, 1.36, 0], 0.37 * r); pon('mira', t + 0.44 * r, t + 0.80 * r, [-0.03, 1.41, 0], 0.36 * r); pon('rueda', t, t + 0.05 * r, -0.07, 0.38 * r); return { suyo: true };
   },
   blo: (t, r, pon) => { // su patada entra baja por tu izquierda: la para tu rodilla
     pon('r', t - 0.24 * r, t - 0.24 * r, BARRE[0], 0.30 * r); pon('r', t, t + 0.06, BARRE[1], 0.24 * r); pon('torso', t, t + 0.05, 0.42, 0.4 * r); pon('paso', t, t + 0.08, 0.26, 0.4 * r); pon('ladea', t, t + 0.05, 0.08, 0.3 * r);
