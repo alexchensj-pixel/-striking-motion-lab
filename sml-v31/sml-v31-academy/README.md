@@ -159,9 +159,9 @@ Nadie tiene que escribir por WhatsApp: todo se cierra en la web.
 
 **El horario sale de Google Calendar.** El entrenador tiene un calendario aparte, público y sin nombres de alumnos, «Grupos SML». Lo que pone ahí (sitio, día, hora y repetición) es lo que ofrece la web: si mueve o quita una clase, la web cambia sola en unos minutos.
 - `server/agenda.js` lee ese calendario por su dirección pública (.ics), sin claves. Su identificador va en la constante `CALENDARIO`. Si Google no responde, la web sigue con la última copia y, si no hay, con los grupos de `RESPALDO`.
-- `SIN_APUNTAR`: grupos que la web ya ofrecía y que aún no están en el calendario (Parque de Roma). Siguen saliendo hasta que el entrenador diga si continúan; entonces se apuntan o se quitan, y la lista se queda vacía.
 - Las horas de los grupos dejan de ofrecerse para las sesiones individuales (`server/reserva.mjs`).
 - «N plazas» en el título o la descripción cambia el tamaño de ese grupo; si no pone nada, son 4. El título no se enseña.
+- El sitio admite una pista detrás de un «·» («Parque de Roma · Sainz de Baranda, Madrid»): se enseña en la web y no se busca en el mapa.
 
 **Altas** (`/api/grupos`, `netlify/functions/grupos.mjs`; lógica en `server/demand.js`, guardado en Netlify Blobs con `server/gruposAlmacen.js`):
 - **Grupo abierto**: `Experience/Slot/GruposAbiertos.jsx` y `Apuntarse.jsx`. Eliges día y dejas nombre y contacto. Quien se apunta recibe la llave de su plaza (`Data/misPlazas.js`, en su dispositivo, y en el enlace de su calendario: `/?plaza=…`): con ella vuelve, cambia de día o la deja libre. Si el entrenador mueve la clase, ahí ve el cambio.

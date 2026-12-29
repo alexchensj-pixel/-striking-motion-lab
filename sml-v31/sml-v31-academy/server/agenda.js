@@ -18,9 +18,6 @@ export const RESPALDO = [
   { id: 'roma-domingo', zona: 'retiro', ubicacion: 'Parque de Roma · Sainz de Baranda', mapa: 'Parque de Roma, Madrid', dia: 'domingo', hora: '11:00' },
 ].map((g) => ({ ...g, fin: horaFin(g.hora), dias: mayuscula(enPlural(g.dia)), frecuencia: 1, capacidad: CAPACIDAD }));
 
-// Grupos que la web ya ofrecía y que el entrenador todavía no tiene en su calendario. Siguen saliendo hasta que diga si continúan; si pone uno en ese distrito, manda el suyo.
-const SIN_APUNTAR = ['roma-sabado', 'roma-domingo'];
-
 const DIA = 24 * 36e5;
 const VENTANA = 63 * DIA; // nueve semanas
 const FRESCA = 3 * 60e3; // lo que el entrenador cambia en su calendario se ve en la web en unos minutos
@@ -48,9 +45,11 @@ const nombrado = (texto) => {
   if (FUERA.test(frase)) return null;
   return barrioEn(texto) ?? (/ metropolitano /.test(frase) ? { nombre: 'Estadio Metropolitano', zona: 'metropolitano' } : null);
 };
+// Lo que va detrás de un «·» es una pista para la gente (el metro, una puerta): se enseña, pero no se busca en el mapa.
 export function sitioDe(lugar, titulo) {
-  const mapa = String(lugar ?? '').replace(/\s+/g, ' ').trim();
-  const trozos = mapa.split(',').map((t) => t.trim()).filter((t) => t && !/^(madrid|españa|spain)$/i.test(t));
+  const escrito = String(lugar ?? '').replace(/\s+/g, ' ').trim();
+  const mapa = escrito.replace(/\s*·[^,]*/g, '');
+  const trozos = escrito.split(',').map((t) => t.trim()).filter((t) => t && !/^(madrid|españa|spain)$/i.test(t));
   const ubicacion = (/^(\d+\w?|s\/?n)$/i.test(trozos[1] ?? '') ? trozos.slice(0, 2).join(', ') : trozos[0] ?? '').slice(0, 80);
   const enTitulo = nombrado(titulo);
   if (!ubicacion) return enTitulo ? { ubicacion: enTitulo.nombre, mapa: `${enTitulo.nombre}, Madrid`, zona: enTitulo.zona } : { ubicacion: '', mapa: '', zona: '' };
@@ -116,7 +115,7 @@ export function clasesDeIcs(ics, ahora = Date.now()) {
 const direccion = (id) => `https://calendar.google.com/calendar/ical/${encodeURIComponent(id)}/public/basic.ics`;
 
 // Las clases de los grupos. `copia` es donde se guarda lo último que se leyó ({ leer, guardar }): si Google falla, la web sigue con ello.
-export async function leerAgenda(copia, { ahora = Date.now(), fresca = FRESCA, id = CALENDARIO, pedir = fetch, sinApuntar = SIN_APUNTAR } = {}) {
+export async function leerAgenda(copia, { ahora = Date.now(), fresca = FRESCA, id = CALENDARIO, pedir = fetch } = {}) {
   if (!id) return deRespaldo(ahora);
   const antes = await copia.leer().catch(() => null);
   let clases = antes?.clases;
@@ -131,9 +130,7 @@ export async function leerAgenda(copia, { ahora = Date.now(), fresca = FRESCA, i
       await copia.guardar({ leida: ahora - FRESCA + REINTENTO, clases: clases ?? null }).catch(() => {});
     }
   }
-  if (!clases) return deRespaldo(ahora);
-  const suyas = clases.filter((c) => c.fecha >= hoyEnMadrid(ahora));
-  return enOrden([...suyas, ...deRespaldo(ahora).filter((c) => sinApuntar.includes(c.grupo.id) && !suyas.some((x) => x.grupo.zona === c.grupo.zona))]);
+  return clases ? clases.filter((c) => c.fecha >= hoyEnMadrid(ahora)) : deRespaldo(ahora);
 }
 
 // Enlace que abre Google Calendar con el grupo ya escrito: día, hora, sitio y repetición. El entrenador solo le da a guardar.
