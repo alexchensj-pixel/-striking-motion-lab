@@ -55,7 +55,7 @@ const HACE = {
   up: (t, r, pon, a) => recibe(t, r, pon, a, { r: espejo(DEBAJO) }, 0.18, { paso: 0.17 }),
   upi: (t, r, pon, a) => recibe(t, r, pon, a, { l: DEBAJO }, -0.18, { paso: 0.17 }),
   teep: (t, r, pon, a) => { // va directo al peto: aparta las manos, te deja la barriga y, al empujarle, se va un poco atrás
-    pon('inclina', t - 0.05, t + 0.1, 0.10, 0.4 * r); pon('mira', t - 0.12, t + 0.22 * r, [0, 1.355, 0], 0.4 * r); pon('ojo', t, t + 0.12, [0.02, 1.49, 1.94], 0.35 * r); pon('abajo', t - 0.05, t + 0.12, 1, 0.35 * r); pon('torso', t - 0.03, t + 0.03, 0, 0.28 * r); pon('paso', t - 0.03, t + 0.02, 0, 0.34 * r); pon('paso', t + 0.10, t + 0.18, -0.12, 0.09);
+    pon('inclina', t - 0.05, t + 0.1, 0.10, 0.4 * r); pon('mira', t - 0.04, t + 0.16, [0, 1.365, 0], 0.38 * r); pon('ojo', t - 0.04, t + 0.16, [0.02, 1.49, 1.96], 0.38 * r); pon('abajo', t - 0.04, t + 0.16, 1, 0.38 * r); pon('torso', t - 0.03, t + 0.03, 0, 0.28 * r); pon('paso', t - 0.03, t + 0.02, 0, 0.34 * r); pon('paso', t + 0.10, t + 0.18, -0.12, 0.09);
     pon('l', t - a, t + 0.10, JUNTO, 0.30 * r); pon('r', t - a, t + 0.10, espejo(JUNTO), 0.30 * r); return { peto: true };
   },
   rod: (t, r, pon, a) => { // las dos delante del peto, de cerca e inclinado hacia ti: la rodilla entra hacia delante
