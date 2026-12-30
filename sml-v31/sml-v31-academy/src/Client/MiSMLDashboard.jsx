@@ -14,6 +14,7 @@ import Rutina from './Rutina.jsx';
 import { cuando } from './rutina.js';
 import { getAdminClient, getAdminClients, getCurrentClient, signOut } from './clientApi.js';
 import Entrenador from './entrenador/Entrenador.jsx';
+import Entrenos from './entrenador/Entrenos.jsx';
 import Juntos from './entrenador/Juntos.jsx';
 import { despierta } from './entrenador/voz.js';
 import Hecho from './Hecho.jsx';
@@ -190,8 +191,10 @@ export function ClientView({ client, admin = false, soloVer = false, ejemplo, on
     </Parte>
     {!admin && <Aprender si={ver === 'aprender'} progreso={progreso} lesson={lesson} ir={alCurso} />}
     <Parte si={admin || ver === 'entrenar'}>
-    {!admin && <Entrenador entreno={entreno} pide={pide} alEntrenar={apunta} alGrabar={() => ir('', { a: 'msml-clase' })} />}
-    {!admin && <Juntos alLeccion={alCurso} />}
+    {!admin && <Entrenos pide={pide}
+      manoplas={<Entrenador entreno={entreno} pide={pide} alEntrenar={apunta} alGrabar={() => ir('', { a: 'msml-clase' })} />}
+      video={<Juntos alLeccion={alCurso} />}
+      preguntar={!soloVer && <LearnerExperience disciplina={sessionReports[0]?.disciplina} nivel={rutinas[0]?.nivel} enVideo={Boolean(enVideo)} ejemplo={ejemplo} completadas={progreso.completadas} alLeccion={alCurso} onSessionEnded={onSessionEnded} />} />}
     {rutinas.length > 0 && <section className="msml__section" id="msml-rutinas" aria-labelledby="msml-routines-title">
       <div className="msml__section-heading">
         <div><span className="msml__eyebrow">PLANIFICACIÓN SEMANAL</span><h2 id="msml-routines-title">Tus rutinas</h2></div>
@@ -209,7 +212,6 @@ export function ClientView({ client, admin = false, soloVer = false, ejemplo, on
         </article>;
       }}</Recientes></div>
     </section>}
-    {!admin && !soloVer && <LearnerExperience disciplina={sessionReports[0]?.disciplina} nivel={rutinas[0]?.nivel} enVideo={Boolean(enVideo)} ejemplo={ejemplo} completadas={progreso.completadas} alLeccion={alCurso} onSessionEnded={onSessionEnded} />}
     </Parte>
     {admin && client._admin && <p>Zona: {client._admin.zona || '—'} · Formato: {client._admin.formato || '—'} · Frecuencia: {client._admin.frecuencia || '—'} · Disponibilidad: {client._admin.disponibilidad || '—'}</p>}
   </div>;

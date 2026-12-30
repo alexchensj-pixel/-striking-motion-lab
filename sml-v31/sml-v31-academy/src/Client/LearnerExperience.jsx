@@ -74,7 +74,7 @@ export default function LearnerExperience({ disciplina, nivel, enVideo, ejemplo,
   const lastQuestion = messages.findLastIndex((m) => m.role === 'user');
 
   return <section className="msml-learn msml-learn--coach msml-ai-coach" aria-label="Entrenador IA personal">
-    <div className="msml-learn__top"><div><p className="msml-learn__eyebrow">MI SML · ENTRENADOR PERSONAL IA</p><h2>Tu entrenador. Disponible cuando lo necesites.</h2><p>Diseña tus sesiones, te enseña cómo ejecutarlas y adapta el entrenamiento a tus objetivos.</p></div><span className="msml-learn__ai-mark" aria-hidden="true">AI</span></div>
+    <div className="msml-learn__top"><div><p className="msml-learn__eyebrow">MI SML · ENTRENADOR PERSONAL IA</p><h2>Pregunta lo que necesites.</h2><p>Diseña tus sesiones, te enseña cómo ejecutarlas y adapta el entrenamiento a tus objetivos.</p></div><span className="msml-learn__ai-mark" aria-hidden="true">AI</span></div>
     <div className="msml-ai-profile"><div><div><span className="msml-learn__tag">TU PERFIL DE ENTRENAMIENTO</span><p>{profile.discipline} · {profile.level} · {profile.frequency} {profile.frequency === '1' ? 'día' : 'días'}/semana</p></div><button type="button" className="msml-learn__edit" aria-expanded={editing} onClick={()=>setEditing(v=>!v)}>{editing?'Cerrar':'Personalizar'}</button></div>
       {editing && <div className="msml-ai-profile-grid">
         <label>Estado de hoy<select value={profile.readiness || 'Normal'} onChange={e=>update('readiness',e.target.value)}><option>Con energía</option><option>Normal</option><option value="Cansado">Con cansancio</option><option>Con poca energía</option></select></label>
