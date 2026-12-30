@@ -27,7 +27,7 @@ export const grupos = {
   apuntarme: 'APUNTARME',
   espera: 'APUNTARME EN LISTA DE ESPERA',
   diaK: '¿Qué día empiezas?',
-  precio: 'Son 15 € la sesión. Ahora no pagas nada.',
+  precio: 'Son 15 € la clase. Ahora no pagas nada. Si después coges el mes, tu primera clase ya cuenta y pagas solo la diferencia.',
   material: 'Trae ropa cómoda y agua. El material lo llevo yo.',
   sinDias: 'Ahora mismo no quedan plazas en los próximos días. Elige otro grupo o dime cuándo puedes.',
   privacidad: 'Tus datos son privados: nunca aparecen en el mapa. Solo los usa SML para contactarte.',
