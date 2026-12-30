@@ -7,7 +7,7 @@ const plan = (id) => existingPlans.find((p) => p.id === id);
 const euros = (n) => `${n.toLocaleString('es-ES', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}\u00a0€`;
 const [suelta, grupo, mensual] = [plan('1-1'), plan('grupo'), plan('arsenal')];
 
-const formas = [
+export const formas = [
   { id: 'probar', nombre: 'Probar', que: 'Una sesión, tú y yo', precio: euros(suelta.precio), unidad: '/ sesión' },
   { id: 'grupo', nombre: 'En grupo', que: 'Hasta 4 personas', desde: 'desde ', precio: euros(grupo.alMes[0]), unidad: '/ mes' },
   { id: 'meses', nombre: 'Por meses', que: 'Tú y yo, cada semana', desde: 'desde ', precio: euros(mensual.precio), unidad: '/ mes' },

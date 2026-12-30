@@ -30,3 +30,6 @@ export const notaReserva = ({ alumno, plan, personas, donde, sitio, telefono }) 
   (sitioDe(donde) || sitio) && `Sitio: ${[sitioDe(donde)?.nota, sitio].filter(Boolean).join(', ')}`,
   telefono && `Teléfono: ${telefono}`,
 ].filter(Boolean).join(' · ');
+
+// Lo que se está contratando, con las mismas palabras en el resumen, en el formulario y en la confirmación.
+export const queReserva = ({ plan, personas }) => (planDe(plan) ? `Primera sesión del plan ${planDe(plan).nombre}` : personas === 2 ? 'Sesión para dos' : 'Sesión individual');

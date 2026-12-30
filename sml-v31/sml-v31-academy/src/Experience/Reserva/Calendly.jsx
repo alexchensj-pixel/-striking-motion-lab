@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { site, waLink } from "../../Data/Content.js";
 import { existingPlans } from "../../Data/Programs.js";
-import { PARTES, SIEMPRE, SITIOS, lugarElegido, notaReserva, planDe, porSemana } from "../../Data/Reserva.js";
+import { PARTES, SIEMPRE, SITIOS, lugarElegido, notaReserva, planDe, queReserva, porSemana } from "../../Data/Reserva.js";
 import { paso as contar } from "../../Data/visita.js";
 import { cargar, claveDia, cuando, DIA, diaTexto, MADRID, mediodia, mesTexto, porDia, unaPorHora } from "./horas.js";
 import "./Calendly.css";
@@ -29,6 +29,7 @@ const enCalendly = ({ start, name, email, nota }) => {
 // `hora`: la que ha tocado en «¿No encuentras un horario que te encaje?» (OtraHora.jsx), como { iso }. El calendario se abre en ella.
 // `barrio`: el que ha elegido en el buscador de grupos. Queda puesto como sitio (un parque de ese barrio) y se puede cambiar.
 // `alumno`: reserva desde Mi SML, con { nombre, email, conClases }. Ya se sabe quién es: solo elige día, hora y sitio.
+// `conResumen`: la página ya enseña encima qué se reserva y deja cambiarlo (ResumenReserva.jsx). Aquí no se vuelve a preguntar; se repite, en una línea, antes de confirmar.
 // `prueba`: no se envía nada; al terminar se lee esa frase.
 export default function Calendly({ personas, onPersonas, ...resto }) {
   const [lista, setLista] = useState(false);
@@ -40,7 +41,7 @@ export default function Calendly({ personas, onPersonas, ...resto }) {
   </section>;
 }
 
-function Calendario({ elegidas, onPersonas, plan, onPlan, barrio = "", hora, alumno, prueba }) {
+function Calendario({ elegidas, onPersonas, plan, onPlan, barrio = "", hora, alumno, prueba, conResumen }) {
   const [month, setMonth] = useState(() => primeroDeMes(hoyEnMadrid()));
   const [slots, setSlots] = useState([]);
   const [selectedDay, setSelectedDay] = useState("");
@@ -147,8 +148,8 @@ function Calendario({ elegidas, onPersonas, plan, onPlan, barrio = "", hora, alu
 
   return (
     <section className="sml-booking" aria-label="Calendario de reserva">
-      {personas === 2 && !reservado && <p className="sml-booking__dos">Reserva para dos personas · {PRECIO[2]} € en total</p>}
-      {elPlan && !reservado && <div className="sml-booking__dos"><div className="sml-booking__chosen"><strong>Plan {elPlan.nombre} · {elPlan.precio}{"\u00a0"}€/mes</strong><button type="button" aria-label={`Quitar el plan ${elPlan.nombre} y reservar solo la sesión`} onClick={() => onPlan(null)}>Quitar</button></div><p>{porSemana(elPlan)}. Empiezas con esta primera: {PRECIO[1]}{"\u00a0"}€ que te descuento del primer mes.</p></div>}
+      {!conResumen && personas === 2 && !reservado && <p className="sml-booking__dos">Reserva para dos personas · {PRECIO[2]} € en total</p>}
+      {!conResumen && elPlan && !reservado && <div className="sml-booking__dos"><div className="sml-booking__chosen"><strong>Plan {elPlan.nombre} · {elPlan.precio}{"\u00a0"}€/mes</strong><button type="button" aria-label={`Quitar el plan ${elPlan.nombre} y reservar solo la sesión`} onClick={() => onPlan(null)}>Quitar</button></div><p>{porSemana(elPlan)}. Empiezas con esta primera: {PRECIO[1]}{"\u00a0"}€ que te descuento del primer mes.</p></div>}
       <div className="sml-booking__layout">
         <div className="sml-booking__calendar">
           <div className="sml-booking__month">
@@ -191,7 +192,7 @@ function Calendario({ elegidas, onPersonas, plan, onPlan, barrio = "", hora, alu
           {selectedSlot && <form className="sml-booking__form" onSubmit={book}>
             <div className="sml-booking__honeypot" aria-hidden="true"><label htmlFor="booking-website">No rellenes este campo</label><input id="booking-website" name="website" type="text" tabIndex={-1} autoComplete="off" /></div>
             <div className="sml-booking__chosen"><h3>{mayuscula(cuando(selectedSlot))}</h3><button type="button" onClick={() => { setSelectedSlot(""); setFallo(null); }}>Cambiar hora</button></div>
-            {!elPlan && !alumno && <fieldset className="sml-booking__opciones"><legend>¿Cuántos sois?</legend>
+            {!conResumen && !elPlan && !alumno && <fieldset className="sml-booking__opciones"><legend>¿Cuántos sois?</legend>
               {[1, 2].map((n) => <label key={n}><input type="radio" name="personas" value={n} checked={personas === n} onChange={() => onPersonas(n)} /><span>{n === 1 ? "1 persona" : "2 personas"} · {PRECIO[n]}{"\u00a0"}€</span></label>)}
             </fieldset>}
             <fieldset className="sml-booking__opciones"><legend>¿Dónde entrenamos? Voy yo, en todo Madrid</legend>
@@ -204,6 +205,7 @@ function Calendario({ elegidas, onPersonas, plan, onPlan, barrio = "", hora, alu
             {alumno?.nombre && alumno.email && <p className="sml-booking__foot">Va a tu nombre, {alumno.nombre}. La confirmación te llega a {alumno.email}.</p>}
             <label className="sml-booking__privacy"><input type="checkbox" required checked={privacyAccepted} onChange={(e) => setPrivacyAccepted(e.target.checked)} /><span>He leído y acepto la <a href="/privacidad" target="_blank" rel="noopener noreferrer">política de privacidad</a>.</span></label>
             {fallo && <div className="sml-booking__error" role="alert"><p>{fallo.texto}</p>{fallo.codigo === "calendly" && <a href={enCalendly({ start: selectedSlot, name: datos.name, email: datos.email, nota })} target="_blank" rel="noopener noreferrer" onClick={() => contar("calendly")}>Terminar en Calendly, con tu hora ya puesta ↗︎</a>}</div>}
+            {conResumen && <p className="sml-booking__repaso"><strong>{queReserva({ plan, personas })} · {PRECIO[personas]}{"\u00a0"}€</strong>{mayuscula(cuando(selectedSlot))}{datos.sitio && <><br />{lugarElegido(donde, datos.sitio)}</>}</p>}
             <button className="sml-booking__submit" type="submit" disabled={booking}>{booking ? "Confirmando…" : `Confirmar reserva${alumno ? "" : ` · ${PRECIO[personas]} €`}`}</button>
             <p className="sml-booking__foot">{!alumno && "Ahora no pagas nada: el pago es aparte, no online. "}Puedes cambiar la hora avisando con 24{"\u00a0"}h.</p>
           </form>}

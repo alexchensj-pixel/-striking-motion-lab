@@ -21,10 +21,14 @@ import Etapas from './Etapas.jsx';
 import { trainingStepVisual } from './trainingVisuals.js';
 import Comparacion from './Comparacion.jsx';
 import PlanDeck from './PlanDeck.jsx';
+import Oferta from './Oferta.jsx';
+import Tarifas from './Tarifas.jsx';
+import ResumenReserva from './ResumenReserva.jsx';
 import SpatialBoundary from './SpatialBoundary.jsx';
 import './plan-deck.css';
 import './arreglos.css';
 import '../Experience/Slot/grupos-abiertos.css';
+import './claridad.css';
 
 // Lo que no hace falta para leer ni para reservar se descarga después: el fondo 3D y el mapa de grupos.
 const LegacyWorld = React.lazy(() => import('./LegacyWorld.jsx'));
@@ -233,7 +237,7 @@ function App() {
 
   useEffect(() => {
     // El botón flotante sobra cuando ya se ve otro de reservar, la comparación, los horarios (el calendario o los grupos), los packs o el bloque de empresas.
-    const nodos = ['.hero-actions', '.semanas-cierre .primary-cta', '.comparar', '.session-booking-cta', '.founder-booking-cta', '#calendario', '.booking-grid--secondary', '#grupos-abiertos', '#packs', '#empresas'].map((s) => document.querySelector(s)).filter(Boolean);
+    const nodos = ['.hero-actions', '.oferta', '.comparar', '.tarifas', '#calendario', '.booking-grid--secondary', '#grupos-abiertos', '#packs', '#empresas'].map((s) => document.querySelector(s)).filter(Boolean);
     if (!('IntersectionObserver' in window)) { setReservaALaVista(false); return undefined; }
     const enPantalla = new Set();
     const observer = new IntersectionObserver((entries) => {
@@ -375,7 +379,6 @@ function App() {
             <h1>{spatialHeroTitle.map((line, i) => <React.Fragment key={line}>{line}{i < spatialHeroTitle.length - 1 && <br/>}</React.Fragment>)}</h1>
             <p className="hero-subtitle">{hero.subtitulo}</p>
             <p className="hero-context">{hero.entrada}</p>
-            <div className="hero-start-note">{hero.sinExperiencia}</div>
             <div className="hero-actions hero-actions--editorial">
               <a className="primary-cta" href="#calendario" onClick={irAlCalendario}><span>{RESERVAR}</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
@@ -383,19 +386,10 @@ function App() {
             <a className="hero-resena" href={site.maps} target="_blank" rel="noopener noreferrer" aria-label="Reseña de Juan Vara en Google. Ver todas las reseñas"><q>El mejor entrenador que he tenido. Se adapta a todos los niveles.</q><small>Juan Vara · Ver reseñas en Google</small></a>
           </div>
           <aside className="hero-spatial-console" aria-label="Elige cómo quieres entrenar">
-            <div className="hero-benefits" aria-label="Qué incluye el entrenamiento">
-              <div className="hero-benefit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25V17M13 25V10M21 25V5M29 25V13"/></svg><span>Análisis técnico<br/>personalizado</span></div>
-              <div className="hero-benefit"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6M16 12v8M12 16h8"/></svg><span>Entrenamiento<br/>adaptado a tu nivel</span></div>
-              <div className="hero-benefit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 12 6-12 6L4 9 16 3ZM4 16l12 6 12-6M4 23l12 6 12-6"/></svg><span>Progreso<br/>medible</span></div>
-            </div>
-            <p className="hero-console-label">PRECIOS POR MODALIDAD</p>
-            <div className="hero-format-cards" aria-label="Precios de las modalidades de entrenamiento">
-              <div className="hero-format-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="5"/><path d="M6 28v-3a10 10 0 0 1 20 0v3H6Z"/></svg><strong>35 €</strong><span>1:1 · sesión</span></div>
-              <div className="hero-format-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="4"/><circle cx="23" cy="12" r="3.5"/><path d="M2.5 27v-2a8.5 8.5 0 0 1 17 0v2h-17ZM19 20a7 7 0 0 1 10.5 6v1H23"/></svg><strong>20 €</strong><span>Parejas · persona</span></div>
-              <div className="hero-format-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="8" r="3.5"/><circle cx="5.5" cy="12" r="3"/><circle cx="26.5" cy="12" r="3"/><path d="M9 27v-2a7 7 0 0 1 14 0v2H9ZM1 27v-2a6 6 0 0 1 5-5.9M31 27v-2a6 6 0 0 0-5-5.9"/></svg><strong>15 €</strong><span>Grupo · persona</span></div>
-            </div>
+            <p className="hero-console-label">ELIGE CÓMO EMPEZAR</p>
+            <Oferta onProbar={irAlCalendario} onGrupos={(event) => verFormato(event, 'grupos')} onPlanes={verPlanes} onParejas={(event) => irAlCalendario(event, { dos: true })} />
             <div className="hero-proof">{hero.confianza}</div>
-            <div className="hero-quicklinks"><button type="button" onClick={() => { chooseService('grupos'); go('entrenamiento'); }}>Grupos desde 55 €/mes</button><button type="button" onClick={() => go('empresas')}>Empresas y eventos</button></div>
+            <div className="hero-quicklinks"><button type="button" onClick={() => go('empresas')}>Empresas y eventos</button></div>
             <div className="hero-method-discovery"><a className="hero-method-link" href="/metodo/"><span className="hero-method-copy"><strong>DESCUBRE CÓMO ENTRENAMOS</strong><small>El método detrás de cada sesión</small></span><span className="hero-method-arrow" aria-hidden="true">→</span></a></div>
           </aside>
         </div>
@@ -407,46 +401,32 @@ function App() {
         <p className="eyebrow">PROGRAMA DE 8 SEMANAS</p>
         <div className="semanas-inicio">
           <h2>En 8{'\u00a0'}semanas puedes dejar de sentirte un principiante. <span>Y empezar a{'\u00a0'}sentirte capaz.</span></h2>
-          <div className="semanas-texto">
-            <p>Quizá llevas tiempo pensando en probar Muay{'\u00a0'}Thai, pero nunca encuentras el momento. Puede que te intimide no tener experiencia, que te preocupe hacer el ridículo o que simplemente no sepas por dónde empezar.</p>
-            <p><strong>Es normal.</strong> Nadie nace sabiendo golpear, defenderse ni moverse como alguien que entrena.</p>
-            <p>Por eso he creado un programa de 8{'\u00a0'}semanas para que empieces desde cero, sin presión y sin tener que demostrar nada a nadie.</p>
-            <p className="semanas-lema"><span>No vienes a competir con los demás.</span> <span>Vienes a descubrir de lo que eres capaz.</span></p>
-          </div>
+          <p className="semanas-entrada">Una sesión por semana, desde cero. Cada dos semanas sabes hacer algo que antes no sabías.</p>
         </div>
-        <h3 className="semanas-titulo">Tu cambio empieza mucho antes de dominar una técnica.</h3>
         <Etapas etapas={etapas} logros={tecnicaPorDias[1].fases} />
         <p className="semanas-nota">Es una guía con una sesión por semana: adapto el ritmo a tu punto de partida y a cómo avances.</p>
-        <div className="semanas-sentido">
-          <div className="semanas-texto">
-            <h3 className="semanas-titulo">No se trata solamente de aprender Muay{'\u00a0'}Thai.</h3>
-            <p>Se trata de recuperar la motivación, salir de la rutina, superar tus propios límites y tener algo de lo que sentirte orgulloso.</p>
-            <p>De llegar a entrenar sin saber muy bien qué haces y terminar disfrutando de algo que antes ni siquiera te atrevías a probar.</p>
+        <ul className="semanas-datos" aria-label="Qué incluyen las 8 semanas">
+          <li><b>8</b><span><strong>sesiones de 60 minutos</strong>una por semana</span></li>
+          <li><b>1:1</b><span><strong>tú y yo solos</strong>o en grupo, 4 como mucho</span></li>
+          <li><b><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 7v18l14-9Z"/></svg></b><span><strong>tus vídeos de cada clase</strong>comparas el primer día y el último</span></li>
+          <li><b><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m6 17 7 7L27 9"/></svg></b><span><strong>todo el material</strong>lo llevo yo</span></li>
+        </ul>
+        <p className="semanas-total">Las 8 semanas son dos meses: <strong>{money(planUnDia.precio)}/mes individual</strong> o <strong>{money(groupFormat.alMes[0])}/mes en grupo</strong>. Pagas mes a mes y paras cuando quieras.</p>
+        <Opcional titulo="¿Te da respeto empezar?" texto="Lo que se siente en cada etapa, sin experiencia ni estar en forma">
+          <div className="semanas-sentido">
+            <div className="semanas-texto">
+              <p>Quizá llevas tiempo pensando en probar Muay{'\u00a0'}Thai, pero nunca encuentras el momento. Puede que te intimide no tener experiencia, que te preocupe hacer el ridículo o que simplemente no sepas por dónde empezar.</p>
+              <p><strong>Es normal.</strong> Nadie nace sabiendo golpear, defenderse ni moverse como alguien que entrena.</p>
+              <p>Se trata de recuperar la motivación, salir de la rutina, superar tus propios límites y tener algo de lo que sentirte orgulloso.</p>
+              <p className="semanas-lema"><span>No vienes a competir con los demás.</span> <span>Vienes a descubrir de lo que eres capaz.</span></p>
+            </div>
+            <div className="semanas-texto semanas-sin">
+              <p><strong>No necesitas estar en forma para empezar.</strong> <strong>No necesitas experiencia.</strong> <strong>Tampoco necesitas tener confianza: <span>puedes venir precisamente a construirla.</span></strong></p>
+              <p>Yo me encargo de adaptar el entrenamiento a tu punto de partida, corregirte y acompañarte durante el proceso.</p>
+            </div>
           </div>
-          <div className="semanas-texto semanas-sin">
-            <p><strong>No necesitas estar en forma para empezar.</strong> <strong>No necesitas experiencia.</strong> <strong>Tampoco necesitas tener confianza: <span>puedes venir precisamente a construirla.</span></strong></p>
-            <p>Yo me encargo de adaptar el entrenamiento a tu punto de partida, corregirte y acompañarte durante el proceso.</p>
-          </div>
-        </div>
-        <div className="semanas-cierre">
-          <p className="semanas-dame">Dame 8{'\u00a0'}semanas. <span>Empezamos desde donde estés.</span></p>
-          <ul className="semanas-incluye" aria-label="Qué incluyen las 8 semanas">
-            <li><strong>8 sesiones de 60 minutos</strong>, una por semana.</li>
-            <li><strong>Tú y yo solos</strong>, en tu zona de Madrid. O <strong>en grupo</strong>, de 4 personas como mucho.</li>
-            <li><strong>Un objetivo en cada etapa</strong>, para que sepas qué toca y qué has conseguido.</li>
-            <li><strong>Tus vídeos de cada clase.</strong> Al final comparas el primer día con el último.</li>
-            <li><strong>Todo el material</strong>: lo llevo yo.</li>
-          </ul>
-          <div className="semanas-compra">
-            <dl className="semanas-precio">
-              <div><dt>Individual</dt><dd><b>{money(planUnDia.precio * 2)}</b>2 meses de {money(planUnDia.precio)}</dd></div>
-              <div><dt>En grupo</dt><dd><b>{money(groupFormat.alMes[0] * 2)}</b>2 meses de {money(groupFormat.alMes[0])}</dd></div>
-            </dl>
-            <a className="primary-cta" href="#calendario" onClick={irAlCalendario}><span>{RESERVAR}</span></a>
-            <p className="semanas-nota">Empiezas con una sesión individual. Si sigues con el plan individual, esos 35{'\u00a0'}€ cuentan: te los descuento del primer mes. Pagas mes a mes y paras cuando quieras.</p>
-          </div>
-          <blockquote>“Nunca había entrenado artes marciales, y he dado con él dos clases y es una pasada todo lo que he aprendido en solo dos días […] si tienes dudas, no lo pienses y apúntate, te encantará”<cite>María Fernández García · Reseña en Google</cite></blockquote>
-        </div>
+          <ul className="semanas-tecnica">{etapas.map((etapa) => <li key={etapa.semanas}><b>Semanas {etapa.semanas}</b>{etapa.texto}</li>)}</ul>
+        </Opcional>
         <Opcional titulo="Qué entrenamos en cada etapa" texto="Según vengas 1, 2 o 3 días por semana · sesiones y plan">
           <p className="semanas-pregunta" id="semanas-pregunta">¿Cuántos días puedes entrenar por semana?</p>
           <div className="semanas-dias" role="group" aria-labelledby="semanas-pregunta">
@@ -478,30 +458,8 @@ function App() {
         </div>
         <div id="service-pricing-panel" className="pricing-tab-panel" role="tabpanel" aria-labelledby={`tab-${activeService}`}>
           <Modalidad activa={activeService === 'individual'}>
-            <div className="format-detail-media"><img src={fotosSesion.individual[0].src} width={fotosSesion.individual[0].width} height={fotosSesion.individual[0].height} alt="Sesión individual al aire libre: el alumno golpea las manoplas que sujeta el entrenador" loading="lazy"/><span>SESIÓN INDIVIDUAL · ATENCIÓN PERSONALIZADA</span></div>
-            <div id="session-suelta" className="single-session-card">
-              <div className="session-card-heading">
-                <small>SESIÓN INDIVIDUAL · 60 MIN</small>
-                <h3>Sesión suelta 1:1</h3>
-                <p>{individualFormat.texto}</p>
-              </div>
-              <div className="session-benefits" aria-label="Qué trabajaremos en la sesión">
-                <div className="session-benefit"><span className="session-benefit-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><circle cx="16" cy="16" r="1.5"/><path d="M23 9 28 4"/></svg></span><span>Conoce<br/>tu nivel</span></div>
-                <div className="session-benefit"><span className="session-benefit-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M18 3 7 18h8l-1 11 11-16h-8l1-10Z"/></svg></span><span>Trabaja tu<br/>técnica</span></div>
-                <div className="session-benefit"><span className="session-benefit-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 27V18h5v9M14 27V11h5v16M23 27V4h5v23"/></svg></span><span>Identifica qué<br/>mejorar</span></div>
-              </div>
-              <div className="session-purchase-row">
-                <div className="session-price-wrap"><strong>{money(individualFormat.precio)}</strong><span>/ sesión</span></div>
-                <a className="session-booking-cta" href="#calendario" onClick={irAlCalendario}>{RESERVAR} <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
-              </div>
-              <div className="session-credit-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V4h9l8.6 8.6a.6.6 0 0 1 0 .8Z"/><circle cx="8" cy="9" r="1.2"/></svg><p>Si después contratas un plan mensual, <strong>descontaré estos 35 €</strong> del primer mes.</p></div>
-              <p className="format-risk-note">60 min · Sin plan mensual ni permanencia · cambios con 24 h de antelación.</p>
-            </div>
-            <Opcional titulo="Ver los planes mensuales" texto="Arsenal, Striker y Fight IQ · desde 110 €/mes">
-            <div id="planes-mensuales" className="plan-cards-heading">
-              <div><p className="eyebrow">PLANES MENSUALES · 1:1</p><h3 className="subsection-title">Elige tu plan de entrenamiento.</h3></div>
-              <p>Sesión suelta: 35 €. Planes mensuales desde 110 €/mes. Cada plan añade frecuencia y trabajo específico.</p>
-            </div>
+            <Tarifas onSesion={irAlCalendario} onPlan={(event, plan) => irAlCalendario(event, { plan })} />
+            <Opcional titulo="Qué incluye cada plan" texto="Arsenal, Striker y Fight IQ, por dentro">
             <div className="monthly-plans-deck"><PlanDeck className="training-grid monthly-grid plan-grid">
               {monthlyPlans.map((plan) => {
                 const card = monthlyPlanCopy[plan.id];
@@ -618,7 +576,9 @@ function App() {
         <p className="lead founder-intro">Soy Alex Chen. Compito en Muay Thai y K1, y esa experiencia la pongo a tu nivel: fundamentos claros, correcciones y una progresión con sentido. No necesitas experiencia ni querer competir.</p>
         <CredentialGallery items={credentialItems} />
         <div className="founder-human"><figure><img src={image.chenAzotea} width="1289" height="981" alt="Alex Chen en una sesión con manoplas al aire libre" loading="lazy" decoding="async"/><figcaption>En una sesión, con manoplas</figcaption></figure><figure className="founder-ring"><img src={fotosSesion.competicion[0].src} width={fotosSesion.competicion[0].width} height={fotosSesion.competicion[0].height} alt="Alex Chen, con pantalón rojo, en el ring durante una competición federada FEKM" loading="lazy" decoding="async"/><figcaption>En el ring, en competición FEKM</figcaption></figure></div>
-        <Dossier item={{ ...resenasItem, resenas: resenasItem.resenas.slice(0, 3) }} />
+        <h3 className="resenas-titulo">{resenasItem.label}</h3>
+        <div className="resenas-fila" role="group" aria-label="Reseñas de alumnos" tabIndex={0}>{resenasItem.resenas.slice(0, 3).map((r) => <blockquote key={r.autor}><p>{r.texto}</p><cite>{r.autor}</cite></blockquote>)}</div>
+        {resenasItem.enlace && <a className="resenas-enlace" href={resenasItem.enlace.href} target="_blank" rel="noopener noreferrer">{resenasItem.enlace.label} ↗︎</a>}
         <Opcional titulo="Más reseñas de alumnos" texto={`${resenasItem.resenas.length - 3} opiniones más`}>
         <Dossier item={{ label: 'Reseñas en Google', resenas: resenasItem.resenas.slice(3) }} />
         </Opcional>
@@ -627,16 +587,16 @@ function App() {
         {dossierItems.filter((item) => item.id !== 'metodo' && item.id !== 'resenas').map((item) => <Dossier item={item} key={item.id} />)}
         </Opcional>
         </div>
-        <div className="training-experience-booking founder-booking-cta"><div><span className="eyebrow">TU PRIMER PASO</span><h3>Empieza con una{'\u00a0'}sesión individual.</h3><p>60 minutos · Adaptada a tu nivel · Sin compromiso de continuidad.</p></div><a className="primary-cta" href="#calendario" onClick={irAlCalendario}>{RESERVAR} <span aria-hidden="true">↗︎</span></a></div>
       </Chapter>
 
       <Threshold from="proof-chen" to="reserva" />
       <Chapter id="reserva" className="spatial-chapter spatial-chapter--booking">
       <div id="reserva-content" className="journey-section content-section booking-section">
-        <p className="eyebrow">{reserva.subtitulo}</p><h2>{reserva.titulo}</h2><p className="lead">{reserva.texto}</p>
+        <p className="eyebrow">{reserva.subtitulo}</p><h2>Reserva tu primera sesión.</h2><p className="lead">Voy a tu zona de Madrid y llevo todo el material. No necesitas experiencia.</p>
         <div id="calendario" className="booking-calendar" aria-label="Calendario de disponibilidad y reservas">
-          <div className="booking-calendar-heading"><span className="eyebrow">DISPONIBILIDAD EN TIEMPO REAL</span><h3>Elige día, hora y sitio.</h3></div>
-          <Calendly personas={personas} onPersonas={setPersonas} plan={planElegido} onPlan={setPlanElegido} barrio={barrioReserva} hora={horaReserva} />
+          <ResumenReserva personas={personas} plan={planElegido} onCambiar={(n, plan) => { setPersonas(n); setPlanElegido(plan); }} onGrupos={(event) => verFormato(event, 'grupos')} />
+          <div className="booking-calendar-heading"><h3>Elige día, hora y sitio.</h3></div>
+          <Calendly conResumen personas={personas} onPersonas={setPersonas} plan={planElegido} onPlan={setPlanElegido} barrio={barrioReserva} hora={horaReserva} />
         </div>
         <div className="booking-grid booking-grid--secondary"><article><h3>¿No encuentras un{'\u00a0'}horario que te{'\u00a0'}encaje?</h3>{buscaHora
           ? <SpatialBoundary fallback={<p>No se ha podido abrir. Recarga la página y vuelve a intentarlo.</p>}><React.Suspense fallback={<p role="status">Abriendo…</p>}><OtraHora onElegir={(iso) => setHoraReserva({ iso })} /></React.Suspense></SpatialBoundary>
