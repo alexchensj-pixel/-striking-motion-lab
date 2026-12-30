@@ -124,3 +124,14 @@
 @media (min-width: 1024px) { .semanas-fases h4 { min-height: 2.4em; } }
 @media (max-width: 1023px) { .tarifas figure { aspect-ratio: 2/1; } .tarifas figure img { object-position: 50% 44%; } }
 @media (max-width: 760px) { .founder-section .resenas-fila:not(#x) { width: auto !important; max-width: none !important; align-self: stretch; } }
+.oferta .oferta__ademas { display: block; margin-top: 2px; }
+/* Los tres precios de la tabla, a la misma altura aunque un nombre ocupe dos líneas */
+@media (max-width: 960px) { .comparar thead th { display: flex; flex-direction: column; } .comparar thead b { margin-top: auto; } }
+@media (max-width: 360px) {
+  .comparar strong { font-size: 15px; }
+  .comparar thead b { font-size: 21px; }
+  .oferta li > a { grid-template-columns: minmax(0,1fr) auto; gap: 8px; padding: 10px; }
+  .oferta li i { display: none; }
+  .oferta__precio small:first-child:not(:empty) { display: block; }
+  .oferta__precio b { font-size: 21px; }
+}

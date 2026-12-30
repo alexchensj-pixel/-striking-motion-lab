@@ -30,6 +30,6 @@ export default function ResumenReserva({ personas, plan, onCambiar, onGrupos }) 
         ? <><strong>Si sigues, {cuenta.resto}{'\u00a0'}€ más</strong>y te quedan {cuenta.quedan} sesiones. {elPlan.nombre} son {elPlan.precio}{'\u00a0'}€ al mes por {cuenta.total} sesiones, y esta ya es la primera</>
         : <><strong>Nada más</strong>{dos ? 'Sin permanencia' : 'Si sigues con un plan, esta sesión ya cuenta como la primera y pagas solo la diferencia'}</>}</dd></div>
     </dl>
-    <p>¿Prefieres un grupo? Tiene sus propios horarios. <a href="#grupos" onClick={onGrupos}>Ver grupos</a></p>
+    <p>¿Prefieres en grupo? Puedes probar una clase suelta por {precio('grupo')}{'\u00a0'}€. <a href="#grupos" onClick={onGrupos}>Ver grupos</a></p>
   </section>;
 }
