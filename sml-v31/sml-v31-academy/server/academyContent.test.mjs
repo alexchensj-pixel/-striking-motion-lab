@@ -18,19 +18,21 @@ const duracion = (archivo) => {
   const b = readFileSync(ruta(archivo)); const i = b.indexOf('mvhd') + 4; const larga = b[i] === 1;
   return (larga ? Number(b.readBigUInt64BE(i + 24)) : b.readUInt32BE(i + 16)) / b.readUInt32BE(i + (larga ? 20 : 12));
 };
+// Los codos y los combos no llevan vídeo: se ven en 3D y sus segundos se comprueban en arsenal.test.mjs.
 // Los vídeos de una lección con los pasos de cada uno: los de la ejecución y los de los ejercicios para corregir un fallo.
 const ejercicios = (l) => l.commonErrors.flatMap((e) => e.ejercicio || []);
-const videos = (l) => [...l.clips.map((clip, i) => ({ ...clip, steps: l.steps.filter((s) => (s.clip || 0) === i) })), ...ejercicios(l).filter(({ id }) => id)];
+const videos = (l) => [...l.clips.map((clip, i) => ({ ...clip, steps: l.steps.filter((s) => (s.clip || 0) === i) })).filter(({ en3d }) => !en3d), ...ejercicios(l).filter(({ id }) => id)];
 const unicos = (lista) => assert.equal(new Set(lista).size, lista.length, `repetido en ${lista}`);
 
 test('el curso son 5 semanas de 3 días: dos lecciones, dos lecciones y un entrenamiento', () => {
-  const semanas = MODULES.filter((m) => m.id !== 'extra');
+  const semanas = MODULES.filter((m) => m.alAcabar);
   assert.equal(semanas.length, 5);
   for (const s of semanas) {
     assert.deepEqual(s.lessons.map((l) => [l.dia, l.tipo || 'leccion']), [[1, 'leccion'], [1, 'leccion'], [2, 'leccion'], [2, 'leccion'], [3, 'entreno']], s.title);
     for (const campo of ['title', 'cambio', 'description', 'alAcabar']) assert.ok(s[campo], `${s.id}: falta ${campo}`);
   }
-  assert.deepEqual(MODULES.at(-1).lessons.map((l) => l.id), ['fuerza']);
+  assert.deepEqual(MODULES.slice(5).map((m) => [m.id, m.lessons.length]), [['codos', 13], ['extra', 1]]);
+  assert.ok(MODULES.slice(5).every((m) => m.lessons.every((l) => !l.dia))); // no cuentan para terminar el curso
 });
 
 test('los nombres y claves de la primera versión no cambian: de ellos dependen los enlaces y el progreso guardado', () => {
@@ -124,10 +126,10 @@ test('en los vídeos del entrenador, cada paso se ve con su texto en pantalla y 
 });
 
 test('cada técnica enseña su fallo en vídeo y está en el laboratorio 3D', () => {
-  for (const l of LECCIONES.filter(({ id }) => id !== 'movilidad' && id !== 'fuerza')) { // esas dos no son técnicas de combate
+  for (const l of LECCIONES.filter(({ id }) => !['movilidad', 'fuerza', 'rutina-cadera'].includes(id))) { // esas tres no son técnicas de combate
     // el primero es el que se enseña fuera de la lección; el jab y el cross tienen otro, el del codo, visto de frente
     assert.deepEqual(l.commonErrors.flatMap((e) => e.clip || []), [`error-${l.id}`, ...(['jab', 'cross'].includes(l.id) ? [`error-codo-${l.id}`] : [])]);
-    assert.ok(MOVE_ORDER.includes(l.id), `${l.id}: su botón abre el laboratorio 3D`);
+    assert.ok(MOVE_ORDER.includes(l.id) || l.clips[0].en3d, `${l.id}: su botón abre el laboratorio 3D`);
   }
 });
 
@@ -140,7 +142,7 @@ test('no falta ni sobra ningún vídeo ni imagen', () => {
     if (l.lamina?.marcas) usados.add(`lamina-${l.lamina.img}.webp`);
     for (const { img } of l.lamina?.figuras || []) usados.add(`lamina-${img}.webp`);
   }
-  for (const [id, l] of Object.entries(FOTOS)) for (const n of [...[...l.que, ...l.para, ...(l.cuandoNo ? [l.cuandoNo] : [])].flatMap((f) => f.f.map(([x]) => x)), ...l.cuando.f, ...l.antes]) usados.add(`3d-${id}-${n}.webp`);
+  for (const [id, l] of Object.entries(FOTOS)) for (const n of [...[...l.que, ...l.para, ...(l.cuandoNo ? [l.cuandoNo] : [])].flatMap((f) => f.f.map(([x]) => x)), ...(l.cuando?.f || []), ...(l.antes || [])]) usados.add(`3d-${id}-${n}.webp`);
   for (const { clip } of ENTRENOS.flatMap((e) => e.steps)) for (const ext of ['mp4', 'jpg', 'webp']) usados.add(`${clip}.${ext}`);
   for (const { clip } of JUNTOS.flatMap((c) => c.rondas)) for (const ext of ['mp4', 'jpg']) usados.add(`${clip}.${ext}`); // «Entrena conmigo», en Mi SML
   for (const archivo of usados) assert.ok(existsSync(ruta(archivo)), `falta ${archivo}`);
@@ -149,7 +151,7 @@ test('no falta ni sobra ningún vídeo ni imagen', () => {
 });
 
 test('el entrenador de MI SML encuentra las lecciones nuevas', () => {
-  for (const [pregunta, titulo] of [['uppercut', 'Uppercut'], ['cómo hago el bloqueo de una patada', 'Bloqueo de patada'], ['jab', 'Jab (puño adelantado)'], ['pivote', 'Pivote y paso lateral'], ['la esquiva', 'Esquiva lateral'], ['media luna', 'Media luna'], ['1-2 y esquiva', 'Pegar y esquivar'], ['contraataque', 'Esquivar y responder']]) {
+  for (const [pregunta, titulo] of [['uppercut', 'Uppercut'], ['cómo hago el bloqueo de una patada', 'Bloqueo de patada'], ['jab', 'Jab (puño adelantado)'], ['pivote', 'Pivote y paso lateral'], ['la esquiva', 'Esquiva lateral'], ['media luna', 'Media luna'], ['1-2 y esquiva', 'Pegar y esquivar'], ['contraataque', 'Esquivar y responder'], ['codo en giro', 'Codo en giro'], ['combo 3', 'Combo 3'], ['¿cómo hago el codo ascendente?', 'Codo ascendente']]) {
     assert.ok(retrieveAcademyKnowledge(pregunta).startsWith(`LECCIÓN: ${titulo}`), `${pregunta} → ${retrieveAcademyKnowledge(pregunta).slice(0, 60)}`);
   }
   assert.ok(retrieveAcademyKnowledge('¿cómo esquivo un jab?').includes('LECCIÓN: Esquiva lateral')); // el golpe y su defensa

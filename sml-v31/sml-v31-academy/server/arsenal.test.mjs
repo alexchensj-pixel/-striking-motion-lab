@@ -3,17 +3,28 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { cuerpo } from '../src/Client/entrenador/cuerpo.js';
-import { CARA, CODOS, COMBOS, CUERPO, MOVILIDAD, PARTES, PIERNA } from '../src/Academy/arsenal/contenido.js';
+import { CARA, CODOS, COMBOS, CUERPO, PIERNA } from '../src/Academy/arsenal/contenido.js';
+import { CODOS_Y_COMBOS } from './codosContent.mjs';
 import { movimientos } from '../src/Academy/arsenal/movimientos.js';
 import { CODOS_K, FLUJO } from '../src/Academy/arsenal/posturas.js';
 
 const FIGURA = JSON.parse(readFileSync(new URL('../src/Assets/Muneco/figura.json', import.meta.url))), resuelve = cuerpo(FIGURA), hace = movimientos({ resuelve, centro: FIGURA.centro });
 const enteros = (S, sitio) => Object.entries(S).forEach(([h, { p, q }]) => assert.ok([...p.toArray(), ...q.toArray()].every(Number.isFinite), `${sitio}: ${h}`));
 
-test('está todo: 7 codos, 5 combos y la rutina, cada uno con su nombre y su explicación', () => {
-  assert.deepEqual([CODOS.length, COMBOS.length, PARTES.length], [7, 5, 3]); assert.deepEqual(CODOS.map((c) => c.id), Object.keys(CODOS_K)); assert.deepEqual(FLUJO.map(([id]) => id), Object.keys(MOVILIDAD));
-  for (const c of CODOS) for (const k of ['thai', 'nombre', 'texto', 'clave']) assert.ok(c[k], `${c.id}: ${k}`);
-  for (const c of COMBOS) { assert.ok(c.clave); assert.equal(c.p.length, c.donde.length); assert.equal(c.p.length, c.golpes.length); assert.ok(c.donde.every((d) => [CARA, CUERPO, PIERNA].includes(d))); }
+test('cada codo, cada combo y la rutina tienen su lección, con cada paso en su segundo', () => {
+  assert.deepEqual([CODOS.length, COMBOS.length], [7, 5]); assert.deepEqual(CODOS.map((c) => c.id), Object.keys(CODOS_K));
+  for (const c of COMBOS) { assert.equal(c.p.length, c.donde.length); assert.equal(c.p.length, c.golpes.length); assert.ok(c.donde.every((d) => [CARA, CUERPO, PIERNA].includes(d))); }
+  const L = CODOS_Y_COMBOS.lessons; assert.deepEqual(L.map((l) => l.clips[0].en3d.join()), [...CODOS.map((c) => `codo,${c.id}`), ...COMBOS.map((c) => `combo,${c.id}`), 'cadera,movilidad']);
+  for (const l of L) {
+    const [parte, pieza] = l.clips[0].en3d, dura = hace[parte](pieza).dura, ts = l.steps.map((s) => s.t); assert.deepEqual(ts, [...ts].sort((a, b) => a - b), l.title); assert.ok(ts[0] > 0 && ts.at(-1) < dura - 0.3, l.title);
+    if (parte === 'codo') assert.equal(ts[2], CODOS.find((c) => c.id === pieza).t, `${l.title}: el paso 3 es cuando llega`);
+    if (parte === 'combo') { assert.deepEqual(ts, hace.combo(pieza).marcas.map((m) => Number(m.t.toFixed(2))), `${l.title}: cada paso, cuando llega su golpe`); assert.equal(l.steps.length, COMBOS.find((c) => c.id === pieza).golpes.length); }
+    if (parte === 'cadera') assert.equal(l.steps.length, FLUJO.length);
+  }
+});
+test('en el codo hacia atrás y en el codo en giro se mira antes de pegar', () => {
+  const mira = (id, q) => { const P = hace.codo(id).en(q, 0).tu; return P.cabeza[0]; }; const falta = (a, b) => Math.abs((((a - b) % 360) + 540) % 360 - 180);
+  assert.ok(falta(mira('giro', 1.55), 0) < 35, 'en giro: ve a quien tiene delante'); assert.ok(falta(mira('atras', 1.20), 180) < 35, 'hacia atrás: ve a quien tiene detrás'); assert.ok(mira('atras', 1.08) < -90, 'la cabeza va antes que el codo');
 });
 test('cada codo: al llegar, el brazo está doblado y lo que va delante es el codo, no la mano', () => {
   for (const c of CODOS) {
@@ -35,7 +46,4 @@ test('la rutina: nada atraviesa el suelo y acaba como empieza', () => {
   const x = hace.cadera(); assert.ok(x.dura > 40 && x.dura < 70); const MINIMO = { head: 0.12, hand_l: 0.09, hand_r: 0.09, calf_l: 0.035, calf_r: 0.035, pelvis: 0.12, ball_l: 0.005, ball_r: 0.005 };
   for (let q = 0; q < x.dura; q += 0.05) { const S = resuelve(x.en(q, 0).tu); enteros(S, `cadera ${q.toFixed(2)}`); for (const [h, m] of Object.entries(MINIMO)) assert.ok(S[h].p.y > m, `${h} atraviesa el suelo en ${q.toFixed(2)}: ${S[h].p.y.toFixed(3)}`); }
   const a = resuelve(x.en(0, 0).tu), b = resuelve(x.en(x.dura - 0.001, 0).tu); for (const h of ['head', 'hand_l', 'hand_r', 'foot_l', 'foot_r']) assert.ok(a[h].p.distanceTo(b[h].p) < 0.03, h);
-});
-test('se abre desde «Aprender» con su nombre, sin chocar con ninguna lección', async () => {
-  const { LECCIONES } = await import('../src/Academy/lecciones.js'); const nombres = LECCIONES.map((l) => l.title.toLocaleLowerCase('es')); for (const p of PARTES) assert.ok(!nombres.includes(p.titulo.toLocaleLowerCase('es')), p.titulo);
 });

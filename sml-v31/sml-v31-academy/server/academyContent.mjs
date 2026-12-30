@@ -1,7 +1,7 @@
 // Contenido de SML Academy. Única fuente de los textos: la web y el entrenador de MI SML leen de aquí.
 //
 // EL CURSO: 5 semanas × 3 días. Los días 1 y 2 traen dos lecciones; el día 3, un entrenamiento guiado con lo de la semana.
-// En total, 20 lecciones y 5 entrenamientos, más un extra de fuerza para quien va al gimnasio.
+// En total, 20 lecciones y 5 entrenamientos. Después, los codos y los combos (codosContent.mjs) y un extra de fuerza para quien va al gimnasio.
 //
 // La referencia son los rótulos que el entrenador escribe en sus vídeos. Si un texto y su vídeo no dicen lo mismo, manda el vídeo.
 //
@@ -29,6 +29,8 @@
 // - `lema`: las palabras que van debajo del título en el cuaderno, que es el resumen de la lección.
 // - `drill`: una ronda por cada elemento de `series`, con lo que se hace en ella; `trabajo` y `descanso`, en segundos.
 // - Entrenamientos (`tipo: 'entreno'`): cada paso es una ronda, con el vídeo que se repite mientras dura (`clip`).
+
+import { CODOS_Y_COMBOS } from './codosContent.mjs';
 
 export const MODULES = [
   {
@@ -1604,6 +1606,7 @@ export const MODULES = [
       },
     ],
   },
+  CODOS_Y_COMBOS,
   {
     id: 'extra', title: 'Extra',
     cambio: 'Si además vas al gimnasio',

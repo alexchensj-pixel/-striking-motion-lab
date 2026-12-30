@@ -27,5 +27,6 @@ export function movimientos({ resuelve, centro }) {
     return { dura: dura - desde, cuerpos, golpes, marcas, lejos: ENTRE, en: (q, reloj) => { const t = Math.min(hecho.dura, q + desde); return { tu: hecho.en(t, reloj).tuya, otro: otro.en(q + desde).P }; } };
   });
   const cadera = () => una('movilidad', () => { const { dura, posturas, partes } = flujo(), e = ejercicio({ dura, posturas, pisadas: true }, { resuelve }); return { dura, partes, cuerpos: e.cuerpos, en: (q, reloj) => ({ tu: sobreElSuelo(e.en(q, reloj), resuelve) }), marcas: [] }; });
-  return { codo, combo, cadera };
+  const guardia = () => una('guardia', () => recibe(resuelve, ['cara'])(['1'], 1).en(0).P); // la otra persona, quieta
+  return { codo, combo, cadera, guardia };
 }

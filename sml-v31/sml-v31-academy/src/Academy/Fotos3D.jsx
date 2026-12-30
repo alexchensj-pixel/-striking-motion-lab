@@ -9,7 +9,7 @@ const Fila = ({ id, f, anchas, pie }) => <figure className={anchas ? 'academy__3
 
 export const FOTOS_3D = Object.fromEntries(Object.entries(FOTOS).map(([id, { que, para, cuando, cuandoNo, antes }]) => {
   const filas = (lista) => lista.map((fila) => <Fila key={fila.f[0][0]} id={id} {...fila} />);
-  return [id, { que: filas(que), para: filas(para), cuando: { id, anchas: true, fotos: cuando.f }, cuandoNo: cuandoNo && <Fila id={id} {...cuandoNo} />, antes: { id, fotos: antes } }];
+  return [id, { que: filas(que), para: filas(para), cuando: cuando && { id, anchas: true, fotos: cuando.f }, cuandoNo: cuandoNo && <Fila id={id} {...cuandoNo} />, antes: antes && { id, fotos: antes } }];
 }));
 
 export const PuntosConFoto = ({ id, lista, anchas, fotos }) => <ul className={anchas ? 'academy__con3d is-anchas' : 'academy__con3d'}>{lista.map((punto, i) => <li key={punto}>

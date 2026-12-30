@@ -48,12 +48,15 @@ export async function montaArsenal(lienzo) {
   };
   return {
     // `parte`: codo, combo o cadera. `lado`: con el otro brazo, o para zurdos. Devuelve lo que dura y cuándo llega cada golpe.
-    pon(parte, id, { lado = false, desde = 0, alto: a = 9 } = {}) {
-      este = hace[parte](id); s = lado ? -1 : 1; mira = desde; sube = a; giro = 0; ancho = 0; puntos = [];
-      const mete = (S, k, z) => { for (const [h, r] of Object.entries(OCUPA)) { const { x, y, z: d } = S[h].p; puntos.push([V(x * k * s, y, z + d * k), r]); } };
-      este.cuerpos.forEach((S, i) => { if (i % 2 === 0) mete(S, 1, 0); }); otro.grupo.visible = piso2.plano.visible = Boolean(este.lejos); if (este.lejos) { otro.grupo.position.z = este.lejos; mete(resuelve(este.en(0, 0).otro), -1, este.lejos); }
+    // Para las fotos (scripts/arsenal): `solo`, encuadra ese segundo; `cerca`, de cintura para arriba; `sin`, sin la otra persona ni marcas; `otro`, la pone delante o detrás; `cambia`, la postura con un fallo.
+    pon(parte, id, { lado = false, desde = 0, alto: a = 9, solo = null, cerca = false, sin = false, otro: ahi = null, cambia = null } = {}) {
+      este = hace[parte](id); if (sin) este = { ...este, lejos: 0, traza: null, marcas: [] }; if (ahi) este = { ...este, lejos: ahi.z, espalda: ahi.espalda, en: (q, r) => ({ ...hace[parte](id).en(q, r), otro: hace.guardia() }) }; if (cambia) { const antes = este; este = { ...antes, en: (q, r) => { const P = antes.en(q, r); return { ...P, tu: cambia(P.tu, q) }; } }; } otro.grupo.rotation.y = este.espalda ? 0 : Math.PI; s = lado ? -1 : 1; mira = desde; sube = a; giro = 0; ancho = 0; puntos = [];
+      const mete = (S, k, z) => { for (const [h, r] of Object.entries(OCUPA)) { if (cerca && !/head|hand|lowerarm|spine/.test(h)) continue; const { x, y, z: d } = S[h].p; puntos.push([V(x * k * s, y, z + d * k), r]); } };
+      if (solo !== null) mete(resuelve(este.en(solo, 0).tu), 1, 0); else este.cuerpos.forEach((S, i) => { if (i % 2 === 0) mete(S, 1, 0); }); otro.grupo.visible = piso2.plano.visible = Boolean(este.lejos); if (este.lejos) { otro.grupo.position.z = este.lejos; mete(resuelve(este.en(0, 0).otro), este.espalda ? 1 : -1, este.lejos); }
       pintaCamino(este.traza, s); return este;
     },
+    // Dónde queda en la imagen esa parte del cuerpo.
+    parte(q, hueso) { const p = resuelve(este.en(q, 0).tu)[hueso].p.clone(); p.x *= s; p.project(camara); return [(p.x + 1) / 2 * ancho, (1 - p.y) / 2 * alto]; },
     gira(dx) { giro += dx; ancho = 0; },
     // Dibuja el segundo `q` y dice dónde queda en la imagen el rótulo del golpe que está llegando.
     pinta(q) {

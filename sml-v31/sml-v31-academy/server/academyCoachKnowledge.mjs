@@ -61,7 +61,10 @@ export function retrieveAcademyKnowledge(query, limit = 3) {
   const nombradas = mencionadas(query); // «patada baja» es el low kick: su lección va la primera
   if (!nombradas.length && /\bcodos?\b/i.test(query) && /\bab(r|ie)/i.test(query)) nombradas.push('jab', 'cross'); // «abro los codos al pegar»: se corrige en los dos rectos
   const extra = (id) => { const sitio = nombradas.indexOf(id); return sitio < 0 ? 0 : Math.max(10, 30 - 5 * sitio); };
-  const matches = LESSONS.map((lesson) => ({ lesson, score: scoreLesson(queryTokens, lesson) + extra(lesson.id) }))
+  // Si la pregunta dice el nombre de la lección entero («combo 2», «codo en giro»), es esa, aunque nombre también otros golpes.
+  const llano = (t) => ` ${String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9ñ]+/g, ' ').trim()} `, pregunta = llano(query);
+  const porNombre = (l) => (pregunta.includes(llano(l.title)) || (l.grupo && pregunta.includes(llano(l.nombre))) ? 60 : 0);
+  const matches = LESSONS.map((lesson) => ({ lesson, score: scoreLesson(queryTokens, lesson) + extra(lesson.id) + porNombre(lesson) }))
     .filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, Math.max(1, Math.min(4, limit)));

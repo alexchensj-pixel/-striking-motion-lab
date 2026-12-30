@@ -1,4 +1,4 @@
-import { Fragment, useEffect } from 'react';
+import { useEffect } from 'react';
 import { MODULES } from '../../server/academyContent.mjs';
 import chenRing from '../Assets/Images/chen-ring.webp';
 import { minutosDe } from './crono.js';
@@ -15,7 +15,7 @@ const ESTADO = {
 const nombreDe = (l) => (l.tipo ? `${l.nombre} · ${l.short}` : l.title).replace(/(\d)-(?=\d)/g, '$1-\u2060'); // «1-2» no se parte en dos líneas
 
 // El temario: por dónde vas, las semanas con sus días y el Movement Passport.
-export default function Programa({ lecciones, total, progreso, siguiente, empezado, abrir, partes, abreParte }) {
+export default function Programa({ lecciones, total, progreso, siguiente, empezado, abrir }) {
   const { completadas, vistas, practicas, estado } = progreso;
   const hecha = (l) => completadas.includes(l.clave);
   const cuantas = lecciones.filter((l) => l.numero && hecha(l)).length;
@@ -34,16 +34,14 @@ export default function Programa({ lecciones, total, progreso, siguiente, empeza
     <div className="academy__moduleshead"><h2>Tu recorrido de aprendizaje</h2><p>{total} lecciones y {entrenos.length} entrenamientos en {SEMANAS.length} semanas: tres días por semana, unos 20 minutos. Recomendación: avanza en orden para construir la base antes de integrar las técnicas. Solo necesitas un hueco de dos metros.</p></div>
     <div className="academy__modules">{MODULES.map((modulo) => {
       const suyas = lecciones.filter((l) => l.semana === modulo);
-      return <Fragment key={modulo.id}>{!modulo.alAcabar && <article className="academy__module">
-        <div className="academy__moduleintro"><span>{String(SEMANAS.length + 1).padStart(2, '0')}</span><div><h3>Codos y combos</h3><p>Los siete codos del Muay Thai, cinco combos con otra persona delante y una rutina para que la cadera deje subir la patada.</p><p className="academy__goal"><strong>Míralos en 3D:</strong> puedes pararlos, frenarlos y girarlos.</p></div><small>Después de la semana {SEMANAS.length}</small></div>
-        <div className="academy__lessons">{partes.map((p) => <button key={p.id} className="academy__lessonrow" onClick={() => abreParte(p)}><span className="academy__check">3D</span><span>{p.titulo}</span><span className="academy__lessonmeta">VER ↗︎</span></button>)}</div>
-      </article>}<article className="academy__module">
-        <div className="academy__moduleintro"><span>{modulo.alAcabar ? modulo.id : '+'}</span><div><h3>{modulo.cambio}</h3><p>{modulo.description}</p>{modulo.alAcabar && <p className="academy__goal"><strong>Al acabarla:</strong> {modulo.alAcabar.toLocaleLowerCase('es').charAt(0) + modulo.alAcabar.slice(1)}</p>}</div><small>{modulo.title}</small></div>
+      return <article className="academy__module" key={modulo.id}>
+        <div className="academy__moduleintro"><span>{modulo.n || (modulo.alAcabar ? modulo.id : '+')}</span><div><h3>{modulo.cambio}</h3><p>{modulo.description}</p>{modulo.alAcabar && <p className="academy__goal"><strong>Al acabarla:</strong> {modulo.alAcabar.toLocaleLowerCase('es').charAt(0) + modulo.alAcabar.slice(1)}</p>}</div><small>{modulo.title}</small></div>
         <div className="academy__lessons">{suyas.map((l, i) => <div key={l.clave}>
           {l.dia > 0 && l.dia !== suyas[i - 1]?.dia && <p className="academy__day">DÍA {l.dia}{l.tipo ? ` · ${minutosDe(l.steps.length, l.trabajo, l.descanso)} MIN` : ''}</p>}
+          {l.grupo && l.grupo !== suyas[i - 1]?.grupo && <p className="academy__day">{l.grupo}</p>}
           <button className={l === siguiente ? 'academy__lessonrow is-next' : 'academy__lessonrow'} onClick={() => abrir(l)}><span className={hecha(l) ? 'academy__check is-done' : 'academy__check'}>{hecha(l) ? '✓' : l.sigla}</span><span>{nombreDe(l)}</span><span className="academy__lessonmeta">{hecha(l) ? 'COMPLETADA' : l === siguiente ? 'TE TOCA' : vistas.includes(l.clave) ? 'VISITADA' : 'EMPEZAR'} ↗︎</span></button>
         </div>)}</div>
-      </article></Fragment>;
+      </article>;
     })}</div>
     <section className="academy__passport" id="movement-passport"><div className="academy__passporthead"><div><p className="academy__eyebrow">REGISTRO PERSONAL</p><h2>Movement Passport</h2><p>Una vista de las lecciones que has visitado, completado y practicado.</p></div><span className="academy__passportlocal">{ESTADO[estado][0]}</span></div>
       <div className="academy__passportgrid">{lecciones.map((l) => {

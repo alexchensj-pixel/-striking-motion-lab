@@ -7,6 +7,7 @@ import Demostracion from './Demostracion.jsx';
 import Entreno from './Entreno.jsx';
 import { FOTOS_3D, PuntosConFoto } from './Fotos3D.jsx';
 import Parte from './Parte.jsx';
+import Visor from './arsenal/Visor.jsx';
 
 const NIVELES = [['needs-work', 'Necesito repasarlo'], ['getting-there', 'Lo consigo despacio'], ['controlled', 'Lo hago con control']];
 
@@ -23,7 +24,7 @@ export default function Leccion({ leccion, lecciones, total, progreso, irAlTemar
 
   return <section className="academy__lessonpage">
     <button className="academy__back" onClick={irAlTemario}>← Volver al temario</button>
-    <div className="academy__lessonheading"><p className="academy__eyebrow">{dia ? `${semana.title} / DÍA ${dia} / ${tipo ? 'ENTRENAMIENTO' : `LECCIÓN ${leccion.sigla}`}` : 'EXTRA'}</p><h1>{leccion.title}</h1><p>{leccion.short}</p></div>
+    <div className="academy__lessonheading"><p className="academy__eyebrow">{dia ? `${semana.title} / DÍA ${dia} / ${tipo ? 'ENTRENAMIENTO' : `LECCIÓN ${leccion.sigla}`}` : leccion.grupo ? `${semana.cambio} / ${leccion.grupo} / ${leccion.sigla}` : 'EXTRA'}</p><h1>{leccion.title}</h1><p>{leccion.short}</p></div>
     <div className="academy__lessonlayout"><div className="academy__lessonmain">
       {tipo ? <Entreno leccion={leccion} progreso={progreso} /> : <Tecnica leccion={leccion} progreso={progreso} />}
       <section className="academy__selfcheck"><Parte n={tipo ? '02' : '✓'} rotulo="AUTOEVALUACIÓN" titulo="¿Lo estás haciendo bien?"><p className="academy__stageintro">Grábate con el móvil si puedes y compárate con estos tres puntos. Marca los que ya te salen.</p></Parte>
@@ -34,12 +35,12 @@ export default function Leccion({ leccion, lecciones, total, progreso, irAlTemar
       </section>
       <section className="academy__integrate">
         {tipo && <Parte n="03" rotulo="INTEGRA" titulo="Grábate"><p>{leccion.despues}</p></Parte>}
-        <div className="academy__advance-check"><h3>Antes de avanzar</h3><p>{posterior?.dia ? `Pasa a ${tipo ? 'la semana siguiente' : 'la siguiente lección'}` : dia ? 'Da el curso por terminado' : 'Sube el peso o el ritmo'} cuando te salgan al menos dos de los tres puntos. Si no, repite otro día: puedes volver las veces que quieras.</p></div>
+        <div className="academy__advance-check"><h3>Antes de avanzar</h3><p>{posterior?.dia ? `Pasa a ${tipo ? 'la semana siguiente' : 'la siguiente lección'}` : dia ? 'Da el curso por terminado' : leccion.grupo ? 'Pasa a la siguiente lección' : 'Sube el peso o el ritmo'} cuando te salgan al menos dos de los tres puntos. Si no, repite otro día: puedes volver las veces que quieras.</p></div>
         {cierraDia && queda && <div className="academy__callout academy__callout--key"><strong>{queda[0]}</strong><p>{queda[1]}</p></div>}
         {cierraDia && !queda && <div className="academy__callout academy__callout--key"><strong>{proximas.length ? 'Por hoy, ya está' : 'Es el último día del curso'}</strong><p>{proximas.length ? `Descansa un día. Después te toca${posterior.semana !== semana ? ` empezar la ${posterior.semana.title.toLocaleLowerCase('es')}` : ''}: ${enFrase(proximas)}.` : 'Esta rutina ya es tuya: repítela dos o tres días por semana para no perder lo que has aprendido.'}</p></div>}
       </section>
       <div className="academy__lessonbottom"><button className="academy__button" onClick={() => (anterior ? abrir(anterior) : irAlTemario())}>← Anterior</button><button className="academy__button academy__button--accent" onClick={seguir}>{hecha ? (posterior ? 'Siguiente lección' : 'Volver al temario') : cierraDia ? (queda ? 'Completar y seguir' : 'Completar el día') : posterior ? 'Completar y seguir' : 'Completar'} <span>→</span></button><button className="academy__button" aria-pressed={hecha} onClick={() => progreso.completar(clave, !hecha)}>{hecha ? '✓ Completada · quitar la marca' : 'Marcar lección como completada'}</button></div>
-    </div><aside className="academy__lessonaside"><p className="academy__eyebrow">{dia ? 'EN ESTA SEMANA' : 'EXTRA'}</p><h3>{semana.cambio}</h3>{deLaSemana.map((l) => <button key={l.clave} className={`academy__asideitem ${l === leccion ? 'is-current' : ''}`} onClick={() => abrir(l)}><span>{completadas.includes(l.clave) ? '✓' : l.sigla}</span>{l.title}</button>)}<div className="academy__asideprogress"><span>LECCIONES COMPLETADAS</span><strong>{cuantas}/{total}</strong><div className="academy__progress"><span style={{ width: `${cuantas / total * 100}%` }}/></div></div></aside></div>
+    </div><aside className="academy__lessonaside"><p className="academy__eyebrow">{dia ? 'EN ESTA SEMANA' : leccion.grupo ? 'DESPUÉS DE LA SEMANA 5' : 'EXTRA'}</p><h3>{semana.cambio}</h3>{deLaSemana.map((l) => <button key={l.clave} className={`academy__asideitem ${l === leccion ? 'is-current' : ''}`} onClick={() => abrir(l)}><span>{completadas.includes(l.clave) ? '✓' : l.sigla}</span>{l.title}</button>)}<div className="academy__asideprogress"><span>LECCIONES COMPLETADAS</span><strong>{cuantas}/{total}</strong><div className="academy__progress"><span style={{ width: `${cuantas / total * 100}%` }}/></div></div></aside></div>
   </section>;
 }
 
@@ -69,7 +70,7 @@ function Tecnica({ leccion, progreso }) {
       <div className="academy__callout academy__callout--key"><strong>Qué debes entender antes de practicar</strong>{lista(leccion.antes, fotos.antes)}</div>
       {leccion.nota !== null && <div className="academy__callout"><strong>Derecha o izquierda</strong><p>{leccion.nota || ESPEJO}</p></div>}
       {leccion.material && <div className="academy__callout"><strong>Vas a usar</strong><p>{leccion.material}</p></div>}
-      {clips.map((clip, i) => <Demostracion key={clip.id} clip={clip} rotulo={clips.length > 1 ? `EJERCICIO ${i + 1} DE ${clips.length}` : 'PASO A PASO'} pasos={pasos.filter((p) => (p.clip || 0) === i)} />)}
+      {clips.map((clip, i) => <Demostracion key={clip.id || clip.title} Visor={clip.en3d && Visor} clip={clip} rotulo={clips.length > 1 ? `EJERCICIO ${i + 1} DE ${clips.length}` : 'PASO A PASO'} pasos={pasos.filter((p) => (p.clip || 0) === i)} />)}
     </section>
     <section className="academy__correct"><Parte n="05" rotulo="CORRECCIÓN" titulo="Errores habituales"><p className="academy__stageintro">Léelos antes de practicar. Así los reconoces si te pasan.</p></Parte>
       {comparados.map((e) => <Fragment key={e.clip}>
@@ -77,7 +78,7 @@ function Tecnica({ leccion, progreso }) {
         {e.ejercicio && <Demostracion clip={e.ejercicio} rotulo="EJERCICIO PARA CORREGIRLO" pasos={e.ejercicio.steps.map((p, i) => ({ ...p, n: i + 1 }))} />}
       </Fragment>)}
       {otros.map(({ error, porque, correction }) => <div className="academy__callout" key={error}><strong>{comparados.length ? 'También pasa' : 'Si te pasa'}</strong><p><b>{error}</b> {porque}</p><p className="academy__fix"><b>Cómo se corrige:</b> {correction}</p></div>)}
-      {comparados.length > 0 && (en3D ? <iframe className="academy__lab" src={`/guardia-3d.html?embed=1&move=${leccion.id}`} title={`Laboratorio 3D: ${leccion.nombre}`} />
+      {comparados.length > 0 && !clips[0].en3d && (en3D ? <iframe className="academy__lab" src={`/guardia-3d.html?embed=1&move=${leccion.id}`} title={`Laboratorio 3D: ${leccion.nombre}`} />
         : <button className="academy__button" onClick={() => setEn3D(true)}>Ver en el laboratorio 3D <span>↗︎</span></button>)}
     </section>
     <Cuaderno leccion={leccion} />
