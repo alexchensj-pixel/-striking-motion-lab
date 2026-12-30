@@ -359,7 +359,7 @@ function App() {
       <button className="menu-toggle" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-controls="site-navigation" aria-label={menuOpen ? 'Cerrar navegación' : 'Abrir navegación'}><span/><span/></button>
       <nav id="site-navigation" className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Navegación principal">
         {navItems.map(([id, label]) => <button key={id} type="button" aria-current={active === id ? 'location' : undefined} onClick={() => go(id)}>{label}</button>)}
-        <a className="nav-metodo" href="/metodo/">Método ↗︎</a><a href="/academia/">Academia ↗︎</a><a href="/mi-sml">Mi SML ↗︎</a>
+        <a className="nav-metodo" href="/metodo/">Método ↗︎</a><a href="/mi-sml">Mi SML ↗︎</a>
       </nav>
       <a className="top-index" href={waLink('Hola, quiero información sobre los entrenamientos.')} target="_blank" rel="noopener noreferrer">WHATSAPP {site.whatsappVisible}</a>
     </header>
@@ -723,7 +723,7 @@ function App() {
     <footer className="footer footer-complete">
       <div><strong>{site.nombre}</strong><p>{site.claim} · {site.ciudad}</p><p>{site.disciplinas}</p></div>
       <div><strong>Contacto</strong><a href={waLink('Hola, quiero información sobre los entrenamientos.')} target="_blank" rel="noopener noreferrer">WhatsApp · {site.whatsappVisible}</a><a href={site.instagram.url} target="_blank" rel="noopener noreferrer">Instagram · {site.instagram.handle}</a><a href={site.maps} target="_blank" rel="noopener noreferrer">Google Maps</a></div>
-      <div><strong>Acceso</strong><a href="/metodo/">Descubre el método ↗︎</a><a href="/muay-thai-san-blas-canillejas/">San Blas-Canillejas ↗︎</a><a href="/academia/">Academia ↗︎</a><a href="/mi-sml">Mi SML ↗︎</a><a href={RUTAS.privacidad}>Política de privacidad</a><a href={RUTAS.aviso}>Aviso legal</a></div>
+      <div><strong>Acceso</strong><a href="/metodo/">Descubre el método ↗︎</a><a href="/muay-thai-san-blas-canillejas/">San Blas-Canillejas ↗︎</a><a href="/mi-sml">Mi SML ↗︎</a><a href={RUTAS.privacidad}>Política de privacidad</a><a href={RUTAS.aviso}>Aviso legal</a></div>
       <p className="footer-bottom" suppressHydrationWarning>© {new Date().getFullYear()} Striking Motion Lab · Madrid, España. Los servicios se realizan con reserva previa.</p>
     </footer>
   </>;

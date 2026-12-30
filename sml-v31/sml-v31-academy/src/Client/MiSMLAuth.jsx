@@ -46,6 +46,7 @@ export default function MiSMLAuth({ status, onRetry }) {
           <p>Cinco semanas, tres días por semana, unos 20 minutos. Sin material.</p>
           <ol className="msml__rondas"><li><b>1</b><span><strong>Aprendes la lección</strong><small>En vídeo y paso a paso, con el error más común.</small></span></li><li><b>2</b><span><strong>La entrenas con las manoplas</strong><small>El entrenador en 3D te canta el combo y tú pegas al aire.</small></span></li><li><b>3</b><span><strong>Te grabas y corriges</strong><small>La web mira tu vídeo y te dice qué cambiar primero. El vídeo no sale de tu móvil.</small></span></li></ol>
           <div className="msml__clase-botones">{!probar && empezar}<Prueba abierta={probar}><p className="msml__probado" role="status"><strong>Ese ha sido tu primer combo.</strong> En la primera semana aprendes a colocarte, a moverte y a pegar el 1-2.</p></Prueba>{probar && empezar}</div>
+          <a className="msml__back" href="/academia/">Ver qué se aprende en las cinco semanas →</a>
         </div>
         {fallo && <p className="msml__note" role="alert">No se ha podido iniciar el acceso. Inténtalo de nuevo.</p>}
       </>}
