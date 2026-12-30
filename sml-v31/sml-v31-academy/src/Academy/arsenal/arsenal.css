@@ -35,3 +35,5 @@
   .arsenal__golpes strong,.arsenal__golpes span{font-size:13px}
   .arsenal__mandos button{padding-inline:11px}
 }
+
+.arsenal__mandos button:first-child { color: #171411; }

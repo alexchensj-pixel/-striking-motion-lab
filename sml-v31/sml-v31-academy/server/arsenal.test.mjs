@@ -26,6 +26,9 @@ test('en el codo hacia atrás y en el codo en giro se mira antes de pegar', () =
   const mira = (id, q) => { const P = hace.codo(id).en(q, 0).tu; return P.cabeza[0]; }; const falta = (a, b) => Math.abs((((a - b) % 360) + 540) % 360 - 180);
   assert.ok(falta(mira('giro', 1.55), 0) < 35, 'en giro: ve a quien tiene delante'); assert.ok(falta(mira('atras', 1.20), 180) < 35, 'hacia atrás: ve a quien tiene detrás'); assert.ok(mira('atras', 1.08) < -90, 'la cabeza va antes que el codo');
 });
+test('cada codo llega a la cara de quien está enfrente, ni por encima de la cabeza ni al hombro', () => {
+  const S = resuelve(hace.guardia()), cabeza = S.head.p.y; for (const c of CODOS) { const y = hace.codo(c.id).marcas[0].punto.y; assert.ok(y > cabeza - 0.10 && y < cabeza + 0.05, `${c.id}: llega a ${y.toFixed(2)} y la cara está en ${cabeza.toFixed(2)}`); }
+});
 test('cada codo: al llegar, el brazo está doblado y lo que va delante es el codo, no la mano', () => {
   for (const c of CODOS) {
     const x = hace.codo(c.id), S = resuelve(x.en(c.t, 0).tu), codo = S.lowerarm_r.p, mano = S.hand_r.p, hombro = S.upperarm_r.p; for (let q = 0; q <= x.dura; q += 0.05) enteros(resuelve(x.en(q, 0).tu), `${c.id} ${q.toFixed(2)}`);

@@ -271,3 +271,6 @@
 .academy__con3d li{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:12px;padding:8px 12px 8px 6px;border:1px solid var(--ac-line);border-radius:10px;background:var(--ac-panel);color:#cecec9;font-size:15px;line-height:1.55}
 .academy__con3d.is-anchas li{grid-template-columns:minmax(0,1fr);gap:4px;padding:6px 8px 12px}
 .academy__callout .academy__con3d{margin-top:12px}
+
+/* Letra oscura sobre el naranja: con la blanca costaba leer los botones al sol. */
+.academy .academy__button--accent, .academy .academy__timeractions button:first-child { color: #171411; }

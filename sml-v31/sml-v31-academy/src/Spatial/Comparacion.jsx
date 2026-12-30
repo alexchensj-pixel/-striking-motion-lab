@@ -14,9 +14,9 @@ export const formas = [
 ];
 const filas = [
   ['Para ti si…', 'Quieres probar con toda la atención', 'Quieres probar y te motiva la gente', 'Quieres avanzar con un plan tuyo'],
-  ['Cada clase te sale a', euros(suelta.precio), <>{euros(grupo.precio)}<small>al mes, {euros(grupo.alMes[0] / 4)}</small></>, euros(mensual.precio / (mensual.sesionesSemana * 4))],
+  ['Por clase', euros(suelta.precio), <>{euros(grupo.precio)}<small>al mes, {euros(grupo.alMes[0] / 4)}</small></>, euros(mensual.precio / (mensual.sesionesSemana * 4))],
   ['El día y el sitio', 'Los eliges tú', 'Los del grupo de tu barrio', 'Los eliges tú'],
-  ['Te comprometes a', 'Solo esa clase', 'Solo esa clase, o un mes si quieres', 'Un mes, y tú decides si sigues'],
+  ['Compromiso', 'Solo esa clase', 'Solo esa clase, o un mes si quieres', 'Un mes, y tú decides si sigues'],
 ];
 
 // Los papeles van escritos porque, con la rejilla puesta, algunos lectores de pantalla dejan de ver una tabla.

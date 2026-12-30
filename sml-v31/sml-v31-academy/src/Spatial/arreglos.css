@@ -453,3 +453,6 @@ html:not([data-lista]) { scroll-behavior: auto; } /* al llegar con un enlace dir
   .kit-included--pack .kit-included-item { flex-direction: column; align-items: flex-start; gap: 7px; min-height: 0; }
   .kit-included--pack .kit-included-item img { width: 100%; }
 }
+
+/* Letra oscura sobre el naranja: con la blanca costaba leer los botones al sol. */
+body :is(.primary-cta, .topbar-booking, .format-detail-cta, .comparar__botones td:nth-child(2) a), body a.primary-cta { color: #171411; }

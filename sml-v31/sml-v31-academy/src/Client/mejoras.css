@@ -330,3 +330,6 @@ button.msml-learn__academy-link{border:0;border-bottom:1px solid rgba(255,255,25
 .msml__temario{width:100%}
 .msml__temario summary{min-height:44px;display:flex;align-items:center;color:#a6a8ad;font-size:.95rem;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .msml__temario summary::-webkit-details-marker{display:none}
+
+/* Letra oscura sobre el naranja: con la blanca costaba leer los botones al sol. */
+.msml .msml__btn:not(.msml__btn--ghost) { color: #171411; }
