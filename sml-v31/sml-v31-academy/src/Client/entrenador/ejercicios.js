@@ -81,13 +81,14 @@ function encadena(canal, golpes, base) {
 const vueltas = (lista, dura) => [-1, 0, 1].flatMap((n) => lista.map(([t, ...v]) => [t + n * dura, ...v]));
 
 // El ejercicio entero, para repetirlo sin que se note dónde empieza. `en(q, reloj)`: su postura en el segundo `q` del clip.
+// `id`: uno de los de arriba, o el ejercicio entero. `pisadas`: en las posturas, el pie que cambia de sitio se levanta.
 export function ejercicio(id, { resuelve }) {
-  const { dura, base = G, golpes = [], posturas, avanza, baja, ...mas } = EJERCICIOS[id];
+  const { dura, base = G, golpes = [], posturas, avanza, baja, pisadas, ...mas } = typeof id === 'string' ? EJERCICIOS[id] : id;
   const todos = [-1, 0, 1].flatMap((n) => golpes.map((g) => ({ ...g, t: g.t + n * dura }))).sort((a, b) => a.t - b.t);
   todos.forEach((g, i) => { g.claves = g.k || HACE[g.x](i ? !['2', 'crd', 'up'].includes(todos[i - 1].x) : true); });
   const pistas = Object.fromEntries(CANALES.map((c) => [c, posturas ? vueltas(posturas.map(([t, p]) => [t, p[c]]), dura) : mas[c] ? vueltas(mas[c], dura) : encadena(c, todos, base)]));
   // un pie que cambia de sitio se levanta: no resbala
-  for (const c of ['pie_l', 'pie_r']) if (!posturas && !mas[c]) { const k = pistas[c], con = [k[0]]; for (let j = 1; j < k.length; j += 1) { const [ta, a] = k[j - 1], [tb, b] = k[j]; if (a[0] === 's' && b[0] === 's') { const d = Math.hypot(a[1][0] - b[1][0], a[1][1] - b[1][1]); if (d > 0.03) { const de = Math.max(ta, tb - 0.24); if (de - ta > 0.03) con.push([de, a]); con.push([(de + tb) / 2, pisa((a[1][0] + b[1][0]) / 2, (a[1][1] + b[1][1]) / 2, (a[2] + b[2]) / 2, (a[3] + b[3]) / 2, 0, 0.018 + d * 0.1)]); } } con.push(k[j]); } pistas[c] = con; }
+  for (const c of ['pie_l', 'pie_r']) if ((!posturas || pisadas) && !mas[c]) { const k = pistas[c], con = [k[0]]; for (let j = 1; j < k.length; j += 1) { const [ta, a] = k[j - 1], [tb, b] = k[j]; if (a[0] === 's' && b[0] === 's') { const d = Math.hypot(a[1][0] - b[1][0], a[1][1] - b[1][1]); if (d > 0.03) { const de = Math.max(ta, tb - 0.24); if (de - ta > 0.03) con.push([de, a]); con.push([(de + tb) / 2, pisa((a[1][0] + b[1][0]) / 2, (a[1][1] + b[1][1]) / 2, (a[2] + b[2]) / 2, (a[3] + b[3]) / 2, 0, 0.018 + d * 0.1)]); } } con.push(k[j]); } pistas[c] = con; }
   const lee = Object.fromEntries(CANALES.map((c) => [c, c.startsWith('mano') ? pesos(pistas[c]) : c.startsWith('pie') ? pies(pistas[c]) : curva(pistas[c])])), va = avanza && curva(vueltas(avanza, dura)), cae = baja && curva(vueltas(baja, dura));
   const cruda = (q) => {
     const P = Object.fromEntries(CANALES.map((c) => { const v = lee[c](q); return [c, /pron|encoge/.test(c) ? v[0] : v]; })); if (!va) return P; const z = va(q)[0]; // al entrar en la escalera avanza el cuerpo entero, con lo que esté haciendo
