@@ -2,6 +2,7 @@
 // Los tiempos (`t`) están medidos fotograma a fotograma en los clips (scripts/clips-academy.mjs). Las posturas son las de las lecciones (tuyo.js) y, en los estiramientos, las del vídeo.
 // Ejes de quien se mueve: x hacia su izquierda, y hacia arriba, z hacia delante. En metros, grados y segundos.
 import { aire, alReves, caminoDelCodo, curva, enSitio, GUARDIA as G, HACE, otroLado, pesos, pies, pisa, quieto, respira } from './tuyo.js';
+import { FUERZA } from './fuerza.js';
 
 const CANALES = Object.keys(G), TRONCO = new Set(['pelvis', 'cadera', 'pecho', 'cabeza']), suave = (k) => { const x = Math.min(1, Math.max(0, k)); return x * x * (3 - 2 * x); };
 const solo = (claves, fuera) => Object.fromEntries(Object.entries(claves).filter(([c]) => !fuera.includes(c)));
@@ -64,6 +65,7 @@ export const EJERCICIOS = {
   apertura: { dura: 2.3, mira: 8, posturas: [[0, ARRIBA], [0.25, ARRIBA], [0.95, ABAJO], [1.45, ABAJO], [2.1, ARRIBA]] },
   zancadas: { dura: 4.6, mira: 0, posturas: [[0.35, ZANCADA], [0.85, ENMEDIO], [1.36, espejo(ZANCADA)], [1.95, ENMEDIO], [2.55, ZANCADA], [3.05, ENMEDIO], [3.6, espejo(ZANCADA)], [4.2, ENMEDIO]] },
   suelo: { dura: 2, mira: 74, posturas: [[0, TUMBADO], [1, RESPIRA]] },
+  ...FUERZA,
 };
 
 // Las claves de un canal, golpe tras golpe: si no da tiempo a volver a la guardia, va derecho al siguiente.

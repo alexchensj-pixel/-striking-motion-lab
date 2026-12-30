@@ -19,7 +19,7 @@
     "test:alumno": "node --test server/miSmlAlumno.test.mjs",
     "test:combat": "node --test server/combatMoves.test.mjs",
     "test:clase": "node --test server/miSmlClase.test.mjs server/miSmlClaseMunecos.test.mjs",
-    "test:entrenador": "node --test server/miSmlEntrenador.test.mjs server/miSmlJuntos.test.mjs",
+    "test:entrenador": "node --test server/miSmlEntrenador.test.mjs server/miSmlJuntos.test.mjs server/miSmlFuerza.test.mjs",
     "test:arsenal": "node --test server/arsenal.test.mjs",
     "test:entreno": "node --test server/miSmlEntreno.test.mjs"
   },

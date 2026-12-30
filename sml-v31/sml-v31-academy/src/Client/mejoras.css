@@ -333,3 +333,12 @@ button.msml-learn__academy-link{border:0;border-bottom:1px solid rgba(255,255,25
 
 /* Letra oscura sobre el naranja: con la blanca costaba leer los botones al sol. */
 .msml .msml__btn:not(.msml__btn--ghost) { color: #171411; }
+.msml__juntos h4{margin:10px 0 0;font-size:.95rem}
+.msml__juntos details ul,.msml__fuerza-lista{display:grid;gap:0;margin:6px 0 10px;padding:0;list-style:none}
+.msml__juntos details li,.msml__fuerza-lista li{display:flex;justify-content:space-between;gap:18px;padding:8px 0;border-top:1px solid rgba(255,255,255,.12);font-size:.92rem;line-height:1.4;text-align:left}
+.msml__juntos details li b,.msml__fuerza-lista b{color:#f08b62;font-weight:600;text-align:right;white-space:nowrap}
+.msml__juntos.is-fuerza details{width:100%}
+.msml__fuerza-lista{width:min(100%,360px)}
+.msml__fuerza-lista li{font-size:1rem}
+.msml__sala-botones .is-hecho:enabled{border-color:#e85a24;background:#e85a24;color:#140a05;font-weight:700}
+@media(min-width:900px){.msml__juntos.is-fuerza>li{grid-column:span 2;grid-template-columns:minmax(0,220px) minmax(0,1fr)}.msml__juntos.is-fuerza>li>img{aspect-ratio:3/4;object-position:50% 50%}}

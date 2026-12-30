@@ -15,6 +15,7 @@ import { cuando } from './rutina.js';
 import { getAdminClient, getAdminClients, getCurrentClient, signOut } from './clientApi.js';
 import Entrenador from './entrenador/Entrenador.jsx';
 import Entrenos from './entrenador/Entrenos.jsx';
+import Fuerza from './entrenador/Fuerza.jsx';
 import Juntos from './entrenador/Juntos.jsx';
 import { despierta } from './entrenador/voz.js';
 import Hecho from './Hecho.jsx';
@@ -193,7 +194,7 @@ export function ClientView({ client, admin = false, soloVer = false, ejemplo, on
     <Parte si={admin || ver === 'entrenar'}>
     {!admin && <Entrenos pide={pide}
       manoplas={<Entrenador entreno={entreno} pide={pide} alEntrenar={apunta} alGrabar={() => ir('', { a: 'msml-clase' })} />}
-      video={<Juntos alLeccion={alCurso} />}
+      video={<><Juntos alLeccion={alCurso} /><Fuerza /></>}
       preguntar={!soloVer && <LearnerExperience disciplina={sessionReports[0]?.disciplina} nivel={rutinas[0]?.nivel} enVideo={Boolean(enVideo)} ejemplo={ejemplo} completadas={progreso.completadas} alLeccion={alCurso} onSessionEnded={onSessionEnded} />} />}
     {rutinas.length > 0 && <section className="msml__section" id="msml-rutinas" aria-labelledby="msml-routines-title">
       <div className="msml__section-heading">

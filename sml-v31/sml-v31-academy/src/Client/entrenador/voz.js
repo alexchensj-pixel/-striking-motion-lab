@@ -28,6 +28,11 @@ export function di(texto, alAcabar) {
   dicho = u; // si no se guarda, algunos navegadores lo tiran antes de acabar
   if (s.speaking || s.pending) { s.cancel(); setTimeout(() => { if (dicho === u) s.speak(u); }, 60); } else s.speak(u);
 }
+// Un pitido, para avisar aunque no se mire la pantalla.
+export function pita(tono, dura = 0.18) {
+  if (callada || audio?.state !== 'running') return; const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+  o.frequency.value = tono; g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + dura); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dura);
+}
 export const callate = () => { dicho = null; sintesis()?.cancel(); };
 
 // Los golpes: seco para las manos, más hondo para las piernas, un toquecito para la guardia y un soplo cuando el golpe es suyo.

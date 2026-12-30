@@ -6,6 +6,7 @@ import Clase from './clase/Clase.jsx';
 import { FALLOS } from './clase/fallos.js';
 import Entrenador from './entrenador/Entrenador.jsx';
 import Entrenos from './entrenador/Entrenos.jsx';
+import Fuerza from './entrenador/Fuerza.jsx';
 import Juntos from './entrenador/Juntos.jsx';
 import { despierta } from './entrenador/voz.js';
 import LearnerExperience from './LearnerExperience.jsx';
@@ -90,7 +91,7 @@ export default function Distancia({ client, ejemplo = false, onSessionEnded }) {
     <Parte si={ver === 'entrenar'}>
       <Entrenos pide={pide}
         manoplas={<Entrenador entreno={entreno} pide={pide} semana={toca ? va : 0} distancia alEntrenar={apunta} alGrabar={() => ir('', { a: 'msml-clase' })} />}
-        video={<Juntos abiertas={(l) => !toca || completadas.includes(l.clave)} alLeccion={alCurso} />}
+        video={<><Juntos abiertas={(l) => !toca || completadas.includes(l.clave)} alLeccion={alCurso} /><Fuerza /></>}
         preguntar={<LearnerExperience nivel="Principiante" enVideo={Boolean(enVideo)} ejemplo={ejemplo ? [] : undefined} completadas={completadas} alLeccion={alCurso} onSessionEnded={onSessionEnded} />} />
     </Parte>
   </div>;

@@ -180,4 +180,4 @@ export async function montaEntrenador(lienzo, { zurdo = false, baja = () => 0, h
   }
   return { pinta, combina: (piezas, ritmo) => combina(piezas, { resuelve, centro: figura.centro, ritmo }), suelta() { vivo_ = false; escena.traverse((o) => { o.geometry?.dispose(); [].concat(o.material || []).forEach((m) => m.dispose()); }); piso.suelta(); [tm, te, tp, bp, tl, bl, logo, entorno, el.esqueleto, tu.esqueleto, clave.shadow.map, ...dibujos].forEach((x) => x?.dispose?.()); render.dispose(); render.forceContextLoss?.(); } };
 }
-export { muneco, vestido }; // también los usa quien entrena a tu lado (compa.js)
+export { mano, muneco, vestido }; // también los usa quien entrena a tu lado (compa.js)

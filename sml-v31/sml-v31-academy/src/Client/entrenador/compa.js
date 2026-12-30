@@ -3,13 +3,15 @@ import * as THREE from 'three';
 import { dibujosDe, figura, HUESOS, pide, reflejos, ropa, suelo } from '../../Muneco/escena.js';
 import { cuerpo } from './cuerpo.js';
 import { alOtroLado, ejercicio, EJERCICIOS } from './ejercicios.js';
+import { montaHierros } from './hierros.js';
 import { muneco, vestido } from './manoplas.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), RAD = Math.PI / 180, CAMPO = 24, SUBE = 9; // la cámara: lo que abarca y cuánto mira desde arriba, en grados
 const OCUPA = { head: 0.15, hand_l: 0.19, hand_r: 0.19, lowerarm_l: 0.06, lowerarm_r: 0.06, spine_03: 0.18, pelvis: 0.19, calf_l: 0.08, calf_r: 0.08, foot_l: 0.09, foot_r: 0.09, ball_l: 0.11, ball_r: 0.11 };
 const resuelve = cuerpo(figura);
 
-export async function montaCompa(lienzo) {
+// `guantes`: false para la fuerza, con las manos libres y su material.
+export async function montaCompa(lienzo, { guantes = true } = {}) {
   const render = new THREE.WebGLRenderer({ canvas: lienzo, alpha: true, antialias: true, powerPreference: 'high-performance' }); // sin WebGL lanza un error
   render.toneMapping = THREE.LinearToneMapping; render.toneMappingExposure = 0.86; render.shadowMap.enabled = true; render.shadowMap.type = THREE.PCFShadowMap;
   const [bin, dibujos] = await Promise.all([pide('figura.bin'), dibujosDe(render), document.fonts?.load('900 90px "Barlow Condensed"', 'S/ML').catch(() => {})]);
@@ -17,6 +19,7 @@ export async function montaCompa(lienzo) {
   const { piel, logo } = vestido(false), oscura = new THREE.MeshStandardMaterial({ color: 0x141519, roughness: 0.75, side: THREE.DoubleSide, vertexColors: true });
   const suya = ropa(dibujos, entorno), alReves = ropa(dibujos, entorno, true); // el mismo guante con los colores cambiados: en un espejo, tu izquierda es la izquierda de la pantalla
   const figuras = [suya, alReves].map((r) => { const m = muneco(bin, { piel, tela: oscura, cinta: oscura, guante: r.guante, tira: r.tira }); m.grupo.visible = false; escena.add(m.grupo); return m; });
+  const hierros = guantes ? null : montaHierros(escena); if (hierros) escena.traverse((o) => { if ([suya, alReves].some((r) => o.material && (o.material === r.guante || o.material === r.tira))) o.visible = false; });
   const piso = suelo(render, escena); escena.add(piso.plano);
   const metal = new THREE.MeshStandardMaterial({ color: 0x3a3d44, roughness: 0.42, metalness: 0.5 }), cuero = new THREE.MeshStandardMaterial({ color: 0x1a1b1f, roughness: 0.6 });
   const barra = new THREE.Group(), rulo = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.62, 8, 24), cuero); rulo.rotation.z = Math.PI / 2; barra.add(rulo); for (const x of [-0.27, 0.27]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1, 16), metal); p.position.set(x, -0.5, 0); barra.add(p); } barra.traverse((o) => { o.castShadow = o.receiveShadow = true; }); escena.add(barra);
@@ -41,7 +44,7 @@ export async function montaCompa(lienzo) {
   return {
     // `lado`: true para hacerlo con el otro lado (la otra pierna, la otra guardia o un zurdo).
     pon(id, lado = false) {
-      if (!hechos.has(id)) hechos.set(id, { gira: false, ...EJERCICIOS[id], ...ejercicio(id, { resuelve }) }); este = hechos.get(id); otro = lado; ancho = 0;
+      if (!hechos.has(id)) hechos.set(id, { gira: false, ...EJERCICIOS[id], ...ejercicio(id, { resuelve }) }); este = hechos.get(id); otro = lado; ancho = 0; hierros?.pon(este, lado);
       figuras[0].grupo.visible = !este.colores; figuras[1].grupo.visible = Boolean(este.colores); barra.visible = Boolean(este.apoyo); if (este.apoyo) { const [x, y, z] = este.apoyo; barra.position.set(x * (otro ? -1 : 1), y, z); barra.children.slice(1).forEach((p) => { p.scale.y = y; p.position.y = -y / 2; }); }
     },
     pinta(q) { // `q`: el segundo por el que va el vídeo
@@ -49,7 +52,7 @@ export async function montaCompa(lienzo) {
       if (w !== ancho || h !== alto) { render.setSize(w, h, false); ancho = w; alto = h; encuadra(w, h); }
       // si el móvil no da para tanto, se dibuja con menos puntos antes que ir a tirones
       const ya = performance.now(), dt = ya - antes; antes = ya; if (dt < 250) { lentas = dt > 27 ? lentas + 1 : Math.max(0, lentas - 0.5); if (lentas > 40 && nitidez > 1) { nitidez = Math.max(1, nitidez - 0.5); lentas = 0; render.setPixelRatio(nitidez); render.setSize(w, h, false); } }
-      const P = este.en(q, ya / 1000), S = resuelve(otro !== este.gira ? alOtroLado(P) : P), m = figuras[este.colores ? 1 : 0]; m.pon(S); luces.position.set(S.pelvis.p.x, 0, S.pelvis.p.z);
+      const P = este.en(q, ya / 1000), S = resuelve(otro !== este.gira ? alOtroLado(P) : P), m = figuras[este.colores ? 1 : 0]; m.pon(S); hierros?.pinta(S); luces.position.set(S.pelvis.p.x, 0, S.pelvis.p.z);
       escena.updateMatrixWorld(); m.esqueleto.update(); piso.sombra(S.pelvis.p.x, S.pelvis.p.z); render.render(escena, camara);
     },
     suelta() { vivo = false; escena.traverse((o) => { o.geometry?.dispose(); [].concat(o.material || []).forEach((m) => m.dispose()); }); for (const r of [suya, alReves]) Object.values(r).forEach((m) => m.dispose()); piso.suelta(); [logo, entorno, ...figuras.map((f) => f.esqueleto), clave.shadow.map, ...dibujos].forEach((x) => x?.dispose?.()); render.dispose(); render.forceContextLoss(); },
