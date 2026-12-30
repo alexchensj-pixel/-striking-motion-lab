@@ -5,7 +5,7 @@ import { getSession, watchSession } from './clientApi.js';
 import './miSml.css';
 import './mejoras.css';
 
-// En las vistas previas (nunca en strikingmotionlab.com), /mi-sml?ejemplo enseña la zona con datos inventados, sin entrar. ?ejemplo=nuevo: la de quien acaba de llegar.
+// En las vistas previas (nunca en strikingmotionlab.com), /mi-sml?ejemplo enseña la zona con datos inventados, sin entrar. ?ejemplo=nuevo: la de quien acaba de llegar. ?ejemplo=distancia: la de quien aprende sin venir a clase.
 const EJEMPLO = /(^|\.)strikingmotionlab\.com$/.test(window.location.hostname) ? null : new URLSearchParams(window.location.search).get('ejemplo');
 const Ejemplo = lazy(() => import('./Ejemplo.jsx'));
 
@@ -61,7 +61,7 @@ export default function MiSML() {
         <span className="msml__where">Mi SML</span>
       </header>
 
-      {EJEMPLO !== null && <Suspense fallback={null}><Ejemplo nuevo={EJEMPLO === 'nuevo'} /></Suspense>}
+      {EJEMPLO !== null && <Suspense fallback={null}><Ejemplo cual={EJEMPLO} /></Suspense>}
       {EJEMPLO === null && auth.status === 'loading' && <p className="msml__status" role="status" aria-live="polite">Comprobando acceso…</p>}
       {(auth.status === 'unauthenticated' || auth.status === 'error') && <MiSMLAuth status={auth.status} onRetry={comprobar} />}
       {auth.status === 'authenticated' && <MiSMLDashboard onSessionEnded={caducar} />}

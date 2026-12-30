@@ -28,6 +28,7 @@ export default async (req, context) => {
       { method: req.method, pathname, authorization: req.headers.get('authorization'), body },
       { verify, adminSub: process.env.ADMIN_AUTH0_SUB, fuente: {
         obtener: async (id) => con(...await Promise.all([airtable.obtener(id), loSuyo(id.sub)])),
+        aDistancia: (id) => loSuyo(id.sub),
         listarClientes: airtable.listarClientes,
         obtenerPorContactoId: async (id) => { const r = await airtable.obtenerPorContactoId(id); return con(r, await loSuyo(r?.sub)); },
         cambiarEntreno: (sub, cambio) => entreno().cambia(sub, cambio), borrarEntreno: (sub) => entreno().borra(sub),

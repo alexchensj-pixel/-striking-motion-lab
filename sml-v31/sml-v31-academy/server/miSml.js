@@ -93,6 +93,8 @@ export async function atender({ method, pathname, authorization, body }, { verif
 
     if (pathname === RUTA_ME) {
       const r = await fuente.obtener(identidad);
+      // Sin ficha: aprende a distancia. Solo ve lo suyo, que va con su cuenta. `confirmado`: si su correo está sin confirmar, puede ser un alumno al que todavía no se le ha podido unir su ficha.
+      if (r?.estado === 'forbidden' && typeof fuente.aDistancia === 'function') return cuerpo(200, { session: 'valid', data: 'distancia', entreno: await fuente.aDistancia(identidad), confirmado: Boolean(identidad.email) && identidad.email_verified });
       if (r?.estado === 'forbidden') return cuerpo(403, { error: 'forbidden' });
       if (r?.estado === 'connected' && r.client) return cuerpo(200, { session: 'valid', data: 'connected', client: r.client });
       return cuerpo(200, { session: 'valid', data: 'not-connected' });

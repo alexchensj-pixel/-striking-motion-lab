@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { enlaceLeccion, LECCIONES } from '../../Academy/lecciones.js';
+import { LECCIONES } from '../../Academy/lecciones.js';
 import { clip as clipDe } from './clips.js';
 import { cuandoSeCaen, cuantas, FALLOS, PARTES, mejora, paraGuardar } from './fallos.js';
 import { minuto } from './pintar.js';
@@ -16,11 +16,11 @@ const NADA = {
   parado: ['Aquí casi todo el rato estás descansando', 'Elige un momento del vídeo en el que estés entrenando.'],
   'no-se-ve': ['No se te ve lo bastante bien', 'Para el próximo: de lado, de cuerpo entero y sin la luz detrás. Este lo puedes repasar tú en un minuto.'],
 };
-export function Titular({ r, dura }) {
+export function Titular({ r, dura, distancia }) {
   const donde = r.primero && !r.aMano ? cuandoSeCaen(r.primero.momentos) : [];
   if (r.primero) return <div className="msml__clase-texto"><span className="msml__eyebrow">CORRIGE ESTO PRIMERO</span><h3>{FALLOS[r.primero.fallo].titulo}</h3><p>{r.aMano ? 'Lo has visto tú en tu vídeo.' : `Te pasa ${veces(r.primero.momentos.length)} en ${Math.round(dura)} segundos${donde.length ? `: ${lista(donde)}` : ''}.`}</p></div>;
   if (NADA[r.estado]) return <div className="msml__clase-texto"><h3>{NADA[r.estado][0]}</h3><p>{NADA[r.estado][1]}</p></div>;
-  return <div className="msml__clase-texto"><span className="msml__eyebrow">BUEN TRABAJO</span><h3>{r.bien.length ? `${mayuscula(lista(r.bien.map((p) => PARTES[p].nombre.toLocaleLowerCase('es'))))}, en su sitio` : 'Nada que se te repita'}</h3><p>{r.aMano ? 'No has visto que se te repita nada.' : `En estos ${Math.round(dura)} segundos no se te repite ninguno de los fallos que miro.`} Los detalles, en clase.</p></div>;
+  return <div className="msml__clase-texto"><span className="msml__eyebrow">BUEN TRABAJO</span><h3>{r.bien.length ? `${mayuscula(lista(r.bien.map((p) => PARTES[p].nombre.toLocaleLowerCase('es'))))}, en su sitio` : 'Nada que se te repita'}</h3><p>{r.aMano ? 'No has visto que se te repita nada.' : `En estos ${Math.round(dura)} segundos no se te repite ninguno de los fallos que miro.`} {distancia ? 'Sigue con tu semana.' : 'Los detalles, en clase.'}</p></div>;
 }
 
 // Cómo es bien hecho: la mitad derecha del clip de su lección.
@@ -29,7 +29,7 @@ export function Asi({ clip }) {
   return <div className="msml__clase-asi"><video key={video} src={video} poster={foto} muted loop playsInline autoPlay={!quieto} aria-label="Cómo se hace bien" /><span className="msml__clase-marca is-bien">ASÍ</span></div>;
 }
 
-export function Resultado({ r, medida, fotos = {}, clases, cual, setCual, quita, queda, alEntrenar, alRepaso, otroMomento, children }) {
+export function Resultado({ r, medida, fotos = {}, clases, cual, setCual, quita, queda, alEntrenar, alLeccion, alRepaso, otroMomento, children }) {
   const p = r.primero, f = p && FALLOS[p.fallo], leccion = f && LECCIONES.find((l) => l.id === f.leccion), va = p && medida && mejora(p.fallo, paraGuardar(medida, r, ''), clases);
   return <>
     {p && p.momentos.length > 1 && <div className="msml__momentos" role="group" aria-label="Cuándo te pasa">{p.momentos.slice(0, 8).map((q, i) => <button key={q.t} type="button" aria-pressed={i === cual} aria-label={`Verte en el segundo ${minuto(q.t)}`} onClick={() => setCual(i)}>{fotos[q.t] && <img src={fotos[q.t]} alt="" />}<span>{minuto(q.t)}</span></button>)}</div>}
@@ -47,7 +47,7 @@ export function Resultado({ r, medida, fotos = {}, clases, cual, setCual, quita,
       {NADA[r.estado] && <button type="button" className={`msml__btn${r.estado === 'no-se-ve' ? ' msml__btn--ghost' : ''}`} onClick={otroMomento}>Elegir otro momento</button>}
       {!NADA[r.estado] && queda && <button type="button" className="msml__btn msml__btn--ghost" onClick={otroMomento}>Mirar otro trozo</button>}
       {children}
-      {leccion && <a className="msml__btn msml__btn--ghost" href={enlaceLeccion(leccion)}>Ver la lección</a>}
+      {leccion && <button type="button" className="msml__btn msml__btn--ghost" onClick={() => alLeccion(leccion)}>Ver la lección</button>}
       {p && quita && <button type="button" className="msml__quita" onClick={quita}>En este momento no me pasa: quítalo</button>}
     </div>
   </>;

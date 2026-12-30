@@ -123,7 +123,8 @@ export async function getSession() {
 // ------------------------------------------------------------
 // INICIAR SESIÓN
 // ------------------------------------------------------------
-export async function signIn(returnTo = RUTA) {
+// `nueva`: para quien todavía no tiene cuenta; se abre directamente la pantalla de crearla.
+export async function signIn(returnTo = RUTA, { nueva = false } = {}) {
   clearExplicitLogout();
   const client = await iniciar();
   const destino =
@@ -134,6 +135,7 @@ export async function signIn(returnTo = RUTA) {
       : RUTA;
   try {
     await client.loginWithRedirect({
+      ...(nueva && { authorizationParams: { screen_hint: 'signup' } }),
       appState: {
         returnTo: destino,
       },
@@ -274,6 +276,8 @@ export async function getCurrentClient() {
   if (body.data === 'connected' && body.client) {
     return body.client;
   }
+  // Tiene cuenta y no tiene ficha: aprende a distancia.
+  if (body.data === 'distancia') return { distancia: true, entreno: body.entreno || null, confirmado: body.confirmado === true };
   throw new ClientApiError('not-connected');
 }
 // ------------------------------------------------------------

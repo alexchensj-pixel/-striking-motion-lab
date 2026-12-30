@@ -247,3 +247,43 @@
 .msml__reserva{scroll-margin-top:14px}
 .msml__reserva .sml-booking{--accent:var(--msml-orange);margin-top:18px}
 .msml__reserva a{color:inherit}
+
+/* Las tres partes de Mi SML */
+.msml__pestanas{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-inline:-2px;padding:6px 2px;background:#090b0f}
+.msml__pestanas button{min-height:46px;padding:0 6px;border:0;border-bottom:2px solid rgba(255,255,255,.14);background:transparent;color:#a6a8ad;font:600 .95rem/1.2 var(--font-sans,inherit);cursor:pointer}
+.msml__pestanas button[aria-current]{border-bottom-color:#e85a24;color:#fff}
+.msml__pestanas button:focus-visible,.msml__pasos button:focus-visible{outline:2px solid #e85a24;outline-offset:2px}
+.msml__parte{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;min-width:0}
+.msml__parte[hidden]{display:none}
+#msml-clase,#msml-entrenador,#msml-rutinas{scroll-margin-top:70px}
+button.msml-learn__academy-link{border:0;border-bottom:1px solid rgba(255,255,255,.2);padding:10px 0 3px;background:none;font:inherit;font-size:.8rem;text-align:left;cursor:pointer}
+
+/* La semana de quien aprende a distancia */
+.msml__student-focus .msml__hero-actions{gap:0 10px}
+.msml__dia h3{margin:18px 0 4px}
+.msml__pasos{margin:0;padding:0;list-style:none}
+.msml__pasos li{border-bottom:1px solid rgba(255,255,255,.09)}
+.msml__pasos li>button:first-child{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.msml__pasos b{display:grid;place-items:center;width:24px;height:24px;border:1px solid rgba(255,255,255,.3);border-radius:50%;font-size:.8rem;line-height:1}
+.msml__pasos span{display:grid;gap:2px}
+.msml__pasos strong{font-size:1rem;font-weight:600;line-height:1.35}
+.msml__pasos small{color:#a6a8ad;font-size:.88rem;line-height:1.45}
+.msml__pasos em{color:#a6a8ad;font-size:.82rem;font-style:normal;white-space:nowrap}
+.msml__pasos .is-hecho b{border-color:#5fd08f;color:#5fd08f}
+.msml__pasos .is-hecho strong{color:#a6a8ad}
+.msml__pasos .is-ahora b{border-color:#e85a24;background:#e85a24}
+.msml__pasos .is-ahora em{color:#f1a181}
+.msml__pasos .msml__quita{margin:0 0 12px 38px}
+
+#msml-partes .msml__clase-idea+.msml__clase-botones,#msml-partes .msml__clase-idea+.msml__btn{margin-top:16px}
+#msml-partes .msml__section-heading+.msml__niveles{margin:16px 0}
+
+/* La entrada: con cuenta, o a distancia */
+.msml__puerta{display:grid;gap:12px;justify-items:start;width:100%;padding:20px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:#111316}
+.msml__puerta.is-distancia{border-color:rgba(232,90,36,.45);background:linear-gradient(115deg,rgba(224,90,43,.12),rgba(17,19,22,.94) 58%),#111316}
+.msml__puerta h2{margin:0;font-size:1.35rem;letter-spacing:-.03em;line-height:1.2}
+.msml__puerta p{margin:0;color:#b8bbc0;line-height:1.55}
+.msml__puerta .msml__rondas{width:100%}
+.msml__probado strong{color:#fff}
+.msml__probado{flex-basis:100%}
+.msml__puerta .msml__btn--ghost{border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.035);color:#f2f3f5}

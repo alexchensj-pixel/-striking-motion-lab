@@ -12,23 +12,25 @@ const pedir = async (opciones) => fetch('/api/academy/progress', {
   headers: { Authorization: `Bearer ${await getAccessToken()}`, Accept: 'application/json', ...(opciones && { 'Content-Type': 'application/json' }) },
 });
 
-const useGuardado = (nombre, vacio) => {
-  const [valor, setValor] = useState(() => leer(CLAVE[nombre], vacio));
-  useEffect(() => { try { window.localStorage.setItem(CLAVE[nombre], JSON.stringify(valor)); } catch { /* sin almacenamiento */ } }, [nombre, valor]);
+const useGuardado = (nombre, vacio, prueba) => {
+  const [valor, setValor] = useState(() => (prueba ? prueba[nombre] || vacio : leer(CLAVE[nombre], vacio)));
+  useEffect(() => { if (prueba) return; try { window.localStorage.setItem(CLAVE[nombre], JSON.stringify(valor)); } catch { /* sin almacenamiento */ } }, [nombre, valor, prueba]);
   return [valor, setValor];
 };
 
-export function useProgreso(lecciones) {
-  const [completadas, setCompletadas] = useGuardado('completadas', []);
-  const [vistas, setVistas] = useGuardado('vistas', []);
-  const [practicas, setPracticas] = useGuardado('practicas', {});
-  const [niveles, setNiveles] = useGuardado('niveles', {});
-  const [marcas, setMarcas] = useGuardado('marcas', {});
+// `prueba`: un progreso inventado (el ejemplo, o el entrenador viéndolo como su alumno). No se guarda ni se pide nada.
+export function useProgreso(lecciones, prueba = null) {
+  const [completadas, setCompletadas] = useGuardado('completadas', [], prueba);
+  const [vistas, setVistas] = useGuardado('vistas', [], prueba);
+  const [practicas, setPracticas] = useGuardado('practicas', {}, prueba);
+  const [niveles, setNiveles] = useGuardado('niveles', {}, prueba);
+  const [marcas, setMarcas] = useGuardado('marcas', {}, prueba);
   const [conFicha, setConFicha] = useState(false);
-  const [estado, setEstado] = useState('checking'); // checking · local · access-required · synced · sync-error
+  const [estado, setEstado] = useState(prueba ? 'prueba' : 'checking'); // prueba · checking · local · access-required · synced · sync-error
   const enviado = useRef(null); // último progreso que ya está en la ficha
 
   useEffect(() => {
+    if (prueba) return undefined;
     let vivo = true;
     (async () => {
       if (!(await getSession()).authenticated) { if (vivo) setEstado('local'); return; }
@@ -53,7 +55,7 @@ export function useProgreso(lecciones) {
       setConFicha(true); setEstado('synced');
     })().catch(() => { if (vivo) setEstado('sync-error'); });
     return () => { vivo = false; };
-  }, [lecciones, setCompletadas, setVistas, setPracticas, setNiveles]);
+  }, [lecciones, prueba, setCompletadas, setVistas, setPracticas, setNiveles]);
 
   useEffect(() => {
     if (!conFicha) return undefined;

@@ -1,3 +1,4 @@
+import Distancia from './Distancia.jsx';
 import { Cabecera, ClientView } from './MiSMLDashboard.jsx';
 
 // La zona del alumno con datos inventados, para verla sin cuenta: subir un vídeo y entrenar funciona de verdad, pero no se guarda nada. Solo existe en las vistas previas (ver MiSML.jsx).
@@ -23,10 +24,13 @@ const CHARLA = [
   { role: 'assistant', at: 'ejemplo-2', text: 'Con 20 minutos y sin material te da para el **low kick** en sombra y un poco de jab.\n\n## EJERCICIO: Jab con pasito\n**DOSIS:** 3 rondas de 2 minutos, 1 de descanso\n- El pasito y la mano salen a la vez.\n- La otra mano no se mueve de la oreja.\n\n## EJERCICIO: Low kick en diagonal\n**DOSIS:** 3 series de 8 por lado\n1. Sal en diagonal con el pie de delante.\n2. Patea sin bajar las manos.\n3. Vuelve a la guardia antes de repetir.\n\n## Al terminar\nEstira un poco y cuéntame cómo te ha ido.' },
 ];
 
-export default function Ejemplo({ nuevo }) {
+const SIN_FICHA = { distancia: true };
+const CUALES = [['', 'Alumno con clases'], ['nuevo', 'Alumno que acaba de llegar'], ['distancia', 'A distancia, sin ficha']];
+export default function Ejemplo({ cual }) {
+  const nuevo = cual === 'nuevo', lejos = cual === 'distancia';
   return <section className="msml__panel msml__dashboard" aria-label="Mi SML">
-    <p className="msml__example"><strong>Ejemplo con datos inventados.</strong> <a href={nuevo ? '?ejemplo' : '?ejemplo=nuevo'}>{nuevo ? 'Ver a alguien con clases' : 'Ver a alguien que acaba de llegar'}</a></p>
-    <Cabecera titulo="Tu progreso" subtitulo="Tu entrenamiento. Tu evolución. Tu sistema." alSalir={() => window.location.assign('/mi-sml')} />
-    <ClientView client={nuevo ? NUEVO : CON_CLASES} ejemplo={nuevo ? [] : CHARLA} />
+    <p className="msml__example"><strong>{lejos ? 'Ejemplo para probarlo entero.' : 'Ejemplo con datos inventados.'}</strong> {lejos && 'Lo que hagas se queda en este dispositivo. '}{CUALES.filter(([c]) => c !== cual).map(([c, texto], i) => <span key={c}>{i > 0 && ' · '}<a href={c ? `?ejemplo=${c}` : '?ejemplo'}>{texto}</a></span>)}</p>
+    <Cabecera titulo="Tu progreso" subtitulo={lejos ? 'Aprende. Entrena. Corrige. Desde donde estés.' : 'Tu entrenamiento. Tu evolución. Tu sistema.'} alSalir={() => window.location.assign('/mi-sml')} />
+    {lejos ? <Distancia client={SIN_FICHA} ejemplo /> : <ClientView client={nuevo ? NUEVO : CON_CLASES} ejemplo={nuevo ? [] : CHARLA} />}
   </section>;
 }

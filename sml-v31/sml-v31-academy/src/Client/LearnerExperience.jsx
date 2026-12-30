@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { LECCIONES, TOTAL, enlaceLeccion } from '../Academy/lecciones.js';
-import { useProgreso } from '../Academy/progreso.js';
+import { LECCIONES, TOTAL } from '../Academy/lecciones.js';
 import { deleteStudentCoach, getStudentCoach, sendStudentCoachMessage } from './clientApi.js';
 import Demo3D from './Demo3D.jsx';
 import Respuesta from './Respuesta.jsx';
@@ -16,11 +15,13 @@ const starters = ['¿Qué entreno hoy?','Créame un plan semanal para mejorar','
 const STAGES = ['Estoy revisando tu perfil y el contexto de la conversación…','Estoy organizando la sesión y sus ejercicios…','Estoy comprobando que la propuesta encaje con tu objetivo…'];
 const ERRORS = {
   'coach-timeout': 'La respuesta está tardando demasiado. Tu pregunta sigue escrita abajo: vuelve a enviarla.',
+  'coach-limit': 'Por hoy ya no quedan preguntas. Mañana tienes 20 más. Mientras tanto, entrena con las manoplas o repasa una lección.',
   'gemini-not-configured': 'El entrenador IA no está disponible ahora mismo.',
 };
 
 // `ejemplo`: la conversación de muestra de la vista previa (Ejemplo.jsx). Ahí no se envía ni se borra nada. `enVideo`: si ha salido algo que corregir en su último vídeo.
-export default function LearnerExperience({ disciplina, nivel, enVideo, ejemplo, onSessionEnded }) {
+// `completadas`: las lecciones hechas del curso. `alLeccion`: abre una; sin ninguna, el temario.
+export default function LearnerExperience({ disciplina, nivel, enVideo, ejemplo, completadas, alLeccion, onSessionEnded }) {
   const [profile,setProfile] = useState(initialProfile({ disciplina, nivel }));
   const [messages,setMessages] = useState(ejemplo || []);
   const [draft,setDraft] = useState('');
@@ -108,14 +109,13 @@ export default function LearnerExperience({ disciplina, nivel, enVideo, ejemplo,
         ? <> · ¿Borrar la conversación y tu perfil? <button type="button" onClick={remove}>Sí, borrar</button> <button type="button" onClick={()=>setDeleting(false)}>No</button></>
         : <> · <button type="button" onClick={()=>setDeleting(true)}>Borrar la conversación</button></>)}</p>
     </div>
-    <Curso/>
+    <Curso completadas={completadas} alLeccion={alLeccion}/>
   </section>;
 }
 
 // El curso de la Academy, por donde va cada alumno.
-function Curso() {
-  const { completadas } = useProgreso(LECCIONES);
+function Curso({ completadas, alLeccion }) {
   const hechas = LECCIONES.filter((l) => l.numero && completadas.includes(l.clave)).length;
   const siguiente = LECCIONES.find((l) => l.dia && !completadas.includes(l.clave));
-  return <a className="msml-learn__academy-link" href={siguiente ? enlaceLeccion(siguiente) : '/academia'}>{hechas ? `Tu curso: ${hechas} de ${TOTAL} lecciones hechas.` : 'Tu curso para practicar en casa.'}{siguiente && ` ${hechas ? 'Sigue' : 'Empieza'} por: ${siguiente.nombre}`} ↗︎</a>;
+  return <button type="button" className="msml-learn__academy-link" onClick={() => alLeccion(siguiente)}>{hechas ? `Tu curso: ${hechas} de ${TOTAL} lecciones hechas.` : 'Tu curso para practicar en casa.'}{siguiente && ` ${hechas ? 'Sigue' : 'Empieza'} por: ${siguiente.nombre}`} →</button>;
 }

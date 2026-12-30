@@ -8,7 +8,8 @@ const ESTADO = {
   checking: ['COMPROBANDO PROGRESO', 'Tu progreso se guarda en este dispositivo. Accede a Mi SML para sincronizarlo con tu cuenta.'],
   local: ['GUARDADO EN ESTE DISPOSITIVO', 'Tu progreso se guarda en este dispositivo. Accede a Mi SML para sincronizarlo con tu cuenta.'],
   synced: ['PROGRESO SINCRONIZADO', 'Tu progreso se sincroniza con tu cuenta de Mi SML.'],
-  'access-required': ['ACCESO DE CLIENTE NO VINCULADO', 'Tu sesión no está vinculada a un cliente activo. El progreso se conserva en este dispositivo.'],
+  'access-required': ['GUARDADO EN ESTE DISPOSITIVO', 'No se ha podido comprobar tu cuenta: el progreso se conserva en este dispositivo.'],
+  prueba: ['EJEMPLO', 'Es un ejemplo: no se guarda.'],
   'sync-error': ['ERROR DE SINCRONIZACIÓN', 'No se ha podido sincronizar ahora; tu progreso local se conserva y volveremos a intentarlo al realizar cambios.'],
 };
 const nombreDe = (l) => (l.tipo ? `${l.nombre} · ${l.short}` : l.title).replace(/(\d)-(?=\d)/g, '$1-\u2060'); // «1-2» no se parte en dos líneas
@@ -25,7 +26,7 @@ export default function Programa({ lecciones, total, progreso, siguiente, empeza
   useEffect(() => { if (window.location.hash === '#movement-passport') document.getElementById('movement-passport')?.scrollIntoView({ block: 'start' }); }, []);
 
   return <section className="academy__program">
-    <button className="academy__back" onClick={volver}>← Academy</button>
+    {volver && <button className="academy__back" onClick={volver}>← Academy</button>}
     <div className="academy__programhero"><div><p className="academy__eyebrow">TU RECORRIDO · PRINCIPIANTES</p><h1>Aprende Boxeo<br/>y Muay Thai<br/><em>desde 0 en casa.</em></h1><p>Empieza por los fundamentos y avanza hacia los golpes, las patadas y la coordinación. Puedes seguir el orden recomendado o volver a cualquier lección cuando necesites repasar.</p>
       <div className="academy__progresslabel"><span>LECCIONES COMPLETADAS</span><strong>{cuantas}/{total}</strong></div><div className="academy__progress"><span style={{ width: `${cuantas / total * 100}%` }}/></div>
       <div className="academy__passportstats"><span><strong>{vistas.length}</strong> visitadas</span><span><strong>{practicadas.length}</strong> con práctica registrada</span><span><strong>{entrenos.filter(hecha).length}/{entrenos.length}</strong> entrenamientos</span><span><strong>{minutos}</strong> minutos de práctica</span></div>
@@ -48,6 +49,6 @@ export default function Programa({ lecciones, total, progreso, siguiente, empeza
         return <div className="academy__passportrow" key={l.clave}><span className="academy__passportnum">{l.sigla}</span><div><strong>{nombreDe(l)}</strong><small>{l.semana.title}{l.dia ? ` · Día ${l.dia}` : ''}</small></div><span className={`academy__passportstatus ${hecha(l) ? 'is-complete' : veces ? 'is-practiced' : vista ? 'is-visited' : ''}`}>{hecha(l) ? `Completada${veces > 1 ? ` · ×${veces}` : ''}` : veces ? `Practicada ×${veces}` : vista ? 'Visitada' : 'Pendiente'}</span></div>;
       })}</div>
     </section>
-    <p className="academy__prototypeNote">Puedes aprender a tu ritmo y volver a las lecciones cuando lo necesites. {ESTADO[estado][1]} {estado !== 'synced' && <a href="/mi-sml">Abrir Mi SML ↗︎</a>}</p>
+    <p className="academy__prototypeNote">Puedes aprender a tu ritmo y volver a las lecciones cuando lo necesites. {ESTADO[estado][1]} {volver && estado !== 'synced' && <a href="/mi-sml">Abrir Mi SML ↗︎</a>}</p>
   </section>;
 }

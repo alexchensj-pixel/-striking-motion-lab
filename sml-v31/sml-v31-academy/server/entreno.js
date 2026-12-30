@@ -13,7 +13,7 @@ function clase(c, ahora) {
   if (!c || typeof c !== 'object' || !esFecha(c.fecha, ahora) || !Array.isArray(c.ven) || !(c.primero === null || NOMBRES.includes(c.primero))) return null;
   const dura = entero(c.dura, 1, 3600), visto = entero(c.visto, 0, 100), ven = ORDEN.filter((p) => c.ven.includes(p)); if (dura === null || visto === null || ven.length !== c.ven.length) return null;
   const veces = Object.entries(c.veces && typeof c.veces === 'object' ? c.veces : {}); if (veces.some(([f, n]) => !NOMBRES.includes(f) || entero(n, 1, 999) === null)) return null;
-  return { fecha: c.fecha, dura, visto, ven, primero: c.primero, veces: Object.fromEntries(veces), ...(c.aMano === true && { aMano: true }), ...(entero(c.reglas, 1, 99) && { reglas: c.reglas }) };
+  return { fecha: c.fecha, dura, visto, ven, primero: c.primero, veces: Object.fromEntries(veces), ...(c.aMano === true && { aMano: true }), ...(entero(c.reglas, 1, 99) && { reglas: c.reglas }), ...(entero(c.semana, 0, 5) !== null && { semana: c.semana }) }; // `semana`: solo en quien aprende a distancia; 0, el vídeo de antes de empezar
 }
 
 // Un cambio: { clase } guarda lo que ha salido en un vídeo (con la misma fecha, lo corrige); { combos, nuevo, sesion } apunta lo que ha entrenado. Si no es válido, null.

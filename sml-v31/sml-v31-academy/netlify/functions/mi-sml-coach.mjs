@@ -1,6 +1,7 @@
 import { getStore } from '@netlify/blobs';
 import { configurado as authConfigurado, crearVerificador } from '../../server/miSmlAuth.js';
-import { leerProgresoAcademy } from '../../server/academyProgress.js';
+import { almacenCurso } from '../../server/curso.js';
+import { apuntaPregunta, PREGUNTAS_AL_DIA } from '../../server/tope.js';
 import { almacenEntreno, enTexto } from '../../server/entreno.js';
 import { retrieveAcademyKnowledge } from '../../server/academyCoachKnowledge.mjs';
 import { retrieveResearchEvidence } from '../../server/academyResearchLibrary.mjs';
@@ -125,12 +126,15 @@ export default async function handler(req) {
   if (!message) return json({error:'empty-message'},400);
   const profile = profileFrom(body, saved.profile || {});
   const history = Array.isArray(saved.messages) ? saved.messages.slice(-20) : [];
-  let academyProgress = null;
-  try { academyProgress = (await leerProgresoAcademy(auth.user)).progress; }
+  let academyProgress = null, distancia = false;
+  try { ({ progress: academyProgress, distancia = false } = await almacenCurso(getStore('mi-sml-entreno')).leer(auth.user)); }
   catch (progressError) { console.warn('[mi-sml-coach] Academy progress unavailable', String(progressError?.message || progressError)); }
   let suyo = '';
   try { suyo = enTexto(await almacenEntreno(getStore('mi-sml-entreno')).lee(auth.user.sub)); }
   catch (e) { console.warn('[mi-sml-coach] No se ha podido leer lo que ha entrenado', e?.name || 'desconocido'); }
+  // Quien aprende a distancia tiene un tope de preguntas al día: cada una cuesta dinero y las cuentas son libres.
+  if (distancia && !(await apuntaPregunta(store, auth.user.sub))) return json({ error: 'coach-limit', alDia: PREGUNTAS_AL_DIA }, 429);
+  if (distancia) suyo = `- Aprende a distancia: entrena en casa y por su cuenta, sin clases presenciales. No des por hecho que tiene compañero, saco ni entrenador delante.\n${suyo}`;
   let upstream;
   try {
     const academyKnowledge = retrieveAcademyKnowledge(message);

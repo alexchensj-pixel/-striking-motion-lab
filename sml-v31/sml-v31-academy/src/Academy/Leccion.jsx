@@ -9,7 +9,7 @@ import Parte from './Parte.jsx';
 
 const NIVELES = [['needs-work', 'Necesito repasarlo'], ['getting-there', 'Lo consigo despacio'], ['controlled', 'Lo hago con control']];
 
-export default function Leccion({ leccion, lecciones, total, progreso, irAlTemario, abrir }) {
+export default function Leccion({ leccion, lecciones, total, progreso, irAlTemario, abrir, alCerrarDia = irAlTemario, queda = null }) {
   const { clave, semana, dia, tipo, check } = leccion;
   const { completadas, marcas, niveles } = progreso;
   const hecha = completadas.includes(clave);
@@ -18,7 +18,7 @@ export default function Leccion({ leccion, lecciones, total, progreso, irAlTemar
   const proximas = cierraDia && posterior.dia ? lecciones.filter((l) => l.semana === posterior.semana && l.dia === posterior.dia) : [];
   const deLaSemana = lecciones.filter((l) => l.semana === semana);
   const cuantas = lecciones.filter((l) => l.numero && completadas.includes(l.clave)).length;
-  const seguir = () => { progreso.completar(clave); if (posterior && !(cierraDia && !hecha)) abrir(posterior); else irAlTemario(); };
+  const seguir = () => { progreso.completar(clave); if (posterior && !(cierraDia && !hecha)) abrir(posterior); else alCerrarDia(); };
 
   return <section className="academy__lessonpage">
     <button className="academy__back" onClick={irAlTemario}>← Volver al temario</button>
@@ -34,9 +34,10 @@ export default function Leccion({ leccion, lecciones, total, progreso, irAlTemar
       <section className="academy__integrate">
         {tipo && <Parte n="03" rotulo="INTEGRA" titulo="Grábate"><p>{leccion.despues}</p></Parte>}
         <div className="academy__advance-check"><h3>Antes de avanzar</h3><p>{posterior?.dia ? `Pasa a ${tipo ? 'la semana siguiente' : 'la siguiente lección'}` : dia ? 'Da el curso por terminado' : 'Sube el peso o el ritmo'} cuando te salgan al menos dos de los tres puntos. Si no, repite otro día: puedes volver las veces que quieras.</p></div>
-        {cierraDia && <div className="academy__callout academy__callout--key"><strong>{proximas.length ? 'Por hoy, ya está' : 'Es el último día del curso'}</strong><p>{proximas.length ? `Descansa un día. Después te toca${posterior.semana !== semana ? ` empezar la ${posterior.semana.title.toLocaleLowerCase('es')}` : ''}: ${enFrase(proximas)}.` : 'Esta rutina ya es tuya: repítela dos o tres días por semana para no perder lo que has aprendido.'}</p></div>}
+        {cierraDia && queda && <div className="academy__callout academy__callout--key"><strong>{queda[0]}</strong><p>{queda[1]}</p></div>}
+        {cierraDia && !queda && <div className="academy__callout academy__callout--key"><strong>{proximas.length ? 'Por hoy, ya está' : 'Es el último día del curso'}</strong><p>{proximas.length ? `Descansa un día. Después te toca${posterior.semana !== semana ? ` empezar la ${posterior.semana.title.toLocaleLowerCase('es')}` : ''}: ${enFrase(proximas)}.` : 'Esta rutina ya es tuya: repítela dos o tres días por semana para no perder lo que has aprendido.'}</p></div>}
       </section>
-      <div className="academy__lessonbottom"><button className="academy__button" onClick={() => (anterior ? abrir(anterior) : irAlTemario())}>← Anterior</button><button className="academy__button academy__button--accent" onClick={seguir}>{hecha ? (posterior ? 'Siguiente lección' : 'Volver al temario') : cierraDia ? 'Completar el día' : posterior ? 'Completar y seguir' : 'Completar'} <span>→</span></button><button className="academy__button" aria-pressed={hecha} onClick={() => progreso.completar(clave, !hecha)}>{hecha ? '✓ Completada · quitar la marca' : 'Marcar lección como completada'}</button></div>
+      <div className="academy__lessonbottom"><button className="academy__button" onClick={() => (anterior ? abrir(anterior) : irAlTemario())}>← Anterior</button><button className="academy__button academy__button--accent" onClick={seguir}>{hecha ? (posterior ? 'Siguiente lección' : 'Volver al temario') : cierraDia ? (queda ? 'Completar y seguir' : 'Completar el día') : posterior ? 'Completar y seguir' : 'Completar'} <span>→</span></button><button className="academy__button" aria-pressed={hecha} onClick={() => progreso.completar(clave, !hecha)}>{hecha ? '✓ Completada · quitar la marca' : 'Marcar lección como completada'}</button></div>
     </div><aside className="academy__lessonaside"><p className="academy__eyebrow">{dia ? 'EN ESTA SEMANA' : 'EXTRA'}</p><h3>{semana.cambio}</h3>{deLaSemana.map((l) => <button key={l.clave} className={`academy__asideitem ${l === leccion ? 'is-current' : ''}`} onClick={() => abrir(l)}><span>{completadas.includes(l.clave) ? '✓' : l.sigla}</span>{l.title}</button>)}<div className="academy__asideprogress"><span>LECCIONES COMPLETADAS</span><strong>{cuantas}/{total}</strong><div className="academy__progress"><span style={{ width: `${cuantas / total * 100}%` }}/></div></div></aside></div>
   </section>;
 }

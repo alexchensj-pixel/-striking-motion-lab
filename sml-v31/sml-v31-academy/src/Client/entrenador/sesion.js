@@ -1,6 +1,6 @@
 // QUÉ SE ENTRENA HOY. Lo decide lo que ha salido en el vídeo del alumno y lo que ya ha hecho: el entrenador no tiene que preparar nada.
 import { FALLOS } from '../clase/fallos.js';
-import { combo, CORRIGE, llevaEscudo, PIEZA, TODOS } from './combos.js';
+import { combo, CORRIGE, llevaEscudo, NIVELES, PIEZA, TODOS } from './combos.js';
 
 export const TRABAJO = 40, DESCANSO = 20; // segundos
 export const minutos = (rondas) => Math.round((rondas.length * TRABAJO + (rondas.length - 1) * DESCANSO) / 60);
@@ -37,8 +37,24 @@ export function sesionDe(entreno, { fallo = null, elegido = null } = {}) {
   const sabe = [...new Set(['1c', ...hoy, otra.id])].filter((id) => juntos(nuevo.p, combo(id).p)).slice(0, 5);
   return [ronda('Calentar', '1c', 'suave'), ...antes, ronda('Combo nuevo', nuevo.id, 'piezas', nota), ronda('Combo nuevo', nuevo.id, 'seguido', nota), ronda('Combo nuevo', nuevo.id, 'rapido', nota), ronda('Repaso', otra.id, 'seguido'), { que: 'Sin avisar', ids: sabe, modo: 'sorpresa' }];
 }
+// La sesión de quien aprende a distancia, también de 8 rondas: dos combos del nivel de su semana y nada que todavía no se le haya explicado.
+// La primera de todas empieza por el jab. Con un fallo en su último vídeo, dos rondas son para corregirlo, si se corrige con golpes que ya conoce.
+const ORDEN_1 = ['1a', '1c', '1d', '1b', '1e', '1f']; // en la primera semana tiene que salir el 1-2: el doble jab va después
+export function sesionDeSemana(entreno, n, { fallo = null } = {}) {
+  const suyos = n === 1 ? ORDEN_1.map(combo) : NIVELES[n - 1].combos, sabidos = TODOS.filter((c) => c.nivel < n || (c.nivel === n && hechos(entreno, c.id)));
+  const primera = n === 1 && !hechos(entreno, '1a'), sirven = fallo ? CORRIGE[fallo].combos.filter((id) => combo(id).nivel < n || (combo(id).nivel === n && hechos(entreno, id))) : [];
+  const porHacer = suyos.filter((c) => !(primera && c.id === '1a') && !sirven.includes(c.id)), [a, b] = [...porHacer].sort((x, y) => hechos(entreno, x.id) - hechos(entreno, y.id)); // a igualdad, en su orden
+  const calienta = primera ? '1a' : '1c', otro = sabidos.filter((c) => ![a.id, b.id, calienta].includes(c.id)).sort((x, y) => hechos(entreno, x.id) - hechos(entreno, y.id) || y.nivel - x.nivel)[0] || combo(calienta);
+  const antes = primera ? [ronda('Para empezar', '1a', 'piezas', { nuevo: combo('1a').nuevo }), ronda('Para empezar', '1a', 'seguido', { nuevo: combo('1a').nuevo })]
+    : sirven.length ? [corrige(fallo, sirven[0], hechos(entreno, sirven[0]) > 1 ? 'seguido' : 'piezas'), corrige(fallo, sirven[1] || sirven[0], 'seguido')] : [ronda('Repaso', otro.id, 'seguido'), ronda('Repaso', otro.id, 'rapido')];
+  const nuevas = [a, b].flatMap((c) => ['piezas', 'seguido'].map((modo) => ronda('Combo nuevo', c.id, modo, { nuevo: c.nuevo }))), sabe = [...new Set([b.id, a.id, ...antes.map((r) => r.ids[0]), calienta])].filter((id) => juntos(b.p, combo(id).p));
+  return [ronda('Calentar', calienta, 'suave'), ...antes, ...nuevas, { que: 'Sin avisar', ids: sabe, modo: 'sorpresa' }];
+}
+// La prueba de quien todavía no tiene cuenta: el primer combo, en dos rondas.
+export const prueba = () => ['piezas', 'seguido'].map((modo) => ronda('Tu primer combo', '1a', modo, { nuevo: combo('1a').nuevo }));
 // Solo la corrección, en 4 rondas: es lo que se abre desde el resultado del vídeo.
-export const correccionDe = (fallo) => { const [a, b] = CORRIGE[fallo].combos; return [corrige(fallo, a, 'piezas'), corrige(fallo, a, 'seguido'), corrige(fallo, b, 'piezas'), corrige(fallo, b, 'seguido')]; };
+// `semana`: en quien aprende a distancia, sin golpes que todavía no se le hayan explicado.
+export const correccionDe = (fallo, semana = 0) => { const todos = CORRIGE[fallo].combos, suyos = semana ? todos.filter((id) => combo(id).nivel <= semana) : todos, a = suyos[0] || todos[0], b = suyos[1] || (semana ? a : todos[1]); return [corrige(fallo, a, 'piezas'), corrige(fallo, a, 'seguido'), corrige(fallo, b, 'piezas'), corrige(fallo, b, 'seguido')]; };
 // Un solo combo, de menos a más.
 export const comboDe = (id) => ['piezas', 'seguido', 'rapido', 'sorpresa'].map((modo) => ronda(modo === 'sorpresa' ? 'Sin avisar' : 'Combo nuevo', id, modo, { nuevo: combo(id).nuevo }));
 
