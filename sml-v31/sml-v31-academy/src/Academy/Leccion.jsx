@@ -5,6 +5,7 @@ import Cronometro from './Cronometro.jsx';
 import Cuaderno from './Cuaderno.jsx';
 import Demostracion from './Demostracion.jsx';
 import Entreno from './Entreno.jsx';
+import { FOTOS_3D, PuntosConFoto } from './Fotos3D.jsx';
 import Parte from './Parte.jsx';
 
 const NIVELES = [['needs-work', 'Necesito repasarlo'], ['getting-there', 'Lo consigo despacio'], ['controlled', 'Lo hago con control']];
@@ -46,7 +47,8 @@ export default function Leccion({ leccion, lecciones, total, progreso, irAlTemar
 const ESPEJO = 'Está explicado con el pie izquierdo delante, como en el vídeo. Si tú llevas el derecho, haz lo mismo cambiando izquierda por derecha.';
 const TITULOS = { uno: ['¿Qué es?', '¿Para qué sirve?', '¿Cuándo se utiliza?', '¿Cómo se ejecuta?'], varios: ['¿Qué son?', '¿Para qué sirven?', '¿Cuándo se utilizan?', '¿Cómo se ejecutan?'] };
 const Puntos = ({ lista }) => <ul className="academy__points">{lista.map((punto) => <li key={punto}>{punto}</li>)}</ul>;
-const Texto = ({ parrafos }) => parrafos.map((parrafo) => <p key={parrafo}>{parrafo}</p>);
+// Si la lección tiene fotos del entrenador 3D, cada una va debajo del párrafo que explica.
+const Texto = ({ parrafos, fotos }) => parrafos.map((parrafo, i) => <Fragment key={parrafo}><p>{parrafo}</p>{fotos?.[i]}</Fragment>);
 
 function Tecnica({ leccion, progreso }) {
   const { clave, clips, commonErrors, drill } = leccion;
@@ -54,15 +56,17 @@ function Tecnica({ leccion, progreso }) {
   const pasos = leccion.steps.map((p, i) => ({ ...p, n: i + 1 }));
   const comparados = commonErrors.filter((e) => e.clip); const otros = commonErrors.filter((e) => !e.clip);
   const practica = progreso.practicas[clave] || {};
+  const fotos = FOTOS_3D[leccion.id] || {};
+  const lista = (puntos, con) => (con ? <PuntosConFoto lista={puntos} {...con} /> : <Puntos lista={puntos} />);
   const [en3D, setEn3D] = useState(false);
   return <>
-    <section className="academy__lessontext"><Parte n="01" rotulo="DEFINICIÓN" titulo={que} /><Texto parrafos={leccion.que} /></section>
-    <section className="academy__lessontext"><Parte n="02" rotulo="FINALIDAD" titulo={para} /><Texto parrafos={leccion.para} /></section>
-    <section className="academy__lessontext"><Parte n="03" rotulo="CONTEXTO" titulo={cuando} /><Puntos lista={leccion.cuando} />
-      <div className="academy__callout"><strong>Cuándo no</strong><p>{leccion.cuandoNo}</p></div>
+    <section className="academy__lessontext"><Parte n="01" rotulo="DEFINICIÓN" titulo={que} /><Texto parrafos={leccion.que} fotos={fotos.que} /></section>
+    <section className="academy__lessontext"><Parte n="02" rotulo="FINALIDAD" titulo={para} /><Texto parrafos={leccion.para} fotos={fotos.para} /></section>
+    <section className="academy__lessontext"><Parte n="03" rotulo="CONTEXTO" titulo={cuando} />{lista(leccion.cuando, fotos.cuando)}
+      <div className="academy__callout"><strong>Cuándo no</strong><p>{leccion.cuandoNo}</p>{fotos.cuandoNo}</div>
     </section>
     <section className="academy__lessontext academy__how"><Parte n="04" rotulo="EJECUCIÓN" titulo={como} />
-      <div className="academy__callout academy__callout--key"><strong>Qué debes entender antes de practicar</strong><Puntos lista={leccion.antes} /></div>
+      <div className="academy__callout academy__callout--key"><strong>Qué debes entender antes de practicar</strong>{lista(leccion.antes, fotos.antes)}</div>
       {leccion.nota !== null && <div className="academy__callout"><strong>Derecha o izquierda</strong><p>{leccion.nota || ESPEJO}</p></div>}
       {leccion.material && <div className="academy__callout"><strong>Vas a usar</strong><p>{leccion.material}</p></div>}
       {clips.map((clip, i) => <Demostracion key={clip.id} clip={clip} rotulo={clips.length > 1 ? `EJERCICIO ${i + 1} DE ${clips.length}` : 'PASO A PASO'} pasos={pasos.filter((p) => (p.clip || 0) === i)} />)}
