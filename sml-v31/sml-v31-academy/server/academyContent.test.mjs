@@ -140,7 +140,7 @@ test('no falta ni sobra ningún vídeo ni imagen', () => {
     if (l.lamina?.marcas) usados.add(`lamina-${l.lamina.img}.webp`);
     for (const { img } of l.lamina?.figuras || []) usados.add(`lamina-${img}.webp`);
   }
-  for (const [id, grupos] of Object.entries(FOTOS)) for (const [n] of grupos.flat()) usados.add(`3d-${id}-${n}.webp`);
+  for (const [id, l] of Object.entries(FOTOS)) for (const n of [...[...l.que, ...l.para, l.cuandoNo].flatMap((f) => f.f.map(([x]) => x)), ...l.cuando.f, ...l.antes]) usados.add(`3d-${id}-${n}.webp`);
   for (const { clip } of ENTRENOS.flatMap((e) => e.steps)) for (const ext of ['mp4', 'jpg', 'webp']) usados.add(`${clip}.${ext}`);
   for (const { clip } of JUNTOS.flatMap((c) => c.rondas)) for (const ext of ['mp4', 'jpg']) usados.add(`${clip}.${ext}`); // «Entrena conmigo», en Mi SML
   for (const archivo of usados) assert.ok(existsSync(ruta(archivo)), `falta ${archivo}`);
