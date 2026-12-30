@@ -96,18 +96,19 @@ const pose = (p = 'G') => {
   if (typeof p === 'string') p = p === 'G' ? {} : { x: p };
   const { x, q = 0.8, ...cambios } = p;
   if (!x) return postura(cambios);
-  EJERCICIOS.zz = { dura: 2, mira: 0, golpes: [{ t: 0.8, x }] }; return { ...ejercicio('zz', { resuelve }).en(q), ...cambios };
+  EJERCICIOS.zz = { dura: 2, mira: 0, golpes: [{ t: 0.8, x }] }; // sobre un golpe, la mano o el pie que se cambian van con su peso
+  return { ...ejercicio('zz', { resuelve }).en(q), ...Object.fromEntries(Object.entries(cambios).map(([c, v]) => [c, /^(mano|pie)/.test(c) && typeof v[0] === 'string' ? [[1, ...v]] : v])) };
 };
 // Por dónde va el puño (o el pie) desde que sale hasta que llega: una línea naranja con punta.
-const rastro = (x, hueso, dz = 0, de = 0.45) => {
-  const puntos = []; for (let i = 0; i <= 24; i += 1) puntos.push(resuelve(corrida(pose({ x, q: de + (0.8 - de) * i / 24 }), dz))[hueso].p.clone());
+const rastro = (x, hueso, dz = 0, de = 0.45, hasta = 0.8) => {
+  const puntos = []; for (let i = 0; i <= 24; i += 1) puntos.push(resuelve(corrida(pose({ x, q: de + (hasta - de) * i / 24 }), dz))[hueso].p.clone());
   const c = new THREE.CatmullRomCurve3(puntos), mat = new THREE.MeshBasicMaterial({ color: NARANJA, transparent: true, opacity: 0.95, depthTest: false, toneMapped: false });
   const tubo = new THREE.Mesh(new THREE.TubeGeometry(c, 48, 0.012, 10), mat); tubo.renderOrder = 3; marcas.add(tubo);
   const punta = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.1, 20), mat); punta.position.copy(puntos[24]); punta.quaternion.setFromUnitVectors(V(0, 1, 0), c.getTangent(1)); punta.renderOrder = 3; marcas.add(punta);
 };
 // Un aro que señala una parte del cuerpo.
 const aro = (p, radio, color = NARANJA) => { const o = new THREE.Mesh(new THREE.TorusGeometry(radio, 0.011, 12, 60), new THREE.MeshBasicMaterial({ color, depthTest: false, toneMapped: false })); o.position.copy(p); o.renderOrder = 4; o.userData.mira = true; marcas.add(o); };
-const VISTAS = { frente: { a: 12, e: 10 }, tres: { a: 48, e: 14 }, lado: { a: 82, e: 8 }, alto: { a: 40, e: 52 }, cenital: { a: 72, e: 50 }, torso: { a: 34, e: 8, lejos: 2.7, y: 1.28 }, cara: { a: 26, e: 6, lejos: 2.15, y: 1.45 }, pies: { a: 70, e: 26, lejos: 2.3, y: 0.28 } };
+const VISTAS = { detras: { a: 52, e: 27 }, frente: { a: 12, e: 10 }, tres: { a: 48, e: 14 }, lado: { a: 82, e: 8 }, alto: { a: 40, e: 52 }, cenital: { a: 72, e: 50 }, torso: { a: 34, e: 8, lejos: 2.7, y: 1.28 }, cara: { a: 26, e: 6, lejos: 2.15, y: 1.45 }, pies: { a: 70, e: 26, lejos: 2.3, y: 0.28 } };
 const escenaDe = (f) => {
   const dos = 'el' in f; let tu = pose(f.tu), el = dos ? pose(f.el) : null;
   const antes = resuelve(tu), suyo = el && resuelve(el);
@@ -116,7 +117,7 @@ const escenaDe = (f) => {
     const brazo = (S) => Math.max(S.hand_l.p.z, S.hand_r.p.z), g = resuelve(pose());
     const toca = f.ataca === 'el' ? brazo(suyo) + antes.head.p.z + 0.17 : brazo(antes) + suyo.head.p.z + 0.17;
     const pie = (S) => Math.max(S.ball_l.p.z, S.ball_r.p.z), patea = f.ataca === 'el' ? [suyo, antes] : [antes, suyo];
-    d = (typeof f.d === 'number' ? f.d : f.d === 'pie' ? pie(patea[0]) + patea[1].spine_03.p.z + 0.15 : (f.d === 'guardia' ? brazo(resuelve(pose('1'))) + g.head.p.z + 0.17 : toca)) + (f.mas || 0);
+    d = (typeof f.d === 'number' ? f.d : f.d === 'pie' ? pie(patea[0]) + patea[1].spine_03.p.z + 0.15 : (f.d === 'guardia' ? brazo(resuelve(pose('1'))) + g.head.p.z + 0.17 : f.d === 'pasa' ? brazo(suyo) + g.head.p.z + 0.17 : toca)) + (f.mas || 0);
   }
   if (f.paso) tu = corrida(tu, f.paso[0], f.paso[1] || 0);
   const S = resuelve(tu), g = resuelve(pose());
@@ -125,8 +126,17 @@ const escenaDe = (f) => {
   if (f.paso) { const dz = f.paso[0], dx = f.paso[1] || 0; flecha(S.foot_r.p.x - 0.24 - dx, S.foot_r.p.z - dz, S.foot_r.p.x - 0.24, S.foot_r.p.z, dos ? 2 : 1); }
   if (f.cruz) { const c = S.pelvis.p; for (const [x, z] of [[0, 0.7], [0, -0.7], [0.62, 0], [-0.62, 0]]) flecha(c.x + x * 0.55, c.z + z * 0.55, c.x + x, c.z + z, 1); }
   if (f.giro) { const b = S['ball_' + f.giro].p; const lado = f.giro === 'l' ? 1 : -1; const pts = []; for (let i = 0; i <= 20; i += 1) { const a = (-40 + i * 8) * RAD * lado; pts.push(V(b.x + Math.sin(a) * 0.2 * lado, 0.02, b.z - Math.cos(a) * 0.2)); } const c = new THREE.CatmullRomCurve3(pts), mat = tinta(NARANJA, 1); marcas.add(new THREE.Mesh(new THREE.TubeGeometry(c, 40, 0.012, 8), mat)); const n = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.085, 16), mat); n.position.copy(pts[20]); n.quaternion.setFromUnitVectors(V(0, 1, 0), c.getTangent(1)); marcas.add(n); }
+  if (f.u) { // el camino de la cabeza en la media luna, por encima de ella
+    const h = [0.5, 0.8, 1.19].map((q) => resuelve(pose({ x: 'mld', q })).head.p.clone().add(V(0, 0.2, 0))), [s, b, e] = h, bajo = b.y - 0.02;
+    const c = new THREE.CatmullRomCurve3([s, V(s.x - 0.01, (s.y + bajo) / 2, s.z), V((s.x * 2 + b.x) / 3, bajo + 0.02, b.z), V(b.x, bajo, b.z), V((e.x * 2 + b.x) / 3, bajo + 0.02, b.z), V(e.x + 0.01, (e.y + bajo) / 2, e.z), e]);
+    const mat = new THREE.MeshBasicMaterial({ color: NARANJA, depthTest: false, toneMapped: false }), tubo = new THREE.Mesh(new THREE.TubeGeometry(c, 60, 0.012, 10), mat), punta = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.1, 20), mat);
+    punta.position.copy(e); punta.quaternion.setFromUnitVectors(V(0, 1, 0), c.getTangent(1)); tubo.renderOrder = punta.renderOrder = 3; marcas.add(tubo, punta);
+  }
+  for (const [x1, z1, x2, z2] of f.flechas || []) flecha(x1, z1, x2, z2);
   if (f.viene) flecha(-0.3, d + 0.12, -0.3, d - 0.34, 2);
-  for (const [x, hueso, de] of f.rastros || []) rastro(x, hueso, f.paso ? f.paso[0] : 0, de);
+  for (const [x, hueso, de, hasta] of f.rastros || []) rastro(x, hueso, f.paso ? f.paso[0] : 0, de, hasta);
+  // la escalera del suelo, desde un poco antes del pie de delante
+  if (f.escalera) { const mat = tinta(BLANCO, 0.55), raya = (x, z, w, l) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, l), mat); o.rotation.x = -Math.PI / 2; o.position.set(x, 0.002, z); marcas.add(o); }; for (const x of [-0.09, 0.31]) raya(x, 0.74, 0.014, 0.72); for (const z of [0.38, 0.62, 0.86, 1.1]) raya(0.11, z, 0.4, 0.014); }
   for (const [hueso, radio, sube = 0, color] of f.aros || []) aro(S[hueso].p.clone().add(V(0, sube, 0)), radio, color);
   for (const [hueso, radio, sube = 0] of f.arosEl || []) aro(suyo[hueso].p.clone().applyAxisAngle(V(0, 1, 0), Math.PI).add(V(0, sube, d)), radio);
   const v = { ...VISTAS[f.vista || (dos ? 'lado' : 'tres')] };
@@ -134,6 +144,7 @@ const escenaDe = (f) => {
   // centrada en lo que ocupa de lado a lado: con el brazo o la pierna estirados, no se salen
   const X = V(Math.cos(v.a * RAD), 0, Math.sin(v.a * RAD)), centro = V(S.pelvis.p.x, v.y || 0.81, S.pelvis.p.z + 0.02);
   if (!v.lejos) { const xs = ['head', 'hand_l', 'hand_r', 'lowerarm_l', 'lowerarm_r', 'foot_l', 'foot_r', 'ball_l', 'ball_r', 'calf_l', 'calf_r'].map((h) => S[h].p.dot(X)), a = Math.min(...xs), b = Math.max(...xs); centro.addScaledVector(X, (a + b) / 2 - centro.dot(X)); v.lejos = 4.7 * Math.max(1, (b - a + 0.34) / 1.45); }
+  if (f.escalera) { centro.z += 0.2; v.lejos = 5.7; }
   return { S, a: v.a, e: v.e, lejos: f.lejos || v.lejos, centro, w: 400, h: 520 };
 };
 window.foto = (cual) => {
