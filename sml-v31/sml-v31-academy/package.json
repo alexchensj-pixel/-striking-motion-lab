@@ -12,7 +12,7 @@
     "test:grupos": "node --test server/grupos.test.mjs",
     "test:mi-sml-auth": "node --test server/miSmlAuth.test.mjs",
     "test:mi-sml-airtable": "node --test server/miSmlAirtable.test.mjs",
-    "test:mi-sml-all": "npm run test:mi-sml && npm run test:mi-sml-auth && npm run test:mi-sml-airtable && npm run test:mi-sml-routines && npm run test:academy && npm run test:academy-progress && npm run test:alumno && npm run test:combat && npm run test:reserva && npm run test:grupos && npm run test:clase && npm run test:entrenador && npm run test:entreno",
+    "test:mi-sml-all": "npm run test:mi-sml && npm run test:mi-sml-auth && npm run test:mi-sml-airtable && npm run test:mi-sml-routines && npm run test:academy && npm run test:academy-progress && npm run test:alumno && npm run test:combat && npm run test:reserva && npm run test:grupos && npm run test:clase && npm run test:entrenador && npm run test:entreno && npm run test:arsenal",
     "test:mi-sml-routines": "node --test server/miSmlRutinas.test.mjs",
     "test:academy": "node --test server/academyContent.test.mjs",
     "test:academy-progress": "node --test server/academyProgress.test.mjs",
@@ -20,6 +20,7 @@
     "test:combat": "node --test server/combatMoves.test.mjs",
     "test:clase": "node --test server/miSmlClase.test.mjs server/miSmlClaseMunecos.test.mjs",
     "test:entrenador": "node --test server/miSmlEntrenador.test.mjs server/miSmlJuntos.test.mjs",
+    "test:arsenal": "node --test server/arsenal.test.mjs",
     "test:entreno": "node --test server/miSmlEntreno.test.mjs"
   },
   "dependencies": {

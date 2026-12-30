@@ -157,7 +157,7 @@ function caminoDelCodo(tuya, desde, dura, resuelve) {
 
 // Dónde le da cada golpe: qué parte del cuerpo tuyo y en qué manoplas suyas.
 const DA = { 1: ['mano', 'l'], 3: ['mano', 'l'], upi: ['mano', 'l'], 2: ['mano', 'r'], crd: ['mano', 'r'], up: ['mano', 'r'], teep: ['planta', 'l'], low: ['espinilla', 'r', 0.76], mid: ['espinilla', 'r'], dev: ['espinilla', 'l'], rod: ['rodilla', 'r'] }; // con la espinilla, a qué altura: de la rodilla (0) al tobillo (1)
-const GRUESO = { mano: 0.076, espinilla: 0.046, rodilla: 0.062, planta: 0.018 }; // del hueso (o del centro del guante) a lo que toca
+const GRUESO = { mano: 0.076, codo: 0.05, espinilla: 0.046, rodilla: 0.062, planta: 0.018 }; // del hueso (o del centro del guante) a lo que toca
 const APOYA = { mid: -0.44, dev: -0.44, low: -0.40, rod: -0.50, 3: -0.14, upi: -0.14 }; // cuándo está ya en su sitio nuevo el primer pie; en los demás, a la vez que llega el golpe
 // Los sitios donde le das, vistos desde él: el centro de la manopla, el escudo a la altura del muslo o el centro del peto. De cada uno, dónde está y hacia dónde mira.
 function dianas({ peto, manos }, s, resuelve) {
@@ -166,9 +166,10 @@ function dianas({ peto, manos }, s, resuelve) {
 }
 const enSitio = (canal, v, z) => (canal === 'pelvis' ? [v[0], v[1], v[2] + z] : v[0] === 's' ? [v[0], [v[1][0], v[1][1] + z], ...v.slice(2)] : v[1] === 'm' ? [v[0], v[1], [v[2][0], v[2][1], v[2][2] + z], v[3]] : v[0] === 'm' ? [v[0], [v[1][0], v[1][1], v[1][2] + z]] : v);
 
+// `rival` y `mas`: en vez del entrenador con manoplas, otra persona que recibe, y golpes que no están en las lecciones (Academy/arsenal).
 // El combo entero, con los dos. `resuelve`: el cálculo de cuerpo.js. `centro`: dónde queda el centro del guante desde la muñeca. `ritmo`: 1 es el normal; más, más lento.
-export function combina(piezas, { resuelve, centro, ritmo: r = 1 }) {
-  const el = repeticion(piezas, { ritmo: r, lado: true }), pistas = Object.fromEntries(CANALES.map((c) => [c, [[-1, G[c]]]])); let raiz = 0, vuelta = null; // `raiz`: cuánto te has acercado
+export function combina(piezas, { resuelve, centro, ritmo: r = 1, rival, lejos = LEJOS, mas = {} }) {
+  const hace = { ...HACE, ...mas.hace }, da = { ...DA, ...mas.da }, el = rival ? rival(piezas, r) : repeticion(piezas, { ritmo: r, lado: true }), pistas = Object.fromEntries(CANALES.map((c) => [c, [[-1, G[c]]]])); let raiz = 0, vuelta = null; // `raiz`: cuánto te has acercado
   // Un golpe sale del anterior: si no da tiempo, el cuerpo no vuelve antes a la guardia. `desde`: cuándo empieza a moverse para el nuevo.
   const junta = (canal, nuevas, desde) => {
     const k = pistas[canal], ultima = k[k.length - 1], brazo = /mano|codo|pron|encoge/.test(canal), enGuardia = (c) => JSON.stringify(c[1]) === JSON.stringify(G[canal]);
@@ -180,26 +181,27 @@ export function combina(piezas, { resuelve, centro, ritmo: r = 1 }) {
     if (van.length && van[0][0] - fin[0] > tarda + 0.06) k.push([van[0][0] - tarda, fin[1]]); // hasta que le toca, ni la mano se va de la oreja ni el cuerpo se adelanta
     k.push(...van);
   };
-  const toca = (S, parte, l, donde = 0.66) => { if (parte === 'mano') return S[`hand_${l}`].p.clone().add(V(centro[`hand_${l}`]).applyQuaternion(S[`hand_${l}`].q)); if (parte === 'planta') return S[`ball_${l}`].p.clone(); const ro = S[`calf_${l}`].p; return parte === 'rodilla' ? ro.clone() : ro.clone().lerp(S[`foot_${l}`].p, donde); };
+  const toca = (S, parte, l, donde = 0.66) => { if (parte === 'mano') return S[`hand_${l}`].p.clone().add(V(centro[`hand_${l}`]).applyQuaternion(S[`hand_${l}`].q)); if (parte === 'codo') return S[`lowerarm_${l}`].p.clone(); if (parte === 'planta') return S[`ball_${l}`].p.clone(); const ro = S[`calf_${l}`].p; return parte === 'rodilla' ? ro.clone() : ro.clone().lerp(S[`foot_${l}`].p, donde); };
 
   piezas.forEach((x, i) => {
-    const golpe = el.golpes[i], { t } = golpe, antes = raiz, claves = structuredClone(HACE[x]?.(i ? !['2', 'crd', 'up'].includes(piezas[i - 1]) : true) || {}); let hacia = raiz;
+    const golpe = el.golpes[i], { t } = golpe, antes = raiz, claves = structuredClone(hace[x]?.(i ? !['2', 'crd', 'up'].includes(piezas[i - 1]) : true) || {}); let hacia = raiz;
     if (x === 'fuera') hacia = raiz - 0.44; if (x === 'entra') hacia = raiz + 0.26;
-    if (DA[x]) { // cuánto hay que acercarse, y hacia dónde va la mano o el pie para dar justo en su sitio
-      const [parte, l, donde] = DA[x], s = postura(el.en(t), 0), meta = V([0, 0, 0]), n = V([0, 0, 0]), mano = parte === 'mano', canal = `${mano ? 'mano' : 'pie'}_${l}`;
-      const sitios = dianas(golpe, s, resuelve); for (const [c, h] of sitios) { meta.add(V([-c.x, c.y, LEJOS - c.z])); n.add(V([-h.x, h.y, -h.z])); } meta.divideScalar(sitios.length); n.normalize(); meta.addScaledVector(n, GRUESO[parte]);
+    if (da[x]) { // cuánto hay que acercarse, y hacia dónde va la mano o el pie para dar justo en su sitio
+      const [parte, l, donde] = da[x], s = !rival && postura(el.en(t), 0), meta = V([0, 0, 0]), n = V([0, 0, 0]), mano = parte === 'mano', codo = parte === 'codo', canal = `${mano ? 'mano' : 'pie'}_${l}`;
+      const sitios = rival ? el.diana(i) : dianas(golpe, s, resuelve); for (const [c, h] of sitios) { meta.add(V([-c.x, c.y, lejos - c.z])); n.add(V([-h.x, h.y, -h.z])); } meta.divideScalar(sitios.length); n.normalize(); meta.addScaledVector(n, GRUESO[parte]);
       const P = Object.fromEntries(CANALES.map((c) => { const v = (claves[c]?.find(([q]) => q >= -0.05) || [0, G[c]])[1]; return [c, /mano|pie/.test(c) ? [[1, ...structuredClone(v)]] : structuredClone(v)]; }));
       const mueve = (z) => { for (const c of CANALES) if (/mano|pie/.test(c)) P[c] = [[1, ...enSitio(c, P[c][0].slice(1), z)]]; P.pelvis = enSitio('pelvis', P.pelvis, z); }, error = () => meta.clone().sub(toca(resuelve(enLaOreja({ ...P })), parte, l, donde)), falta = error().z;
       let lean = 0; if (!mano || Math.abs(falta - raiz) > 0.13) hacia = falta; mueve(hacia); if (mano) { lean = Math.max(-0.09, Math.min(0.09, (falta - hacia) * 0.8)); P.pelvis = enSitio('pelvis', P.pelvis, lean); } // con las manos, si falta poco basta con echar el cuerpo; con las piernas, el paso es exacto
-      const de = P[canal][0][mano ? 2 : 3], inicio = [...de], h0 = hacia; for (let j = 0; j < 16; j += 1) { const f = error(), p = P[canal][0][mano ? 2 : 3]; if (!mano) resuelve(enLaOreja({ ...P }))[`foot_${l}`].p.toArray().forEach((v, q) => { p[q] = v; }); p[0] += f.x; p[1] += f.y; if (!mano) { mueve(f.z); hacia += f.z; } else if (j < 8) p[2] += f.z; else { P.pelvis = enSitio('pelvis', P.pelvis, f.z); lean += f.z; } }
+      if (codo) { for (let j = 0; j < 6; j += 1) { const f = error().z; mueve(f); hacia += f; } golpe.falla = Math.abs(error().z); } // el codo va pegado al cuerpo: lo que se acerca es el cuerpo
+      else { const de = P[canal][0][mano ? 2 : 3], inicio = [...de], h0 = hacia; for (let j = 0; j < 16; j += 1) { const f = error(), p = P[canal][0][mano ? 2 : 3]; if (!mano) resuelve(enLaOreja({ ...P }))[`foot_${l}`].p.toArray().forEach((v, q) => { p[q] = v; }); p[0] += f.x; p[1] += f.y; if (!mano) { mueve(f.z); hacia += f.z; } else if (j < 8) p[2] += f.z; else { P.pelvis = enSitio('pelvis', P.pelvis, f.z); lean += f.z; } }
       const p = P[canal][0][mano ? 2 : 3], va = [p[0] - inicio[0], p[1] - inicio[1], p[2] - inicio[2] - (hacia - h0)]; golpe.falla = error().length(); if (lean) claves.pelvis = claves.pelvis.map(([q, v]) => [q, q > -0.05 && q < 0.1 ? enSitio('pelvis', v, lean) : v]);
-      claves[canal] = claves[canal].map(([q, v, pasa]) => { const k = q > -0.05 && q < 0.1 ? 1 : q < 0 && q > -0.24 ? 0.5 : 0, w = structuredClone(v), m = w[0] === 'm' ? w[1] : w[1] === 'm' ? w[2] : null; if (m && k) va.forEach((a, j) => { m[j] += a * k; }); return [q, w, pasa]; });
+      claves[canal] = claves[canal].map(([q, v, pasa]) => { const k = q > -0.05 && q < 0.1 ? 1 : q < 0 && q > -0.24 ? 0.5 : 0, w = structuredClone(v), m = w[0] === 'm' ? w[1] : w[1] === 'm' ? w[2] : null; if (m && k) va.forEach((a, j) => { m[j] += a * k; }); return [q, w, pasa]; }); }
     }
     // Si cambia de sitio, da el paso: hacia delante, primero el pie de delante; hacia atrás, primero el de atrás. Al patear, primero el de apoyo.
-    const pierna = DA[x] && DA[x][0] !== 'mano', cambia = Math.abs(hacia - antes) > 0.03, atras = hacia < antes, primero = pierna ? `pie_${DA[x][1] === 'l' ? 'r' : 'l'}` : atras ? 'pie_r' : 'pie_l', segundo = primero === 'pie_l' ? 'pie_r' : 'pie_l';
+    const pierna = da[x] && !['mano', 'codo'].includes(da[x][0]), cambia = Math.abs(hacia - antes) > 0.03, atras = hacia < antes, primero = pierna ? `pie_${da[x][1] === 'l' ? 'r' : 'l'}` : atras ? 'pie_r' : 'pie_l', segundo = primero === 'pie_l' ? 'pie_r' : 'pie_l';
     let llega = APOYA[x] ?? (x === 'teep' ? -0.44 : -0.02), trae = pierna ? 0.12 : 0.24, viaje = [-Math.min(0.5, Math.max(0.32, -llega + 0.1)), 0]; if (x === 'fuera') { llega = -0.03; trae = 0.15; viaje = [-0.24, 0.16]; } if (x === 'entra') { llega = -0.02; trae = 0.18; viaje = [-0.24, 0.12]; }
-    if (!DA[x] && cambia) { claves.pelvis = [...(i && PIEZA[piezas[i - 1]].clase === 'pierna' ? [] : [[viaje[0], G.pelvis]]), [viaje[1], G.pelvis]]; claves[primero] = [[llega, G[primero]]]; claves[segundo] = [[trae, G[segundo]]]; }
-    if (DA[x] && cambia) { claves[primero] ||= [[llega, G[primero]]]; claves[segundo] ||= [[0.02, G[segundo]]]; }
+    if (!da[x] && cambia) { claves.pelvis = [...(i && PIEZA[piezas[i - 1]].clase === 'pierna' ? [] : [[viaje[0], G.pelvis]]), [viaje[1], G.pelvis]]; claves[primero] = [[llega, G[primero]]]; claves[segundo] = [[trae, G[segundo]]]; }
+    if (da[x] && cambia) { claves[primero] ||= [[llega, G[primero]]]; claves[segundo] ||= [[0.02, G[segundo]]]; }
     for (const [canal, k] of Object.entries(claves)) {
       const pie = canal.startsWith('pie'), ultima = k[k.length - 1][0], nuevas = k.map(([q, v, pasa]) => { const z = !cambia ? hacia : pie && v[0] === 's' ? (q >= (canal === primero ? llega : trae) - 1e-6 ? hacia : antes) : antes + (hacia - antes) * suave((q - viaje[0]) / (viaje[1] - viaje[0])), c = [t + q * r, enSitio(canal, v, z), pasa]; c.vuelve = q > 0.10; return c; });
       if (ultima < 0.2) { const g = [t + (cambia && canal === segundo && ultima < trae - 0.1 ? trae : ultima + (TRONCO.has(canal) ? 0.28 : 0.36)) * r, enSitio(canal, G[canal], hacia)]; g.vuelve = true; nuevas.push(g); }
@@ -244,4 +246,4 @@ function planoDe(cuerpos, el, desde) {
   const tras = cuerpos.map((S) => LEJOS - Math.min(...Object.entries(OCUPA).map(([h, m]) => S[h].p.z - m))), suyos = cuerpos.map((_, i) => el.en(desde + i * CADA).pies.r[0] - 0.56), centro = alisa(tras.map((x, i) => (x + suyos[i]) / 2), 24, true);
   const ancho = 2 * Math.max(...centro.map((c, i) => Math.max(tras[i] - c, c - suyos[i]))); return { ancho, centro: (q) => { const x = Math.min(centro.length - 1.001, Math.max(0, (q - desde) / CADA)), i = Math.floor(x); return centro[i] + (centro[i + 1] - centro[i]) * (x - i); } };
 }
-export { aire, alReves, caminoDelCodo, curva, enSitio, G as GUARDIA, HACE, otroLado, pesos, pies, pisa, quieto, respira };
+export { aire, alReves, caminoDelCodo, curva, enSitio, G as GUARDIA, HACE, otroLado, pesos, pies, pisa, quieto, recto, respira };
