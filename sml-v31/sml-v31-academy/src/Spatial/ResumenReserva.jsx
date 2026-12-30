@@ -1,6 +1,6 @@
 import React from 'react';
 import { existingPlans } from '../Data/Programs.js';
-import { planDe, porSemana, queReserva } from '../Data/Reserva.js';
+import { planDe, queReserva, siSigue } from '../Data/Reserva.js';
 
 // TU RESERVA: lo que ha elegido más arriba llega aquí ya puesto, con lo que cuesta ahora y lo que viene después. Se cambia sin volver a subir.
 const precio = (id) => existingPlans.find((p) => p.id === id).precio;
@@ -11,6 +11,7 @@ const Opcion = ({ puesta, onClick, children }) => <button type="button" aria-pre
 
 export default function ResumenReserva({ personas, plan, onCambiar, onGrupos }) {
   const elPlan = planDe(plan);
+  const cuenta = elPlan && siSigue(elPlan);
   const dos = !elPlan && personas === 2;
   return <section className="resumen" aria-label="Qué vas a reservar">
     <h3>Tu reserva</h3>
@@ -26,8 +27,8 @@ export default function ResumenReserva({ personas, plan, onCambiar, onGrupos }) 
       <div><dt>Reservas</dt><dd><strong>{queReserva({ plan, personas })}</strong>60 minutos, {dos ? 'los dos conmigo' : 'tú y yo solos'}</dd></div>
       <div><dt>Cuesta</dt><dd><strong>{dos ? DOS : SESION}{'\u00a0'}€</strong>Ahora no pagas nada</dd></div>
       <div><dt>Después</dt><dd>{elPlan
-        ? <><strong>{elPlan.precio}{'\u00a0'}€ al mes, si sigues</strong>{porSemana(elPlan)}. El primer mes, {elPlan.precio - SESION}{'\u00a0'}€: te descuento esta sesión</>
-        : <><strong>Nada más</strong>{dos ? 'Sin permanencia' : `Si sigues con un plan, te descuento estos ${SESION}\u00a0€`}</>}</dd></div>
+        ? <><strong>Si sigues, {cuenta.resto}{'\u00a0'}€ más</strong>y te quedan {cuenta.quedan} sesiones. {elPlan.nombre} son {elPlan.precio}{'\u00a0'}€ al mes por {cuenta.total} sesiones, y esta ya es la primera</>
+        : <><strong>Nada más</strong>{dos ? 'Sin permanencia' : 'Si sigues con un plan, esta sesión ya cuenta como la primera y pagas solo la diferencia'}</>}</dd></div>
     </dl>
     <p>¿Prefieres un grupo? Tiene sus propios horarios. <a href="#grupos" onClick={onGrupos}>Ver grupos</a></p>
   </section>;

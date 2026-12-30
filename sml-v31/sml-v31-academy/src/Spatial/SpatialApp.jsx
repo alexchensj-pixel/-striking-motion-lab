@@ -507,7 +507,7 @@ function App() {
           <Modalidad activa={activeService === 'parejas'}>
             <article className="format-detail-card">
               <div className="format-detail-media"><img src={fotosSesion.parejas[0].src} width={fotosSesion.parejas[0].width} height={fotosSesion.parejas[0].height} alt="Sesión de entrenamiento en pareja" loading="lazy"/><span>ENTRENAMIENTO COMPARTIDO · 2 PERSONAS</span></div>
-              <div className="format-detail-copy"><p className="eyebrow">ENTRENAMIENTO COMPARTIDO</p><h3>Entrenad juntos.</h3><div className="format-service-price">{money(coupleFormat.precio)} <span>/ persona / sesión</span></div><p>{coupleFormat.texto}</p><a className="format-detail-cta" href="#calendario" onClick={(event) => irAlCalendario(event, { dos: true })}>Reservar para dos · {money(coupleFormat.precio * 2)} <span>↗︎</span></a><small>Sin permanencia · cambios con 24 h de antelación. Los 35{'\u00a0'}€ de una sesión individual no se descuentan en este formato.</small></div>
+              <div className="format-detail-copy"><p className="eyebrow">ENTRENAMIENTO COMPARTIDO</p><h3>Entrenad juntos.</h3><div className="format-service-price">{money(coupleFormat.precio)} <span>/ persona / sesión</span></div><p>{coupleFormat.texto}</p><a className="format-detail-cta" href="#calendario" onClick={(event) => irAlCalendario(event, { dos: true })}>Reservar para dos · {money(coupleFormat.precio * 2)} <span>↗︎</span></a><small>Sin permanencia · cambios con 24 h de antelación. La sesión individual de 35{'\u00a0'}€ solo cuenta para los planes individuales.</small></div>
             </article>
           </Modalidad>
           <Modalidad activa={activeService === 'grupos'}>

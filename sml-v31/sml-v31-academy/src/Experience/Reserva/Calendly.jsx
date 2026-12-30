@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { site, waLink } from "../../Data/Content.js";
 import { existingPlans } from "../../Data/Programs.js";
-import { PARTES, SIEMPRE, SITIOS, lugarElegido, notaReserva, planDe, queReserva, porSemana } from "../../Data/Reserva.js";
+import { PARTES, SIEMPRE, SITIOS, lugarElegido, notaReserva, planDe, queReserva, siSigue, porSemana } from "../../Data/Reserva.js";
 import { paso as contar } from "../../Data/visita.js";
 import { cargar, claveDia, cuando, DIA, diaTexto, MADRID, mediodia, mesTexto, porDia, unaPorHora } from "./horas.js";
 import "./Calendly.css";
@@ -149,7 +149,7 @@ function Calendario({ elegidas, onPersonas, plan, onPlan, barrio = "", hora, alu
   return (
     <section className="sml-booking" aria-label="Calendario de reserva">
       {!conResumen && personas === 2 && !reservado && <p className="sml-booking__dos">Reserva para dos personas · {PRECIO[2]} € en total</p>}
-      {!conResumen && elPlan && !reservado && <div className="sml-booking__dos"><div className="sml-booking__chosen"><strong>Plan {elPlan.nombre} · {elPlan.precio}{"\u00a0"}€/mes</strong><button type="button" aria-label={`Quitar el plan ${elPlan.nombre} y reservar solo la sesión`} onClick={() => onPlan(null)}>Quitar</button></div><p>{porSemana(elPlan)}. Empiezas con esta primera: {PRECIO[1]}{"\u00a0"}€ que te descuento del primer mes.</p></div>}
+      {!conResumen && elPlan && !reservado && <div className="sml-booking__dos"><div className="sml-booking__chosen"><strong>Plan {elPlan.nombre} · {elPlan.precio}{"\u00a0"}€/mes</strong><button type="button" aria-label={`Quitar el plan ${elPlan.nombre} y reservar solo la sesión`} onClick={() => onPlan(null)}>Quitar</button></div><p>{porSemana(elPlan)}. Empiezas con esta primera: {PRECIO[1]}{"\u00a0"}€. Si sigues, ya cuenta como una de tus {siSigue(elPlan).total} sesiones y pagas la diferencia.</p></div>}
       <div className="sml-booking__layout">
         <div className="sml-booking__calendar">
           <div className="sml-booking__month">
@@ -212,7 +212,7 @@ function Calendario({ elegidas, onPersonas, plan, onPlan, barrio = "", hora, alu
 
           {reservado && <div className="sml-booking__success" role="status">
             <h3>Reserva hecha{reservado.name ? `, ${reservado.name.split(" ")[0]}` : ""}.</h3>
-            <p><strong>{mayuscula(cuando(reservado.start))}</strong>{reservado.lugar}{reservado.personas === 2 && <><br />Para dos personas · {PRECIO[2]}{"\u00a0"}€ en total</>}{reservado.plan && <><br />Plan {planDe(reservado.plan).nombre} apuntado: si sigues, estos {PRECIO[1]}{"\u00a0"}€ te los descuento del primer mes.</>}</p>
+            <p><strong>{mayuscula(cuando(reservado.start))}</strong>{reservado.lugar}{reservado.personas === 2 && <><br />Para dos personas · {PRECIO[2]}{"\u00a0"}€ en total</>}{reservado.plan && <><br />Plan {planDe(reservado.plan).nombre} apuntado: esta ya cuenta como la primera. Si sigues, pagas {siSigue(planDe(reservado.plan)).resto}{"\u00a0"}€ más y te quedan {siSigue(planDe(reservado.plan)).quedan} sesiones.</>}</p>
             <ul>
               <li>Voy yo, con todo el material. Tú, ropa cómoda y agua.</li>
               <li>{prueba || `Te llega la confirmación a ${reservado.email}.`}</li>

@@ -24,7 +24,7 @@ export const waLink = (msg) => `https://wa.me/${site.whatsapp}${msg ? `?text=${e
 
 // Frases ya aprobadas que estaban repetidas en Chen y en la FAQ. Se definen una sola vez para poder usarlas
 // en el momento en que el cliente necesita entenderlas (Scene 03, Scene 04, FAQ) sin reescribirlas.
-export const evaluacionInicialTexto = 'Empiezas con la Evaluación inicial: sesión presencial y privada (35 €). Sirve para analizar tu punto de partida y construir tu plan a medida. Si después contratas un plan mensual, los 35 € se descuentan del primer mes.';
+export const evaluacionInicialTexto = 'Empiezas con la Evaluación inicial: sesión presencial y privada (35 €). Sirve para analizar tu punto de partida y construir tu plan a medida. Si después contratas un plan mensual, cuenta como su primera sesión y pagas solo la diferencia.';
 export const materialTexto = 'El material necesario para las sesiones lo aporta Striking Motion Lab: no necesitas comprar nada para empezar.';
 
 // --- 01 Entrada ---
@@ -47,7 +47,7 @@ export const hero = {
   subtitulo: 'Empieza desde cero, sin presión y sin tener que demostrar nada a nadie.',
   entrada: 'Sesiones individuales en tu zona de Madrid y grupos reducidos de Muay Thai, boxeo y kickboxing. El material lo llevo yo.',
   sinExperiencia: '¿Nunca has entrenado? No necesitas experiencia ni estar en forma: empezamos desde tu nivel.',
-  notaReserva: '60 minutos solo contigo. Si sigues con un plan mensual, te descuento los 35 € del primer mes.',
+  notaReserva: '60 minutos solo contigo. Si sigues con un plan mensual, ya cuenta como tu primera sesión y pagas solo la diferencia.',
   confianza: '3.º en la Copa de España 2025 de K1 (−57 kg) · Licencia federativa FEKM',
   // Sin uso en pantalla. Reescrito: la web no recomienda disciplina automáticamente.
   texto: 'Entrenamiento privado de deportes de contacto en Madrid.',
@@ -283,7 +283,7 @@ export const evaluacionInicial = {
   titulo: 'Evaluación inicial · sesión privada',
   precio: '35 €',
   texto: 'Una primera sesión privada para conocerte, observar cómo te mueves y entender qué necesitas.',
-  nota: 'Si continúas con un plan mensual, los 35 € se descuentan del primer pago mensual.',
+  nota: 'Si continúas con un plan mensual, cuenta como su primera sesión y pagas solo la diferencia.',
   cta: 'Reservar evaluación',
   ctaMas: 'Quiero saber más',
   // Contexto que se despliega con «Quiero saber más»: los mismos pasos del método aplicados a la primera sesión.
@@ -354,7 +354,7 @@ export const reserva = {
   despues: [
     ['Antes', 'Eliges día, hora y sitio: tu casa, un parque o donde te venga bien en Madrid. Te llega la confirmación al correo y no hay nada más que hacer. Solo trae ropa cómoda y agua.'],
     ['Durante', '60 minutos a tu ritmo. Veo cómo te mueves, trabajamos los fundamentos y te corrijo en el momento.'],
-    ['Después', 'Te digo qué mejorar y cómo seguir. Si contratas un plan mensual, te descuento los 35 € del primer mes. Si no, no hay ningún compromiso.'],
+    ['Después', 'Te digo qué mejorar y cómo seguir. Si contratas un plan mensual, esta sesión ya cuenta como la primera y pagas solo la diferencia. Con el de 4 sesiones, te quedan 3. Si no, no hay ningún compromiso.'],
   ],
 };
 
@@ -370,7 +370,7 @@ export const faq = [
   { q: '¿Y si no sé qué disciplina elegir?', a: 'No necesitas saberlo. En la primera sesión vemos tu nivel y lo que buscas, y te oriento entre boxeo, kickboxing, K1 y Muay Thai.' },
   { q: '¿Cómo funciona la reserva?', a: 'Todo en la web. Para una sesión individual o en pareja eliges día, hora y sitio, y confirmas. Para un plan mensual, eliges el plan y reservas igual tu primera sesión. Para un grupo, eliges el día y te apuntas. No hace falta que me escribas. Si ninguna hora te encaja, debajo del calendario me dices qué días puedes: ves las que tengo libres o te busco una. El pago de la sesión se gestiona aparte, no online.' },
   { q: '¿Y si no puedo ir?', a: 'Lo cambias tú en la web, con 24 horas de antelación. En una sesión individual o en pareja, con el enlace para cambiar la hora que te sale al reservar. En un grupo, entra en tu plaza y elige otro día o déjala libre.' },
-  { q: '¿Cómo sé qué plan elegir?', a: 'No hace falta decidirlo antes de empezar. Después de tu primera sesión te oriento sobre el plan que mejor encaja contigo, y siempre puedes cambiar de plan más adelante. Los 35 € de esa sesión se descuentan del primer mes.' },
+  { q: '¿Cómo sé qué plan elegir?', a: 'No hace falta decidirlo antes de empezar. Después de tu primera sesión te oriento sobre el plan que mejor encaja contigo, y siempre puedes cambiar de plan más adelante. Esa sesión ya cuenta como la primera del plan: pagas solo la diferencia. Por ejemplo, en Arsenal (110 € por 4 sesiones) te quedarían 3 sesiones y 75 € por pagar.' },
 ];
 
 export const empresas = {

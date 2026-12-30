@@ -30,7 +30,7 @@ export default function Tarifas({ onSesion, onPlan }) {
         <p className="tarifa__precio"><b>{euros(p.precio)}</b><small>/ mes · {euros(p.precio / (p.sesionesSemana * 4))} la clase</small></p>
         <a href="#calendario" onClick={(event) => onPlan(event, p.id)} aria-label={`Empezar con ${p.nombre}, ${euros(p.precio)} al mes`}>Empezar</a>
       </article>)}
-      <p className="tarifas__nota">Todos empiezan con una sesión de {euros(suelta.precio)}, que te descuento del primer mes. Sin permanencia · cambios con 24{'\u00a0'}h.</p>
+      <p className="tarifas__nota">Empiezas con una sesión de {euros(suelta.precio)}. Si sigues, ya cuenta como la primera del plan y pagas solo la diferencia. Sin permanencia · cambios con 24{'\u00a0'}h.</p>
     </div>
   </div>;
 }

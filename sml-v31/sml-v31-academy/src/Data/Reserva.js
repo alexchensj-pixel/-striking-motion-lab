@@ -31,5 +31,8 @@ export const notaReserva = ({ alumno, plan, personas, donde, sitio, telefono }) 
   telefono && `Teléfono: ${telefono}`,
 ].filter(Boolean).join(' · ');
 
+// La primera sesión ya es una de las del plan: si sigue, se paga solo la diferencia y quedan las demás. No es un descuento: el mes cuesta lo mismo.
+const sesionSuelta = existingPlans.find((p) => p.id === '1-1').precio;
+export const siSigue = (plan) => { const total = plan.sesionesSemana * 4; return { total, quedan: total - 1, resto: plan.precio - sesionSuelta }; };
 // Lo que se está contratando, con las mismas palabras en el resumen, en el formulario y en la confirmación.
 export const queReserva = ({ plan, personas }) => (planDe(plan) ? `Primera sesión del plan ${planDe(plan).nombre}` : personas === 2 ? 'Sesión para dos' : 'Sesión individual');
