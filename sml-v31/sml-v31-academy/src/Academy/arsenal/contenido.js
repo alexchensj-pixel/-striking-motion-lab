@@ -31,5 +31,5 @@ export const MOVILIDAD = {
 export const PARTES = [
   { id: 'codos', pestana: '7 codos', titulo: 'Los 7 codos del Muay Thai', texto: 'Míralos uno a uno. La línea es el camino del codo y el aro, el punto con el que golpeas.' },
   { id: 'combos', pestana: '5 combos', titulo: '5 combos para empezar', texto: 'Primero despacio y después a su ritmo. En cada golpe, a dónde va: cara, cuerpo o pierna.' },
-  { id: 'movilidad', pestana: 'Movilidad de cadera', titulo: 'Movilidad de cadera para patear', texto: 'Una rutina seguida, a los dos lados, para hacer en casa sin material. Repítela dos o tres veces.' },
+  { id: 'movilidad', pestana: 'Movilidad de cadera', titulo: 'Rutina de cadera, a los dos lados', texto: 'Siete movimientos seguidos para que la patada suba. En casa y sin material. Repítela dos o tres veces.' },
 ];

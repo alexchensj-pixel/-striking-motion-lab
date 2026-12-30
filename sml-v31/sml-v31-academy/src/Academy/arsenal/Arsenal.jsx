@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CODOS, COMBOS, MOVILIDAD, PARTES } from './contenido.js';
 import { FLUJO, flujo } from './posturas.js';
+import './arsenal.css';
 
 const dos = (n) => String(n).padStart(2, '0');
 const quieto = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,15 +51,15 @@ export default function Arsenal({ parte, irA, volver }) {
 
   const elige = (i) => {
     if (movil) q.current = CUANDO[i].t + 0.01; else { q.current = 0; vuelta.current = 0; setSigue(false); }
-    setN(i); setAnda(true); const { top } = escenario.current.getBoundingClientRect(); if (top < 0) window.scrollTo({ top: window.scrollY + top - 12, behavior: quieto() ? 'auto' : 'smooth' });
+    setN(i); setAnda(true); if (escenario.current.getBoundingClientRect().top < 60) escenario.current.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' }); // debajo de las pestañas de Mi SML
   };
   const agarra = useRef(null);
   const girar = { onPointerDown: (e) => { agarra.current = e.clientX; e.currentTarget.setPointerCapture?.(e.pointerId); }, onPointerMove: (e) => { if (agarra.current === null) return; escena.current?.gira((e.clientX - agarra.current) * 0.5); agarra.current = e.clientX; }, onPointerUp: () => { agarra.current = null; }, onPointerCancel: () => { agarra.current = null; } };
   const subtitulo = useMemo(() => (parte === 'codos' ? actual.nombre : parte === 'combos' ? actual.golpes.join(' + ') : 'Los dos lados'), [parte, actual]);
 
   return <section className="academy__program arsenal">
-    <button type="button" className="academy__back" onClick={volver}>← Academy</button>
-    <nav className="arsenal__partes" aria-label="Arsenal">{PARTES.map((p) => <button key={p.id} type="button" aria-current={p.id === parte ? 'page' : undefined} onClick={() => irA(p.id)}>{p.pestana}</button>)}</nav>
+    <button type="button" className="academy__back" onClick={volver}>← Volver al temario</button>
+    <nav className="arsenal__partes" aria-label="Arsenal">{PARTES.map((p) => <button key={p.id} type="button" aria-current={p.id === parte ? 'page' : undefined} onClick={() => irA(p)}>{p.pestana}</button>)}</nav>
     <header className="arsenal__cabecera"><h1>{titulo}</h1><p>{texto}</p></header>
     <div className="arsenal__cuerpo">
       <div className="arsenal__escena" ref={escenario}>

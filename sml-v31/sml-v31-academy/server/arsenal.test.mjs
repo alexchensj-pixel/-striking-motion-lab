@@ -36,3 +36,6 @@ test('la rutina: nada atraviesa el suelo y acaba como empieza', () => {
   for (let q = 0; q < x.dura; q += 0.05) { const S = resuelve(x.en(q, 0).tu); enteros(S, `cadera ${q.toFixed(2)}`); for (const [h, m] of Object.entries(MINIMO)) assert.ok(S[h].p.y > m, `${h} atraviesa el suelo en ${q.toFixed(2)}: ${S[h].p.y.toFixed(3)}`); }
   const a = resuelve(x.en(0, 0).tu), b = resuelve(x.en(x.dura - 0.001, 0).tu); for (const h of ['head', 'hand_l', 'hand_r', 'foot_l', 'foot_r']) assert.ok(a[h].p.distanceTo(b[h].p) < 0.03, h);
 });
+test('se abre desde «Aprender» con su nombre, sin chocar con ninguna lección', async () => {
+  const { LECCIONES } = await import('../src/Academy/lecciones.js'); const nombres = LECCIONES.map((l) => l.title.toLocaleLowerCase('es')); for (const p of PARTES) assert.ok(!nombres.includes(p.titulo.toLocaleLowerCase('es')), p.titulo);
+});

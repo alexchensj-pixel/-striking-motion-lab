@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { waLink } from '../Data/Content.js';
 import heroLab from '../Assets/Images/hero-lab.webp';
 import stillMuayThai from '../Assets/Images/still-muay-thai.jpg';
@@ -7,14 +7,11 @@ import { useProgreso } from './progreso.js';
 import Comparacion from './Comparacion.jsx';
 import Programa from './Programa.jsx';
 import Leccion from './Leccion.jsx';
-import { PARTES } from './arsenal/contenido.js';
 import './academia.css';
 import './mejoras.css';
-import './arsenal/arsenal.css';
 
-const Arsenal = lazy(() => import('./arsenal/Arsenal.jsx'));
 
-const INICIO = '/academia'; const TEMARIO = '/academia?view=program'; const ARSENAL = '/academia?view=arsenal&parte=';
+const INICIO = '/academia'; const TEMARIO = '/academia?view=program';
 const minusculas = (texto) => String(texto || '').toLocaleLowerCase('es');
 const INFORMACION = waLink('Hola, quiero información sobre el curso online de Boxeo y Muay Thai para principiantes de SML Academy.');
 
@@ -47,10 +44,9 @@ export default function Academia() {
   const parametros = new URLSearchParams(direccion);
   const pedida = minusculas(parametros.get('lesson'));
   const leccion = pedida ? LECCIONES.find((l) => minusculas(l.title) === pedida) : null;
-  const arsenal = parametros.get('view') === 'arsenal' && !pedida ? PARTES.find((p) => p.id === parametros.get('parte')) || PARTES[0] : null;
-  const vista = leccion ? 'lesson' : arsenal ? 'arsenal' : pedida || parametros.get('view') === 'program' ? 'program' : 'home'; // si la lección no existe, el temario
+  const vista = leccion ? 'lesson' : pedida || parametros.get('view') === 'program' ? 'program' : 'home'; // si la lección no existe, el temario
   useEffect(() => { if (leccion) ver(leccion.clave); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [leccion]);
-  useEffect(() => { document.title = leccion || arsenal ? `${(leccion || arsenal).title || arsenal.titulo} | SML Academy` : 'Curso de boxeo y Muay Thai desde cero | SML Academy'; }, [leccion, arsenal]);
+  useEffect(() => { document.title = leccion ? `${leccion.title} | SML Academy` : 'Curso de boxeo y Muay Thai desde cero | SML Academy'; }, [leccion]);
 
   // Lo primero del curso que falta por hacer. Si no se ha abierto ninguna lección, todavía no se ha empezado.
   const siguiente = LECCIONES.find((l) => l.dia && !completadas.includes(l.clave));
@@ -72,9 +68,6 @@ export default function Academia() {
       </section>
       <section className="academy__section academy__featured"><div className="academy__sectionhead"><p className="academy__eyebrow">EL ENFOQUE · COMPRENDER PARA PRACTICAR</p><p className="academy__muted">SIN EXPERIENCIA PREVIA</p></div><div className="academy__featuregrid"><div className="academy__featureimage"><img src={stillMuayThai} alt="Entrenamiento técnico de Muay Thai"/><span className="academy__imageindex">FUNDAMENTOS · TÉCNICA · MOVIMIENTO</span></div><div className="academy__featurecopy"><p className="academy__eyebrow">DE LO BÁSICO A LA INTEGRACIÓN</p><h2>Entiende qué haces.<br/><em>Y qué debes observar.</em></h2><p>Empieza por la guardia y los desplazamientos. Después estudia los puños, la defensa, las patadas, las rodillas, la movilidad de cadera y la coordinación de apoyos y rotación. Cada lección te explica qué es la técnica, para qué sirve, cuándo se usa y cómo se hace, qué errores evitar y cómo practicarla en casa. Los vídeos te la enseñan en movimiento.</p><div className="academy__stats"><div><strong>{String(SEMANAS.length).padStart(2, '0')}</strong><span>SEMANAS</span></div><div><strong>{TOTAL}</strong><span>LECCIONES</span></div><div><strong>0</strong><span>EXPERIENCIA PREVIA REQUERIDA</span></div></div><div className="academy__heroactions"><button className="academy__button academy__button--accent" onClick={() => ir(TEMARIO)}>Ver temario <span>→</span></button><a className="academy__button" href={INFORMACION} target="_blank" rel="noopener noreferrer">Solicitar información <span>↗︎</span></a></div></div></div></section>
       <Muestra abrir={comun.abrir} />
-      <section className="academy__section"><div className="academy__sectionhead"><p className="academy__eyebrow">ARSENAL DE MUAY THAI · EN 3D</p><p className="academy__muted">MÍRALO, FRÉNALO Y GÍRALO</p></div>
-        <div className="arsenal__puertas">{PARTES.map((p) => <button key={p.id} type="button" onClick={() => ir(ARSENAL + p.id)}><strong>{p.titulo}</strong><span>{p.texto}</span><i>Ver →</i></button>)}</div>
-      </section>
       <section className="academy__section academy__semana"><div className="academy__sectionhead"><p className="academy__eyebrow">ASÍ ES TU SEMANA · A DISTANCIA</p><p className="academy__muted">TRES DÍAS, UNOS 20 MINUTOS</p></div><div className="academy__featurecopy"><h2>No es ver vídeos.<br/><em>Es entrenar.</em></h2><p>Con tu cuenta de Mi SML, cada semana tiene un plan. Sabes qué te toca hoy, lo practicas y compruebas si te sale.</p></div>
         <ol>{SEMANA.map(([que, como], i) => <li key={que}><span>0{i + 1}</span><strong>{que}</strong><p>{como}</p></li>)}</ol>
         <div className="academy__heroactions"><a className="academy__button academy__button--accent" href="/mi-sml">Empezar mi semana <span>→</span></a><a className="academy__button" href="/mi-sml?prueba">Probar las manoplas, sin cuenta <span>→</span></a></div>
@@ -84,7 +77,6 @@ export default function Academia() {
       <footer className="academy__footer"><span>SML ACADEMY</span><span>Boxeo · Muay Thai · Fundamentos técnicos</span><a href="/">Volver a SML ↗︎</a></footer>
     </>}
 
-    {vista === 'arsenal' && <Suspense fallback={<section className="academy__program" aria-busy="true" />}><Arsenal key={arsenal.id} parte={arsenal.id} irA={(id) => ir(ARSENAL + id)} volver={() => ir(INICIO)} /></Suspense>}
     {vista === 'program' && <Programa {...comun} volver={() => ir(INICIO)} />}
     {vista === 'lesson' && <Leccion key={leccion.clave} {...comun} leccion={leccion} />}
     <div className="academy__bottomline"><span>STRIKING MOTION LAB</span><span>CURSO ONLINE · PRINCIPIANTES · DESDE CASA</span></div>
