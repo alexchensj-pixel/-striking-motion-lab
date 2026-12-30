@@ -84,6 +84,17 @@
   to = "/aviso-legal.html"
   status = 200
 
+# El curso ya no tiene página propia: está todo en Mi SML. Lo que venga después (?lesson=…) se conserva.
+[[redirects]]
+  from = "/academia/*"
+  to = "/mi-sml"
+  status = 302
+
+[[redirects]]
+  from = "/academia-next/*"
+  to = "/mi-sml"
+  status = 302
+
 # Los archivos y directorios estáticos existentes se sirven antes de esta regla.
 # Cualquier otra URL inexistente debe devolver un 404 HTTP real.
 [[redirects]]

@@ -1,7 +1,7 @@
 // PÁGINAS LEGALES — Política de Privacidad y Aviso Legal.
 // REGLA: aquí NO se inventa ningún dato legal. Todo lo que SML aún no ha facilitado se queda como PENDIENTE y se
 // muestra resaltado en pantalla. Buscar «COMPLETAR POR SML» en este archivo para ver todo lo que falta.
-// Los tratamientos descritos salen del código real de la web (reserva, formulario de grupos, botones de WhatsApp, Mi SML y SML Academy).
+// Los tratamientos descritos salen del código real de la web (reserva, formulario de grupos, botones de WhatsApp, y Mi SML).
 import { site } from './Content.js';
 
 export const PENDIENTE = '[COMPLETAR POR SML]';
@@ -36,7 +36,7 @@ export const legal = {
           ['Zona de alumnos (Mi SML)', 'Tu cuenta de acceso y lo que tu entrenador registra de tus clases: plan, pagos, informes de cada sesión, análisis de tu técnica y rutinas. Finalidad: que puedas consultar tu seguimiento.'],
           ['Tus vídeos y el entrenador con manoplas (dentro de Mi SML)', 'El vídeo que eliges se analiza en tu propio dispositivo: no se envía ni se guarda en ningún sitio. Solo se guarda lo que ha salido (la fecha, cuánto dura el vídeo, qué se te repite y cuántas veces) y los combos que entrenas. Finalidad: decirte qué corregir, preparar tu siguiente sesión y, si vienes a clase, que tu entrenador lo tenga en cuenta. Puedes borrarlo todo desde la propia página.'],
           ['Entrenador IA (dentro de Mi SML)', 'Lo que le escribes y el perfil que rellenas: disciplina, nivel, objetivo, días, material, cómo estás ese día y, si lo indicas, dolor, lesiones o limitaciones. Finalidad: prepararte la respuesta, que genera una inteligencia artificial. Puedes borrar la conversación y el perfil desde la propia página.'],
-          ['SML Academy', 'Las lecciones que ves y las que marcas como hechas. Finalidad: que sigas donde lo dejaste. Se guardan en tu dispositivo y, si has entrado con tu cuenta de Mi SML, también en ella.'],
+          ['Curso de Mi SML', 'Las lecciones que ves y las que marcas como hechas. Finalidad: que sigas donde lo dejaste. Se guardan en tu dispositivo y, si has entrado con tu cuenta de Mi SML, también en ella.'],
         ],
       },
       {
@@ -46,8 +46,8 @@ export const legal = {
           'Formulario de grupo reducido y búsqueda de hora: los datos se guardan en Netlify Blobs, para contar las plazas y la demanda de cada zona, y en el registro de contactos de SML en Airtable. Con tu nombre y tu contacto solo los ve tu entrenador, en su panel privado.',
           'Visitas a la web: al salir de la página se envían esos pasos sueltos a Netlify Blobs, sin tu nombre, tu contacto ni tu dirección IP.',
           'WhatsApp: los botones abren WhatsApp con un mensaje ya escrito. No se envía nada hasta que tú pulsas enviar, y el tratamiento posterior en esa aplicación depende de sus propias condiciones.',
-          'Mi SML: el acceso con tu cuenta lo gestiona Auth0. Los datos de tus clases y tu avance en SML Academy se guardan en Airtable (si aprendes a distancia, sin venir a clase, tu avance se guarda en Netlify Blobs). Lo que ha salido en tus vídeos, los combos que entrenas, la conversación con el entrenador IA y su perfil, en Netlify Blobs.',
-          'Entrenador IA: cada vez que le preguntas, tu mensaje, los últimos de la conversación, el perfil, tu avance en SML Academy, lo que ha salido en tus vídeos (el texto, nunca el vídeo) y los combos que entrenas se envían a Google (Gemini) para generar la respuesta.',
+          'Mi SML: el acceso con tu cuenta lo gestiona Auth0. Los datos de tus clases y tu avance en el curso se guardan en Airtable (si aprendes a distancia, sin venir a clase, tu avance se guarda en Netlify Blobs). Lo que ha salido en tus vídeos, los combos que entrenas, la conversación con el entrenador IA y su perfil, en Netlify Blobs.',
+          'Entrenador IA: cada vez que le preguntas, tu mensaje, los últimos de la conversación, el perfil, tu avance en el curso, lo que ha salido en tus vídeos (el texto, nunca el vídeo) y los combos que entrenas se envían a Google (Gemini) para generar la respuesta.',
           'Rutinas: tu entrenador puede preparar el borrador con OpenAI a partir del objetivo, el nivel, las sesiones, el material, el foco técnico y las limitaciones que escribe, sin tu nombre. Lo revisa antes de publicártelo.',
         ],
       },
@@ -56,7 +56,7 @@ export const legal = {
         texto: [`Tu consentimiento, que otorgas marcando la casilla correspondiente antes de enviar cada formulario. Base jurídica adicional (si procede): ${PENDIENTE}`],
       },
       { h: 'Plazo de conservación', texto: [`${PENDIENTE}`] },
-      { h: 'Destinatarios y encargados del tratamiento', texto: [`Proveedores tecnológicos que intervienen según lo descrito arriba (alojamiento y almacenamiento: Netlify; reservas: Calendly; mensajería: WhatsApp; acceso de alumnos: Auth0; registro de contactos, datos de las clases y avance en la Academy: Airtable; entrenador IA: Google; borradores de rutinas: OpenAI). Listado definitivo de encargados y, si procede, transferencias internacionales: ${PENDIENTE}`] },
+      { h: 'Destinatarios y encargados del tratamiento', texto: [`Proveedores tecnológicos que intervienen según lo descrito arriba (alojamiento y almacenamiento: Netlify; reservas: Calendly; mensajería: WhatsApp; acceso de alumnos: Auth0; registro de contactos, datos de las clases y avance en el curso: Airtable; entrenador IA: Google; borradores de rutinas: OpenAI). Listado definitivo de encargados y, si procede, transferencias internacionales: ${PENDIENTE}`] },
       {
         h: 'Tus derechos',
         texto: [`Puedes solicitar el acceso, la rectificación, la supresión, la oposición, la limitación y la portabilidad de tus datos, y retirar tu consentimiento en cualquier momento, escribiendo a ${CORREO}.`, 'Si crees que no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).'],

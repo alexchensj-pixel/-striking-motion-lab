@@ -15,7 +15,7 @@ const ESTADO = {
 const nombreDe = (l) => (l.tipo ? `${l.nombre} · ${l.short}` : l.title).replace(/(\d)-(?=\d)/g, '$1-\u2060'); // «1-2» no se parte en dos líneas
 
 // El temario: por dónde vas, las semanas con sus días y el Movement Passport.
-export default function Programa({ lecciones, total, progreso, siguiente, empezado, abrir, volver, partes, abreParte }) {
+export default function Programa({ lecciones, total, progreso, siguiente, empezado, abrir, partes, abreParte }) {
   const { completadas, vistas, practicas, estado } = progreso;
   const hecha = (l) => completadas.includes(l.clave);
   const cuantas = lecciones.filter((l) => l.numero && hecha(l)).length;
@@ -26,7 +26,6 @@ export default function Programa({ lecciones, total, progreso, siguiente, empeza
   useEffect(() => { if (window.location.hash === '#movement-passport') document.getElementById('movement-passport')?.scrollIntoView({ block: 'start' }); }, []);
 
   return <section className="academy__program">
-    {volver && <button className="academy__back" onClick={volver}>← Academy</button>}
     <div className="academy__programhero"><div><p className="academy__eyebrow">TU RECORRIDO · PRINCIPIANTES</p><h1>Aprende Boxeo<br/>y Muay Thai<br/><em>desde 0 en casa.</em></h1><p>Empieza por los fundamentos y avanza hacia los golpes, las patadas y la coordinación. Puedes seguir el orden recomendado o volver a cualquier lección cuando necesites repasar.</p>
       <div className="academy__progresslabel"><span>LECCIONES COMPLETADAS</span><strong>{cuantas}/{total}</strong></div><div className="academy__progress"><span style={{ width: `${cuantas / total * 100}%` }}/></div>
       <div className="academy__passportstats"><span><strong>{vistas.length}</strong> visitadas</span><span><strong>{practicadas.length}</strong> con práctica registrada</span><span><strong>{entrenos.filter(hecha).length}/{entrenos.length}</strong> entrenamientos</span><span><strong>{minutos}</strong> minutos de práctica</span></div>
@@ -35,7 +34,7 @@ export default function Programa({ lecciones, total, progreso, siguiente, empeza
     <div className="academy__moduleshead"><h2>Tu recorrido de aprendizaje</h2><p>{total} lecciones y {entrenos.length} entrenamientos en {SEMANAS.length} semanas: tres días por semana, unos 20 minutos. Recomendación: avanza en orden para construir la base antes de integrar las técnicas. Solo necesitas un hueco de dos metros.</p></div>
     <div className="academy__modules">{MODULES.map((modulo) => {
       const suyas = lecciones.filter((l) => l.semana === modulo);
-      return <Fragment key={modulo.id}>{partes && !modulo.alAcabar && <article className="academy__module">
+      return <Fragment key={modulo.id}>{!modulo.alAcabar && <article className="academy__module">
         <div className="academy__moduleintro"><span>{String(SEMANAS.length + 1).padStart(2, '0')}</span><div><h3>Codos y combos</h3><p>Los siete codos del Muay Thai, cinco combos con otra persona delante y una rutina para que la cadera deje subir la patada.</p><p className="academy__goal"><strong>Míralos en 3D:</strong> puedes pararlos, frenarlos y girarlos.</p></div><small>Después de la semana {SEMANAS.length}</small></div>
         <div className="academy__lessons">{partes.map((p) => <button key={p.id} className="academy__lessonrow" onClick={() => abreParte(p)}><span className="academy__check">3D</span><span>{p.titulo}</span><span className="academy__lessonmeta">VER ↗︎</span></button>)}</div>
       </article>}<article className="academy__module">
@@ -52,6 +51,6 @@ export default function Programa({ lecciones, total, progreso, siguiente, empeza
         return <div className="academy__passportrow" key={l.clave}><span className="academy__passportnum">{l.sigla}</span><div><strong>{nombreDe(l)}</strong><small>{l.semana.title}{l.dia ? ` · Día ${l.dia}` : ''}</small></div><span className={`academy__passportstatus ${hecha(l) ? 'is-complete' : veces ? 'is-practiced' : vista ? 'is-visited' : ''}`}>{hecha(l) ? `Completada${veces > 1 ? ` · ×${veces}` : ''}` : veces ? `Practicada ×${veces}` : vista ? 'Visitada' : 'Pendiente'}</span></div>;
       })}</div>
     </section>
-    <p className="academy__prototypeNote">Puedes aprender a tu ritmo y volver a las lecciones cuando lo necesites. {ESTADO[estado][1]} {volver && estado !== 'synced' && <a href="/mi-sml">Abrir Mi SML ↗︎</a>}</p>
+    <p className="academy__prototypeNote">Puedes aprender a tu ritmo y volver a las lecciones cuando lo necesites. {ESTADO[estado][1]}</p>
   </section>;
 }

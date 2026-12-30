@@ -21,7 +21,7 @@ export function useLugar() {
     if (q !== window.location.search) { window.history.replaceState({ ...window.history.state, y: window.scrollY }, ''); window.history.pushState({}, '', q || window.location.pathname); }
     setSitio((s) => ({ q: window.location.search, n: s.n + 1 }));
   };
-  return { ver: ['aprender', 'entrenar'].includes(p.get('ver')) ? p.get('ver') : '', lesson: p.get('lesson') || '', ir };
+  return { ver: ['aprender', 'entrenar'].includes(p.get('ver')) ? p.get('ver') : p.get('lesson') ? 'aprender' : '', lesson: p.get('lesson') || '', ir };
 }
 
 export function Pestanas({ primera, ver, ir }) {

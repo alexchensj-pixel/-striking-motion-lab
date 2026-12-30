@@ -93,14 +93,6 @@ await guardar('dist/muay-thai-san-blas-canillejas/index.html', conContenido(prec
   imagenAlt: 'Entrenamiento con manoplas en el césped, con el Estadio Metropolitano al fondo.',
 }), clave('src/Spatial/SanBlasPage.jsx'), ['dm-sans', 'inter-tight-800']), '/muay-thai-san-blas-canillejas'));
 
-await guardar('dist/academia/index.html', cabecera({
-  ruta: '/academia/',
-  titulo: 'Curso de boxeo y Muay Thai desde cero | SML Academy',
-  descripcion: 'Aprende boxeo y Muay Thai en casa, paso a paso: cinco semanas, 20 lecciones en vídeo y 5 entrenamientos guiados con reloj. Sin experiencia y a tu ritmo.',
-  imagen: '/compartir-academia.jpg',
-  imagenAlt: 'Alex Chen golpea la pera en el gimnasio. SML Academy.',
-}));
-
 // Sin contenido de la portada: si no, se vería un instante al entrar. Netlify sirve /mi-sml.html en /mi-sml, etc. (netlify.toml).
 const privada = { robots: 'noindex, follow' };
 await guardar('dist/mi-sml.html', cabecera({ ...privada, ruta: '/mi-sml', titulo: 'Mi SML | Striking Motion Lab', descripcion: 'Tu espacio de alumno: tu plan, tus sesiones, lo que estás corrigiendo y tus rutinas.' }));

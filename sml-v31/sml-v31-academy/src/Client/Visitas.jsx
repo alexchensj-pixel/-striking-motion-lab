@@ -3,7 +3,7 @@ import { fechaLarga } from '../Data/Grupos.js';
 import { noContarme } from '../Data/visita.js';
 
 // PANEL DEL ENTRENADOR · cuánta gente llega a cada paso de la reserva y dónde se queda. Son cifras sueltas: no se sabe quién es nadie (server/visitas.js).
-const FUENTES = { google: 'Google', instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', whatsapp: 'WhatsApp', ia: 'ChatGPT y otras IA', directo: 'directas', interna: 'la Academia o Mi SML', otra: 'otras webs' };
+const FUENTES = { google: 'Google', instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', whatsapp: 'WhatsApp', ia: 'ChatGPT y otras IA', directo: 'directas', interna: 'Mi SML', otra: 'otras webs' };
 const POCAS = 30; // con menos visitas, una frase con conclusiones engaña
 const cuenta = (n, uno, varios) => n > 0 && `${n} ${n === 1 ? uno : varios}`;
 

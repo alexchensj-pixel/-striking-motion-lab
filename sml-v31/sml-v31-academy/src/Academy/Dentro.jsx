@@ -10,7 +10,7 @@ const Arsenal = lazy(() => import('./arsenal/Arsenal.jsx')); // codos, combos y 
 
 const minusculas = (texto) => String(texto || '').toLocaleLowerCase('es');
 
-// El curso dentro de Mi SML: el mismo temario y las mismas lecciones que en /academia, sin salir de la cuenta, y además los codos, los combos y la movilidad.
+// El curso dentro de Mi SML: el temario, las lecciones, los codos, los combos y la rutina de cadera.
 // `ir(lección)`: abre una; sin lección, el temario. `alCerrarDia` y `queda`: a dónde va al completar el último de un día, y qué le falta ese día.
 export default function Dentro({ progreso, lesson, ir, alCerrarDia, queda }) {
   const parte = lesson ? PARTES.find((p) => minusculas(p.titulo) === minusculas(lesson)) : null, abreParte = (p) => ir({ title: p.titulo });

@@ -5,7 +5,6 @@ import './styles/global.css';
 import './styles/titulos.css';
 
 const MiSML = lazy(() => import('./Client/MiSML.jsx'));
-const Academia = lazy(() => import('./Academy/Academia.jsx'));
 const LegalPage = lazy(() => import('./UI/Legal/LegalPage.jsx'));
 
 // Páginas que ya vienen escritas en el HTML desde el build (scripts/generate-route-seo.mjs): se leen antes de que cargue
@@ -39,12 +38,11 @@ function NotFound() {
 }
 
 const ruta = window.location.pathname.replace(/\/$/, '') || '/';
-if (ruta === '/academia-next' || ruta.startsWith('/academia-next/')) {
-  window.location.replace('/academia/');
+if (/^\/academia(-next)?(\/|$)/.test(ruta)) { // el curso está en Mi SML (en la web lo hace netlify.toml)
+  window.location.replace(`/mi-sml${window.location.search}`);
 }
 const legalTipo = { '/privacidad': 'privacidad', '/aviso-legal': 'aviso' }[ruta]; // las mismas direcciones que RUTAS, en Data/Legal.js
 const esMiSML = ruta === '/mi-sml' || ruta.startsWith('/mi-sml/');
-const esAcademia = ruta === '/academia' || ruta.startsWith('/academia/');
 
 const raiz = document.getElementById('root');
 if (YA_ESCRITAS[ruta]) {
@@ -57,7 +55,6 @@ if (YA_ESCRITAS[ruta]) {
   createRoot(raiz).render(
     <React.StrictMode>
       {esMiSML ? <Suspense fallback={null}><MiSML /></Suspense>
-        : esAcademia ? <Suspense fallback={null}><Academia /></Suspense>
         : legalTipo ? <Suspense fallback={null}><LegalPage tipo={legalTipo} /></Suspense>
         : <NotFound />}
     </React.StrictMode>

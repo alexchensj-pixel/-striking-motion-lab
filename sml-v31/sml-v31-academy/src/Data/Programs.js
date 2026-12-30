@@ -83,7 +83,7 @@ export const kitInicio = { nombre: 'Kit de Inicio', precio: 65, contenido: 'Guan
 
 // Packs: el kit, una comba y la primera sesión. Precio y contenido, los que anuncia el entrenador en Instagram (27-12-2026).
 // `formato`: la sesión que llevan (su id en existingPlans). `ademas`: lo que suman al kit, con su detalle.
-const EN_CASA = [['Rutinas para entrenar en casa', 'ejercicios, repeticiones y rounds'], ['Acceso a SML Academy', 'cursos y guías, paso a paso']];
+const EN_CASA = [['Rutinas para entrenar en casa', 'ejercicios, repeticiones y rounds'], ['Tu curso en Mi SML', 'cursos y guías, paso a paso']];
 export const packs = [
   {
     id: 'starter', nombre: 'Starter', precio: 79, formato: 'grupo', sesion: 'En grupo',

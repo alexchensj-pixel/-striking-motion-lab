@@ -8,7 +8,7 @@ const MIO = 'sml-no-contar';
 export const noContarme = () => { try { localStorage.setItem(MIO, '1'); } catch { /* sin permiso: se contará */ } };
 const soyYo = () => { try { return Boolean(localStorage.getItem(MIO)); } catch { return false; } };
 
-// De dónde viene: el nombre del sitio, nunca la dirección entera. «propia»: otra página de la web donde esa persona ya se ha contado; «interna»: una que no cuenta (la Academia, Mi SML).
+// De dónde viene: el nombre del sitio, nunca la dirección entera. «propia»: otra página de la web donde esa persona ya se ha contado; «interna»: una que no cuenta (Mi SML).
 const CUENTAN = ['', '/metodo', '/muay-thai-san-blas-canillejas'];
 function origen() {
   const campana = new URLSearchParams(window.location.search).get('utm_source');

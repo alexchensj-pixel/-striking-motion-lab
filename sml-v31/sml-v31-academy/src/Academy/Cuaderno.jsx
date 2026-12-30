@@ -113,6 +113,6 @@ export default function Cuaderno({ leccion }) {
       <section className="academy__boardchecks"><span className="academy__boardsectionno">03 / AUTOEVALUACIÓN</span><h3>Señales de una buena ejecución</h3><ul>{check.map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></section>
       <section className="academy__boardcoach"><span className="academy__boardsectionno">04 / APUNTE DEL ENTRENADOR</span><h3>Corrige una cosa cada vez</h3><p>{apunte.correction}</p><div className="academy__boardnote"><span>CLAVE</span><p>Calidad de movimiento antes que potencia. Si aparece dolor, detén la práctica.</p></div></section>
     </div>
-    <div className="academy__boardfooter"><span>SML ACADEMY · APRENDER · OBSERVAR · CORREGIR</span><span>{title.toLocaleUpperCase('es')}</span></div>
+    <div className="academy__boardfooter"><span>MI SML · APRENDER · OBSERVAR · CORREGIR</span><span>{title.toLocaleUpperCase('es')}</span></div>
   </section>;
 }
