@@ -3,6 +3,67 @@
 const fila = (f, pie) => ({ f, pie }), anchas = (f, pie) => ({ f, pie, anchas: true });
 
 export const FOTOS = {
+  teep: {
+    que: [fila([['rodilla', '1 · Sube la rodilla'], ['estira', '2 · Empuja con la bola del pie']]), fila([['jab', 'El jab, con la mano'], ['pierna', 'El teep, con la pierna']])],
+    para: [anchas([['frena', 'Tu pierna llega antes que su mano']], 'Tú, a la izquierda.'), anchas([['empuja', 'Le empujas'], ['recoloca', 'Tiene que recolocarse']])],
+    cuando: anchas(['avanza', 'lejos', 'aprieta']),
+    cuandoNo: anchas([['encima', 'Encima: la pierna no cabe', 'mal'], ['salir', 'Sal a un lado']]),
+    antes: ['sube', 'apoyo', 'bola', 'recoge'],
+  },
+  'low-kick': {
+    que: [anchas([['tibia', 'Se golpea con la tibia']], 'Tú, en negro.'), fila([['paso', '1 · Paso en diagonal'], ['gira', '2 · Cadera y pierna']])],
+    para: [anchas([['castiga', 'A la pierna en la que se apoya']]), anchas([['linea', 'El paso te saca de su línea']])],
+    cuando: anchas(['manos', 'cargada', 'quieta']),
+    cuandoNo: anchas([['sinpaso', 'Sin el paso: en su línea', 'mal'], ['conpaso', 'Con el paso: fuera', 'bien']]),
+    antes: ['primero', 'peso', 'cadera', 'espinilla'],
+  },
+  'middle-kick': {
+    que: [anchas([['cuerpo', 'Entre la cintura y las costillas']], 'Tú, a la izquierda.'), fila([['punta', '1 · Subes a la punta'], ['gira', '2 · Giras la cintura'], ['suelta', '3 · La pierna, suelta']])],
+    para: [fila([['cadera', 'La cadera entra entera'], ['llega', 'Llega más lejos que la mano']]), anchas([['codos', 'Baja los codos'], ['hueco', 'Y arriba queda el hueco']])],
+    cuando: anchas(['media', 'trasundos', 'lado']),
+    cuandoNo: anchas([['cerca', 'Muy cerca: la pierna no cabe', 'mal'], ['rodilla', 'Ahí, la rodilla', 'bien']]),
+    antes: ['apoyo', 'cintura', 'latigo', 'vuelve'],
+  },
+  rodillas: {
+    que: [anchas([['cuerpo', 'En punta, hacia el cuerpo']], 'Tú, a la izquierda.'), fila([['paso', '1 · Das el paso'], ['entra', '2 · La cadera entra']])],
+    para: [anchas([['cerca', 'De cerca, sin estirar nada']]), fila([['dobla', 'Doblas la pierna'], ['punta', 'La rodilla llega en punta']])],
+    cuando: anchas(['agarre', 'abdomen', 'avanza']),
+    cuandoNo: anchas([['lejos', 'De lejos no llega', 'mal'], ['patada', 'Ahí, una patada', 'bien']]),
+    antes: ['delante', 'puntillas', 'tronco', 'talon'],
+  },
+  bloqueo: {
+    que: [anchas([['para', 'La tibia para la patada']], 'Tú, a la izquierda.'), fila([['uno', '1 · Bloqueas'], ['dos', '2 · El pie baja atrás'], ['tres', '3 · Devuelves']])],
+    para: [anchas([['pilla', 'Con el peso en esa pierna', 'mal'], ['cede', 'Levantada, da en la tibia', 'bien']]), fila([['costado', 'Rodilla y codo se juntan'], ['libres', 'Las manos cubren la cara']])],
+    cuando: anchas(['pierna', 'vuelta', 'sinpaso']),
+    cuandoNo: anchas([['manos', 'Contra un golpe de mano', 'mal'], ['atras', 'Si está lejos, basta un paso atrás', 'bien']]),
+    antes: ['nomano', 'codo', 'recto', 'baja'],
+  },
+  'manos-y-piernas': {
+    que: [fila([['uno', '1 · Jab'], ['dos', '2 · Cross'], ['tres', '3 · Crochet'], ['cuatro', 'Y middle kick']]), fila([['rodilla', 'Rodilla'], ['crochet', 'Y crochet']])],
+    para: [anchas([['suben', 'Las manos suben su guardia'], ['entra', 'La pierna entra por abajo']], 'Tú, a la izquierda.'), anchas([['bajan', 'La rodilla baja sus codos'], ['arriba', 'El crochet entra arriba']])],
+    cuando: anchas(['cubre', 'media', 'salir']),
+    cuandoNo: fila([['sinbase', 'Sin equilibrio, sin patada', 'mal'], ['conbase', 'Primero, acabar en guardia', 'bien']]),
+    antes: ['abren', 'paso', 'apoyo', 'oreja'],
+  },
+  salir: {
+    que: [fila([['lateral', 'Paso lateral'], ['pivote', 'Pivote']]), anchas([['guardia', 'Acabas en guardia, desde otro sitio']], 'Tú, en negro.')],
+    para: [anchas([['frente', 'De frente os pegáis los dos', 'mal'], ['fuera', 'Desde un lado, solo tú', 'bien']]), anchas([['rincon', 'Sales del rincón girando']])],
+    cuando: anchas(['combo', 'recta', 'sinsitio']),
+    cuandoNo: fila([['primero', 'Primero termina el golpe'], ['cuarto', 'Un cuarto de vuelta', 'bien'], ['pasado', 'De más: le das la espalda', 'mal']]),
+    antes: ['punta', 'arco', 'separados', 'manos'],
+  },
+  movilidad: {
+    que: [fila([['abre', 'La cadera se abre'], ['gira', 'Y gira']]), fila([['suave', 'Despacio y sin dolor']])],
+    para: [fila([['sube', 'Se abre y gira a la vez']]), fila([['aductores', 'La cara interna del muslo']])],
+    cuando: anchas(['antes', 'despues', 'sueltos']),
+    antes: ['poco', 'tira', 'respira', 'lados'],
+  },
+  fuerza: {
+    que: [fila([['sentadilla', 'Sentadilla con peso'], ['arriba', 'Power slam: arriba…'], ['extra', '…y contra el suelo']])],
+    para: [fila([['instante', 'Un golpe dura un instante']]), fila([['camino', 'Piernas, cadera, torso y puño']])],
+    cuando: anchas(['calienta', 'descansa', 'controla']),
+    antes: ['velocidad', 'piernas', 'recta', 'termina'],
+  },
   combinaciones: {
     que: [fila([['uno', '1 · Jab'], ['dos', '2 · Cross'], ['tres', '3 · Crochet']]), fila([['undos', '1-2'], ['undostres', '1-2-3']])],
     para: [anchas([['primero', 'Se ocupa del primero'], ['segundo', 'El siguiente llega por otro sitio']], 'Tú, a la izquierda.'), fila([['giro', 'El giro de uno…'], ['impulso', '…impulsa el siguiente']])],

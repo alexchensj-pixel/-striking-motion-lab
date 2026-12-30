@@ -48,7 +48,7 @@ const BIEN = 0x5fd08f, MAL = 0xff5b5b, BLANCO = 0xf0eee9, NARANJA = 0xff5f2e;
 const resueltos = (x) => resuelve(x);
 const camara = new THREE.PerspectiveCamera(24, 1, 0.05, 30);
 const mira = (a, e, lejos, centro) => { const X = V(Math.cos(a * RAD), 0, Math.sin(a * RAD)), Z = V(-Math.sin(a * RAD) * Math.cos(e * RAD), Math.sin(e * RAD), Math.cos(a * RAD) * Math.cos(e * RAD)); camara.up.copy(Z.clone().cross(X)); camara.position.copy(centro).addScaledVector(Z, lejos); camara.lookAt(centro); luces.rotation.y = escena.environmentRotation.y = -a * RAD; r.guante.envMapRotation.y = -a * RAD; };
-const huellas = (S, color, o = 0.8, cuales = ['l', 'r']) => cuales.forEach((l) => huella(S, l, color, o));
+const huellas = (S, color, o = 0.8, cuales = ['l', 'r']) => cuales.forEach((l) => S[`ball_${l}`].p.y < 0.13 && huella(S, l, color, o)); // bajo un pie en el aire no hay huella
 
 // Dónde se pone quien está enfrente para que un jab llegue justo a la cara.
 const sJab = resuelve(JAB), sG = resuelve(G0);
@@ -94,7 +94,8 @@ const DE_DOS = ['lejos', 'llegas', 'note', 'base', 'sinbase', 'delante', 'atras'
 const postre = new Map();
 const pose = (p = 'G') => {
   if (typeof p === 'string') p = p === 'G' ? {} : { x: p };
-  const { x, q = 0.8, ...cambios } = p;
+  const { x, q = 0.8, ej, ...cambios } = p;
+  if (ej) return ejercicio(ej, { resuelve }).en(q); // un ejercicio de los entrenamientos, en ese segundo
   if (!x) return postura(cambios);
   EJERCICIOS.zz = { dura: 2, mira: 0, golpes: [{ t: 0.8, x }] }; // sobre un golpe, la mano o el pie que se cambian van con su peso
   return { ...ejercicio('zz', { resuelve }).en(q), ...Object.fromEntries(Object.entries(cambios).map(([c, v]) => [c, /^(mano|pie)/.test(c) && typeof v[0] === 'string' ? [[1, ...v]] : v])) };
@@ -108,7 +109,8 @@ const rastro = (x, hueso, dz = 0, de = 0.45, hasta = 0.8) => {
 };
 // Un aro que señala una parte del cuerpo.
 const aro = (p, radio, color = NARANJA) => { const o = new THREE.Mesh(new THREE.TorusGeometry(radio, 0.011, 12, 60), new THREE.MeshBasicMaterial({ color, depthTest: false, toneMapped: false })); o.position.copy(p); o.renderOrder = 4; o.userData.mira = true; marcas.add(o); };
-const VISTAS = { detras: { a: 52, e: 27 }, frente: { a: 12, e: 10 }, tres: { a: 48, e: 14 }, lado: { a: 82, e: 8 }, alto: { a: 40, e: 52 }, cenital: { a: 72, e: 50 }, torso: { a: 34, e: 8, lejos: 2.7, y: 1.28 }, cara: { a: 26, e: 6, lejos: 2.15, y: 1.45 }, pies: { a: 70, e: 26, lejos: 2.3, y: 0.28 } };
+const sitio = (S, h) => { const hs = h.split('+').map((n) => S[n].p); return hs.reduce((a, b) => a.add(b), V(0, 0, 0)).multiplyScalar(1 / hs.length); };
+const VISTAS = { tras: { a: 118, e: 15 }, detras: { a: 52, e: 27 }, frente: { a: 12, e: 10 }, tres: { a: 48, e: 14 }, lado: { a: 82, e: 8 }, alto: { a: 40, e: 52 }, cenital: { a: 72, e: 50 }, torso: { a: 34, e: 8, lejos: 2.7, y: 1.28 }, cara: { a: 26, e: 6, lejos: 2.15, y: 1.45 }, pies: { a: 70, e: 26, lejos: 2.3, y: 0.28 } };
 const escenaDe = (f) => {
   const dos = 'el' in f; let tu = pose(f.tu), el = dos ? pose(f.el) : null;
   const antes = resuelve(tu), suyo = el && resuelve(el);
@@ -119,10 +121,19 @@ const escenaDe = (f) => {
     const pie = (S) => Math.max(S.ball_l.p.z, S.ball_r.p.z), patea = f.ataca === 'el' ? [suyo, antes] : [antes, suyo];
     d = (typeof f.d === 'number' ? f.d : f.d === 'pie' ? pie(patea[0]) + patea[1].spine_03.p.z + 0.15 : (f.d === 'guardia' ? brazo(resuelve(pose('1'))) + g.head.p.z + 0.17 : f.d === 'pasa' ? brazo(suyo) + g.head.p.z + 0.17 : toca)) + (f.mas || 0);
   }
-  if (f.paso) tu = corrida(tu, f.paso[0], f.paso[1] || 0);
+  if (f.paso) tu = corrida(tu, f.paso[0], f.paso[1] || 0); if (f.corre) tu = corrida(tu, ...f.corre);
   const S = resuelve(tu), g = resuelve(pose());
+  if (f.gira) { // el pivote: el cuerpo entero gira alrededor de la punta del pie de delante
+    const b = S.ball_l.p.clone(), giro = new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), f.gira * RAD), antes = S.ball_r.p.clone(); huella(S, 'r', BLANCO, 0.3);
+    for (const h of Object.values(S)) { h.p.sub(b).applyQuaternion(giro).add(b); h.q.premultiply(giro); }
+    const v = antes.clone().sub(b).multiplyScalar(1.12), pts = []; for (let i = 0; i <= 24; i += 1) pts.push(v.clone().applyAxisAngle(V(0, 1, 0), f.gira * 0.92 * RAD * i / 24).add(b).setY(0.02));
+    const c = new THREE.CatmullRomCurve3(pts), mat = tinta(NARANJA, 1), n = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.11, 16), mat); marcas.add(new THREE.Mesh(new THREE.TubeGeometry(c, 40, 0.014, 8), mat)); n.position.copy(pts[24]); n.quaternion.setFromUnitVectors(V(0, 1, 0), c.getTangent(1)); marcas.add(n);
+  }
+  const cosa = new THREE.MeshStandardMaterial({ color: 0x2b2e35, roughness: 0.55, metalness: 0.1 });
+  if (f.balon) { const o = new THREE.Mesh(new THREE.SphereGeometry(f.balon, 40, 28), cosa); o.position.copy(S.hand_l.p).add(S.hand_r.p).multiplyScalar(0.5).add(V(...(f.balonEn || [0, 0, 0]))); marcas.add(o); }
+  if (f.barra) { const metal = new THREE.MeshStandardMaterial({ color: 0x8b919b, roughness: 0.35, metalness: 0.7 }), o = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.1, 20), metal); o.rotation.z = Math.PI / 2; o.position.set(-0.06, 0.853, 0.8); marcas.add(o); for (const x of [-0.6, 0.48]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.853, 16), metal); p.position.set(x, 0.4265, 0.8); marcas.add(p); } }
   if (f.huellas !== false) huellas(S, f.tono === 'mal' ? MAL : f.tono === 'bien' ? BIEN : dos ? NARANJA : BLANCO, dos || f.tono ? 0.8 : 0.5);
-  if (f.peso) { huella(S, 'r', NARANJA, 0.9); const p = S.foot_r.p.clone().add(S.ball_r.p).multiplyScalar(0.5); plano(planta(0.17, 0.23), tinta(NARANJA, 0.35), p.x, p.z); }
+  if (f.peso) { const l = f.peso === 'l' ? 'l' : 'r'; huella(S, l, NARANJA, 0.9); const p = S[`foot_${l}`].p.clone().add(S[`ball_${l}`].p).multiplyScalar(0.5); plano(planta(0.17, 0.23), tinta(NARANJA, 0.35), p.x, p.z); }
   if (f.paso) { const dz = f.paso[0], dx = f.paso[1] || 0; flecha(S.foot_r.p.x - 0.24 - dx, S.foot_r.p.z - dz, S.foot_r.p.x - 0.24, S.foot_r.p.z, dos ? 2 : 1); }
   if (f.cruz) { const c = S.pelvis.p; for (const [x, z] of [[0, 0.7], [0, -0.7], [0.62, 0], [-0.62, 0]]) flecha(c.x + x * 0.55, c.z + z * 0.55, c.x + x, c.z + z, 1); }
   if (f.giro) { const b = S['ball_' + f.giro].p; const lado = f.giro === 'l' ? 1 : -1; const pts = []; for (let i = 0; i <= 20; i += 1) { const a = (-40 + i * 8) * RAD * lado; pts.push(V(b.x + Math.sin(a) * 0.2 * lado, 0.02, b.z - Math.cos(a) * 0.2)); } const c = new THREE.CatmullRomCurve3(pts), mat = tinta(NARANJA, 1); marcas.add(new THREE.Mesh(new THREE.TubeGeometry(c, 40, 0.012, 8), mat)); const n = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.085, 16), mat); n.position.copy(pts[20]); n.quaternion.setFromUnitVectors(V(0, 1, 0), c.getTangent(1)); marcas.add(n); }
@@ -137,14 +148,15 @@ const escenaDe = (f) => {
   for (const [x, hueso, de, hasta] of f.rastros || []) rastro(x, hueso, f.paso ? f.paso[0] : 0, de, hasta);
   // la escalera del suelo, desde un poco antes del pie de delante
   if (f.escalera) { const mat = tinta(BLANCO, 0.55), raya = (x, z, w, l) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, l), mat); o.rotation.x = -Math.PI / 2; o.position.set(x, 0.002, z); marcas.add(o); }; for (const x of [-0.09, 0.31]) raya(x, 0.74, 0.014, 0.72); for (const z of [0.38, 0.62, 0.86, 1.1]) raya(0.11, z, 0.4, 0.014); }
-  for (const [hueso, radio, sube = 0, color] of f.aros || []) aro(S[hueso].p.clone().add(V(0, sube, 0)), radio, color);
-  for (const [hueso, radio, sube = 0] of f.arosEl || []) aro(suyo[hueso].p.clone().applyAxisAngle(V(0, 1, 0), Math.PI).add(V(0, sube, d)), radio);
-  const v = { ...VISTAS[f.vista || (dos ? 'lado' : 'tres')] };
-  if (dos) return { S, R: suyo, d, a: v.a, e: v.e, lejos: (f.lejos || 4.7) + Math.max(0, d - 1.7) * 1.6, centro: V(0, 0.86, (d - 0.15) / 2), w: 640, h: 370 };
+  for (const [hueso, radio, sube = 0, color] of f.aros || []) aro(sitio(S, hueso).add(V(0, sube, 0)), radio, color);
+  for (const [hueso, radio, sube = 0] of f.arosEl || []) aro(sitio(suyo, hueso).applyAxisAngle(V(0, 1, 0), Math.PI).add(V(0, sube, d)), radio);
+  const v = { ...VISTAS[f.vista || (dos ? 'lado' : 'tres')] }; if (f.a !== undefined) v.a = f.a; if (f.e !== undefined) v.e = f.e;
+  if (dos) return { S, R: suyo, d, a: v.a, e: v.e, lejos: (f.lejos || (f.vista === 'detras' ? 5.2 : 4.7)) + Math.max(0, d - 1.7) * 1.6, centro: V(0, 0.86, (d - 0.15) / 2), w: 640, h: 370 };
   // centrada en lo que ocupa de lado a lado: con el brazo o la pierna estirados, no se salen
-  const X = V(Math.cos(v.a * RAD), 0, Math.sin(v.a * RAD)), centro = V(S.pelvis.p.x, v.y || 0.81, S.pelvis.p.z + 0.02);
+  const X = V(Math.cos(v.a * RAD), 0, Math.sin(v.a * RAD)), centro = V(S.pelvis.p.x, f.y || v.y || 0.81, S.pelvis.p.z + 0.02);
   if (!v.lejos) { const xs = ['head', 'hand_l', 'hand_r', 'lowerarm_l', 'lowerarm_r', 'foot_l', 'foot_r', 'ball_l', 'ball_r', 'calf_l', 'calf_r'].map((h) => S[h].p.dot(X)), a = Math.min(...xs), b = Math.max(...xs); centro.addScaledVector(X, (a + b) / 2 - centro.dot(X)); v.lejos = 4.7 * Math.max(1, (b - a + 0.34) / 1.45); }
   if (f.escalera) { centro.z += 0.2; v.lejos = 5.7; }
+  if (f.ancha) return { S, a: v.a, e: v.e, lejos: f.lejos || 4.7, centro, w: 640, h: 370 };
   return { S, a: v.a, e: v.e, lejos: f.lejos || v.lejos, centro, w: 400, h: 520 };
 };
 window.foto = (cual) => {

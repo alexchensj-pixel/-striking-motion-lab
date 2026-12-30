@@ -16,7 +16,87 @@ const JAB_DENTRO = { x: '1', ...DENTRO };
 const CAE = [['esd', 'head', 0.44]];
 const RODILLAS = [['calf_l', 0.15], ['calf_r', 0.15]];
 
+// Las patadas: a cuánto queda la otra persona para que llegue la parte con la que se pega.
+const TIBIA = ['calf_r+foot_r', 0.17], RECHAZA = { pecho: [-30, -20, 0], cabeza: [-4, -4, 0], pelvis: [-0.02, 0.89, -0.30] };
+const D = { teep: 1.05, low: 1.12, mid: 1.24, rod: 1.02 };
+const da = (x, el = 'G', mas = {}) => ({ tu: x, el, d: D[x.x || x], ...mas });
+const CARGADA = { pelvis: [0.03, 0.87, 0.03], pecho: [-32, 16, 0] };
+const PASO_LOW = { x: 'low', q: 0.5 };
+// La patada que se bloquea: tibia contra tibia. Y el pivote: quedas a un lado, mirando a la otra persona.
+const CHOCA = { el: { x: 'low', pie_r: ['a', 'm', [-0.08, 0.84, 1.08], { flex: 46, polo: [0.3, 0.4, 1] }] }, d: 1.1, corre: [0, -0.34], a: 84, e: 9, lejos: 5 };
+const GIRADO = { gira: -45, corre: [0.3, 0.75], d: 1.2, a: 122, e: 30, lejos: 5.4 };
+// Fuerza y movilidad.
+const SENTADILLA = { pelvis: [0, 0.56, -0.24], cadera: [0, 30, 0], pecho: [0, 30, 0], cabeza: [0, 6, 0], pie_l: ['s', [0.24, 0.04], 26, 0, 0, 0], pie_r: ['s', [-0.24, 0.04], -26, 0, 0, 0] };
+const PIE_IGUAL = { pie_l: ['s', [0.16, 0.04], 12, 0, 0, 0], pie_r: ['s', [-0.16, 0.04], -12, 0, 0, 0], cadera: [0, 0, 0], pecho: [0, 0, 0], cabeza: [0, 4, 0], pelvis: [0, 0.93, 0] };
+const AL_PECHO = { mano_l: ['p', [0.12, 0.02, 0.30]], mano_r: ['p', [0.12, 0.02, 0.30]] };
+const ARRIBA = { ...PIE_IGUAL, pecho: [0, -8, 0], mano_l: ['c', [0.13, 0.36, 0.02]], mano_r: ['c', [0.13, 0.36, 0.02]], codo_l: [1, 0.1, 0.3], codo_r: [1, 0.1, 0.3] };
+const ABAJO = { ...PIE_IGUAL, pelvis: [0, 0.76, -0.22], cadera: [0, 46, 0], pecho: [0, 58, 0], cabeza: [0, 34, 0], mano_l: ['m', [0.13, 0.52, 0.42]], mano_r: ['m', [-0.13, 0.52, 0.42]], codo_l: [0.6, -0.5, -0.6], codo_r: [0.6, -0.5, -0.6] };
+const SUELTO = { ...PIE_IGUAL, mano_l: ['w', [0.10, -0.52, 0.06]], mano_r: ['w', [0.10, -0.52, 0.06]], codo_l: [0.4, -0.2, -1], codo_r: [0.4, -0.2, -1] };
+
 export const ESCENAS = {
+  teep: {
+    rodilla: { tu: { x: 'teep', q: 0.52 }, vista: 'lado' }, estira: { tu: 'teep', vista: 'lado', aros: [['ball_l', 0.13]] },
+    empuja: da('teep', RECHAZA, { mas: -0.14 }), jab: { tu: '1', vista: 'lado' }, pierna: { tu: 'teep', vista: 'lado' },
+    frena: da('teep', '1'), recoloca: da({ x: 'teep', q: 1.14 }, RECHAZA, { mas: 0.2 }),
+    avanza: da('teep', 'G', { viene: true }), lejos: { tu: '1', el: 'G', mas: 0.4 }, aprieta: da('teep', CARGADA),
+    encima: { tu: { x: 'teep', q: 0.52 }, el: 'G', d: 0.62, tono: 'mal' }, salir: { tu: 'G', el: '1', ataca: 'el', paso: [0, 0.42], vista: 'detras' },
+    sube: { tu: { x: 'teep', q: 0.52 }, vista: 'tres', aros: [['calf_l', 0.15]] }, apoyo: { tu: 'teep', vista: 'tres', peso: true }, bola: { tu: 'teep', vista: 'lado', aros: [['ball_l', 0.13]], huellas: false }, recoge: { tu: { x: 'teep', q: 1.14 }, vista: 'lado', tono: 'bien' },
+  },
+  'low-kick': {
+    tibia: da('low', 'G', { vista: 'tras', aros: [TIBIA] }), paso: { tu: PASO_LOW, vista: 'alto', peso: 'l' }, gira: { tu: 'low', vista: 'tres', rastros: [['low', 'foot_r', 0.68]] },
+    castiga: da('low', 'G', { arosEl: [['calf_l', 0.2, 0.12]] }), linea: { tu: PASO_LOW, el: '1', d: 1.3, corre: [0, 0.3], a: 84, e: 60, lejos: 5.4 },
+    manos: da('low', TAPADO, { vista: 'tras' }), cargada: da('low', CARGADA, { vista: 'tras' }), quieta: da('low', 'G', { vista: 'tras' }),
+    sinpaso: { tu: 'G', el: '2', ataca: 'el', tono: 'mal' }, conpaso: { tu: PASO_LOW, el: '2', d: 1.3, corre: [0, 0.3], a: 84, e: 60, lejos: 5.4, tono: 'bien' },
+    primero: { tu: PASO_LOW, a: 4, e: 44, flechas: [[0.28, 0.24, 0.56, 0.5]] }, peso: { tu: 'low', vista: 'tres', peso: 'l' }, cadera: { tu: 'low', vista: 'frente', aros: [['pelvis', 0.2]] }, espinilla: { tu: 'low', vista: 'lado', aros: [TIBIA], huellas: false },
+  },
+  'middle-kick': {
+    cuerpo: da('mid', TAPADO), punta: { tu: { x: 'mid', q: 0.48 }, vista: 'tres', aros: [['foot_l', 0.14]] }, gira: { tu: { x: 'mid', q: 0.66 }, vista: 'tres', aros: [['pelvis', 0.2]] }, suelta: { tu: 'mid', vista: 'tres', rastros: [['mid', 'foot_r', 0.6]] },
+    cadera: { tu: 'mid', vista: 'frente', aros: [['pelvis', 0.2]] }, llega: { tu: 'mid', vista: 'lado' }, codos: da('mid', { mano_l: ['c', [0.10, -0.42, 0.18]], mano_r: ['c', [0.10, -0.36, 0.18]] }), hueco: { tu: '3', el: { mano_l: ['c', [0.10, -0.42, 0.18]], mano_r: ['c', [0.10, -0.36, 0.18]] }, vista: 'cenital', rastros: [['3', 'hand_l', 0.38]] },
+    media: da('mid'), trasundos: da('mid', TAPADO, { vista: 'tras' }), lado: da('mid', 'G', { vista: 'tras' }),
+    cerca: { tu: 'G', el: 'G', d: 0.62, tono: 'mal' }, rodilla: da('rod', TAPADO, { tono: 'bien' }),
+    apoyo: { tu: 'mid', vista: 'tres', aros: [['foot_l', 0.15]] }, cintura: { tu: { x: 'mid', q: 0.66 }, vista: 'frente', aros: [['pelvis', 0.2]] }, latigo: { tu: 'mid', vista: 'lado', rastros: [['mid', 'foot_r', 0.6]] }, vuelve: { tono: 'bien' },
+  },
+  rodillas: {
+    cuerpo: da('rod', TAPADO), paso: { tu: { x: 'rod', q: 0.48 }, vista: 'lado', peso: 'l' }, entra: { tu: 'rod', vista: 'lado', aros: [['pelvis', 0.2]] },
+    cerca: da('rod', 'G', { vista: 'detras' }), dobla: { tu: { x: 'rod', q: 0.56 }, vista: 'lado' }, punta: { tu: 'rod', vista: 'lado', aros: [['calf_r', 0.15]] },
+    agarre: da('rod', 'G'), abdomen: da('rod', TAPADO), avanza: da('rod', 'G', { viene: true }),
+    lejos: da('rod', 'G', { mas: 0.5, tono: 'mal' }), patada: da('mid', TAPADO, { tono: 'bien' }),
+    delante: { tu: 'rod', vista: 'lado', rastros: [['rod', 'calf_r', 0.56]] }, puntillas: { tu: 'rod', vista: 'tres', aros: [['foot_l', 0.14]] }, tronco: { tu: 'rod', vista: 'lado', aros: [['spine_03', 0.22]] }, talon: { tu: 'rod', vista: 'lado', aros: [['foot_r', 0.14]], huellas: false },
+  },
+  bloqueo: {
+    para: { tu: 'blo', ...CHOCA },
+    uno: { tu: 'blo', vista: 'tres' }, dos: { tu: { x: 'dev', q: 0.26 }, vista: 'tres' }, tres: { tu: 'dev', vista: 'tres' },
+    pilla: { tu: 'G', el: 'low', d: D.low, lejos: 5.1, tono: 'mal' }, cede: { tu: 'blo', ...CHOCA, tono: 'bien' }, costado: { tu: 'blo', vista: 'frente', aros: [['calf_l+lowerarm_l', 0.17]] }, libres: { tu: 'blo', vista: 'frente', aros: OREJAS, huellas: false },
+    pierna: { tu: 'blo', ...CHOCA, a: 66, e: 18 }, vuelta: { tu: 'blo', ...CHOCA, a: 75, e: 12 }, sinpaso: { tu: 'blo', ...CHOCA, a: 58, e: 24 },
+    manos: { tu: 'blo', el: '2', ataca: 'el', tono: 'mal' }, atras: { tu: 'G', el: 'low', d: 1.62, lejos: 5.2, tono: 'bien' },
+    nomano: { tu: 'blo', vista: 'lado', aros: [['calf_l+foot_l', 0.18]] }, codo: { tu: 'blo', vista: 'frente', aros: [['calf_l+lowerarm_l', 0.17]] }, recto: { tu: 'blo', vista: 'lado', tono: 'bien' }, baja: { tu: { x: 'dev', q: 0.26 }, vista: 'lado', peso: 'l' },
+  },
+  'manos-y-piernas': {
+    uno: { tu: '1', vista: 'tres' }, dos: { tu: '2', vista: 'tres' }, tres: { tu: '3', vista: 'tres' }, cuatro: { tu: 'mid', vista: 'tres' }, rodilla: { tu: 'rod', vista: 'tres' }, crochet: { tu: '3', vista: 'tres' },
+    suben: { tu: '2', el: TAPADO }, entra: da('mid', TAPADO), bajan: da('rod', { mano_l: ['c', [0.10, -0.42, 0.18]], mano_r: ['c', [0.10, -0.36, 0.18]] }), arriba: { tu: '3', el: { mano_l: ['c', [0.10, -0.42, 0.18]], mano_r: ['c', [0.10, -0.36, 0.18]] }, vista: 'cenital', rastros: [['3', 'hand_l', 0.38]] },
+    cubre: { tu: '1', el: TAPADO }, media: da('mid', TAPADO, { vista: 'detras' }), salir: { tu: 'G', el: TAPADO, d: 'guardia', paso: [-0.3] },
+    sinbase: { tu: { pie_l: ['s', [-0.14, 0.27], -4, 0, 0, 0], pie_r: ['s', [0.12, -0.29], -48, 9, 0, 0], pelvis: [0.08, 0.89, -0.22], pecho: [-30, -10, 24], cabeza: [-6, -4, 14] }, vista: 'frente', tono: 'mal' }, conbase: { vista: 'frente', tono: 'bien' },
+    abren: { tu: '2', vista: 'lado', rastros: [['1', 'hand_l'], ['2', 'hand_r']] }, paso: { tu: { x: 'mid', q: 0.44 }, vista: 'alto', aros: [['foot_l', 0.15]] }, apoyo: { tu: 'mid', vista: 'tres', aros: [['foot_l', 0.15]] }, oreja: { tu: 'mid', vista: 'frente', aros: [['hand_l', 0.13]], huellas: false },
+  },
+  salir: {
+    lateral: { vista: 'alto', paso: [0, 0.42] }, pivote: { vista: 'alto', gira: -60 }, guardia: { el: 'G', ...GIRADO },
+    frente: { tu: '1', el: '1', tono: 'mal' }, fuera: { tu: 'G', el: '1', ataca: 'el', paso: [0, 0.46], vista: 'detras', tono: 'bien' }, rincon: { tu: 'G', el: '2', ...GIRADO },
+    combo: { tu: 'G', el: TAPADO, d: 'guardia', paso: [0, 0.46], vista: 'detras' }, recta: { tu: 'G', el: 'G', d: 'guardia', paso: [0, 0.46], viene: true, vista: 'detras' }, sinsitio: { tu: 'G', el: 'G', ...GIRADO, viene: true },
+    primero: { tu: '2', vista: 'alto', rastros: [['2', 'hand_r']] }, cuarto: { vista: 'alto', gira: -80, tono: 'bien' }, pasado: { vista: 'alto', gira: -150, lejos: 5.8, tono: 'mal' },
+    punta: { tu: { x: 'piv', q: 0.76 }, vista: 'tres', aros: [['ball_l', 0.13]] }, arco: { vista: 'cenital', gira: -70 }, separados: { vista: 'frente', tono: 'bien' }, manos: { vista: 'torso', aros: OREJAS, huellas: false },
+  },
+  movilidad: {
+    abre: { tu: { ej: 'mariposa', q: 0.9 }, a: 30, y: 0.5, huellas: false }, gira: { tu: { ej: 'barra', q: 0.9 }, a: 60, barra: true, y: 0.76, lejos: 5.5 }, suave: { tu: { ej: 'apertura', q: 0.1 }, a: 8, y: 0.6, huellas: false },
+    sube: { tu: 'mid', vista: 'tres', aros: [['pelvis', 0.2]] }, aductores: { tu: { ej: 'zancadas', q: 0.6 }, a: 0, y: 0.62, aros: [['thigh_l+calf_l', 0.17]], huellas: false },
+    antes: { tu: { ej: 'barra', q: 0.9 }, a: 60, barra: true, ancha: true, y: 0.74, lejos: 5.4 }, despues: { tu: { ej: 'suelo', q: 0 }, a: 74, y: 0.3, lejos: 3.4, ancha: true, huellas: false }, sueltos: { tu: { ej: 'mariposa', q: 0.9 }, a: 58, y: 0.44, lejos: 3.4, ancha: true, huellas: false },
+    poco: { tu: { ej: 'mariposa', q: 0 }, a: 30, y: 0.5, huellas: false }, tira: { tu: { ej: 'zancadas', q: 0.6 }, a: 0, y: 0.62, huellas: false }, respira: { tu: { ej: 'suelo', q: 0 }, a: 40, y: 0.45, huellas: false }, lados: { tu: { ej: 'zancadas', q: 1.36 }, a: 0, y: 0.62, huellas: false },
+  },
+  fuerza: {
+    sentadilla: { tu: { ...SENTADILLA, ...AL_PECHO }, balon: 0.13 }, arriba: { tu: ARRIBA, balon: 0.15, y: 1.06, lejos: 6 }, extra: { tu: ABAJO, balon: 0.15, vista: 'lado' },
+    instante: { tu: '2', vista: 'lado', rastros: [['2', 'hand_r']] }, camino: { tu: '2', aros: [['calf_r', 0.13], ['pelvis', 0.2], ['hand_r', 0.13]] },
+    calienta: { tu: '1', ancha: true, vista: 'lado' }, descansa: { tu: SUELTO, ancha: true, huellas: false }, controla: { tu: SENTADILLA, ancha: true, y: 0.62, lejos: 3.9, tono: 'bien' },
+    velocidad: { tu: '1', vista: 'lado', rastros: [['1', 'hand_l']] }, piernas: { tu: { ...SENTADILLA, ...AL_PECHO }, balon: 0.13, aros: [['calf_l', 0.15], ['calf_r', 0.15], ['pelvis', 0.2]] }, recta: { tu: { ...SENTADILLA, ...AL_PECHO }, balon: 0.13, vista: 'lado', tono: 'bien' }, termina: { tu: SUELTO, vista: 'frente', huellas: false },
+  },
   combinaciones: {
     uno: { tu: '1', vista: 'lado', rastros: [['1', 'hand_l']] }, dos: { tu: '2', vista: 'lado', rastros: [['2', 'hand_r']] }, tres: { tu: '3', vista: 'alto', rastros: [['3', 'hand_l', 0.38]] },
     undos: { tu: '2', rastros: [['1', 'hand_l'], ['2', 'hand_r']] }, undostres: { tu: '3', vista: 'alto', rastros: [['1', 'hand_l'], ['2', 'hand_r'], ['3', 'hand_l', 0.38]] },
