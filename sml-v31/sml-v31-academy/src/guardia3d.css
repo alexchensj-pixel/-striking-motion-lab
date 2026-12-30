@@ -3,7 +3,7 @@
 
 .technique-card{margin:18px 0 24px;padding:22px;border:1px solid #343b46;border-radius:12px;background:linear-gradient(145deg,#141820,#0d1015);color:#e9edf2}.technique-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.technique-head span{font-size:9px;letter-spacing:.15em;color:#e04a60;font-weight:800}.technique-head strong{font-size:12px;color:#aab2bc}.technique-card h2{font-size:24px;letter-spacing:-.03em;margin:16px 0}.technique-columns{display:grid;grid-template-columns:1fr 1fr;gap:22px}.technique-columns h3{font-size:12px;color:#e04a60}.technique-columns ul{padding-left:18px;color:#bbc2cb;font-size:12px;line-height:1.8}.coach-review{border-top:1px solid #303741;padding-top:14px;color:#c5cbd3;font-size:12px;line-height:1.6}.coach-review strong{color:#fff}.technique-card>small{color:#818b98;font-size:10px;line-height:1.5}@media(max-width:600px){.technique-card{padding:16px}.technique-columns{grid-template-columns:1fr;gap:6px}.technique-head{align-items:flex-start;flex-direction:column}}
 
-.academy-links{padding:34px 0;border-top:1px solid #252a32}.academy-links-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:20px}.academy-links-head span{font-size:10px;letter-spacing:.16em;color:#d71935}.academy-links-head h2{font-size:clamp(24px,4vw,36px);margin:8px 0}.academy-links-head p{max-width:620px;color:#aab1bb;line-height:1.55;font-size:13px}.academy-links-head>a{color:#f2f3f5;text-decoration:none;border:1px solid #414751;padding:10px 14px;white-space:nowrap;font-size:12px}.academy-lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.academy-lesson{display:flex;flex-direction:column;gap:9px;min-height:132px;padding:15px;background:#11151b;border:1px solid #292f38;color:#f1f3f5;text-decoration:none;transition:border-color .2s,transform .2s}.academy-lesson:hover{border-color:#d71935;transform:translateY(-2px)}.academy-lesson>span{font-size:9px;letter-spacing:.08em;color:#9da6b2}.academy-lesson strong{font-size:14px}.academy-lesson small{font-size:11px;color:#aab1bb}.academy-lesson em{margin-top:auto;font-size:10px;color:#e04a5e;font-style:normal}.academy-links-note{margin-top:14px;color:#929ba7;font-size:11px;line-height:1.5}@media(max-width:720px){.academy-lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.academy-links-head{align-items:flex-start;flex-direction:column}}@media(max-width:420px){.academy-lesson-grid{grid-template-columns:1fr}.academy-lesson{min-height:110px}}
+.academy-links{padding:34px 0;border-top:1px solid #252a32}.academy-links-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:20px}.academy-links-head span{font-size:10px;letter-spacing:.16em;color:#d71935}.academy-links-head h2{font-size:clamp(24px,4vw,36px);margin:8px 0}.academy-links-head p{max-width:620px;color:#aab1bb;line-height:1.55;font-size:13px}.academy-links-head>a{color:#f2f3f5;text-decoration:none;border:1px solid #414751;padding:10px 14px;white-space:nowrap;font-size:12px}.academy-lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.academy-lesson{display:flex;flex-direction:column;gap:9px;min-height:132px;padding:15px;background:#11151b;border:1px solid #292f38;color:#f1f3f5;text-decoration:none;transition:border-color .2s,transform .2s}.academy-lesson:hover{border-color:#d71935;transform:translateY(-2px)}.academy-lesson>span{font-size:9px;letter-spacing:.08em;color:#9da6b2}.academy-lesson strong{font-size:14px}.academy-lesson small{font-size:11px;color:#aab1bb}.academy-lesson em{margin-top:auto;font-size:10px;color:#e04a5e;font-style:normal}@media(max-width:720px){.academy-lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.academy-links-head{align-items:flex-start;flex-direction:column}}@media(max-width:420px){.academy-lesson-grid{grid-template-columns:1fr}.academy-lesson{min-height:110px}}
 
 
 /* Compact mode for the AI coach embedded demo. */
@@ -49,3 +49,28 @@
 .lab3d.is-embed .phase-cue{font-size:11px;margin-top:6px;line-height:1.45}
 .lab3d.is-embed .labcontrols{padding:6px 0 0}
 @media(max-width:600px){.lab3d.is-embed .viewer{height:250px;min-height:250px;max-height:250px}.viewerlegend{font-size:9px}}
+
+/* El muñeco: el suelo y las fases van debajo; la trayectoria y los rótulos, encima. */
+.viewer canvas,.viewermuneco{position:absolute;inset:0;width:100%;height:100%}
+.viewermuneco{touch-action:pan-y;cursor:grab}.viewermuneco:active{cursor:grabbing}
+.viewermuneco+canvas{pointer-events:none}
+.viewerestado{position:absolute;inset:0;display:grid;place-content:center;margin:0;color:#aeb6c1;font-size:12px;text-align:center;pointer-events:none}
+.viewerestado.es-video{pointer-events:auto;background:#0d1015;padding:16px;gap:10px}.viewerestado video{max-width:100%;max-height:44vh}
+.labcontrols button.toggle-mal{border-color:#d71935;background:#3a1720;color:#ff9aa8}
+.phase-cue.es-mal b{color:#ff7e90}.phase-cue.es-mal b+b,.phase-cue.es-mal b:last-of-type{color:#fff}
+.technique-columns li b{font-weight:500;color:#e9edf2}
+.labcontrols button:focus-visible,.phasegrid button:focus-visible,.academy-lesson:focus-visible,.academy-links a:focus-visible{outline:2px solid #ffd666;outline-offset:2px}
+@media(max-width:600px){.viewerlabel{top:auto;bottom:12px;left:14px}.viewerlabel span{display:none}.camcontrols button{min-width:0;padding-inline:4px}.playcontrols button{min-width:calc(33.33% - 6px);padding-inline:6px}.movecontrols{gap:8px}.movecontrols button{min-width:calc(25% - 6px);padding-inline:3px}}
+
+/* Letra más grande donde no se leía, sobre todo dentro de una lección o de Mi SML. */
+.phaseguide>strong,.academy-links-head span{color:#e65a6e}
+.viewerlabel,.technique-head span,.academy-lesson>span{font-size:11px;letter-spacing:.08em}
+.lab3d .viewerlegend{font-size:11px}
+.lab3d.is-embed .phaseguide>strong{font-size:10.5px}
+.lab3d.is-embed .phasegrid{margin:9px 0}
+.lab3d.is-embed .phasegrid button{padding:7px 4px;font-size:10.5px}
+.lab3d.is-embed .labcontrols button{padding:7px 6px;font-size:11px}
+.lab3d.is-embed .phase-scrub{font-size:11px;gap:6px}
+.phase-scrub input{margin:3px 0}
+.lab3d.is-embed .phase-cue{font-size:12.5px}
+@media(max-width:285px){.lab3d.is-embed{padding:6px}.lab3d.is-embed .viewer{height:230px;min-height:230px;max-height:230px}.lab3d.is-embed .phaseguide{padding:9px 7px}.lab3d.is-embed .phasegrid button{padding:7px 2px;font-size:10px}.lab3d.is-embed .labcontrols button{padding:7px 2px;font-size:10px;min-width:0}.lab3d.is-embed .camcontrols{gap:4px}.lab3d.is-embed .camcontrols button{padding-inline:0}.lab3d.is-embed .playcontrols button{min-width:calc(33.33% - 5px)}.lab3d.is-embed .phase-cue{font-size:11.5px}}

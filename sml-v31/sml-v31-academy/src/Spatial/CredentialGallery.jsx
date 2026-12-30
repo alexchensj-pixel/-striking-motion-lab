@@ -32,7 +32,7 @@ export default function CredentialGallery({ items }) {
             <div className="credential-gallery__proofhead"><span>{it.eyebrow}</span><strong>{it.stat}</strong><b>{it.detail}</b><small>{it.note}</small></div>
             <button type="button" className="credential-gallery__open" onClick={() => setOpen(i)} aria-label={`Ampliar: ${it.alt}`}>
               <img src={it.src} alt={it.alt} width={it.width} height={it.height} loading="lazy" decoding="async" />
-              <span className="credential-gallery__zoom" aria-hidden="true">Ver documento ↗</span>
+              <span className="credential-gallery__zoom" aria-hidden="true">Ver documento ↗︎</span>
             </button>
             <figcaption>{it.caption}</figcaption>
           </figure>

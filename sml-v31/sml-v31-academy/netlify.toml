@@ -14,6 +14,11 @@
   status = 200
 
 [[redirects]]
+  from = "/api/visitas"
+  to = "/.netlify/functions/visitas"
+  status = 200
+
+[[redirects]]
   from = "/api/academy/content"
   to = "/.netlify/functions/academy-content"
   status = 200
@@ -48,35 +53,35 @@
   to = "/.netlify/functions/calendly-book"
   status = 200
 
-# Rutas de la SPA que deben conservar el enrutado de React.
+# Páginas sin HTML propio en la dirección que se escribe: cada una, con el suyo (los crea scripts/generate-route-seo.mjs).
 [[redirects]]
   from = "/mi-sml"
-  to = "/index.html"
+  to = "/mi-sml.html"
   status = 200
 
 [[redirects]]
   from = "/mi-sml/*"
-  to = "/index.html"
+  to = "/mi-sml.html"
   status = 200
 
 [[redirects]]
   from = "/privacidad"
-  to = "/index.html"
+  to = "/privacidad.html"
   status = 200
 
 [[redirects]]
   from = "/privacidad/"
-  to = "/index.html"
+  to = "/privacidad.html"
   status = 200
 
 [[redirects]]
   from = "/aviso-legal"
-  to = "/index.html"
+  to = "/aviso-legal.html"
   status = 200
 
 [[redirects]]
   from = "/aviso-legal/"
-  to = "/index.html"
+  to = "/aviso-legal.html"
   status = 200
 
 # Los archivos y directorios estáticos existentes se sirven antes de esta regla.
@@ -90,6 +95,27 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Fotos y vídeos de la web: quien vuelve en unos días no los descarga otra vez.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/*.mp4"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 
 # MI SML: zona privada del cliente. Fuera de buscadores y sin caché.
 [[headers]]

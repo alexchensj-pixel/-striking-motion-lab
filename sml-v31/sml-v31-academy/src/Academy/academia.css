@@ -279,14 +279,13 @@
  .academy__passportstats { flex-direction:column; gap:8px; }
 }
 
-.academy__videogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,320px));gap:20px;margin-top:22px}
 .academy__videoplace{margin:0;background:var(--ac-panel);border:1px solid var(--ac-line);overflow:hidden}
 .academy__video{display:block;width:100%;aspect-ratio:9/16;max-height:78vh;object-fit:contain;background:#000}
 .academy__videoplace figcaption{padding:12px 14px;border-top:1px solid var(--ac-line);font-family:var(--font-mono,monospace);font-size:10px;letter-spacing:.13em;color:var(--ac-muted)}
 .academy__checklist{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:8px}
 .academy__checklist li{padding:10px 14px 10px 36px;border:1px solid var(--ac-line);background:var(--ac-panel);position:relative;font-size:14px}
 .academy__checklist li::before{content:'';position:absolute;left:14px;top:15px;width:9px;height:9px;border:1.5px solid var(--ac-orange)}
-@media (max-width:640px){.academy__videogrid{grid-template-columns:1fr}.academy__video{max-height:70vh}}
+@media (max-width:640px){.academy__video{max-height:70vh}}
 
 
 /* SML visual lesson media — replace provisional stick-figure diagrams where a lesson poster exists. */
@@ -325,35 +324,22 @@
 .academy__videoSection--featured .academy__lessonstage { margin: 0 0 14px; }
 .academy__videoSection--featured .academy__lessonstage h2 { margin-bottom: 6px; }
 .academy__videoSection--featured .academy__stageintro { margin-bottom: 0; max-width: 650px; }
-.academy__videogrid { grid-template-columns: minmax(0, 1fr); width: 100%; gap: 16px; margin-top: 14px; }
 .academy__videoplace { width: 100%; }
 .academy__video { width: 100%; height: auto; max-height: min(78vh, 900px); aspect-ratio: auto; object-fit: contain; }
 .academy__lessontext { padding-top: 22px; }
-.academy__lessonmore { margin-top: 22px; border: 1px solid var(--ac-line); background: rgba(255,255,255,.025); }
-.academy__lessonmore summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px; cursor:pointer; font-weight:700; list-style:none; }
-.academy__lessonmore summary::-webkit-details-marker { display:none; }
-.academy__lessonmore summary span { color:var(--ac-orange); font-size:20px; }
-.academy__lessonmore[open] summary { border-bottom:1px solid var(--ac-line); }
-.academy__lessonmorebody { padding: 18px 16px 4px; }
-.academy__lessonmorebody h2:first-of-type { margin-top: 8px; }
 @media(max-width:760px) {
  .academy__lessonheading { margin-bottom: 12px; }
  .academy__videoSection--featured { margin-top: 8px; padding: 16px 0 20px; }
- .academy__videogrid { margin-top: 12px; }
  .academy__video { max-height: 72vh; }
- .academy__lessonmore summary { padding: 14px 12px; font-size: 14px; }
- .academy__lessonmorebody { padding: 15px 12px 3px; }
 }
 
 /* V47 — wide, in-page video presentation, especially on mobile. */
 .academy__videoSection--featured { width:100%; min-width:0; }
-.academy__videoSection--featured .academy__videogrid { display:grid; grid-template-columns:minmax(0,1fr); width:100%; }
 .academy__videoSection--featured .academy__videoplace { width:100%; min-width:0; }
 .academy__videoSection--featured .academy__video { display:block; width:100%; height:auto; aspect-ratio:16 / 9; max-height:none; object-fit:contain; }
 @media (max-width:760px) {
  .academy__videoSection--featured { width:100vw; max-width:100vw; position:relative; left:50%; transform:translateX(-50%); padding-left:0; padding-right:0; }
  .academy__videoSection--featured .academy__lessonstage { padding-left:20px; padding-right:20px; }
- .academy__videoSection--featured .academy__videogrid { margin-top:12px; }
  .academy__videoSection--featured .academy__videoplace { border-left:0; border-right:0; }
  .academy__videoSection--featured .academy__video { width:100%; aspect-ratio:16 / 9; height:auto; max-height:none; }
  .academy__videoSection--featured figcaption { padding-left:20px; padding-right:20px; }
@@ -506,7 +492,7 @@
 .academy img, .academy video, .academy iframe, .academy canvas, .academy svg { max-width: 100%; }
 .academy__lessonpage, .academy__lessonlayout, .academy__lessonmain,
 .academy__lessonheading, .academy__lessontext, .academy__practice,
-.academy__videoSection, .academy__lessonmore, .academy__lessonboard,
+.academy__videoSection, .academy__lessonboard,
 .academy__module, .academy__moduleintro, .academy__lessons,
 .academy__passport, .academy__passportgrid { width: 100%; max-width: 100%; min-width: 0; }
 
@@ -523,9 +509,6 @@
   }
   .academy__videoSection--featured .academy__lessonstage {
     width: 100%; max-width: 100%; padding-inline: 16px;
-  }
-  .academy__videoSection--featured .academy__videogrid {
-    width: 100%; max-width: 100%; grid-template-columns: minmax(0,1fr);
   }
   .academy__videoSection--featured .academy__videoplace,
   .academy__videoSection--featured .academy__video { width: 100%; max-width: 100%; min-width: 0; }

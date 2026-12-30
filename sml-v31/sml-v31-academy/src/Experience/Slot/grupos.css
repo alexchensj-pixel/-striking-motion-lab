@@ -1,0 +1,126 @@
+/* Buscador de grupos por zona: mapa, barrios, grupos abiertos y formulario.
+   Recupera el aspecto que perdió el 29 de noviembre al recortarse global.css (salía sin ningún formato), con el naranja de la web. */
+.gf { --gf-linea: rgba(255,255,255,.18); display: grid; gap: 16px; width: 100%; color: #d3d7de; font-size: 15px; line-height: 1.5; }
+.gf p, .gf ul, .gf h3 { margin: 0; padding: 0; }
+.gf ul { list-style: none; }
+.gf button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.gf a { color: inherit; text-underline-offset: 3px; }
+.gf :is(a, button, input, select):focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.gf__top { display: flex; justify-content: space-between; gap: 16px; }
+.gf .gf__link { min-height: 44px; padding: 0; color: #d3d7de; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.gf .gf__link:hover { color: #fff; }
+.gf__intro { max-width: 62ch; }
+.gf .gf__k { color: #ff8b5c; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.gf__grid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 20px clamp(20px,3vw,40px); align-items: start; }
+.gf__mapWrap, .gf__panel { display: grid; gap: 12px; align-content: start; min-width: 0; }
+
+/* Tu barrio, escrito: se toca uno de los que salen debajo */
+.gf__buscar input::placeholder { color: rgba(255,255,255,.6); }
+.gf__sugeridos { display: grid; gap: 4px; }
+.gf .gf__sugeridos button { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 10px 12px; box-sizing: border-box; border: 1px solid var(--gf-linea); border-radius: 4px; background: rgba(255,255,255,.05); text-align: left; }
+.gf .gf__sugeridos button:hover { border-color: var(--orange); }
+.gf__sugeridos b { color: #fff; }
+.gf__sugeridos small { color: #b9bfc9; font-size: 13px; text-align: right; }
+
+/* Mapa */
+.gf__map { display: block; width: 100%; height: auto; }
+.gf__zone { cursor: pointer; outline: none; }
+.gf__zone path { fill: rgba(255,255,255,.05); stroke: rgba(239,235,227,.34); stroke-width: .35; transition: fill .2s, stroke .2s; }
+.gf__zone:is(:hover, :focus-visible) path { stroke: #fff; }
+.gf__zone[data-demand="1"] path { fill: rgba(224,90,43,.14); }
+.gf__zone[data-demand="2"] path { fill: rgba(224,90,43,.26); }
+.gf__zone[data-demand="3"] path { fill: rgba(224,90,43,.4); }
+.gf__zone[data-demand="4"] path { fill: rgba(224,90,43,.58); }
+.gf__zone[data-active="true"] path { fill: rgba(224,90,43,.16); stroke: rgba(224,90,43,.8); stroke-width: .58; }
+.gf__zone[data-on="true"] path { fill: rgba(224,90,43,.34); stroke: var(--orange); stroke-width: .9; }
+.gf__zn, .gf__zc { text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+/* En el centro los nombres se montaban unos sobre otros: solo se ve el del barrio que señalas o eliges; todos están en la lista */
+.gf__zn { fill: #fff; font-size: 3px; font-weight: 700; opacity: 0; paint-order: stroke; stroke: #0b0d10; stroke-width: 1px; }
+.gf__zone:is(:focus-visible, [data-on="true"]) .gf__zn { opacity: 1; }
+@media (hover: hover) { .gf__zone:hover .gf__zn { opacity: 1; } }
+.gf__zc { fill: #fff; font-size: 3.6px; font-weight: 800; }
+.gf__placeMarker { pointer-events: none; }
+.gf__placeHalo { fill: none; stroke: var(--orange); stroke-width: .42; opacity: .8; }
+.gf__placeCore { fill: var(--orange); stroke: #fff; stroke-width: .32; }
+.gf__districtPicker { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.gf__districtPicker button { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; min-height: 44px; padding: 6px 10px; border: 1px solid var(--gf-linea); border-radius: 4px; background: rgba(255,255,255,.03); font-size: 14px; line-height: 1.2; text-align: left; }
+.gf__districtPicker button:hover { border-color: #fff; }
+.gf__districtPicker button[data-active="true"] { border-color: rgba(224,90,43,.7); }
+.gf__districtPicker button[data-on="true"] { border-color: var(--orange); background: rgba(224,90,43,.26); color: #fff; font-weight: 700; }
+.gf__districtPicker i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); overflow: hidden; text-indent: 12px; }
+
+/* Grupos y solicitudes de la zona elegida */
+.gf .gf__zt { color: #fff; font-family: 'Barlow Condensed', sans-serif; font-size: clamp(32px,3.4vw,44px); font-weight: 800; line-height: 1; text-transform: uppercase; }
+.gf__list { display: grid; gap: 10px; }
+.gf__activeSection, .gf__demandSection { display: grid; gap: 10px; }
+.gf__row { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--gf-linea); border-radius: 6px; background: rgba(255,255,255,.03); }
+.gf__activeRow { border-color: rgba(224,90,43,.5); background: rgba(224,90,43,.09); }
+.gf__rowMain { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px 16px; align-items: center; }
+.gf__slot b { display: block; color: #fff; font-size: 18px; line-height: 1.25; }
+.gf__slot small, .gf__activeStatus small, .gf__count small { display: block; font-size: 13px; line-height: 1.4; color: #b9bfc9; }
+.gf__activeStatus { grid-column: 1; }
+.gf__activeStatus strong { display: flex; align-items: center; gap: 7px; color: #ff8b5c; font-size: 12px; letter-spacing: .04em; }
+.gf__activeStatus strong::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+.gf__activeRow .gf__join { grid-column: 2; grid-row: 1 / span 2; }
+.gf__count b { color: #fff; font-size: 18px; }
+.gf__pips { display: flex; gap: 5px; margin-bottom: 4px; }
+.gf__pips i { width: 10px; height: 10px; border: 1px solid var(--gf-linea); border-radius: 50%; }
+.gf__pips i[data-on="true"] { border-color: var(--orange); background: var(--orange); }
+.gf .sx__cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 18px; box-sizing: border-box; border: 1px solid var(--orange); border-radius: 4px; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .03em; text-align: center; text-decoration: none; text-transform: uppercase; transition: background-color .2s; }
+.gf .sx__cta:hover { background: rgba(224,90,43,.22); }
+.gf .sx__cta:disabled { opacity: .55; }
+.gf .sx__cta--lleno { background: var(--orange); }
+.gf .sx__cta--lleno:hover { background: #f06a39; }
+.gf__alt { display: grid; gap: 8px; justify-items: start; padding-top: 14px; border-top: 1px solid var(--gf-linea); }
+.gf .gf__altT { color: #fff; font-size: 17px; font-weight: 700; }
+.gf__ok { display: grid; gap: 10px; justify-items: start; padding: 16px; border: 1px solid rgba(224,90,43,.6); border-radius: 6px; background: rgba(224,90,43,.12); color: #fff; }
+.gf__ok { scroll-margin: 96px 0 24px; }
+.gf__ok:focus { outline: none; }
+.gf__ok > strong { font-size: 20px; line-height: 1.25; }
+:is(.gf__row, .grupos-abiertos__alta) .gf__ok { padding: 0; border: 0; background: none; } /* ya va dentro de un recuadro */
+.gf__plaza { display: grid; gap: 10px; justify-items: start; width: 100%; }
+.gf__plaza > :is(.gf__dias, .gf__btns) { width: 100%; }
+.gf__plaza + .gf__plaza { padding-top: 14px; border-top: 1px solid var(--gf-linea); }
+.gf__cita { color: #d3d7de; }
+.gf__cita a { white-space: nowrap; }
+.gf__cita b { display: block; color: #fff; font-size: 17px; }
+.gf .gf__ok ul { display: grid; gap: 6px; padding-left: 18px; list-style: disc; overflow-wrap: anywhere; }
+.gf .gf__ok .gf__link { text-align: left; }
+.gf .gf__err { color: #ffb199; }
+
+/* Formulario */
+.gf__form { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.gf__f { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.gf__f > span { color: #d3d7de; font-size: 14px; }
+.gf__f :is(input, select) { width: 100%; min-height: 48px; padding: 0 12px; box-sizing: border-box; border: 1px solid rgba(255,255,255,.3); border-radius: 4px; background: rgba(5,6,8,.7); color: #fff; font: inherit; font-size: 16px; color-scheme: dark; }
+.gf__chips { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 5px; }
+.gf__chips button { min-height: 44px; border: 1px solid rgba(255,255,255,.3); border-radius: 4px; font-size: 15px; }
+.gf__dias, .gf__f--ancho { grid-column: 1 / -1; }
+.gf__chips--dias { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.gf__chips--tres { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.gf__chips--horas { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
+.gf__chips--dias button { padding: 4px; line-height: 1.2; }
+.gf__chips--dias button small { display: block; font-size: 12px; }
+.gf .gf__chips--dias button:disabled { opacity: .5; cursor: default; }
+.gf__chips button[aria-pressed="true"] { border-color: var(--orange); background: var(--orange); color: #fff; font-weight: 700; }
+.gf__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.gf__check, .gf__form > :is(.gf__nota, .gf__err), .gf__btns { grid-column: 1 / -1; }
+.gf__check { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; font-size: 14px; line-height: 1.45; cursor: pointer; }
+.gf__check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--orange); }
+.gf__form > .gf__nota { color: #b9bfc9; font-size: 13px; }
+.gf__btns { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+
+@media (max-width: 900px) {
+  .gf__grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 760px) {
+  .gf__panel { scroll-margin-top: -66px; } /* la página deja 90px para la cabecera, que en el móvil no se queda fija: así el grupo se ve entero, con su botón */
+  .gf__zn { font-size: 4.6px; stroke-width: 1.4px; }
+  .gf__districtPicker { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .gf__rowMain { grid-template-columns: minmax(0,1fr); }
+  .gf__activeRow .gf__join { grid-column: 1; grid-row: auto; }
+  .gf .sx__cta { width: 100%; }
+  .gf__form { grid-template-columns: minmax(0,1fr); }
+  .gf__chips--dias { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .gf__zone path, .gf .sx__cta { transition: none; } }

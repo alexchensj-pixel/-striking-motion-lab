@@ -1,18 +1,20 @@
 import React, { Suspense, lazy, useEffect } from 'react';
-import { createRoot } from 'react-dom/client';
-import LegalPage from './UI/Legal/LegalPage.jsx';
-import InitialShell from './Spatial/InitialShell.jsx';
-import { RUTAS } from './Data/Legal.js';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import './styles/fuentes.css';
 import './styles/global.css';
+import './styles/titulos.css';
 
 const MiSML = lazy(() => import('./Client/MiSML.jsx'));
 const Academia = lazy(() => import('./Academy/Academia.jsx'));
-const MethodPage = lazy(() => import('./Spatial/MethodPage.jsx'));
-const SpatialApp = lazy(() => import('./Spatial/SpatialApp.jsx'));
+const LegalPage = lazy(() => import('./UI/Legal/LegalPage.jsx'));
 
-function PublicHome() {
-  return <Suspense fallback={<InitialShell />}><SpatialApp /></Suspense>;
-}
+// Páginas que ya vienen escritas en el HTML desde el build (scripts/generate-route-seo.mjs): se leen antes de que cargue
+// nada más, también en Google, y React se engancha a lo que ya se ve. Las mismas, en src/servidor.jsx.
+const YA_ESCRITAS = {
+  '/': () => import('./Spatial/SpatialApp.jsx'),
+  '/metodo': () => import('./Spatial/MethodPage.jsx'),
+  '/muay-thai-san-blas-canillejas': () => import('./Spatial/SanBlasPage.jsx'),
+};
 
 function NotFound() {
   useEffect(() => {
@@ -38,25 +40,26 @@ function NotFound() {
 
 const ruta = window.location.pathname.replace(/\/$/, '') || '/';
 if (ruta === '/academia-next' || ruta.startsWith('/academia-next/')) {
-  window.location.replace('/academia');
+  window.location.replace('/academia/');
 }
-const legalTipo = ruta === RUTAS.privacidad ? 'privacidad' : ruta === RUTAS.aviso ? 'aviso' : null;
+const legalTipo = { '/privacidad': 'privacidad', '/aviso-legal': 'aviso' }[ruta]; // las mismas direcciones que RUTAS, en Data/Legal.js
 const esMiSML = ruta === '/mi-sml' || ruta.startsWith('/mi-sml/');
 const esAcademia = ruta === '/academia' || ruta.startsWith('/academia/');
-const esMetodo = ruta === '/metodo';
 
-if (!legalTipo && !esMiSML && !esAcademia && !esMetodo) {
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  window.scrollTo(0, 0);
+const raiz = document.getElementById('root');
+if (YA_ESCRITAS[ruta]) {
+  YA_ESCRITAS[ruta]().then(({ default: Pagina }) => {
+    const pagina = <React.StrictMode><Pagina /></React.StrictMode>;
+    if (raiz.hasChildNodes()) hydrateRoot(raiz, pagina);
+    else createRoot(raiz).render(pagina); // `npm run dev`: sin HTML del build
+  });
+} else {
+  createRoot(raiz).render(
+    <React.StrictMode>
+      {esMiSML ? <Suspense fallback={null}><MiSML /></Suspense>
+        : esAcademia ? <Suspense fallback={null}><Academia /></Suspense>
+        : legalTipo ? <Suspense fallback={null}><LegalPage tipo={legalTipo} /></Suspense>
+        : <NotFound />}
+    </React.StrictMode>
+  );
 }
-
-createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    {esMiSML
-      ? <Suspense fallback={null}><MiSML /></Suspense>
-      : esAcademia ? <Suspense fallback={null}><Academia /></Suspense>
-      : esMetodo ? <Suspense fallback={null}><MethodPage /></Suspense>
-      : legalTipo ? <LegalPage tipo={legalTipo} />
-      : ruta === '/' ? <PublicHome /> : <NotFound />}
-  </React.StrictMode>
-);

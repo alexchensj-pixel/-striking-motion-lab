@@ -7,7 +7,7 @@
 .msml-learn {
   position:relative; overflow:hidden; gap:22px; padding:clamp(18px,3vw,30px);
   border:1px solid rgba(255,255,255,.14); border-radius:20px;
-  background:linear-gradient(115deg,rgba(5,7,10,.97) 0%,rgba(8,10,14,.88) 54%,rgba(8,10,14,.72) 100%),url('../Assets/Images/hero-lab.jpg') center 40%/cover,#0a0c10;
+  background:linear-gradient(115deg,rgba(5,7,10,.97) 0%,rgba(8,10,14,.88) 54%,rgba(8,10,14,.72) 100%),url('../Assets/Images/hero-lab.webp') center 40%/cover,#0a0c10;
   box-shadow:0 24px 65px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06);
 }
 .msml-learn::before { content:''; position:absolute; top:0; left:0; width:38%; height:2px; background:linear-gradient(90deg,#f06a34,transparent); }
@@ -24,7 +24,7 @@
 .msml-learn__primary { border-radius:999px; background:linear-gradient(110deg,#f36a32,#d94b19); box-shadow:0 9px 24px rgba(232,90,36,.22); }
 .msml-learn__actions { gap:10px; }
 .msml-learn__actions a { min-height:104px; border:1px solid rgba(255,255,255,.13); border-radius:14px; background:linear-gradient(145deg,rgba(30,33,38,.9),rgba(12,14,18,.86)); box-shadow:inset 0 1px rgba(255,255,255,.045); transition:transform .2s,border-color .2s,background .2s; }
-.msml-learn__actions a::after { content:'↗'; justify-self:end; color:#e87952; font-size:1rem; }
+.msml-learn__actions a::after { content:'↗︎'; justify-self:end; color:#e87952; font-size:1rem; }
 .msml-learn__actions a:hover { transform:translateY(-2px); border-color:rgba(232,90,36,.55); background:linear-gradient(145deg,rgba(48,31,25,.92),rgba(12,14,18,.9)); }
 .msml-learn__actions strong { font-size:1rem; letter-spacing:-.025em; }
 .msml-learn__actions span { color:#aeb2ba; }
@@ -34,7 +34,7 @@
 .msml-learn__week li:hover { border-color:rgba(232,90,36,.42); }
 .msml-learn__day { color:#f08a62; }
 .msml-learn__foot { color:#c5c7cc; }
-.msml-learn--setup { background:linear-gradient(120deg,rgba(5,7,10,.97),rgba(9,11,15,.9)),url('../Assets/Images/hero-lab.jpg') center/cover,#0a0c10; }
+.msml-learn--setup { background:linear-gradient(120deg,rgba(5,7,10,.97),rgba(9,11,15,.9)),url('../Assets/Images/hero-lab.webp') center/cover,#0a0c10; }
 .msml-learn__form { gap:22px; }
 .msml-learn__form fieldset { gap:9px; }
 .msml-learn__form legend { font-size:1.04rem; letter-spacing:-.02em; }

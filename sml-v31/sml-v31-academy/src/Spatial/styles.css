@@ -1,8 +1,8 @@
-:root{font-family:'DM Sans',sans-serif;color:#f1f1ee;background:#101114;font-synthesis:none;text-rendering:optimizeLegibility;font-smooth:always;--bg:#101114;--panel:rgba(16,18,22,.78);--line:rgba(222,228,235,.16);--muted:rgba(235,238,242,.68);--orange:#e05a2b}
+:root{font-family:'DM Sans','DM Sans espera',sans-serif;color:#f1f1ee;background:#101114;font-synthesis:none;text-rendering:optimizeLegibility;font-smooth:always;--bg:#101114;--panel:rgba(16,18,22,.78);--line:rgba(222,228,235,.16);--muted:rgba(235,238,242,.68);--orange:#e05a2b}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg);scroll-padding-top:90px}
 body{margin:0;min-width:320px;background:var(--bg);color:#f1f1ee;overflow-x:hidden}
-body,button,a{font-family:'DM Sans',sans-serif}
+body,button,a{font-family:'DM Sans','DM Sans espera',sans-serif}
 button{color:inherit}
 a{color:inherit}
 ::selection{background:var(--orange);color:#fff}
@@ -789,16 +789,6 @@ main { position:relative; z-index:2; perspective:1500px; transform-style:preserv
 /* MOBILE COMMERCIAL FLOW — keep group discovery compact and chapter transitions deliberate. */
 @media (max-width:760px){
  .spatial-chapter--pricing .group-finder-toggle{display:flex!important;width:100%!important;min-height:48px!important;align-items:center!important;justify-content:space-between!important;margin:12px 0 18px!important;padding:12px 14px!important;border:1px solid rgba(224,90,43,.62)!important;color:#f3f4f6!important;background:rgba(10,12,16,.78)!important;font-size:12px!important;letter-spacing:.1em!important}
- .spatial-chapter--pricing .gf{margin:12px 0 28px!important;padding:16px 12px!important;border:1px solid rgba(255,255,255,.16)!important;background:rgba(8,10,14,.84)!important;box-sizing:border-box!important}
- .spatial-chapter--pricing .gf__grid{display:flex!important;flex-direction:column!important;gap:16px!important}
- .spatial-chapter--pricing .gf__mapWrap{max-width:100%!important}
- .spatial-chapter--pricing .gf__map{max-height:260px!important}
- .spatial-chapter--pricing .gf__panel{min-height:0!important;padding:12px!important;background:rgba(255,255,255,.035)!important}
- .spatial-chapter--pricing .gf__alt{margin:12px 0 0!important;padding:14px!important;border-top:1px solid rgba(255,255,255,.16)!important}
- .spatial-chapter--pricing .gf__alt .sx__cta{width:100%!important;min-height:44px!important}
- .spatial-chapter--pricing .gf__hint,.spatial-chapter--pricing .gf__nota{line-height:1.5!important}
- .spatial-chapter--pricing .gf__rowMain{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
- .spatial-chapter--pricing .gf__join{width:100%!important;min-height:42px!important}
  .threshold{height:6svh!important;min-height:38px!important}
  .spatial-chapter--founder .founder-section,.spatial-chapter--booking .booking-section{padding-top:clamp(104px,13svh,128px)!important}
  .spatial-chapter--founder .founder-human{grid-template-columns:1fr!important;gap:16px!important}
@@ -1900,16 +1890,9 @@ article.format-service-card::before,article.format-service-card::after{display:n
 
 /* MOBILE TYPE SYSTEM — calmer editorial hierarchy, stronger reading rhythm. */
 @media (max-width: 760px) {
-  .spatial-chapter--entry .hero-spatial-copy h1 {
-    font-family: var(--font-sans, 'DM Sans', sans-serif) !important;
-    font-size: clamp(2.45rem, 9.2vw, 3.35rem) !important;
-    font-weight: 800 !important; line-height: 1.02 !important;
-    letter-spacing: -.055em !important; text-transform: none !important;
-    text-wrap: balance; max-width: 12ch !important;
-  }
   .spatial-chapter--entry .hero-overline { font-size: 10px !important; line-height: 1.5 !important; letter-spacing: .16em !important; }
   .spatial-chapter--entry .hero-context {
-    max-width: 38ch !important; font-family: var(--font-sans, 'DM Sans', sans-serif) !important;
+    max-width: 38ch !important;
     font-size: 15px !important; font-weight: 450 !important; line-height: 1.58 !important;
     letter-spacing: -.01em !important; color: rgba(238,240,243,.86) !important; text-wrap: pretty;
   }
@@ -1919,13 +1902,9 @@ article.format-service-card::before,article.format-service-card::after{display:n
     font-weight: 800 !important; line-height: 1.04 !important; letter-spacing: -.045em !important;
     text-transform: none !important; max-width: 13ch !important;
   }
-  .plan-deck > .deck-card h3, .spatial-chapter--pricing .plan-card > h3 {
-    font-family: var(--font-sans, 'DM Sans', sans-serif) !important; font-size: clamp(25px, 7vw, 30px) !important;
-    font-weight: 750 !important; line-height: 1.12 !important; letter-spacing: -.035em !important; text-transform: none !important;
-  }
-  .plan-deck > .deck-card .plan-card-identity, .spatial-chapter--pricing .plan-card-identity { font-family: var(--font-sans, 'DM Sans', sans-serif) !important; font-size: 14px !important; line-height: 1.5 !important; letter-spacing: 0 !important; }
+  .plan-deck > .deck-card .plan-card-identity, .spatial-chapter--pricing .plan-card-identity { font-size: 14px !important; line-height: 1.5 !important; letter-spacing: 0 !important; }
   .plan-deck > .deck-card .plan-card-intro, .spatial-chapter--pricing .plan-card-intro { font-size: 10px !important; line-height: 1.45 !important; letter-spacing: .12em !important; }
-  .plan-deck > .deck-card .plan-card-price strong, .spatial-chapter--pricing .plan-card-price strong { font-family: var(--font-sans, 'DM Sans', sans-serif) !important; font-size: 36px !important; font-weight: 800 !important; line-height: 1 !important; letter-spacing: -.045em !important; }
+  .plan-deck > .deck-card .plan-card-price strong, .spatial-chapter--pricing .plan-card-price strong { font-size: 36px !important; font-weight: 800 !important; line-height: 1 !important; letter-spacing: -.045em !important; }
   .plan-deck > .deck-card .plan-card-price span, .plan-deck > .deck-card .plan-card-frequency, .spatial-chapter--pricing .plan-card-price span, .spatial-chapter--pricing .plan-card-frequency { font-size: 13px !important; line-height: 1.45 !important; }
   .plan-deck > .deck-card .plan-feature-copy strong, .spatial-chapter--pricing .plan-feature-copy strong { font-size: 14px !important; line-height: 1.35 !important; }
   .plan-deck > .deck-card .plan-feature-copy p, .spatial-chapter--pricing .plan-feature-copy p { font-size: 12px !important; line-height: 1.45 !important; }
@@ -2001,37 +1980,37 @@ article.format-service-card::before,article.format-service-card::after{display:n
   }
 
   /* Make the optional kit visibly secondary and reduce its vertical footprint. */
-  .spatial-chapter--pricing .kit-upsell {
+  .spatial-chapter .kit-upsell {
     margin-top: 24px !important;
     padding: 18px !important;
   }
-  .spatial-chapter--pricing .kit-upsell-heading > p:last-child {
+  .spatial-chapter .kit-upsell-heading > p:last-child {
     font-size: 14px !important;
     line-height: 1.5 !important;
   }
-  .spatial-chapter--pricing .kit-product-layout {
+  .spatial-chapter .kit-product-layout {
     gap: 16px !important;
     margin-top: 16px !important;
   }
-  .spatial-chapter--pricing .kit-product-main-image {
+  .spatial-chapter .kit-product-main-image {
     max-height: 260px !important;
     overflow: hidden !important;
   }
-  .spatial-chapter--pricing .kit-product-main-image img {
+  .spatial-chapter .kit-product-main-image img {
     width: 100% !important;
     max-height: 260px !important;
     object-fit: cover !important;
     object-position: center !important;
   }
-  .spatial-chapter--pricing .kit-included {
+  .spatial-chapter .kit-included {
     padding: 14px !important;
     gap: 10px !important;
   }
-  .spatial-chapter--pricing .kit-included-item img {
+  .spatial-chapter .kit-included-item img {
     aspect-ratio: 1.35 / 1 !important;
     object-fit: cover !important;
   }
-  .spatial-chapter--pricing .kit-upsell-offer {
+  .spatial-chapter .kit-upsell-offer {
     margin-top: 16px !important;
     padding-top: 16px !important;
   }

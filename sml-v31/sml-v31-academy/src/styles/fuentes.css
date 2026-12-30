@@ -1,0 +1,16 @@
+/* Tipografías de la web, servidas desde la propia web: se ven antes y no se pide nada a Google al abrir la página.
+   Son las mismas de siempre (licencia SIL Open Font 1.1), recortadas a letras latinas. */
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("../Assets/Fonts/barlow-condensed-700.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; font-display: swap; src: url("../Assets/Fonts/barlow-condensed-800.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 900; font-display: swap; src: url("../Assets/Fonts/barlow-condensed-900.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 400 800; font-display: swap; src: url("../Assets/Fonts/dm-sans.woff2") format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-weight: 400 800; font-display: swap; src: url("../Assets/Fonts/inter-tight.woff2") format("woff2"); }
+@font-face { font-family: "Inter Tight Titulos"; font-weight: 800; font-display: swap; src: url("../Assets/Fonts/inter-tight-800.woff2") format("woff2"); } /* la misma, solo con el grosor de los títulos: pesa la mitad */
+@font-face { font-family: "JetBrains Mono"; font-weight: 400 700; font-display: swap; src: url("../Assets/Fonts/jetbrains-mono.woff2") format("woff2"); }
+@font-face { font-family: "Big Shoulders Display"; font-weight: 700 900; font-display: swap; src: url("../Assets/Fonts/big-shoulders-display.woff2") format("woff2"); }
+@font-face { font-family: "Caveat Brush"; font-weight: 400; font-display: swap; src: url("../Assets/Fonts/caveat-brush.woff2") format("woff2"); }
+@font-face { font-family: "Patrick Hand"; font-weight: 400; font-display: swap; src: url("../Assets/Fonts/patrick-hand.woff2") format("woff2"); }
+/* Mientras llegan las letras: las del propio aparato, ajustadas a su mismo ancho, para que ningún texto salte de sitio */
+@font-face { font-family: "Inter Tight espera"; font-weight: 700 900; size-adjust: 98.2%; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Helvetica-Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); }
+@font-face { font-family: "DM Sans espera"; font-weight: 400 600; size-adjust: 103.7%; src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto"), local("Roboto-Regular"), local("Liberation Sans"), local("LiberationSans"); }
+@font-face { font-family: "DM Sans espera"; font-weight: 700 800; size-adjust: 102%; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Helvetica-Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); }

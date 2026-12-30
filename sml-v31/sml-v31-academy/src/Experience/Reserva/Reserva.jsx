@@ -67,7 +67,7 @@ export default function Reserva() {
 
         <details className="rs__after">
           <summary className="label">{reserva.despuesTitulo}</summary>
-          <ol>{reserva.despues.map((t) => <li key={t}>{t}</li>)}</ol>
+          <ol>{reserva.despues.map(([cuando, texto]) => <li key={cuando}><strong>{cuando}.</strong> {texto}</li>)}</ol>
         </details>
       </div>
     </Chapter>
