@@ -5,6 +5,7 @@ import { MODULES } from './academyContent.mjs';
 import { retrieveAcademyKnowledge } from './academyCoachKnowledge.mjs';
 import { CLIPS, enOriginal, esperas } from '../scripts/clips-academy.mjs';
 import { MOVE_ORDER } from '../src/combat/moves.js';
+import { JUNTOS } from '../src/Client/entrenador/juntos.js';
 
 const TODAS = MODULES.flatMap((semana) => semana.lessons.map((l) => ({ ...l, semana })));
 const LECCIONES = TODAS.filter((l) => !l.tipo);
@@ -139,6 +140,7 @@ test('no falta ni sobra ningún vídeo ni imagen', () => {
     for (const { img } of l.lamina?.figuras || []) usados.add(`lamina-${img}.webp`);
   }
   for (const { clip } of ENTRENOS.flatMap((e) => e.steps)) for (const ext of ['mp4', 'jpg', 'webp']) usados.add(`${clip}.${ext}`);
+  for (const { clip } of JUNTOS.flatMap((c) => c.rondas)) for (const ext of ['mp4', 'jpg']) usados.add(`${clip}.${ext}`); // «Entrena conmigo», en Mi SML
   for (const archivo of usados) assert.ok(existsSync(ruta(archivo)), `falta ${archivo}`);
   const hay = ['Video', 'Images'].flatMap((c) => readdirSync(new URL(`../src/Assets/${c}/academy/`, import.meta.url)));
   assert.deepEqual(hay.filter((archivo) => !usados.has(archivo)), []);

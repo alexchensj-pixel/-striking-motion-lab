@@ -121,9 +121,9 @@ function suelo(render, escena) {
 }
 
 // Izquierda y derecha: el guante cambia su naranja por el color de su lado y la piel lleva una tobillera. Se mira dónde está cada punto en reposo.
-function porLados(material, { guante = false } = {}) {
+function porLados(material, { guante = false, reves = false } = {}) {
   material.onBeforeCompile = (s) => {
-    s.uniforms.izq = { value: new THREE.Color(LADO.L) }; s.uniforms.der = { value: new THREE.Color(LADO.R) };
+    s.uniforms.izq = { value: new THREE.Color(reves ? LADO.R : LADO.L) }; s.uniforms.der = { value: new THREE.Color(reves ? LADO.L : LADO.R) };
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vReposo;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvReposo = position;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vReposo; uniform vec3 izq; uniform vec3 der;')
       .replace('#include <map_fragment>', `#include <map_fragment>
@@ -180,12 +180,12 @@ const dibujosDe = (render, reves = false) => Promise.all(Object.entries(LETRAS).
   const d = await new THREE.TextureLoader().loadAsync(direccion(`dibujo-${n}.webp`)); if (reves) { d.image = daLaVuelta(d, trozos); d.needsUpdate = true; }
   d.colorSpace = THREE.SRGBColorSpace; d.anisotropy = Math.min(8, render.capabilities.getMaxAnisotropy()); return d;
 }));
-function ropa([pantalon, cinta, guante, tira], entorno) {
+function ropa([pantalon, cinta, guante, tira], entorno, reves = false) {
   const MATERIAL = {
-    piel: porLados(new THREE.MeshStandardMaterial({ color: 0xb9b2a9, roughness: 0.56, vertexColors: true })),
+    piel: porLados(new THREE.MeshStandardMaterial({ color: 0xb9b2a9, roughness: 0.56, vertexColors: true }), { reves }),
     tela: new THREE.MeshStandardMaterial({ map: pantalon, roughness: 0.52, side: THREE.DoubleSide, vertexColors: true }),
     cinta: new THREE.MeshStandardMaterial({ map: cinta, roughness: 0.62, side: THREE.DoubleSide, vertexColors: true }),
-    guante: porLados(new THREE.MeshStandardMaterial({ map: guante, roughness: 0.34, envMap: entorno.texture, envMapIntensity: 0.62, vertexColors: true }), { guante: true }), // el cuero brilla más
+    guante: porLados(new THREE.MeshStandardMaterial({ map: guante, roughness: 0.34, envMap: entorno.texture, envMapIntensity: 0.62, vertexColors: true }), { guante: true, reves }), // el cuero brilla más
     tira: new THREE.MeshStandardMaterial({ map: tira, roughness: 0.55, vertexColors: true }),
   };
   Object.values(MATERIAL).forEach((m) => { if (m.side === THREE.FrontSide) m.shadowSide = THREE.BackSide; }); // si no, la piel se hace sombra a sí misma

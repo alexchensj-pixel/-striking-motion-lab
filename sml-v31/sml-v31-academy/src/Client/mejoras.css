@@ -287,3 +287,43 @@ button.msml-learn__academy-link{border:0;border-bottom:1px solid rgba(255,255,25
 .msml__probado strong{color:#fff}
 .msml__probado{flex-basis:100%}
 .msml__puerta .msml__btn--ghost{border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.035);color:#f2f3f5}
+
+/* Entrena conmigo: tu vídeo y el entrenador 3D, a la vez */
+.msml__juntos{display:grid;gap:12px;margin:18px 0 14px;padding:0;list-style:none}
+.msml__juntos>li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start;padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:15px;background:rgba(255,255,255,.025)}
+.msml__juntos>li>img{display:block;width:100%;height:auto;border-radius:9px}
+.msml__juntos>li>div{display:grid;justify-items:start;gap:8px}
+.msml__juntos h3{margin:0;font-size:1.12rem;line-height:1.25}
+.msml__juntos small,.msml__juntos p{margin:0;color:#a6a8ad;font-size:.88rem;line-height:1.45}
+.msml__juntos summary{padding:8px 0;color:#d4d6da;font-size:.9rem;cursor:pointer}
+.msml__juntos ol{display:grid;gap:4px;margin:0 0 10px;padding-left:1.3em;color:#d4d6da;font-size:.92rem;line-height:1.4}
+.msml__juntos .msml__quita{padding:0}
+.msml__juntos .is-luego>img{opacity:.4}
+@media(min-width:900px){.msml__juntos{grid-template-columns:repeat(3,1fr)}.msml__juntos>li{grid-template-columns:1fr;align-content:start}.msml__juntos>li>img{aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}}
+.msml__juntos-sala .msml__sala-figura{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.msml__juntos-sala .msml__sala-arriba{position:relative;grid-template-columns:minmax(0,1fr) auto}
+.msml__juntos-sala .msml__sala-iconos{grid-column:2}
+.msml__juntos-cuerpo{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:0;padding:4px 12px 14px;transition:opacity .25s}
+.msml__juntos-cuerpo.is-atras{opacity:.1}
+.msml__juntos-reloj{display:grid;justify-items:center}
+.msml__juntos-reloj strong{font:700 clamp(3rem,11vh,5.4rem)/1 var(--font-mono,monospace);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.msml__juntos-reloj .is-poco{color:#ff8b7e}
+.msml__juntos-reloj span{color:#d4d6da;font-size:1rem;line-height:1.4}
+.msml__juntos-dos{container-type:size;display:flex;align-items:center;justify-content:center;gap:8px;min-height:0}
+.msml__juntos-dos figure{flex:none;width:min(50cqw - 4px,75cqh - 20px);margin:0}
+.msml__juntos-marco{position:relative;overflow:hidden;aspect-ratio:3/4;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:radial-gradient(90% 62% at 50% 46%,#2a2e35,#121418 62%,#0c0d10)}
+.msml__juntos-dos.is-solo figure{width:min(100cqw,75cqh - 20px)}
+.msml__juntos-dos video,.msml__juntos-3d,.msml__juntos-3d canvas,.msml__juntos-3d img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.msml__juntos-dos .is-reves{transform:scaleX(-1)}
+.msml__juntos-dos figcaption{padding-top:5px;color:#a6a8ad;font-size:.8rem;line-height:20px;text-align:center}
+.msml__juntos-texto{display:grid;align-content:start;justify-items:center;gap:6px;min-height:7.6rem;text-align:center}
+.msml__juntos-texto h3{margin:0;font-size:clamp(1.35rem,6vw,2rem);line-height:1.12;text-wrap:balance}
+.msml__juntos-texto h3 span{display:block;margin-bottom:4px}
+.msml__juntos-texto p{max-width:40ch;margin:0;color:#d4d6da;font-size:1rem;line-height:1.45;text-wrap:pretty}
+.msml__juntos-luego{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.msml__juntos-sala .msml__etapas{margin-top:0}
+.msml__juntos-sala .msml__etapas li{padding:0}
+.msml__juntos-sala .msml__etapas .is-ya{border-color:rgba(232,90,36,.45)}
+.msml__sala-botones.is-dos{grid-template-columns:1fr 1.4fr}
+@media(orientation:portrait) and (max-height:640px){.msml__juntos-reloj strong{font-size:2.5rem}.msml__juntos-texto{min-height:6.4rem}.msml__juntos-texto p{font-size:.9rem;line-height:1.4}}
+@media(orientation:landscape) and (max-height:520px){.msml__juntos-sala .msml__sala-arriba{min-height:44px;padding-top:max(4px,env(safe-area-inset-top))}.msml__juntos-cuerpo{grid-template:auto minmax(0,1fr)/minmax(130px,30%) minmax(0,1fr);gap:4px 12px;padding-bottom:8px;padding-left:max(12px,env(safe-area-inset-left))}.msml__juntos-dos{grid-area:1/2/3/3}.msml__juntos-reloj strong{font-size:2.6rem}.msml__juntos-texto{min-height:0}.msml__juntos-texto h3{font-size:1.1rem}.msml__juntos-texto p{font-size:.84rem;line-height:1.35}}

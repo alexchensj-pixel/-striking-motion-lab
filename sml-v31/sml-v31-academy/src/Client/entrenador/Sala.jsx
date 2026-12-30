@@ -5,6 +5,7 @@ import foto from '../../Assets/Clase/entrenador.webp';
 import { combo, PIEZA } from './combos.js';
 import { CABEZA } from './guion.js';
 import { ETAPAS, motor, muestra, NOMBRE, PISTA } from './motor.js';
+import { usePantalla } from './pantalla.js';
 import { apuntes, DESCANSO, minutos, titulo, TRABAJO } from './sesion.js';
 import { calla, callate, canta, contexto, despierta, di, golpe } from './voz.js';
 
@@ -40,7 +41,7 @@ export default function Sala({ rondas, fallo, zurdo, callado, alCallar, alCerrar
   function apunta() {
     if (apuntado.current) return; const hecho = apuntes(rondas, hechas.current); if (hecho) { apuntado.current = true; alApuntar(hecho); }
   }
-  const cierra = useRef(null); cierra.current = () => { callate(); apunta(); alCerrar(); };
+  const cierra = () => { callate(); apunta(); alCerrar(); };
 
   // De lado, lo que ocupan los textos: el nombre del golpe, arriba (o a la izquierda, con el móvil tumbado), y la frase, abajo.
   const hueco = () => { const f = caja.current.parentElement, c = f.querySelector('.msml__sala-combo'), voz = f.querySelector('.msml__sala-voz'), tumbado = c.offsetWidth < f.clientWidth / 2; return { arriba: tumbado ? 66 : c.offsetTop + c.offsetHeight + 4, izquierda: tumbado ? c.offsetLeft + c.offsetWidth : 0, abajo: voz ? f.clientHeight - voz.offsetTop + 8 : 14 }; };
@@ -72,16 +73,8 @@ export default function Sala({ rondas, fallo, zurdo, callado, alCallar, alCerrar
     const id = setTimeout(() => di(texto), fase === 'preparate' ? 1300 : 900); return () => clearTimeout(id);
   }, [fase, n, activo]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Pantalla completa de verdad: la página de debajo no se mueve, «atrás» cierra la sala y, si se va a otra cosa, se para sola.
-  const para = () => { if (activo) crono.alternar(); setPausa(true); }, vuelve = () => { despierta(); setPausa(false); if (!activo && fase !== 'listo') crono.alternar(); }; const teclas = useRef(null); teclas.current = { para, vuelve, pausa, fase };
-  useEffect(() => {
-    const raiz = document.documentElement, antes = raiz.style.overflow, foco = document.activeElement, debajo = document.getElementById('root'); raiz.style.overflow = 'hidden'; if (debajo) debajo.inert = true; marco.current.focus(); window.history.pushState({ ...window.history.state, sala: true }, '');
-    const alVolver = () => cierra.current(), alIrse = () => { if (document.hidden && !['listo', 'hecho'].includes(teclas.current.fase)) teclas.current.para(); };
-    const alPulsar = (ev) => { const { fase: f, pausa: p } = teclas.current; if (f === 'hecho' || f === 'listo') { if (ev.key === 'Escape') sal(); return; } if (ev.key === 'Escape') { ev.preventDefault(); if (p) teclas.current.vuelve(); else teclas.current.para(); } if (ev.key === ' ' && !ev.target.closest('button')) { ev.preventDefault(); if (p) teclas.current.vuelve(); else teclas.current.para(); } };
-    window.addEventListener('popstate', alVolver); document.addEventListener('visibilitychange', alIrse); window.addEventListener('keydown', alPulsar);
-    return () => { raiz.style.overflow = antes; if (debajo) debajo.inert = false; window.removeEventListener('popstate', alVolver); document.removeEventListener('visibilitychange', alIrse); window.removeEventListener('keydown', alPulsar); foco?.focus?.({ preventScroll: true }); };
-  }, []);
-  const sal = () => window.history.back();
+  const para = () => { if (activo) crono.alternar(); setPausa(true); }, vuelve = () => { despierta(); setPausa(false); if (!activo && fase !== 'listo') crono.alternar(); };
+  const sal = usePantalla(marco, { fase, pausa, para, vuelve, cierra });
 
   const trabaja = fase === 'trabajo' && !pausa, golpes = trabaja || (ensena && deLado), nombre = golpes && e?.ahora ? NOMBRE[e.ahora] : '';
   const frase = r.aviso || (titulo(r) ? `${titulo(r)}.` : r.modo !== 'sorpresa' && PISTA[combo(r.ids[0]).p[0]]);

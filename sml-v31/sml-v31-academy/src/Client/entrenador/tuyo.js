@@ -244,4 +244,4 @@ function planoDe(cuerpos, el, desde) {
   const tras = cuerpos.map((S) => LEJOS - Math.min(...Object.entries(OCUPA).map(([h, m]) => S[h].p.z - m))), suyos = cuerpos.map((_, i) => el.en(desde + i * CADA).pies.r[0] - 0.56), centro = alisa(tras.map((x, i) => (x + suyos[i]) / 2), 24, true);
   const ancho = 2 * Math.max(...centro.map((c, i) => Math.max(tras[i] - c, c - suyos[i]))); return { ancho, centro: (q) => { const x = Math.min(centro.length - 1.001, Math.max(0, (q - desde) / CADA)), i = Math.floor(x); return centro[i] + (centro[i + 1] - centro[i]) * (x - i); } };
 }
-export { G as GUARDIA };
+export { aire, alReves, caminoDelCodo, curva, enSitio, G as GUARDIA, HACE, otroLado, pesos, pies, pisa, quieto, respira };

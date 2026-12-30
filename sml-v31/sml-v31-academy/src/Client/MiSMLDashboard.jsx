@@ -14,6 +14,7 @@ import Rutina from './Rutina.jsx';
 import { cuando } from './rutina.js';
 import { getAdminClient, getAdminClients, getCurrentClient, signOut } from './clientApi.js';
 import Entrenador from './entrenador/Entrenador.jsx';
+import Juntos from './entrenador/Juntos.jsx';
 import { despierta } from './entrenador/voz.js';
 import Hecho from './Hecho.jsx';
 import useEntreno from './useEntreno.js';
@@ -190,6 +191,7 @@ export function ClientView({ client, admin = false, soloVer = false, ejemplo, on
     {!admin && <Aprender si={ver === 'aprender'} progreso={progreso} lesson={lesson} ir={alCurso} />}
     <Parte si={admin || ver === 'entrenar'}>
     {!admin && <Entrenador entreno={entreno} pide={pide} alEntrenar={apunta} alGrabar={() => ir('', { a: 'msml-clase' })} />}
+    {!admin && <Juntos alLeccion={alCurso} />}
     {rutinas.length > 0 && <section className="msml__section" id="msml-rutinas" aria-labelledby="msml-routines-title">
       <div className="msml__section-heading">
         <div><span className="msml__eyebrow">PLANIFICACIÓN SEMANAL</span><h2 id="msml-routines-title">Tus rutinas</h2></div>

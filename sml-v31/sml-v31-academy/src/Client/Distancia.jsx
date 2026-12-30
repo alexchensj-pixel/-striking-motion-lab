@@ -5,6 +5,7 @@ import { useProgreso } from '../Academy/progreso.js';
 import Clase from './clase/Clase.jsx';
 import { FALLOS } from './clase/fallos.js';
 import Entrenador from './entrenador/Entrenador.jsx';
+import Juntos from './entrenador/Juntos.jsx';
 import { despierta } from './entrenador/voz.js';
 import LearnerExperience from './LearnerExperience.jsx';
 import { Aprender, Parte, Pestanas, useLugar } from './lugar.jsx';
@@ -87,6 +88,7 @@ export default function Distancia({ client, ejemplo = false, onSessionEnded }) {
     <Aprender si={ver === 'aprender'} progreso={progreso} lesson={lesson} ir={alCurso} alCerrarDia={() => ir('')} queda={queda} />
     <Parte si={ver === 'entrenar'}>
       <Entrenador entreno={entreno} pide={pide} semana={toca ? va : 0} distancia alEntrenar={apunta} alGrabar={() => ir('', { a: 'msml-clase' })} />
+      <Juntos abiertas={(l) => !toca || completadas.includes(l.clave)} alLeccion={alCurso} />
       <LearnerExperience nivel="Principiante" enVideo={Boolean(enVideo)} ejemplo={ejemplo ? [] : undefined} completadas={completadas} alLeccion={alCurso} onSessionEnded={onSessionEnded} />
     </Parte>
   </div>;

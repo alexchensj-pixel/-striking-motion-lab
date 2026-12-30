@@ -1,20 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import foto from '../../Assets/Clase/entrenador.webp';
 import { combo, NIVELES } from './combos.js';
+import { useGustos } from './gustos.js';
 import Sala, { enFila } from './Sala.jsx';
 import { agrupa, comboDe, correccionDe, minutos, sesionDe, sesionDeSemana, siguiente, titulo, TRABAJO } from './sesion.js';
 import { calla, despierta } from './voz.js';
-
-const GUSTOS = 'sml-entrenador'; // si quiere voz y si es zurdo: se queda en su móvil
-const lee = () => { try { return JSON.parse(localStorage.getItem(GUSTOS)) || {}; } catch { return {}; } };
 
 // Tu entrenador con manoplas: la sesión de hoy ya preparada, y los 30 combos por si prefiere otro.
 // `pide`: { fallo } abre directamente las rondas que corrigen lo que ha salido en su vídeo; sin fallo, la sesión de hoy. { semana }: la de esa semana.
 // `semana`: por cuál va quien aprende a distancia; solo se le pone lo que ya se le ha explicado. `alGrabar`: a analizar un vídeo.
 export default function Entrenador({ entreno, pide, semana = 0, distancia = false, alEntrenar, alGrabar }) {
-  const [gustos, setGustos] = useState(lee), [sala, setSala] = useState(null), [abierto, setAbierto] = useState(false), [nivel, setNivel] = useState(null), [elegido, setElegido] = useState(null); const zurdo = Boolean(gustos.zurdo), caja = useRef(null);
+  const [gustos, gusto] = useGustos(), [sala, setSala] = useState(null), [abierto, setAbierto] = useState(false), [nivel, setNivel] = useState(null), [elegido, setElegido] = useState(null); const zurdo = Boolean(gustos.zurdo), caja = useRef(null);
   const fallo = entreno.clases[0]?.primero || null, rondas = useMemo(() => (semana && !elegido ? sesionDeSemana(entreno, semana, { fallo }) : sesionDe(entreno, { fallo, elegido })), [entreno, fallo, elegido, semana]), toca = combo(rondas.find((r) => r.que === 'Combo nuevo').ids[0]);
-  const gusto = (x) => setGustos((g) => { const n = { ...g, ...x }; try { localStorage.setItem(GUSTOS, JSON.stringify(n)); } catch { /* sin sitio donde guardarlo */ } return n; });
   useEffect(() => { calla(Boolean(gustos.callado)); }, [gustos.callado]);
   useEffect(() => { if (pide) setSala(pide.fallo ? { rondas: correccionDe(pide.fallo, semana), fallo: pide.fallo } : { rondas: pide.semana ? sesionDeSemana(entreno, pide.semana, { fallo }) : rondas }); }, [pide]); // eslint-disable-line react-hooks/exhaustive-deps
   const empieza = (r) => { despierta('Prepárate.'); setSala({ rondas: r }); };
