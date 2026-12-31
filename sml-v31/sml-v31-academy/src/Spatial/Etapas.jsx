@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 
 // Las cuatro etapas de las 8 semanas. En el móvil van en fila y se pasan con el dedo, con las mismas flechas y puntos que «La experiencia de entrenamiento»;
-// en pantallas grandes son la rejilla de siempre y los mandos no se ven (arreglos.css).
+// en pantallas grandes son la rejilla de siempre y los mandos no se ven (portada.css).
 export default function Etapas({ etapas, logros }) {
   const fila = useRef(null), hacia = useRef(null), [n, setN] = useState(0), [cerca, setCerca] = useState(false), ultima = etapas.length - 1;
   const sitio = (i) => fila.current.children[i].offsetLeft - fila.current.children[0].offsetLeft;
@@ -13,8 +13,8 @@ export default function Etapas({ etapas, logros }) {
   const suelta = () => { hacia.current = null; };
   // Las fotos esperan a que se llegue a esta parte; en cuanto carga una, se piden las demás, para que al pasar ya estén.
   return <>
-    <ol ref={fila} className="semanas-fases" onScroll={alDeslizar} onPointerDown={suelta} onWheel={suelta} onKeyDown={suelta}>
-      {etapas.map((etapa, i) => <li key={etapa.semanas}><img src={etapa.foto} style={{ objectPosition: etapa.foco }} alt="" loading={cerca ? 'eager' : 'lazy'} decoding="async" onLoad={() => setCerca(true)} /><div><span>SEMANAS {etapa.semanas}</span><h4>{etapa.titulo}</h4><p className="semanas-logro"><b>Al acabar la semana {etapa.semanas.at(-1)}</b>{logros[i]}</p></div></li>)}
+    <ol ref={fila} className="semanas-fases" tabIndex={0} onScroll={alDeslizar} onPointerDown={suelta} onWheel={suelta} onKeyDown={suelta}>
+      {etapas.map((etapa, i) => <li key={etapa.semanas}><img src={etapa.foto} style={{ objectPosition: etapa.foco }} alt="" loading={cerca ? 'eager' : 'lazy'} decoding="async" onLoad={() => setCerca(true)} /><div><span>Semanas {etapa.semanas}</span><h3>{etapa.titulo}</h3><p className="semanas-logro"><b>Al acabar la semana {etapa.semanas.at(-1)}</b>{logros[i]}</p></div></li>)}
     </ol>
     <div className="training-experience-controls semanas-mandos" role="group" aria-label="Pasar las etapas">
       <button type="button" className="training-step-arrow" aria-label="Etapa anterior" disabled={n === 0} onClick={() => va(n - 1)}>‹</button>

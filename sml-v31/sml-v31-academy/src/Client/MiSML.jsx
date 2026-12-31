@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import MiSMLAuth from './MiSMLAuth.jsx';
 import MiSMLDashboard from './MiSMLDashboard.jsx';
 import { getSession, watchSession } from './clientApi.js';
+import '../styles/titulos.css';
 import './miSml.css';
 import './mejoras.css';
 

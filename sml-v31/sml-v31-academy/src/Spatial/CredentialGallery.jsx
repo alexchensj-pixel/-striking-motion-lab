@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import './credentials.css';
 
 // Galería de acreditaciones WAKO + FEKM: nombre visible; identificadores personales y datos privados ocultos.
 // Escritorio: lado a lado · móvil: apiladas · al tocar una, se amplía a pantalla completa (Esc, ✕ o toque fuera para cerrar).
@@ -26,13 +25,13 @@ export default function CredentialGallery({ items }) {
 
   return (
     <>
-      <div className="credential-gallery" role="list" aria-label="Acreditaciones deportivas y federativas">
+      <div className="credential-gallery">
         {items.map((it, i) => (
-          <figure className={`credential-gallery__item credential-gallery__item--${it.id}`} role="listitem" key={it.id}>
+          <figure className={`credential-gallery__item credential-gallery__item--${it.id}`} key={it.id}>
             <div className="credential-gallery__proofhead"><span>{it.eyebrow}</span><strong>{it.stat}</strong><b>{it.detail}</b><small>{it.note}</small></div>
             <button type="button" className="credential-gallery__open" onClick={() => setOpen(i)} aria-label={`Ampliar: ${it.alt}`}>
               <img src={it.src} alt={it.alt} width={it.width} height={it.height} loading="lazy" decoding="async" />
-              <span className="credential-gallery__zoom" aria-hidden="true">Ver documento ↗︎</span>
+              <span className="credential-gallery__zoom" aria-hidden="true">Ver documento</span>
             </button>
             <figcaption>{it.caption}</figcaption>
           </figure>

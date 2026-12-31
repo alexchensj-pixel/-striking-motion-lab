@@ -1,7 +1,0 @@
-.format-service-card:has(.format-group-toggle) { position:relative; }
-.format-service-card:has(.format-group-toggle)::before,.format-service-card:has(.format-group-toggle)::after { display:none!important;content:none!important; }
-.format-group-toggle { display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;margin:24px 0 0;padding:16px 0;border:0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;text-align:left;font:inherit;font-size:14px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer; }
-.format-group-toggle span { color:#e05a2b;font-size:22px; }
-/* El mapa ocupa todo el ancho de la tarjeta, debajo del vídeo y los precios */
-.format-inline-map { grid-column:1/-1;box-sizing:border-box;width:100%;padding:22px clamp(20px,3vw,36px) 28px;border-top:1px solid rgba(255,255,255,.16); }
-@media(max-width:760px){.format-group-toggle{font-size:12px}.format-inline-map{padding:14px 18px 22px}}

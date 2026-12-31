@@ -2,7 +2,6 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import './styles/fuentes.css';
 import './styles/global.css';
-import './styles/titulos.css';
 
 const MiSML = lazy(() => import('./Client/MiSML.jsx'));
 const LegalPage = lazy(() => import('./UI/Legal/LegalPage.jsx'));
