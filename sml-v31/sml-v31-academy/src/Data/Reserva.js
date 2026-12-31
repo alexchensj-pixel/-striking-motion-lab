@@ -36,3 +36,16 @@ const sesionSuelta = existingPlans.find((p) => p.id === '1-1').precio;
 export const siSigue = (plan) => { const total = plan.sesionesSemana * 4; return { total, quedan: total - 1, resto: plan.precio - sesionSuelta }; };
 // Lo que se está contratando, con las mismas palabras en el resumen, en el formulario y en la confirmación.
 export const queReserva = ({ plan, personas }) => (planDe(plan) ? `Primera sesión del plan ${planDe(plan).nombre}` : personas === 2 ? 'Sesión para dos' : 'Sesión individual');
+
+// LO QUE TODO EL MUNDO QUIERE SABER ANTES DE SU PRIMERA VEZ: qué llevar, dónde, si hace falta experiencia, qué pasa si no puede y qué viene después.
+// Se responde dos veces, en el mismo orden y con las mismas palabras: junto al botón de confirmar y en la confirmación.
+export const LLEVAR = 'Ropa cómoda y agua. El material lo llevo yo.';
+export const EXPERIENCIA = 'No necesitas. Empezamos desde tu nivel y a tu ritmo.';
+export const EXPERIENCIA_YA = 'La que tengas. En una hora vemos qué corregir y por dónde seguir.';
+export const DONDE = 'Voy yo al sitio que elijas, en todo Madrid.';
+// Con la reserva hecha, el sitio ya es uno: se dice quién va a dónde.
+export const dondeQueda = (donde, sitio) => ({
+  casa: `Voy yo a tu casa: ${sitio}.`,
+  parque: `Nos vemos en ${sitio}. Si solo has puesto tu barrio, te digo yo el parque.`,
+  siempre: 'Donde siempre.',
+})[donde] || (sitio ? `Voy yo a ${sitio}.` : DONDE);

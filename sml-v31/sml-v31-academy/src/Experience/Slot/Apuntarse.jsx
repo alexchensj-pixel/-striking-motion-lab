@@ -4,6 +4,8 @@ import { comoLlegar, fechaCorta, fechaLarga, grupos, mayuscula } from '../../Dat
 import { RUTAS } from '../../Data/Legal.js';
 import { guardarPlaza, soltarPlaza, usePlazas } from '../../Data/misPlazas.js';
 import { paso } from '../../Data/visita.js';
+import { EXPERIENCIA } from '../../Data/Reserva.js';
+import Claro from '../Reserva/Claro.jsx';
 import LegalLinks from '../../UI/Legal/LegalLinks.jsx';
 import { recargarGrupos } from './useGrupos.js';
 import './grupos.css';
@@ -131,7 +133,13 @@ export default function Apuntarse({ ubicacion, clases, onCancel }) {
     return <Hecho key={titulo} titulo={titulo ?? (mias.every((p) => p.anulada) ? 'Tu clase ha cambiado.' : 'Ya tienes plaza.')}>
       {detalle && <p>{detalle}</p>}
       {mias.map((p) => <Plaza key={p.llave ?? p.clase.id} plaza={p} clases={clases} voy={voy} contar={setAviso} />)}
-      {mias.some((p) => !p.anulada) && <ul><li>{grupos.precio}</li><li>{grupos.material}</li><li>No tienes que escribirme. Si cambia algo, te aviso yo{f.contacto && ` ${aTuContacto(f.contacto)}`}.</li><li>{mias.every((p) => p.llave) ? <>Si te surge algo, cambia de día o deja tu plaza libre aquí mismo, con 24{'\u00a0'}h de antelación.</> : 'Para cambiar de día o dejar tu plaza libre, entra en la web desde donde te apuntaste.'}</li></ul>}
+      {mias.some((p) => !p.anulada) && <Claro filas={[
+        ['Qué llevar', grupos.material],
+        ['Experiencia', EXPERIENCIA],
+        ['Si no puedes', mias.every((p) => p.llave) ? <>Cambia de día o deja tu plaza libre aquí mismo, con 24{'\u00a0'}h de antelación.</> : 'Para cambiar de día o dejar tu plaza libre, entra en la web desde donde te apuntaste.'],
+        ['Qué pasa ahora', <>No tienes que hacer nada más. Si cambia algo, te aviso yo{f.contacto && ` ${aTuContacto(f.contacto)}`}.</>],
+        ['Pago', grupos.precio],
+      ]} />}
       {libres.length > 0 && !mias.some((p) => p.anulada) && <button type="button" className="gf__link" onClick={() => setOtroDia(true)}>Apuntarme también otro día</button>}
     </Hecho>;
   }
@@ -147,6 +155,13 @@ export default function Apuntarse({ ubicacion, clases, onCancel }) {
         {clase && <button type="submit" className="sx__cta sx__cta--lleno" disabled={envio}>{envio ? 'ENVIANDO…' : grupos.apuntarme}</button>}
         <button type="button" className="gf__link" onClick={otroDia ? () => setOtroDia(false) : onCancel}>Cancelar</button>
       </div>
+      {clase && <Claro titulo="Antes de apuntarte" filas={[
+        ['Dónde', <>{ubicacion}. <a href={comoLlegar(clase.mapa)} target="_blank" rel="noopener noreferrer">Cómo llegar{'\u00a0'}↗︎</a></>],
+        ['Qué llevar', grupos.material],
+        ['Experiencia', EXPERIENCIA],
+        ['Si no puedes', <>Cambias de día o dejas tu plaza libre en la web, con 24{'\u00a0'}h de antelación.</>],
+        ['Después', 'Ya tienes plaza. No tienes que escribirme: si cambia algo, te aviso yo.'],
+      ]} />}
     </form>
   </>;
 }

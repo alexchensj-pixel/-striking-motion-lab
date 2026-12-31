@@ -695,7 +695,7 @@ function App() {
         <div id="calendario" className="booking-calendar" aria-label="Calendario de disponibilidad y reservas">
           <ResumenReserva plan={planElegido} onCambiar={setPlanElegido} onGrupos={(event) => verFormato(event, 'grupos')} />
           <div className="booking-calendar-heading"><h3>Elige día, hora y sitio.</h3></div>
-          <Calendly conResumen plan={planElegido} onPlan={setPlanElegido} barrio={barrioReserva} hora={horaReserva} />
+          <Calendly conResumen conNivel={esNivel} plan={planElegido} onPlan={setPlanElegido} barrio={barrioReserva} hora={horaReserva} />
         </div>
         <div className="booking-grid booking-grid--secondary"><article><h3>¿No encuentras un{'\u00a0'}horario que te{'\u00a0'}encaje?</h3>{buscaHora
           ? <SpatialBoundary fallback={<p>No se ha podido abrir. Recarga la página y vuelve a intentarlo.</p>}><React.Suspense fallback={<p role="status">Abriendo…</p>}><OtraHora onElegir={(iso) => setHoraReserva({ iso })} /></React.Suspense></SpatialBoundary>

@@ -65,6 +65,10 @@
 #contenido :is(.sml-booking__day.is-available > i, .sml-booking__legend > i) { background: #f1f3f6; }
 #contenido .sml-booking__day.is-selected { border-color: #f1f3f6; background: #f1f3f6; color: #101114; }
 #contenido .sml-booking__day.is-selected > i { background: #101114; }
+#contenido .sml-booking__opciones input:checked + span { border-color: #f1f3f6; background: #f1f3f6; color: #101114; }
+#contenido .sml-booking__time-list button:is(:hover, :active) { border-color: #f1f3f6; background: rgba(255,255,255,.12); }
+#contenido .sml-booking__success { border-left-color: var(--linea-viva); background: rgba(255,255,255,.055); }
+#contenido .sml-booking input[type="checkbox"], #contenido .gf input[type="checkbox"] { accent-color: #f1f3f6; }
 
 /* Menú */
 #root .topbar .nav :is(button, a)[aria-current] { border-bottom-color: rgba(255,255,255,.8); }

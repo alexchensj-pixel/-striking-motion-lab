@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { deRespaldo } from './agenda.js';
 import { cuerpo, enlaces, rechazo, sobraLaNota, tramo, validar, PREGUNTA } from './reserva.mjs';
-import { lugarElegido, notaReserva } from '../src/Data/Reserva.js';
+import { DONDE, dondeQueda, lugarElegido, notaReserva } from '../src/Data/Reserva.js';
 import { existingPlans, kitInicio, packs } from '../src/Data/Programs.js';
 
 const AHORA = Date.parse('2026-12-27T10:00:00Z');
@@ -110,4 +110,12 @@ test('horario: las horas que chocan con una clase de grupo no se ofrecen ni se p
     const choca = await reservar(new Request('https://sml.test/api/calendly/book', { method: 'POST', body: JSON.stringify({ ...bien, start_time: casi }) }));
     assert.deepEqual([choca.status, (await choca.json()).codigo, pedidos], [409, 'ocupada', 1]); // a Calendly ni se le pregunta
   } finally { globalThis.fetch = antes.fetch; globalThis.Netlify = antes.Netlify; console.error = antes.error; }
+});
+
+test('con la reserva hecha, cada sitio dice quién va a dónde', () => {
+  assert.equal(dondeQueda('casa', 'Calle Mayor 1'), 'Voy yo a tu casa: Calle Mayor 1.');
+  assert.match(dondeQueda('parque', 'Retiro'), /^Nos vemos en Retiro\./);
+  assert.equal(dondeQueda('otro', 'Gimnasio Norte'), 'Voy yo a Gimnasio Norte.');
+  assert.equal(dondeQueda('siempre', ''), 'Donde siempre.');
+  assert.equal(dondeQueda('', ''), DONDE);
 });

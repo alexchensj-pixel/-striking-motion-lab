@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { site, waLink } from "../../Data/Content.js";
 import { existingPlans } from "../../Data/Programs.js";
-import { PARTES, SIEMPRE, SITIOS, lugarElegido, notaReserva, planDe, queReserva, siSigue, porSemana } from "../../Data/Reserva.js";
+import { DONDE, EXPERIENCIA, EXPERIENCIA_YA, LLEVAR, PARTES, SIEMPRE, SITIOS, dondeQueda, lugarElegido, notaReserva, planDe, queReserva, siSigue, porSemana } from "../../Data/Reserva.js";
 import { paso as contar } from "../../Data/visita.js";
 import { cargar, claveDia, cuando, DIA, diaTexto, MADRID, mediodia, mesTexto, porDia, unaPorHora } from "./horas.js";
+import Claro from "./Claro.jsx";
 import "./Calendly.css";
 
 const WEEKDAYS = ["L", "M", "X", "J", "V", "S", "D"];
@@ -29,6 +30,7 @@ const enCalendly = ({ start, name, email, nota }) => {
 // `barrio`: el que ha elegido en el buscador de grupos. Queda puesto como sitio (un parque de ese barrio) y se puede cambiar.
 // `alumno`: reserva desde Mi SML, con { nombre, email, conClases }. Ya se sabe quién es: solo elige día, hora y sitio.
 // `conResumen`: la página ya enseña encima qué se reserva y deja cambiarlo (ResumenReserva.jsx). Aquí no se vuelve a preguntar; se repite, en una línea, antes de confirmar.
+// `conNivel`: ha dicho que ya entrena; no se le habla como a quien empieza.
 // `prueba`: no se envía nada; al terminar se lee esa frase.
 export default function Calendly(props) {
   const [lista, setLista] = useState(false);
@@ -39,7 +41,7 @@ export default function Calendly(props) {
   </section>;
 }
 
-function Calendario({ plan, onPlan, barrio = "", hora, alumno, prueba, conResumen }) {
+function Calendario({ plan, onPlan, barrio = "", hora, alumno, prueba, conResumen, conNivel }) {
   const [month, setMonth] = useState(() => primeroDeMes(hoyEnMadrid()));
   const [slots, setSlots] = useState([]);
   const [selectedDay, setSelectedDay] = useState("");
@@ -136,7 +138,7 @@ function Calendario({ plan, onPlan, barrio = "", hora, alumno, prueba, conResume
         body: JSON.stringify({ ...datos, start_time: selectedSlot, privacyAccepted, website }),
       });
       const payload = await response.json().catch(() => ({}));
-      if (response.ok) { contar("reserva"); quitar(selectedSlot); setReservado({ ...datos, start: selectedSlot, lugar: lugarElegido(donde, datos.sitio), nota, sinNota: payload.sinNota, cambiar: payload.cambiar }); setSelectedSlot(""); return; }
+      if (response.ok) { contar("reserva"); quitar(selectedSlot); setReservado({ ...datos, start: selectedSlot, nota, sinNota: payload.sinNota, cambiar: payload.cambiar }); setSelectedSlot(""); return; }
       setFallo({ codigo: payload.codigo || "calendly", texto: payload.error || "No se ha podido confirmar la reserva desde aquí." });
       if (payload.codigo === "ocupada") { quitar(selectedSlot); setSelectedSlot(""); } else contar("fallo");
     } catch { contar("fallo"); setFallo({ codigo: "calendly", texto: "No se ha podido enviar. Comprueba tu conexión y vuelve a intentarlo." }); }
@@ -200,18 +202,28 @@ function Calendario({ plan, onPlan, barrio = "", hora, alumno, prueba, conResume
             {fallo && <div className="sml-booking__error" role="alert"><p>{fallo.texto}</p>{fallo.codigo === "calendly" && <a href={enCalendly({ start: selectedSlot, name: datos.name, email: datos.email, nota })} target="_blank" rel="noopener noreferrer" onClick={() => contar("calendly")}>Terminar en Calendly, con tu hora ya puesta ↗︎</a>}</div>}
             {conResumen && <p className="sml-booking__repaso"><strong>{queReserva({ plan })} · {SESION}{"\u00a0"}€</strong>{mayuscula(cuando(selectedSlot))}{datos.sitio && <><br />{lugarElegido(donde, datos.sitio)}</>}</p>}
             <button className="sml-booking__submit" type="submit" disabled={booking}>{booking ? "Confirmando…" : `Confirmar reserva${alumno ? "" : ` · ${SESION} €`}`}</button>
-            <p className="sml-booking__foot">{!alumno && "Ahora no pagas nada: el pago es aparte, no online. "}Puedes cambiar la hora avisando con 24{"\u00a0"}h.</p>
+            <p className="sml-booking__foot">{alumno ? <>Puedes cambiar la hora avisando con 24{"\u00a0"}h.</> : "Ahora no pagas nada: el pago es aparte, no online."}</p>
+            {!alumno && <Claro titulo="Antes de confirmar" filas={[
+              ["Dónde", DONDE],
+              ["Qué llevar", LLEVAR],
+              ["Experiencia", conNivel ? EXPERIENCIA_YA : EXPERIENCIA],
+              ["Si no puedes", <>Cambias tú la hora en la web, con 24{"\u00a0"}h de antelación.</>],
+              ["Después", "Te llega la confirmación al correo. No tienes que hacer nada más."],
+            ]} />}
           </form>}
 
           {reservado && <div className="sml-booking__success" role="status">
             <h3>Reserva hecha{reservado.name ? `, ${reservado.name.split(" ")[0]}` : ""}.</h3>
-            <p><strong>{mayuscula(cuando(reservado.start))}</strong>{reservado.lugar}{reservado.plan && <><br />Plan {planDe(reservado.plan).nombre} apuntado: esta ya cuenta como la primera. Si sigues, pagas {siSigue(planDe(reservado.plan)).resto}{"\u00a0"}€ más y te quedan {siSigue(planDe(reservado.plan)).quedan} sesiones.</>}</p>
-            <ul>
-              <li>Voy yo, con todo el material. Tú, ropa cómoda y agua.</li>
-              <li>{prueba || `Te llega la confirmación a ${reservado.email}.`}</li>
-              <li>{reservado.cambiar ? <>¿Te surge algo? <a href={reservado.cambiar} target="_blank" rel="noopener noreferrer">Cambia la hora aquí{"\u00a0"}↗︎</a>, con 24{"\u00a0"}h de antelación.</> : <>Si no puedes, avísame con 24{"\u00a0"}h y la cambiamos.</>}</li>
-            </ul>
+            <p><strong>{mayuscula(cuando(reservado.start))}</strong>{reservado.plan && <>Plan {planDe(reservado.plan).nombre} apuntado: esta ya cuenta como la primera. Si sigues, pagas {siSigue(planDe(reservado.plan)).resto}{"\u00a0"}€ más y te quedan {siSigue(planDe(reservado.plan)).quedan} sesiones.</>}</p>
             {reservado.sinNota && <><p>Una cosa más: el sitio no se ha guardado. Mándamelo por aquí, ya está escrito.</p><a className="sml-booking__submit" href={waLink(`Hola, soy ${reservado.name}. He reservado la sesión del ${cuando(reservado.start)}. ${reservado.nota}`)} target="_blank" rel="noopener noreferrer">Enviar el sitio ↗︎</a></>}
+            <Claro filas={[
+              ["Dónde", dondeQueda(reservado.donde, reservado.sitio)],
+              ["Qué llevar", LLEVAR],
+              !alumno && ["Experiencia", conNivel ? EXPERIENCIA_YA : EXPERIENCIA],
+              ["Si no puedes", reservado.cambiar ? <><a href={reservado.cambiar} target="_blank" rel="noopener noreferrer">Cambia la hora aquí{"\u00a0"}↗︎</a>, con 24{"\u00a0"}h de antelación.</> : <>Avísame con 24{"\u00a0"}h y la cambiamos.</>],
+              ["Qué pasa ahora", <>{prueba || `Te llega la confirmación a ${reservado.email}.`}{!reservado.sinNota && " No tienes que hacer nada más."}{!alumno && ` Al acabar la sesión te digo qué mejorar y cómo seguir${reservado.plan ? "" : ", sin ningún compromiso"}.`}</>],
+              !alumno && ["Pago", <>Ahora no has pagado nada. Son {SESION}{"\u00a0"}€ y se pagan aparte, no online.</>],
+            ]} />
           </div>}
         </div>
       </div>
