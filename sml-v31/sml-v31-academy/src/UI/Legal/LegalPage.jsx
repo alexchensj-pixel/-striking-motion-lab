@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { legal, PENDIENTE, RUTAS } from '../../Data/Legal.js';
-import '../../styles/titulos.css';
 import './legal.css';
 
 // Página legal independiente (sin canvas 3D ni scroll-scrub). Se monta desde main.jsx según la ruta.

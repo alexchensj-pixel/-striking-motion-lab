@@ -21,7 +21,6 @@ const meta = (html, clave, valor) => cambiar(html, new RegExp(`<meta (?:name|pro
 
 function cabecera({ titulo, descripcion, ruta, imagen, imagenAlt, tituloCompartir = titulo, descripcionCompartir = descripcion, robots }) {
   let html = cambiar(plantilla, /<title>[^<]*<\/title>/, `<title>${escapar(titulo)}</title>`, 'title');
-  html = meta(html, 'theme-color', '#050608'); // la portada es clara; las demás páginas siguen en oscuro
   if (descripcion) html = meta(html, 'description', descripcion);
   if (descripcionCompartir) html = meta(html, 'og:description', descripcionCompartir);
   html = meta(html, 'og:title', tituloCompartir);
@@ -59,7 +58,7 @@ const servidor = resolve('node_modules/.sml-servidor');
 await build({
   logLevel: 'error',
   ssr: { noExternal: true },
-  build: { ssr: 'src/servidor.jsx', outDir: servidor, emptyOutDir: true, copyPublicDir: false, minify: false, rollupOptions: { external: [/GrupoFinder\.jsx$/] } },
+  build: { ssr: 'src/servidor.jsx', outDir: servidor, emptyOutDir: true, copyPublicDir: false, minify: false, rollupOptions: { external: [/LegacyWorld\.jsx$/, /GrupoFinder\.jsx$/] } },
 });
 const { escribir } = await import(pathToFileURL(join(servidor, 'servidor.js')));
 const publicados = new Set(await readdir('dist/assets'));
@@ -74,7 +73,7 @@ const clave = (texto) => Object.keys(piezas).find((k) => k === texto || piezas[k
 
 const guardar = async (archivo, html) => { await mkdir(dirname(archivo), { recursive: true }); await writeFile(archivo, html, 'utf8'); console.log(`Página: ${archivo} (${Math.round(html.length / 1024)} KB)`); };
 
-await guardar('dist/index.html', conContenido(precarga(plantilla, clave('SpatialApp'), ['archivo']), '/'));
+await guardar('dist/index.html', conContenido(precarga(plantilla, clave('SpatialApp'), ['dm-sans', 'inter-tight-800']), '/'));
 
 await guardar('dist/metodo/index.html', conContenido(precarga(cabecera({
   ruta: '/metodo/',

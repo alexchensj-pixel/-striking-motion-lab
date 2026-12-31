@@ -1,4 +1,3 @@
-import '../styles/titulos.css';
 import './method-page.css';
 import React from 'react';
 import { waLink } from '../Data/Content.js';
