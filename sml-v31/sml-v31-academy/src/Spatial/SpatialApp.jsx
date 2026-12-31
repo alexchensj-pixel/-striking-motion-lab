@@ -32,6 +32,7 @@ import './arreglos.css';
 import '../Experience/Slot/grupos-abiertos.css';
 import './claridad.css';
 import './caso.css';
+import './sobrio.css';
 
 // Lo que no hace falta para leer ni para reservar se descarga después: el fondo 3D y el mapa de grupos.
 const LegacyWorld = React.lazy(() => import('./LegacyWorld.jsx'));
