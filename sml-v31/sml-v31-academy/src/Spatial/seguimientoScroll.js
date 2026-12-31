@@ -20,5 +20,8 @@ export function seguirScroll() {
     const mover = (self) => { setSegment(threshold, self.progress); if (self.isActive) capitulo(self.progress > 0 ? hasta : desde); };
     return [ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onUpdate: mover, onRefresh: mover })];
   });
-  return () => lista.forEach((t) => t.kill());
+  // Al cambiar de recorrido la página cambia de alto: se vuelve a medir cuando termine de bajar.
+  const medir = () => ScrollTrigger.refresh(true);
+  window.addEventListener('sml:recorrido', medir);
+  return () => { window.removeEventListener('sml:recorrido', medir); lista.forEach((t) => t.kill()); };
 }

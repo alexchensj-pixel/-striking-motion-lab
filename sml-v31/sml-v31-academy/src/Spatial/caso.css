@@ -1,0 +1,109 @@
+/* ¿Cuál es tu caso?: el filtro de la portada, el selector de formato que acompaña la lectura y las piezas de cada recorrido (Caso.jsx). */
+
+/* La página se recorta a los lados sin convertirse en una caja con su propio desplazamiento: si no, el selector no se queda fijo. */
+body { overflow-x: clip; }
+
+/* Portada */
+.filtro { position: relative; z-index: 3; max-width: 560px; margin: 22px 0 0; }
+.spatial-chapter .filtro p { margin: 0 0 10px; color: #fff; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.filtro ul { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.filtro li > a { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 100%; min-height: 76px; padding: 12px 16px; box-sizing: border-box; border: 1px solid var(--orange); border-radius: 8px; background: rgba(224,90,43,.2); color: #fff; text-decoration: none; }
+.filtro li > a:hover, .filtro li > a[aria-current] { background: rgba(224,90,43,.42); }
+.filtro :is(strong, small) { display: block; }
+.filtro strong { font-size: 18px; line-height: 1.25; }
+.filtro small { margin-top: 2px; color: rgba(231,235,240,.88); font-size: 14px; line-height: 1.35; }
+.filtro i { color: #ff8a57; font-style: normal; font-size: 20px; }
+.filtro__empresas { display: inline-flex; align-items: center; min-height: 48px; color: #fff; font-size: 15px; text-decoration-color: var(--orange); text-underline-offset: 5px; }
+.spatial-chapter .hero-precios { margin: 0 0 14px; color: #d9dce2; font-size: 15px; line-height: 1.6; }
+.hero-precios a { color: #fff; text-decoration-color: var(--orange); text-underline-offset: 4px; }
+.spatial-chapter--entry .hero-spatial-console .hero-actions .primary-cta:not(#x) { width: 100%; min-width: 0; padding-inline: 14px !important; letter-spacing: .02em !important; }
+.spatial-chapter--entry .hero-spatial-console .hero-context:not(#x) { margin: 0 0 6px; font-size: 15px !important; line-height: 1.55 !important; }
+
+:is(.filtro, .estas, .hero-precios, .cierre-caso) a:focus-visible, .selector button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* El recorrido */
+.spatial-chapter :is(.camino, .formato, .tramo):not(#x) { min-height: 0 !important; height: auto !important; border-top: 0; background: rgba(6,7,10,.88); }
+.spatial-chapter .camino:not(#x) { padding-top: 104px; padding-bottom: 26px; }
+.spatial-chapter .formato:not(#x) { padding-top: 22px; padding-bottom: 56px; }
+.spatial-chapter .tramo:not(#x) { padding-top: 64px; padding-bottom: 64px; }
+.spatial-chapter [hidden]:not(#x) { display: none !important; }
+.camino h2, .nivel h2, .resenas-caso h2, .precios-cabeza h2 { margin: 0 0 14px; }
+.camino .lead { max-width: 58ch; margin: 0; }
+.estas { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin: 0 0 18px; color: #d9dce2; font-size: 15px; }
+.estas strong { color: #fff; }
+.estas a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration-color: var(--orange); text-underline-offset: 5px; }
+
+/* Se queda arriba mientras se lee. En ordenador, debajo de la cabecera. */
+.selector { position: sticky; z-index: 6; top: 82px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; padding: 8px clamp(24px,9vw,132px); border-block: 1px solid rgba(255,255,255,.16); background: #0a0c10; }
+.selector button { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 8px; min-height: 52px; padding: 6px 4px; border: 1px solid rgba(255,255,255,.24); border-radius: 6px; background: transparent; color: #fff; font: inherit; line-height: 1.25; cursor: pointer; align-content: center; }
+.selector button:hover { border-color: var(--orange); }
+.selector button[aria-pressed="true"] { border-color: var(--orange); background: rgba(224,90,43,.42); }
+.selector strong { font-size: 16px; }
+.selector span { color: rgba(255,255,255,.9); font-size: 15px; }
+.selector small { font-size: 13px; }
+:is(#service-pricing-panel, #grupos-abiertos, #buscar-grupo, #ocho-semanas, #entrenamiento, #planes-mensuales) { scroll-margin-top: 64px; } /* la página ya deja 90px para la cabecera; esto, para el selector */
+
+.formato .format-detail-card .format-detail-media:not(#x) > img { object-position: 50% 16% !important; }
+.formato .format-detail-card--suya-nivel .format-detail-media:not(#x) > img { object-position: 50% 50% !important; }
+
+@media (min-width: 761px) { .formato .format-detail-card--group .format-detail-media:not(#x) { align-self: start; aspect-ratio: 1; } } /* con la lista de grupos la ficha es muy alta: sin esto solo se veía cielo */
+
+/* La sesión, abierta: las fotos se ven grandes y en color */
+.tramo--sesion .training-experience-card:not(#x) { flex: 0 0 min(68vw, 300px) !important; }
+.tramo--sesion .training-card-image img:not(#x) { filter: none !important; }
+.training-experience .training-experience-levels:has(> [hidden]):not(#x) { grid-template-columns: minmax(0,1fr) !important; }
+
+/* Empresas, cuando va lo primero */
+.spatial-chapter--pricing .business-section:not(#x) { border-top: 0; padding-top: 20px; background: rgba(6,7,10,.88); }
+
+/* Ya entreno */
+.nivel { display: grid; gap: 64px; }
+.nivel__corrijo { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 22px; margin: 28px 0 0; padding: 0; list-style: none; }
+.nivel__corrijo img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 6px; }
+.nivel__corrijo h3 { margin: 14px 0 6px; color: #fff; }
+.tramo .nivel__corrijo p, .tramo .nivel__par p { margin: 0; color: #d9dce2; font-size: 16px; line-height: 1.55; }
+.nivel__par { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr); align-items: center; gap: clamp(24px, 5vw, 72px); }
+.nivel__par > :is(img, video) { display: block; width: 100%; height: auto; max-height: 520px; aspect-ratio: 5/4; object-fit: cover; border-radius: 6px; background: #0b0d11; }
+.nivel__par--ring > img { order: 2; object-position: 50% 72%; }
+.nivel__par--ring { grid-template-columns: minmax(0,1fr) minmax(0,.8fr); }
+.nivel__par div { max-width: 56ch; }
+.nivel__par .eyebrow:not(#x) { margin: 0 0 14px; color: #f08a62; }
+.nivel blockquote { margin: 20px 0 0; }
+.tramo .nivel blockquote p { color: #fff; font-size: 18px; line-height: 1.5; }
+:is(.nivel, .resenas-caso) cite { display: block; margin-top: 8px; color: #f07843; font-size: 14px; font-style: normal; font-weight: 700; }
+
+/* Reseñas y botón con los que se cierra cada recorrido */
+.resenas-caso__dos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px clamp(28px, 5vw, 72px); margin-top: 26px; }
+.resenas-caso blockquote { margin: 0; }
+.tramo .resenas-caso blockquote p { margin: 0; color: #f2efe8; font-size: 18px; line-height: 1.55; white-space: pre-line; }
+.cierre-caso__boton { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 34px 0 0; }
+.cierre-caso__boton .primary-cta:not(#x) { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 26px; box-sizing: border-box; border-radius: 6px; font-size: 16px; font-weight: 700; letter-spacing: 0; text-align: center; text-decoration: none; text-transform: none; }
+.cierre-caso__otro { display: inline-flex; align-items: center; min-height: 48px; color: #fff; font-size: 16px; text-decoration-color: var(--orange); text-underline-offset: 5px; }
+.precios-cabeza { margin-bottom: 22px; }
+.spatial-chapter .semanas-section--guardada:not(#x) { min-height: 0 !important; padding-top: 0 !important; padding-bottom: 40px !important; }
+
+@media (max-width: 1100px) { .nivel__corrijo { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 760px) {
+  .filtro { margin-top: 16px; }
+  .filtro ul { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .filtro li > a { min-height: 66px; padding: 10px 16px; }
+  .spatial-chapter :is(.camino, .formato, .tramo):not(#x) { padding-left: 18px; padding-right: 18px; }
+  .spatial-chapter .camino:not(#x) { padding-top: 32px; padding-bottom: 20px; }
+  .spatial-chapter .formato:not(#x) { padding-top: 16px; padding-bottom: 36px; }
+  .spatial-chapter .tramo:not(#x) { padding-top: 40px; padding-bottom: 40px; }
+  .selector { top: 0; gap: 6px; padding: 6px 12px; }
+  .selector button { flex-direction: column; align-items: center; gap: 0; min-height: 54px; }
+  .selector strong { font-size: 15px; }
+  .selector span { font-size: 14px; }
+  .selector small { font-size: 12px; }
+  :is(#service-pricing-panel, #grupos-abiertos, #buscar-grupo, #ocho-semanas, #entrenamiento, #planes-mensuales) { scroll-margin-top: -14px; }
+  .recorrido .gf__panel { scroll-margin-top: -14px; }
+  .nivel { gap: 48px; }
+  .nivel__corrijo { gap: 22px 14px; margin-top: 20px; }
+  .tramo .nivel__corrijo p { font-size: 15px; line-height: 1.45; }
+  .nivel__par, .nivel__par--ring { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .nivel__par--ring > img { order: 0; }
+  .resenas-caso__dos { grid-template-columns: minmax(0,1fr); }
+  .tramo .resenas-caso blockquote p { font-size: 17px; }
+  .cierre-caso__boton .primary-cta:not(#x) { width: 100%; }
+}

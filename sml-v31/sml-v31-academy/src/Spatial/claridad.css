@@ -1,19 +1,6 @@
 /* Qué se contrata, cuánto cuesta y qué se está reservando: portada, 8 semanas, precios, reseñas y calendario. */
 
-/* Portada: las tres formas de empezar, cada una un enlace */
-.oferta ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.oferta li > a { display: grid; grid-template-columns: minmax(0,1fr) auto 18px; align-items: center; gap: 12px; min-height: 68px; padding: 10px 14px; box-sizing: border-box; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; background: rgba(255,255,255,.05); color: #fff; text-decoration: none; }
-.oferta li:first-child > a { border-color: var(--orange); background: rgba(224,90,43,.2); }
-.oferta li > a:hover { border-color: var(--orange); background: rgba(224,90,43,.28); }
-.oferta a:focus-visible, .tarifa > a:focus-visible, .resumen :is(a, button):focus-visible, .resenas-fila:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
-.oferta strong, .oferta span:first-child small { display: block; }
-.oferta strong { font-size: 17px; line-height: 1.25; }
-.oferta small { color: rgba(231,235,240,.8); font-size: 13px; line-height: 1.35; }
-.oferta__precio { text-align: right; white-space: nowrap; }
-.oferta__precio b { margin: 0 3px; font-size: 24px; letter-spacing: -.03em; }
-.oferta i { color: var(--orange); font-style: normal; font-size: 18px; }
-.oferta p { margin: 10px 0 0; color: rgba(231,235,240,.85); font-size: 14px; line-height: 1.5; }
-.oferta p a { display: inline-block; padding: 11px 0; color: #fff; text-decoration-color: var(--orange); text-underline-offset: 4px; }
+.tarifa > a:focus-visible, .resumen :is(a, button):focus-visible, .resenas-fila:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 
 /* 8 semanas: el recorrido lo cuentan las fotos; lo que incluye, cuatro datos */
 .semanas-section .semanas-entrada { align-self: end; max-width: 40ch; margin: 0; color: #d9dce2; font-size: 18px; line-height: 1.5; }
@@ -117,21 +104,16 @@
 }
 
 /* Enlaces dentro de una frase: se tocan bien sin separar las líneas */
-.oferta p a, .resumen > p a { display: inline; }
+.resumen > p a { display: inline; }
 .tarifas figure img { object-position: 78% 42%; }
 .spatial-chapter--pricing .pricing-format-cards .pricing-format-card:not(#x) { align-items: center !important; justify-content: flex-start !important; }
 .resumen dt { font-family: inherit; }
 @media (min-width: 1024px) { .semanas-fases h4 { min-height: 2.4em; } }
 @media (max-width: 1023px) { .tarifas figure { aspect-ratio: 2/1; } .tarifas figure img { object-position: 50% 44%; } }
 @media (max-width: 760px) { .founder-section .resenas-fila:not(#x) { width: auto !important; max-width: none !important; align-self: stretch; } }
-.oferta .oferta__ademas { display: block; margin-top: 2px; }
 /* Los tres precios de la tabla, a la misma altura aunque un nombre ocupe dos líneas */
 @media (max-width: 960px) { .comparar thead th { display: flex; flex-direction: column; } .comparar thead b { margin-top: auto; } }
 @media (max-width: 360px) {
   .comparar strong { font-size: 15px; }
   .comparar thead b { font-size: 21px; }
-  .oferta li > a { grid-template-columns: minmax(0,1fr) auto; gap: 8px; padding: 10px; }
-  .oferta li i { display: none; }
-  .oferta__precio small:first-child:not(:empty) { display: block; }
-  .oferta__precio b { font-size: 21px; }
 }
