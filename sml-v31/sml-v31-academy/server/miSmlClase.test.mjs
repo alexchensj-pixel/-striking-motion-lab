@@ -49,6 +49,11 @@ test('cada fallo que se repite sale con su nombre y en su segundo', () => {
   }
 });
 
+test('un gancho al cuerpo no es una mano que se cae; la mano en la cintura, sí', () => {
+  const golpe = ver(24, (t) => (cada(t, 4, 0.5) ? { manoI: [0.62, -0.7], manoD: [0.1, 0.22] } : {})); assert.equal(golpe.estado, 'bien'); assert.equal(golpe.momentos.length, 0);
+  for (const manoI of [CAIDA, [0.3, -0.6]]) assert.ok(ver(24, (t) => (cada(t, 4, 0.5) ? { manoI, manoD: [0.1, 0.22] } : {})).primero, `${manoI}`); // cae igual de poco rato, pero no sale a ningún sitio
+});
+
 test('lo que pasa una vez no es un fallo', () => {
   const r = ver(24, (t) => (t > 10 && t < 11 ? { manoD: [0.05, -0.75] } : {})); assert.equal(r.estado, 'bien'); assert.equal(r.despues.length, 0);
 });

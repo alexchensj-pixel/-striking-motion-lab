@@ -36,6 +36,7 @@ export function senales({ puntos, porSegundo: fps }) {
     s['muneca' + L] = cada((x, i) => (x.h[1] - x.p[w][1]) / T[i]);
     s['alto' + L] = cada((x, i) => (x.h[1] - x.p[w][1] - (x.p[w][1] - x.p[c][1]) * k[i]) / T[i]);
     s['alcance' + L] = cada((x, i) => (x.p[w][0] + (x.p[w][0] - x.p[c][0]) * k[i] - x.p[h][0]) * dir[i] / T[i]); // cuánto sale hacia delante la punta del guante
+    s['brazo' + L] = cada((x, i) => Math.hypot(x.p[w][0] - x.p[h][0], x.p[w][1] - x.p[h][1]) / T[i]); // del hombro a la muñeca
     s['cara' + L] = cada((x, i) => Math.hypot(x.p[w][0] + (x.p[w][0] - x.p[c][0]) * k[i] - x.p[PT.nariz][0], x.p[w][1] + (x.p[w][1] - x.p[c][1]) * k[i] - cabeza(x)) / T[i] < 0.62);
     s['pega' + L] = cada((x, i) => s['ve' + L][i] && !s['cara' + L][i] && Math.abs(s['alcance' + L][i]) > 0.62 && s['muneca' + L][i] > -0.35); // el puño sale, a la altura de la cabeza o del hombro
     s['bajo' + L] = cada((x, i) => s['ve' + L][i] && Math.abs(s['alcance' + L][i]) > 0.8 && s['muneca' + L][i] <= -0.35 && s['muneca' + L][i] > -0.9 && Math.hypot(x.p[w][0] - x.p[h][0], x.p[w][1] - x.p[h][1]) / T[i] > 0.8); // el puño sale al cuerpo, con el brazo estirado: no se ha caído
@@ -116,6 +117,9 @@ export function mide(datos, { minimo = 3 } = {}) {
       const luego = Math.max(...entre(z, z + 0.5).filter((i) => s['ve' + L][i]).map((i) => (pega(L, i) ? 9 : s['alto' + L][i])), -9) - suele[L], flexion = med([...entre(a - 0.6, a - 0.1), ...entre(z + 0.2, z + 0.7)].map((i) => s.cadera[i])) - Math.min(...w.map((i) => s.cadera[i]).filter(Number.isFinite));
       const suya = w.filter((i) => s['ve' + O][i]).map((i) => Math.abs(s['alto' + O][i] - suele[O])), quieta = suya.length > 1 && med(suya) < 0.11; // la otra mano no se ha movido de su sitio
       const carga = !conLaOtra && z - a < 0.8 && (luego > 0.12 || flexion > 0.05 && flexion < 0.3 && luego > (quieta ? -0.1 : 0.02)), sube = w.filter((i) => s.desnivel[i] > 0.24 && s.vePies[i] && Math.abs(s.dy[i] - plano) > 0.2).length >= Math.max(2, w.length * 0.4); // baja con las piernas y sale a pegar: es un uppercut
+      // El gancho al cuerpo va con el brazo doblado: la mano sale hacia delante y abajo un instante, y la otra se queda arriba tapando. Eso es un golpe, no una mano que se cae.
+      const tapa = w.filter((i) => s['alto' + O][i] > 0.1 && !pega(O, i)).length, asoma = w.filter((i) => Math.abs(s['alcance' + L][i]) > 0.6 && s['brazo' + L][i] > 0.68).length;
+      if (!conLaOtra && !sube && z - a < 0.9 && tapa >= w.length * 0.7 && asoma >= Math.max(3, w.length * 0.4)) continue;
       if (carga && !sube) { if (s['muneca' + L][k] >= -0.78 || flexion > 0.16) continue; if (luego > 0.07 || quieta) { manos.push({ r, k, tipo: 'cargar', mano: L }); continue; } }
       const antes = sale.filter((i) => s.t[i] <= a + 0.1).at(-1), despues = sale.find((i) => s.t[i] > a + 0.1);
       const tipo = sube ? 'rodilla' : otra >= 2 || w.length < 6 && otra ? 'pegar' : dentro(agacha, k, 0.1, 0.1) ? 'soltar' : antes !== undefined && a - s.t[antes] < 0.6 && (despues === undefined || s.t[despues] - a > 0.7) ? 'acabar' : w.filter((i) => pisa[i]).length > w.length / 2 ? 'moverse' : 'guardia';
