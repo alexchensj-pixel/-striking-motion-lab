@@ -80,6 +80,7 @@ body { overflow-x: clip; }
 .cierre-caso__boton .primary-cta:not(#x) { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 26px; box-sizing: border-box; border-radius: 6px; font-size: 16px; font-weight: 700; letter-spacing: 0; text-align: center; text-decoration: none; text-transform: none; }
 .cierre-caso__otro { display: inline-flex; align-items: center; min-height: 48px; color: #fff; font-size: 16px; text-decoration-color: var(--orange); text-underline-offset: 5px; }
 .precios-cabeza { margin-bottom: 22px; }
+.planes-titulo { margin: 40px 0 20px; color: #fff; }
 .spatial-chapter .semanas-section--guardada:not(#x) { min-height: 0 !important; padding-top: 0 !important; padding-bottom: 40px !important; }
 
 @media (max-width: 1100px) { .nivel__corrijo { grid-template-columns: repeat(2, minmax(0,1fr)); } }

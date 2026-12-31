@@ -10,21 +10,24 @@
     box-shadow: 0 14px 34px rgba(0, 0, 0, .45); will-change: auto;
   }
   .plan-deck > .deck-card.plan-card-striker { transform: translateY(calc(var(--pos) * 11px)) rotate(calc(var(--pos) * 1.6deg)) scale(calc(1 - var(--pos) * 0.035)); }
-  .plan-deck > .deck-card { pointer-events: none; background: linear-gradient(155deg, #1d2027, #090b0f 70%) !important; }
-  .plan-deck > .deck-card.plan-card-striker { background: linear-gradient(155deg, #2b221f, #0c0c0f 72%) !important; }
-  .plan-deck > .deck-card.plan-card-fight-iq { background: linear-gradient(155deg, #232021, #080a0e 72%) !important; }
+  .plan-deck > .deck-card { pointer-events: none; background: linear-gradient(155deg, #16313f, #090c10 72%) !important; } /* opacas, porque van apiladas; cada una con el color de su plan */
+  .plan-deck > .deck-card.plan-card-striker { background: linear-gradient(155deg, #402815, #0e0c0b 72%) !important; }
+  .plan-deck > .deck-card.plan-card-fight-iq { background: linear-gradient(155deg, #2f2348, #0b0a10 72%) !important; }
   .plan-deck > .deck-card.is-top { pointer-events: auto !important; }
   .plan-deck > .deck-card:not(.is-top)::after { content: ""; position: absolute; inset: 0; background: rgba(5, 6, 8, .5); z-index: 5; }
   .plan-deck > .deck-card.is-top { cursor: grab; }
-  .plan-deck-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 6px; }
-  .plan-deck-controls button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); background: rgba(10, 12, 16, .9); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
-  .plan-deck-dots { display: flex; gap: 7px; }
-  .plan-deck-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .25); }
-  .plan-deck-dots i.on { background: #e05a2b; width: 20px; border-radius: 4px; }
-  .plan-deck-count { color: #aeb4be; font-size: 12px; letter-spacing: .08em; min-width: 38px; text-align: center; }
-  .plan-deck-hint { margin: 8px 0 0; text-align: center; color: #8b929c; font-size: 12px; }
+  .plan-deck-nombres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .plan-deck-nombre { min-height: 56px; padding: 6px 4px; border: 1px solid var(--color); border-radius: 8px; background: transparent; color: #fff; font: inherit; line-height: 1.25; cursor: pointer; }
+  .plan-deck-nombre--arsenal { --color: #72b8d6; --fondo: #1d4457; }
+  .plan-deck-nombre--striker { --color: #ef9b45; --fondo: #60391a; }
+  .plan-deck-nombre--fight-iq { --color: #ad91ed; --fondo: #443168; }
+  .plan-deck-nombre[aria-pressed="true"] { background: var(--fondo); }
+  .plan-deck-nombre:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .plan-deck-nombre :is(strong, span) { display: block; }
+  .plan-deck-nombre strong { font-size: 15px; }
+  .plan-deck-nombre span { color: var(--color); font-size: 14px; font-weight: 700; }
+  .plan-deck-hint { margin: 8px 0 0; text-align: center; color: #b3b9c2; font-size: 14px; }
 }
-@media (min-width: 761px) { .plan-deck-controls, .plan-deck-hint { display: none; } }
 @media (prefers-reduced-motion: reduce) { .plan-deck > .deck-card { transition: none !important; } }
 
 /* Tarjeta de plan compacta en móvil (baraja): la misma información en la mitad de altura. */
@@ -377,3 +380,6 @@
 @media(max-width:760px) {
  .spatial-chapter--pricing .plan-comparison-placement { margin:14px 0 18px; padding:12px 0 14px; }
 }
+
+/* Cada plan, entero en su color: también el precio y los rótulos */
+.spatial-chapter--pricing .plan-card :is(.plan-card-price strong, .plan-card-top > span, .plan-feature-index):not(#x) { color: var(--skill-accent) !important; }

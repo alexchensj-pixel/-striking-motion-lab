@@ -488,8 +488,8 @@ function App() {
           {planDias && <a className="semanas-plan" href="#planes-mensuales" onClick={verPlanes}>Ver el plan de {diasSemana} {diasSemana === 1 ? 'día' : 'días'}: {planDias.nombre}, {money(planDias.precio)}/mes</a>}
         </Opcional>
   </>;
-  const queIncluyen = <>
-            <div className="monthly-plans-deck"><PlanDeck className="training-grid monthly-grid plan-grid">
+  const tarjetasPlanes = <>
+            <div className="monthly-plans-deck"><PlanDeck key={caso} className="training-grid monthly-grid plan-grid" nombres={planesEnOrden.map((plan) => ({ id: plan.id, nombre: plan.nombre, precio: money(plan.precio) }))}>
               {planesEnOrden.map((plan) => {
                 const card = monthlyPlanCopy[plan.id];
                 const monthlySessions = plan.sesionesSemana * 4;
@@ -654,8 +654,9 @@ function App() {
           <div className="precios-cabeza"><p className="eyebrow">PRECIOS</p><h2>{esNivel ? 'Un plan para seguir subiendo.' : 'Y si te gusta, cada semana.'}</h2>
             {activeService === 'grupos' && <p className="lead">En grupo, al mes: {money(groupFormat.alMes[0])} con 1 día por semana o {money(groupFormat.alMes[1])} con 2. Estos son los de entrenar solo conmigo:</p>}
           </div>
-            <Tarifas orden={planesEnOrden.map((p) => p.id)} onSesion={irAlCalendario} onPlan={(event, plan) => irAlCalendario(event, { plan })} />
-          <Opcional key={caso} open={esNivel || undefined} titulo="Qué incluye cada plan" texto="Arsenal, Striker y Fight IQ, por dentro">{queIncluyen}</Opcional>
+            <Tarifas onSesion={irAlCalendario} />
+          <h3 id="planes-mensuales" className="planes-titulo">Los tres planes mensuales</h3>
+          {tarjetasPlanes}
           <Opcional titulo="Comparar solo, en grupo y plan mensual" texto="Precio por clase, día, sitio y compromiso">
             <Comparacion onReservar={irAlCalendario} onGrupos={(event) => verFormato(event, 'grupos')} onPlanes={verPlanes} />
           </Opcional>

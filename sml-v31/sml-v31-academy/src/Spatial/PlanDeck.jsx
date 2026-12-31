@@ -5,7 +5,8 @@ const THRESHOLD = 80;
 
 // En móvil los planes se apilan como una baraja: se arrastra la tarjeta de arriba
 // y pasa al fondo. En pantallas grandes se mantiene la rejilla de siempre.
-export default function PlanDeck({ className = '', children, label = 'Planes mensuales' }) {
+// `nombres`: { id, nombre, precio } de cada tarjeta, en su orden: los botones de encima, cada uno con el color de su plan.
+export default function PlanDeck({ className = '', children, nombres, label = 'Planes mensuales' }) {
   const items = React.Children.toArray(children);
   const count = items.length;
   const [isDeck, setIsDeck] = useState(false); // lo decide el efecto: el HTML que viene del build es el mismo para todas las pantallas
@@ -72,13 +73,8 @@ export default function PlanDeck({ className = '', children, label = 'Planes men
 
   return <div className="plan-deck-wrap" role="group" aria-roledescription="carrusel" aria-label={label}
     onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); }}>
+    <div className="plan-deck-nombres">{nombres.map((n, i) => <button key={n.id} type="button" className={`plan-deck-nombre plan-deck-nombre--${n.id}`} aria-pressed={i === top} onClick={() => setTop(i)}><strong>{n.nombre}</strong><span>{n.precio}</span></button>)}</div>
     <div className="plan-deck">{cards}</div>
-    <div className="plan-deck-controls">
-      <button type="button" onClick={() => go(-1)} aria-label="Plan anterior">‹</button>
-      <div className="plan-deck-dots" aria-hidden="true">{items.map((c, i) => <i key={c.key ?? i} className={i === top ? 'on' : ''} />)}</div>
-      <span className="plan-deck-count" aria-live="polite">{top + 1} / {count}</span>
-      <button type="button" onClick={() => go(1)} aria-label="Plan siguiente">›</button>
-    </div>
-    <p className="plan-deck-hint">Desliza la tarjeta para ver el siguiente plan</p>
+    <p className="plan-deck-hint">Desliza la tarjeta o toca el nombre de otro plan</p>
   </div>;
 }
