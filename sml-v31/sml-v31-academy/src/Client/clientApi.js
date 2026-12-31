@@ -355,6 +355,15 @@ export async function saveTraining(cambio) {
   return body.entreno;
 }
 
+// La clave que abre los manuales en PDF. Solo la recibe quien tiene ficha.
+export async function getManualsKey() {
+  const token = await getAccessToken();
+  const res = await fetch(`${API_BASE}/manuales`, { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' }, cache: 'no-store', credentials: 'omit' });
+  const body = res.ok ? await res.json().catch(() => null) : null;
+  if (!body?.key) throw new ClientApiError(res.status === 401 ? 'unauthenticated' : res.status === 403 ? 'forbidden' : 'request-failed');
+  return body.key;
+}
+
 export async function getStudentCoach() {
   const token = await getAccessToken();
   const res = await fetch(`${API_BASE}/coach`, { headers:{ Authorization:`Bearer ${token}`, Accept:'application/json' }, cache:'no-store', credentials:'omit' });

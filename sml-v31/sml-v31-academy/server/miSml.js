@@ -8,6 +8,7 @@ export const RUTA_ADMIN_INFORME_SESION = '/api/mi-sml/admin/sessions/report';
 export const RUTA_ADMIN_ANALISIS = '/api/mi-sml/admin/movement-analysis';
 export const RUTA_ADMIN_PUBLICAR_ANALISIS = '/api/mi-sml/admin/movement-analysis/publish';
 export const RUTA_ADMIN_GRUPOS = '/api/mi-sml/admin/groups';
+export const RUTA_MANUALES = '/api/mi-sml/manuales';
 export const sinFuenteDeDatos = { async obtener() { return { estado: 'not-connected' }; } };
 
 export function tokenDe(authorization) {
@@ -98,6 +99,12 @@ export async function atender({ method, pathname, authorization, body }, { verif
       if (r?.estado === 'forbidden') return cuerpo(403, { error: 'forbidden' });
       if (r?.estado === 'connected' && r.client) return cuerpo(200, { session: 'valid', data: 'connected', client: r.client });
       return cuerpo(200, { session: 'valid', data: 'not-connected' });
+    }
+
+    // La clave que abre los manuales en PDF: solo el entrenador y quien tiene ficha. Una cuenta recién creada, sin ficha, no.
+    if (pathname === RUTA_MANUALES) {
+      if (!isAdmin && (await fuente.obtener(identidad))?.estado !== 'connected') return cuerpo(403, { error: 'forbidden' });
+      return fuente.claveManuales ? cuerpo(200, { session: 'valid', data: 'manuals', key: fuente.claveManuales }) : cuerpo(503, { error: 'manuals-unavailable' });
     }
 
     // Lo que hace el alumno por su cuenta. Siempre lo suyo: el identificador sale de su sesión, nunca de lo que manda.

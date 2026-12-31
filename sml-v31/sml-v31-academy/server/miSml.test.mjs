@@ -3,7 +3,7 @@
 // en server/miSmlAuth.js y solo se puede comprobar con un tenant de Auth0 real (ver README).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { atender, tokenDe, sinFuenteDeDatos, RUTA_ME } from './miSml.js';
+import { atender, tokenDe, sinFuenteDeDatos, RUTA_MANUALES, RUTA_ME } from './miSml.js';
 
 const silencio = () => {};
 // Tokens de prueba: «A» y «B» son dos personas distintas; «caducado» y «roto» simulan sesiones no válidas; «caido» simula un fallo del proveedor.
@@ -173,4 +173,14 @@ test('ADMIN: los grupos (apuntados y gente fija) solo los ve y los cambia el ent
   assert.equal((await pide('POST', { quitar: 'e1' }, 'auth0|alumno')).status, 403);
   assert.equal((await atender({ method: 'GET', pathname: RUTA_ADMIN_GRUPOS }, como('auth0|admin'))).status, 401);
   assert.deepEqual(llamadas, []); // a quien no es el entrenador ni se le buscan los datos
+});
+
+test('manuales · la clave solo la recibe quien tiene ficha, y el entrenador', async () => {
+  const pide = (authorization, estado, mas = {}) => atender(pet({ pathname: RUTA_MANUALES, authorization }), deps({ adminSub: 'auth0|B', fuente: { claveManuales: 'CLAVE', obtener: async () => ({ estado }), ...mas } }));
+  assert.equal((await pide(undefined, 'connected')).status, 401);
+  assert.equal((await pide('Bearer caducado', 'connected')).status, 401);
+  for (const estado of ['forbidden', 'not-connected', undefined]) { const r = await pide('Bearer tokenA', estado); assert.equal(r.status, 403); assert.equal(JSON.stringify(r.body).includes('CLAVE'), false); }
+  assert.equal((await pide('Bearer tokenA', 'connected')).body.key, 'CLAVE');
+  assert.equal((await pide('Bearer tokenB', 'forbidden')).body.key, 'CLAVE');
+  assert.equal((await pide('Bearer tokenA', 'connected', { claveManuales: '' })).status, 503);
 });

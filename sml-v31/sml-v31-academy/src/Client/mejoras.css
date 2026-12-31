@@ -342,3 +342,14 @@ button.msml-learn__academy-link{border:0;border-bottom:1px solid rgba(255,255,25
 .msml__fuerza-lista li{font-size:1rem}
 .msml__sala-botones .is-hecho:enabled{border-color:#e85a24;background:#e85a24;color:#140a05;font-weight:700}
 @media(min-width:900px){.msml__juntos.is-fuerza>li{grid-column:span 2;grid-template-columns:minmax(0,220px) minmax(0,1fr)}.msml__juntos.is-fuerza>li>img{aspect-ratio:3/4;object-position:50% 50%}}
+
+/* Los cinco manuales en PDF, con su portada. */
+.msml__manuales{margin:0;padding:0;list-style:none}
+.msml__manuales li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.09)}
+.msml__manuales img{display:block;width:64px;height:auto;border-radius:4px}
+.msml__manuales h3{margin:0;font-size:1.05rem;line-height:1.3}
+.msml__manuales p{margin:3px 0 4px;color:#d4d6da;font-size:.95rem;line-height:1.4;text-wrap:pretty}
+.msml__manuales small{color:#a6a8ad;font-size:.85rem}
+.msml__manuales .msml__manuales-aviso{grid-column:2/-1;margin:0;color:#f08b62}
+.msml__manuales-aviso:empty{display:none}
+@media(max-width:560px){.msml__manuales li{align-items:start}.msml__manuales .msml__btn{grid-column:2;justify-self:start}}

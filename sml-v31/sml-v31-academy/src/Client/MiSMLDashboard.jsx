@@ -19,6 +19,7 @@ import Fuerza from './entrenador/Fuerza.jsx';
 import Juntos from './entrenador/Juntos.jsx';
 import { despierta } from './entrenador/voz.js';
 import Hecho from './Hecho.jsx';
+import Manuales from './Manuales.jsx';
 import useEntreno from './useEntreno.js';
 
 const SIN_FICHA = 'Has entrado bien, pero no hemos podido abrir tu espacio. Escríbeme y lo arreglo.';
@@ -191,6 +192,7 @@ export function ClientView({ client, admin = false, soloVer = false, ejemplo, on
     </section>}
     </Parte>
     {!admin && <Aprender si={ver === 'aprender'} progreso={progreso} lesson={lesson} ir={alCurso} />}
+    {!admin && <Parte si={ver === 'aprender' && !lesson}><Manuales ejemplo={Boolean(ejemplo)} /></Parte>}
     <Parte si={admin || ver === 'entrenar'}>
     {!admin && <Entrenos pide={pide}
       manoplas={<Entrenador entreno={entreno} pide={pide} alEntrenar={apunta} alGrabar={() => ir('', { a: 'msml-clase' })} />}
