@@ -12,8 +12,7 @@ const mayuscula = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
 const lunesDe = (fecha) => { const d = new Date(fecha); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; };
 const hoyEnMadrid = () => new Date(new Date().toLocaleString("en-US", { timeZone: MADRID }));
 const primeroDeMes = (fecha, delta = 0) => new Date(fecha.getFullYear(), fecha.getMonth() + delta, 1, 12);
-const precioDe = (id) => existingPlans.find((plan) => plan.id === id).precio;
-const PRECIO = { 1: precioDe("1-1"), 2: precioDe("duo") * 2 }; // en pareja, 20 € cada persona
+const SESION = existingPlans.find((plan) => plan.id === "1-1").precio;
 
 // La misma hora en la página de Calendly, con los datos ya puestos.
 const enCalendly = ({ start, name, email, nota }) => {
@@ -25,23 +24,22 @@ const enCalendly = ({ start, name, email, nota }) => {
 };
 
 // El calendario depende de qué día es hoy: en el HTML del build va este aviso y, en cuanto la página está lista, el calendario.
-// `personas` (1 o 2) y `plan` los guarda la página: los botones de «En pareja» y de cada plan mensual traen aquí la reserva ya marcada.
+// `plan` lo guarda la página: los botones de cada plan mensual traen aquí la reserva ya marcada.
 // `hora`: la que ha tocado en «¿No encuentras un horario que te encaje?» (OtraHora.jsx), como { iso }. El calendario se abre en ella.
 // `barrio`: el que ha elegido en el buscador de grupos. Queda puesto como sitio (un parque de ese barrio) y se puede cambiar.
 // `alumno`: reserva desde Mi SML, con { nombre, email, conClases }. Ya se sabe quién es: solo elige día, hora y sitio.
 // `conResumen`: la página ya enseña encima qué se reserva y deja cambiarlo (ResumenReserva.jsx). Aquí no se vuelve a preguntar; se repite, en una línea, antes de confirmar.
 // `prueba`: no se envía nada; al terminar se lee esa frase.
-export default function Calendly({ personas, onPersonas, ...resto }) {
+export default function Calendly(props) {
   const [lista, setLista] = useState(false);
-  const [propias, setPropias] = useState(1);
   useEffect(() => setLista(true), []);
-  if (lista) return <Calendario elegidas={personas ?? propias} onPersonas={onPersonas ?? setPropias} {...resto} />;
+  if (lista) return <Calendario {...props} />;
   return <section className="sml-booking sml-booking--espera" aria-label="Calendario de reserva">
     <p className="sml-booking__muted">Cargando el calendario… <a href={EVENTO} target="_blank" rel="noopener noreferrer">Si no aparece, reserva en Calendly ↗︎</a></p>
   </section>;
 }
 
-function Calendario({ elegidas, onPersonas, plan, onPlan, barrio = "", hora, alumno, prueba, conResumen }) {
+function Calendario({ plan, onPlan, barrio = "", hora, alumno, prueba, conResumen }) {
   const [month, setMonth] = useState(() => primeroDeMes(hoyEnMadrid()));
   const [slots, setSlots] = useState([]);
   const [selectedDay, setSelectedDay] = useState("");
@@ -65,8 +63,7 @@ function Calendario({ elegidas, onPersonas, plan, onPlan, barrio = "", hora, alu
   const panel = useRef(null);
   const lugar = SITIOS.find((s) => s.id === donde);
   const elPlan = planDe(plan);
-  const personas = elPlan || alumno ? 1 : elegidas; // los planes son individuales
-  const datos = { alumno: Boolean(alumno), plan: elPlan?.id, personas, donde, sitio: lugar ? sitio.trim() : "", name: (alumno?.nombre || name).trim(), email: (alumno?.email || email).trim(), telefono: telefono.trim() };
+  const datos = { alumno: Boolean(alumno), plan: elPlan?.id, donde, sitio: lugar ? sitio.trim() : "", name: (alumno?.nombre || name).trim(), email: (alumno?.email || email).trim(), telefono: telefono.trim() };
   const nota = notaReserva(datos);
   const esteMes = month <= primeroDeMes(hoyEnMadrid());
   useEffect(() => { if (barrio) { setDonde("parque"); setSitio(barrio); } }, [barrio]);
@@ -148,8 +145,7 @@ function Calendario({ elegidas, onPersonas, plan, onPlan, barrio = "", hora, alu
 
   return (
     <section className="sml-booking" aria-label="Calendario de reserva">
-      {!conResumen && personas === 2 && !reservado && <p className="sml-booking__dos">Reserva para dos personas · {PRECIO[2]} € en total</p>}
-      {!conResumen && elPlan && !reservado && <div className="sml-booking__dos"><div className="sml-booking__chosen"><strong>Plan {elPlan.nombre} · {elPlan.precio}{"\u00a0"}€/mes</strong><button type="button" aria-label={`Quitar el plan ${elPlan.nombre} y reservar solo la sesión`} onClick={() => onPlan(null)}>Quitar</button></div><p>{porSemana(elPlan)}. Empiezas con esta primera: {PRECIO[1]}{"\u00a0"}€. Si sigues, ya cuenta como una de tus {siSigue(elPlan).total} sesiones y pagas la diferencia.</p></div>}
+      {!conResumen && elPlan && !reservado && <div className="sml-booking__dos"><div className="sml-booking__chosen"><strong>Plan {elPlan.nombre} · {elPlan.precio}{"\u00a0"}€/mes</strong><button type="button" aria-label={`Quitar el plan ${elPlan.nombre} y reservar solo la sesión`} onClick={() => onPlan(null)}>Quitar</button></div><p>{porSemana(elPlan)}. Empiezas con esta primera: {SESION}{"\u00a0"}€. Si sigues, ya cuenta como una de tus {siSigue(elPlan).total} sesiones y pagas la diferencia.</p></div>}
       <div className="sml-booking__layout">
         <div className="sml-booking__calendar">
           <div className="sml-booking__month">
@@ -192,9 +188,6 @@ function Calendario({ elegidas, onPersonas, plan, onPlan, barrio = "", hora, alu
           {selectedSlot && <form className="sml-booking__form" onSubmit={book}>
             <div className="sml-booking__honeypot" aria-hidden="true"><label htmlFor="booking-website">No rellenes este campo</label><input id="booking-website" name="website" type="text" tabIndex={-1} autoComplete="off" /></div>
             <div className="sml-booking__chosen"><h3>{mayuscula(cuando(selectedSlot))}</h3><button type="button" onClick={() => { setSelectedSlot(""); setFallo(null); }}>Cambiar hora</button></div>
-            {!conResumen && !elPlan && !alumno && <fieldset className="sml-booking__opciones"><legend>¿Cuántos sois?</legend>
-              {[1, 2].map((n) => <label key={n}><input type="radio" name="personas" value={n} checked={personas === n} onChange={() => onPersonas(n)} /><span>{n === 1 ? "1 persona" : "2 personas"} · {PRECIO[n]}{"\u00a0"}€</span></label>)}
-            </fieldset>}
             <fieldset className="sml-booking__opciones"><legend>¿Dónde entrenamos? Voy yo, en todo Madrid</legend>
               {(alumno?.conClases ? [SIEMPRE, ...SITIOS] : SITIOS).map((s) => <label key={s.id}><input type="radio" name="donde" required value={s.id} checked={donde === s.id} onChange={() => elegirSitio(s.id)} /><span>{s.nombre}</span></label>)}
             </fieldset>
@@ -205,14 +198,14 @@ function Calendario({ elegidas, onPersonas, plan, onPlan, barrio = "", hora, alu
             {alumno?.nombre && alumno.email && <p className="sml-booking__foot">Va a tu nombre, {alumno.nombre}. La confirmación te llega a {alumno.email}.</p>}
             <label className="sml-booking__privacy"><input type="checkbox" required checked={privacyAccepted} onChange={(e) => setPrivacyAccepted(e.target.checked)} /><span>He leído y acepto la <a href="/privacidad" target="_blank" rel="noopener noreferrer">política de privacidad</a>.</span></label>
             {fallo && <div className="sml-booking__error" role="alert"><p>{fallo.texto}</p>{fallo.codigo === "calendly" && <a href={enCalendly({ start: selectedSlot, name: datos.name, email: datos.email, nota })} target="_blank" rel="noopener noreferrer" onClick={() => contar("calendly")}>Terminar en Calendly, con tu hora ya puesta ↗︎</a>}</div>}
-            {conResumen && <p className="sml-booking__repaso"><strong>{queReserva({ plan, personas })} · {PRECIO[personas]}{"\u00a0"}€</strong>{mayuscula(cuando(selectedSlot))}{datos.sitio && <><br />{lugarElegido(donde, datos.sitio)}</>}</p>}
-            <button className="sml-booking__submit" type="submit" disabled={booking}>{booking ? "Confirmando…" : `Confirmar reserva${alumno ? "" : ` · ${PRECIO[personas]} €`}`}</button>
+            {conResumen && <p className="sml-booking__repaso"><strong>{queReserva({ plan })} · {SESION}{"\u00a0"}€</strong>{mayuscula(cuando(selectedSlot))}{datos.sitio && <><br />{lugarElegido(donde, datos.sitio)}</>}</p>}
+            <button className="sml-booking__submit" type="submit" disabled={booking}>{booking ? "Confirmando…" : `Confirmar reserva${alumno ? "" : ` · ${SESION} €`}`}</button>
             <p className="sml-booking__foot">{!alumno && "Ahora no pagas nada: el pago es aparte, no online. "}Puedes cambiar la hora avisando con 24{"\u00a0"}h.</p>
           </form>}
 
           {reservado && <div className="sml-booking__success" role="status">
             <h3>Reserva hecha{reservado.name ? `, ${reservado.name.split(" ")[0]}` : ""}.</h3>
-            <p><strong>{mayuscula(cuando(reservado.start))}</strong>{reservado.lugar}{reservado.personas === 2 && <><br />Para dos personas · {PRECIO[2]}{"\u00a0"}€ en total</>}{reservado.plan && <><br />Plan {planDe(reservado.plan).nombre} apuntado: esta ya cuenta como la primera. Si sigues, pagas {siSigue(planDe(reservado.plan)).resto}{"\u00a0"}€ más y te quedan {siSigue(planDe(reservado.plan)).quedan} sesiones.</>}</p>
+            <p><strong>{mayuscula(cuando(reservado.start))}</strong>{reservado.lugar}{reservado.plan && <><br />Plan {planDe(reservado.plan).nombre} apuntado: esta ya cuenta como la primera. Si sigues, pagas {siSigue(planDe(reservado.plan)).resto}{"\u00a0"}€ más y te quedan {siSigue(planDe(reservado.plan)).quedan} sesiones.</>}</p>
             <ul>
               <li>Voy yo, con todo el material. Tú, ropa cómoda y agua.</li>
               <li>{prueba || `Te llega la confirmación a ${reservado.email}.`}</li>

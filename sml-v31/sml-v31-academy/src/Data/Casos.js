@@ -31,7 +31,6 @@ export function conCaso(direccion, id) {
 // Con quién se entrena: el nombre corto del selector y lo que cuesta. Los importes salen de Programs.js.
 const precio = (id) => existingPlans.find((p) => p.id === id).precio;
 export const FORMATOS = [
-  { id: 'individual', nombre: 'Solo', precio: precio('1-1'), unidad: '' },
-  { id: 'parejas', nombre: 'En pareja', precio: precio('duo'), unidad: 'por persona' },
-  { id: 'grupos', nombre: 'En grupo', precio: precio('grupo'), unidad: '' },
+  { id: 'individual', nombre: 'Individual 1:1', precio: precio('1-1'), unidad: 'la sesión' },
+  { id: 'grupos', nombre: 'En grupo', precio: precio('grupo'), unidad: 'la clase' },
 ];

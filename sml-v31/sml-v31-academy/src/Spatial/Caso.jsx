@@ -26,10 +26,10 @@ export function Estas({ caso, onElegir }) {
   </p>;
 }
 
-// Solo, en pareja o en grupo: siempre a mano mientras se lee el recorrido, con lo que cuesta cada uno.
+// Individual o en grupo: siempre a mano mientras se lee el recorrido, con lo que cuesta cada uno.
 export function SelectorFormato({ formato, onElegir }) {
   return <div className="selector" role="group" aria-label="Cómo quieres entrenar">
-    {FORMATOS.map((f) => <button key={f.id} type="button" id={`tab-${f.id}`} aria-pressed={formato === f.id} aria-controls="service-pricing-panel" onClick={() => onElegir(f.id)}><strong>{f.nombre}</strong><span>{euros(f.precio)}{f.unidad && <small> {f.unidad}</small>}</span></button>)}
+    {FORMATOS.map((f) => <button key={f.id} type="button" id={`tab-${f.id}`} aria-pressed={formato === f.id} aria-controls="service-pricing-panel" onClick={() => onElegir(f.id)}><strong>{f.nombre}</strong><span>{euros(f.precio)}<small> {f.unidad}</small></span></button>)}
   </div>;
 }
 

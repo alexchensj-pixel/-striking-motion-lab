@@ -20,7 +20,7 @@ const filas = [
 ];
 
 // Los papeles van escritos porque, con la rejilla puesta, algunos lectores de pantalla dejan de ver una tabla.
-export default function Comparacion({ onReservar, onGrupos, onPlanes, onParejas }) {
+export default function Comparacion({ onReservar, onGrupos, onPlanes }) {
   const botones = [['Reservar', '#calendario', onReservar], ['Ver grupos', '#grupos', onGrupos], ['Ver planes', '#planes-mensuales', onPlanes]];
   return <div className="comparar">
     <table role="table" aria-label="Sesión individual, clase en grupo o plan mensual">
@@ -31,6 +31,5 @@ export default function Comparacion({ onReservar, onGrupos, onPlanes, onParejas 
       </tbody>
     </table>
     <p>¿No lo tienes claro? Prueba una sesión individual o una clase en grupo: al acabar te digo qué te encaja.</p>
-    <p>¿Venís dos? Son {euros(plan('duo').precio)} cada persona. <a href="#parejas" onClick={onParejas}>Ver parejas</a></p>
   </div>;
 }

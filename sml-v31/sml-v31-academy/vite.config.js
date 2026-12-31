@@ -83,9 +83,10 @@ const preciosHtml = () => ({
   transformIndexHtml: {
     order: 'pre',
     handler(html) {
-      const sueltas = { '1-1': 'Sesión individual 1:1, 60 minutos', duo: 'Sesión en pareja, por persona', grupo: 'Sesión en grupo reducido, por persona' };
-      const formatos = existingPlans.filter((p) => p.tipo === 'formato').map((p) => p.precio);
-      const ofertas = [...existingPlans, ...packs].map((p) => ({
+      const sueltas = { '1-1': 'Sesión individual 1:1, 60 minutos', grupo: 'Sesión en grupo reducido, por persona' };
+      const enVenta = existingPlans.filter((p) => p.id !== 'duo'); // en pareja ya no se ofrece
+      const formatos = enVenta.filter((p) => p.tipo === 'formato').map((p) => p.precio);
+      const ofertas = [...enVenta, ...packs].map((p) => ({
         '@type': 'Offer',
         name: sueltas[p.id] || (p.ademas ? `Pack ${p.nombre}: guantes, vendas, protector bucal, comba y primera sesión ${p.formato === 'grupo' ? 'en grupo' : '1:1'}` : `Plan mensual ${p.nombre}, ${p.sesionesSemana} ${p.sesionesSemana === 1 ? 'sesión' : 'sesiones'} 1:1 por semana`),
         price: p.precio,

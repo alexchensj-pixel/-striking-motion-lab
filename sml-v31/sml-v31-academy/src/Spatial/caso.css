@@ -34,7 +34,7 @@ body { overflow-x: clip; }
 .estas a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration-color: var(--orange); text-underline-offset: 5px; }
 
 /* Se queda arriba mientras se lee. En ordenador, debajo de la cabecera. */
-.selector { position: sticky; z-index: 6; top: 82px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; padding: 8px clamp(24px,9vw,132px); border-block: 1px solid rgba(255,255,255,.16); background: #0a0c10; }
+.selector { position: sticky; z-index: 6; top: 82px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; padding: 8px clamp(24px,9vw,132px); border-block: 1px solid rgba(255,255,255,.16); background: #0a0c10; }
 .selector button { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 8px; min-height: 52px; padding: 6px 4px; border: 1px solid rgba(255,255,255,.24); border-radius: 6px; background: transparent; color: #fff; font: inherit; line-height: 1.25; cursor: pointer; align-content: center; }
 .selector button:hover { border-color: var(--orange); }
 .selector button[aria-pressed="true"] { border-color: var(--orange); background: rgba(224,90,43,.42); }

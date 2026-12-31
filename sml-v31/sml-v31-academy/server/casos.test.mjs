@@ -20,5 +20,5 @@ test('al elegir caso se conserva el resto de la dirección', () => {
 });
 
 test('el selector enseña los precios de siempre', () => {
-  assert.deepEqual(FORMATOS.map((f) => [f.id, f.precio]), [['individual', 35], ['parejas', 20], ['grupos', 15]]);
+  assert.deepEqual(FORMATOS.map((f) => [f.id, f.precio]), [['individual', 35], ['grupos', 15]]);
 });

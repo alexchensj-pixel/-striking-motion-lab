@@ -73,7 +73,7 @@ function TrainingStepCard({ step, index, active, onSelect }) {
 // Capítulos y tramos entre capítulos. El 3D, cuando llega, sigue el scroll por estas marcas (seguimientoScroll.js).
 const Chapter = ({ id, className = '', children }) => <section id={id} data-chapter={id} data-scene={id} className={`chapter ${className}`} style={{ height: `${chapterById[id].vh}vh` }}><div className="stage">{children}</div></section>;
 const Threshold = ({ from, to }) => <div className="threshold" data-threshold={`${from}>${to}`} aria-hidden="true" />;
-// Las tres modalidades van siempre en la página (así Google también lee parejas y grupos); solo se ve la elegida.
+// Las dos modalidades van siempre en la página (así Google también lee los grupos); solo se ve la elegida.
 const Modalidad = ({ activa, children }) => (activa ? children : <div hidden>{children}</div>);
 
 const navItems = [
@@ -214,7 +214,6 @@ function App() {
   const [apuntando, setApuntando] = useState(null); // el sitio del grupo abierto con el formulario desplegado en la tarjeta
   const [plazaPedida, setPlazaPedida] = useState(null); // la llave de su plaza, si llega con el enlace de su calendario
   const [grupoPedido, setGrupoPedido] = useState(null); // barrio, día y hora de un enlace compartido
-  const [personas, setPersonas] = useState(1); // para cuántos es la reserva del calendario
   const [barrioReserva, setBarrioReserva] = useState(''); // el barrio que ya ha elegido en el buscador
   const [buscaHora, setBuscaHora] = useState(false); // «¿No encuentras un horario que te encaje?», abierto
   const [horaReserva, setHoraReserva] = useState(null); // { iso } de la hora que ha tocado ahí
@@ -281,10 +280,10 @@ function App() {
   }, [activeService, caso]); // la lista de grupos se vuelve a poner en la página al cambiar de modalidad; las secciones, al cambiar de recorrido
 
   useEffect(() => {
-    const validTabs = new Set(['individual', 'parejas', 'grupos']);
+    const validTabs = new Set(['individual', 'grupos']);
     const syncTabFromHash = () => {
       const requested = window.location.hash.slice(1);
-      if (validTabs.has(requested)) { setActiveService(requested); setPersonas(requested === 'parejas' ? 2 : 1); }
+      if (validTabs.has(requested)) setActiveService(requested);
     };
     syncTabFromHash();
     window.addEventListener('hashchange', syncTabFromHash);
@@ -316,10 +315,9 @@ function App() {
     });
   };
   const bajarA = (id) => bajarHasta(document.getElementById(id));
-  // Todos los botones de reservar llevan al calendario propio, con lo que pone el botón ya marcado: la sesión suelta, dos personas o un plan.
-  const irAlCalendario = (event, { dos = false, plan = null, barrio = '' } = {}) => {
+  // Todos los botones de reservar llevan al calendario propio, con lo que pone el botón ya marcado: la sesión suelta o un plan.
+  const irAlCalendario = (event, { plan = null, barrio = '' } = {}) => {
     event?.preventDefault();
-    setPersonas(dos ? 2 : 1);
     setPlanElegido(plan);
     if (barrio) setBarrioReserva(barrio);
     bajarA('calendario');
@@ -327,7 +325,6 @@ function App() {
   // El botón flotante, a los horarios de lo que se está mirando. En 1:1 no cambia nada de lo que ya se haya elegido abajo.
   const verHorarios = () => {
     if (activeService === 'grupos') bajarA('grupos-abiertos');
-    else if (activeService === 'parejas') irAlCalendario(null, { dos: true });
     else bajarA('calendario');
   };
   const verPlanes = (event) => {
@@ -352,7 +349,7 @@ function App() {
     if (plaza) setPlazaPedida(plaza);
     else if (grupo) { setGrupoPedido(grupo); setShowGroupFinder(true); }
     const pedido = plaza || grupo ? 'grupos' : window.location.hash.slice(1);
-    const id = ['individual', 'parejas', 'grupos'].includes(pedido) ? 'service-pricing-panel' : pedido;
+    const id = ['individual', 'parejas', 'grupos'].includes(pedido) /* «parejas» ya no se ofrece: sus enlaces antiguos llegan a la individual */ ? 'service-pricing-panel' : pedido;
     if (!id || !document.getElementById(id)) return undefined;
     abrirOpcional(id);
     // De un salto (sin recorrer toda la página) y repetido mientras cargan las imágenes, hasta que la persona toque algo.
@@ -372,7 +369,6 @@ function App() {
   const planDias = monthlyPlans.find((plan) => plan.sesionesSemana === diasSemana);
   const planUnDia = monthlyPlans.find((plan) => plan.sesionesSemana === 1);
   const individualFormat = formatPlans.find((plan) => plan.id === '1-1');
-  const coupleFormat = formatPlans.find((plan) => plan.id === 'duo');
   const groupFormat = formatPlans.find((plan) => plan.id === 'grupo');
   const pack = packElegido === 'kit' ? null : packs.find((p) => p.id === packElegido) || packs.find((p) => (p.formato === 'grupo') === (activeService === 'grupos'));
   const guantes = kitGloveColor === 'black' ? 'negro' : 'azul';
@@ -384,7 +380,6 @@ function App() {
   };
   const chooseService = (id) => {
     setActiveService(id);
-    setPersonas(id === 'parejas' ? 2 : 1); // el calendario recibe lo que se está mirando
     if (id !== 'individual') setPlanElegido(null); // los planes son para entrenar solo
     window.history.replaceState(null, '', `${window.location.search}#${id}`);
   };
@@ -406,7 +401,6 @@ function App() {
   // El botón de reservar de cada formato, el mismo en todo el recorrido.
   const boton = {
     individual: { texto: RESERVAR, href: '#calendario', ir: (event) => irAlCalendario(event) },
-    parejas: { texto: `Reservar para dos · ${money(coupleFormat.precio * 2)}`, href: '#calendario', ir: (event) => irAlCalendario(event, { dos: true }) },
     grupos: { texto: 'Ver grupos y horarios', href: '#grupos', ir: (event) => verFormato(event, 'grupos') },
   }[activeService];
   const abrirBuscador = (event) => {
@@ -423,7 +417,7 @@ function App() {
   const sesionPorDentro = (
         <section className="training-experience" aria-labelledby="training-experience-title">
           <div className="training-experience-heading">
-            <p className="eyebrow">{{ individual: 'ENTRENAMIENTO INDIVIDUAL', parejas: 'ENTRENAMIENTO EN PAREJA', grupos: 'CLASE EN GRUPO' }[activeService]} · 60 MIN</p>
+            <p className="eyebrow">{activeService === 'grupos' ? 'CLASE EN GRUPO' : 'ENTRENAMIENTO INDIVIDUAL'} · 60 MIN</p>
             <h2 id="training-experience-title">{esNivel ? 'La experiencia de entrenamiento' : 'Así es tu primera sesión, paso a paso.'}</h2>
             <p className="lead">{esNivel ? 'Una sesión guiada, adaptada a tu nivel y a tus objetivos.' : 'De cero a aprender a golpear, con todo guiado.'} Estos son los momentos que pueden formar parte del entrenamiento.</p>
           </div>
@@ -615,7 +609,7 @@ function App() {
                 : <a className="primary-cta" href="#calendario" onClick={irAlCalendario}><span>{RESERVAR}</span><svg className="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>}
             </div>
             {!esEmpresas && <p className="hero-cta-note">{hero.notaReserva}</p>}
-            {!esEmpresas && <p className="hero-precios">También <a href="#parejas" onClick={(event) => verFormato(event, 'parejas')}>en pareja, {money(coupleFormat.precio)} por persona</a>, o <a href="#grupos" onClick={(event) => verFormato(event, 'grupos')}>en grupo, {money(groupFormat.precio)} la clase</a>.</p>}
+            {!esEmpresas && <p className="hero-precios">También <a href="#grupos" onClick={(event) => verFormato(event, 'grupos')}>en grupo, {money(groupFormat.precio)} la clase</a>.</p>}
             <p className="hero-context">{CASOS[caso].contexto ?? hero.entrada}</p>
             <a className="hero-resena" href={site.maps} target="_blank" rel="noopener noreferrer" aria-label="Reseña de Juan Vara en Google. Ver todas las reseñas"><q>El mejor entrenador que he tenido. Se adapta a todos los niveles.</q><small>Juan Vara · Ver reseñas en Google</small></a>
             <div className="hero-proof">{hero.confianza}</div>
@@ -641,12 +635,6 @@ function App() {
               <div className="format-detail-copy"><p className="eyebrow">SESIÓN INDIVIDUAL</p><h3>Toda la hora, para ti.</h3><div className="format-service-price">{money(individualFormat.precio)} <span>/ sesión</span></div><p>{individualFormat.texto} Donde te venga bien en Madrid, con todo el material.</p><a className="format-detail-cta" href="#calendario" onClick={irAlCalendario}>Reservar · {money(individualFormat.precio)} <span>↗︎</span></a><small>Ahora no pagas nada. Si sigues con un plan mensual, ya cuenta como tu primera sesión y pagas solo la diferencia.</small></div>
             </article>
           </Modalidad>
-          <Modalidad activa={activeService === 'parejas'}>
-            <article className="format-detail-card">
-              <div className="format-detail-media"><img src={fotosSesion.parejas[0].src} width={fotosSesion.parejas[0].width} height={fotosSesion.parejas[0].height} alt="Sesión de entrenamiento en pareja" loading="lazy"/><span>ENTRENAMIENTO COMPARTIDO · 2 PERSONAS</span></div>
-              <div className="format-detail-copy"><p className="eyebrow">ENTRENAMIENTO COMPARTIDO</p><h3>Entrenad juntos.</h3><div className="format-service-price">{money(coupleFormat.precio)} <span>/ persona / sesión</span></div><p>{coupleFormat.texto}</p><a className="format-detail-cta" href="#calendario" onClick={(event) => irAlCalendario(event, { dos: true })}>Reservar para dos · {money(coupleFormat.precio * 2)} <span>↗︎</span></a><small>Sin permanencia · cambios con 24 h de antelación. La sesión individual de 35{'\u00a0'}€ solo cuenta para los planes individuales.</small></div>
-            </article>
-          </Modalidad>
           <Modalidad activa={activeService === 'grupos'}>
             <article className="format-detail-card format-detail-card--group">
               <div className="format-detail-media">{activeService === 'grupos' && <video autoPlay muted loop playsInline webkit-playsinline="true" preload="metadata" poster="/Grupo_parejas_poster.jpg" aria-label="Vídeo de entrenamiento al aire libre en grupo reducido"><source src="/Grupo_parejas_12s_safari.mp4" type="video/mp4" /></video>}<span>ENTRENAMIENTO EN EQUIPO · MÁXIMO 4 PERSONAS</span></div>
@@ -665,12 +653,11 @@ function App() {
         <div id="entrenamiento" className="journey-section content-section pricing-section" data-tramo>
           <div className="precios-cabeza"><p className="eyebrow">PRECIOS</p><h2>{esNivel ? 'Un plan para seguir subiendo.' : 'Y si te gusta, cada semana.'}</h2>
             {activeService === 'grupos' && <p className="lead">En grupo, al mes: {money(groupFormat.alMes[0])} con 1 día por semana o {money(groupFormat.alMes[1])} con 2. Estos son los de entrenar solo conmigo:</p>}
-            {activeService === 'parejas' && <p className="lead">En pareja pagáis por sesión, {money(coupleFormat.precio)} cada persona. Estos son los de entrenar solo conmigo:</p>}
           </div>
             <Tarifas orden={planesEnOrden.map((p) => p.id)} onSesion={irAlCalendario} onPlan={(event, plan) => irAlCalendario(event, { plan })} />
           <Opcional key={caso} open={esNivel || undefined} titulo="Qué incluye cada plan" texto="Arsenal, Striker y Fight IQ, por dentro">{queIncluyen}</Opcional>
           <Opcional titulo="Comparar solo, en grupo y plan mensual" texto="Precio por clase, día, sitio y compromiso">
-            <Comparacion onReservar={irAlCalendario} onGrupos={(event) => verFormato(event, 'grupos')} onPlanes={verPlanes} onParejas={(event) => verFormato(event, 'parejas')} />
+            <Comparacion onReservar={irAlCalendario} onGrupos={(event) => verFormato(event, 'grupos')} onPlanes={verPlanes} />
           </Opcional>
           {esNivel && <Opcional titulo="Así es una sesión por dentro" texto="60 minutos, paso a paso">{sesionPorDentro}</Opcional>}
         </div>
@@ -699,14 +686,14 @@ function App() {
 
       <Threshold from="proof-chen" to="reserva" />
       <Chapter id="reserva" className="spatial-chapter spatial-chapter--booking">
-      {esEmpresas && <div className="journey-section content-section booking-section booking-section--otro"><h2>¿También quieres entrenar tú?</h2><p className="lead">Sesiones individuales, en pareja y en grupo en Madrid, desde cero o con experiencia.</p><p><a className="primary-cta" href="/?caso=empiezo" onClick={(event) => { event.preventDefault(); elegirCaso('cero'); }}><span>Ver cómo entrenar</span></a></p></div>}
+      {esEmpresas && <div className="journey-section content-section booking-section booking-section--otro"><h2>¿También quieres entrenar tú?</h2><p className="lead">Sesiones individuales y en grupo en Madrid, desde cero o con experiencia.</p><p><a className="primary-cta" href="/?caso=empiezo" onClick={(event) => { event.preventDefault(); elegirCaso('cero'); }}><span>Ver cómo entrenar</span></a></p></div>}
       <div hidden={esEmpresas}>
       <div id="reserva-content" className="journey-section content-section booking-section">
         <p className="eyebrow">{reserva.subtitulo}</p><h2>Reserva tu primera sesión.</h2><p className="lead">Voy a tu zona de Madrid y llevo todo el material. {esNivel ? 'En una hora vemos qué corregir y por dónde seguir.' : 'No necesitas experiencia.'}</p>
         <div id="calendario" className="booking-calendar" aria-label="Calendario de disponibilidad y reservas">
-          <ResumenReserva personas={personas} plan={planElegido} onCambiar={(n, plan) => { setPersonas(n); setPlanElegido(plan); }} onGrupos={(event) => verFormato(event, 'grupos')} />
+          <ResumenReserva plan={planElegido} onCambiar={setPlanElegido} onGrupos={(event) => verFormato(event, 'grupos')} />
           <div className="booking-calendar-heading"><h3>Elige día, hora y sitio.</h3></div>
-          <Calendly conResumen personas={personas} onPersonas={setPersonas} plan={planElegido} onPlan={setPlanElegido} barrio={barrioReserva} hora={horaReserva} />
+          <Calendly conResumen plan={planElegido} onPlan={setPlanElegido} barrio={barrioReserva} hora={horaReserva} />
         </div>
         <div className="booking-grid booking-grid--secondary"><article><h3>¿No encuentras un{'\u00a0'}horario que te{'\u00a0'}encaje?</h3>{buscaHora
           ? <SpatialBoundary fallback={<p>No se ha podido abrir. Recarga la página y vuelve a intentarlo.</p>}><React.Suspense fallback={<p role="status">Abriendo…</p>}><OtraHora onElegir={(iso) => setHoraReserva({ iso })} /></React.Suspense></SpatialBoundary>

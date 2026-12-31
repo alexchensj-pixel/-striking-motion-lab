@@ -47,6 +47,7 @@ export const existingPlans = [
     texto: 'Una sesión individual para conocer tu nivel, trabajar la técnica y descubrir qué necesitas mejorar.',
   },
   {
+    // Ya no se ofrece en la web (31-12-2026): solo hay demanda de 1:1 y de grupo. Se queda por las reservas para dos ya hechas.
     id: 'duo', tipo: 'formato', nombre: 'Parejas', precio: 20, unidad: '€ / persona / sesión',
     texto: 'Mismo formato personalizado, entrenando junto a otra persona — pareja, amigo o familiar.',
   },
