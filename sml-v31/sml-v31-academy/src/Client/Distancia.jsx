@@ -91,7 +91,7 @@ export default function Distancia({ client, ejemplo = false, onSessionEnded }) {
     <Parte si={ver === 'entrenar'}>
       <Entrenos pide={pide}
         manoplas={<Entrenador entreno={entreno} pide={pide} semana={toca ? va : 0} distancia alEntrenar={apunta} alGrabar={() => ir('', { a: 'msml-clase' })} />}
-        video={<><Juntos abiertas={(l) => !toca || completadas.includes(l.clave)} alLeccion={alCurso} /><Fuerza /></>}
+        video={<><Juntos abiertas={(l) => !toca || completadas.includes(l.clave)} alLeccion={alCurso} /><Fuerza alLeccion={alCurso} /></>}
         preguntar={<LearnerExperience nivel="Principiante" enVideo={Boolean(enVideo)} ejemplo={ejemplo ? [] : undefined} completadas={completadas} alLeccion={alCurso} onSessionEnded={onSessionEnded} />} />
     </Parte>
   </div>;

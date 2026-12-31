@@ -9,7 +9,7 @@ const [una] = RUTINAS, pasos = pasosDe(una), hace = (b, serie) => pasos.filter((
 test('la rutina 1 es la que ha escrito el entrenador', () => {
   assert.deepEqual(una.bloques.map((b) => b.ejercicios.map((e) => [e.titulo, cantidad(e)])).slice(1), [
     [['Press de hombro', '4–8 reps'], ['Press de pecho', '4–8 reps'], ['Hip thrust', '4–8 reps']],
-    [['Zancadas', '10 reps'], ['Burpees', '15 reps'], ['Elevación de rodillas', 'A tu ritmo']],
+    [['Zancadas', '10 reps'], ['Burpees', '15 reps'], ['Elevación de rodillas', '20 s']],
     [['Remo con goma', '10 reps'], ['Swing con pesa rusa', '30–40 s'], ['Pallof explosivo', '12 reps por lado']]]);
   assert.deepEqual(pasos.find((p) => p.que === 'calienta').segundos, [600, 900]);
 });

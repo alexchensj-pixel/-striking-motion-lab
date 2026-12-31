@@ -51,7 +51,7 @@ export default function SalaFuerza({ rutina, callado, alCallar, alCerrar }) {
   const sal = usePantalla(marco, { fase: hecho ? 'hecho' : que, pausa, para, vuelve, cierra: () => { callate(); alCerrar(); } });
   const sigue = () => { despierta(); ve(i + 1); }, atras = pasos.slice(0, i).map((p, k) => (p.que === 'haz' ? k : -1)).filter((k) => k >= 0).pop(), minutos = Math.max(1, Math.round(total.current / 60));
   const corto = que === 'calienta' || (que === 'haz' && !e.reps && !segundos), grande = descansa || (que === 'haz' && segundos) ? reloj(queda) : corto ? reloj(van) : e?.reps;
-  const debajo = descansa ? 'Descansa' : que === 'calienta' ? `De ${segundos[0] / 60} a ${segundos[1] / 60} minutos` : segundos ? `De ${segundos[0]} a ${segundos[1]} segundos` : e?.reps ? `repeticiones${lado ? (delOtro ? ', segundo lado' : ', primer lado') : ''}` : 'A tu ritmo';
+  const debajo = descansa ? 'Descansa' : que === 'calienta' ? `De ${segundos[0] / 60} a ${segundos[1] / 60} minutos` : Array.isArray(segundos) ? `De ${segundos[0]} a ${segundos[1]} segundos` : segundos ? 'A tope' : e?.reps ? `repeticiones${lado ? (delOtro ? ', segundo lado' : ', primer lado') : ''}` : 'A tu ritmo';
 
   return createPortal(<div ref={marco} className="msml msml__sala msml__juntos-sala" role="dialog" aria-modal="true" aria-label={rutina.titulo} tabIndex={-1}>
     <div className="msml__sala-figura">

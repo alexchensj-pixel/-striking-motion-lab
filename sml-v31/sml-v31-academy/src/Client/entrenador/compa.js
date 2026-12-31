@@ -52,7 +52,7 @@ export async function montaCompa(lienzo, { guantes = true } = {}) {
       if (w !== ancho || h !== alto) { render.setSize(w, h, false); ancho = w; alto = h; encuadra(w, h); }
       // si el móvil no da para tanto, se dibuja con menos puntos antes que ir a tirones
       const ya = performance.now(), dt = ya - antes; antes = ya; if (dt < 250) { lentas = dt > 27 ? lentas + 1 : Math.max(0, lentas - 0.5); if (lentas > 40 && nitidez > 1) { nitidez = Math.max(1, nitidez - 0.5); lentas = 0; render.setPixelRatio(nitidez); render.setSize(w, h, false); } }
-      const P = este.en(q, ya / 1000), S = resuelve(otro !== este.gira ? alOtroLado(P) : P), m = figuras[este.colores ? 1 : 0]; m.pon(S); hierros?.pinta(S); luces.position.set(S.pelvis.p.x, 0, S.pelvis.p.z);
+      const P = este.en(q, ya / 1000), S = resuelve(otro !== este.gira ? alOtroLado(P) : P), m = figuras[este.colores ? 1 : 0]; m.pon(S); hierros?.pinta(S, ((q % este.dura) + este.dura) % este.dura); luces.position.set(S.pelvis.p.x, 0, S.pelvis.p.z);
       escena.updateMatrixWorld(); m.esqueleto.update(); piso.sombra(S.pelvis.p.x, S.pelvis.p.z); render.render(escena, camara);
     },
     suelta() { vivo = false; escena.traverse((o) => { o.geometry?.dispose(); [].concat(o.material || []).forEach((m) => m.dispose()); }); for (const r of [suya, alReves]) Object.values(r).forEach((m) => m.dispose()); piso.suelta(); [logo, entorno, ...figuras.map((f) => f.esqueleto), clave.shadow.map, ...dibujos].forEach((x) => x?.dispose?.()); render.dispose(); render.forceContextLoss(); },

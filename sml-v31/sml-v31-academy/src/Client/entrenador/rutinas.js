@@ -1,5 +1,5 @@
 // LAS RUTINAS DE FUERZA, tal como las manda el entrenador: ejercicios, series, repeticiones y descansos. Van por series: la sala espera a que acabes cada una.
-// `reps`: lo que se lee. `voz`: cómo se dice. `segundos`: [desde cuándo se puede parar, cuándo acaba solo]. `lados`: se hace una vez con cada lado. Sin `reps` ni `segundos`, a su ritmo.
+// `reps`: lo que se lee. `voz`: cómo se dice. `segundos`: cuánto dura, o [desde cuándo se puede parar, cuándo acaba solo]. `lados`: se hace una vez con cada lado. Sin `reps` ni `segundos`, a su ritmo.
 export const RUTINAS = [
   { id: 'rutina-1', titulo: 'Rutina 1', que: 'Fuerza explosiva y circuitos', foto: 'fuerza.jpg', material: 'Mancuernas, barra, banco, pesa rusa y goma elástica.', bloques: [
     { titulo: 'Calentamiento', nota: 'Movilidad articular', tipo: 'calienta', segundos: [600, 900], ejercicios: [{ id: 'zancadas', titulo: 'Movilidad articular', texto: 'Mueve cuello, hombros, cadera, rodillas y tobillos, sin prisa.' }] },
@@ -11,7 +11,7 @@ export const RUTINAS = [
     { titulo: 'Circuito 1', nota: 'De 4 a 5 series, con el mínimo descanso', tipo: 'circuito', series: [4, 5], ejercicios: [
       { id: 'zancada-delante', titulo: 'Zancadas', reps: '10', voz: '10 repeticiones.', texto: 'Paso largo y espalda recta. Cambia de pierna en cada una.' },
       { id: 'burpees', titulo: 'Burpees', reps: '15', voz: '15 repeticiones.', texto: 'Al suelo, arriba y salta.' },
-      { id: 'rodillas-arriba', titulo: 'Elevación de rodillas', texto: 'Una rodilla y otra, rápido y a la altura de la cadera.' },
+      { id: 'rodillas-arriba', titulo: 'Elevación de rodillas', segundos: 20, voz: '20 segundos.', texto: 'Una rodilla y otra, rápido y a la altura de la cadera.' },
     ] },
     { titulo: 'Circuito 2', nota: 'De 4 a 5 series, con el mínimo descanso', tipo: 'circuito', series: [4, 5], ejercicios: [
       { id: 'remo-goma', titulo: 'Remo con goma', reps: '10', voz: '10 repeticiones.', texto: 'Lleva los codos atrás y junta la espalda.' },
@@ -38,4 +38,4 @@ export const trasElCircuito = (pasos, i) => { const j = pasos.findIndex((p, k) =
 // Lo próximo que se hace, para enseñarlo mientras descansa.
 export const loQueViene = (pasos, i) => pasos.slice(i).find((p) => p.e);
 export const cuantas = (series) => (Array.isArray(series) ? `${series[0]}–${series[1]}` : String(series));
-export const cantidad = (e) => (e.segundos ? `${e.segundos[0]}–${e.segundos[1]} s` : e.reps ? `${e.reps} reps${e.lados ? ' por lado' : ''}` : 'A tu ritmo');
+export const cantidad = (e) => (e.segundos ? `${[].concat(e.segundos).join('–')} s` : e.reps ? `${e.reps} reps${e.lados ? ' por lado' : ''}` : 'A tu ritmo');

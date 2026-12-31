@@ -194,7 +194,7 @@ export function ClientView({ client, admin = false, soloVer = false, ejemplo, on
     <Parte si={admin || ver === 'entrenar'}>
     {!admin && <Entrenos pide={pide}
       manoplas={<Entrenador entreno={entreno} pide={pide} alEntrenar={apunta} alGrabar={() => ir('', { a: 'msml-clase' })} />}
-      video={<><Juntos alLeccion={alCurso} /><Fuerza /></>}
+      video={<><Juntos alLeccion={alCurso} /><Fuerza alLeccion={alCurso} /></>}
       preguntar={!soloVer && <LearnerExperience disciplina={sessionReports[0]?.disciplina} nivel={rutinas[0]?.nivel} enVideo={Boolean(enVideo)} ejemplo={ejemplo} completadas={progreso.completadas} alLeccion={alCurso} onSessionEnded={onSessionEnded} />} />}
     {rutinas.length > 0 && <section className="msml__section" id="msml-rutinas" aria-labelledby="msml-routines-title">
       <div className="msml__section-heading">

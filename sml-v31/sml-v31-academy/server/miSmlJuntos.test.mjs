@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { cuerpo } from '../src/Client/entrenador/cuerpo.js';
 import { alOtroLado, ejercicio, EJERCICIOS } from '../src/Client/entrenador/ejercicios.js';
-import { compas, enVoz, JUNTOS, minutosDe, RONDA } from '../src/Client/entrenador/juntos.js';
+import { compas, enVoz, EXPLOSIVA, JUNTOS, minutosDe, RONDA } from '../src/Client/entrenador/juntos.js';
 
 const figura = JSON.parse(readFileSync(new URL('../src/Assets/Muneco/figura.json', import.meta.url))), resuelve = cuerpo(figura), hecho = (id) => ({ ...EJERCICIOS[id], ...ejercicio(id, { resuelve }) });
 const lejos = (a, b) => a.distanceTo(b), clip = (n, x) => new URL(`../src/Assets/${x === 'mp4' ? 'Video' : 'Images'}/academy/${n}.${x}`, import.meta.url);
@@ -13,10 +13,11 @@ const dura = (n) => { const b = readFileSync(clip(n, 'mp4')), i = b.indexOf('mvh
 
 test('las tres clases son las de sus lecciones, en rondas de dos minutos', () => {
   assert.equal(RONDA, 120); assert.deepEqual(JUNTOS.map((c) => [c.leccion, c.rondas.length, minutosDe(c)]), [['rutina', 8, 20], ['juego-de-pies', 5, 11], ['movilidad', 5, 11]]);
-  for (const c of JUNTOS) for (const r of c.rondas) { assert.ok(r.titulo && r.texto && EJERCICIOS[r.ejercicio], r.clip); assert.ok(existsSync(clip(r.clip, 'mp4')) && existsSync(clip(r.clip, 'jpg')), r.clip); }
+  for (const c of [...JUNTOS, EXPLOSIVA]) for (const r of c.rondas) { assert.ok(r.titulo && r.texto && EJERCICIOS[r.ejercicio], r.clip); assert.ok(existsSync(clip(r.clip, 'mp4')) && existsSync(clip(r.clip, 'jpg')), r.clip); }
   assert.equal(enVoz('1-2-3 y middle'), 'uno, dos, tres y middle'); assert.equal(enVoz('30 patadas'), '30 patadas');
 });
-test('cada ejercicio dura lo mismo que su vídeo', () => { for (const c of JUNTOS) for (const r of c.rondas) assert.ok(Math.abs(dura(r.clip) - EJERCICIOS[r.ejercicio].dura) < 0.05, `${r.clip}: ${dura(r.clip)}`); });
+test('la de fuerza va por tiempo, en tramos cortos', () => { assert.deepEqual([EXPLOSIVA.rondas.length, EXPLOSIVA.trabajo, EXPLOSIVA.descanso, minutosDe(EXPLOSIVA)], [8, 20, 40, 7]); assert.equal(new Set(EXPLOSIVA.rondas.map((r) => r.titulo)).size, 8); });
+test('cada ejercicio dura lo mismo que su vídeo', () => { for (const c of [...JUNTOS, EXPLOSIVA]) for (const r of c.rondas) assert.ok(Math.abs(dura(r.clip) - EJERCICIOS[r.ejercicio].dura) < 0.05, `${r.clip}: ${dura(r.clip)}`); });
 
 test('se repite sin saltos, sin hundirse y sin que la mano se quede lejos de la cabeza', () => {
   for (const id of Object.keys(EJERCICIOS)) {

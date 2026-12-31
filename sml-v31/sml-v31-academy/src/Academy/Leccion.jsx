@@ -1,3 +1,5 @@
+import AlLado from '../Client/entrenador/AlLado.jsx';
+import { EXPLOSIVA } from '../Client/entrenador/juntos.js';
 import { Fragment, useState } from 'react';
 import { enFrase } from './archivos.js';
 import Comparacion from './Comparacion.jsx';
@@ -84,6 +86,7 @@ function Tecnica({ leccion, progreso }) {
     <Cuaderno leccion={leccion} />
     <section className="academy__lessontext academy__apply"><Parte n="06" rotulo="PRÁCTICA EN CASA" titulo="Aplicación práctica" />
       <h3>Cómo reconocer el momento</h3><Puntos lista={leccion.momento} />
+      {leccion.id === EXPLOSIVA.leccion && <div className="academy__callout academy__callout--key"><strong>Hazlo conmigo</strong><p>A un lado, mi vídeo. Al otro, el entrenador online hace lo mismo a la vez. {EXPLOSIVA.trabajo} segundos a tope y {EXPLOSIVA.descanso} de descanso.</p><AlLado clase={EXPLOSIVA} alLeccion={() => {}} className="academy__button">Entrenar a la vez <span>→</span></AlLado></div>}
       <div className="academy__practice"><div><h3>Practica poco a poco</h3><p>{drill.text}</p><p>Son {drill.series.length} rondas de {drill.trabajo} segundos y {drill.descanso} de descanso. El reloj cambia solo y te avisa con un pitido.</p><p>Empieza sin impacto y deja espacio libre a tu alrededor. Si aparece dolor, detente.</p></div>
         <Cronometro drill={drill} alTerminar={(minutos) => progreso.practicar(clave, minutos)} /></div>
       <div className="academy__practiceLog"><p><strong>{practica.count || 0}</strong> prácticas registradas · <strong>{practica.minutes || 0}</strong> minutos con el reloj</p><button className="academy__button" onClick={() => progreso.practicar(clave)}>Registrar sesión sin reloj <span>＋</span></button></div>

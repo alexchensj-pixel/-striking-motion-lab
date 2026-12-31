@@ -14,6 +14,7 @@
 // `quita`: tramo que se salta porque el cuerpo está quieto. `funde`: segundos del final que se mezclan con los de antes de `de`, para que
 // un trozo corto se repita sin que se note el corte. `px`: ancho (600 si no se indica).
 // `foto`: segundo de la portada; `cerca`: centro y ancho de su miniatura, solo en los que se usan en un entrenamiento.
+// `tapa`: [x, y, ancho, alto] de un resto de texto que se borra, en puntos del original. `sigue`: [segundo, x, segundo, x], si la imagen acompaña a quien se mueve.
 // `pasos`: fotos de cada paso (`id-1`, `id-2`…): segundo del clip y encuadre.
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -132,6 +133,15 @@ export const CLIPS = {
   'bloqueo': { v: 'rutina', de: 24.3, a: 27.267, en: [53, 59, 90], foto: 25.6, cerca: [50, 52, 70], pasos: [[1, 50, 56.5, 100], [1.23, 50, 56.5, 100], [1.6, 50, 56.5, 100], [2, 50, 56.5, 100]] },
   'manos-y-piernas': { v: 'rutina', de: 32.267, a: 36.4, en: [29, 57, 54], foto: 33.7, cerca: [26, 53, 38], pasos: [[.35, 26, 54, 42], [1.03, 25, 54, 42], [1.43, 22, 54, 42], [1.8, 24, 54, 42]] },
   'rodilla-y-crochet': { v: 'rutina', de: 46.6, a: 48.9, en: [23, 59, 46], foto: 47.35, pasos: [[1.3, 18, 59.5, 35]] },
+  // La fuerza explosiva, ejercicio por ejercicio, para hacerla con el entrenador 3D al lado.
+  'fz-sentadilla': { v: 'transferencia', de: 1, a: 4.5, funde: .15, en: [65.3, 64.3, 69.4], foto: 2 },
+  'fz-slam': { v: 'transferencia', de: 9.4, a: 12.833, funde: .15, en: [65.3, 62.2, 69.4], tapa: [300, 458, 110, 40], foto: 9.65 },
+  'fz-golpes': { v: 'transferencia', de: 15, a: 17.767, funde: .1, en: [65.3, 61.2, 69.4], foto: 15.7 },
+  'fz-empuje': { v: 'transferencia', de: 18.667, a: 21.667, funde: .1, en: [65.3, 61.2, 69.4], foto: 19.45 },
+  'fz-swing': { v: 'transferencia', de: 24.5, a: 28.167, funde: .15, en: [65.3, 57.3, 69.4], foto: 26 },
+  'fz-rodilla': { v: 'transferencia', de: 30, a: 31.633, funde: .1, en: [70.1, 56.8, 59.7], sigue: [30, 613, 31.62, 284], foto: 30.8 },
+  'fz-core': { v: 'transferencia', de: 32.5, a: 35.033, funde: .15, en: [62, 64.3, 69.4], foto: 34.15 },
+  'fz-zancadas': { v: 'transferencia', de: 35.367, a: 37.567, funde: .1, en: [62, 61.2, 69.4], foto: 36.5 },
   'fuerza': { v: 'transferencia', de: 0, a: 38.85, entero: true },
 };
 const LUZ = { rutina: 'eq=gamma=1.35:contrast=1.06:saturation=.92,' }; // grabada con muy poca luz
@@ -144,6 +154,7 @@ const recorte = ([cx, cy, ancho], alto, [W, H]) => {
   const dentro = (v, max) => Math.round(Math.min(Math.max(v, 0), max));
   return `crop=${w}:${h}:${dentro(W * cx / 100 - w / 2, W - w)}:${dentro(H * cy / 100 - h / 2, H - h)}`;
 };
+const acompana = (corte, [t0, x0, t1, x1], W) => { const [w, h, , y] = corte.slice(5).split(':').map(Number); return `crop=${w}:${h}:'clip(${x0 - w / 2}+(${x1 - x0})*(t-${t0})/${t1 - t0},0,${W - w})':${y}`; };
 const LECTURA = 4.5; // palabras por segundo que lee una persona sin prisa
 // Dónde se para la imagen y cuánto, para que dé tiempo a leer: [segundo del original, segundos de espera].
 export const esperas = ({ rotulos = [] }) => rotulos.flatMap(([ini, fin, texto, para]) => {
@@ -177,10 +188,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const [id, c] of Object.entries(CLIPS)) {
     if (pedidos.length && !pedidos.includes(id)) continue;
     const fuente = original(c.v); const wh = medidas(fuente); const luz = LUZ[c.v] || ''; const px = c.px || 600;
-    const filtro = c.entero ? 'null' : `${recorte(c.en, 4 / 3, wh)},${luz}scale=${px}:${px * 4 / 3}:flags=lanczos,unsharp=5:5:${c.rotulos ? .25 : .5}:3:3:0`; // con texto, menos: si no, le sale un halo
+    const filtro = c.entero ? 'null' : `${c.tapa ? `delogo=${['x', 'y', 'w', 'h'].map((k, i) => `${k}=${c.tapa[i]}`).join(':')},` : ''}${c.sigue ? acompana(recorte(c.en, 4 / 3, wh), c.sigue, wh[0]) : recorte(c.en, 4 / 3, wh)},${luz}scale=${px}:${px * 4 / 3}:flags=lanczos,unsharp=5:5:${c.rotulos ? .25 : .5}:3:3:0`; // con texto, menos: si no, le sale un halo
     ffmpeg('-i', fuente, '-an', '-map_metadata', -1, '-filter_complex', `[0:v]${filtro},fps=30,${montaje(c)}`, '-map', '[v]', '-c:v', 'libx264', '-preset', 'slow', '-crf', c.px ? 25 : 23, '-profile:v', 'high', '-movflags', '+faststart', join(VIDEO, `${id}.mp4`));
     const imagen = (segundo, vf, calidad, nombre) => ffmpeg('-ss', Math.max(segundo - 0.012, 0), '-i', fuente, '-frames:v', 1, '-map_metadata', -1, '-vf', vf, ...calidad, join(IMAGEN, nombre));
-    imagen(c.entero ? c.de : c.foto, filtro, ['-q:v', 4], `${id}.jpg`);
+    imagen(c.entero ? c.de : c.foto, c.sigue ? filtro.replaceAll('(t-', `(t+${c.foto}-`) : filtro, ['-q:v', 4], `${id}.jpg`);
     const miniatura = (segundo, encuadre, alto, nombre) => imagen(segundo, `${recorte(encuadre, alto, wh)},${luz}scale=240:${240 * alto}:flags=lanczos,unsharp=5:5:.6`, ['-c:v', 'libwebp', '-quality', 82], `${nombre}.webp`);
     if (c.cerca) miniatura(c.foto, c.cerca, 1, id);
     c.pasos?.forEach(([t, ...encuadre], i) => miniatura(enOriginal(c, Math.floor(t * 30 + 1e-6) / 30), encuadre, 1, `${id}-${i + 1}`)); // el mismo fotograma en el que se para el vídeo

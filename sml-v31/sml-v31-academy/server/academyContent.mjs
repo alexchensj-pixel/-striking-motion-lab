@@ -1665,7 +1665,7 @@ export const MODULES = [
           'Notas que pegas solo con el brazo: haz el swing y el power slam, que te obligan a usar la cadera.',
           'Pierdes el equilibrio al patear: haz la rodilla con balón y las zancadas.',
         ],
-        drill: { text: 'Uno por ronda. Si te falta material, pasa al siguiente.', trabajo: 40, descanso: 40, series: [
+        drill: { text: 'Uno por ronda. Si te falta material, pasa al siguiente.', trabajo: 20, descanso: 40, series: [
           { title: 'Sentadilla con pesa', text: 'Baja despacio y sube rápido.' },
           { title: 'Power slam', text: 'Arriba del todo y al suelo, de un solo gesto.' },
           { title: 'Hombros y velocidad', text: 'Primero golpes; después, empuja arriba.' },
