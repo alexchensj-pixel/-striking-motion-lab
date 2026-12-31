@@ -175,11 +175,12 @@ test('ADMIN: los grupos (apuntados y gente fija) solo los ve y los cambia el ent
   assert.deepEqual(llamadas, []); // a quien no es el entrenador ni se le buscan los datos
 });
 
-test('manuales · la clave solo la recibe quien tiene ficha, y el entrenador', async () => {
-  const pide = (authorization, estado, mas = {}) => atender(pet({ pathname: RUTA_MANUALES, authorization }), deps({ adminSub: 'auth0|B', fuente: { claveManuales: 'CLAVE', obtener: async () => ({ estado }), ...mas } }));
+test('manuales · la clave solo la recibe quien tiene bono o la ha comprado, y el entrenador', async () => {
+  const pide = (authorization, estado, mas = {}) => atender(pet({ pathname: RUTA_MANUALES, authorization }), deps({ adminSub: 'auth0|B', fuente: { claveManuales: 'CLAVE', obtener: async () => ({ estado, client: { manuales: estado === 'connected' } }), ...mas } }));
   assert.equal((await pide(undefined, 'connected')).status, 401);
   assert.equal((await pide('Bearer caducado', 'connected')).status, 401);
   for (const estado of ['forbidden', 'not-connected', undefined]) { const r = await pide('Bearer tokenA', estado); assert.equal(r.status, 403); assert.equal(JSON.stringify(r.body).includes('CLAVE'), false); }
+  assert.equal((await pide('Bearer tokenA', 'connected', { obtener: async () => ({ estado: 'connected', client: { manuales: false } }) })).status, 403, 'una ficha sin bono ni compra');
   assert.equal((await pide('Bearer tokenA', 'connected')).body.key, 'CLAVE');
   assert.equal((await pide('Bearer tokenB', 'forbidden')).body.key, 'CLAVE');
   assert.equal((await pide('Bearer tokenA', 'connected', { claveManuales: '' })).status, 503);

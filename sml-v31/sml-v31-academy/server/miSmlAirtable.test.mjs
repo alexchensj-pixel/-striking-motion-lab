@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bonoVigente, obtener, obtenerPorContactoId, listarClientes, crearAnalisisMovimiento, crearBorradorRutina, crearInformeSesion, publicarAnalisisMovimiento, publicarRutina } from './miSmlAirtable.js';
+import { acceso, bonoVigente, obtener, obtenerPorContactoId, listarClientes, crearAnalisisMovimiento, crearBorradorRutina, crearInformeSesion, publicarAnalisisMovimiento, publicarRutina } from './miSmlAirtable.js';
 import { PRIORIDADES } from '../src/Data/Prioridades.js';
 
 test('Airtable: identidad Auth0 devuelve solo sus datos y filtra análisis visibles', async () => {
@@ -293,4 +293,16 @@ test('Bono vigente: el suyo antes que el del grupo, el que tiene clases antes qu
   assert.deepEqual(elige(bono('grupo', '12-25', 13, 1, 3), bono('suyo', '10-29', 1, 1)), ['suyo', 'suyo']);
   assert.deepEqual(elige(bono('grupo', '09-21', 15, 3, 5)), ['grupo', 'grupo']);
   assert.deepEqual(elige(), [undefined, undefined]);
+});
+
+test('Acceso: los manuales, con bono o con Mi SML pagado; a distancia, solo quien ha comprado y no tiene clases', async () => {
+  const p = (Tipo, pago, mas) => ({ fields: { Tipo, 'Estado pago': pago, ...mas } }), digital = (pago) => p('Mi SML digital', pago), bono = (pago) => p('Bono 4 clases', pago);
+  for (const [planes, manuales, aDistancia] of [
+    [[], false, false], [[digital('Pagado')], true, true], [[digital('Pendiente')], false, false], [[digital(undefined)], false, false], [[p('mi sml', 'Pagado')], true, true],
+    [[bono('Pendiente')], true, false], [[bono('Cancelado')], false, false], [[digital('Pagado'), bono('Pagado')], true, false], [[digital('Pagado'), bono('Cancelado')], true, true],
+  ]) assert.deepEqual(acceso(planes), { manuales, aDistancia }, JSON.stringify(planes));
+  // La compra no se confunde con su bono: sus clases siguen saliendo.
+  const { client } = await obtener({ sub: 'auth0|A' }, { fetchTable: async (t) => ({ records: t === 'Contactos' ? [{ id: 'recC', fields: { 'Bonos y planes': ['recA', 'recB'] } }] : t === 'Bonos y planes' ? [
+    { id: 'recA', createdTime: '2026-10-01', fields: { Tipo: 'Bono', 'Clases contratadas': 4, 'Clases realizadas': 4 } }, { id: 'recB', createdTime: '2026-12-31', fields: { Tipo: 'Mi SML digital', 'Estado pago': 'Pagado' } }] : [] }) });
+  assert.deepEqual([client.plan.tipo, client.clases.contratadas, client.manuales, client.aDistancia], ['Bono', 4, true, false]);
 });

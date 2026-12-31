@@ -168,6 +168,13 @@ export function bonoVigente(planes) {
   const conClases = mejor(suyos, ({ fields }) => num(fields?.['Clases contratadas']) > num(fields?.['Clases realizadas']));
   return [...conClases].sort((a, b) => String(b.createdTime || '').localeCompare(String(a.createdTime || '')))[0];
 }
+// Quien compra Mi SML para aprender a distancia: en «Bonos y planes», un registro suyo con el Tipo «Mi SML digital». Abre los manuales cuando su Estado pago es «Pagado».
+const esDigital = ({ fields }) => /mi\s*sml/i.test(String(fields?.Tipo ?? ''));
+const estadoPago = ({ fields }) => String(fields?.['Estado pago']?.name ?? fields?.['Estado pago'] ?? '').trim().toLowerCase();
+export function acceso(planes) {
+  const comprado = planes.some((p) => esDigital(p) && estadoPago(p) === 'pagado'), deClases = planes.filter((p) => !esDigital(p) && estadoPago(p) !== 'cancelado');
+  return { manuales: comprado || deClases.length > 0, aDistancia: comprado && !deClases.length };
+}
 async function buildClient(
   contacto,
   get = airtableFetch,
@@ -245,7 +252,7 @@ async function buildClient(
     ], get),
     listByIds(RUTINAS, rutinaIds, ['Rutina','Semana inicio','Semana fin','Estado','Objetivo','Nivel','Sesiones por semana','Contenido rutina','Visible al cliente','Fecha publicación','Origen'], get),
   ]);
-  const plan = bonoVigente(planes)?.fields || {};
+  const plan = bonoVigente(planes.filter((p) => !esDigital(p)))?.fields || {};
   // El saldo es «Clases realizadas»; las sesiones enlazadas al bono no sirven, porque en un grupo hay una por persona.
   const contratadas = num(plan['Clases contratadas']);
   const restantes = plan['Sesiones restantes (auto)'] != null
@@ -307,6 +314,7 @@ async function buildClient(
   }).sort((a, b) => String(b.fields?.['Semana inicio'] || '').localeCompare(String(a.fields?.['Semana inicio'] || '')));
   const client = {
     nombre: String(cf['Nombre'] ?? '').trim(),
+    ...acceso(planes), // si tiene los manuales, y si ve la zona de quien aprende a distancia
     enGrupo: /grupo/i.test(JSON.stringify(cf['Formato'] ?? '')), // su próxima clase no se reserva en el calendario: el grupo tiene su día
     plan: {
       tipo: plan['Tipo'] ?? plan['Registro'] ?? null,

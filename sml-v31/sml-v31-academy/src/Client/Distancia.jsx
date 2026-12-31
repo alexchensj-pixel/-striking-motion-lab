@@ -10,12 +10,14 @@ import Fuerza from './entrenador/Fuerza.jsx';
 import Juntos from './entrenador/Juntos.jsx';
 import { despierta } from './entrenador/voz.js';
 import LearnerExperience from './LearnerExperience.jsx';
+import Manuales from './Manuales.jsx';
 import { Aprender, Parte, Pestanas, useLugar } from './lugar.jsx';
 import ReservaClase from './ReservaClase.jsx';
 import { GRABA, puntoDePartida, semanas, siguientePaso, ULTIMA } from './semana.js';
 import useEntreno from './useEntreno.js';
 
 const LUEGO = 'sml-distancia-luego'; // lo que ha dejado para otro momento: se queda en su dispositivo
+const SIN_CURSO = {};
 const lee = () => { try { const x = JSON.parse(window.localStorage.getItem(LUEGO)); return Array.isArray(x) ? x : []; } catch { return []; } };
 const enMedio = (t) => t.charAt(0).toLocaleLowerCase('es') + t.slice(1);
 const nombre = (p) => (p.tipo === 'manoplas' ? 'Entrénalo con las manoplas' : p.tipo === 'video' ? 'Grábate y corrige' : p.leccion.nombre);
@@ -23,11 +25,12 @@ const detalle = (p) => (p.tipo === 'manoplas' ? 'Ocho rondas, unos 8 minutos, so
 
 // Mi SML de quien aprende a distancia, sin ficha de alumno. Cada semana, lo mismo: aprende la lección, la entrena con las manoplas, se graba y corrige.
 // `ejemplo`: en las vistas previas, para probarlo sin cuenta; lo que hace se queda en ese dispositivo.
-export default function Distancia({ client, ejemplo = false, onSessionEnded }) {
-  const { ver, lesson, ir } = useLugar(), progreso = useProgreso(LECCIONES), { completadas } = progreso;
-  const { entreno, apunta, borra, sinGuardar, reintenta } = useEntreno(client.entreno, { guarda: !ejemplo, dispositivo: ejemplo ? 'sml-ejemplo-distancia' : undefined, alCaducar: onSessionEnded });
+// `soloVer`: el entrenador, viéndolo como su alumno. No se guarda nada.
+export default function Distancia({ client, ejemplo = false, soloVer = false, onSessionEnded }) {
+  const { ver, lesson, ir } = useLugar(), progreso = useProgreso(LECCIONES, soloVer ? SIN_CURSO : null), { completadas } = progreso;
+  const { entreno, apunta, borra, sinGuardar, reintenta } = useEntreno(client.entreno, { guarda: !ejemplo && !soloVer, dispositivo: ejemplo ? 'sml-ejemplo-distancia' : undefined, alCaducar: onSessionEnded });
   const [saltados, setSaltados] = useState(lee), [mira, setMira] = useState(null), [pide, setPide] = useState(null), [reserva, setReserva] = useState(0), [grabo, setGrabo] = useState(null);
-  useEffect(() => { try { window.localStorage.setItem(LUEGO, JSON.stringify(saltados)); } catch { /* sin sitio donde guardarlo */ } }, [saltados]);
+  useEffect(() => { if (soloVer) return; try { window.localStorage.setItem(LUEGO, JSON.stringify(saltados)); } catch { /* sin sitio donde guardarlo */ } }, [saltados, soloVer]);
 
   const todas = semanas({ completadas, entreno, saltados }), toca = siguientePaso(todas), va = toca ? toca.semana : ULTIMA, semana = todas[(mira || va) - 1], empezado = completadas.length > 0;
   const total = todas.reduce((n, s) => n + s.pasos.length, 0), hechos = todas.reduce((n, s) => n + s.hechos, 0), pct = Math.round((hechos / total) * 100);
@@ -79,7 +82,7 @@ export default function Distancia({ client, ejemplo = false, onSessionEnded }) {
 
       <Clase clases={entreno.clases} graba={GRABA[deCual]} alGuardar={(clase) => { apunta({ clase: { ...clase, semana: entreno.clases.find((c) => c.fecha === clase.fecha)?.semana ?? deCual } }); setGrabo(null); }} alBorrar={borra} alEntrenar={entrena} alLeccion={alCurso} />
 
-      {reserva > 0 ? <ReservaClase nombre="" conClases={false} veces={reserva} prueba={ejemplo ? 'Es un ejemplo: no se ha reservado nada.' : ''} alCerrar={() => setReserva(0)} />
+      {reserva > 0 ? <ReservaClase nombre="" conClases={false} veces={reserva} prueba={ejemplo ? 'Es un ejemplo: no se ha reservado nada.' : soloVer ? 'Lo ves como tu alumno: no se ha reservado nada.' : ''} alCerrar={() => setReserva(0)} />
         : <section className="msml__section" aria-labelledby="msml-venir-title">
           <div className="msml__section-heading"><div><span className="msml__eyebrow">SI PUEDES VENIR A MADRID</span><h2 id="msml-venir-title">Un día, en persona</h2></div></div>
           <p className="msml__clase-idea">Aquí te corrige la web. En clase te corrijo yo. Si te cuadra un día, sigues con esta misma cuenta y no pierdes nada de lo que llevas.</p>
@@ -88,11 +91,12 @@ export default function Distancia({ client, ejemplo = false, onSessionEnded }) {
       {!ejemplo && <p className="msml__clase-nota">{client.confirmado === false && 'Tu correo está sin confirmar: abre el mensaje que te llegó al crear la cuenta. '}¿Ya entrenas conmigo y no ves tus clases? <a href={waLink('Hola, entreno contigo y en Mi SML no veo mi ficha.')} target="_blank" rel="noopener noreferrer">Escríbeme y uno tu ficha ↗︎</a></p>}
     </Parte>
     <Aprender si={ver === 'aprender'} progreso={progreso} lesson={lesson} ir={alCurso} alCerrarDia={() => ir('')} queda={queda} />
+    {client.manuales && <Parte si={ver === 'aprender' && !lesson}><Manuales ejemplo={ejemplo} /></Parte>}
     <Parte si={ver === 'entrenar'}>
       <Entrenos pide={pide}
         manoplas={<Entrenador entreno={entreno} pide={pide} semana={toca ? va : 0} distancia alEntrenar={apunta} alGrabar={() => ir('', { a: 'msml-clase' })} />}
         video={<><Juntos abiertas={(l) => !toca || completadas.includes(l.clave)} alLeccion={alCurso} /><Fuerza alLeccion={alCurso} /></>}
-        preguntar={<LearnerExperience nivel="Principiante" enVideo={Boolean(enVideo)} ejemplo={ejemplo ? [] : undefined} completadas={completadas} alLeccion={alCurso} onSessionEnded={onSessionEnded} />} />
+        preguntar={!soloVer && <LearnerExperience nivel="Principiante" enVideo={Boolean(enVideo)} ejemplo={ejemplo ? [] : undefined} completadas={completadas} alLeccion={alCurso} onSessionEnded={onSessionEnded} />} />
     </Parte>
   </div>;
 }

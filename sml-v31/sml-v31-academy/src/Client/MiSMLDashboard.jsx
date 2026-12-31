@@ -26,6 +26,8 @@ const SIN_FICHA = 'Has entrado bien, pero no hemos podido abrir tu espacio. Escr
 const SIN_CURSO = {}; // lo que ve el entrenador, o el ejemplo: un curso sin empezar, que no se guarda
 const FALLO_WEB = 'Ha fallado la web, no tu conexión. Vuelve a intentarlo en un minuto.';
 
+const lejos = (c) => Boolean(c?.distancia || c?.aDistancia); // aprende a distancia: con cuenta gratis, o con Mi SML comprado y sin bono de clases
+
 export default function MiSMLDashboard({ onSessionEnded }) {
   const [mode, setMode] = useState('loading');
   const [clients, setClients] = useState([]);
@@ -72,7 +74,7 @@ export default function MiSMLDashboard({ onSessionEnded }) {
   const activeCount = clients.filter(c => String(c.estado || '').toLocaleLowerCase('es').includes('activ')).length;
   const pendingCount = clients.filter(c => esNuevo(c) || String(c.estado || '').toLocaleLowerCase('es').includes('pend')).length;
   return <section className="msml__panel msml__dashboard" aria-label="Mi SML">
-    {mode === 'client' || comoAlumno ? <Cabecera titulo="Tu progreso" subtitulo={selected?.distancia ? 'Aprende. Entrena. Corrige. Desde donde estés.' : 'Tu entrenamiento. Tu evolución. Tu sistema.'} salir={comoAlumno ? 'Volver a la ficha' : undefined} alSalir={comoAlumno ? () => setComoAlumno(false) : salir} />
+    {mode === 'client' || comoAlumno ? <Cabecera titulo="Tu progreso" subtitulo={lejos(selected) ? 'Aprende. Entrena. Corrige. Desde donde estés.' : 'Tu entrenamiento. Tu evolución. Tu sistema.'} salir={comoAlumno ? 'Volver a la ficha' : undefined} alSalir={comoAlumno ? () => setComoAlumno(false) : salir} />
       : <Cabecera titulo={mode === 'admin' ? 'Panel de control' : mode === 'admin-detail' ? 'Ficha del alumno' : 'Mi SML'} subtitulo={mode === 'admin' ? 'Todo el seguimiento de tus alumnos, en un solo lugar.' : 'Seguimiento técnico y planificación.'} alSalir={salir} />}
     {mode === 'loading' && <p className="msml__status">Cargando…</p>}
     {errorMessage && <p className="msml__note" role="alert">{errorMessage}</p>}
@@ -92,11 +94,12 @@ export default function MiSMLDashboard({ onSessionEnded }) {
     </>}
     {(mode === 'admin-loading' || mode === 'admin-detail') && <>
       {mode === 'admin-loading' && <p className="msml__status">Cargando cliente…</p>}
-      {mode === 'admin-detail' && selected && <ClientView key={comoAlumno ? 'alumno' : 'ficha'} client={selected} admin={!comoAlumno} soloVer={comoAlumno} onDataRefresh={setSelected} alVerComoAlumno={() => { setComoAlumno(true); window.scrollTo(0, 0); }} />}
+      {mode === 'admin-detail' && comoAlumno && lejos(selected) && <Distancia client={selected} soloVer />}
+      {mode === 'admin-detail' && selected && !(comoAlumno && lejos(selected)) && <ClientView key={comoAlumno ? 'alumno' : 'ficha'} client={selected} admin={!comoAlumno} soloVer={comoAlumno} onDataRefresh={setSelected} alVerComoAlumno={() => { setComoAlumno(true); window.scrollTo(0, 0); }} />}
       <button type="button" className="msml__btn msml__btn--ghost" onClick={() => { setSelected(null); setErrorMessage(''); setMode('admin'); }}>Volver a clientes</button>
     </>}
-    {mode === 'client' && selected?.distancia && <Distancia client={selected} onSessionEnded={onSessionEnded} />}
-    {mode === 'client' && selected && !selected.distancia && <ClientView client={selected} onDataRefresh={setSelected} onSessionEnded={onSessionEnded} />}
+    {mode === 'client' && lejos(selected) && <Distancia client={selected} onSessionEnded={onSessionEnded} />}
+    {mode === 'client' && selected && !lejos(selected) && <ClientView client={selected} onDataRefresh={setSelected} onSessionEnded={onSessionEnded} />}
   </section>;
 }
 
@@ -192,7 +195,7 @@ export function ClientView({ client, admin = false, soloVer = false, ejemplo, on
     </section>}
     </Parte>
     {!admin && <Aprender si={ver === 'aprender'} progreso={progreso} lesson={lesson} ir={alCurso} />}
-    {!admin && <Parte si={ver === 'aprender' && !lesson}><Manuales ejemplo={Boolean(ejemplo)} /></Parte>}
+    {!admin && client.manuales && <Parte si={ver === 'aprender' && !lesson}><Manuales ejemplo={Boolean(ejemplo)} /></Parte>}
     <Parte si={admin || ver === 'entrenar'}>
     {!admin && <Entrenos pide={pide}
       manoplas={<Entrenador entreno={entreno} pide={pide} alEntrenar={apunta} alGrabar={() => ir('', { a: 'msml-clase' })} />}

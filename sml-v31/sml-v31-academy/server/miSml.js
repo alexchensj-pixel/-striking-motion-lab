@@ -101,9 +101,9 @@ export async function atender({ method, pathname, authorization, body }, { verif
       return cuerpo(200, { session: 'valid', data: 'not-connected' });
     }
 
-    // La clave que abre los manuales en PDF: solo el entrenador y quien tiene ficha. Una cuenta recién creada, sin ficha, no.
+    // La clave que abre los manuales en PDF: solo el entrenador, quien tiene un bono de clases y quien ha comprado Mi SML. Una cuenta gratis o una solicitud de información, no.
     if (pathname === RUTA_MANUALES) {
-      if (!isAdmin && (await fuente.obtener(identidad))?.estado !== 'connected') return cuerpo(403, { error: 'forbidden' });
+      if (!isAdmin && (await fuente.obtener(identidad))?.client?.manuales !== true) return cuerpo(403, { error: 'forbidden' });
       return fuente.claveManuales ? cuerpo(200, { session: 'valid', data: 'manuals', key: fuente.claveManuales }) : cuerpo(503, { error: 'manuals-unavailable' });
     }
 

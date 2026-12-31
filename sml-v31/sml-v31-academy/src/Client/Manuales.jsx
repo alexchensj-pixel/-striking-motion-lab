@@ -8,7 +8,7 @@ const MANUALES = [
   [4, 'Preparación física', 'Fuerza, core y movilidad.', 24, 'MiSML-4-Preparacion-fisica.pdf', '2,4'],
   [5, 'Análisis y progreso', 'Cómo grabarte, fallos habituales y hojas de registro.', 20, 'MiSML-5-Analisis-y-progreso.pdf', '1,4'],
 ];
-// El archivo está cifrado en la web; la clave solo la da el servidor a quien tiene ficha. Se abre aquí, en su dispositivo.
+// El archivo está cifrado en la web; la clave solo la da el servidor a quien tiene bono o ha comprado Mi SML. Se abre aquí, en su dispositivo.
 async function abre(n) {
   const clave = Uint8Array.from(atob(await getManualsKey()), (c) => c.charCodeAt(0));
   const res = await fetch(`/manuales/${n}.bin`); if (!res.ok) throw new Error('manual');

@@ -355,7 +355,7 @@ export async function saveTraining(cambio) {
   return body.entreno;
 }
 
-// La clave que abre los manuales en PDF. Solo la recibe quien tiene ficha.
+// La clave que abre los manuales en PDF. Solo la recibe quien tiene bono o ha comprado Mi SML.
 export async function getManualsKey() {
   const token = await getAccessToken();
   const res = await fetch(`${API_BASE}/manuales`, { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' }, cache: 'no-store', credentials: 'omit' });
