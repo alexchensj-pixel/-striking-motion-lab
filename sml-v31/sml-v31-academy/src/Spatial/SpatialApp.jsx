@@ -35,6 +35,7 @@ import './caso.css';
 import './sobrio.css';
 import './composicion.css';
 import './movimiento.css';
+import './inmersiva.css';
 import { useMovimiento } from './useMovimiento.js';
 
 // Lo que no hace falta para leer ni para reservar se descarga después: el fondo 3D y el mapa de grupos.
@@ -248,6 +249,7 @@ function App() {
 
   // El 3D del fondo empieza cuando la página ya ha cargado y el teléfono está libre: primero se lee y se puede reservar.
   useEffect(() => {
+    if (!window.WebGL2RenderingContext) { document.documentElement.dataset.luchador = 'no'; return undefined; }
     let turno;
     const libre = window.requestIdleCallback || ((hacer) => window.setTimeout(hacer, 300));
     const empezar = () => { turno = libre(() => setWorldReady(true), { timeout: 1500 }); };

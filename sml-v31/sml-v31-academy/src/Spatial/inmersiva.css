@@ -1,0 +1,14 @@
+/* LA PÁGINA INMERSIVA. Solo cuando el luchador ya está en el pasillo (html[data-luchador="si"]): fuera paneles negros, porque la luz
+   del 3D baja sola al leer (Luchador.jsx), y dos tramos libres para verlo. Sin 3D o con «reducir movimiento», la página es la de siempre. */
+html[data-luchador="si"] #root #contenido :is(.camino, .content-section, .pricing-section, .booking-section, .founder-section, .recorrido > .content-section, .format-detail-card) { background: none !important; }
+html[data-luchador="si"] #root #contenido .hero-spatial-copy::before { display: none !important; }
+html[data-luchador="si"] #root #contenido .hero h1 { text-shadow: 0 2px 30px rgba(6,7,10,.6); }
+html[data-luchador="si"] #root #contenido .hero :is(.hero-subtitle, .hero-overline, .filtro > p, .filtro a:not([aria-current])) { text-shadow: 0 0 14px rgba(6,7,10,.9), 0 0 4px rgba(6,7,10,.8); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-luchador="no"]) #root #contenido .camino { margin-top: 122svh; }
+  html:not([data-luchador="no"]) #root #contenido #reserva-content { margin-top: 62svh; }
+}
+@media (max-width: 760px) {
+  html[data-luchador="si"] #root #contenido .hero-spatial-console { background: linear-gradient(rgba(6,7,10,0), rgba(6,7,10,.62) 120px, rgba(6,7,10,.62) calc(100% - 90px), rgba(6,7,10,0)) !important; margin-inline: -20px; padding-inline: 20px !important; }
+  html[data-luchador="si"] #root #contenido .dato--sesiones b { opacity: 0; }
+}
