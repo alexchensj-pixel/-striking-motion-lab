@@ -2,7 +2,7 @@ import { LARGO, entre, plano, suave, tunel } from './guionPelicula.js';
 
 // EL PROYECTOR. Dibuja en el fondo el fotograma que toca según dónde esté la página (guionPelicula.js). No es un vídeo: avanza con el dedo,
 // funciona en modo de ahorro de batería y solo tiene abiertos los fotogramas de alrededor, para no llenar la memoria del teléfono.
-const DONDE = '/pelicula/v1/';
+const DONDE = { alta: '/pelicula/v2/', ancha: '/pelicula/v1/' }; // de pie para el teléfono, apaisada para el ordenador
 const NEGRO = '#06070a';
 const ORDEN = ['bruma', 'golpe', 'portada', 'ocho', 'saludo']; // de dos en dos, y antes lo que antes se ve: con mala cobertura, el golpe ya está cuando llegas. Las dos últimas, solo si la persona baja
 export const APAISADA = '(min-aspect-ratio: 82/100)'; // la misma medida que usan la foto de la portada y los estilos
@@ -28,7 +28,7 @@ export function proyecta(lienzo) {
   let empieza = 0; // la foto de la página es el primer fotograma: la película arranca justo ahí
   const foto = document.querySelector('.hero-cartel img'), seEnciende = () => !!foto?.getAnimations?.().some((a) => a.playState === 'running');
 
-  const baja = (toma) => { if (pedidas.has(toma)) return; pedidas.add(toma); bajando += 1; hay[toma] = []; abiertos[toma] = new Map(); maquina.postMessage({ toma, url: `${DONDE}${forma}-${toma}.sml` }); };
+  const baja = (toma) => { if (pedidas.has(toma)) return; pedidas.add(toma); bajando += 1; hay[toma] = []; abiertos[toma] = new Map(); maquina.postMessage({ toma, url: `${DONDE[forma]}${forma}-${toma}.sml` }); };
   const sigue = (cuantas) => { const t = bajando < 2 && ORDEN.slice(0, cuantas).find((x) => !pedidas.has(x)); if (t) baja(t); };
   const mide = () => {
     const H = window.innerHeight, en = (s) => { const el = document.querySelector(s); return el && el.offsetParent && !el.closest('.opcional') ? el : null; };

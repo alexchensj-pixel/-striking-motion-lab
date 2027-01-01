@@ -24,7 +24,7 @@ P.decorado(s)
 pre, fps = s['pre'], s['fps']
 obt = float(os.environ.get('OBTURADOR', 0))
 if obt and plan not in ('Portada', 'Bruma'):
-    s.render.use_motion_blur, s.render.motion_blur_shutter = True, obt
+    s.render.motion_blur_shutter = obt
 desde = int(open(f'{carpeta}/desde.txt').read()) if os.path.exists(f'{carpeta}/desde.txt') else 0
 quien, hecha = getattr(P, 'ANCLA', None), f'{carpeta}/ancla.json'  # dónde cae el cuerpo en cada fotograma (de 0 a 1, desde arriba a la izquierda) y a qué tamaño
 if quien and not (os.path.exists(hecha) and os.path.getmtime(hecha) > max(os.path.getmtime(x) for x in (planes.__file__, f'toma-{n}.blend'))):
@@ -44,8 +44,11 @@ if quien and not (os.path.exists(hecha) and os.path.getmtime(hecha) > max(os.pat
         a, b = (cae(s, s.camera, c + Vector((0, 0, z))) for z in (0, 0.1))
         an.append([round(a.x, 5), round(1 - a.y, 5), round((b.y - a.y) * 10, 5)])
     json.dump(an, open(hecha, 'w'))
+solo = [int(x) for x in os.environ['SOLO'].split(',')] if 'SOLO' in os.environ else None  # SOLO=44,56: solo esos fotogramas
 for i, t in enumerate(tt):
-    if i < desde or not getattr(P, 'SE_RUEDA', lambda i: True)(i):
+    if solo is not None and i not in solo:
+        continue
+    if i < desde or not ('TODO' in os.environ or getattr(P, 'SE_RUEDA', lambda i: True)(i)):
         continue
     sal = f'{carpeta}/{i:04d}.exr'
     if i % p1 != p0 or os.path.exists(sal + '_Aire.exr'):
@@ -53,6 +56,8 @@ for i, t in enumerate(tt):
     t0 = time.time()
     f = pre + t * fps
     s.frame_set(int(f), subframe=f - int(f))
+    a, b = getattr(P, 'MOVIDO', (0, 9999))
+    s.render.use_motion_blur = bool(obt) and plan not in ('Portada', 'Bruma') and a <= i <= b
     P.en(s, t, w / h)
     cine.niebla_en(sal)
     s.render.filepath = os.path.abspath(sal)

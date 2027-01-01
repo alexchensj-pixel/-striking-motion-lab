@@ -29,13 +29,14 @@ def medios(*tramos, hasta=999):
 
 class Golpe:
     SE_RUEDA = medios((105, 143))  # el guante viene de frente
+    MOVIDO = (100, 145)  # de qué fotograma a cuál se nota el movimiento: solo ahí sale movido
     ANCLA = ('Guante_r', 0.06)  # lo que se acerca: un objeto y cuánto queda su silueta por delante del centro, o un punto (x, y, z) del cuerpo. La web iguala con él el tamaño de dos fotogramas antes de fundirlos
     RITMO = ([x / 72 for x in (0, 12, 26, 35, 40, 52, 58, 72)], [0, 0.62, 1.90, 2.30, 2.52, 2.74, 2.90, 3.25])  # cuánto ha bajado el dedo -> en qué segundo va la toma
     niebla = 0.014
-    SOMBRA, MIRADA = 0.62, 0.38  # cuánta penumbra en la cara y cuánta luz en los ojos
+    SOMBRA, MIRADA = 0.0, 0.16  # cuánta penumbra en la cara y cuánta luz en los ojos
     claves = [
-        (0.00, (0.00, -1.95, 1.50), (0.0, 0, 1.13), 50, 2.2, (0, -0.28, 1.55)),
-        (0.55, (0.00, -2.10, 1.46), (0.0, 0, 1.12), 50, 2.2, (0, -0.28, 1.55)),
+        (0.00, (0.00, -1.95, 1.50), (0.0, 0, 1.13), 50, 4.0, (0, -0.28, 1.55)),
+        (0.55, (0.00, -2.10, 1.46), (0.0, 0, 1.12), 50, 4.0, (0, -0.28, 1.55)),
         (1.90, (0.0, -4.70, 0.80), (0.0, 0, 1.02), 44, 2.8, (0, 0, 1.3)),
         (2.35, (0.0, -4.55, 0.90), (0.0, 0, 1.08), 42, 2.8, (0, 0, 1.3)),
         (2.80, (-0.03, -1.95, 1.42), (-0.03, 0, 1.45), 30, 2.8, (-0.03, -0.88, 1.46)),
@@ -51,14 +52,10 @@ class Golpe:
         for o in L:  # solo los tubos del techo
             if o.name.startswith('LedV'):
                 o.hide_render = True
-        luz.area('ContraAlta', (0.2, 2.4, 3.3), (0, 0, 1.35), 1.5, 420 * k, FRIO, 0.5)
-        luz.area('TiraN', (-1.55, 1.15, 1.35), (0, 0.0, 1.15), 0.16, 190 * k, NAR, 2.1)
-        luz.area('TiraF', (1.55, 1.25, 1.5), (0, 0.0, 1.2), 0.16, 130 * k, FRIO, 2.1)
-        luz.area('Techo', (0.35, -0.75, 3.5), (0, -0.1, 1.3), 1.1, 62 * k, (1, 0.95, 0.9), 0.5)  # modela hombros y guantes desde arriba
-        luz.area('Roce', (1.5, -2.9, 2.0), (0, 0, 1.3), 0.9, 9 * k, (0.9, 0.95, 1))
-        cine.solo(luz.area('Guantes', (-0.55, -2.3, 2.5), (-0.03, -0.5, 1.45), 0.7, 26 * k, (1, 0.93, 0.86)), ('Guante_l', 'Guante_r', 'Tira_l', 'Tira_r'), 'Guantes')
-        luz.area('Fondo', (0, 34, 2.4), (0, 0, 1.8), 4.3, 1300 * k, FRIO, 3.6)
+        luces_base(k)
+        cine.solo(luz.area('Guantes', (-0.55, -2.3, 2.5), (-0.03, -0.5, 1.45), 0.7, 12 * k, (1, 0.93, 0.86)), ('Guante_l', 'Guante_r', 'Tira_l', 'Tira_r'), 'Guantes')
         mirada(fuerza=c.MIRADA)
+        cine.gesto(Fiereza=1)
         cine.aire(c.niebla)
         c.giro = cine.cuelga()
 
@@ -75,31 +72,36 @@ class Golpe:
         return float(pose.pchip([g[0] for g in c.GIROS], [g[1] for g in c.GIROS], t)[0])
 
 
-def mirada(y=-0.10, fuerza=0.38):
-    """Un hilo de luz a la altura de los ojos: se adivinan en la sombra. Sin él parecen unas gafas."""
+def mirada(y=-0.10, fuerza=0.04):
+    """Un hilo de luz a la altura de los ojos y su chispa en la córnea."""
     a = luz.area('Mirada', (0.35, y - 1.9, 1.75), (0, y, 1.62), 0.5, fuerza, (1, 0.93, 0.86), 1.2)
     a.visible_camera = a.visible_glossy = False
     a.data.spread = 0.35
-    if 'Ojos' in bpy.data.objects:  # y una chispa en cada ojo
-        for n, tam, w in (('Blanco', 0.3, 12), ('Chispa', 0.5, 90)):
-            b = luz.area(n, (0.42, y - 1.5, 1.90), (0, y, 1.69), tam, w, (1, 0.97, 0.94), tam * 0.7)
-            b.visible_camera, b.visible_diffuse, b.visible_glossy = False, n == 'Blanco', n == 'Chispa'
-            cine.solo(b, ('Ojos',), 'SoloOjos')
+    if 'Cornea' in bpy.data.objects:
+        b = luz.area('Chispa', (0.34, y - 1.5, 2.10), (0, y, 1.67), 0.85, 62, (1, 0.97, 0.94), 0.42)
+        b.visible_camera = b.visible_diffuse = False
+        cine.solo(b, ('Cornea',), 'SoloOjos')
     return a
 
 
-def luces_base(k, contra=1.0, naranja=1.0, techo=1.0, roce=1.0, fondo=1.0):
-    luz.area('ContraAlta', (0.2, 2.4, 3.3), (0, 0, 1.35), 1.5, 420 * k * contra, FRIO, 0.5)
-    luz.area('TiraN', (-1.55, 1.15, 1.35), (0, 0.0, 1.15), 0.16, 190 * k * naranja, NAR, 2.1)
-    luz.area('TiraF', (1.55, 1.25, 1.5), (0, 0.0, 1.2), 0.16, 130 * k * contra, FRIO, 2.1)
-    luz.area('Techo', (0.35, -0.75, 3.5), (0, -0.1, 1.3), 1.1, 62 * k * techo, (1, 0.95, 0.9), 0.5)
-    luz.area('Roce', (1.5, -2.9, 2.0), (0, 0, 1.3), 0.9, 9 * k * roce, (0.9, 0.95, 1))
-    luz.area('Fondo', (0, 34, 2.4), (0, 0, 1.8), 4.3, 1300 * k * fondo, FRIO, 3.6)
+def luces_base(k, contra=1.0, naranja=1.0, techo=1.0, roce=0.0, fondo=1.0):
+    """Luz de ring: una lámpara pequeña y dura desde arriba dibuja el músculo; a los lados, el naranja y el azul recortan la figura."""
+    a = luz.area('ContraAlta', (0.2, 2.4, 3.3), (0, 0, 1.35), 0.6, 460 * k * contra, FRIO, 0.5)
+    a.visible_volume_scatter = False  # tan pequeña, en la niebla se vería la lámpara: en el aire la sustituye esta, grande y suave (cine.rueda_aire la enciende)
+    luz.area('ContraSuave', (0.2, 2.4, 3.3), (0, 0, 1.35), 2.4, 276 * k * contra, FRIO, 1.6).hide_render = True
+    luz.area('TiraN', (-1.55, 0.75, 1.5), (0, 0.0, 1.15), 0.16, 218 * k * naranja, NAR, 2.1)
+    luz.area('TiraF', (1.55, 0.85, 1.6), (0, 0.0, 1.2), 0.16, 175 * k * contra, FRIO, 2.1)
+    luz.area('Techo', (-0.40, -0.62, 3.0), (0, -0.1, 1.25), 0.30, 105 * k * techo, (1, 0.95, 0.9), 0.30).visible_volume_scatter = False
+    if roce:
+        luz.area('Roce', (1.5, -2.9, 2.0), (0, 0, 1.3), 0.9, 9 * k * roce, (0.9, 0.95, 1))
+    luz.area('Fondo', (0, 34, 2.4), (0, 0, 1.8), 4.3, 715 * k * fondo, FRIO, 3.6)
 
 
 class Ocho(Golpe):
     """La patada delante del 8 de luz."""
+    ANCLA = None  # la cámara casi no se acerca: nada que igualar
     SE_RUEDA = medios((9, 19), (59, 77))  # sube la rodilla y recoge la pierna
+    MOVIDO = (3, 79)
     RITMO = ([0, 0.20, 0.60, 0.72, 1], [0.25, 0.62, 1.10, 1.34, 2.05])
     GIROS = [(0, 60), (3, 60)]
     sitio = (-0.57, 0.0, 0)
@@ -114,10 +116,11 @@ class Ocho(Golpe):
         cine.pasillo(tira=3.2, tubos={-2: 0, -1: 0.5, 0: 0, 1: 0.5, 2: 0, 3: 0.8, 4: 0, 5: 0.8})
         cine.ocho()
         k = 0.35
-        luces_base(k, contra=0.35, naranja=0.9, techo=0.9, roce=1.2, fondo=0.5)
+        luces_base(k, contra=0.35, naranja=0.8, techo=1.1, roce=0.6, fondo=0.9)
         a = luz.area('Luz8', (0, 1.25, 1.45), (0, -2, 1.2), 1.5, 190 * k, (0.94, 0.97, 1), 2.5)
         a.visible_camera = a.visible_glossy = False
         b = luz.area('NarP', (1.9, -0.9, 1.3), (-0.2, 0, 1.1), 0.3, 42 * k, NAR, 1.8)
+        cine.gesto(Fiereza=1)
         cine.aire(0.016)
         c.giro = cine.cuelga()
         c.giro.location = c.sitio
@@ -126,15 +129,16 @@ class Ocho(Golpe):
 class Saludo(Golpe):
     """Espera en la puerta y te ofrece el guante."""
     SE_RUEDA = medios((27, 43), hasta=64)  # baja un brazo; después del 64 la cabeza ya se sale por arriba
+    MOVIDO = (16, 52)
     ANCLA = (0.0, 0.0, 1.25)
     RITMO = ([0, 0.35, 0.75, 1], [0.0, 0.70, 1.55, 2.50])
     GIROS = [(0, 20), (0.6, 20), (1.5, 2), (3, 2)]
-    SOMBRA, MIRADA = 0.24, 0.78  # acaba muy cerca y te ofrece el guante: se le tiene que ver la cara. Con más penumbra parecen gafas
+    MIRADA = 0.34  # acaba muy cerca y te ofrece el guante: se le tiene que ver la cara
     claves = [
         (0.00, (0.0, -8.20, 0.95), (0.0, 0, 1.18), 50, 2.8, (0, 0, 1.3)),
         (0.70, (0.0, -4.60, 1.05), (0.0, 0, 1.12), 46, 2.4, (0, -0.2, 1.3)),
-        (1.55, (0.03, -2.15, 1.30), (0.0, 0, 1.13), 46, 1.6, (0.02, -0.66, 1.28)),
-        (2.60, (0.03, -1.80, 1.30), (0.0, 0, 1.10), 46, 1.6, (0.02, -0.66, 1.28)),
+        (1.55, (0.03, -2.15, 1.30), (0.0, 0, 1.13), 46, 4.5, (0.02, -0.40, 1.35)),
+        (2.60, (0.03, -1.80, 1.30), (0.0, 0, 1.10), 46, 4.5, (0.02, -0.40, 1.35)),
     ]
 
     @classmethod
@@ -142,9 +146,10 @@ class Saludo(Golpe):
         cine.pasillo(tira=3.0, tubos={-2: 0, -1: 0, 0: 0, 1: 0.4, 2: 0, 3: 0.7, 4: 0.5, 5: 0.7})
         aro(2.7, 1.12, 1.42, 0.02, 7)
         k = 0.35
-        luces_base(k, contra=1.2, naranja=1.35, techo=1.1, roce=0.25, fondo=0.8)  # casi nada de frente: el músculo lo dibujan las luces de lado
+        luces_base(k, contra=1.1, naranja=1.1, techo=1.15, fondo=1.2)  # casi nada de frente: el músculo lo dibujan las luces de lado
         mirada(fuerza=c.MIRADA)
         cine.solo(luz.area('Guantes', (-0.45, -2.3, 2.35), (0.0, -0.66, 1.28), 0.55, 30 * k, (1, 0.94, 0.88), 0.30), ('Guante_l', 'Guante_r', 'Tira_l', 'Tira_r'), 'Guantes')  # un foco para el guante que ofrece
+        cine.gesto(Sonrisa=1)
         cine.aire(0.016)
         c.giro = cine.cuelga()
 
@@ -198,12 +203,9 @@ class Portada(Golpe):
 
 
 def sin_suelo():
-    """En apaisado se ve el suelo a los lados: la luz naranja no lo toca, o lo deja amarillo."""
+    """En apaisado se ven el suelo y las paredes a los lados: la luz naranja solo toca al luchador, o lo mancha todo de amarillo."""
     l = bpy.data.objects['TiraN']
-    c = bpy.data.collections.new('SinSuelo')
-    c.objects.link(bpy.data.objects['Suelo'])
-    l.light_linking.receiver_collection = c
-    c.collection_objects[0].light_linking.link_state = 'EXCLUDE'
+    cine.solo(l, [n for n in cine.FIGURA + ('Ojos', 'Cornea', 'Pestanas', 'Tobillera') if n in bpy.data.objects], 'SoloFigura')
 
 
 class AnchaPortada(Portada):
@@ -259,8 +261,8 @@ class AnchaSaludo(Saludo):
     claves = [
         (0.00, (0.0, -8.20, 0.95), (0.0, 0, 1.18), 54, 2.8, (0, 0, 1.3)),
         (0.70, (0.0, -4.60, 1.05), (0.0, 0, 1.12), 52, 2.4, (0, -0.2, 1.3)),
-        (1.55, (0.03, -2.25, 1.32), (0.0, 0, 1.16), 50, 1.6, (0.02, -0.66, 1.28)),
-        (2.60, (0.03, -1.92, 1.32), (0.0, 0, 1.14), 50, 1.6, (0.02, -0.66, 1.28)),
+        (1.55, (0.03, -2.25, 1.32), (0.0, 0, 1.16), 50, 4.5, (0.02, -0.40, 1.35)),
+        (2.60, (0.03, -1.92, 1.32), (0.0, 0, 1.14), 50, 4.5, (0.02, -0.40, 1.35)),
     ]
 
     @classmethod

@@ -38,28 +38,6 @@ def funde_charco(x, desde, cuanto=0.8, alto=0.05, ancho=0.03):
     return x - g + b * cuanto * suave(y, desde, desde + 0.055)[..., None]
 
 
-COSTURA = np.array([(112, -0.0535, -0.0545), (118, -0.049, -0.0565), (128, -0.047, -0.056), (138, -0.046, -0.055)])  # fotograma y dónde cae (en metros, desde el ancla del guante)
-
-
-def cose(x, mi, ancla, i):
-    """La costura del guante que pega coge un reflejo que parece un defecto: se queda del color del cuero que la rodea."""
-    h, w = x.shape[:2]
-    u = h * ancla[2]  # píxeles por metro a la altura del guante
-    yy, xx = np.mgrid[0:h, 0:w]
-    cx, cy = (np.interp(i, COSTURA[:, 0], COSTURA[:, e]) for e in (1, 2))
-    d = np.hypot(xx - ancla[0] * w - cx * u, yy - ancla[1] * h - cy * u) / (0.0085 * u)
-    cerca = (mi < 0.15) & (d < 1.8) & (x[..., 0] > 0.08) & (x[..., 0] > 2.5 * x[..., 2])  # el cuero de alrededor: naranja, y no lo de detrás
-    if cerca.sum() < 20:
-        return x
-    cuero = np.median(x[cerca], axis=0)
-    l = x.mean(-1) / cuero.mean()
-    guante = (mi < 0.15) * np.clip((l - 0.2) / 0.2, 0, 1)
-    raro = np.maximum(np.clip((l - 1.1) / 0.4, 0, 1), np.clip((0.8 - l) / 0.3, 0, 1))
-    k = (np.clip((1 - d) / 0.35, 0, 1) * guante * np.maximum(raro, np.clip((0.85 - d) / 0.3, 0, 1)))[..., None]
-    grano = np.roll(x.mean(-1, keepdims=True), (-round(0.011 * u),) * 2, (0, 1))  # el dibujo del cuero, del trozo de al lado
-    return x * (1 - k) + cuero * np.clip(grano / np.median(grano[cerca]), 0.6, 1.5) * k
-
-
 def revela(im, expo=0.9, halo=0.10, vin=0.35, sat=1.0, contraste=1.0, naranja=0.075, calma=0.0, charco=0):
     h, w = im.shape[:2]
     x = np.maximum(im, 0) * expo
@@ -99,9 +77,9 @@ if __name__ == '__main__':
     n = k.pop('n', None)
     afila = k.pop('afila', 45)
     medios = k.pop('medios', None)  # calidad de los fotogramas impares, si va aparte: nunca se ven quietos
-    costura = k.pop('costura', None)  # en el golpe: tapa el reflejo de la costura del guante
+    niebla = k.pop('niebla', 1.0)  # cuánta se suma: con toda, los negros se vuelven grises
     cartel = k.pop('cartel', None)  # calidad de la foto fija, que es el primer fotograma: va en el HTML y es lo primero que se ve
-    marca = hashlib.md5(json.dumps([w, h, q, afila, k] + ([medios] if medios else []) + (['costura'] if costura else []), sort_keys=True).encode()).hexdigest()[:8]
+    marca = hashlib.md5(json.dumps([w, h, q, afila, k] + ([medios] if medios else []) + ([niebla] if niebla != 1 else []), sort_keys=True).encode()).hexdigest()[:8]
     temp = f'{carpeta}/webp-{marca}'
     os.makedirs(temp, exist_ok=True)
     hay = sorted(int(f[:4]) for f in os.listdir(carpeta) if f.endswith('.exr_Aire.exr'))
@@ -113,9 +91,7 @@ if __name__ == '__main__':
         if os.path.exists(d) and os.path.getmtime(d) > os.path.getmtime(o + '_Aire.exr') and not (cartel and i == hay[0]):
             continue
         im, mi = R.capas(o)
-        x = R.une_aire(o, im, mi)
-        if costura and i >= COSTURA[0, 0]:
-            x = cose(x, mi, anclas[i], i)
+        x = R.une_aire(o, im, mi, cuanto=niebla)
         p = Image.fromarray((revela(x, **k) * 255 + 0.5).astype(np.uint8))
         if p.size != (w, h):
             p = p.resize((w, h), Image.LANCZOS)

@@ -2,7 +2,7 @@
 import bpy, math, os, random
 import numpy as np
 from mathutils import Vector
-import luz, mat
+import luz, mat, forma
 
 
 
@@ -14,6 +14,9 @@ class _O:  # siempre los objetos del archivo abierto
 O = _O()
 NAR = (1.0, 0.27, 0.06)
 FRIO = (0.72, 0.86, 1.0)
+BOCA = 1.6045
+DEGRADADO = (1.655, 1.722)  # altura a la que el rapado empieza y a la que ya va lleno  # a qué altura está la boca
+D_MB = forma.D + 'textures/'
 
 
 def nodo(nt, tipo, **k):
@@ -70,123 +73,176 @@ def celdas(nt, coord, escala, rasgo='F1', azar=1.0):
     return v.outputs['Distance']
 
 
-def piel(tono='#7d4f35'):
-    m = mat.bsdf('Piel', tono, 0.46, Subsurface_Weight=0.12, Subsurface_Scale=0.012, Specular_IOR_Level=0.5, Coat_Weight=0.0, Coat_Roughness=0.16, Coat_IOR=1.33)
+def imagen(nt, ruta, datos=False, capa='UVMap'):
+    """Una textura pegada al cuerpo por su plantilla."""
+    i = nt.nodes.new('ShaderNodeTexImage')
+    i.image = bpy.data.images.load(os.path.abspath(ruta), check_existing=True)
+    if datos:
+        i.image.colorspace_settings.name = 'Non-Color'
+    uv = nt.nodes.new('ShaderNodeUVMap')
+    uv.uv_map = capa
+    nt.links.new(uv.outputs[0], i.inputs['Vector'])
+    return i.outputs['Color']
+
+
+def por(nt, a, b, op='MULTIPLY'):
+    n = nodo(nt, 'Math', operation=op)
+    for k, x in enumerate((a, b)):
+        if isinstance(x, (int, float)):
+            n.inputs[k].default_value = x
+        else:
+            nt.links.new(x, n.inputs[k])
+    return n.outputs[0]
+
+
+def une(nt, factor, a, b, modo='MIX'):
+    m = nt.nodes.new('ShaderNodeMix')
+    m.data_type, m.blend_type = 'RGBA', modo
+    for k, x in (('Factor', factor), ('A', a), ('B', b)):
+        if isinstance(x, (int, float, tuple)):
+            m.inputs[k].default_value = x
+        else:
+            nt.links.new(x, m.inputs[k])
+    return m.outputs['Result']
+
+
+def piel():
+    """Piel con poros, sudor a zonas y la sombra del pelo rapado y de la barba. El músculo va aparte, en relieve()."""
+    m = mat.bsdf('Piel', '#7d4f35', 0.46, Subsurface_Weight=0.05, Subsurface_Scale=0.006, Specular_IOR_Level=0.5, Coat_Weight=0.0, Coat_Roughness=0.20, Coat_IOR=1.33)
     nt = m.node_tree
     b = nt.nodes['Principled BSDF']
-    b.inputs['Subsurface Radius'].default_value = (1, 0.28, 0.14)
+    b.inputs['Subsurface Radius'].default_value = (1, 0.30, 0.16)
     c = reposo(nt)
-    # tono: manchas suaves
-    mz = nt.nodes.new('ShaderNodeMix')
-    mz.data_type = 'RGBA'
-    mz.inputs['A'].default_value = mat.hexa('#8a5a3f')
-    mz.inputs['B'].default_value = mat.hexa('#a97450')
-    nt.links.new(rango(nt, ruido(nt, c, 14, 6, 0.6), 0.3, 0.7, 0, 1), mz.inputs['Factor'])
+    color = imagen(nt, 'piel.png')
+    manchas = rango(nt, ruido(nt, c, 11, 6, 0.62), 0.3, 0.7, 0.86, 1.10)
+    gris = nt.nodes.new('ShaderNodeCombineColor')
+    for i in range(3):
+        nt.links.new(manchas, gris.inputs[i])
+    color = une(nt, 1.0, color, gris.outputs[0], 'MULTIPLY')
+    # el pelo que asoma: cuero cabelludo, cejas y barba de tres días (punteada)
+    rap = imagen(nt, 'mascara-pelo.png', True)
+    ceja = imagen(nt, 'mascara-ceja.png', True)
     at = nt.nodes.new('ShaderNodeAttribute')
-    at.attribute_name = 'rapado'
-    m2 = nt.nodes.new('ShaderNodeMix')
-    m2.data_type = 'RGBA'
-    nt.links.new(rango(nt, at.outputs['Fac'], 0.0, 1.0, 0, 0.9), m2.inputs['Factor'])
-    nt.links.new(mz.outputs['Result'], m2.inputs['A'])
-    m2.inputs['B'].default_value = mat.hexa('#17110e')
+    at.attribute_name = 'barba'
+    puntos = rango(nt, celdas(nt, c, 760), 0.10, 0.42, 1, 0.25)
+    raiz = rango(nt, celdas(nt, c, 1050), 0.08, 0.45, 1, 0.55)  # el punto de cada pelo
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    nt.links.new(c, sep.inputs[0])
+    nuca = rango(nt, sep.outputs[1], -0.115, -0.085, 0, 1)  # de la sien hacia atrás, degradado de abajo arriba
+    grad = por(nt, rango(nt, sep.outputs[2], *DEGRADADO, 0.10, 1.0), rango(nt, nuca, 0, 1, 1, 0), 'MAXIMUM')
+    rap = por(nt, rap, grad)
+    sombra = por(nt, por(nt, por(nt, por(nt, rap, raiz), 0.86), por(nt, ceja, 0.55), 'MAXIMUM'), por(nt, por(nt, at.outputs['Fac'], puntos), 0.80), 'MAXIMUM')
+    color = une(nt, sombra, color, mat.hexa('#15100e'))
     ca = nt.nodes.new('ShaderNodeAttribute')
     ca.attribute_name = 'cara'
-    luzcara = rango(nt, ca.outputs['Fac'], 0, 1, 1, 0.0, False)
-    mate = nodo(nt, 'Math', operation='MULTIPLY')  # ni la cara ni el pelo brillan como el cuerpo
-    nt.links.new(luzcara, mate.inputs[0])
-    nt.links.new(rango(nt, at.outputs['Fac'], 0.0, 0.8, 1, 0.12), mate.inputs[1])
-    m3 = nt.nodes.new('ShaderNodeMix')
-    m3.data_type = 'RGBA'
-    nt.links.new(luzcara, m3.inputs['Factor'])
-    m3.inputs['A'].default_value = (0.004, 0.0035, 0.0035, 1)
-    nt.links.new(m2.outputs['Result'], m3.inputs['B'])
-    nt.links.new(m3.outputs['Result'], b.inputs['Base Color'])
-    mb = nodo(nt, 'Math', operation='MULTIPLY')
-    nt.links.new(mate.outputs[0], mb.inputs[0])
-    mb.inputs[1].default_value = 0.5
-    nt.links.new(mb.outputs[0], b.inputs['Specular IOR Level'])
-    # sudor: capa brillante a zonas y gotas
-    sudor = rango(nt, ruido(nt, c, 7, 5, 0.6), 0.42, 0.62, 0.15, 0.9)
-    ms = nodo(nt, 'Math', operation='MULTIPLY')
-    nt.links.new(sudor, ms.inputs[0])
-    nt.links.new(mate.outputs[0], ms.inputs[1])
-    nt.links.new(ms.outputs[0], b.inputs['Coat Weight'])
-    nt.links.new(rango(nt, ruido(nt, c, 38, 5, 0.65), 0.3, 0.7, 0.34, 0.58), b.inputs['Roughness'])
-    gotas = rango(nt, celdas(nt, c, 150), 0.0, 0.30, 1, 0)
-    escoge = rango(nt, ruido(nt, c, 60, 2), 0.56, 0.62, 0, 1)
-    g = nodo(nt, 'Math', operation='MULTIPLY')
-    nt.links.new(gotas, g.inputs[0])
-    nt.links.new(escoge, g.inputs[1])
-    poros = celdas(nt, c, 900)
-    arruga = ruido(nt, c, 220, 6, 0.7)
-    n = relieve(nt, [(ruido(nt, c, 26, 5, 0.55), 0.20, 0.006), (arruga, 0.22, 0.0016), (poros, 0.20, 0.0007)])
+    color = une(nt, ca.outputs['Fac'], color, (0.004, 0.0035, 0.0035, 1))
+    nt.links.new(color, b.inputs['Base Color'])
+    mate = por(nt, rango(nt, ca.outputs['Fac'], 0, 1, 1, 0.0, False), rango(nt, rap, 0.0, 0.8, 1, 0.25))
+    nt.links.new(por(nt, mate, 0.5), b.inputs['Specular IOR Level'])
+    nt.links.new(por(nt, rango(nt, imagen(nt, D_MB + 'human_male_roughness.png', True), 0.45, 0.90, 0.52, 0.34), rango(nt, ruido(nt, c, 42, 6, 0.68), 0.3, 0.7, 0.86, 1.22)), b.inputs['Roughness'])
+    # sudor: película a zonas, gotas finas y alguna que corre
+    sudor = rango(nt, ruido(nt, c, 6, 6, 0.62), 0.44, 0.64, 0.05, 0.75)
+    nt.links.new(por(nt, sudor, mate), b.inputs['Coat Weight'])
+    gotas = por(nt, rango(nt, celdas(nt, c, 190), 0.0, 0.28, 1, 0), rango(nt, ruido(nt, c, 34, 3), 0.55, 0.63, 0, 1))
+    grueso = por(nt, imagen(nt, D_MB + 'human_male_bump.png', True), rango(nt, sep.outputs[2], 1.530, 1.575, 1.0, 0.30))  # en la cara, casi nada: saldrían surcos
+    poros = rango(nt, celdas(nt, c, 980), 0.0, 0.45, 0, 1)
+    poro2 = rango(nt, celdas(nt, c, 520), 0.0, 0.30, 0, 1)
+    arruga = ruido(nt, c, 260, 7, 0.72)
+    n = relieve(nt, [(grueso, 0.35, 0.006), (ruido(nt, c, 60, 6, 0.6), 0.10, 0.003), (arruga, 0.24, 0.0013), (poro2, 0.16, 0.0008), (poros, 0.26, 0.0006)])
     nt.links.new(n, b.inputs['Normal'])
-    nt.links.new(relieve(nt, [(g.outputs[0], 0.55, 0.0016)], n), b.inputs['Coat Normal'])
+    nt.links.new(relieve(nt, [(gotas, 0.6, 0.0014)], n), b.inputs['Coat Normal'])
     return m
 
 
-def cuero(n, dibujo, rug=0.36, capa=0.45):
-    m = mat.pintado(n, dibujo, rug, Coat_Weight=capa, Coat_Roughness=0.14, Specular_IOR_Level=0.5)
+def cuero(n, dibujo, rug=0.44, capa=0.16):
+    """Cuero de verdad: color con vida, grano que rompe el brillo, dobleces y costuras fruncidas."""
+    m = mat.pintado(n, dibujo, rug, Coat_Weight=capa, Coat_Roughness=0.24, Specular_IOR_Level=0.45)
     nt = m.node_tree
     b = nt.nodes['Principled BSDF']
-    if dibujo == 'guante':
-        im0 = b.inputs['Base Color'].links[0].from_socket
-        ga = nt.nodes.new('ShaderNodeMix')  # el naranja S/ML, un punto más hondo
-        ga.data_type, ga.blend_type = 'RGBA', 'MULTIPLY'
-        ga.inputs['Factor'].default_value = 1
-        ga.inputs['B'].default_value = (0.95, 1.10, 0.95, 1)
-        nt.links.new(im0, ga.inputs['A'])
-        nt.links.new(ga.outputs['Result'], b.inputs['Base Color'])
     c = nt.nodes.new('ShaderNodeTexCoord').outputs['Object']
-    grano = celdas(nt, c, 1150, 'DISTANCE_TO_EDGE')
-    g = rango(nt, grano, 0.0, 0.22, 0, 1)
-    pliegue = ruido(nt, c, 24, 5, 0.6)
+    color = b.inputs['Base Color'].links[0].from_socket
+    uso = rango(nt, ruido(nt, c, 16, 7, 0.66), 0.28, 0.72, 0.74, 1.06)  # más oscuro donde se dobla, más claro donde roza
+    gris = nt.nodes.new('ShaderNodeCombineColor')
+    for i in range(3):
+        nt.links.new(uso, gris.inputs[i])
+    color = une(nt, 1.0, color, gris.outputs[0], 'MULTIPLY')
+    if dibujo == 'guante':
+        color = une(nt, 1.0, color, (0.86, 0.90, 0.80, 1), 'MULTIPLY')  # el naranja S/ML, más hondo
     golpe = ruido(nt, c, 9, 3, 0.5)
-    piel_ = rango(nt, celdas(nt, c, 330, 'DISTANCE_TO_EDGE'), 0.0, 0.16, 0, 1)  # el grano que se ve de cerca
-    grieta = rango(nt, ruido(nt, c, 62, 7, 0.68), 0.44, 0.52, 0, 1)  # arrugas finas de uso
-    nn = relieve(nt, [(golpe, 0.35, 0.010), (pliegue, 0.35, 0.005), (grieta, 0.085, 0.0016), (piel_, 0.19, 0.0009), (g, 0.24, 0.0005)])
-    nt.links.new(nn, b.inputs['Normal'])
-    nt.links.new(relieve(nt, [(golpe, 0.35, 0.010), (pliegue, 0.30, 0.005), (grieta, 0.07, 0.0016), (piel_, 0.15, 0.0009)]), b.inputs['Coat Normal'])
-    nt.links.new(rango(nt, ruido(nt, c, 30, 6, 0.65), 0.3, 0.75, rug - 0.08, rug + 0.16), b.inputs['Roughness'])
-    if dibujo == 'guante':  # costuras: el surco hunde el cuero y el hilo se ve
+    pliegue = ruido(nt, c, 24, 5, 0.6)
+    doblez = rango(nt, ruido(nt, c, 46, 5, 0.62), 0.47, 0.53, 0, 1)  # dobleces cortas
+    piel_ = rango(nt, celdas(nt, c, 330, 'DISTANCE_TO_EDGE'), 0.0, 0.16, 0, 1)
+    gordo = rango(nt, celdas(nt, c, 150, 'DISTANCE_TO_EDGE'), 0.0, 0.20, 0, 1)  # el grano que se ve a dos metros
+    grano = rango(nt, celdas(nt, c, 1150, 'DISTANCE_TO_EDGE'), 0.0, 0.22, 0, 1)
+    nn = relieve(nt, [(golpe, 0.40, 0.012), (pliegue, 0.42, 0.006), (doblez, 0.10, 0.0022), (gordo, 0.16, 0.0012), (piel_, 0.20, 0.0009), (grano, 0.22, 0.0005)])
+    nc = relieve(nt, [(golpe, 0.40, 0.012), (pliegue, 0.38, 0.006), (doblez, 0.09, 0.0022), (gordo, 0.14, 0.0012), (piel_, 0.16, 0.0009)])
+    nt.links.new(rango(nt, ruido(nt, c, 30, 6, 0.65), 0.3, 0.75, rug - 0.10, rug + 0.18), b.inputs['Roughness'])
+    if dibujo == 'guante':
         im = {}
-        for k in ('surco', 'hilo'):
+        for k in ('alto', 'hilo2'):
             im[k] = nt.nodes.new('ShaderNodeTexImage')
             im[k].image = bpy.data.images.load(os.path.abspath(f'costura-{k}.png'), check_existing=True)
             im[k].image.colorspace_settings.name = 'Non-Color'
-        inv = nodo(nt, 'Math', operation='MULTIPLY')
-        inv.inputs[1].default_value = -1
-        nt.links.new(im['surco'].outputs[0], inv.inputs[0])
-        nn = relieve(nt, [(inv.outputs[0], 0.8, 0.0042), (im['hilo'].outputs[0], 0.8, 0.0012)], nn)
-        nt.links.new(nn, b.inputs['Normal'])
-        nt.links.new(nn, b.inputs['Coat Normal'])
-        mz = nt.nodes.new('ShaderNodeMix')
-        mz.data_type = 'RGBA'
-        orig = b.inputs['Base Color'].links[0].from_socket
-        nt.links.new(im['hilo'].outputs[0], mz.inputs['Factor'])
-        nt.links.new(orig, mz.inputs['A'])
-        mz.inputs['B'].default_value = mat.hexa('#c9481c')
-        nt.links.new(mz.outputs['Result'], b.inputs['Base Color'])
+        cos = [(im['alto'].outputs[0], 1.0, 0.0062), (im['hilo2'].outputs[0], 0.6, 0.0009)]
+        nn, nc = relieve(nt, cos, nn), relieve(nt, cos, nc)
+        hondo = rango(nt, im['alto'].outputs[0], 0.16, 0.46, 0.42, 1.0)  # el fondo del surco, en sombra
+        gr = nt.nodes.new('ShaderNodeCombineColor')
+        for i in range(3):
+            nt.links.new(hondo, gr.inputs[i])
+        color = une(nt, 1.0, color, gr.outputs[0], 'MULTIPLY')
+        color = une(nt, por(nt, im['hilo2'].outputs[0], 0.7), color, mat.hexa('#8f3413'))
+    if dibujo == 'guante':  # lo que el guante refleja en la cara y el pecho, más apagado: si no, tiñe los ojos de rojo
+        ray = nt.nodes.new('ShaderNodeLightPath')
+        color = une(nt, por(nt, ray.outputs['Is Diffuse Ray'], 0.82), color, (0.20, 0.125, 0.085, 1))
+    nt.links.new(color, b.inputs['Base Color'])
+    nt.links.new(nn, b.inputs['Normal'])
+    nt.links.new(nc, b.inputs['Coat Normal'])
     return m
 
 
-def raso():
-    m = mat.pintado('Tela', 'pantalon', 0.34, Sheen_Weight=0.35, Sheen_Roughness=0.35, Specular_IOR_Level=0.55, Anisotropic=0.55)
+def tejido(n, dibujo, relieve_, hondo, rug, **k):
+    """Una prenda con su dibujo y su relieve (pliegues.py)."""
+    m = mat.pintado(n, dibujo, rug, **k)
     nt = m.node_tree
     b = nt.nodes['Principled BSDF']
-    c = reposo(nt)
-    nt.links.new(relieve(nt, [(ruido(nt, c, 55, 3, 0.5), 0.12, 0.003), (ruido(nt, c, 900, 2, 0.5), 0.10, 0.0004)]), b.inputs['Normal'])
+    i = nt.nodes.new('ShaderNodeTexImage')
+    i.image = bpy.data.images.load(os.path.abspath(relieve_), check_existing=True)
+    i.image.colorspace_settings.name = 'Non-Color'
+    i.interpolation = 'Cubic'
+    return m, nt, b, reposo(nt), (i.outputs[0], 1.0, hondo)
+
+
+def raso():
+    """Satén: brilla en los dobleces y se apaga en lo hondo; arrugado como una tela que se usa."""
+    m, nt, b, c, pliegue = tejido('Tela', 'pantalon', 'pliegue-pantalon.png', 0.012, 0.40, Sheen_Weight=0.25, Sheen_Roughness=0.4, Specular_IOR_Level=0.45, Anisotropic=0.35)
+    color = b.inputs['Base Color'].links[0].from_socket
+    fondo = rango(nt, pliegue[0], 0.36, 0.60, 0.70, 1.04)
+    gris = nt.nodes.new('ShaderNodeCombineColor')
+    for i in range(3):
+        nt.links.new(fondo, gris.inputs[i])
+    color = une(nt, 1.0, color, gris.outputs[0], 'MULTIPLY')
+    color = une(nt, 1.0, color, (0.84, 0.86, 0.80, 1), 'MULTIPLY')
+    nt.links.new(color, b.inputs['Base Color'])
+    nt.links.new(rango(nt, ruido(nt, c, 26, 6, 0.66), 0.3, 0.7, 0.32, 0.50), b.inputs['Roughness'])
+    arruga = ruido(nt, c, 70, 6, 0.62)
+    nt.links.new(relieve(nt, [(ruido(nt, c, 900, 2, 0.5), 0.14, 0.0004), (arruga, 0.22, 0.0030), pliegue]), b.inputs['Normal'])
+    return m
+
+
+def goma():
+    m, nt, b, c, pliegue = tejido('Cinta', 'cinta', 'pliegue-cinta.png', 0.006, 0.56, Sheen_Weight=0.2, Specular_IOR_Level=0.35)
+    nt.links.new(relieve(nt, [(ruido(nt, c, 800, 2, 0.5), 0.2, 0.0005), pliegue]), b.inputs['Normal'])
     return m
 
 
 def pon_cara():
-    """Cambia el cuerpo de las lecciones, que no tiene cara, por el mismo con facciones (muneco/figura.py con CARA=1)."""
+    """Cambia el cuerpo de las lecciones por el de la película (cuerpo_mb.py), con su cara, sus ojos y su barba."""
     if 'Ojos' in bpy.data.objects:
         return
     esq, viejo = O['Esqueleto'], O['Cuerpo']
     viejo.name = 'Liso'
     with bpy.data.libraries.load(os.path.abspath('cuerpo.blend')) as (_, a):
-        a.objects = ['Cuerpo', 'Ojos', 'Pestanas']
+        a.objects = ['Cuerpo', 'Ojos', 'Cornea', 'Pestanas']
     for o in a.objects:
         bpy.context.scene.collection.objects.link(o)
         for m in o.modifiers:
@@ -199,93 +255,126 @@ def pon_cara():
     x, y, z = v.reshape(-1, 3).T
     sm = lambda t, a, b: np.clip((t - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((t - a) / (b - a), 0, 1))
     lado = np.abs(x)
-    # pelo rapado: la línea baja de la frente a la nuca y deja libres las orejas
-    linea = 1.753 - np.clip((y + 0.145) / 0.185, 0, 1) ** 0.8 * 0.160 + 0.010 * sm(lado, 0.018, 0.045) * sm(-y, 0.085, 0.115) - 0.004 * sm(-lado, -0.016, 0)
-    d = sm(z, linea - 0.007, linea + 0.019)
-    d[(lado > 0.060) & (z < 1.705) & (y < 0.0)] = 0
-    d[z < 1.555] = 0
-    # cejas: un arco sobre cada ojo, más fino hacia la sien
-    k = np.clip((lado - 0.011) / 0.046, 0, 1)
-    arco = 1.7068 + 0.0068 * np.sin(np.pi * np.clip(k * 0.80, 0, 1)) - 0.0005 * k
-    ceja = sm(-np.abs(z - arco), -0.0066 + 0.0026 * k, -0.0012) * sm(lado, 0.007, 0.015) * sm(-lado, -0.060, -0.050) * (y < -0.08)
     # barba de tres días: mandíbula, barbilla y bigote, sin tocar los labios
-    boca = ((x / 0.027) ** 2 + ((z - 1.6175) / 0.0105) ** 2) < 1
-    barba = sm(-z, -(1.625 + 0.035 * np.clip((lado - 0.03) / 0.045, 0, 1)), -1.606) * sm(z, 1.535, 1.565) * (y < -0.01) * ~boca * 0.55
-    bigote = sm(-np.abs(z - 1.632), -0.0085, -0.003) * sm(-lado, -0.030, -0.018) * (y < -0.12) * 0.5
-    g = cu.vertex_groups.new(name='pelo')
-    pelo_ = np.maximum(d, ceja)
-    for i in np.nonzero(pelo_ > 0.01)[0]:
-        g.add([int(i)], float(pelo_[i]), 'REPLACE')
-    cu.data.attributes.new('rapado', 'FLOAT', 'POINT').data.foreach_set('value', np.maximum.reduce([d, ceja, barba, bigote]).astype('f'))
-    # ojos: blancos apagados, iris oscuro y brillo
-    m = bpy.data.materials.new('Ojo')
-    m.use_nodes = True
-    nt = m.node_tree
-    b = nt.nodes['Principled BSDF']
-    at = nt.nodes.new('ShaderNodeAttribute')
-    at.attribute_name = 'frente'
-    cr = nt.nodes.new('ShaderNodeValToRGB')
-    cr.color_ramp.elements[0].position, cr.color_ramp.elements[0].color = 0.0, (0.34, 0.29, 0.26, 1)
-    cr.color_ramp.elements[1].position, cr.color_ramp.elements[1].color = 0.965, (0.004, 0.003, 0.003, 1)
-    for p_, c_ in ((0.84, (0.34, 0.29, 0.26, 1)), (0.875, (0.010, 0.005, 0.003, 1)), (0.955, (0.018, 0.009, 0.005, 1))):
-        cr.color_ramp.elements.new(p_).color = c_
-    nt.links.new(at.outputs['Fac'], cr.inputs[0])
-    nt.links.new(cr.outputs[0], b.inputs['Base Color'])
-    b.inputs['Roughness'].default_value, b.inputs['Specular IOR Level'].default_value = 0.6, 0.1
-    b.inputs['Coat Weight'].default_value, b.inputs['Coat Roughness'].default_value = 0.3, 0.04  # poco barniz: con más, el iris refleja el guante y parece rojo
-    O['Ojos'].data.materials.append(m)
-    O['Pestanas'].data.materials.append(mat.bsdf('Pestana', '#0a0706', 0.7))
+    boca = ((x / 0.030) ** 2 + ((z - BOCA) / 0.0125) ** 2) < 1
+    barba = sm(-z, -(BOCA + 0.006 + 0.050 * np.clip((lado - 0.030) / 0.045, 0, 1)), -(BOCA - 0.016)) * sm(z, BOCA - 0.095, BOCA - 0.055) * sm(-y, -0.015, 0.02) * ~boca
+    bigote = sm(-np.abs(z - BOCA - 0.0165), -0.0095, -0.003) * sm(-lado, -0.034, -0.022) * (y < -0.11) * 0.85 * ~boca
+    cu.data.attributes.new('barba', 'FLOAT', 'POINT').data.foreach_set('value', np.maximum(barba, bigote).astype('f'))
+    ojos_de_verdad()
+    pe = mat.bsdf('Pestana', '#0a0706', 0.7)
+    O['Pestanas'].data.materials.append(pe)
+    nt = pe.node_tree
+    al = imagen(nt, D_MB + 'human_male_eyelash.png', True)
+    nt.links.new(rango(nt, al, 0.35, 0.75, 1, 0), nt.nodes['Principled BSDF'].inputs['Alpha'])
 
 
-def musculo(gana=0.8, tinte=0.2):
-    """Marca el músculo: exagera lo que sobresale y lo que se hunde, y oscurece un poco los huecos. Ni la cabeza ni lo que tapa el pantalón."""
-    me = O['Cuerpo'].data
-    v, n = np.empty(len(me.vertices) * 3, 'f'), np.empty(len(me.vertices) * 3, 'f')
-    me.vertices.foreach_get('co', v)
-    me.vertices.foreach_get('normal', n)
-    v, n = v.reshape(-1, 3).astype('d'), n.reshape(-1, 3)
-    e = np.empty(len(me.edges) * 2, 'i')
-    me.edges.foreach_get('vertices', e)
-    e = e.reshape(-1, 2)
-    vecinos = np.bincount(e.ravel(), minlength=len(v)).clip(1)
+def ojos_de_verdad():
+    """Blanco apagado, iris castaño con sus fibras, pupila negra y una córnea que refleja la luz."""
+    o = O['Ojos'].data
+    bl = mat.bsdf('Blanco', '#ffffff', 0.45, Specular_IOR_Level=0.3, Subsurface_Weight=0.15, Subsurface_Scale=0.003)
+    nt = bl.node_tree
+    c = reposo(nt)
+    vena = rango(nt, celdas(nt, c, 420, 'DISTANCE_TO_EDGE'), 0.0, 0.05, 0.35, 0)
+    nt.links.new(une(nt, vena, (0.30, 0.32, 0.36, 1), (0.30, 0.13, 0.11, 1)), nt.nodes['Principled BSDF'].inputs['Base Color'])  # un punto azulado: los guantes lo tiñen de naranja
+    ir = mat.bsdf('Iris', '#ffffff', 0.5, Specular_IOR_Level=0.2)
+    nt = ir.node_tree
+    nt.links.new(une(nt, 1.0, imagen(nt, D_MB + 'iris_color.png', capa='Eyes_iris'), (0.62, 0.52, 0.50, 1), 'MULTIPLY'), nt.nodes['Principled BSDF'].inputs['Base Color'])
+    pu = mat.bsdf('Pupila', '#000000', 0.5, Specular_IOR_Level=0.0)
+    for m in (bl, ir, pu):
+        o.materials.append(m)
+    p = np.empty(len(o.polygons), 'i')
+    o.attributes['parte'].data.foreach_get('value', p)
+    o.polygons.foreach_set('material_index', p)
+    O['Ojos'].add_rest_position_attribute = True
+    O['Ojos'].modifiers.new('Fino', 'SUBSURF').render_levels = 1
+    co = bpy.data.materials.new('Cornea')
+    co.use_nodes = True
+    nt = co.node_tree
+    nt.nodes.clear()
+    tr, gl, fr, mx, sa = (nt.nodes.new('ShaderNode' + n) for n in ('BsdfTransparent', 'BsdfAnisotropic', 'Fresnel', 'MixShader', 'OutputMaterial'))
+    gl.inputs['Roughness'].default_value = 0.03
+    fr.inputs['IOR'].default_value = 1.376
+    nt.links.new(fr.outputs[0], mx.inputs[0])
+    nt.links.new(tr.outputs[0], mx.inputs[1])
+    nt.links.new(gl.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], sa.inputs[0])
+    O['Cornea'].data.materials.append(co)
+    O['Cornea'].modifiers.new('Fino', 'SUBSURF').render_levels = 2
+    O['Cornea'].visible_shadow = False
 
-    def alisa(p, veces):
-        for _ in range(veces):
-            s = np.zeros_like(p)
-            np.add.at(s, e[:, 0], p[e[:, 1]])
-            np.add.at(s, e[:, 1], p[e[:, 0]])
-            p = s / (vecinos[:, None] if p.ndim == 2 else vecinos)
-        return p
-    d = ((v - alisa(v, 9)) * n).sum(1)  # cuánto sobresale cada punto de su alrededor
-    d = np.clip(d - alisa(d, 40), -0.006, 0.006)
-    sm = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1))
-    m = sm(-v[:, 2], -1.47, -1.40) * np.where(np.abs(v[:, 0]) < 0.24, sm(v[:, 2], 1.00, 1.06), 1.0)
-    me.vertices.foreach_set('co', (v + (gana * d * m)[:, None] * n).astype('f').ravel())
-    me.update()
-    me.attributes.new('hueco', 'FLOAT', 'POINT').data.foreach_set('value', (np.clip(-d * 1000 / 1.6, -1, 1) * m).astype('f'))
-    nt = me.materials[0].node_tree
-    base = nt.nodes['Principled BSDF'].inputs['Base Color']
-    mx = nt.nodes.new('ShaderNodeMix')
-    mx.data_type, mx.blend_type = 'RGBA', 'MULTIPLY'
-    mx.inputs['Factor'].default_value = 1
-    gris = nt.nodes.new('ShaderNodeCombineColor')
-    luz = rango(nt, nodo(nt, 'Attribute', attribute_name='hueco').outputs['Fac'], -1, 1, 1 + tinte * 0.45, 1 - tinte, False)
-    for i in range(3):
-        nt.links.new(luz, gris.inputs[i])
-    nt.links.new(base.links[0].from_socket, mx.inputs['A'])
-    nt.links.new(gris.outputs[0], mx.inputs['B'])
-    nt.links.new(mx.outputs['Result'], base)
+
+def gesto(**cuanto):
+    """La cara: gesto(Fiereza=1) en guardia, gesto(Sonrisa=1) al saludar."""
+    for n in ('Cuerpo', 'Pestanas'):
+        c = O[n].data.shape_keys if n in bpy.data.objects else None
+        for b in c.key_blocks[1:] if c else ():
+            b.value = cuanto.get(b.name, 0)
+
+
+def musculo(fuerza=0.020):
+    """El músculo marcado: el relieve de MB-Lab, encima de la malla ya doblada."""
+    cu = O['Cuerpo']
+    im = bpy.data.images.load(os.path.abspath('relieve.png'), check_existing=True)
+    im.colorspace_settings.name = 'Non-Color'
+    t = bpy.data.textures.new('Relieve', 'IMAGE')
+    t.image, t.extension = im, 'EXTEND'
+    m = cu.modifiers.new('Relieve', 'DISPLACE')
+    m.texture, m.texture_coords, m.uv_layer, m.strength, m.mid_level = t, 'UV', 'UVMap', fuerza, 0.508
+    v = np.empty(len(cu.data.vertices) * 3, 'f')
+    cu.data.vertices.foreach_get('co', v)
+    z = v.reshape(-1, 3)[:, 2]
+    g = cu.vertex_groups.new(name='musculo')  # la cara, sin fibras: le saldrían arrugas
+    for i, k in enumerate(np.clip((1.560 - z) / 0.035, 0, 1)):
+        if k > 0:
+            g.add([i], float(k), 'REPLACE')
+    m.vertex_group = 'musculo'
+
+
+def ajusta_ropa():
+    """La goma y lo alto del pantalón, ceñidos a la cintura del cuerpo nuevo; y la tela, con su caída."""
+    mo = O['Cuerpo'].copy()  # el mismo cuerpo, entero, solo para tomarle la medida
+    mo.name = 'Molde'
+    bpy.context.scene.collection.objects.link(mo)
+    mo.hide_render = True
+    mo.modifiers.remove(mo.modifiers['Mascara'])
+    sube = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1))
+
+    def cine(o, nombre, peso, aire, sitio):
+        g = o.vertex_groups.new(name=nombre)
+        for i, k in enumerate(peso):
+            if k > 0:
+                g.add([i], float(k), 'REPLACE')
+        m = o.modifiers.new(nombre, 'SHRINKWRAP')
+        m.target, m.wrap_method, m.wrap_mode, m.offset, m.vertex_group = mo, 'NEAREST_SURFACEPOINT', 'ABOVE_SURFACE', aire, nombre
+        o.modifiers.move(len(o.modifiers) - 1, sitio)
+
+    ci, pt = O['Cinturilla'], O['Pantalon']
+    f = np.arange(len(ci.data.vertices)) // 200  # catorce vueltas: por fuera, de abajo arriba; las dos últimas, por dentro
+    cine(ci, 'cine', np.where(f < 12, 0.60 + 0.40 * sube(f, 2, 7), 0), 0.0034, len(ci.modifiers))
+    cine(ci, 'dentro', np.where(f >= 12, 1.0, 0), -0.0020, len(ci.modifiers))
+    v = np.empty(len(pt.data.vertices) * 3, 'f')
+    pt.data.vertices.foreach_get('co', v)
+    v = v.reshape(-1, 3)
+    cine(pt, 'cine', 0.60 * sube(v[:, 2] - 0.10 * v[:, 1], 0.950, 1.000), 0.0012, 1)
+    t = bpy.data.textures.new('Caida', 'IMAGE')
+    t.image, t.extension = bpy.data.images.load(os.path.abspath('caida-pantalon.png'), check_existing=True), 'REPEAT'
+    t.image.colorspace_settings.name = 'Non-Color'
+    m = pt.modifiers.new('Caida', 'DISPLACE')
+    m.texture, m.texture_coords, m.uv_layer, m.strength, m.mid_level = t, 'UV', 'Dibujo', 0.012, 0.0
+    pt.modifiers.move(len(pt.modifiers) - 1, 2)
+    ci.modifiers.new('Fino', 'SUBSURF').render_levels = 1
 
 
 def viste(cara=True, sombra=0.62):
     if cara and os.path.exists('cuerpo.blend'):
         pon_cara()
-    tela = mat.pintado('Cinta', 'cinta', 0.62, Sheen_Weight=0.25)
-    gu, ti = cuero('Guante', 'guante'), cuero('Tira', 'tira', 0.5, 0.1)
+    tela = goma()
+    gu, ti = cuero('Guante', 'guante'), cuero('Tira', 'tira', 0.52, 0.06)
     for n, m in (('Cuerpo', piel()), ('Guante_l', gu), ('Guante_r', gu), ('Tira_l', ti), ('Tira_r', ti), ('Pantalon', raso()), ('Cinturilla', tela)):
         O[n].data.materials.clear()
         O[n].data.materials.append(m)
     musculo()
+    ajusta_ropa()
     for n in ('Cuerpo', 'Pantalon', 'Tobillera'):
         O[n].add_rest_position_attribute = True
     O['Tobillera'].data.materials.append(punto_elastico())
@@ -318,35 +407,65 @@ def punto_elastico():
     return m
 
 
-def pelo(largo=0.0034, cuantos=120000):
+def pelo(largo=0.0036, cuantos=170000):
+    """Pelo rapado al uno, de verdad: hebras cortas donde la plantilla dice. Las cejas, igual."""
     cu = O['Cuerpo']
     m = bpy.data.materials.new('Pelo')
     m.use_nodes = True
     nt = m.node_tree
     nt.nodes.clear()
-    h = nt.nodes.new('ShaderNodeBsdfHairPrincipled')
-    h.parametrization = 'COLOR'
-    h.inputs['Color'].default_value = (0.012, 0.009, 0.007, 1)
-    h.inputs['Roughness'].default_value, h.inputs['Radial Roughness'].default_value = 0.85, 0.9
+    h = nt.nodes.new('ShaderNodeBsdfPrincipled')  # mate: el pelo negro corto casi no brilla
+    h.inputs['Base Color'].default_value = (0.0075, 0.0058, 0.0050, 1)
+    h.inputs['Roughness'].default_value, h.inputs['Specular IOR Level'].default_value = 0.72, 0.18
     s = nt.nodes.new('ShaderNodeOutputMaterial')
     nt.links.new(h.outputs[0], s.inputs[0])
     cu.data.materials.append(m)
     bpy.ops.object.select_all(action='DESELECT')
     cu.select_set(True)
     bpy.context.view_layer.objects.active = cu
-    cu.modifiers.new('Pelo', 'PARTICLE_SYSTEM')
-    ps = cu.particle_systems[-1]
-    x = ps.settings
-    x.type, x.count, x.hair_length, x.hair_step = 'HAIR', cuantos, largo, 2
-    x.use_modifier_stack = False
-    x.distribution, x.use_even_distribution = 'RAND', True
-    x.object_align_factor = (0, -0.0004, -0.0004)  # peinado hacia delante y hacia abajo
-    x.length_random, x.brownian_factor = 0.25, 0.0001
-    x.root_radius, x.tip_radius, x.radius_scale, x.shape = 1.0, 0.3, 0.00006, 0.2
-    x.material_slot = 'Pelo'
-    x.render_step = 2
-    x.display_step = 2
-    ps.vertex_group_density = ps.vertex_group_length = 'pelo'
+    uv = np.empty(len(cu.data.loops) * 2, 'f')
+    cu.data.uv_layers['UVMap'].data.foreach_get('uv', uv)
+    uv = uv.reshape(-1, 2)
+    vi = np.empty(len(cu.data.loops), 'i')
+    cu.data.loops.foreach_get('vertex_index', vi)
+    vz = np.empty(len(cu.data.vertices) * 3, 'f')
+    cu.data.vertices.foreach_get('co', vz)
+    vz = vz.reshape(-1, 3)
+    sube = lambda t, a, b: np.clip((t - a) / (b - a), 0, 1)
+    grad = np.maximum(0.10 + 0.90 * sube(vz[:, 2], *DEGRADADO), 1 - sube(vz[:, 1], -0.115, -0.085))
+    alto = 0.42 + 0.58 * sube(vz[:, 2], DEGRADADO[1] - 0.02, DEGRADADO[1] + 0.030)
+    for nombre, mapa, n, la, grosor in (('Pelo', 'mascara-pelo.png', cuantos, largo, 0.00007), ('Ceja', 'mascara-ceja.png', 2200, 0.0056, 0.00007)):
+        im = bpy.data.images.load(os.path.abspath(mapa), check_existing=True)
+        im.colorspace_settings.name = 'Non-Color'
+        w, hh = im.size
+        px = np.empty(w * hh * 4, 'f')
+        im.pixels.foreach_get(px)
+        px = px.reshape(hh, w, 4)[..., 0]
+        d = px[np.clip((uv[:, 1] * hh).astype(int), 0, hh - 1), np.clip((uv[:, 0] * w).astype(int), 0, w - 1)]
+        peso = np.zeros(len(cu.data.vertices))
+        np.maximum.at(peso, vi, d)
+        g = cu.vertex_groups.new(name=nombre.lower())
+        if nombre == 'Pelo':
+            gl = cu.vertex_groups.new(name='largo')
+            for i in np.nonzero(peso > 0.02)[0]:
+                gl.add([int(i)], float(min(1, peso[i]) * alto[i]), 'REPLACE')
+            peso = peso * grad
+        for i in np.nonzero(peso > 0.02)[0]:
+            g.add([int(i)], float(min(1, peso[i])), 'REPLACE')
+        cu.modifiers.new(nombre, 'PARTICLE_SYSTEM')
+        ps = cu.particle_systems[-1]
+        x = ps.settings
+        x.type, x.count, x.hair_length, x.hair_step = 'HAIR', n, la, 3
+        x.use_modifier_stack = False
+        x.distribution, x.use_even_distribution = 'RAND', True
+        x.object_align_factor = (0, -0.0004, -0.0004) if nombre == 'Pelo' else (0, -0.0002, 0.0002)
+        x.length_random, x.brownian_factor = 0.25, 0.0001
+        x.root_radius, x.tip_radius, x.radius_scale, x.shape = 1.0, 0.25, grosor, 0.2
+        x.material_slot = 'Pelo'
+        x.render_step = x.display_step = 3
+        ps.vertex_group_density = nombre.lower()
+        if nombre == 'Pelo':
+            ps.vertex_group_length = 'largo'
 
 
 def caja(n, loc, tam, m, bisel=0.0):
@@ -372,6 +491,7 @@ def brilla(n, color, fuerza):
     e.inputs[1].default_value = fuerza
     s = nt.nodes.new('ShaderNodeOutputMaterial')
     nt.links.new(e.outputs[0], s.inputs[0])
+    m.cycles.emission_sampling = 'NONE'  # se ve y se refleja; iluminar, iluminan los focos
     return m
 
 
@@ -486,7 +606,7 @@ def rueda(w, h, muestras, umbral=0.03):
     s.cycles.adaptive_threshold = umbral
     s.cycles.denoising_prefilter = 'ACCURATE'
     s.cycles.denoising_quality = 'HIGH'
-    s.cycles.max_bounces, s.cycles.diffuse_bounces, s.cycles.glossy_bounces = 5, 2, 4
+    s.cycles.max_bounces, s.cycles.diffuse_bounces, s.cycles.glossy_bounces, s.cycles.transparent_max_bounces = 3, 1, 2, 4
     s.cycles.sample_clamp_indirect = 6
     s.world.node_tree.nodes['Background'].inputs[0].default_value = (0.006, 0.008, 0.012, 1)
     s.view_settings.view_transform = 'AgX'
@@ -529,13 +649,20 @@ def rueda_aire(sal, escala=0.34, muestras=20):
     v.material_override = bpy.data.materials['Negro']
     enlace = nt.links.new(nt.nodes['Niebla'].outputs[0], fo.inputs['Volume'])
     dof, s.camera.data.dof.use_dof = s.camera.data.dof.use_dof, False
+    movido, s.render.use_motion_blur = s.render.use_motion_blur, False
     ng, s.compositing_node_group = s.compositing_node_group, None
     s.render.filepath = os.path.abspath(sal) + '_Aire.exr'
+    suave = bpy.data.objects.get('ContraSuave')
+    if suave:
+        suave.hide_render = False
     bpy.ops.render.render(write_still=True)
+    if suave:
+        suave.hide_render = True
     nt.links.remove(enlace)
     v.material_override = None
     s.compositing_node_group = ng
     s.camera.data.dof.use_dof = dof
+    s.render.use_motion_blur = movido
     s.render.resolution_x, s.render.resolution_y, s.cycles.samples = antes[:3]
     nt.nodes['Background'].inputs[0].default_value = antes[3]
 
@@ -557,7 +684,7 @@ def cuelga():
     """Todo el luchador, de un solo punto: así se gira sin volver a ensayar la tela."""
     g = bpy.data.objects.new('Giro', None)
     bpy.context.scene.collection.objects.link(g)
-    for n in ('Esqueleto', 'Cuerpo', 'Ojos', 'Pestanas', 'Pantalon', 'Cinturilla', 'Tobillera'):
+    for n in ('Esqueleto', 'Cuerpo', 'Ojos', 'Cornea', 'Pestanas', 'Pantalon', 'Cinturilla', 'Tobillera', 'Molde'):
         if n in bpy.data.objects:
             O[n].parent = g
     return g

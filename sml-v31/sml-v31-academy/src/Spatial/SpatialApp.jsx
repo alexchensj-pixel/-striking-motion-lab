@@ -583,7 +583,7 @@ function App() {
   return <>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <div className="world" aria-hidden="true">
-      <picture className="hero-cartel" aria-hidden="true"><source media="(min-aspect-ratio: 82/100)" srcSet="/pelicula/v1/ancha-cartel.webp" width="1920" height="1080" /><img src="/pelicula/v1/alta-cartel.webp" width="1080" height="2160" alt="" fetchpriority="high" decoding="async" /></picture>
+      <picture className="hero-cartel" aria-hidden="true"><source media="(min-aspect-ratio: 82/100)" srcSet="/pelicula/v1/ancha-cartel.webp" width="1920" height="1080" /><img src="/pelicula/v2/alta-cartel.webp" width="1080" height="2160" alt="" fetchpriority="high" decoding="async" /></picture>
       {worldReady && <Pelicula />}
     </div>
     <div className="grain" aria-hidden="true" />
