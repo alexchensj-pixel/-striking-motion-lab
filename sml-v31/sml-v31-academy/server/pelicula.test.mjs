@@ -30,7 +30,7 @@ test('la luz nunca da saltos entre dos posiciones vecinas', () => {
 
 test('el guante ya ha llenado la pantalla y se ha hecho de noche cuando entra el primer titular', () => {
   const t = todo(movil).filter((p) => p.toma === 'golpe');
-  const lleno = t.find((p) => p.f >= 142), titular = movil.camino - movil.alto; // el titular asoma por abajo
+  const lleno = t.find((p) => p.f >= 34), titular = movil.camino - movil.alto; // el titular asoma por abajo
   assert.ok(lleno && lleno.y <= titular + 20 && lleno.luz > .9, JSON.stringify(lleno));
   assert.ok(plano(movil.camino - movil.alto * .8, movil).luz < .25);
 });
@@ -53,18 +53,14 @@ test('ritmo: recta a trozos, sin salirse por los lados', () => {
   assert.deepEqual([-1, 0, .5, 1, 1.5, 2, 9].map((x) => ritmo(x, r)), [0, 0, 5, 10, 25, 40, 40]);
 });
 
-const MEDIOS = { golpe: [[105, 143]], ocho: [[9, 19], [59, 77]], saludo: [[27, 43]] }; // los impares que se ruedan: scripts/pelicula/planes.py
 test('las diez tomas están enteras, y la foto de la portada es de la misma versión', () => {
   const lee = (ruta) => readFileSync(new URL(`../${ruta}`, import.meta.url)), donde = lee('src/Spatial/proyector.js');
   for (const forma of ['alta', 'ancha']) {
     const version = new RegExp(`${forma}: '/(pelicula/v\\d+)/'`).exec(donde)[1];
     for (const [toma, n] of Object.entries(LARGO)) {
-      const d = lee(`public/${version}/${forma}-${toma}.sml`), largo = d.readUInt32LE(0), ind = JSON.parse(d.subarray(4, 4 + largo)), desde = toma === 'golpe' ? 28 : 0; // lo anterior al 28 no se llega a ver
+      const d = lee(`public/${version}/${forma}-${toma}.sml`), largo = d.readUInt32LE(0), ind = JSON.parse(d.subarray(4, 4 + largo));
       assert.equal(ind.n, n, `${forma}-${toma}: fotogramas`);
-      const pares = ['golpe', 'ocho', 'saludo'].includes(toma), deben = Array.from({ length: n - desde }, (_, k) => k + desde).filter((i) => !pares || i % 2 === 0 || MEDIOS[toma].some(([a, b]) => i >= a && i <= b));
-      assert.deepEqual([...ind.i].sort((a, b) => a - b), deben, `${forma}-${toma}: faltan fotogramas`);
-      if (ind.a) assert.equal(ind.a.length, n, `${forma}-${toma}: falta el ancla de algún fotograma`);
-      assert.equal(Boolean(ind.a), ['golpe', 'portada', 'saludo'].includes(toma), `${forma}-${toma}: el ancla es solo para lo que se acerca; en las demás, la imagen sale doble`);
+      assert.deepEqual([...ind.i].sort((a, b) => a - b), Array.from({ length: n }, (_, k) => k), `${forma}-${toma}: faltan dibujos`);
       assert.equal(4 + largo + ind.b.reduce((a, b) => a + b, 0), d.length, `${forma}-${toma}: archivo cortado`);
     }
     assert.ok(lee('src/Spatial/SpatialApp.jsx').includes(`/${version}/${forma}-cartel.webp`) && lee(`public/${version}/${forma}-cartel.webp`).length > 10000);

@@ -1,4 +1,4 @@
-// Baja cada toma (un solo archivo con sus fotogramas, de lo grueso a lo fino: scripts/pelicula/empaqueta.py) y abre los que se le piden.
+// Baja cada toma (un solo archivo con sus fotogramas, de lo grueso a lo fino: scripts/pelicula/anime.py) y abre los que se le piden.
 // Va en su propio hilo para que el dedo no note nada.
 const tomas = new Map(); // toma -> Map(fotograma -> WebP)
 let cola = [], abriendo = false;
@@ -28,7 +28,6 @@ async function baja(toma, url) {
     return todo;
   };
   const indice = JSON.parse(new TextDecoder().decode(await lee(new DataView((await lee(4)).buffer).getUint32(0, true))));
-  if (indice.a) postMessage({ toma, anclas: indice.a });
   for (let k = 0; k < indice.i.length; k += 1) { hay.set(indice.i[k], new Blob([await lee(indice.b[k])], { type: 'image/webp' })); postMessage({ toma, hay: indice.i[k] }); }
 }
 

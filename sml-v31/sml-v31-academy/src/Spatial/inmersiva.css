@@ -1,4 +1,4 @@
-/* LA PELÍCULA. El fondo es una toma rodada en el pasillo que avanza con el dedo (proyector.js y guionPelicula.js). Dos reglas:
+/* LA PELÍCULA. El fondo es anime que avanza con el dedo (proyector.js y guionPelicula.js). Dos reglas:
    donde se lee, el pasillo está casi a oscuras; donde actúa el luchador, no hay textos encima.
    Con «reducir movimiento», ahorro de datos o sin los permisos del navegador (html[data-cine="no"]) queda la foto de la portada y la página de siempre. */
 html[data-cine] { background: #06070a; } /* el mismo negro que la película: en un salto rápido no se ve otro */
@@ -14,8 +14,8 @@ html[data-cine] { background: #06070a; } /* el mismo negro que la película: en 
 @media (min-aspect-ratio: 82/100) { .hero-cartel img { object-position: 50% 50%; } }
 html[data-cine="si"] .hero-cartel { visibility: hidden; }
 #root .grain { display: none; } /* el grano va solo sobre la película, no sobre los textos */
-html[data-cine="si"] #root .world::after { content: ""; position: absolute; inset: -96px; background: var(--grano) 0 0 / 96px; opacity: .16; animation: sml-grano .9s steps(1) infinite; }
-html[data-escena="bruma"] #root .world::after { opacity: .09; }
+html[data-cine="si"] #root .world::after { content: ""; position: absolute; inset: -96px; background: var(--grano) 0 0 / 96px; opacity: .09; animation: sml-grano .9s steps(1) infinite; }
+html[data-escena="bruma"] #root .world::after { opacity: .07; }
 @keyframes sml-grano { 0% { transform: none; } 12% { transform: translate(-37px, 22px); } 25% { transform: translate(18px, -51px); } 37% { transform: translate(-64px, -13px); } 50% { transform: translate(43px, 35px); } 62% { transform: translate(-9px, 70px); } 75% { transform: translate(61px, -28px); } 87% { transform: translate(-48px, 57px); } }
 html[data-cine="no"] #root .world { position: absolute; } /* sin película, la foto se va con la portada: detrás de los textos queda el negro */
 @media (prefers-reduced-motion: no-preference) { .hero-cartel img { animation: sml-tubos 1.5s linear .1s both; } }
@@ -50,7 +50,7 @@ html[data-cine="no"] #root .world { position: absolute; } /* sin película, la f
   /* Los guantes mandan arriba y el texto va debajo, limpio, hasta el final de la primera pantalla */
   #root #contenido .hero { padding: 0 20px 48px !important; }
   #root #contenido .hero-spatial-copy { position: relative; display: flex !important; flex-direction: column; justify-content: flex-end; box-sizing: border-box; width: auto !important; max-width: none !important; min-height: calc(100svh - 70px); margin: 0 -20px !important; padding: 200px 20px 24px !important; }
-  #root #contenido .hero-spatial-copy::before { content: "" !important; display: block !important; position: absolute; z-index: -1; inset: 0 0 -140px; width: auto; height: auto; border: 0; box-shadow: none; background: linear-gradient(rgba(6,7,10,0) calc(100% - 610px), rgba(6,7,10,.42) calc(100% - 520px), rgba(6,7,10,.86) calc(100% - 425px), #06070a calc(100% - 340px), #06070a calc(100% - 140px), rgba(6,7,10,.62) calc(100% - 74px), rgba(6,7,10,0)) !important; }
+  #root #contenido .hero-spatial-copy::before { content: "" !important; display: block !important; position: absolute; z-index: -1; inset: 0 0 -140px; width: auto; height: auto; border: 0; box-shadow: none; background: linear-gradient(rgba(6,7,10,0) calc(100% - 655px), rgba(6,7,10,.7) calc(100% - 575px), rgba(6,7,10,.84) calc(100% - 500px), rgba(6,7,10,.95) calc(100% - 420px), #06070a calc(100% - 340px), #06070a calc(100% - 140px), rgba(6,7,10,.62) calc(100% - 74px), rgba(6,7,10,0)) !important; }
   #root #contenido .hero h1:not(.h1--largo) { max-width: none !important; font-size: clamp(30px, 9.75vw, 44px) !important; line-height: 1.1 !important; white-space: nowrap; }
   #root #contenido .hero h1.h1--largo { max-width: none !important; text-wrap: balance; }
   #root #contenido .hero h1.h1--largo br { display: none; }

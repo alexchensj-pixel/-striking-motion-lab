@@ -1,8 +1,8 @@
-import { LARGO, entre, plano, suave, tunel } from './guionPelicula.js';
+import { LARGO, entre, plano, tunel } from './guionPelicula.js';
 
-// EL PROYECTOR. Dibuja en el fondo el fotograma que toca según dónde esté la página (guionPelicula.js). No es un vídeo: avanza con el dedo,
+// EL PROYECTOR. Pone en el fondo el dibujo que toca según dónde esté la página (guionPelicula.js). No es un vídeo: avanza con el dedo,
 // funciona en modo de ahorro de batería y solo tiene abiertos los fotogramas de alrededor, para no llenar la memoria del teléfono.
-const DONDE = { alta: '/pelicula/v2/', ancha: '/pelicula/v1/' }; // de pie para el teléfono, apaisada para el ordenador
+const DONDE = { alta: '/pelicula/v3/', ancha: '/pelicula/v3/' }; // de pie para el teléfono, apaisada para el ordenador
 const NEGRO = '#06070a';
 const ORDEN = ['bruma', 'golpe', 'portada', 'ocho', 'saludo']; // de dos en dos, y antes lo que antes se ve: con mala cobertura, el golpe ya está cuando llegas. Las dos últimas, solo si la persona baja
 export const APAISADA = '(min-aspect-ratio: 82/100)'; // la misma medida que usan la foto de la portada y los estilos
@@ -22,10 +22,10 @@ export function proyecta(lienzo) {
   const forma = window.matchMedia(APAISADA).matches ? 'ancha' : 'alta';
   raiz.style.setProperty('--grano', grano());
   const maquina = new Worker(new URL('./proyector.worker.js', import.meta.url), { type: 'module' });
-  const hay = {}, abiertos = {}, anclas = {}, pedidas = new Set(); // por toma: fotogramas descargados, fotogramas listos para dibujar y dónde está el cuerpo en cada uno
+  const hay = {}, abiertos = {}, pedidas = new Set(); // por toma: fotogramas descargados, fotogramas listos para dibujar
   let m = null, turno = 0, antes = 0, visto = '', quieta = 0, cuadro = 0, bajando = 0, falta = '', vivo = true;
   const ahora = { toma: null, f: 0, luz: 0, y: window.scrollY, sube: 1, prisa: 0 };
-  let empieza = 0; // la foto de la página es el primer fotograma: la película arranca justo ahí
+  let empieza = 0; // la foto de la página es el primer dibujo: la película arranca justo ahí
   const foto = document.querySelector('.hero-cartel img'), seEnciende = () => !!foto?.getAnimations?.().some((a) => a.playState === 'running');
 
   const baja = (toma) => { if (pedidas.has(toma)) return; pedidas.add(toma); bajando += 1; hay[toma] = []; abiertos[toma] = new Map(); maquina.postMessage({ toma, url: `${DONDE[forma]}${forma}-${toma}.sml` }); };
@@ -42,39 +42,26 @@ export function proyecta(lienzo) {
     if (lienzo.width !== W || lienzo.height !== alto) { lienzo.width = W; lienzo.height = alto; visto = ''; }
   };
 
-  // Los dos fotogramas más cercanos que ya están abiertos, y cuánto pesa cada uno.
-  const vecinos = (toma, f) => {
+  // El último dibujo abierto que ya toca. Nunca se funden dos: las líneas saldrían dobles. Cambia de golpe, como en los dibujos animados.
+  const cual = (toma, f) => {
     const a = abiertos[toma]; if (!a?.size) return null;
-    const n = LARGO[toma], vuelta = toma === 'bruma'; let bajo = null, sobre = null;
+    const n = LARGO[toma]; let bajo = null, sobre = null;
     for (const i of a.keys()) {
-      const d = vuelta ? ((i - f) % n + n) % n : i - f; // en el túnel, después del último va el primero
-      const atras = vuelta ? (d === 0 ? 0 : n - d) : -d;
-      if (d >= 0 && (!sobre || d < sobre.d)) sobre = { i, d };
-      if (atras >= 0 && (!bajo || atras < bajo.d)) bajo = { i, d: atras };
+      const d = toma === 'bruma' ? ((f - i) % n + n) % n : f - i; // en el túnel, antes del primero va el último
+      if (d >= -.001) { if (!bajo || d < bajo.d) bajo = { i, d }; } else if (!sobre || -d < sobre.d) sobre = { i, d: -d };
     }
-    if (!sobre || !bajo) return { a: (sobre || bajo).i, b: null, k: 0 };
-    const hueco = sobre.d + bajo.d;
-    if (hueco > 5) return { a: (sobre.d < bajo.d ? sobre : bajo).i, b: null, k: 0 };
-    return { a: bajo.i, b: sobre.i, k: hueco ? bajo.d / hueco : 0 };
+    return (bajo && (!sobre || bajo.d <= 2 || bajo.d <= sobre.d) ? bajo : sobre).i;
   };
-  // Cuánto hay que agrandar el fotograma i, y alrededor de dónde, para que el cuerpo quede como a la altura f: así, al fundir dos mientras la cámara se acerca, no se ve doble.
-  const encima = (f) => entre(f, 118, 124);
-  const iguala = (toma, f, i) => {
-    const a = anclas[toma]; if (!a || Math.abs(f - i) > 4) return { z: 1, de: [0, 0], a: [0, 0] };
-    const j = Math.min(a.length - 2, Math.floor(f)), k = f - j, en = (q) => a[j][q] + (a[j + 1][q] - a[j][q]) * k;
-    const p = toma === 'golpe' ? encima(f) : 1, va = (de, hasta) => de + (hasta - de) * p; // en el golpe, lo que se iguala es el guante, y solo cuando ya se te echa encima
-    return { z: va(1, en(2) / a[i][2]), de: a[i], a: [va(a[i][0], en(0)), va(a[i][1], en(1))] };
-  };
-  const pon = (toma, f, i, solo) => {
+  // respira: entre 0 y 1, para que no se quede congelado mientras no tocas nada
+  const pon = (toma, f, i, respira) => {
     const imagen = abiertos[toma].get(i), W = lienzo.width, H = lienzo.height, escala = Math.max(W / imagen.width, H / imagen.height);
     const ancla = forma === 'ancha' ? .5 : { portada: 0, golpe: .4, ocho: .5, saludo: 0, bruma: .5 }[toma];
-    const cerca = toma === 'golpe' ? 1 + Math.max(.42 * entre(f, 120, 144) ** 1.5, .055 * encima(f)) : toma === 'saludo' ? 1.025 : 1; // el guante acaba tapándolo todo; en el saludo, para que no asome el borde
-    const w = imagen.width * escala, h = imagen.height * escala, e = iguala(toma, f, i), q = solo && e.z < 1 ? iguala(toma, i, i) : e; // si va solo, no se encoge: se vería el borde
-    const x = (W - w) / 2 + (q.a[0] - q.de[0] * q.z) * w, y = (H - h) * ancla + (q.a[1] - q.de[1] * q.z) * h, cx = W / 2, cy = (H - h) * ancla + h * .47;
+    const cerca = { golpe: 1 + (forma === 'alta' ? .75 : .12) * entre(f, 27, 35) ** 1.4, portada: 1 + .05 * entre(ahora.y / m.alto) + .014 * respira, saludo: 1 + .012 * respira }[toma] || 1; // el guante acaba tapándolo todo
+    const w = imagen.width * escala, h = imagen.height * escala, x = (W - w) / 2, y = (H - h) * ancla, cx = W / 2, cy = y + h * (toma === 'golpe' ? .64 : .47);
     const chata = Math.max(0, m.menu / m.alto - .12); // teléfono tumbado: el menú ocupa más
     const hueco = ({ ocho: .4 + chata * 5, saludo: Math.min(1, .75 + chata * 3.6) }[toma] || 0) * m.menu * H / m.alto; // debajo del menú: que no corte el 8 ni la cabeza
-    if (hueco && g.globalAlpha === 1) { g.fillStyle = NEGRO; g.fillRect(0, 0, W, hueco); }
-    g.drawImage(imagen, cx + (x - cx) * cerca, cy + (y - cy) * cerca + hueco, w * q.z * cerca, h * q.z * cerca);
+    g.globalAlpha = 1; if (hueco) { g.fillStyle = NEGRO; g.fillRect(0, 0, W, H); }
+    g.drawImage(imagen, cx + (x - cx) * cerca, cy + (y - cy) * cerca + hueco, w * cerca, h * cerca);
   };
 
   // Pide que se abran los fotogramas de alrededor (más hacia donde va el dedo) y los primeros de lo que viene; los demás se cierran.
@@ -106,10 +93,6 @@ export function proyecta(lienzo) {
     falta = p.toma !== 'bruma' && !hay[p.toma]?.length && (empieza || p.toma !== 'portada') ? p.toma : ''; // aún no ha llegado: mientras, el túnel (y el 8, escrito: inmersiva.css)
     if (falta) { baja(falta); p = tunel(y, p.luz, m.bruma); }
     if (falta !== faltaba) raiz.dataset.falta = falta;
-    if (p.toma === 'portada') p.f = 6 - 6 * Math.cos(seg * 1.15);          // respira
-    else if (p.toma === 'bruma') p.f += seg * .8;                             // el túnel nunca está del todo quieto
-    else if (p.vivo) p.f += 4 * entre(p.f, 54, 58) * Math.sin(seg * 1.3);   // te espera con el guante, sin quedarse clavado
-    else if (quieta > .12) p.f = 2 * Math.round(p.f / 2); // al parar el dedo, se asienta en un fotograma exacto
     const otra = p.toma !== ahora.toma;
     if (otra || p.toma === 'bruma' || p.toma === 'portada' || Math.abs(p.f - ahora.f) > LARGO[p.toma] / 3) ahora.f = p.f; else ahora.f += (p.f - ahora.f) * (1 - Math.exp(-dt * 16)); // sigue al dedo con un poco de peso
     ahora.luz = empieza ? ahora.luz + (p.luz - ahora.luz) * (1 - Math.exp(-dt * 18)) : p.luz; if (otra) ahora.luz = faltaba ? 0 : Math.min(ahora.luz, p.luz);
@@ -117,22 +100,19 @@ export function proyecta(lienzo) {
     ahora.toma = p.toma;
     if (cuadro % 3 === 0 || otra) pide(p.toma, ahora.f);
     if (!empieza && y < 40 && seEnciende()) return; // primero se encienden los tubos en la foto; luego entra la película, en el mismo fotograma
-    const v = vecinos(p.toma, ahora.f); if (!v && p.luz > .02 && !visto) return;
-    const firma = v ? `${p.toma}${v.a}|${v.b}|${v.k.toFixed(2)}|${ahora.luz.toFixed(2)}` : 'nada'; if (firma === visto) return; visto = firma;
+    const i = cual(p.toma, ahora.f); if (i === null && p.luz > .02 && !visto) return;
+    const respira = p.vivo && empieza ? .5 - .5 * Math.cos((p.toma === 'portada' ? seg : t / 1000) * 1.15) : 0;
+    const firma = i === null ? 'nada' : `${p.toma}${i}|${p.toma === 'golpe' ? ahora.f.toFixed(2) : ''}|${ahora.luz.toFixed(2)}|${respira.toFixed(3)}|${p.toma === 'portada' ? y : ''}`; if (firma === visto) return; visto = firma;
     g.globalAlpha = 1;
-    if (!v || ahora.luz < .004) { g.fillStyle = NEGRO; g.fillRect(0, 0, lienzo.width, lienzo.height); return; }
-    const k = v.b === null || v.b === v.a ? 0 : p.toma === 'bruma' || p.vivo ? v.k : suave(v.k, .22, .78); // donde actúa, la fusión es corta: se ve más rato cada fotograma limpio
-    const alReves = k > .02 && iguala(p.toma, ahora.f, v.b).z > iguala(p.toma, ahora.f, v.a).z; // debajo, el que se agranda: así tapa los bordes del otro
-    pon(p.toma, ahora.f, alReves ? v.b : v.a, k <= .02);
-    if (k > .02) { g.globalAlpha = alReves ? 1 - k : k; pon(p.toma, ahora.f, alReves ? v.a : v.b); }
+    if (i === null || ahora.luz < .004) { g.fillStyle = NEGRO; g.fillRect(0, 0, lienzo.width, lienzo.height); return; }
+    pon(p.toma, ahora.f, i, respira);
     if (ahora.luz < .996) { g.globalAlpha = 1 - ahora.luz; g.fillStyle = NEGRO; g.fillRect(0, 0, lienzo.width, lienzo.height); }
     if (!empieza) { empieza = t; raiz.dataset.cine = 'si'; }
   };
 
   maquina.onmessage = ({ data }) => {
     if (data.foto) { const a = abiertos[data.toma]; a.get(data.i)?.close(); a.set(data.i, data.foto); visto = ''; return; }
-    if (data.anclas) anclas[data.toma] = data.anclas;
-    else if (data.hay !== undefined) { if (!hay[data.toma].includes(data.hay)) hay[data.toma].push(data.hay); }
+    if (data.hay !== undefined) { if (!hay[data.toma].includes(data.hay)) hay[data.toma].push(data.hay); }
     else if (data.fin) bajando -= 1;
     else if (data.fallo && !raiz.dataset.cine) sinPelicula();
   };

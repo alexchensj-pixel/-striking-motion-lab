@@ -1,52 +1,41 @@
 # La película de la portada
 
-El fondo de la página principal es una película rodada en un pasillo 3D propio. El luchador se mueve como el de las lecciones (`../muneco`), pero aquí tiene otro cuerpo, con cara, piel y pelo: es inventado, no es nadie real. No es un vídeo: avanza con el dedo. Tiene cinco tomas:
+El fondo de la página principal es una película de anime que avanza con el dedo. El peleador es un personaje propio: inventado, no es nadie real ni el de ninguna serie. Se le reconoce por el pelo rapado a los lados, la tirita de la mejilla, los cordones de los brazos y el pantalón de Muay Thai rojo. Nada de naranja en el dibujo.
 
-- `portada`: la guardia de cerca. Respira mientras no tocas nada.
-- `bruma`: el pasillo vacío y casi a oscuras que va detrás de los textos. Acaba donde empieza.
-- `golpe`: abre la guardia y el guante llena la pantalla.
-- `ocho`: la patada delante de un 8 dibujado con tubo de luz, en «8 semanas».
+- `portada`: en guardia. Respira mientras no tocas nada.
+- `golpe`: sale de la guardia y el guante llena la pantalla.
+- `ocho`: la patada delante de un 8 de luz, en «8 semanas».
 - `saludo`: te ofrece el guante antes de reservar.
+- `bruma`: el pasillo vacío y casi a oscuras que va detrás de los textos. Acaba donde empieza.
 
-Cada toma se rueda dos veces, de pie para el teléfono (`alta-*`) y apaisada para el ordenador (`ancha-*`).
+Cada una existe dos veces: de pie para el teléfono (`alta-*`) y apaisada para el ordenador (`ancha-*`).
+
+## De dónde sale
+
+Las ilustraciones y los dos clips (`originales/`) se hicieron con el generador de Canva, en la cuenta de Alex. Con ellos, `anime.py` monta las escenas: separa los dibujos de los clips (12 por segundo, como en la tele), anima la patada por capas a partir de una sola ilustración, les da la forma de cada pantalla y los guarda en `public/pelicula/v3`.
+
+    pip install numpy pillow opencv-python-headless     # y ffmpeg
+    python anime.py alta
+    python anime.py ancha golpe ocho                    # o solo unas escenas
 
 ## Dos reglas
 
-1. Donde hay texto, pasillo vacío y casi a oscuras: los tubos del techo son horizontales y, encendidos, tachan los renglones. Donde actúa el luchador, ningún texto encima.
+1. Donde hay texto, pasillo casi a oscuras. Donde actúa el peleador, ningún texto encima.
 2. De una escena a otra se pasa siempre por negro.
 
-Qué sale en cada punto de la página está en `src/Spatial/guionPelicula.js`, y `server/pelicula.test.mjs` avisa si se rompe alguna de las dos.
+Qué sale en cada punto de la página está en `src/Spatial/guionPelicula.js`, y `server/pelicula.test.mjs` avisa si se rompe algo.
 
 ## Cambiar algo
 
-- **Cuándo aparece o cuánto dura una escena:** `guionPelicula.js`. No hace falta volver a rodar.
-- **Cámara, luces o decorado:** la clase de esa toma en `planes.py` y los materiales en `cine.py`. `mira.py` revela unos fotogramas sueltos para verlo antes.
-- **La cara y el cuerpo:** las medidas (mandíbula, cuello, músculo, cintura), al principio de `cuerpo_mb.py`; cuánto se marca el músculo, en `musculo` (`cine.py`). Serio o con media sonrisa, `gesto` en cada toma de `planes.py`. Solo afecta a la película; las lecciones siguen igual.
-- **El pelo y las cejas:** dónde hay, en `mascaras.py`; largo y cantidad, en `cine.py`.
-- **Guantes:** la forma, en `guantes.py`; las costuras, en `costuras.py`; el cuero, en `cuero` (`cine.py`).
-- **Tela del pantalón:** los pliegues, en `pliegues.py`.
-- **Luz:** `luces_base` (`planes.py`): una lámpara pequeña desde arriba, como en un ring, y naranja y azul a los lados. Con luz de frente parece un videojuego. Una lámpara pequeña se ve como una mancha en la niebla: por eso la de detrás y la de arriba no la tocan.
-- **Lo que hace el luchador:** `tomas.py`, y después `./pelicula.sh ensaya golpe`. Si solo cambian los brazos o la cabeza, `SIN_TELA=1` delante aprovecha el pantalón ya simulado.
-- **Color y contraste:** `revela.py` y los ajustes de `./pelicula.sh saca`. Tampoco hay que volver a rodar.
-
-- **Si al moverse se ve doble:** la web funde cada fotograma con el siguiente. Donde el cuerpo va deprisa hacen falta los de en medio (`SE_RUEDA` de cada toma en `planes.py`; los mismos números en `pelicula.test.mjs`); donde algo solo se acerca (la cámara, o el guante que viene de frente) está `ANCLA`, que le dice a la web cuánto igualar el tamaño antes de fundir.
-
-Con lo nuevo listo: `./pelicula.sh rueda alta`, `./pelicula.sh saca alta`, y lo mismo con `ancha`. Cada fotograma tarda cerca de un minuto (la portada, casi tres) y cada juego tiene unos 240. Se puede parar y seguir otro día.
-
-**Si se vuelve a rodar, cambia el número de la carpeta** (`v2` → `v3`) en `pelicula.sh`, en `src/Spatial/proyector.js` y en la imagen de portada de `SpatialApp.jsx`: los teléfonos guardan la anterior para siempre.
-
-## De dónde sale el cuerpo
-
-De [MB-Lab](https://github.com/animate1978/MB-Lab), un creador de personajes libre. Sus archivos (mallas, texturas, gestos) tienen licencia AGPL 3; las imágenes que se sacan con ellos son de quien las hace y se pueden usar en un negocio ([licencia](https://mb-lab-docs.readthedocs.io/en/latest/license.html)). Por eso **sus archivos no están aquí ni deben subirse**: `./pelicula.sh viste` los baja a la carpeta de trabajo, siempre de la misma versión, y a la web solo llegan los fotogramas.
-
-Desde cero: `../muneco/muneco.sh prepara` y `figura`, `./pelicula.sh viste`, y `./pelicula.sh ensaya golpe patada saludo`.
+- **Cuándo aparece o cuánto dura una escena:** `guionPelicula.js`. No hay que volver a montar nada.
+- **Una ilustración o un clip:** se cambia en `originales/` (con la portada de referencia, para que siga siendo el mismo). Si es un clip, después `python recorta.py isnet-anime.onnx`. Si cambia el número de dibujos, ponlo también en `LARGO` (`guionPelicula.js`).
+- **Encuadre en ordenador:** los números de `coloca` en cada escena de `anime.py`.
+- **Al volver a montar, cambia el número de la carpeta** (`v3` → `v4`) en `anime.py`, en `src/Spatial/proyector.js` y en la imagen de portada de `SpatialApp.jsx`: los teléfonos guardan la anterior para siempre.
 
 ## Las fotos reales
 
-`fotos.py` les da la luz y el color de la película y las deja en `public/images/cine`. Solo toca luz y color: no retoca a nadie ni quita nada. Los originales siguen en su sitio.
+`fotos.py` les da una misma luz y un mismo color, de cine, y las deja en `public/images/cine`. Solo toca luz y color: no retoca a nadie ni quita nada. Los originales siguen en su sitio.
 
 ## Cuándo no hay película
 
-Con «reducir movimiento», ahorro de datos o un navegador sin lo necesario, queda la foto de la portada, desaparecen los tramos vacíos y la página se lee igual.
-
-Con mala cobertura sí la hay. Las tomas se descargan de dos en dos, primero las que antes se ven, y las dos últimas solo si la persona empieza a bajar (`ORDEN`, en `proyector.js`). Si llega a una escena que aún no ha bajado, ve el pasillo; en la del 8, el número sale escrito.
+Con «reducir movimiento», ahorro de datos o un navegador sin lo necesario, queda la ilustración de la portada, desaparecen los tramos vacíos y la página se lee igual. Con mala cobertura sí la hay: se descarga primero lo que antes se ve, y si llegas a una escena que aún no está, ves el pasillo.
