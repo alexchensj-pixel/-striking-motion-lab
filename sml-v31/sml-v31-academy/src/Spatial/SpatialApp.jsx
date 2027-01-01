@@ -451,8 +451,8 @@ function App() {
   const ochoSemanas = <>
         <p className="eyebrow">Programa de 8 semanas</p>
         <div className="semanas-inicio">
-          <h2>En 8{'\u00a0'}semanas puedes dejar de sentirte un{'\u00a0'}principiante. <span>Y empezar a{'\u00a0'}sentirte capaz.</span></h2>
-          <p className="semanas-entrada">Una sesión por semana, desde cero. Cada dos semanas sabes hacer algo que antes no{'\u00a0'}sabías.</p>
+          <h2>En 8{'\u00a0'}semanas puedes dejar de sentirte un{'\u00a0'}principiante. <span>Y empezar a{'\u00a0'}sentirte{'\u00a0'}capaz.</span></h2>
+          <p className="semanas-entrada">Una sesión por semana, desde cero. Cada dos semanas sabes hacer algo que antes{'\u00a0'}no{'\u00a0'}sabías.</p>
         </div>
         <Etapas etapas={etapas} logros={tecnicaPorDias[1].fases} />
         <p className="semanas-nota">Es una guía con una sesión por semana: adapto el ritmo a tu punto de partida y a cómo avances.</p>
