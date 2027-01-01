@@ -269,3 +269,10 @@
 #root #contenido :is(h3, h4):not(.plan-card h3) { letter-spacing: 0 !important; word-spacing: .05em; }
 #root #contenido .format-detail-copy h3 { letter-spacing: -.012em !important; }
 #root #contenido .credential-gallery .credential-gallery__proofhead > strong { margin-bottom: 14px; }
+
+/* «8 semanas»: el titular más largo, en cinco líneas; y ningún párrafo acaba con una palabra sola */
+@media (max-width: 760px) {
+  #root #contenido .semanas-inicio h2 { max-width: none; font-size: clamp(28px, 8.7vw, 36px) !important; text-wrap: balance; }
+}
+#root #contenido :is(.content-section, .hero, .format-detail-copy) p { text-wrap: pretty; }
+#root #contenido :is(.semanas-inicio, .training-experience-heading, .booking-section > h2 + p) :is(p), #root #contenido .content-section h2 + p { text-wrap: balance; }
