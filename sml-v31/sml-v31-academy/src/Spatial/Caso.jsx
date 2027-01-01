@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { CASOS, FORMATOS } from '../Data/Casos.js';
-import { fotosSesion, entrenamientoMedia, image } from '../Data/Media.js';
+import { entrenamientoMedia } from '../Data/Media.js';
 
 const euros = (n) => `${n}\u00a0€`;
 const enlace = (id) => `/?caso=${CASOS[id].enlace}`;
@@ -28,7 +28,14 @@ export function Estas({ caso, onElegir }) {
 
 // Individual o en grupo: siempre a mano mientras se lee el recorrido, con lo que cuesta cada uno.
 export function SelectorFormato({ formato, onElegir }) {
-  return <div className="selector" role="group" aria-label="Cómo quieres entrenar">
+  const caja = useRef(null);
+  useEffect(() => { // en ordenador, cuando se queda fijo bajo la cabecera, los titulares se apagan antes de pasarle por debajo
+    if (!window.IntersectionObserver) return undefined;
+    const mira = new IntersectionObserver(([e]) => caja.current?.toggleAttribute('data-fijo', e.intersectionRatio < 1 && e.boundingClientRect.top < 200), { rootMargin: '-93px 0px 0px 0px', threshold: [0, 1] });
+    mira.observe(caja.current);
+    return () => mira.disconnect();
+  }, []);
+  return <div className="selector" role="group" aria-label="Cómo quieres entrenar" ref={caja}>
     {FORMATOS.map((f) => <button key={f.id} type="button" id={`tab-${f.id}`} aria-pressed={formato === f.id} aria-controls="service-pricing-panel" onClick={() => onElegir(f.id)}><strong>{f.nombre}</strong><span>{euros(f.precio)}<small> {f.unidad}</small></span></button>)}
   </div>;
 }
@@ -41,10 +48,10 @@ export function Entrada({ caso }) {
 }
 
 const CORRIJO = [
-  { titulo: 'Postura y mecánica', texto: 'Guardia, apoyos y rotación: que la fuerza salga de la cadera y no solo del brazo.', foto: image.chenAzotea, foco: '52% 50%' },
-  { titulo: 'Combinaciones', texto: 'Puños, patadas y pies en la misma acción, sin pararte a pensar cada paso.', foto: '/images/IMG_4697.webp', foco: '50% 66%' },
-  { titulo: 'Defensa y respuesta', texto: 'Bloqueos, esquivas y contraataques: no te quedas solo en cubrirte.', foto: '/IMG_3476.webp', foco: '50% 19%' },
-  { titulo: 'Corta distancia', texto: 'Clinch, equilibrio, rodillas y cómo salir de ahí con criterio.', foto: '/images/IMG_4700.webp', foco: '50% 40%' },
+  { titulo: 'Postura y mecánica', texto: 'Guardia, apoyos y rotación: que la fuerza salga de la cadera y no solo del brazo.', foto: '/images/cine/chen-azotea.webp', foco: '52% 50%' },
+  { titulo: 'Combinaciones', texto: 'Puños, patadas y pies en la misma acción, sin pararte a pensar cada paso.', foto: '/images/cine/IMG_4697.webp', foco: '50% 66%' },
+  { titulo: 'Defensa y respuesta', texto: 'Bloqueos, esquivas y contraataques: no te quedas solo en cubrirte.', foto: '/images/cine/IMG_3476.webp', foco: '50% 19%' },
+  { titulo: 'Corta distancia', texto: 'Clinch, equilibrio, rodillas y cómo salir de ahí con criterio.', foto: '/images/cine/IMG_4700.webp', foco: '50% 40%' },
 ];
 
 // YA ENTRENO: qué corrijo, cómo uso el vídeo y desde dónde lo cuento. Los planes van justo después.
@@ -66,7 +73,7 @@ export function RecorridoNivel({ resena, visible }) {
       </div>
     </section>
     <section className="nivel__par nivel__par--ring" aria-labelledby="nivel-ring">
-      <img src={fotosSesion.competicion[0].src} width={fotosSesion.competicion[0].width} height={fotosSesion.competicion[0].height} alt="Alex Chen, con pantalón rojo, en el ring durante una competición federada FEKM" loading="lazy" decoding="async" />
+      <img src="/images/cine/IMG_3495.webp" width="738" height="1600" alt="Alex Chen, con pantalón rojo, en el ring durante una competición federada FEKM" loading="lazy" decoding="async" />
       <div>
         <p className="eyebrow">Desde dentro del ring</p>
         <h2 id="nivel-ring">Compito en lo que enseño.</h2>

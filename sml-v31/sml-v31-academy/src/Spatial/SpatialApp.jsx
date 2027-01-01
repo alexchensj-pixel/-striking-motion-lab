@@ -4,7 +4,7 @@ import {
   site, hero, chapterById,
   dossierItems, reserva, faq, empresas, cierre, waLink
 } from '../Data/Content.js';
-import { image, eci, entrenamientoMedia, fotosSesion } from '../Data/Media.js';
+import { image, eci } from '../Data/Media.js';
 import { CASOS, casoDe, conCaso } from '../Data/Casos.js';
 import { existingPlans, kitInicio, packs } from '../Data/Programs.js';
 import { barrioDelEnlace, grupoDelEnlace } from '../Data/gruposApi.js';
@@ -27,6 +27,7 @@ import { Entrada, Estas, Filtro, RecorridoNivel, ResenasCaso, SelectorFormato } 
 import Tarifas from './Tarifas.jsx';
 import ResumenReserva from './ResumenReserva.jsx';
 import SpatialBoundary from './SpatialBoundary.jsx';
+import Pelicula from './Pelicula.jsx';
 import './plan-deck.css';
 import './arreglos.css';
 import '../Experience/Slot/grupos-abiertos.css';
@@ -38,8 +39,7 @@ import './movimiento.css';
 import './inmersiva.css';
 import { useMovimiento } from './useMovimiento.js';
 
-// Lo que no hace falta para leer ni para reservar se descarga después: el fondo 3D y el mapa de grupos.
-const LegacyWorld = React.lazy(() => import('./LegacyWorld.jsx'));
+// Lo que no hace falta para leer ni para reservar se descarga después: la película del fondo y el mapa de grupos.
 const GrupoFinder = React.lazy(() => import('../Experience/Slot/GrupoFinder.jsx'));
 const OtraHora = React.lazy(() => import('../Experience/Reserva/OtraHora.jsx'));
 
@@ -75,7 +75,7 @@ function TrainingStepCard({ step, index, active, onSelect }) {
   );
 }
 
-// Capítulos y tramos entre capítulos. El 3D, cuando llega, sigue el scroll por estas marcas (seguimientoScroll.js).
+// Capítulos y tramos entre capítulos. La película del fondo sigue el scroll por sus medidas (proyector.js).
 const Chapter = ({ id, className = '', children }) => <section id={id} data-chapter={id} data-scene={id} className={`chapter ${className}`} style={{ height: `${chapterById[id].vh}vh` }}><div className="stage">{children}</div></section>;
 const Threshold = ({ from, to }) => <div className="threshold" data-threshold={`${from}>${to}`} aria-hidden="true" />;
 // Las dos modalidades van siempre en la página (así Google también lee los grupos); solo se ve la elegida.
@@ -89,11 +89,12 @@ const navItems = [
 const chapterTarget = { inicio: 'entrada', 'ocho-semanas': 'ocho-semanas', entrenamiento: 'entrenamiento', alex: 'proof-chen', reserva: 'reserva', empresas: 'empresas' };
 const activeNavForChapter = { entrada: 'inicio', 'proof-chen': 'alex', reserva: 'reserva' };
 // «8 semanas»: el cambio que busca quien empieza, etapa a etapa, con una foto real y su encuadre (foco).
+// /images/cine/: las mismas fotos con la luz y el color de la película (scripts/pelicula/fotos.py); no se toca nada más en ellas.
 const etapas = [
-  { semanas: '1–2', foto: entrenamientoMedia.exterior.poster, foco: '50% 97%', titulo: 'Atreverse a empezar', texto: 'Los primeros entrenamientos pueden sentirse extraños. No conoces los movimientos, te cuesta coordinarte y quizá piensas que no se te da bien. Poco a poco empiezas a entender tu cuerpo, ganar soltura y perder el miedo a equivocarte.' },
-  { semanas: '3–4', foto: '/IMG_3476.webp', foco: '50% 19%', titulo: 'Empezar a notar el cambio', texto: 'Los movimientos empiezan a salirte con más naturalidad. Ya no tienes que pensar en cada detalle. Ganas coordinación, resistencia y confianza. Empiezas a notar que aquello que al principio parecía imposible ahora te sale.' },
-  { semanas: '5–6', foto: '/images/IMG_4698.webp', foco: '50% 57%', titulo: 'Sentirte más seguro', texto: 'Aprendes a defenderte, controlar las distancias y responder con criterio. Tu cuerpo se mueve mejor, tu técnica tiene más sentido y empiezas a sentir que tienes recursos que antes no tenías.' },
-  { semanas: '7–8', foto: '/images/IMG_4697.webp', foco: '50% 66%', titulo: 'Mirar atrás y\u00a0reconocer tu\u00a0progreso', texto: 'Lo que antes te resultaba extraño empieza a formar parte de ti. Tienes una base técnica, entiendes mejor el entrenamiento y, sobre todo, puedes comparar tu primer día con lo que eres capaz de hacer ahora.' },
+  { semanas: '1–2', foto: '/images/cine/exterior-poster.webp', foco: '50% 97%', titulo: 'Atreverse a empezar', texto: 'Los primeros entrenamientos pueden sentirse extraños. No conoces los movimientos, te cuesta coordinarte y quizá piensas que no se te da bien. Poco a poco empiezas a entender tu cuerpo, ganar soltura y perder el miedo a equivocarte.' },
+  { semanas: '3–4', foto: '/images/cine/IMG_3476.webp', foco: '50% 19%', titulo: 'Empezar a notar el cambio', texto: 'Los movimientos empiezan a salirte con más naturalidad. Ya no tienes que pensar en cada detalle. Ganas coordinación, resistencia y confianza. Empiezas a notar que aquello que al principio parecía imposible ahora te sale.' },
+  { semanas: '5–6', foto: '/images/cine/IMG_4698.webp', foco: '50% 57%', titulo: 'Sentirte más seguro', texto: 'Aprendes a defenderte, controlar las distancias y responder con criterio. Tu cuerpo se mueve mejor, tu técnica tiene más sentido y empiezas a sentir que tienes recursos que antes no tenías.' },
+  { semanas: '7–8', foto: '/images/cine/IMG_4697.webp', foco: '50% 66%', titulo: 'Mirar atrás y\u00a0reconocer tu\u00a0progreso', texto: 'Lo que antes te resultaba extraño empieza a formar parte de ti. Tienes una base técnica, entiendes mejor el entrenamiento y, sobre todo, puedes comparar tu primer día con lo que eres capaz de hacer ahora.' },
 ];
 // Detalle técnico según los días que entrena (bloque opcional). Sesiones = días × 8; el plan y su precio salen de Programs.js.
 const tecnicaPorDias = {
@@ -247,9 +248,8 @@ function App() {
   useMovimiento(caso, activeService);
   useEffect(() => contarVisita({ precios: '#service-pricing-panel', calendario: '#calendario' }), []);
 
-  // El 3D del fondo empieza cuando la página ya ha cargado y el teléfono está libre: primero se lee y se puede reservar.
+  // La película del fondo empieza cuando la página ya ha cargado y el teléfono está libre: primero se lee y se puede reservar.
   useEffect(() => {
-    if (!window.WebGL2RenderingContext) { document.documentElement.dataset.luchador = 'no'; return undefined; }
     let turno;
     const libre = window.requestIdleCallback || ((hacer) => window.setTimeout(hacer, 300));
     const empezar = () => { turno = libre(() => setWorldReady(true), { timeout: 1500 }); };
@@ -275,7 +275,7 @@ function App() {
 
   useEffect(() => {
     // El botón flotante sobra cuando ya se ve otro de reservar, los precios, los horarios (el calendario o los grupos), los packs o el bloque de empresas.
-    const nodos = ['#inicio', '.camino', '.cierre-caso', '.tarifas', '#calendario', '.booking-grid--secondary', '#grupos-abiertos', '#packs', '#empresas'].map((s) => document.querySelector(s)).filter(Boolean);
+    const nodos = ['#inicio', '.camino', '.cierre-caso', '.tarifas', '#reserva-content', '#calendario', '.booking-grid--secondary', '#grupos-abiertos', '#packs', '#empresas', '.format-detail-cta', '.monthly-plans-deck'].flatMap((s) => [...document.querySelectorAll(s)]);
     if (!('IntersectionObserver' in window)) { setReservaALaVista(false); return undefined; }
     const enPantalla = new Set();
     const observer = new IntersectionObserver((entries) => {
@@ -309,7 +309,7 @@ function App() {
   const ponerCaso = (id) => {
     flushSync(() => { setCaso(id); setCasoElegido(true); });
     window.history.replaceState(null, '', conCaso(window.location.href, id));
-    window.dispatchEvent(new Event('sml:recorrido')); // el fondo 3D vuelve a medir la página
+    window.dispatchEvent(new Event('sml:recorrido')); // la película vuelve a medir la página
   };
   const go = (id) => {
     if (esEmpresas && ['ocho-semanas', 'entrenamiento', 'reserva'].includes(id)) ponerCaso('cero'); // en el de empresas, lo de entrenar está guardado
@@ -574,7 +574,7 @@ function App() {
   </>;
   const bloqueEmpresas = (
       <div id="empresas" className="journey-section content-section business-section">
-        <style>{`.business-section .b2b-intro{max-width:760px;margin-bottom:34px}.business-section .b2b-offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:28px 0 46px}.business-section .b2b-offer{border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));padding:24px;min-height:190px}.business-section .b2b-offer .eyebrow{margin-bottom:14px}.business-section .b2b-offer h3{font-size:clamp(20px,2.5vw,28px);margin:0 0 10px}.business-section .b2b-offer p{color:rgba(241,241,238,.72);line-height:1.65;margin:0}.business-section .b2b-case{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);gap:28px;padding:28px 0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);margin:24px 0 34px}.business-section .b2b-facts{display:flex;gap:24px;flex-wrap:wrap;margin:22px 0}.business-section .b2b-fact strong{display:block;font-size:30px;color:#54d9e8}.business-section .b2b-fact span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(241,241,238,.65)}.business-section .b2b-proposals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 30px}.business-section .b2b-proposal{padding:20px;border:1px solid rgba(255,255,255,.12)}.business-section .b2b-proposal p{color:rgba(241,241,238,.7);line-height:1.6}.business-section .b2b-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}.business-section .b2b-process article{border-left:2px solid #54d9e8;padding:4px 14px}.business-section .b2b-process strong{display:block;margin-bottom:7px}.business-section .b2b-process span{font-size:14px;line-height:1.55;color:rgba(241,241,238,.68)}.business-section .b2b-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}@media(max-width:680px){.business-section .b2b-offers,.business-section .b2b-proposals,.business-section .b2b-case,.business-section .b2b-process{grid-template-columns:1fr}.business-section .b2b-offer{min-height:0}.business-section .b2b-case{gap:12px}.business-section .b2b-facts{gap:18px}}`}</style>
+        <style>{`.business-section .b2b-intro{max-width:760px;margin-bottom:34px}.business-section .b2b-offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:28px 0 46px}.business-section .b2b-offer{border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));padding:24px;min-height:190px}.business-section .b2b-offer .eyebrow{margin-bottom:14px}.business-section .b2b-offer h3{font-size:clamp(20px,2.5vw,28px);margin:0 0 10px}.business-section .b2b-offer p{color:rgba(241,241,238,.72);line-height:1.65;margin:0}.business-section .b2b-case{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);gap:28px;padding:28px 0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);margin:24px 0 34px}.business-section .b2b-facts{display:flex;gap:24px;flex-wrap:wrap;margin:22px 0}.business-section .b2b-fact strong{display:block;font-size:34px;letter-spacing:-.03em;color:#f1f3f6}.business-section .b2b-fact span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(241,241,238,.65)}.business-section .b2b-proposals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 30px}.business-section .b2b-proposal{padding:20px;border:1px solid rgba(255,255,255,.12)}.business-section .b2b-proposal p{color:rgba(241,241,238,.7);line-height:1.6}.business-section .b2b-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}.business-section .b2b-process article{border-left:2px solid rgba(255,255,255,.34);padding:4px 14px}.business-section .b2b-process strong{display:block;margin-bottom:7px}.business-section .b2b-process span{font-size:14px;line-height:1.55;color:rgba(241,241,238,.68)}.business-section .b2b-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}@media(max-width:680px){.business-section .b2b-offers,.business-section .b2b-proposals,.business-section .b2b-case,.business-section .b2b-process{grid-template-columns:1fr}.business-section .b2b-offer{min-height:0}.business-section .b2b-case{gap:12px}.business-section .b2b-facts{gap:18px}}`}</style>
         {esEmpresas ? contenidoEmpresas : <Opcional data-principal titulo="Empresas, hoteles y eventos" texto="Experiencias a medida en Madrid">{contenidoEmpresas}</Opcional>}
       </div>
   );
@@ -582,7 +582,10 @@ function App() {
 
   return <>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
-    {worldReady ? <React.Suspense fallback={<div className="world" aria-hidden="true" />}><SpatialBoundary fallback={<div className="world-fallback" aria-hidden="true" />}><LegacyWorld /></SpatialBoundary></React.Suspense> : <div className="world" aria-hidden="true" />}
+    <div className="world" aria-hidden="true">
+      <picture className="hero-cartel" aria-hidden="true"><source media="(min-aspect-ratio: 82/100)" srcSet="/pelicula/v1/ancha-cartel.webp" width="1920" height="1080" /><img src="/pelicula/v1/alta-cartel.webp" width="1080" height="2160" alt="" fetchpriority="high" decoding="async" /></picture>
+      {worldReady && <Pelicula />}
+    </div>
     <div className="grain" aria-hidden="true" />
     <header className="topbar">
       <a className="brand" href="#inicio" onClick={(e) => { e.preventDefault(); go('inicio'); }} aria-label="Striking Motion Lab, inicio">
@@ -606,7 +609,7 @@ function App() {
         <div className="hero-spatial-layout">
           <div className="hero-spatial-copy">
             <p className="hero-overline">{hero.kicker}</p>
-            <h1 className={esEmpresas ? 'h1--largo' : undefined}>{titular.map((line, i) => <React.Fragment key={line}>{line}{i < titular.length - 1 && <br/>}</React.Fragment>)}</h1>
+            <h1 className={esEmpresas ? 'h1--largo' : undefined}>{titular.map((line, i) => <React.Fragment key={line}>{line}{i < titular.length - 1 && <>{' '}<br/></>}</React.Fragment>)}</h1>
             <p className="hero-subtitle">{CASOS[caso].subtitulo ?? hero.subtitulo}</p>
             <Filtro caso={caso} elegido={casoElegido} onElegir={elegirCaso} />
           </div>
@@ -640,7 +643,7 @@ function App() {
         <div id="service-pricing-panel" className="journey-section content-section formato" data-tramo>
           <Modalidad activa={activeService === 'individual'}>
             <article className={`format-detail-card ${esNivel ? 'format-detail-card--suya-nivel' : ''}`}>
-              <div className="format-detail-media"><img src={esNivel ? '/images/IMG_4698.webp' : fotosSesion.individual[1].src} width="738" height="907" alt="Sesión individual: el alumno golpea las manoplas que sujeta el entrenador" loading="lazy" decoding="async"/><span>Tú y yo solos · 60 minutos</span></div>
+              <div className="format-detail-media"><img src={esNivel ? '/images/cine/IMG_4698.webp' : '/images/cine/IMG_3476.webp'} width="738" height="907" alt="Sesión individual: el alumno golpea las manoplas que sujeta el entrenador" loading="lazy" decoding="async"/><span>Tú y yo solos · 60 minutos</span></div>
               <div className="format-detail-copy"><p className="eyebrow">Sesión individual</p><h3>Toda la hora, para ti.</h3><div className="format-service-price">{money(individualFormat.precio)} <span>/ sesión</span></div><p>{individualFormat.texto} Donde te venga bien en Madrid, con todo el material.</p><a className="format-detail-cta" href="#calendario" onClick={irAlCalendario}>Reservar · {money(individualFormat.precio)} <span>↗︎</span></a><small>Ahora no pagas nada. Si sigues con un plan mensual, ya cuenta como tu primera sesión y pagas solo la diferencia.</small></div>
             </article>
           </Modalidad>
@@ -680,7 +683,7 @@ function App() {
         <p className="eyebrow">Tu entrenador</p><h2>Experiencia dentro y fuera del ring.</h2>
         <p className="lead founder-intro">Soy Alex Chen. Compito en Muay Thai y K1, y esa experiencia la pongo a tu nivel: fundamentos claros, correcciones y una progresión con sentido. No necesitas experiencia ni querer competir.</p>
         <CredentialGallery items={credentialItems} />
-        <div className="founder-human"><figure><img src={image.chenAzotea} width="1289" height="981" alt="Alex Chen en una sesión con manoplas al aire libre" loading="lazy" decoding="async"/><figcaption>En una sesión, con manoplas</figcaption></figure><figure className="founder-ring"><img src={fotosSesion.competicion[0].src} width={fotosSesion.competicion[0].width} height={fotosSesion.competicion[0].height} alt="Alex Chen, con pantalón rojo, en el ring durante una competición federada FEKM" loading="lazy" decoding="async"/><figcaption>En el ring, en competición FEKM</figcaption></figure></div>
+        <div className="founder-human"><figure><img src="/images/cine/chen-azotea.webp" width="1289" height="981" alt="Alex Chen en una sesión con manoplas al aire libre" loading="lazy" decoding="async"/><figcaption>En una sesión, con manoplas</figcaption></figure><figure className="founder-ring"><img src="/images/cine/IMG_3495.webp" width="738" height="1600" alt="Alex Chen, con pantalón rojo, en el ring durante una competición federada FEKM" loading="lazy" decoding="async"/><figcaption>En el ring, en competición FEKM</figcaption></figure></div>
         <h3 className="resenas-titulo">{resenasItem.label}</h3>
         <div className="resenas-fila" role="group" aria-label="Reseñas de alumnos" tabIndex={0}>{demas.slice(0, 3).map((r) => <blockquote key={r.autor}><p>{r.texto}</p><cite>{r.autor}</cite></blockquote>)}</div>
         {resenasItem.enlace && <a className="resenas-enlace" href={resenasItem.enlace.href} target="_blank" rel="noopener noreferrer">{resenasItem.enlace.label} ↗︎</a>}
@@ -688,7 +691,7 @@ function App() {
         <Dossier item={{ label: 'Reseñas en Google', resenas: demas.slice(3) }} />
         </Opcional>
         <Opcional titulo="Mi trayectoria" texto="Competición y formación">
-        <div className="founder-human"><figure><img src={image.chenRing} width="1290" height="1146" alt="Alex Chen golpeando la pera en el gimnasio" loading="lazy" decoding="async"/><figcaption>Entrenando en el gimnasio</figcaption></figure><figure><img src={fotosSesion.competicion[1].src} width={fotosSesion.competicion[1].width} height={fotosSesion.competicion[1].height} alt="Entrenamiento con manoplas en un parque" loading="lazy" decoding="async"/><figcaption>Entrenando al aire libre</figcaption></figure></div>
+        <div className="founder-human"><figure><img src="/images/cine/chen-ring.webp" width="1290" height="1146" alt="Alex Chen golpeando la pera en el gimnasio" loading="lazy" decoding="async"/><figcaption>Entrenando en el gimnasio</figcaption></figure><figure><img src="/images/cine/IMG_3491.webp" width="738" height="1600" alt="Entrenamiento con manoplas en un parque" loading="lazy" decoding="async"/><figcaption>Entrenando al aire libre</figcaption></figure></div>
         {dossierItems.filter((item) => item.id !== 'metodo' && item.id !== 'resenas').map((item) => <Dossier item={item} key={item.id} />)}
         </Opcional>
         </div>

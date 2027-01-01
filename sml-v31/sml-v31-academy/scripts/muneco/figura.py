@@ -8,6 +8,7 @@ from mallas import laplace, normales, suaviza, tapa
 
 D = 'mpfb2/src/mpfb/data/'
 NC = 13380  # los primeros vértices son el cuerpo; el resto, ayudas para el esqueleto y la ropa
+CARA = os.environ.get('CARA') == '1'  # el de las lecciones no tiene cara; el de la película sí (cuerpo.blend)
 ALTO = 1.78
 
 
@@ -61,7 +62,8 @@ for k, w in mezcla.items():
     V = V + forma(k, N) * w
 P0 = np.stack([V[:, 0], -V[:, 2], V[:, 1]], 1) * 0.1  # metros, z arriba, mira hacia -y
 P0[:, 2] -= P0[:NC, 2].min()
-P0 *= ALTO / np.ptp(P0[:NC, 2])
+ESCALA = ALTO / np.ptp(P0[:NC, 2])
+P0 *= ESCALA
 cubo = {k[6:]: P0[np.unique([i for q in f for i in q])].mean(0) for k, f in G.items() if k.startswith('joint-')}
 R = json.load(open(D + 'rigs/standard/rig.game_engine.json'))
 W_ = json.load(open(D + 'rigs/standard/weights.game_engine.json'))['weights']
@@ -72,6 +74,17 @@ for j, b in enumerate(huesos):
     for v, w in W_[b]:
         PESO[v, j] = w
 PESO /= np.maximum(PESO.sum(1, keepdims=True), 1e-9)
+if CARA:  # facciones de peleador. Solo la cabeza: el cuerpo, los guantes y el pantalón son los mismos
+    cara = {'head/head-square': 0.15, 'chin/chin-width-incr': 0.45, 'chin/chin-bones-incr': 0.5, 'chin/chin-prominent-incr': 0.2, 'cheek/l-cheek-bones-incr': 0.5, 'cheek/r-cheek-bones-incr': 0.5,
+            'cheek/l-cheek-volume-decr': 0.35, 'cheek/r-cheek-volume-decr': 0.35, 'eyebrows/eyebrows-trans-down': 0.45, 'eyebrows/eyebrows-trans-forward': 0.5, 'nose/nose-scale-horiz-incr': 0.3, 'nose/nose-hump-incr': 0.25,
+            'mouth/mouth-lowerlip-volume-incr': 0.25, 'mouth/mouth-scale-horiz-incr': 0.2, M + 'african-male-young': 0.35, M + 'caucasian-male-young': -0.35}
+    gesto = {'eye-%s-slit': 0.22, 'eyebrows-%s-down': 0.6}
+    for k, w in gesto.items():
+        cara |= {'expression/units/caucasian/' + k % l: w for l in ('left', 'right')}
+    cara['expression/units/caucasian/mouth-compression'] = 0.25
+    d = sum(forma(k, N) * w for k, w in cara.items())
+    d = np.stack([d[:, 0], -d[:, 2], d[:, 1]], 1) * 0.1 * ESCALA
+    P0 = P0 + d * (np.clip((P0[:, 2] - 1.505) / 0.045, 0, 1) ** 2)[:, None]
 MANO = [j for b, j in hi.items() if any(b.startswith(x) for x in ('index', 'middle', 'ring', 'pinky', 'thumb'))]
 
 # ---------------------------------------------------------------- escena y esqueleto
@@ -175,14 +188,14 @@ def zona(centro, radios, semilla):
         reg = mas
 
 
-quita = zona((0, -0.16, 1.603), (0.034, 0.03, 0.0165), (0, -0.17, 1.605))
-for s, l in ((1, 'l'), (-1, 'r')):
+quita = np.zeros(NC, bool) if CARA else zona((0, -0.16, 1.603), (0.034, 0.03, 0.0165), (0, -0.17, 1.605))
+for s, l in () if CARA else ((1, 'l'), (-1, 'r')):
     c = cubo[l + '-eye']
     quita |= zona((0, -0.163, 1.619), (0.0165, 0.02, 0.0075), (s * 0.008, -0.165, 1.62))
     quita |= zona((c[0], c[1] - 0.005, c[2]), (0.027, 0.036, 0.0175), (c[0], c[1] - 0.035, c[2]))
 quita |= W[:, MANO].sum(1) > 0.35
 Q, F, W = tapa(Q, F, W, quita)
-Q = suaviza(Q, F, 6, peso=np.clip(1.25 - np.sqrt((((Q - np.array((0, -0.15, 1.63))) / np.array((0.055, 0.06, 0.075))) ** 2).sum(1)), 0, 1) ** 0.7)
+Q = Q if CARA else suaviza(Q, F, 6, peso=np.clip(1.25 - np.sqrt((((Q - np.array((0, -0.15, 1.63))) / np.array((0.055, 0.06, 0.075))) ** 2).sum(1)), 0, 1) ** 0.7)
 # el músculo, más marcado: se exagera lo que sobresale de la misma forma suavizada
 n_ = normales(Q, F)
 sale = np.clip(((Q - suaviza(Q, F, 30)) * n_).sum(1), -0.012, 0.012)
@@ -216,7 +229,8 @@ hueco = np.empty(rej.shape[:3])
 for i in np.ndindex(hueco.shape):
     p, n__, _, dd = arbol.find_nearest(Vector(rej[i]))
     hueco[i] = math.copysign(dd, (Vector(rej[i]) - p).dot(n__))
-np.savez_compressed('cabeza.npz', d=hueco, origen=rej[0, 0, 0], paso=paso)
+if not CARA:
+    np.savez_compressed('cabeza.npz', d=hueco, origen=rej[0, 0, 0], paso=paso)
 
 # ---------------------------------------------------------------- pantalón de Muay Thai: corto, ancho y abierto a los lados
 T = G['helper-tights']
@@ -451,6 +465,28 @@ m = cu.modifiers.new('Mascara', 'MASK')
 m.vertex_group = 'visible'
 m = cu.modifiers.new('Fino', 'SUBSURF')
 m.levels, m.render_levels = 1, 2
+
+if CARA:
+    def suelta(nombre, grupos):
+        fs = [f for k in grupos for f in G[k]]
+        us = np.unique([i for f in fs for i in f])
+        o = malla(nombre, P0[us], [[int(np.searchsorted(us, i)) for i in f] for f in fs])
+        o.vertex_groups.new(name='head').add(list(range(len(us))), 1, 'REPLACE')
+        con_esqueleto(o)
+        return o, P0[us]
+    o, p = suelta('Ojos', ['helper-l-eye', 'helper-r-eye'])
+    frente = np.zeros(len(p))
+    for z in (p[:, 0] > 0, p[:, 0] < 0):
+        r = p[z] - (p[z].min(0) + p[z].max(0)) / 2
+        frente[z] = -r[:, 1] / np.linalg.norm(r, axis=1)
+    o.data.attributes.new('frente', 'FLOAT', 'POINT').data.foreach_set('value', frente.astype('f'))
+    o.modifiers.new('Fino', 'SUBSURF').render_levels = 2
+    alto = {k: P0[np.unique([i for f in G[k] for i in f])][:, 2].mean() for k in G if 'eyelashes' in k}
+    print('pestañas', {k: round(float(z), 4) for k, z in alto.items()})
+    suelta('Pestanas', [k for k in alto if alto[k] > np.mean(list(alto.values()))])  # solo las de arriba: las de abajo parecen maquillaje
+    print('ojos', p.min(0).round(4), p.max(0).round(4), 'nariz', Q[np.argmin(np.where(Q[:, 2] > 1.5, Q[:, 1], 9))].round(4))
+    bpy.ops.wm.save_as_mainfile(filepath='cuerpo.blend')
+    raise SystemExit
 
 
 # ---------------------------------------------------------------- guantes: elipsoides fundidos. Ejes: u hacia los nudillos, t hacia el pulgar, p hacia la palma

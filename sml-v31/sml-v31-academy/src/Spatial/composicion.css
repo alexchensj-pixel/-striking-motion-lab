@@ -89,6 +89,8 @@
 /* ---------- Lo que se abre si interesa: filas, no cajas ---------- */
 #root #contenido .opcional { margin: 0; border: 0; border-top: 1px solid var(--hilo); border-radius: 0; background: none; }
 #root #contenido .opcional + .opcional { margin-top: 0; }
+#root #contenido .plan-comparison-placement + .opcional { margin-top: -24px; border-top: 0; } /* entre un desplegable y el siguiente, una sola línea */
+@media (max-width: 760px) { #root #contenido .plan-comparison-placement + .opcional { margin-top: -18px; } }
 #root #contenido .opcional > summary { padding: 22px 0 !important; border: 0; border-radius: 0; background: none; }
 #root #contenido .opcional > summary strong { font-size: 21px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
 #root #contenido .opcional > summary small { margin-top: 4px; color: var(--gris); font-size: 15px; }

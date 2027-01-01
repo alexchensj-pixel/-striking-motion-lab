@@ -159,3 +159,9 @@
     Content-Encoding = "gzip"
     Content-Type = "model/gltf-binary"
     Cache-Control = "public, max-age=31536000, immutable"
+
+# La película de la portada. El número de la carpeta cambia si se vuelve a rodar, así que se puede guardar para siempre.
+[[headers]]
+  for = "/pelicula/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

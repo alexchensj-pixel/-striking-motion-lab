@@ -5,6 +5,8 @@ antiguos) está en [`docs/HISTORICO.md`](docs/HISTORICO.md); el código retirado
 
 React 18 + Vite 5 + GSAP/ScrollTrigger + React Three Fiber (three 0.169) + Zustand. Despliegue en Netlify (`netlify.toml`).
 
+El fondo de la página principal es una película que avanza con el dedo. Cómo se rueda, cómo se cambia y cuándo no sale: [`scripts/pelicula/LEEME.md`](scripts/pelicula/LEEME.md).
+
 ```bash
 npm install
 npm run dev       # desarrollo (API de grupos en memoria; atajo D = panel técnico de scroll)
