@@ -9,6 +9,7 @@ const BLOQUES = [
   ['sube', '.training-experience-track, .semanas-fases, .monthly-plans-deck, .hero-resena'],
   ['portada', '.hero-spatial-copy'],
 ];
+const RECORRIDO = { texto: .28, foto: .9, cifra: .5, sube: .34, portada: .5 }; // en cuánta pantalla se coloca cada uno
 const entre = (x) => Math.min(1, Math.max(0, x));
 const arribaDe = (el) => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; }; // sin contar las transformaciones
 
@@ -22,7 +23,7 @@ export function useMovimiento(...cambios) {
       const y = window.scrollY, alto = window.innerHeight, queda = document.documentElement.scrollHeight - alto - y;
       piezas.forEach((z) => {
         const top = z.top - y;
-        const p = queda < 4 ? 1 : entre((alto * .96 - top) / (alto * (z.tipo === 'foto' ? .9 : .5)));
+        const p = queda < 4 ? 1 : entre((alto * .96 - top) / (alto * RECORRIDO[z.tipo]));
         const q = entre(-top / Math.max(1, z.alto));
         if (z.p !== p) { z.p = p; z.el.style.setProperty('--p', p.toFixed(3)); }
         if (z.q !== q) { z.q = q; z.el.style.setProperty('--q', q.toFixed(3)); }
