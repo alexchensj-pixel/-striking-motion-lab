@@ -1,0 +1,241 @@
+/* LA COMPOSICIÓN DE LA PORTADA. Misma página, mismo orden y mismo fondo 3D; aquí se decide qué manda en cada pantalla.
+   Tres reglas: 1) una sola cosa grande por bloque; 2) marco solo en lo que se toca; 3) las fotos llegan hasta el borde y se funden con el fondo.
+   Va después de sobrio.css, que pone los colores. */
+#root #contenido { --papel: #f3f4f6; --gris: #aab1bc; --hilo: rgba(255,255,255,.14); --tinta: 6,7,10; --borde: 20px; }
+
+/* ---------- Letra: tres tamaños y nada en mayúsculas ---------- */
+#root #contenido :is(h1, h2) { color: var(--papel); font-weight: 750; letter-spacing: -.045em !important; text-wrap: balance; }
+#root #contenido .hero h1 { font-size: clamp(50px, 13.6vw, 58px) !important; line-height: .96 !important; }
+#root #contenido .content-section h2 { max-width: 15ch; font-size: clamp(42px, 11.4vw, 48px) !important; line-height: 1 !important; }
+#root #contenido :is(.eyebrow, .hero-overline, .hero-console-label, .credential-gallery__proofhead > span, .semanas-fases li div > span, .training-card-time) { font-family: inherit !important; font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0 !important; line-height: 1.4; text-transform: none !important; color: var(--gris) !important; }
+#root #contenido .lead, #root #contenido .semanas-entrada { max-width: 36ch; color: #ccd1d9; font-size: 18px; line-height: 1.5; }
+
+/* ---------- Del pasillo a cada sección, sin cortes ---------- */
+#root #contenido .pricing-section { background: linear-gradient(rgba(var(--tinta),.9) calc(100% - 130px), rgba(var(--tinta),0)) !important; padding-bottom: 130px !important; }
+#root #contenido .booking-section { background: linear-gradient(rgba(var(--tinta),0), rgba(var(--tinta),.9) 120px) !important; padding-top: 120px !important; }
+#root #contenido :is(.camino, .founder-section) { background: linear-gradient(rgba(var(--tinta),0), rgba(var(--tinta),.9) 120px) !important; }
+#root #contenido .founder-section { padding-top: 120px !important; }
+
+/* ---------- Portada ---------- */
+#root #contenido .hero .filtro ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#root #contenido .hero .filtro li > a { position: relative; align-items: flex-start; min-height: 122px; padding: 16px; border: 0; border-radius: 4px; background: linear-gradient(160deg, rgba(255,255,255,.2), rgba(255,255,255,.07)); box-shadow: inset 0 1px 0 rgba(255,255,255,.34); }
+#root #contenido .hero .filtro li > a strong { display: block; font-size: 20px; line-height: 1.12; letter-spacing: -.02em; }
+#root #contenido .hero .filtro li > a small { display: block; margin-top: 6px; color: #c9ced7; font-size: 14px; }
+#root #contenido .hero .filtro li > a > i { position: absolute; right: 14px; bottom: 10px; font-size: 20px; }
+#root #contenido .hero .filtro li > a[aria-current] { background: var(--papel); box-shadow: none; }
+#root #contenido .hero .filtro li > a[aria-current] :is(strong, small), #root #contenido .hero .filtro li > a[aria-current] > i { color: #0b0d12 !important; }
+#root #contenido .hero-spatial-console { padding: 26px 0 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; backdrop-filter: none !important; }
+#root #contenido .hero-spatial-console::before { display: none; }
+#root #contenido .hero-actions .primary-cta { min-height: 62px; border-radius: 4px; font-size: 18px !important; letter-spacing: -.01em !important; text-transform: none !important; }
+#root #contenido .hero-actions .primary-cta span { font-size: clamp(16px, 4.6vw, 18px) !important; letter-spacing: -.01em !important; white-space: nowrap; }
+#root #contenido .hero-resena { display: block; margin: 30px 0 0; padding: 0; border: 0; text-decoration: none; }
+#root #contenido .hero-resena q { display: block; color: var(--papel); font-size: 27px; font-weight: 650; line-height: 1.16; letter-spacing: -.03em; text-wrap: balance; }
+#root #contenido .hero-resena small { display: inline-block; margin-top: 12px; color: var(--gris); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+#root #contenido .hero-method-link { margin-top: 8px; padding: 18px 0 !important; border: 0 !important; border-top: 1px solid var(--hilo) !important; background: none !important; }
+#root #contenido .hero-method-link strong { font-size: 17px; letter-spacing: -.01em; }
+#root #contenido .hero-method-arrow { border: 0 !important; font-size: 22px; }
+
+/* ---------- Individual o grupo ---------- */
+#root #contenido .selector { gap: 0; padding: 0; border-bottom: 1px solid var(--hilo); background: #090b0f; }
+#root #contenido .selector button { min-height: 64px; border: 0; border-radius: 0; background: none; color: #c3c8d1; }
+#root #contenido .selector button[aria-pressed="true"] { background: var(--papel); color: #0b0d12; }
+#root #contenido .selector button[aria-pressed="true"] :is(strong, span, small) { color: #0b0d12; }
+
+/* ---------- La sesión: la foto manda ---------- */
+#root #contenido .format-detail-card { overflow: visible; width: auto; max-width: none; border: 0; border-radius: 0; background: none; box-shadow: none; }
+#root #contenido .format-detail-copy { position: relative; z-index: 1; }
+#root #contenido .format-detail-copy h3 { max-width: 9ch; margin: 2px 0 0; font-family: inherit; font-size: clamp(42px, 11.4vw, 48px) !important; text-transform: none; line-height: 1; letter-spacing: -.045em; font-weight: 750; }
+#root #contenido .format-detail-copy .format-service-price { margin: 18px 0 14px; font-size: 76px; font-weight: 750; line-height: .95; letter-spacing: -.06em; }
+#root #contenido .format-detail-copy .format-service-price span { color: var(--gris); font-size: 17px; font-weight: 500; letter-spacing: 0; }
+#root #contenido .format-detail-cta { min-height: 62px; border-radius: 4px; font-size: 18px !important; letter-spacing: -.01em !important; text-transform: none !important; }
+#root #contenido .format-detail-media::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(rgba(var(--tinta),0), rgba(var(--tinta),1)); pointer-events: none; }
+#root #contenido .format-detail-media > span { display: none; }
+
+/* ---------- La sesión, paso a paso ---------- */
+#root #contenido .training-experience-card, #root #contenido .training-experience-card[data-active="true"] { border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--papel); }
+#root #contenido .training-card-image { position: relative; overflow: hidden; border-radius: 4px; }
+#root #contenido .training-card-image::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(rgba(var(--tinta),0), rgba(var(--tinta),.82)); }
+#root #contenido .training-card-number { z-index: 1; left: 14px; bottom: 6px; color: #fff !important; font-size: 76px; font-weight: 750; line-height: 1; letter-spacing: -.06em; opacity: 1; text-shadow: none; }
+#root #contenido .training-card-copy { padding: 14px 0 0; }
+#root #contenido .training-card-copy strong { color: var(--papel); font-size: 21px; line-height: 1.15; letter-spacing: -.02em; }
+#root #contenido .training-card-short { color: var(--gris); font-size: 16px; }
+#root #contenido .training-step-arrow { border-color: transparent; background: rgba(255,255,255,.1); }
+#root #contenido .training-experience-level-card { padding: 22px 0 0; border: 0; border-top: 1px solid var(--hilo); border-radius: 0; background: none; }
+#root #contenido .training-level-heading svg { display: none; }
+#root #contenido .training-level-heading h3 { margin: 0; font-size: 21px; letter-spacing: -.02em; }
+#root #contenido .training-experience-level-card p { color: #ccd1d9; font-size: 16px; }
+
+/* ---------- 8 semanas ---------- */
+#root #contenido .semanas-section h2 > span { display: block; margin-top: .12em; color: #8f98a6 !important; }
+#root #contenido .semanas-fases > li { border: 0; border-radius: 0; background: none; box-shadow: none; }
+#root #contenido .semanas-fases > li::before { display: none; }
+#root #contenido .semanas-fases img { border-radius: 4px; }
+#root #contenido .semanas-fases li > div { padding: 16px 0 0; }
+#root #contenido .semanas-fases h4 { margin: 4px 0 0; font-size: 25px; line-height: 1.1; letter-spacing: -.03em; }
+#root #contenido .semanas-logro { margin-top: 12px; padding-top: 0; border: 0; color: #ccd1d9; font-size: 16px; }
+#root #contenido .semanas-datos { display: block; margin: 44px 0 0; padding: 0; border: 0; }
+#root #contenido .dato { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.02fr); align-items: end; gap: 16px; margin: 0; padding: 0 0 22px; }
+#root #contenido .dato b { display: block; height: auto; color: var(--papel); font-weight: 750; letter-spacing: -.07em; white-space: nowrap; }
+#root #contenido .dato--sesiones b { margin-left: -.05em; font-size: 212px; line-height: .74; }
+#root #contenido .dato--precio { padding-top: 24px; border-top: 1px solid var(--hilo); }
+#root #contenido .dato--precio b { font-size: clamp(50px, 16.6vw, 66px); line-height: .8; letter-spacing: -.06em; }
+#root #contenido .dato span { margin: 0; color: var(--gris); font-size: 16px; line-height: 1.38; }
+#root #contenido .dato strong { display: block; margin-bottom: 4px; color: var(--papel); font-size: 20px; line-height: 1.15; letter-spacing: -.02em; }
+#root #contenido .semanas-datos ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+#root #contenido .semanas-datos li { display: grid; align-items: baseline; grid-template-columns: minmax(0,1fr) minmax(0,1.02fr); gap: 16px; padding: 16px 0; border: 0; border-top: 1px solid var(--hilo); color: var(--gris); font-size: 16px; line-height: 1.38; }
+#root #contenido .semanas-datos li strong { color: var(--papel); font-size: 16px; }
+#root #contenido .semanas-total { margin: 0; padding-top: 18px; border-top: 1px solid var(--hilo); color: #ccd1d9; font-size: 16px; }
+
+/* ---------- Lo que se abre si interesa: filas, no cajas ---------- */
+#root #contenido .opcional { margin: 0; border: 0; border-top: 1px solid var(--hilo); border-radius: 0; background: none; }
+#root #contenido .opcional + .opcional { margin-top: 0; }
+#root #contenido .opcional > summary { padding: 22px 0 !important; border: 0; border-radius: 0; background: none; }
+#root #contenido .opcional > summary strong { font-size: 21px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+#root #contenido .opcional > summary small { margin-top: 4px; color: var(--gris); font-size: 15px; }
+#root #contenido .opcional__contenido { padding-inline: 0; }
+
+/* ---------- Reseñas: una habla, las demás acompañan ---------- */
+#root #contenido .resenas-caso blockquote { padding: 0; border: 0; background: none; }
+#root #contenido .resenas-caso blockquote:first-child p { color: var(--papel); font-size: 22px; font-weight: 600; line-height: 1.24; letter-spacing: -.025em; }
+#root #contenido .resenas-caso blockquote + blockquote { padding-top: 24px; border-top: 1px solid var(--hilo); }
+#root #contenido .resenas-caso blockquote + blockquote p { color: #ccd1d9; font-size: 17px; }
+#root #contenido .resenas-fila blockquote { border: 0; border-radius: 4px; background: #14171d; }
+#root #contenido .cierre-caso__boton .primary-cta { min-height: 62px; border-radius: 4px; font-size: 18px !important; }
+
+#root #contenido .cierre-caso__boton .primary-cta span { font-size: 18px !important; letter-spacing: -.01em !important; text-transform: none !important; }
+#root #contenido .secondary-cta { min-height: 56px; border: 0; border-radius: 4px; background: rgba(255,255,255,.12); font-size: 17px !important; letter-spacing: -.01em !important; text-transform: none !important; }
+
+/* ---------- Precios ---------- */
+#root #contenido .tarifa { border: 0; border-radius: 0; background: none; padding: 0; }
+#root #contenido .tarifa > a { min-height: 62px; border: 0; border-radius: 4px; background: #f15a24; color: #171411; font-size: 18px; }
+#root #contenido .tarifa strong + b, #root #contenido .tarifa b { font-size: 60px; font-weight: 750; line-height: .9; letter-spacing: -.06em; }
+#root #contenido .planes-titulo { font-size: 27px; letter-spacing: -.03em; }
+
+/* Los planes: el color es la tarjeta entera, no su borde */
+#root #contenido .plan-card { --claro: #8fd0ea; --hondo: #0d2530; --vivo: #1f5d78; overflow: hidden; border: 0 !important; border-radius: 6px !important; background: linear-gradient(165deg, var(--vivo), var(--hondo) 78%) !important; }
+#root #contenido .plan-card.plan-card-striker { --claro: #ffbf78; --hondo: #2c190b; --vivo: #8a4d17; }
+#root #contenido .plan-card.plan-card-fight-iq { --claro: #c9b3ff; --hondo: #1c1430; --vivo: #543b8c; }
+#root #contenido .plan-card::before { display: none; }
+#root #contenido .plan-card :is(.plan-card-top, .plan-card-top span, .plan-card-intro, .plan-card-intro span, .plan-skill-rank, .plan-stat > span, .plan-popular-badge, .plan-feature-index) { font-family: inherit !important; font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; }
+#root #contenido .plan-card :is(.plan-card-top, .plan-card-top > span, .plan-skill-rank, .plan-feature-index) { color: var(--claro) !important; }
+#root #contenido .plan-card .plan-popular-badge { padding: 4px 9px; border: 0; border-radius: 3px; background: var(--claro); color: #15100a !important; }
+#root #contenido .plan-card h3 { color: #fff; font-family: inherit !important; font-size: 44px !important; font-weight: 750; letter-spacing: -.045em !important; line-height: 1 !important; text-transform: none !important; }
+#root #contenido .plan-card .plan-card-identity { color: rgba(255,255,255,.86); font-size: 16px !important; line-height: 1.42 !important; }
+#root #contenido .plan-card .plan-skill-panel { padding: 0 !important; border: 0 !important; background: none !important; }
+#root #contenido .plan-card .plan-skill-visual { border: 0 !important; }
+#root #contenido .plan-card .plan-skill-emblem { border: 0 !important; background: rgba(255,255,255,.14) !important; box-shadow: none !important; color: #fff !important; font-family: inherit !important; font-weight: 750; }
+#root #contenido .plan-card .plan-stat > span { color: rgba(255,255,255,.86) !important; }
+#root #contenido .plan-card .plan-stat-bars { gap: 3px; }
+#root #contenido .plan-card .plan-stat-bars i { height: 5px; border: 0 !important; border-radius: 0; background: rgba(255,255,255,.2) !important; transform: none; }
+#root #contenido .plan-card .plan-stat-bars i[data-filled="true"] { background: #fff !important; box-shadow: none; }
+#root #contenido .plan-card .plan-card-price { border-top: 0 !important; }
+#root #contenido .plan-card .plan-card-price strong { color: #fff !important; font-size: 76px !important; font-weight: 750; letter-spacing: -.065em; line-height: .95 !important; }
+#root #contenido .plan-card .plan-card-price > span { color: rgba(255,255,255,.8); font-size: 16px; }
+#root #contenido .plan-card :is(.plan-card-per-session, .plan-card-frequency) { color: rgba(255,255,255,.88); font-size: 15px !important; }
+#root #contenido .plan-card .plan-card-content { border-top: 0 !important; }
+#root #contenido .plan-card .plan-card-intro > span { color: #fff !important; }
+#root #contenido .plan-card .plan-card-intro > .plan-feature-count { color: rgba(255,255,255,.72) !important; font-weight: 500 !important; }
+#root #contenido .plan-card .plan-feature-grid { gap: 0 !important; }
+#root #contenido .plan-card .plan-feature-tile { padding: 12px 0 !important; border: 0 !important; border-top: 1px solid rgba(255,255,255,.2) !important; border-radius: 0 !important; background: none !important; }
+#root #contenido .plan-card :is(.plan-feature-mark, .plan-feature-unlock) { display: none !important; }
+#root #contenido .plan-card .plan-feature-copy strong { color: #fff; font-size: 16px !important; }
+#root #contenido .plan-card .plan-feature-copy p { color: rgba(255,255,255,.82); font-size: 15px !important; line-height: 1.4 !important; }
+#root #contenido .plan-card .plan-card-action { min-height: 60px !important; border: 0 !important; border-radius: 4px; background: var(--claro) !important; color: #0b0d12 !important; }
+#root #contenido .plan-card .plan-card-action span { color: #0b0d12 !important; font-family: inherit !important; font-size: 18px !important; font-weight: 700; letter-spacing: -.01em !important; text-transform: none !important; }
+#root #contenido .plan-card .plan-card-action svg, #root #contenido .plan-card .plan-card-action svg path { stroke: #0b0d12 !important; }
+#root #contenido .plan-card .plan-card-footnote { color: rgba(255,255,255,.76); font-size: 14px !important; }
+#root #contenido .plan-deck-nombre { border: 0; border-radius: 4px; background: #171a20; }
+#root #contenido .plan-deck-nombre[aria-pressed="true"] { background: var(--color); }
+#root #contenido .plan-deck-nombre[aria-pressed="true"] :is(strong, span) { color: #0b0d12 !important; }
+#root #contenido .plan-comparison-toggle { border: 0; font-size: 17px !important; letter-spacing: -.01em !important; }
+
+/* ---------- Entrenador ---------- */
+#root #contenido .credential-gallery > * { border: 0; background: none; box-shadow: none; }
+#root #contenido .credential-gallery .credential-gallery__proofhead { display: block; padding: 0 0 14px !important; border: 0; }
+#root #contenido .credential-gallery .credential-gallery__proofhead > strong { display: block; height: 84px; margin: 6px 0 4px; font-family: inherit !important; font-size: 104px !important; font-weight: 750 !important; line-height: 84px !important; letter-spacing: -.08em !important; }
+#root #contenido .credential-gallery .credential-gallery__item--fekm .credential-gallery__proofhead > strong { font-size: 54px !important; letter-spacing: -.07em !important; }
+#root #contenido .credential-gallery .credential-gallery__proofhead > b { display: block; font-family: inherit !important; font-size: 17px !important; letter-spacing: -.01em !important; text-transform: none; }
+#root #contenido .credential-gallery .credential-gallery__proofhead > small { display: block; margin-top: 4px; color: var(--gris); font-size: 14px !important; letter-spacing: 0 !important; }
+#root #contenido .credential-gallery__zoom { border: 0 !important; background: none !important; font-size: 14px !important; letter-spacing: 0 !important; text-transform: none !important; text-decoration: underline; text-underline-offset: 4px; }
+#root #contenido .founder-human img { border-radius: 4px; }
+#root #contenido .resenas-titulo { font-size: 27px; letter-spacing: -.03em; }
+
+/* ---------- Reserva ---------- */
+#root #contenido .resumen__opciones button { border: 0; border-radius: 4px; background: rgba(255,255,255,.08); }
+#root #contenido .resumen__opciones button[aria-pressed="true"] { background: var(--papel); }
+#root #contenido .resumen__opciones button[aria-pressed="true"] :is(strong, small) { color: #0b0d12; }
+#root #contenido .booking-calendar { padding: 0; border: 0; background: none; box-shadow: none; }
+#root #contenido .resumen { border: 0; border-radius: 4px; background: #14171d; }
+#root #contenido .sml-booking__day.is-available { border-color: transparent; background: rgba(255,255,255,.07); font-weight: 600; }
+#root #contenido .sml-booking__day.is-available > i, #root #contenido .sml-booking__legend { display: none; }
+#root #contenido .sml-booking__day.is-selected { background: var(--papel); }
+#root #contenido .sml-booking__time-list button { border-color: transparent; border-radius: 4px; background: rgba(255,255,255,.08); font-weight: 600; }
+#root #contenido .booking-grid--secondary > article { border: 0; border-radius: 4px; background: #14171d; }
+
+/* ---------- Preguntas ---------- */
+#root #contenido .faq article button { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+#root #contenido .faq article button > span { border: 0 !important; font-size: 24px; }
+
+@media (max-width: 760px) {
+  #root #contenido .content-section { padding-inline: var(--borde); }
+  #root #contenido .format-detail-card { margin-inline: calc(var(--borde) * -1); }
+  #root #contenido .format-detail-media { position: relative; height: auto; aspect-ratio: 390 / 470; border-radius: 0; }
+  #root #contenido .format-detail-media :is(img, video) { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  #root #contenido .format-detail-copy { margin-top: -118px; padding: 0 var(--borde); }
+  #root #contenido .hero-spatial-console { width: calc(100% + var(--borde) * 2) !important; max-width: none !important; box-sizing: border-box; margin: 20px calc(var(--borde) * -1) -42px !important; padding: 26px var(--borde) 64px !important; background: linear-gradient(rgba(var(--tinta),0), rgba(var(--tinta),.86) 190px) !important; }
+  /* Una foto manda y la otra la acompaña */
+  #root #contenido .founder-section > .founder-human { grid-template-columns: 1fr !important; gap: 22px !important; margin: 44px 0 56px; }
+  #root #contenido .founder-section > .founder-human figure:first-child { margin-inline: calc(var(--borde) * -1); }
+  #root #contenido .founder-section > .founder-human figure:first-child img { max-height: none !important; aspect-ratio: 1 / 1 !important; border-radius: 0; }
+  #root #contenido .founder-section > .founder-human figure:first-child figcaption { padding-inline: var(--borde); }
+  #root #contenido .founder-section > .founder-ring, #root #contenido .founder-section > .founder-human .founder-ring { width: 66%; margin-left: auto; }
+  #root .footer-complete { grid-template-columns: 1.15fr 1fr; }
+  #root .footer-complete > :is(:first-child, .footer-bottom) { grid-column: 1 / -1; }
+}
+
+#root #contenido .plan-card .plan-feature-tile { display: grid !important; grid-template-columns: 24px minmax(0,1fr) !important; gap: 4px 10px !important; align-items: start !important; min-height: 0 !important; }
+#root #contenido .plan-card .plan-feature-tile > * { grid-column: auto !important; grid-row: auto !important; }
+#root #contenido .plan-card .plan-skill-xp { display: none; }
+#root #contenido .plan-comparison-toggle > span { font-size: 24px; }
+
+@media (min-width: 761px) {
+  #root #contenido .hero h1 { font-size: clamp(56px, 6vw, 96px) !important; line-height: .94 !important; max-width: 6.8em !important; }
+  #root #contenido .hero-actions .primary-cta span { font-size: 17px !important; white-space: nowrap; }
+  #root #contenido .content-section h2 { max-width: 17ch; font-size: clamp(46px, 5.2vw, 80px) !important; line-height: .98 !important; }
+  #root #contenido .hero .filtro li > a strong { font-size: 23px; }
+  #root #contenido .hero-spatial-console { padding: 28px 28px 20px !important; background: rgba(var(--tinta),.74) !important; }
+  #root #contenido .format-detail-card { gap: 48px; align-items: stretch; }
+  #root #contenido .format-detail-media :is(img, video) { height: 100%; border-radius: 4px; }
+  #root #contenido .format-detail-media::after { display: none; }
+  #root #contenido .format-detail-copy { padding: 0 0 8px; }
+  #root #contenido .format-detail-copy h3 { font-size: clamp(46px, 5.2vw, 80px) !important; }
+  #root #contenido .format-detail-copy .format-service-price { font-size: 96px; }
+  #root #contenido .format-detail-cta { width: 100%; max-width: 420px; }
+  #root #contenido .semanas-datos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; align-items: end; margin-top: 64px; }
+  #root #contenido .dato { grid-template-columns: auto minmax(0,1fr); gap: 24px; padding-bottom: 28px; }
+  #root #contenido .dato--sesiones b { font-size: clamp(200px, 20.8vw, 300px); }
+  #root #contenido .dato--precio { padding-top: 0; border-top: 0; }
+  #root #contenido .dato--precio b { font-size: clamp(64px, 7.6vw, 110px); }
+  #root #contenido .dato span { font-size: 17px; }
+  #root #contenido .dato strong { font-size: 23px; }
+  #root #contenido .semanas-datos ul { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+  #root #contenido .semanas-total { padding-block: 18px 24px; }
+  #root #contenido .resenas-caso blockquote:first-child p { font-size: 28px; }
+  #root #contenido .resenas-caso blockquote + blockquote { padding-top: 0; border-top: 0; }
+  #root #contenido .tarifa { padding-block: 22px; border-block: 1px solid var(--hilo); }
+  #root #contenido .tarifa b { font-size: 84px; }
+  #root #contenido .tarifa > a { padding-inline: 34px; }
+  #root #contenido :is(.planes-titulo, .resenas-titulo, .subsection-title) { font-size: 36px !important; letter-spacing: -.035em; }
+  #root #contenido .plan-card { padding: 28px !important; }
+  #root #contenido .plan-card h3 { font-size: 54px !important; }
+  #root #contenido .credential-gallery .credential-gallery__proofhead > strong { height: 130px; font-size: 168px !important; line-height: 130px !important; }
+  #root #contenido .credential-gallery .credential-gallery__item--fekm .credential-gallery__proofhead > strong { font-size: 110px !important; }
+  #root #contenido .founder-section > .founder-human { grid-template-columns: 1.6fr 1fr !important; align-items: end; }
+  #root #contenido .founder-section > .founder-human figure:first-child img { height: 560px !important; max-height: none !important; }
+}
+#root #contenido .semanas-total:not(#x) { padding-bottom: 26px !important; }
+@media (max-width: 350px) {
+  #root #contenido .hero-actions .primary-cta { padding-inline: 12px !important; gap: 8px; }
+  #root #contenido .hero-actions .primary-cta span { font-size: 15px !important; }
+  #root #contenido .credential-gallery__zoom { font-size: 13px !important; white-space: nowrap; }
+}
