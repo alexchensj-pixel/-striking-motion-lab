@@ -13,7 +13,7 @@ export const CASOS = {
   },
   empresas: {
     enlace: 'empresas', nombre: 'Empresas y eventos',
-    titulo: ['Muay\u00a0Thai para tu', 'empresa o evento.'],
+    titulo: ['Muay\u00a0Thai para tu', 'empresa o\u00a0evento.'],
     subtitulo: 'Experiencias a medida en Madrid para empresas, hoteles, eventos y marcas.',
     contexto: 'Yo pongo el entrenador, el material y la coordinación. Tú pones el espacio y el público.',
   },

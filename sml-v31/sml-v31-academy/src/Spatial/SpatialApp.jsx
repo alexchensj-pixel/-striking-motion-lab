@@ -601,7 +601,7 @@ function App() {
         <div className="hero-spatial-layout">
           <div className="hero-spatial-copy">
             <p className="hero-overline">{hero.kicker}</p>
-            <h1>{titular.map((line, i) => <React.Fragment key={line}>{line}{i < titular.length - 1 && <br/>}</React.Fragment>)}</h1>
+            <h1 className={esEmpresas ? 'h1--largo' : undefined}>{titular.map((line, i) => <React.Fragment key={line}>{line}{i < titular.length - 1 && <br/>}</React.Fragment>)}</h1>
             <p className="hero-subtitle">{CASOS[caso].subtitulo ?? hero.subtitulo}</p>
             <Filtro caso={caso} elegido={casoElegido} onElegir={elegirCaso} />
           </div>
