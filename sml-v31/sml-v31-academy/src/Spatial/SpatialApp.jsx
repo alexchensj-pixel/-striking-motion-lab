@@ -34,6 +34,8 @@ import './claridad.css';
 import './caso.css';
 import './sobrio.css';
 import './composicion.css';
+import './movimiento.css';
+import { useMovimiento } from './useMovimiento.js';
 
 // Lo que no hace falta para leer ni para reservar se descarga después: el fondo 3D y el mapa de grupos.
 const LegacyWorld = React.lazy(() => import('./LegacyWorld.jsx'));
@@ -241,6 +243,7 @@ function App() {
     track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' });
   };
 
+  useMovimiento(caso, activeService);
   useEffect(() => contarVisita({ precios: '#service-pricing-panel', calendario: '#calendario' }), []);
 
   // El 3D del fondo empieza cuando la página ya ha cargado y el teléfono está libre: primero se lee y se puede reservar.
