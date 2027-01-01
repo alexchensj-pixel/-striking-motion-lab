@@ -29,6 +29,7 @@ Qué sale en cada punto de la página está en `src/Spatial/guionPelicula.js`, y
 
 - **Cuándo aparece o cuánto dura una escena:** `guionPelicula.js`. No hay que volver a montar nada.
 - **Una ilustración o un clip:** se cambia en `originales/` (con la portada de referencia, para que siga siendo el mismo). Si es un clip, después `python recorta.py isnet-anime.onnx`. Si cambia el número de dibujos, ponlo también en `LARGO` (`guionPelicula.js`).
+- **Las imágenes fijas de «El método» y «San Blas»:** salen de la película con `python scripts/pelicula/paradas.py`.
 - **Encuadre en ordenador:** los números de `coloca` en cada escena de `anime.py`.
 - **Al volver a montar, cambia el número de la carpeta** (`v4` → `v5`) en `anime.py`, en `src/Spatial/proyector.js` y en la imagen de portada de `SpatialApp.jsx`: los teléfonos guardan la anterior para siempre.
 

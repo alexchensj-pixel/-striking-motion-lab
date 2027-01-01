@@ -463,7 +463,7 @@ function App() {
         <p className="semanas-nota">Es una guía con una sesión por semana: adapto el ritmo a tu punto de partida y a cómo avances.</p>
         <div className="semanas-datos" aria-label="Qué incluyen las 8 semanas">
           <p className="dato dato--sesiones"><b>8</b><span><strong>sesiones de 60{'\u00a0'}minutos</strong>Una por semana, {activeService === 'grupos' ? '4 personas como mucho' : 'tú y yo solos'}</span></p>
-          <p className="dato dato--precio"><b>{money(activeService === 'grupos' ? groupFormat.alMes[0] : planUnDia.precio)}</b><span><strong>al mes{activeService === 'grupos' ? ', en grupo' : ''}</strong>Son dos meses. Pagas mes a mes y paras cuando quieras</span></p>
+          <p className="dato dato--precio"><b>{money(activeService === 'grupos' ? groupFormat.alMes[0] : planUnDia.precio)}</b><span><strong>al mes{activeService === 'grupos' ? ', en grupo' : ''}</strong>Son dos meses: {money(2 * (activeService === 'grupos' ? groupFormat.alMes[0] : planUnDia.precio))} en total. Pagas mes a mes y paras cuando quieras</span></p>
           <ul>
             <li><strong>Tus vídeos de cada clase</strong>Comparas el primer día y el{'\u00a0'}último</li>
             <li><strong>Todo el material</strong>Lo llevo yo</li>
@@ -597,6 +597,7 @@ function App() {
       <nav id="site-navigation" className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Navegación principal">
         {navItems.map(([id, label]) => <button key={id} type="button" aria-current={active === id ? 'location' : undefined} onClick={() => go(id)}>{label}</button>)}
         <a className="nav-metodo" href="/metodo/">Método ↗︎</a><a href="/mi-sml">Mi SML ↗︎</a>
+        <a className="nav-whatsapp" href={waLink('Hola, quiero información sobre los entrenamientos.')} target="_blank" rel="noopener noreferrer">WhatsApp · {site.whatsappVisible}</a>
       </nav>
       <a className="top-index" href={waLink('Hola, quiero información sobre los entrenamientos.')} target="_blank" rel="noopener noreferrer">WHATSAPP {site.whatsappVisible}</a>
     </header>
@@ -644,7 +645,7 @@ function App() {
           <Modalidad activa={activeService === 'individual'}>
             <article className={`format-detail-card ${esNivel ? 'format-detail-card--suya-nivel' : ''}`}>
               <div className="format-detail-media"><img src={esNivel ? '/images/cine/IMG_4698.webp' : '/images/cine/IMG_3476.webp'} width="738" height="907" alt="Sesión individual: el alumno golpea las manoplas que sujeta el entrenador" loading="lazy" decoding="async"/><span>Tú y yo solos · 60 minutos</span></div>
-              <div className="format-detail-copy"><p className="eyebrow">Sesión individual</p><h3>Toda la hora, para ti.</h3><div className="format-service-price">{money(individualFormat.precio)} <span>/ sesión</span></div><p>{individualFormat.texto} Donde te venga bien en Madrid, con todo el material.</p><a className="format-detail-cta" href="#calendario" onClick={irAlCalendario}>Reservar · {money(individualFormat.precio)} <span>↗︎</span></a><small>Ahora no pagas nada. Si sigues con un plan mensual, ya cuenta como tu primera sesión y pagas solo la diferencia.</small></div>
+              <div className="format-detail-copy"><p className="eyebrow">Sesión individual</p><h3>Toda la hora, para ti.</h3><div className="format-service-price">{money(individualFormat.precio)} <span>/ sesión</span></div><p>{individualFormat.texto} Donde te venga bien en Madrid, con todo el material.</p><a className="format-detail-cta" href="#calendario" onClick={irAlCalendario}>Reservar · {money(individualFormat.precio)} <span>↗︎</span></a><small>Ahora no pagas nada.</small></div>
             </article>
           </Modalidad>
           <Modalidad activa={activeService === 'grupos'}>
@@ -705,7 +706,7 @@ function App() {
         <p className="eyebrow">{reserva.subtitulo}</p><h2>Reserva tu primera sesión.</h2><p className="lead">Voy a tu zona de Madrid y llevo todo el material. {esNivel ? 'En una hora vemos qué corregir y por dónde seguir.' : 'No necesitas experiencia.'}</p>
         <div id="calendario" className="booking-calendar" aria-label="Calendario de disponibilidad y reservas">
           <ResumenReserva plan={planElegido} onCambiar={setPlanElegido} onGrupos={(event) => verFormato(event, 'grupos')} />
-          <div className="booking-calendar-heading"><h3>Elige día, hora y sitio.</h3></div>
+          <div className="booking-calendar-heading"><h3>Elige día, hora y sitio.</h3><p className="reserva-dudas">¿Tienes alguna duda? <a href={waLink('Hola, tengo una duda antes de reservar.')} target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp ↗︎</a></p></div>
           <Calendly conResumen conNivel={esNivel} plan={planElegido} onPlan={setPlanElegido} barrio={barrioReserva} hora={horaReserva} />
         </div>
         <div className="booking-grid booking-grid--secondary"><article><h3>¿No encuentras un{'\u00a0'}horario que te{'\u00a0'}encaje?</h3>{buscaHora

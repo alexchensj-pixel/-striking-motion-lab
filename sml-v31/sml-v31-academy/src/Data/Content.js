@@ -47,7 +47,7 @@ export const hero = {
   subtitulo: 'Empieza desde cero, sin presión y sin tener que demostrar nada a nadie.',
   entrada: 'Sesiones individuales en tu zona de Madrid y grupos reducidos de Muay Thai, boxeo y kickboxing. El material lo llevo yo.',
   sinExperiencia: '¿Nunca has entrenado? No necesitas experiencia ni estar en forma: empezamos desde tu nivel.',
-  notaReserva: '60 minutos solo contigo. Si sigues con un plan mensual, ya cuenta como tu primera sesión y pagas solo la diferencia.',
+  notaReserva: '60 minutos solo contigo. Ahora no pagas nada.',
   confianza: '3.º en la Copa de España 2025 de K1 (−57 kg) · Licencia federativa FEKM',
   // Sin uso en pantalla. Reescrito: la web no recomienda disciplina automáticamente.
   texto: 'Entrenamiento privado de deportes de contacto en Madrid.',
@@ -354,7 +354,7 @@ export const reserva = {
   despues: [
     ['Antes', 'Eliges día, hora y sitio: tu casa, un parque o donde te venga bien en Madrid. Te llega la confirmación al correo y no hay nada más que hacer. Solo trae ropa cómoda y agua.'],
     ['Durante', '60 minutos a tu ritmo. Veo cómo te mueves, trabajamos los fundamentos y te corrijo en el momento.'],
-    ['Después', 'Te digo qué mejorar y cómo seguir. Si contratas un plan mensual, esta sesión ya cuenta como la primera y pagas solo la diferencia. Con el de 4 sesiones, te quedan 3. Si no, no hay ningún compromiso.'],
+    ['Después', 'Te digo qué mejorar y cómo seguir. Si no quieres continuar, no hay ningún compromiso.'],
   ],
 };
 

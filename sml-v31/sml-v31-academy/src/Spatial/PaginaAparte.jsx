@@ -1,4 +1,5 @@
 import './method-page.css';
+import './paginas.css';
 import React from 'react';
 import { waLink } from '../Data/Content.js';
 import { RUTAS } from '../Data/Legal.js';
@@ -16,6 +17,11 @@ export const Cabecera = ({ saltar, a, reservar = '/#calendario' }) => <>
     </nav>
   </header>
 </>;
+
+// El peleador de la portada, en otra escena, y detrás el mismo pasillo (scripts/pelicula/paradas.py).
+export const Fondo = ({ escena }) => <div className="pagina-fondo" aria-hidden="true">
+  <picture><source media="(min-width: 761px)" srcSet={`/images/escenas/${escena}-ancha.webp`} width="1600" height="900" /><img src={`/images/escenas/${escena}-alta.webp`} width="900" height="1600" alt="" fetchpriority="high" decoding="async" /></picture>
+</div>;
 
 export const Pie = ({ mensaje }) => <footer className="site-footer method-page-footer">
   <a href="/">← Volver al inicio</a>

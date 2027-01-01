@@ -30,7 +30,7 @@ def cine(im,media=.27,techo=.66,vin=.42,foco=None,abre=.0):
 
 # foto: (original, dónde está la gente, para que la luz se quede ahí)
 F={'IMG_3476':('public/IMG_3476.webp',(.70,.42)),'IMG_4695':('public/images/IMG_4695.webp',(.5,.5)),'IMG_4696':('public/images/IMG_4696.webp',(.76,.5)),'IMG_4697':('public/images/IMG_4697.webp',(.55,.6)),
-'IMG_4698':('public/images/IMG_4698.webp',(.4,.58)),'IMG_4699':('public/images/IMG_4699.webp',(.62,.66)),'IMG_4700':('public/images/IMG_4700.webp',(.6,.5)),'IMG_3492':('public/IMG_3492.webp',(.66,.62)),
+'IMG_4698':('public/images/IMG_4698.webp',(.4,.58)),'IMG_4699':('public/images/IMG_4699.webp',(.62,.66)),'IMG_4700':('public/images/IMG_4700.webp',(.6,.5)),'IMG_3489':('public/IMG_3489.webp',(.5,.46)),'IMG_3492':('public/IMG_3492.webp',(.66,.62)),
 'IMG_3495':('public/IMG_3495.webp',(.5,.5)),'IMG_3491':('public/IMG_3491.webp',(.5,.66)),'exterior-poster':('src/Assets/Images/entrenamiento/exterior-poster.jpg',(.52,.6)),
 'chen-azotea':('src/Assets/Images/chen-azotea.webp',(.58,.62)),'chen-ring':('src/Assets/Images/chen-ring.webp',(.25,.5))}
 X={'chen-azotea':dict(media=.31,vin=.34,abre=.75),'IMG_4696':dict(abre=.7),'IMG_4699':dict(abre=.6),'IMG_4695':dict(abre=.3),'IMG_4700':dict(abre=.5),'IMG_3491':dict(abre=.3)}  # a contraluz: se abre la sombra
