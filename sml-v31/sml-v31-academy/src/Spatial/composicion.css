@@ -239,3 +239,7 @@
   #root #contenido .hero-actions .primary-cta span { font-size: 15px !important; }
   #root #contenido .credential-gallery__zoom { font-size: 13px !important; white-space: nowrap; }
 }
+
+/* Grupos: la confirmación ya va dentro de un recuadro, sin otro fondo; botones como los demás */
+#root #contenido :is(.gf__row, .grupos-abiertos__alta) .gf__ok { background: none; }
+#root #contenido .gf .sx__cta, #root #contenido .grupos-abiertos .sx__cta { border-radius: 4px; font-size: 17px !important; letter-spacing: -.01em !important; text-transform: none !important; }

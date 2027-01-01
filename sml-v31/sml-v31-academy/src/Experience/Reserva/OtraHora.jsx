@@ -71,7 +71,7 @@ export default function OtraHora({ onElegir }) {
       <label className="gf__f gf__f--ancho"><span>¿A qué hora te vendría bien? (opcional)</span><input value={f.nota} onChange={(e) => set('nota', e.target.value)} autoComplete="off" maxLength={200} placeholder="A partir de las 21:30, por ejemplo" /></label>
       <Persona f={f} set={set} para="Acepto que SML use mis datos para buscarme una hora. Más información en la" privado="Tus datos son privados: solo los usa SML para avisarte." />
       {err && <p className="gf__err" role="alert">{err}</p>}
-      <div className="gf__btns"><button type="submit" className="sx__cta sx__cta--lleno" disabled={envio}>{envio ? 'ENVIANDO…' : 'BÚSCAME UNA HORA'}</button>{suyas.length > 0 && <button type="button" className="gf__link" onClick={() => setNinguna(false)}>Volver a ver las horas</button>}</div>
+      <div className="gf__btns"><button type="submit" className="sx__cta sx__cta--lleno" disabled={envio}>{envio ? 'Enviando…' : 'Búscame una hora'}</button>{suyas.length > 0 && <button type="button" className="gf__link" onClick={() => setNinguna(false)}>Volver a ver las horas</button>}</div>
     </form>}
   </div>;
 }

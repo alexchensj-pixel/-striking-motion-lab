@@ -81,19 +81,19 @@ function Plaza({ plaza: { llave, clase, antes, anulada }, clases, voy, contar })
     <p className="gf__cita"><b>{mayuscula(fechaLarga(clase.fecha))}, de {clase.hora} a{'\u00a0'}{clase.fin}</b>{clase.ubicacion}{!anulada && <> · <a href={comoLlegar(clase.mapa)} target="_blank" rel="noopener noreferrer">Cómo llegar ↗︎</a></>}</p>
     {anulada && <p className="gf__err">Ese día al final no hay clase. {otros.length ? 'Elige otro y tu plaza pasa a ese día.' : 'Te aviso yo cuando haya otro grupo.'}</p>}
     {antes && !anulada && <p className="gf__err">Ha cambiado: antes era el {fechaLarga(antes.fecha)} a las {antes.hora}.</p>}
-    {!paso && !anulada && <a className="sx__cta" href={enlaceCalendario(clase.id, llave)}>GUARDAR EN MI CALENDARIO</a>}
+    {!paso && !anulada && <a className="sx__cta" href={enlaceCalendario(clase.id, llave)}>Guardar en mi calendario</a>}
     {!paso && !anulada && llave && <button type="button" className="gf__link" onClick={() => ir(otros.length ? 'dia' : 'libre')}>{otros.length ? 'Cambiar de día o dejar mi plaza libre' : 'Dejar mi plaza libre'}</button>}
     {eligiendo && <Dias titulo="¿Qué día te viene mejor?" clases={otros} elegida={nueva?.id} onElegir={(id) => { setErr(null); setElegida(id); }} voy={voy} />}
     {paso === 'libre' && <p>¿Dejas libre tu plaza del {fechaLarga(clase.fecha)}?</p>}
     {err && <p className="gf__err" role="alert">{err}</p>}
     {eligiendo && <div className="gf__btns">
-      <button type="button" className="sx__cta sx__cta--lleno" disabled={!nueva || enviando} onClick={() => enviar(nueva)}>{enviando ? 'CAMBIANDO…' : 'CAMBIAR DE DÍA'}</button>
+      <button type="button" className="sx__cta sx__cta--lleno" disabled={!nueva || enviando} onClick={() => enviar(nueva)}>{enviando ? 'Cambiando…' : 'Cambiar de día'}</button>
       <button type="button" className="gf__link" disabled={enviando} onClick={() => (anulada ? enviar(null) : ir('libre'))}>{anulada ? 'No puedo ninguno: quitar mi plaza' : 'No puedo ninguno: dejar mi plaza libre'}</button>
       {!anulada && <button type="button" className="gf__link" disabled={enviando} onClick={() => ir(null)}>Volver</button>}
     </div>}
     {anulada && !otros.length && <button type="button" className="gf__link" disabled={enviando} onClick={() => enviar(null)}>Entendido, quitarla de aquí</button>}
     {paso === 'libre' && <div className="gf__btns">
-      <button type="button" className="sx__cta sx__cta--lleno" disabled={enviando} onClick={() => enviar(null)}>{enviando ? 'ENVIANDO…' : 'SÍ, DEJARLA LIBRE'}</button>
+      <button type="button" className="sx__cta sx__cta--lleno" disabled={enviando} onClick={() => enviar(null)}>{enviando ? 'Enviando…' : 'Sí, dejarla libre'}</button>
       <button type="button" className="gf__link" disabled={enviando} onClick={() => ir(null)}>No, voy a ir</button>
     </div>}
   </div>;
@@ -152,7 +152,7 @@ export default function Apuntarse({ ubicacion, clases, onCancel }) {
       {clase && <p className="gf__nota">{grupos.precio}</p>}
       {err && <p className="gf__err" role="alert">{err}</p>}
       <div className="gf__btns">
-        {clase && <button type="submit" className="sx__cta sx__cta--lleno" disabled={envio}>{envio ? 'ENVIANDO…' : grupos.apuntarme}</button>}
+        {clase && <button type="submit" className="sx__cta sx__cta--lleno" disabled={envio}>{envio ? 'Enviando…' : grupos.apuntarme}</button>}
         <button type="button" className="gf__link" onClick={otroDia ? () => setOtroDia(false) : onCancel}>Cancelar</button>
       </div>
       {clase && <Claro titulo="Antes de apuntarte" filas={[

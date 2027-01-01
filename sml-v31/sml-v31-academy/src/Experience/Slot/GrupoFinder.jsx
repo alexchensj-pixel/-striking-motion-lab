@@ -64,7 +64,7 @@ function Formulario({ combo, zona, barrio, dia, hora, frecuenciaInicial, onDone,
       <Persona f={f} set={set} />
       {err && <p className="gf__err" role="alert">{err}</p>}
       <div className="gf__btns">
-        <button type="submit" className="sx__cta sx__cta--lleno" disabled={envio}>{envio ? 'ENVIANDO…' : propone ? grupos.proponer : combo.estado === 'completo' ? grupos.espera : grupos.unirme}</button>
+        <button type="submit" className="sx__cta sx__cta--lleno" disabled={envio}>{envio ? 'Enviando…' : propone ? grupos.proponer : combo.estado === 'completo' ? grupos.espera : grupos.unirme}</button>
         <button type="button" className="gf__link" onClick={onCancel}>Cancelar</button>
       </div>
     </form>
@@ -87,7 +87,7 @@ function Compartir({ zona, dia, hora }) {
     if (navigator.share) { try { await navigator.share({ text, url }); } catch { /* lo ha cerrado */ } return; }
     try { await navigator.clipboard.writeText(`${text} ${url}`); setCopiado(true); } catch { window.prompt('Copia este enlace:', url); }
   };
-  return <button type="button" className="sx__cta" onClick={enviar}>{copiado ? 'ENLACE COPIADO' : 'INVITAR A ALGUIEN'}</button>;
+  return <button type="button" className="sx__cta" onClick={enviar}>{copiado ? 'Enlace copiado' : 'Invitar a alguien'}</button>;
 }
 
 // `frecuencia` (opcional, 1..3): precarga el campo «Frecuencia» al proponer disponibilidad.
