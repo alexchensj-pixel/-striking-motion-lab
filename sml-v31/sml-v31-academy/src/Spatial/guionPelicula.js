@@ -26,28 +26,28 @@ export function plano(y, m) {
   const s = (y - (m.hero - H)) / H;            // 0: el final de la portada toca el borde de abajo; 1: el de arriba
   const libre = (m.camino - m.hero) / H;       // cuánta pantalla hay sin textos
   if (s < .55 || libre < .8) {
-    const larga = m.hero > H * 1.35, fin = larga ? .6 : 1e9;
-    if (y < H * fin && s < .3) return { toma: 'portada', f: 0, luz: larga ? 1 - suave(y, H * .2, H * .6) : 1 - suave(s, .05, .3), vivo: true };
-    if (s < .55 || y < m.camino) return bruma(larga ? suave(y, H * .62, H * .95) * (1 - suave(s, .34, .54)) : 0);
+    const larga = m.hero > H * 1.35, fin = larga ? .34 : 1e9;
+    if (y < H * fin && s < .3) return { toma: 'portada', f: 0, luz: larga ? 1 - suave(y, H * .06, H * .32) : 1 - suave(s, .05, .3), vivo: true };
+    if (s < .55 || y < m.camino) return bruma(larga ? suave(y, H * .36, H * .66) * (1 - suave(s, .34, .54)) : 0);
   }
   // 2 · El golpe: cuando el último texto ya se va por arriba, espera al fondo, abre la guardia y el guante llena la pantalla.
   if (s < libre + .12 && libre >= .8) {
     const k = libre / 1.6;
-    return { toma: 'golpe', f: ritmo(s, [[.55, 0], [.95 * k, 9], [1.08 * k, 13], [1.34 * k, 27], [1.56 * k, 35]]), luz: suave(s, .56, .84) * (1 - suave(s, 1.58 * k, 1.7 * k)) };
+    return { toma: 'golpe', f: ritmo(s, [[.55, 0], [.95 * k, 9], [1.08 * k, 13], [1.34 * k, 27], [1.56 * k, 35]]), luz: suave(s, .55, .72) * (1 - suave(s, 1.58 * k, 1.7 * k)) };
   }
 
   // 3 · El 8 de luz, con la patada delante. Ocupa la pantalla entera mientras pasa su bloque.
   if (m.ocho && m.ocho.alto > H * 1.3) {
     const d = (y - m.ocho.top) / H, fin = m.ocho.alto / H - 1; // entre 0 y fin, el bloque llena la pantalla
-    if (d > -.8 && d < -.46) return bruma(1 - suave(d, -.8, -.48));
-    if (d >= -.46 && d < fin + .16) return { toma: 'ocho', f: ritmo(d, [[-.46, 0], [-.02, 8], [.3, 22.5], [.5, 27], [.72, 36], [fin + .1, 52]]), luz: suave(d, -.45, -.06) * (1 - suave(d, fin - .12, fin + .14)) };
+    if (d > -.72 && d < -.46) return bruma(1 - suave(d, -.72, -.47));
+    if (d >= -.46 && d < fin + .16) return { toma: 'ocho', f: ritmo(d, [[-.46, 0], [-.16, 8], [.36, 21.6], [.42, 23.4], [.58, 28], [.74, 36], [fin + .1, 52]]), luz: suave(d, -.46, -.26) * (1 - suave(d, fin - .12, fin + .14)) };
     if (d >= fin + .16 && d < fin + .6) return bruma(suave(d, fin + .16, fin + .6)); // lo siguiente ya se lee sobre el túnel
   }
   // 4 · El saludo: a la puerta del calendario te ofrece el guante.
   if (m.reserva && m.reserva.hueco > H * .8) {
     const d = (y - (m.reserva.top - m.reserva.hueco)) / H, fin = m.reserva.hueco / H - 1; // en 0 acaba de salir por arriba el texto anterior; en fin asoma por abajo la reserva
-    if (d > -.84 && d < -.5) return bruma(1 - suave(d, -.84, -.52));
-    if (d >= -.5 && d < fin + .36) return { toma: 'saludo', f: ritmo(d, [[-.5, 0], [-.02, 1], [fin * .66, 12]]), luz: suave(d, -.48, -.1) * (1 - suave(d, fin + .08, fin + .34)), vivo: d > fin * .66 };
+    if (d > -.76 && d < -.5) return bruma(1 - suave(d, -.76, -.51));
+    if (d >= -.5 && d < fin + .36) return { toma: 'saludo', f: ritmo(d, [[-.5, 0], [.06, 1], [fin * .5, 12]]), luz: suave(d, -.5, -.26) * (1 - suave(d, fin + .08, fin + .34)), vivo: d > fin * .5 };
     if (d >= fin + .36 && d < fin + .76) return bruma(suave(d, fin + .36, fin + .76));
   }
   return bruma(suave(y, m.camino - H * .86, m.camino - H * .38));

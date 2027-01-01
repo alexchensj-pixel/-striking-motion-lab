@@ -2,7 +2,7 @@ import { LARGO, entre, plano, tunel } from './guionPelicula.js';
 
 // EL PROYECTOR. Pone en el fondo el dibujo que toca según dónde esté la página (guionPelicula.js). No es un vídeo: avanza con el dedo,
 // funciona en modo de ahorro de batería y solo tiene abiertos los fotogramas de alrededor, para no llenar la memoria del teléfono.
-const DONDE = { alta: '/pelicula/v3/', ancha: '/pelicula/v3/' }; // de pie para el teléfono, apaisada para el ordenador
+const DONDE = { alta: '/pelicula/v4/', ancha: '/pelicula/v4/' }; // de pie para el teléfono, apaisada para el ordenador
 const NEGRO = '#06070a';
 const ORDEN = ['bruma', 'golpe', 'portada', 'ocho', 'saludo']; // de dos en dos, y antes lo que antes se ve: con mala cobertura, el golpe ya está cuando llegas. Las dos últimas, solo si la persona baja
 export const APAISADA = '(min-aspect-ratio: 82/100)'; // la misma medida que usan la foto de la portada y los estilos

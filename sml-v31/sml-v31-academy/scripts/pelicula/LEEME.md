@@ -6,13 +6,13 @@ El fondo de la página principal es una película de anime que avanza con el ded
 - `golpe`: sale de la guardia y el guante llena la pantalla.
 - `ocho`: la patada delante de un 8 de luz, en «8 semanas».
 - `saludo`: te ofrece el guante antes de reservar.
-- `bruma`: el pasillo vacío y casi a oscuras que va detrás de los textos. Acaba donde empieza.
+- `bruma`: el pasillo vacío, a oscuras y sin lámparas (nada cruza las letras), que va detrás de los textos. Acaba donde empieza.
 
 Cada una existe dos veces: de pie para el teléfono (`alta-*`) y apaisada para el ordenador (`ancha-*`).
 
 ## De dónde sale
 
-Las ilustraciones y los dos clips (`originales/`) se hicieron con el generador de Canva, en la cuenta de Alex. Con ellos, `anime.py` monta las escenas: separa los dibujos de los clips (12 por segundo, como en la tele), anima la patada por capas a partir de una sola ilustración, les da la forma de cada pantalla y los guarda en `public/pelicula/v3`.
+Las ilustraciones y los dos clips (`originales/`) se hicieron con el generador de Canva, en la cuenta de Alex. Con ellos, `anime.py` monta las escenas: separa los dibujos de los clips (12 por segundo, como en la tele), anima la patada a partir de una sola ilustración (en sombra, la pierna se mueve por sus articulaciones: `pose`), dibuja el pasillo vacío, les da la forma de cada pantalla y los guarda en `public/pelicula/v4`.
 
     pip install numpy pillow opencv-python-headless     # y ffmpeg
     python anime.py alta
@@ -30,7 +30,7 @@ Qué sale en cada punto de la página está en `src/Spatial/guionPelicula.js`, y
 - **Cuándo aparece o cuánto dura una escena:** `guionPelicula.js`. No hay que volver a montar nada.
 - **Una ilustración o un clip:** se cambia en `originales/` (con la portada de referencia, para que siga siendo el mismo). Si es un clip, después `python recorta.py isnet-anime.onnx`. Si cambia el número de dibujos, ponlo también en `LARGO` (`guionPelicula.js`).
 - **Encuadre en ordenador:** los números de `coloca` en cada escena de `anime.py`.
-- **Al volver a montar, cambia el número de la carpeta** (`v3` → `v4`) en `anime.py`, en `src/Spatial/proyector.js` y en la imagen de portada de `SpatialApp.jsx`: los teléfonos guardan la anterior para siempre.
+- **Al volver a montar, cambia el número de la carpeta** (`v4` → `v5`) en `anime.py`, en `src/Spatial/proyector.js` y en la imagen de portada de `SpatialApp.jsx`: los teléfonos guardan la anterior para siempre.
 
 ## Las fotos reales
 

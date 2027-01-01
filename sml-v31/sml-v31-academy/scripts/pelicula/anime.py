@@ -1,4 +1,4 @@
-# anime.py alta|ancha [portada golpe ocho saludo bruma] : monta la película con las ilustraciones y los clips de originales/ y la deja en public/pelicula/v3
+# anime.py alta|ancha [portada golpe ocho saludo bruma] : monta la película con las ilustraciones y los clips de originales/ y la deja en public/pelicula/v4
 import sys, os, io, json, math, struct, subprocess, tempfile
 import numpy as np, cv2
 from PIL import Image, ImageFilter
@@ -91,17 +91,56 @@ def saludo(a):
 
 
 N8 = 53
+def tubo():  # el 8 entero, para rehacer el trozo que la pierna tapaba en la ilustración
+    d = lambda P, cx: np.array(P + [(2 * cx - x, y) for x, y in P[::-1]], np.float32)
+    arriba = d([(570, 112), (680, 128), (770, 190), (825, 280), (838, 365), (833, 440), (815, 510), (785, 565), (745, 612), (690, 655), (600, 692)], 570)
+    abajo = d([(600, 714), (690, 735), (760, 770), (820, 835), (862, 920), (880, 1050), (862, 1150), (800, 1260), (700, 1330), (555, 1353)], 543)
+    a = np.zeros((1920, 1080), np.uint8)
+    for L in (arriba, abajo):
+        n = len(L); u = np.linspace(0, 1, 24, endpoint=False)[:, None]; C = []
+        for k in range(n):
+            p0, p1, p2, p3 = (L[(k + j) % n] for j in (-1, 0, 1, 2)); C.append(.5 * (2 * p1 + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u ** 2 + (3 * p1 - p0 - 3 * p2 + p3) * u ** 3))
+        cv2.polylines(a, [np.concatenate(C).astype(np.int32)], True, 255, 37, cv2.LINE_AA)
+    a = a.astype(np.float32) / 255; g = np.clip(cv2.GaussianBlur(a, (0, 0), 16) * .75 + cv2.GaussianBlur(a, (0, 0), 55) * .62, 0, 1)[..., None]; a = cv2.GaussianBlur(a, (0, 0), 1)[..., None]
+    return (np.array([8, 12, 18], np.float32) + np.array([120, 158, 196], np.float32) * g) * (1 - a) + np.array([250, 252, 255], np.float32) * a
+
+
+def gira(m, c, ang, e=1, a=None):  # gira (y estira) un trozo alrededor de su articulación y lo lleva a «a»
+    a = c if a is None else a; M = cv2.getRotationMatrix2D(c, -ang, e); M[:, 2] += np.array(a) - np.array(c); return cv2.warpAffine(m, M, (1080, 1920), flags=cv2.INTER_CUBIC)
+
+
+def pose(m, u):  # su sombra mientras sube la pierna: u = 0, en el suelo; u = 1, la patada de la ilustración
+    v = lambda *y: float(np.interp(u, [0, .2, .42, .62, .8, .9, 1], y))
+    muslo, tibia, e, torso = v(72, 63, 48, 6, -26, -33, -35), v(82, 92, 112, 88, 32, 2, -23), v(1.52, 1.44, 1.3, 1.14, .98, .93, 1), v(13, 15, 14, 9, 4, 2, 0)
+    cadera, rodilla = (440., 690.), (655., 540.); corta = lambda P: cv2.fillPoly(np.zeros((1920, 1080), np.float32), [np.array(P, np.int32)], 1, cv2.LINE_AA)
+    M = m * corta([(470, 552), (560, 505), (655, 420), (655, 625), (592, 688), (520, 780), (440, 720), (430, 620)]); T = m * corta([(640, 400), (800, 300), (1079, 300), (1079, 480), (840, 540), (640, 650)])
+    C = m * (1 - corta([(470, 552), (560, 505), (700, 380), (1079, 300), (1079, 480), (840, 560), (640, 645), (594, 684), (570, 722), (520, 775), (452, 700)]))
+    cv2.line(C, (455, 540), (596, 742), 1, 62, cv2.LINE_AA); cv2.circle(C, (430, 745), 92, 1, -1, cv2.LINE_AA)
+    if u < .9: cv2.fillPoly(C, [np.array([(330, 560), (470, 540), (600, 690), (560, 760), (400, 700)], np.int32)], 1, cv2.LINE_AA)  # bajo el brazo no se ve luz
+    Y, X = np.mgrid[0:1920, 0:1080].astype(np.float32); g = np.radians(torso) * (1 - np.clip((Y - 690) / 260, 0, 1)) ; cx, cy = 400, 800; dx, dy = X - cx, Y - cy  # el tronco, más derecho
+    C = cv2.remap(C, (cx + np.cos(g) * dx + np.sin(g) * dy).astype(np.float32), (cy - np.sin(g) * dx + np.cos(g) * dy).astype(np.float32), cv2.INTER_LINEAR)
+    r = np.radians(muslo); largo = 262 * e; k = (cadera[0] + np.cos(r) * largo, cadera[1] + np.sin(r) * largo)
+    P = np.maximum(gira(M, cadera, muslo + 35, e), gira(T, rodilla, tibia + 23, 1 + (e - 1) * .8, k))
+    n = np.array([-np.sin(r), np.cos(r)]); c0, k0 = np.array(cadera), np.array(k); cv2.fillPoly(P, [np.array([c0 + n * 92, k0 + n * 62, k0 - n * 62, c0 - n * 92], np.int32)], 1, cv2.LINE_AA); cv2.circle(P, tuple(int(q) for q in k), 62, 1, -1, cv2.LINE_AA)
+    return np.clip(np.maximum(C, P), 0, 1)
+
+
 def ocho(a):  # una sola ilustración, por capas: se enciende el 8, él es una sombra, estalla la patada y llega el color
     k, forma = a; W, H = 1080, 1920; i = abre(ORI + 'ocho.webp'); m = np.asarray(Image.open(ORI + 'ocho-recorte.webp').convert('L')).astype(np.float32) / 255
     Y, X = np.mgrid[0:H, 0:W].astype(np.float32); m = np.where((m > .5) & (Y < 1745), m, np.clip(m * 2 - .6, 0, 1) * (Y < 1745))
     fondo = cv2.inpaint(np.clip(i[::2, ::2], 0, 255).astype(np.uint8), (cv2.dilate(m[::2, ::2], np.ones((7, 7))) > .05).astype(np.uint8), 4, cv2.INPAINT_TELEA); fondo = cv2.resize(fondo, (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32)
     lejos = np.clip(cv2.GaussianBlur(cv2.dilate((m > .2).astype(np.float32), np.ones((13, 13))), (0, 0), 4) * 1.6, 0, 1)[..., None]; fondo = i * (1 - lejos) + fondo * lejos
+    limpio = cv2.GaussianBlur(fondo, (0, 0), 26); fondo = fondo * (1 - lejos) + np.minimum(limpio, [34, 46, 62]) * lejos
+    dentro8 = np.maximum(((X - 570) / 312) ** 2 + ((Y - 400) / 335) ** 2 < 1, ((X - 543) / 358) ** 2 + ((Y - 1034) / 342) ** 2 < 1).astype(np.float32); dentro8 = cv2.GaussianBlur(dentro8, (0, 0), 14)[..., None]
+    rehace = lejos * dentro8 * np.clip((1395 - Y) / 60, 0, 1)[..., None]; fondo = fondo * (1 - rehace) + tubo() * rehace
     t = k; GOLPE = 23
     luz = [0, .55, .12, .0, .7, .25, .9, .6][t] if t < 8 else 1  # el tubo tarda en encenderse
     color = suave(t, GOLPE, GOLPE + 3); viene = suave(t, 6, GOLPE); queda = suave(t, GOLPE + 2, N8 - 1)
     zf = 1.03 + .04 * queda - .03 * viene; zp = (.97 + .03 * viene if t < GOLPE else 1 + .075 * math.exp(-(t - GOLPE) / 2.6)) + .035 * queda
     mueve = lambda a, z, cx, cy, dy=0: cv2.warpAffine(a, np.array([[z, 0, cx * (1 - z)], [0, z, cy * (1 - z) + dy]], np.float32), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     pie = (np.clip((Y - 1660) / 50, 0, 1) * np.exp(-((X - 390) / 130) ** 4))[..., None] * (1 - color); fondo = fondo * (1 - pie) + np.minimum(fondo.min(2, keepdims=True) * .5, 40) * pie  # su reflejo también es sombra
+    if t < GOLPE:  # los dibujos rápidos llevan estela
+        sube = lambda t: float(np.interp(t, [8, 11, 15, 18, 20, 21, 23], [0, .1, .34, .58, .76, .88, 1])); m = np.mean([pose(m, sube(t - d)) for d in ((0,) if t < 16 else (0, .18, .36, .54))], 0).astype(np.float32)
     f = mueve(fondo, zf, 540, 800) * (.05 + .95 * luz) * (1 - .25 * (t >= GOLPE) * math.exp(-(t - GOLPE) / 4))
     p = mueve(i, zp, 420, 1690); q = np.clip(mueve(m, zp, 420, 1690), 0, 1)[..., None]
     filo = np.clip(cv2.GaussianBlur(q[..., 0], (0, 0), 5) - .5, 0, .5)[..., None] * 2  # 0 en el borde, 1 dentro
@@ -122,14 +161,22 @@ def ocho(a):  # una sola ilustración, por capas: se enciende el 8, él es una s
             p1 = np.stack([cx + np.cos(ang) * (r + gr) * e, cy + np.sin(ang) * (r + gr) * e], 1); p2 = np.stack([cx + np.cos(ang) * r * e, cy + np.sin(ang) * r * e], 1); cv2.fillPoly(arco, [np.concatenate([p1, p2[::-1]]).astype(np.int32)], 255, cv2.LINE_AA)
         arco = cv2.GaussianBlur(arco, (0, 0), 1.1).astype(np.float32)[..., None] / 255 * (1 - (t - GOLPE) / 9)
         o = o + ((np.array([235, 242, 250], np.float32) if t != GOLPE else np.array([200, 16, 30], np.float32)) - o) * arco * (1 - q * .9)
+    if GOLPE - 4 < t < GOLPE: o = np.maximum(o, R((t - GOLPE + 4) / 4, 60 + t, .3) * 150 * (1 - q))
     if GOLPE + 1 < t < GOLPE + 12: o = np.maximum(o, R(1 - (t - GOLPE - 1) / 11, 60 + t, .32) * 225 * (1 - q))
     return k, escribe(o, w, h)
 
 
-def bruma(a):  # el pasillo de siempre, en gris frío
-    k, d, forma = a; i = np.asarray(Image.open(io.BytesIO(d)).convert('RGB')).astype(np.float32); l = (i * [.3, .5, .2]).sum(2, keepdims=True)
-    l = np.minimum(l, 42 + (l - 42) * .28)  # los tubos, tenues: que no tachen los titulares
-    s = io.BytesIO(); Image.fromarray(np.clip(l * [.9, .99, 1.12], 0, 255).astype(np.uint8)).save(s, 'WEBP', quality=60, method=6); return k, s.getvalue()
+def bruma(a):  # el mismo pasillo del dibujo, sin lámparas: paneles de hormigón que pasan, y nada que cruce los textos
+    k, n, forma = a; w, h = TAM[forma]; w, h = (720, 1280) if forma == 'alta' else (1280, 720); S = 2; Y, X = np.mgrid[0:h * S, 0:w * S].astype(np.float32)
+    f = h * S * (.62 if forma == 'alta' else .8); dx, dy = (X - w * S * .5) / f, (Y - h * S * .44) / f; A, T, B = (.78, 1.25, 1.0) if forma == 'alta' else (1.25, 1.0, .85)
+    zl = A / np.maximum(np.abs(dx), 1e-4); zv = np.where(dy > 0, B, T) / np.maximum(np.abs(dy), 1e-4); pared = zl < zv; z = np.minimum(zl, zv); LARGO = 2.4; s = z + k / n * LARGO  # avanza un panel por vuelta
+    alto = dy * z; ancho = dx * z; p = s / LARGO % 1; junta_ = lambda q, g: np.exp(-(np.minimum(q, 1 - q) / g) ** 2); fino = lambda g: np.maximum(g, z / f * 1.3)
+    v = np.where(pared, .62 + .1 * np.sin(alto * 5.2 + np.sign(dx)) + .06 * np.sin(p * 6.283) + .05 * np.sin(p * 18.85 + alto * 9), np.where(dy > 0, .5 + .16 * np.exp(-(ancho / .3) ** 2) + .06 * np.sin(p * 12.57 + ancho * 7), .2))
+    raya = junta_(p, fino(.008 / 1)) ; media = np.where(pared, np.exp(-((alto - .12) / fino(.012)) ** 2), np.exp(-((np.abs(ancho) - A * .55) / fino(.01)) ** 2) * (dy > 0)); v = v * (1 - .55 * np.maximum(raya, media * .7)) + .1 * np.where(pared, junta_((p + .012) % 1, fino(.005)), 0)
+    for py in (-.5, .55): v = v * (1 - .5 * pared * np.exp(-(((p - .1) * LARGO) ** 2 + (alto - py) ** 2) / .0016)) * (1 - .5 * pared * np.exp(-(((p - .9) * LARGO) ** 2 + (alto - py) ** 2) / .0016))
+    luz = np.exp(-z / 5.5) * np.clip(z / 1.3, 0, 1) ** .7 + .5 * np.exp(-((z - 7) / 4) ** 2); luz = luz * (1 - .5 * np.exp(-((np.abs(ancho) - A) / .16) ** 2) * ~pared) * np.exp(-z / 30)
+    c = np.array([5, 7, 11], np.float32) + (v * luz)[..., None] * np.array([46, 62, 86], np.float32); c = cv2.resize(c, (w, h), interpolation=cv2.INTER_AREA)
+    s = io.BytesIO(); Image.fromarray(np.clip(c, 0, 255).astype(np.uint8)).save(s, 'WEBP', quality=72, method=6); return k, s.getvalue()
 
 
 if __name__ == '__main__':
@@ -143,6 +190,4 @@ if __name__ == '__main__':
             elif x == 'saludo': L = dibujos('saludo.mp4', 40, 105); junta(f'{forma}-saludo', dict(P.imap_unordered(saludo, [((k, len(L), r, t), forma, L[0][0]) for k, (r, t) in enumerate(L)])), w, h)
             elif x == 'ocho': junta(f'{forma}-ocho', dict(P.imap_unordered(ocho, [(k, forma) for k in range(N8)])), w, h)
             elif x == 'bruma':
-                v = ORI + f'{forma}-bruma.sml'; d = open(v, 'rb').read(); n = struct.unpack('<I', d[:4])[0]; ind = json.loads(d[4:4 + n]); p = 4 + n; L = []
-                for i, b in zip(ind['i'], ind['b']): L.append((i, d[p:p + b], forma)); p += b
-                junta(f'{forma}-bruma', dict(P.imap_unordered(bruma, L)), ind['w'], ind['h'])
+                junta(f'{forma}-bruma', dict(P.imap_unordered(bruma, [(k, 48, forma) for k in range(48)])), *((720, 1280) if forma == 'alta' else (1280, 720)))

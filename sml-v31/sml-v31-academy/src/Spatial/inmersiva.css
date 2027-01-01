@@ -36,7 +36,7 @@ html[data-cine="no"] #root .world { position: absolute; } /* sin película, la f
 /* ---------- Tramos libres: aquí solo actúa él ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-cine="no"]) #root #contenido .camino { margin-top: 160svh; }
-  html:not([data-cine="no"]) #root #contenido #reserva-content { margin-top: 150svh; }
+  html:not([data-cine="no"]) #root #contenido #reserva-content { margin-top: 205svh; }
   html:not([data-cine="no"]) #root #contenido .semanas-datos { margin-top: 0; }
   /* El 8 es de luz y está en la película: aquí queda su texto, al pie, mientras el bloque pasa. El número sigue en la página para quien la escucha. */
   html:not([data-cine="no"]) #root #contenido .dato--sesiones { position: relative; display: flow-root; height: 200svh; padding: 0; border: 0; }
@@ -141,7 +141,7 @@ html[data-cine="si"][data-falta="ocho"] #root #contenido .dato--sesiones strong:
 }
 
 /* Los vídeos reales, con el mismo color que la película y que las fotos (esas ya vienen así de /images/cine/) */
-#root #contenido video { filter: saturate(.74) contrast(1.06) brightness(.84); }
+#root #contenido video { filter: saturate(.5) contrast(1.08) brightness(.78); }
 
 /* Mientras actúa el luchador, el botón flotante se aparta: vuelve con el texto */
 #root .quick-booking { transition: opacity .35s, transform .35s; }
@@ -150,4 +150,29 @@ html[data-cine="si"]:is([data-escena="golpe"], [data-escena="ocho"], [data-escen
 @media (min-width: 761px) {
   #root #contenido .selector { transition: opacity .35s; }
   html[data-cine="si"][data-escena="ocho"] #root #contenido .selector:not(:focus-within) { opacity: 0; pointer-events: none; }
+}
+
+/* ---------- Los tres titulares que mandan: después del golpe, al llegar al precio y al reservar. La letra de los rótulos de combate. ---------- */
+#root #contenido :is(.camino > h2, .precios-cabeza > h2, .booking-section > h2):not(#x):not(#y) {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif !important; font-weight: 900 !important; font-style: italic; text-transform: uppercase !important;
+  font-size: clamp(42px, 13.5vw, 66px) !important; line-height: .9 !important; letter-spacing: -.015em !important; text-wrap: balance;
+}
+#root #contenido .precios-cabeza > h2:not(#x):not(#y) { font-size: clamp(46px, 15.2vw, 76px) !important; }
+@media (min-width: 761px) {
+  #root #contenido :is(.camino > h2, .precios-cabeza > h2, .booking-section > h2):not(#x):not(#y) { font-size: clamp(72px, 8.2vw, 148px) !important; }
+}
+
+/* ---------- Sin huecos muertos entre bloques ---------- */
+@media (max-width: 760px) {
+  #root #contenido .pricing-section { padding-bottom: 64px !important; }
+  #root #contenido .founder-section { padding-top: 72px !important; }
+}
+/* En la tarjeta más corta, el sitio que sobra se reparte en la lista y no queda al pie */
+#root #contenido .plan-card .plan-card-content { display: flex; flex: 1 1 auto; flex-direction: column; }
+#root #contenido .plan-card .plan-card-content > ul { display: flex; flex: 1 1 auto; flex-direction: column; justify-content: space-around; }
+
+/* Los documentos, a un tamaño en el que se reconocen */
+@media (max-width: 760px) {
+  #root #contenido .credential-gallery__open { height: auto !important; padding: 0 0 34px !important; }
+  #root #contenido .credential-gallery__open img { width: 100% !important; height: auto !important; aspect-ratio: 900 / 683; object-fit: cover; object-position: 50% 0; }
 }
