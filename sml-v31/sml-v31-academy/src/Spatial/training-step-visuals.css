@@ -580,3 +580,34 @@
 /* Crisp white diagonal arrow — never render an emoji glyph in the reservation CTA. */
 .training-experience-reserve .training-reserve-arrow { display:block; flex:0 0 20px; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
 @media (max-width:700px) { .training-experience-reserve .training-reserve-arrow { flex-basis:18px; width:18px; height:18px; } }
+
+
+/* La sesión individual: tabla de fases, explicación de la foto elegida, niveles y primera sesión */
+#root #contenido .training-resumen h3, #root #contenido .training-adaptado > h3, #root #contenido .training-primera h3 { margin: 0 0 12px; color: #f5f5f2; font-size: 22px; letter-spacing: -.02em; }
+.training-resumen { max-width: 720px; margin: 0 0 30px; }
+.training-resumen table { width: 100%; border-collapse: collapse; }
+.training-resumen thead th { padding: 0 0 8px; border-bottom: 1px solid rgba(255,255,255,.28); color: #aab1bc; font-size: 13px; font-weight: 600; text-align: left; }
+.training-resumen thead th:last-child, .training-resumen td { padding-left: 12px; text-align: right; white-space: nowrap; }
+.training-resumen tbody :is(th, td) { padding-block: 11px; border-bottom: 1px solid rgba(255,255,255,.13); color: #f3f4f6; font-size: 15px; font-weight: 500; line-height: 1.35; vertical-align: top; }
+.training-resumen tbody th { text-align: left; }
+.training-resumen tbody b { color: #aab1bc; font-variant-numeric: tabular-nums; }
+.training-resumen tr[data-clave] b { color: #ffd21e; }
+.training-resumen tr[data-clave] :is(th, td) { font-weight: 750; }
+
+#root #contenido .training-experience-detail { max-width: 720px; box-sizing: border-box; margin: 4px 0 0; }
+#root #contenido .training-experience-detail :is(p, li) { color: #e4e7ec; font-size: 16px; line-height: 1.55; opacity: 1; }
+#root #contenido .training-experience-detail ul { margin: 10px 0; padding-left: 1.2rem; }
+
+.training-adaptado { max-width: 900px; margin: 36px 0 0; }
+#root #contenido .training-adaptado h4 { margin: 0 0 8px; color: #f3f4f6; font-size: 19px; letter-spacing: -.02em; }
+#root #contenido .training-adaptado > p { margin: 20px 0 0; color: #f3f4f6; font-size: 17px; font-weight: 700; line-height: 1.45; }
+
+.training-primera { --carbon: #0d0e17; --rojo: #dd1f2a; --juego: "Jersey 10", "Barlow Condensed", Impact, sans-serif; max-width: 460px; box-sizing: border-box; margin: 36px 0 0; padding: 22px 18px 26px; border: 2px solid rgba(255,255,255,.22); border-radius: 12px; background: #0d0e17; text-align: center; }
+#root #contenido .training-primera p { margin: 0; color: #e4e7ec; font-size: 15px; line-height: 1.4; }
+#root #contenido .training-primera p.training-primera__precio { margin: 0 0 2px; color: #ffd21e; font: 400 60px/.95 var(--juego); }
+#root #contenido .training-primera a { margin-top: 18px; }
+#root #contenido .training-primera a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#root #contenido .training-primera + .training-experience-note { display: block !important; max-width: 460px; margin: 16px 0 28px; color: #c9ced7; font-size: 13.5px; } /* en móvil una regla anterior la ocultaba */
+#root #contenido .training-experience-detail ul { list-style: disc; }
+@media (max-width: 700px) { #root #contenido .training-adaptado .training-experience-levels { grid-template-columns: minmax(0,1fr) !important; gap: 14px !important; } } /* en el móvil, una debajo de otra: en dos columnas quedaba apretado */
+#root #contenido .training-experience-detail h3 { display: block; margin: 0 0 8px; color: #f5f5f2; font-size: 17px; letter-spacing: -.01em; } /* en ordenador se ven varias fotos: así se sabe de cuál habla */

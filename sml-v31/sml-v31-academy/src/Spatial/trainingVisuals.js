@@ -1,4 +1,4 @@
-// Siete fotografías reales del material de entrenamiento. Una distinta por fase.
+// Siete fotografías reales del material de entrenamiento. Una distinta por fase (la 5, clinch, solo se usa en grupos).
 const phasePhotos = [
   { src: '/images/cine/IMG_4695.webp', alt: 'Preparación del material y ajuste de guantes antes de entrenar', caption: 'Preparación y movilidad' },
   { src: '/images/cine/IMG_4696.webp', alt: 'Trabajo de boxeo con compañero y manoplas al aire libre', caption: 'Primer contacto con el boxeo' },

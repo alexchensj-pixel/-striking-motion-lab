@@ -54,8 +54,18 @@ const trainingSteps = [
   { time: '03–05', minutes: '3–5 MIN APROX.', title: 'Bloque final de resistencia', short: 'Cerramos con ritmo y potencia.', detail: 'Una secuencia para trabajar ritmo, velocidad y potencia:', exercises: ['10 patadas con cada pierna', '20 golpes rectos (1-2)', '20 crochets', '5 patadas con cada pierna'], closing: 'Primero buscamos velocidad y ritmo, con poca fuerza. En las patadas finales aumentamos la intensidad y buscamos potencia.' },
 ];
 
+// La sesión individual, con el texto del entrenador tal cual. `foto` es el número de la foto en trainingVisuals.js.
+const fasesIndividual = [
+  { foto: 0, tiempo: '3–5 min', title: 'Calentamiento y movilidad', explica: 'Preparación física general y movilidad para comenzar el entrenamiento.' },
+  { foto: 1, tiempo: '8–12 min', title: 'Activación técnica con boxeo', explica: 'Primer contacto con los guantes. Normalmente comenzamos con el uno-dos. Los rounds suelen durar entre 2 y 3 minutos, según la condición física.' },
+  { foto: 2, tiempo: '10–15 min', title: 'Desarrollo de golpes y movimientos', explica: 'Incorporamos progresivamente golpes de puño, patadas y combinaciones que conectan el tren superior y el inferior.' },
+  { foto: 3, tiempo: '10–15 min', title: 'Trabajo técnico y correcciones', clave: true, explica: 'Trabajamos postura, mecánica, rotación corporal, combinaciones, defensas y respuestas. El contenido depende de lo que necesites mejorar.' },
+  { foto: 4, tiempo: '15–25 min', title: 'Trabajo con paos', clave: true, explica: 'Entrenamos directamente conmigo. Marco las acciones, recibo tus golpes y adapto el ritmo y el contacto. Habitualmente realizamos entre 3 y 5 rounds.' },
+  { foto: 6, tiempo: '3–5 min', title: 'Bloque final de resistencia', explica: 'Una secuencia específica:', ejercicios: ['10 patadas con cada pierna.', '20 golpes rectos (1-2).', '20 crochets.', '5 patadas con cada pierna.'], cierre: 'Primero buscamos velocidad y ritmo con poca fuerza. En las últimas patadas aumentamos la intensidad y buscamos potencia.' },
+];
+
 function TrainingStepCard({ step, index, active, onSelect }) {
-  const visual = trainingStepVisual(index);
+  const visual = trainingStepVisual(step.foto ?? index);
   return (
     <button
       type="button"
@@ -68,9 +78,9 @@ function TrainingStepCard({ step, index, active, onSelect }) {
         <span className="training-card-number">{String(index + 1).padStart(2, '0')}</span>
       </span>
       <span className="training-card-copy">
-        <span className="training-card-time">{step.time === 'VARIABLE' ? 'Variable' : step.time.replace(/\b0(\d)/g, '$1') + ' min'}</span>
+        <span className="training-card-time">{step.tiempo ?? (step.time === 'VARIABLE' ? 'Variable' : step.time.replace(/\b0(\d)/g, '$1') + ' min')}</span>
         <strong>{step.title}</strong>
-        <span className="training-card-short">{step.short}</span>
+        {step.short && <span className="training-card-short">{step.short}</span>}
       </span>
     </button>
   );
@@ -238,11 +248,14 @@ function App() {
   const [worldReady, setWorldReady] = useState(false);
   const [trainingStepIndex, setTrainingStepIndex] = useState(0);
   const trainingTrackRef = useRef(null);
+  const saltoRef = useRef(0); // mientras el carrusel se mueve solo, no decide qué foto está elegida
   const [diasSemana, setDiasSemana] = useState(2);
+  useEffect(() => { setTrainingStepIndex(0); trainingTrackRef.current?.scrollTo({ left: 0, behavior: 'instant' }); }, [activeService]);
   const goToTrainingStep = (index) => {
     const track = trainingTrackRef.current;
     const card = track?.children?.[index];
     if (!track || !card) return;
+    saltoRef.current = Date.now();
     setTrainingStepIndex(index);
     track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' });
   };
@@ -277,7 +290,7 @@ function App() {
 
   useEffect(() => {
     // El botón flotante sobra cuando ya se ve otro de reservar, los precios, los horarios (el calendario o los grupos), los packs o el bloque de empresas.
-    const nodos = ['#inicio', '.camino', '.cierre-caso', '.tarifas', '#reserva-content', '#calendario', '.booking-grid--secondary', '#grupos-abiertos', '#packs', '#empresas', '.format-detail-cta', '.monthly-plans-deck'].flatMap((s) => [...document.querySelectorAll(s)]);
+    const nodos = ['#inicio', '.camino', '.cierre-caso', '.tarifas', '#reserva-content', '#calendario', '.booking-grid--secondary', '#grupos-abiertos', '#packs', '#empresas', '.format-detail-cta', '.monthly-plans-deck', '.training-experience'].flatMap((s) => [...document.querySelectorAll(s)]);
     if (!('IntersectionObserver' in window)) { setReservaALaVista(false); return undefined; }
     const enPantalla = new Set();
     const observer = new IntersectionObserver((entries) => {
@@ -423,36 +436,75 @@ function App() {
   const planesEnOrden = esNivel ? [...monthlyPlans.slice(1), monthlyPlans[0]] : monthlyPlans; // a quien ya entrena, primero Striker y Fight IQ
 
   // Las piezas del recorrido. Cada una existe una vez: lo que cambia con el caso es su sitio y si va abierta.
+  const individual = activeService !== 'grupos';
+  const fases = individual ? fasesIndividual : trainingSteps;
+  const fase = Math.min(trainingStepIndex, fases.length - 1);
+  const dos = (n) => String(n).padStart(2, '0');
   const sesionPorDentro = (
         <section className="training-experience" aria-labelledby="training-experience-title">
           <div className="training-experience-heading">
-            <p className="eyebrow">{activeService === 'grupos' ? 'Clase en grupo' : 'Entrenamiento individual'} · 60 min</p>
-            <h2 id="training-experience-title">{esNivel ? 'La experiencia de entrenamiento' : 'Así es tu primera sesión, paso a paso.'}</h2>
-            <p className="lead">{esNivel ? 'Una sesión guiada, adaptada a tu nivel y a tus objetivos.' : 'De cero a aprender a golpear, con todo guiado.'} Estos son los momentos que pueden formar parte del entrenamiento.</p>
+            <p className="eyebrow">{individual ? 'La experiencia de entrenamiento' : 'Clase en grupo · 60 min'}</p>
+            <h2 id="training-experience-title">{individual ? '60 minutos para aprender a golpear.' : esNivel ? 'La experiencia de entrenamiento' : 'Así es tu primera sesión, paso a paso.'}</h2>
+            <p className="lead">{individual
+              ? 'Una sesión individual guiada por el entrenador, adaptada a tu nivel y a tus objetivos. No necesitas experiencia previa: aprenderás progresivamente, practicarás conmigo y recibirás correcciones durante todo el entrenamiento.'
+              : <>{esNivel ? 'Una sesión guiada, adaptada a tu nivel y a tus objetivos.' : 'De cero a aprender a golpear, con todo guiado.'} Estos son los momentos que pueden formar parte del entrenamiento.</>}</p>
           </div>
-          <div ref={trainingTrackRef} className="training-experience-track" role="group" aria-label="Momentos de una sesión" onScroll={(event) => { const track = event.currentTarget; let nearest = 0; let distance = Infinity; Array.from(track.children).forEach((card, index) => { const nextDistance = Math.abs(card.offsetLeft - track.offsetLeft - track.scrollLeft); if (nextDistance < distance) { distance = nextDistance; nearest = index; } }); if (nearest !== trainingStepIndex) setTrainingStepIndex(nearest); }}>
-            {trainingSteps.map((step, index) => (
+          {individual && <div className="training-resumen">
+            <h3>Así se desarrolla tu entrenamiento</h3>
+            <table>
+              <thead><tr><th scope="col">Fase</th><th scope="col">Tiempo estimado</th></tr></thead>
+              <tbody>{fasesIndividual.map((f, i) => <tr key={f.title} data-clave={f.clave || undefined}><th scope="row"><b>{dos(i + 1)}.</b> {f.title}</th><td>{f.tiempo}</td></tr>)}</tbody>
+            </table>
+          </div>}
+          <div ref={trainingTrackRef} className="training-experience-track" role="group" aria-label="Momentos de una sesión" onScroll={(event) => { if (Date.now() - saltoRef.current < 900) return; const track = event.currentTarget; let nearest = 0; let distance = Infinity; Array.from(track.children).forEach((card, index) => { const nextDistance = Math.abs(card.offsetLeft - track.offsetLeft - track.scrollLeft); if (nextDistance < distance) { distance = nextDistance; nearest = index; } }); if (nearest !== trainingStepIndex) setTrainingStepIndex(nearest); }}>
+            {fases.map((step, index) => (
               <TrainingStepCard
-                key={step.time + step.title}
+                key={step.title}
                 step={step}
                 index={index}
-                active={trainingStepIndex === index}
+                active={fase === index}
                 onSelect={() => goToTrainingStep(index)}
               />
             ))}
           </div>
           <div className="training-experience-controls" aria-label="Navegación por las fases del entrenamiento">
-            <button type="button" className="training-step-arrow" aria-label="Fase anterior" disabled={trainingStepIndex === 0} onClick={() => goToTrainingStep(Math.max(0, trainingStepIndex - 1))}>‹</button>
+            <button type="button" className="training-step-arrow" aria-label="Fase anterior" disabled={fase === 0} onClick={() => goToTrainingStep(Math.max(0, fase - 1))}>‹</button>
             <div className="training-step-dots">
-              {trainingSteps.map((step, index) => <button key={step.time + step.title} type="button" className="training-step-dot" data-active={trainingStepIndex === index} aria-label={`Ir a fase ${index + 1}: ${step.title}`} aria-current={trainingStepIndex === index ? 'step' : undefined} onClick={() => goToTrainingStep(index)} />)}
+              {fases.map((step, index) => <button key={step.title} type="button" className="training-step-dot" data-active={fase === index} aria-label={`Ir a fase ${index + 1}: ${step.title}`} aria-current={fase === index ? 'step' : undefined} onClick={() => goToTrainingStep(index)} />)}
             </div>
-            <button type="button" className="training-step-arrow" aria-label="Fase siguiente" disabled={trainingStepIndex === trainingSteps.length - 1} onClick={() => goToTrainingStep(Math.min(trainingSteps.length - 1, trainingStepIndex + 1))}>›</button>
+            <button type="button" className="training-step-arrow" aria-label="Fase siguiente" disabled={fase === fases.length - 1} onClick={() => goToTrainingStep(Math.min(fases.length - 1, fase + 1))}>›</button>
           </div>
-          <p className="training-experience-note">Los tiempos son estimaciones orientativas, no bloques cerrados. La distribución y el contenido cambian según tu nivel, condición física y objetivos.</p>
-          <div className="training-experience-levels">
-            <div className="training-experience-level-card" hidden={esNivel}><div className="training-level-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><path d="M4.5 20v-1.6a5.8 5.8 0 0 1 5.8-5.8h3.4a5.8 5.8 0 0 1 5.8 5.8V20z"/></svg><h3>Si empiezas desde cero</h3></div><p>Construimos la base progresivamente. Aprendes a colocarte, mantener la guardia y ejecutar los primeros movimientos.</p></div>
-            <div className="training-experience-level-card" hidden={!esNivel}><div className="training-level-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6h4v6M10 20V9h4v11m2 0V4h4v16"/></svg><h3>Si ya tienes experiencia</h3></div><p>Profundizamos en combinaciones, defensas, esquivas, bloqueos, contraataques y situaciones técnicas más complejas.</p></div>
-          </div>
+          {individual ? <>
+            <div className="training-experience-detail" aria-live="polite">
+              {fasesIndividual.map((f, i) => <div key={f.title} hidden={i !== fase}>
+                <h3>{dos(i + 1)}. {f.title}</h3>
+                <p>{f.explica}</p>
+                {f.ejercicios && <ul>{f.ejercicios.map((e) => <li key={e}>{e}</li>)}</ul>}
+                {f.cierre && <p>{f.cierre}</p>}
+              </div>)}
+            </div>
+            <div className="training-adaptado">
+              <h3>Un entrenamiento adaptado a ti</h3>
+              <div className="training-experience-levels">
+                <div className="training-experience-level-card"><h4>Si empiezas desde cero</h4><p>Construimos primero los fundamentos y avanzamos cuando asimilas cada movimiento.</p></div>
+                <div className="training-experience-level-card"><h4>Si ya tienes experiencia</h4><p>Profundizamos en combinaciones, defensas, esquivas, bloqueos, contraataques y situaciones técnicas más complejas.</p></div>
+              </div>
+              <p>No sigues una rutina genérica. Aprendes a tu ritmo, con un entrenador que trabaja contigo.</p>
+            </div>
+            <div className="training-primera">
+              <h3>Tu primera sesión</h3>
+              <p className="training-primera__precio">{money(existingPlans.find((plan) => plan.id === '1-1').precio)}</p>
+              <p>Entrenamiento individual · Material incluido</p>
+              <a className="portada__accion" href="#calendario" onClick={irAlCalendario}><b aria-hidden="true">A</b><span>Reservar mi primera sesión</span></a>
+            </div>
+            <p className="training-experience-note">Los tiempos son estimaciones orientativas. La distribución y el contenido pueden variar según el nivel, la condición física y los objetivos de cada persona.</p>
+          </> : <>
+            <p className="training-experience-note">Los tiempos son estimaciones orientativas, no bloques cerrados. La distribución y el contenido cambian según tu nivel, condición física y objetivos.</p>
+            <div className="training-experience-levels">
+              <div className="training-experience-level-card" hidden={esNivel}><div className="training-level-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><path d="M4.5 20v-1.6a5.8 5.8 0 0 1 5.8-5.8h3.4a5.8 5.8 0 0 1 5.8 5.8V20z"/></svg><h3>Si empiezas desde cero</h3></div><p>Construimos la base progresivamente. Aprendes a colocarte, mantener la guardia y ejecutar los primeros movimientos.</p></div>
+              <div className="training-experience-level-card" hidden={!esNivel}><div className="training-level-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6h4v6M10 20V9h4v11m2 0V4h4v16"/></svg><h3>Si ya tienes experiencia</h3></div><p>Profundizamos en combinaciones, defensas, esquivas, bloqueos, contraataques y situaciones técnicas más complejas.</p></div>
+            </div>
+          </>}
         </section>
   );
   const ochoSemanas = <>
