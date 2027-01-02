@@ -1,0 +1,277 @@
+/* Mejoras de SML Academy. El diseño es el de academia.css; aquí van solo las piezas nuevas, hechas con sus mismos colores, letras y marcos. */
+.academy{--ac-hand:"Patrick Hand","Segoe Print",cursive;--ac-brush:"Caveat Brush","Patrick Hand",cursive;--ac-bad:#ff6b6b;--ac-good:#5fd08f}
+.academy button:disabled{opacity:.45;cursor:default}
+.academy .academy__timeractions [aria-pressed="true"]{background:var(--ac-orange);border-color:var(--ac-orange)}
+.academy__asideitem span{color:#8f9094}
+
+/* Títulos: un poco más de aire entre líneas, para que las letras y las tildes no se pisen */
+.academy__programhero h1{line-height:.88}
+.academy__featurecopy h2{line-height:.96}
+.academy__disciplinehead h2{font-family:var(--ac-display);font-weight:800;font-size:clamp(60px,7vw,92px);line-height:.96;letter-spacing:-.01em}
+@media(max-width:760px){.academy__disciplinehead h2{font-size:68px}}
+
+/* Temario: los días de cada semana y por dónde vas */
+.academy__goal{margin-top:10px!important}
+.academy__goal strong{color:var(--ac-ink);font-weight:600}
+.academy__day{margin:16px 0 2px;color:var(--ac-orange);font-family:var(--ac-mono);font-size:10px;letter-spacing:.12em}
+.academy__lessons>div:first-child .academy__day{margin-top:6px}
+.academy__lessons .academy__lessonrow{border-bottom:1px solid rgba(255,255,255,.075)}
+.academy__lessonrow.is-next .academy__check{border-color:var(--ac-orange);color:var(--ac-orange)}
+.academy__lessonrow.is-next .academy__lessonmeta{color:var(--ac-orange)}
+.academy__programhero .academy__heroactions{margin-top:26px}
+.academy .academy__lessonrow .academy__lessonmeta{white-space:nowrap}
+
+/* La lección se lee: todos sus apartados con la misma letra en el título y el texto a todo lo ancho */
+.academy__lessonmain .academy__lessonstage{margin:0 0 14px;padding:0}
+.academy__lessonmain .academy__lessonstage h2{margin:0;font-family:var(--ac-display);font-size:36px;font-weight:800;letter-spacing:0;line-height:1}
+.academy__lessonmain .academy__stageintro{margin-top:8px;font-size:15px;line-height:1.65}
+.academy__lessontext>p,.academy__apply .academy__practice p,.academy__demotext>p:not(.academy__eyebrow){max-width:70ch;margin:0 0 14px;color:#cecec9;font-size:16px;line-height:1.7}
+.academy__lessontext>p:last-child{margin-bottom:0}
+:is(.academy__lessontext,.academy__correct) p :is(strong,b){color:var(--ac-ink);font-weight:650}
+.academy__apply h3{margin:30px 0 10px;font-size:20px;line-height:1.25;letter-spacing:-.02em}
+.academy .academy__points{display:grid;gap:10px;max-width:70ch;margin:0;padding:0;list-style:none;color:#cecec9;font-size:16px;line-height:1.6}
+.academy__points li{position:relative;padding-left:20px}
+.academy__points li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--ac-orange)}
+.academy__callout .academy__points{margin-top:10px;font-size:15px}
+.academy__lessonmain .academy__callout p{font-size:15px;line-height:1.65}
+.academy__lessontext>.academy__callout{margin:20px 0 0}
+.academy__lessonmain .academy__callout>strong,.academy .academy__watch strong{display:block;font-size:12px;letter-spacing:.05em;line-height:1.5}
+.academy__lessonmain .academy__callout--key>strong{font-size:13px}
+
+/* Un ejercicio: el texto y sus pasos, y al lado el vídeo como apoyo */
+.academy__demo{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;min-width:0;padding-top:30px}
+.academy__demo+.academy__demo{margin-top:34px;border-top:1px solid var(--ac-line)}
+.academy__demotext,.academy__demovideo{min-width:0}
+.academy__demotext .academy__eyebrow{margin-bottom:6px;color:var(--ac-orange);font-size:12px}
+.academy__demotext h3{margin:0 0 10px;font-family:var(--ac-display);font-size:30px;font-weight:800;line-height:1}
+.academy__steps{display:grid;gap:24px;margin:24px 0 0;padding:0;list-style:none}
+.academy__steps li{padding-top:20px;border-top:1px solid var(--ac-line)}
+.academy__stephead{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.academy__stephead img{display:block;width:96px;height:96px;object-fit:cover;border:1px solid rgba(221,31,42,.22);background:#08090a}
+.academy__stephead b{color:var(--ac-orange);font-family:var(--ac-mono);font-size:13px;font-weight:500}
+.academy__stephead h4{margin:2px 0 4px;font-size:18px;font-weight:650;line-height:1.25;letter-spacing:-.01em}
+.academy__stephead button,.academy__backstep{min-height:36px;padding:0;border:0;background:none;color:#c8c7c2;font-family:var(--ac-mono);font-size:13px;letter-spacing:.02em;text-decoration:underline;text-decoration-color:var(--ac-orange);text-underline-offset:4px}
+.academy__steps li>p{max-width:70ch;margin:12px 0 0;color:#cecec9;font-size:16px;line-height:1.65}
+.academy__steps li.is-current .academy__stephead img{border-color:var(--ac-orange);box-shadow:0 0 0 1px var(--ac-orange)}
+.academy__watch{margin-bottom:14px;padding:16px;border:1px solid rgba(221,31,42,.22);background:var(--ac-panel)}
+.academy__watch strong{font-family:var(--ac-mono);font-weight:500;text-transform:uppercase;color:var(--ac-orange)}
+.academy__watch .academy__points{margin-top:12px;gap:8px;font-size:15px;line-height:1.5}
+.academy__demovideo .academy__videoplace{display:block;aspect-ratio:auto;margin:0;overflow:visible;border:1px solid rgba(221,31,42,.22);background:#08090a}
+.academy__demovideo .academy__video{display:block;width:100%;height:auto}
+.academy__demovideo .academy__timerlabels{margin:0;padding:8px 0}
+.academy__demovideo .academy__timerlabels span{text-transform:uppercase}
+.academy__stepnow{margin:12px 0 0;color:#c8c7c2;font-size:15px;line-height:1.55}
+.academy__stepnow button{border:0;padding:4px 0;background:none;color:var(--ac-ink);text-decoration:underline;text-decoration-color:var(--ac-orange)}
+.academy__timerlabels,.academy__timerlabels button{font-size:11px}
+.academy__timerlabels button{min-height:32px;padding:0;color:#c8c7c2;text-decoration-color:var(--ac-orange);text-underline-offset:4px}
+
+/* Aplicación práctica: a un lado qué haces y al otro el reloj, con cada ronda explicada */
+.academy__apply .academy__practice{margin-top:30px;padding:0;border:0}.academy__apply .academy__practice h3{margin-top:0}
+.academy__apply .academy__practice>div:first-child>p:last-child{margin-bottom:0;font-size:15px}
+.academy__fix{margin-top:8px!important}
+.academy__selfcheck>.academy__callout{margin:0 0 14px}
+.academy__levelask{margin:0 0 12px;color:#cecec9;font-size:15px}
+.academy .academy__selfcheckoptions label{font-size:14px}.academy .academy__practiceLog p{font-size:13px}
+
+/* El error y la corrección */
+.academy__correct{padding:28px 0 30px;border-bottom:1px solid var(--ac-line)}
+.academy__correct .academy__lessonstage{margin-bottom:16px}
+.academy__correct h2{margin:0 0 8px;font-family:var(--ac-display);font-size:34px;font-weight:800;line-height:.98}
+.academy__compare .academy__videoplace{aspect-ratio:auto;display:block}
+.academy__compare video{display:block;width:100%;height:auto;cursor:pointer}
+.academy__compare figcaption{display:flex;width:100%;max-width:none;margin:0;align-items:center;justify-content:space-between;gap:12px;padding:4px 14px;color:#c8c4bc}
+.academy__compare figcaption button{min-height:40px;padding:0;border:0;background:none;color:var(--ac-ink);font-size:10px;text-decoration:underline;text-decoration-color:var(--ac-orange);text-underline-offset:4px}
+.academy__comparetext{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.academy__comparetext .academy__callout{margin:0;padding:13px 14px}
+.academy__callout--no{border-left-color:var(--ac-bad)}.academy__callout--no strong{color:var(--ac-bad)}
+.academy__callout--yes{border-left-color:var(--ac-good)}.academy__callout--yes strong{color:var(--ac-good)}
+.academy__correct>.academy__callout{margin:10px 0 0}
+.academy__correct>.academy__callout b{color:var(--ac-ink);font-weight:600}
+.academy__correct>.academy__button{margin-top:16px}
+.academy__compare+.academy__compare{margin-top:34px;padding-top:30px;border-top:1px solid var(--ac-line)}
+.academy__correct>.academy__demo{padding-bottom:30px}
+.academy .academy__demotext>.academy__after{margin:22px 0 0;padding-top:20px;border-top:1px solid var(--ac-line)}
+.academy__lab{display:block;width:100%;height:640px;margin-top:16px;border:1px solid rgba(221,31,42,.22);background:#0b0c0d}
+.academy__errors .academy__timeractions{margin-top:22px}
+.academy__errors .academy__timeractions button:not([aria-pressed="true"]){border-color:rgba(242,240,235,.24);background:transparent}
+.academy__errors .academy__timeractions button{padding:9px 14px}
+.academy__errors .academy__button{margin-top:16px}
+
+/* Práctica: lo que toca en cada ronda */
+.academy__timer{border-radius:2px}
+.academy__timerounds{margin:0 0 16px;padding:0;list-style:none;counter-reset:ronda;border-top:1px solid var(--ac-line)}
+.academy__timerounds li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);color:var(--ac-muted);font-size:14px;line-height:1.45;counter-increment:ronda}
+.academy__timerounds li::before{content:counter(ronda,decimal-leading-zero);flex:none;padding-top:2px;color:#85868a;font-family:var(--ac-mono);font-size:11px}
+.academy__timerounds strong{display:block;font-weight:600}
+.academy__timerounds span{display:block;line-height:1.5}
+.academy__timerounds li.is-current{color:var(--ac-ink)}.academy__timerounds li.is-current::before{color:var(--ac-orange)}
+.academy__timerounds li.is-done::before{content:"✓ ";color:var(--ac-orange)}
+.academy__timeractions button{min-height:44px;font-size:12px}
+.academy__timerlabels{align-items:center}
+
+/* Comprueba: los puntos se marcan */
+.academy__checklist--live li{padding:0}
+.academy__checklist--live label{position:relative;display:block;padding:13px 14px 13px 46px;cursor:pointer}
+.academy__checklist--live li::before{z-index:1;left:15px;top:15px;width:18px;height:18px;pointer-events:none}
+.academy__checklist--live li.is-checked{border-color:rgba(221,31,42,.5)}
+.academy__checklist--live li.is-checked::before{content:"✓";display:grid;place-items:center;background:var(--ac-orange);color:#111;font-size:13px;font-weight:800;line-height:1}
+.academy__checklist--live input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.academy__checklist--live li:focus-within{outline:2px solid var(--ac-orange);outline-offset:3px}
+.academy__integrate .academy__callout{margin-bottom:0}
+.academy__advance-check{margin-top:16px}
+.academy__advance-check h3{margin-bottom:4px}
+
+/* Entrenamiento guiado */
+.academy__round{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+.academy__round .academy__videoplace>div{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;background:#000}
+.academy__round video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.academy__round video.is-visible{opacity:1}
+.academy__round .academy__timer{align-self:stretch;border-top:0}
+.academy__round .academy__timer>strong{white-space:nowrap}
+.academy__roundnow{margin-bottom:16px;text-align:center}
+.academy__roundnow h3{margin:0 0 4px;font-family:var(--ac-display);font-size:34px;font-weight:800;line-height:1}
+.academy__roundnow small{display:block;margin-bottom:6px;color:var(--ac-orange);font-family:var(--ac-mono);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+.academy__roundnow p{margin:0;color:#c8c7c2;font-size:15px}
+.academy__round .academy__timeractions{justify-content:center}
+.academy__round .academy__timeractions button{min-width:104px;min-height:48px;font-size:12px}
+.academy__round~.academy__practiceLog p{margin:0}
+.academy__rounds{margin:18px 0 0;padding:0;list-style:none}
+.academy__rounds b{display:block;color:var(--ac-ink);font-weight:600}
+.academy__rounds .academy__lessonrow{color:var(--ac-muted)}
+.academy__rounds [aria-pressed="true"] .academy__check{border-color:var(--ac-orange);background:var(--ac-orange);color:#111}
+.academy-running{overflow:hidden}
+.academy__round.is-running{position:fixed;z-index:60;inset:0;grid-template-rows:minmax(0,1fr) auto;background:var(--ac-bg)}
+.is-running .academy__videoplace,.is-running .academy__videoplace>div{border:0;min-height:0;background:var(--ac-bg)}
+.is-running .academy__videoplace>div{height:100%;aspect-ratio:auto;transition:opacity .3s}
+.is-running:not(.is-trabajo) .academy__videoplace>div{opacity:.4}
+.is-running video{object-fit:contain;object-position:50% 100%}
+.is-running .academy__timer{border:0;border-radius:0;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.is-running .academy__timer>strong{padding:4px 0 8px;font-size:clamp(84px,27vw,180px);line-height:.95}
+.is-running .academy__timerlabels{font-size:13px}.is-running .academy__timerlabels button{font-size:12px}
+.is-running .academy__roundnow h3{font-size:clamp(38px,10vw,70px)}
+
+/* Cuaderno: tu dibujo sin las erratas, con las notas escritas a mano */
+.academy__boardillustration{grid-template-columns:minmax(0,1fr) minmax(170px,.32fr)}
+.academy__sheet{position:relative;min-width:0;padding:16px 16px 18px;background:#e8e1d3;color:#1b1917;font-family:var(--ac-hand);container-type:inline-size}
+.academy__boardgrid p,.academy__boardchecks li,.academy__boardtitle>p:last-child,.academy__boardillustration figcaption{color:#38342e}
+.academy__sheettitle{display:flex;flex-direction:column;align-items:flex-start;margin:0 0 10px;transform:rotate(-2deg);transform-origin:0 100%}
+.academy__sheettitle b{position:relative;padding:0 10px 7px 0;font-family:var(--ac-brush);font-size:clamp(34px,8.4cqw,54px);font-weight:400;line-height:.98;text-transform:uppercase}
+.academy__sheettitle b::after{content:"";position:absolute;right:0;bottom:0;left:0;height:7px;border-top:4px solid var(--board-orange);border-radius:55% 45% 0 0/100% 60% 0 0}
+.academy__sheettitle small{margin-top:3px;font-size:clamp(14px,3cqw,19px);letter-spacing:.07em;text-transform:uppercase}
+.academy__drawing{position:relative}
+.academy .academy__sheet img{display:block;width:100%;height:auto;max-height:none;padding:0}
+.academy__drawing img{-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent) intersect,linear-gradient(transparent,#000 5%,#000 95%,transparent)}
+.academy__drawing svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--board-orange);stroke-width:.5;stroke-linecap:round;stroke-linejoin:round}
+.academy__drawing ul{margin:0;padding:0;list-style:none}
+.academy__drawing li{position:absolute;display:flex;align-items:center;gap:6px;transform:translateY(-50%);font-size:clamp(15px,3.3cqw,21px);line-height:1.12}
+.academy__drawing li.is-left{flex-direction:row-reverse;text-align:right}
+.academy__drawing li b,.academy__marks b,.academy__photos b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#dd1f2a;color:#fff;font-family:var(--ac-body);font-size:13px;font-weight:700;line-height:1}
+.academy__drawing li b{margin-left:-12px}.academy__drawing li.is-left b{margin:0 -12px 0 0}
+.academy__marksbox{display:none}
+.academy__marks{display:grid;gap:7px;margin:0;padding:0;list-style:none;font-size:18px;line-height:1.25}
+.academy__marks li{display:flex;gap:10px}
+.academy__sheetbox h3,.academy__marksbox h3,.academy__strip h3{margin:0 0 9px;padding-bottom:4px;border-bottom:2px solid rgba(39,37,33,.35);color:#1b1917;font-family:var(--ac-hand);font-size:21px;font-weight:700;letter-spacing:.04em;line-height:1;text-transform:uppercase}
+.academy__boardillustration figcaption{justify-content:flex-start;padding:16px 14px;font-size:12px}
+.academy__sheetbox{margin-bottom:auto;padding:12px;border:1px solid rgba(39,37,33,.6);font-family:var(--ac-hand)}
+.academy__sheetbox ul{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.academy__sheetbox li{display:grid;grid-template-columns:18px 1fr;gap:6px;color:#1b1917;font-size:18px;line-height:1.2}
+.academy__sheetbox li span{color:#ffd21e;font-weight:700}
+.academy__photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:16px 14px;margin:14px 0 4px;padding:0;list-style:none}
+.academy .academy__photos img{border:6px solid #fffdf8;box-shadow:0 2px 7px rgba(60,45,25,.3);transform:rotate(-1.2deg)}
+.academy .academy__photos li:nth-child(even) img{transform:rotate(1deg)}
+.academy__photos li>span{display:flex;gap:8px;margin-top:9px;font-size:17px;line-height:1.15}
+.academy__strip{margin-top:14px;padding:11px 12px 12px;border:1px solid rgba(39,37,33,.6)}
+.academy__strip ol{display:flex;gap:18px;margin:0;padding:0;list-style:none}
+.academy__strip li{position:relative;flex:1;min-width:0;max-width:150px;text-align:center}
+.academy__strip li+li::before{content:"→";position:absolute;left:-16px;top:18cqw;width:14px;color:var(--board-orange);font:700 14px/0 var(--ac-body)}
+.academy .academy__strip img{filter:grayscale(1) contrast(1.12) brightness(1.12);mix-blend-mode:multiply}
+.academy__strip b{position:absolute;top:-5px;left:-5px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#dd1f2a;color:#fff;font-family:var(--ac-body);font-size:11px;line-height:1}
+.academy__strip span{display:block;margin-top:5px;font-size:clamp(13px,2.7cqw,16px);line-height:1.1}
+.academy__combo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none;text-align:center}
+.academy__combo li{position:relative;padding:0 4px}
+.academy__combo li+li{border-left:1px solid rgba(39,37,33,.3)}
+.academy .academy__combo img{aspect-ratio:.82;object-fit:cover;object-position:46% 100%}
+.academy__combo b{position:absolute;top:0;left:10px;color:var(--board-orange);font-family:var(--ac-brush);font-size:clamp(44px,12cqw,84px);font-weight:400;line-height:.9}
+.academy__combo strong{display:block;margin-top:8px;font-family:var(--ac-brush);font-size:clamp(23px,5.5cqw,34px);font-weight:400;line-height:1}
+.academy__combo span{font-size:clamp(14px,3cqw,18px)}
+.academy__feet ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0;padding:0;list-style:none;text-align:center}
+.academy__feet svg{display:block;width:100%;max-width:220px;height:auto;margin:0 auto}
+.academy__feet.is-pivot svg{max-width:330px}
+.academy__feet li span{font-size:19px}
+.academy__feet>p{margin:12px 0 0;font-size:16px;line-height:1.3;text-align:center}
+.academy__feet .academy__marks{justify-content:center;margin-top:10px;text-align:left}
+.academy__feet .is-before{fill:none;stroke:rgba(27,25,23,.45);stroke-width:1.2;stroke-dasharray:3 3}
+.academy__feet .is-now{fill:#2a2723}
+.academy__feet .is-arrow{fill:none;stroke:var(--board-orange);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.academy__feet.is-sides li span{display:block;margin-top:6px;line-height:1.2;text-wrap:balance}
+.academy__feet .is-you,.academy__feet .is-rival{color:#2a2723;fill:currentColor;stroke:#e6dfd2;stroke-width:1.6}
+.academy__feet .is-rival{color:#a39a8b}
+.academy__feet .is-edge,.academy__feet .is-arm{fill:none;stroke-width:12.5;stroke-linecap:round;stroke-linejoin:round}
+.academy__feet .is-arm{stroke:currentColor;stroke-width:9.5}
+.academy__feet .is-order circle{fill:#dd1f2a}.academy__feet .is-order text{fill:#fff;font:700 12px var(--ac-body);text-anchor:middle}
+@container (max-width:460px){
+ .academy__drawing li span,.academy__strip{display:none}
+ .academy__marksbox{display:block;margin-top:12px;padding:12px;border:1px solid rgba(39,37,33,.6)}
+}
+
+/* En el ordenador, el texto a la izquierda y el vídeo a su lado, siempre a la vista */
+@media(min-width:761px){
+ .academy__demo{grid-template-columns:minmax(0,1fr) minmax(280px,.82fr);gap:34px;align-items:start}
+ .academy__demovideo{position:sticky;top:18px}
+ .academy__demovideo .academy__video{max-height:min(62vh,600px);object-fit:contain}
+ .academy__backstep{display:none}
+ .academy__demo.is-text{grid-template-columns:minmax(0,1fr)}
+ .is-text .academy__steps{grid-template-columns:1fr 1fr;gap:24px 34px}
+ .academy__round:not(.is-running){grid-template-columns:minmax(0,.9fr) minmax(0,1fr)}
+ .academy__round:not(.is-running) .academy__timer{display:flex;flex-direction:column;justify-content:center;border:1px solid rgba(242,240,235,.14);border-left:0}
+ .academy__round:not(.is-running) .academy__timerlabels{margin-bottom:auto}.academy__round:not(.is-running) .academy__timeractions{margin-bottom:auto}
+}
+@media(min-width:900px){
+ .academy__round.is-running{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr)}
+ .is-running video{object-position:100% 50%}
+ .is-running .academy__timer{display:flex;flex-direction:column;justify-content:center;padding:32px 5vw}
+ .is-running .academy__timer>strong{font-size:min(13vw,40vh)}
+}
+/* En el móvil, las letras pequeñas del cuaderno y de los rótulos se leen sin acercarse */
+@media(max-width:760px){
+ .academy__passportstats{display:grid;grid-template-columns:1fr 1.5fr}
+ .academy__boardillustration{grid-template-columns:minmax(0,1fr)}
+ .academy__sheet{padding:14px 12px 16px}
+ .academy__boardtitle>p:last-child,.academy__boardgrid p{font-size:14px}
+ .academy__boardsteps h4{font-size:15px}.academy__boardsteps p,.academy__boardchecks li{font-size:14px}
+ .academy__boardillustration figcaption{font-size:13px}
+ .academy__boardtag,.academy__boardfooter,.academy__lessonmeta,.academy__passportstatus,.academy__passportrow small{font-size:10px}
+ .academy__passportrow strong{font-size:14px}
+ .academy__compare figcaption button{font-size:11px}
+}
+
+/* Así es tu semana, en el inicio */
+.academy__semana ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin:34px 0;padding:26px 0;border-block:1px solid var(--ac-line);list-style:none}
+.academy__semana li span{color:var(--ac-orange);font:400 11px var(--font-mono,monospace)}
+.academy__semana li strong{display:block;margin:6px 0;font-size:19px;letter-spacing:-.02em}
+.academy__semana li p{margin:0;color:var(--ac-muted);font-size:14px;line-height:1.65}
+@media(max-width:760px){.academy__semana ol{grid-template-columns:1fr;gap:20px;margin:26px 0}}
+
+/* El curso dentro de Mi SML: el mismo, sin su cabecera y con el fondo de la página */
+.academy--dentro{min-height:0;overflow:visible;background:transparent}
+.academy--dentro .academy__program,.academy--dentro .academy__lessonpage{padding:4px 0 24px}
+
+/* Las fotos del entrenador 3D, con cada apartado */
+.academy__3d{max-width:640px;margin:6px 0 22px}
+.academy__3d ul{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:0;padding:0;list-style:none}
+.academy__3d.is-anchas ul{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.academy__3d li{display:grid;align-content:start;gap:4px;padding:6px 4px 10px;border:1px solid var(--ac-line);border-radius:10px;background:var(--ac-panel);text-align:center}
+.academy__3d li.is-bien{border-color:var(--ac-good)}.academy__3d li.is-mal{border-color:var(--ac-bad)}
+.academy__3d img,.academy__con3d img{display:block;width:100%;height:auto}
+.academy__3d span{padding:0 4px;color:var(--ac-ink);font-size:13px;font-weight:600;line-height:1.3}
+.academy__3d .is-bien span{color:var(--ac-good)}.academy__3d .is-mal span{color:var(--ac-bad)}
+.academy__3d figcaption{margin-top:8px;color:var(--ac-muted);font-size:12px;line-height:1.45}
+.academy__callout .academy__3d{margin:14px 0 0}
+.academy .academy__con3d{display:grid;gap:10px;max-width:640px;margin:0;padding:0;list-style:none}
+.academy__con3d li{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:12px;padding:8px 12px 8px 6px;border:1px solid var(--ac-line);border-radius:10px;background:var(--ac-panel);color:#cecec9;font-size:15px;line-height:1.55}
+.academy__con3d.is-anchas li{grid-template-columns:minmax(0,1fr);gap:4px;padding:6px 8px 12px}
+.academy__callout .academy__con3d{margin-top:12px}
+
+/* Letra oscura sobre el naranja: con la blanca costaba leer los botones al sol. */
+.academy .academy__button--accent, .academy .academy__timeractions button:first-child { color: #171411; }
+.academy__callout .academy__button{margin-top:14px}

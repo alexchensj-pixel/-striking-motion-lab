@@ -3,7 +3,7 @@
 // en server/miSmlAuth.js y solo se puede comprobar con un tenant de Auth0 real (ver README).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { atender, tokenDe, sinFuenteDeDatos, RUTA_ME } from './miSml.js';
+import { atender, tokenDe, sinFuenteDeDatos, RUTA_MANUALES, RUTA_ME } from './miSml.js';
 
 const silencio = () => {};
 // Tokens de prueba: «A» y «B» son dos personas distintas; «caducado» y «roto» simulan sesiones no válidas; «caido» simula un fallo del proveedor.
@@ -156,4 +156,32 @@ test('PUBLICAR RUTINA: solo admin y únicamente una rutina vinculada al alumno',
   const denied = await atender({ method: 'POST', pathname: RUTA_ADMIN_PUBLICAR_RUTINA, authorization: 'Bearer token', body: { contactId: 'rec12345678901234', routineId: 'recABCDEFGHIJKLMN' } }, { ...admin, verify: async () => ({ sub: 'auth0|student' }) });
   assert.equal(denied.status, 403);
   assert.equal(calls, 1);
+});
+
+test('ADMIN: los grupos (apuntados y gente fija) solo los ve y los cambia el entrenador', async () => {
+  const { atender, RUTA_ADMIN_GRUPOS } = await import('./miSml.js');
+  const llamadas = [];
+  const fuente = { verGrupos: async () => { llamadas.push('ver'); return { clases: [{ id: 'c1' }] }; }, cambiarGrupos: async (cambio) => { llamadas.push(cambio); return cambio.quitar === 'e1' ? { clases: [] } : null; } };
+  const como = (sub) => ({ verify: async () => ({ sub }), adminSub: 'auth0|admin', fuente });
+  const pide = (method, body, sub = 'auth0|admin') => atender({ method, pathname: RUTA_ADMIN_GRUPOS, authorization: 'Bearer token', body }, como(sub));
+  const ver = await pide('GET'); assert.deepEqual([ver.status, ver.body.data, ver.body.groups.clases.length], [200, 'groups', 1]);
+  const sale = await pide('POST', { quitar: 'e1' }); assert.deepEqual([sale.status, sale.body.groups.clases], [200, []]);
+  assert.equal((await pide('POST', { quitar: 'otro' })).status, 404);
+  for (const mal of [undefined, null, [], 'x']) assert.equal((await pide('POST', mal)).status, 400);
+  llamadas.length = 0;
+  assert.equal((await pide('GET', undefined, 'auth0|alumno')).status, 403);
+  assert.equal((await pide('POST', { quitar: 'e1' }, 'auth0|alumno')).status, 403);
+  assert.equal((await atender({ method: 'GET', pathname: RUTA_ADMIN_GRUPOS }, como('auth0|admin'))).status, 401);
+  assert.deepEqual(llamadas, []); // a quien no es el entrenador ni se le buscan los datos
+});
+
+test('manuales · la clave solo la recibe quien tiene bono o la ha comprado, y el entrenador', async () => {
+  const pide = (authorization, estado, mas = {}) => atender(pet({ pathname: RUTA_MANUALES, authorization }), deps({ adminSub: 'auth0|B', fuente: { claveManuales: 'CLAVE', obtener: async () => ({ estado, client: { manuales: estado === 'connected' } }), ...mas } }));
+  assert.equal((await pide(undefined, 'connected')).status, 401);
+  assert.equal((await pide('Bearer caducado', 'connected')).status, 401);
+  for (const estado of ['forbidden', 'not-connected', undefined]) { const r = await pide('Bearer tokenA', estado); assert.equal(r.status, 403); assert.equal(JSON.stringify(r.body).includes('CLAVE'), false); }
+  assert.equal((await pide('Bearer tokenA', 'connected', { obtener: async () => ({ estado: 'connected', client: { manuales: false } }) })).status, 403, 'una ficha sin bono ni compra');
+  assert.equal((await pide('Bearer tokenA', 'connected')).body.key, 'CLAVE');
+  assert.equal((await pide('Bearer tokenB', 'forbidden')).body.key, 'CLAVE');
+  assert.equal((await pide('Bearer tokenA', 'connected', { claveManuales: '' })).status, 503);
 });

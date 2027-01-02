@@ -1,4 +1,5 @@
 // MI SML · núcleo privado. La identidad siempre sale del token Auth0 validado.
+import { RUTA_ENTRENO } from './entreno.js';
 export const RUTA_ME = '/api/mi-sml/me';
 export const RUTA_ADMIN_CLIENTES = '/api/mi-sml/admin/clients';
 export const RUTA_ADMIN_GENERAR_RUTINA = '/api/mi-sml/admin/routines/generate';
@@ -6,6 +7,8 @@ export const RUTA_ADMIN_PUBLICAR_RUTINA = '/api/mi-sml/admin/routines/publish';
 export const RUTA_ADMIN_INFORME_SESION = '/api/mi-sml/admin/sessions/report';
 export const RUTA_ADMIN_ANALISIS = '/api/mi-sml/admin/movement-analysis';
 export const RUTA_ADMIN_PUBLICAR_ANALISIS = '/api/mi-sml/admin/movement-analysis/publish';
+export const RUTA_ADMIN_GRUPOS = '/api/mi-sml/admin/groups';
+export const RUTA_MANUALES = '/api/mi-sml/manuales';
 export const sinFuenteDeDatos = { async obtener() { return { estado: 'not-connected' }; } };
 
 export function tokenDe(authorization) {
@@ -22,7 +25,9 @@ export async function atender({ method, pathname, authorization, body }, { verif
   const informeSesionPost = method === 'POST' && pathname === RUTA_ADMIN_INFORME_SESION;
   const analisisPost = method === 'POST' && pathname === RUTA_ADMIN_ANALISIS;
   const publicarAnalisisPost = method === 'POST' && pathname === RUTA_ADMIN_PUBLICAR_ANALISIS;
-  if (method !== 'GET' && !generarRutinaPost && !publicarRutinaPost && !informeSesionPost && !analisisPost && !publicarAnalisisPost) return cuerpo(405, { error: 'method-not-allowed' }, { allow: [RUTA_ADMIN_GENERAR_RUTINA, RUTA_ADMIN_PUBLICAR_RUTINA, RUTA_ADMIN_INFORME_SESION, RUTA_ADMIN_ANALISIS, RUTA_ADMIN_PUBLICAR_ANALISIS].includes(pathname) ? 'POST' : 'GET' });
+  const gruposPost = method === 'POST' && pathname === RUTA_ADMIN_GRUPOS;
+  const entreno = pathname === RUTA_ENTRENO && ['POST', 'DELETE'].includes(method);
+  if (method !== 'GET' && !entreno && !gruposPost && !generarRutinaPost && !publicarRutinaPost && !informeSesionPost && !analisisPost && !publicarAnalisisPost) return cuerpo(405, { error: 'method-not-allowed' }, { allow: [RUTA_ADMIN_GENERAR_RUTINA, RUTA_ADMIN_PUBLICAR_RUTINA, RUTA_ADMIN_INFORME_SESION, RUTA_ADMIN_ANALISIS, RUTA_ADMIN_PUBLICAR_ANALISIS].includes(pathname) ? 'POST' : 'GET' });
   const token = tokenDe(authorization);
   if (!token) return cuerpo(401, { error: 'unauthenticated' }, NO_AUTH);
 
@@ -89,15 +94,38 @@ export async function atender({ method, pathname, authorization, body }, { verif
 
     if (pathname === RUTA_ME) {
       const r = await fuente.obtener(identidad);
+      // Sin ficha: aprende a distancia. Solo ve lo suyo, que va con su cuenta. `confirmado`: si su correo está sin confirmar, puede ser un alumno al que todavía no se le ha podido unir su ficha.
+      if (r?.estado === 'forbidden' && typeof fuente.aDistancia === 'function') return cuerpo(200, { session: 'valid', data: 'distancia', entreno: await fuente.aDistancia(identidad), confirmado: Boolean(identidad.email) && identidad.email_verified });
       if (r?.estado === 'forbidden') return cuerpo(403, { error: 'forbidden' });
       if (r?.estado === 'connected' && r.client) return cuerpo(200, { session: 'valid', data: 'connected', client: r.client });
       return cuerpo(200, { session: 'valid', data: 'not-connected' });
+    }
+
+    // La clave que abre los manuales en PDF: solo el entrenador, quien tiene un bono de clases y quien ha comprado Mi SML. Una cuenta gratis o una solicitud de información, no.
+    if (pathname === RUTA_MANUALES) {
+      if (!isAdmin && (await fuente.obtener(identidad))?.client?.manuales !== true) return cuerpo(403, { error: 'forbidden' });
+      return fuente.claveManuales ? cuerpo(200, { session: 'valid', data: 'manuals', key: fuente.claveManuales }) : cuerpo(503, { error: 'manuals-unavailable' });
+    }
+
+    // Lo que hace el alumno por su cuenta. Siempre lo suyo: el identificador sale de su sesión, nunca de lo que manda.
+    if (entreno) {
+      if (method === 'POST' && (!body || typeof body !== 'object' || Array.isArray(body))) return cuerpo(400, { error: 'invalid-input' });
+      if (typeof fuente.cambiarEntreno !== 'function') return cuerpo(503, { error: 'training-unavailable' });
+      const r = await (method === 'DELETE' ? fuente.borrarEntreno(identidad.sub) : fuente.cambiarEntreno(identidad.sub, body));
+      return r ? cuerpo(200, { session: 'valid', data: 'training', entreno: r }) : cuerpo(400, { error: 'invalid-input' });
     }
 
     if (pathname === RUTA_ADMIN_CLIENTES) {
       if (!isAdmin) return cuerpo(403, { error: 'forbidden' });
       const r = await fuente.listarClientes();
       return cuerpo(200, { session: 'valid', data: 'admin', clients: r.clients || [] });
+    }
+
+    if (pathname === RUTA_ADMIN_GRUPOS) {
+      if (!isAdmin) return cuerpo(403, { error: 'forbidden' });
+      if (gruposPost && (!body || typeof body !== 'object' || Array.isArray(body))) return cuerpo(400, { error: 'invalid-input' });
+      const r = await (gruposPost ? fuente.cambiarGrupos(body) : fuente.verGrupos());
+      return r ? cuerpo(200, { session: 'valid', data: 'groups', groups: r }) : cuerpo(404, { error: 'not-found' });
     }
 
     const m = /^\/api\/mi-sml\/admin\/clients\/([^/]+)$/.exec(pathname || '');

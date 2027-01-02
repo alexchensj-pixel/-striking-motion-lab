@@ -1,0 +1,76 @@
+/* EL MÉTODO Y SAN BLAS, con el mismo diseño que la portada: el pasillo detrás de los textos, letra blanca, líneas finas y un solo naranja, el de reservar.
+   Manda sobre method-page.css y barrio.css, de donde salen la rejilla y las medidas. */
+.method-page-main:not(#x) { position: relative; z-index: 0; background: #06070a; }
+.method-page-main:not(#x)::after { content: ""; position: fixed; z-index: -3; inset: 0; height: 100lvh; background: url("/images/escenas/pasillo-alta.webp") 50% 0 / cover; } /* fijo así y no con «background-attachment», que en el iPhone no va */
+.method-page-main:not(#x)::before { content: ""; position: absolute; z-index: -2; inset: 0; background: rgba(6,7,10,.4); }
+
+/* Cabecera y pie */
+.method-page-topbar:not(#x) { border: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.method-page-topbar:not(#x)::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -26px; background: linear-gradient(rgba(6,7,10,.94) 55%, rgba(6,7,10,0)); pointer-events: none; }
+.method-page-topbar:not(#x) .nav a { color: #e9ebef; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.method-page-topbar:not(#x) .nav .method-nav-reservar { padding: 0 16px; border-radius: 4px; background: #dd1f2a; color: #0b0c0e; font-weight: 800; }
+.method-page-topbar:not(#x) .nav .method-nav-reservar:hover { background: #dd1f2a; color: #0b0c0e; }
+.method-page-topbar:not(#x) .brand-mark span { color: #ffd21e; }
+.method-page-footer:not(#x) { position: relative; background: #0d0f13; }
+.method-page-footer:not(#x) a { color: #c6cbd4; font-size: 14px; letter-spacing: 0; text-transform: none; }
+.method-page-footer:not(#x) a:hover { color: #fff; }
+
+/* Titulares */
+.method-page-main:not(#x) .method-intro { max-width: none; text-align: left; }
+.method-page-main:not(#x) .method-intro-copy { margin: 0; }
+.method-page-main:not(#x) :is(.method-intro .eyebrow, .method-closing-panel > p, .method-booking-copy > span) { color: #b4bac4; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.method-page-main:not(#x) .method-intro h1 em, .method-page-main:not(#x) .method-closing-panel h3 span { color: inherit; }
+.method-page-main:not(#x) .method-lead { max-width: 56ch; margin-left: 0; margin-right: 0; color: #d5d9e0; }
+.method-page-main.method-page-main:not(#x):not(#y) :is(.method-closing-panel h3, .method-booking-copy h3) { font-family: "Barlow Condensed", "Arial Narrow", sans-serif !important; font-weight: 900 !important; font-size: clamp(42px, 12.4vw, 76px) !important; line-height: .92 !important; letter-spacing: -.015em !important; text-transform: uppercase !important; text-wrap: balance; }
+
+/* Sin cajas: líneas finas */
+.method-page-main:not(#x) .method-pillars { gap: 0 24px; margin: 40px 0 72px; }
+.method-page-main:not(#x) .method-pillars > div { min-height: 0; gap: 4px; padding: 16px 0 20px; align-items: flex-start; border: 0; border-top: 1px solid rgba(255,255,255,.2); background: none; text-align: left; }
+.method-page-main:not(#x) .method-pillar-icon { display: none; }
+.method-page-main:not(#x) .method-pillars strong { font-size: 18px; }
+.method-page-main:not(#x) .method-pillars small { font-size: 15px; }
+.method-page-main:not(#x) .method-journey-heading { border: 0; padding: 0; font-size: 14px; letter-spacing: 0; }
+.method-page-main:not(#x) .method-journey-heading p { order: -1; color: #fff; font-size: 22px; font-weight: 700; }
+.method-page-main:not(#x) .method-tab { border: 0; border-radius: 6px; background: rgba(28,31,38,.86); color: #c6cbd4; }
+.method-page-main:not(#x) .method-tab span { color: inherit; letter-spacing: 0; opacity: .7; }
+.method-page-main:not(#x) .method-tab.is-active { background: #f3f4f6; color: #0b0c0e; }
+.method-page-main:not(#x) .method-tab:focus-visible { outline-color: #fff; }
+.method-page-main:not(#x) .method-tab-panel { padding: 22px 0 0; border: 0; background: none; margin-bottom: 96px; }
+.method-page-main:not(#x) .method-step-number { display: none; }
+.method-page-main:not(#x) .method-step-text strong { font-size: clamp(22px, 2.4vw, 32px); }
+.method-page-main:not(#x) .method-step-visual { border-radius: 10px; background: none; }
+.method-page-main:not(#x) .method-step-visual video { filter: saturate(.5) contrast(1.08) brightness(.78); }
+.method-page-main:not(#x) .method-image-index { padding: 10px 0 0; background: none; color: #b4bac4; font-size: 14px; letter-spacing: 0; }
+.method-page-main:not(#x) .method-closing-panel { max-width: none; margin: 0 0 96px; padding: 0; border: 0; background: none; }
+.method-page-main:not(#x) .method-closing-panel small { display: block; margin-top: 16px; max-width: 52ch; color: #d5d9e0; font-size: 17px; line-height: 1.55; }
+.method-page-main:not(#x) .barrio-opinion blockquote { max-width: 46ch; font-size: clamp(20px, 2.3vw, 30px); font-weight: 600; line-height: 1.4; }
+.method-page-main:not(#x) .barrio-opinion figcaption { color: #b4bac4; font-size: 15px; }
+.method-page-main:not(#x) .method-booking { padding: 32px 0 0; align-items: start; border: 0; border-top: 1px solid rgba(255,255,255,.2); background: none; }
+.method-page-main:not(#x) .method-booking.barrio-grupo { margin-bottom: 96px; }
+.method-page-main:not(#x) .method-booking-copy p { color: #d5d9e0; font-size: 17px; }
+.method-page-main:not(#x) .method-booking-details strong { font-size: 19px; }
+.method-page-main:not(#x) .method-booking-details ul { color: #d5d9e0; font-size: 16px; }
+.method-page-main:not(#x) .method-booking-details li::before { top: .72em; width: 9px; height: 1px; background: #fff; }
+.method-page-main:not(#x) :is(.method-booking-details > p, .method-booking-action small) { color: #b4bac4; font-size: 15px; }
+.method-page-main:not(#x) .method-booking-action .primary-cta { min-height: 58px; border: 0; border-radius: 4px; background: #dd1f2a; color: #0b0c0e; font-size: 17px; font-weight: 800; letter-spacing: 0; text-transform: none; }
+.method-page-main:not(#x) .method-booking-action .primary-cta:hover { background: #dd1f2a; }
+
+/* El grupo abierto: una puerta clara, no otra caja naranja */
+.method-page-main:not(#x) .grupos-abiertos > button { border-color: rgba(255,255,255,.22); border-radius: 6px; background: rgba(28,31,38,.86); }
+.method-page-main:not(#x) .grupos-abiertos > button:hover { background: rgba(44,48,57,.92); }
+.method-page-main:not(#x) .grupos-abiertos em { color: #fff; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+.method-page-main:not(#x) .grupos-abiertos__alta { border-color: rgba(255,255,255,.22); }
+.method-page-main:not(#x) .barrio-enlace { text-decoration-color: currentColor; }
+
+@media (max-width: 760px) {
+  .method-page-main:not(#x) .spatial-chapter--method { padding-top: 28px; }
+  .method-page-main:not(#x) .method-intro h1 { font-size: clamp(34px, 10.2vw, 46px) !important; }
+}
+@media (min-width: 761px) {
+  .method-page-main:not(#x)::after { background-image: url("/images/escenas/pasillo-ancha.webp"); }
+  .method-page-main:not(#x) .spatial-chapter--method { padding-top: clamp(110px, 20vh, 220px); padding-bottom: 110px; }
+  .method-page-main:not(#x) .method-stage { width: min(1296px, 100%); }
+  .method-page-main:not(#x) .method-intro-copy, .method-page-main:not(#x) .method-intro:not(:has(.method-intro-copy)) { width: min(620px, 50%); }
+  .method-page-main:not(#x) .method-pillars { margin-top: clamp(80px, 18vh, 180px); }
+  .method-page-main:not(#x) .method-intro:not(:has(.method-intro-copy)) { margin: 0 0 clamp(120px, 26vh, 260px); }
+}

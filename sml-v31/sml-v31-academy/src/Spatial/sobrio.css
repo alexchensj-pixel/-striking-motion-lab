@@ -1,0 +1,82 @@
+/* El naranja, solo para reservar. Esta hoja va la última y cambia ÚNICAMENTE colores: nada de tamaños, márgenes ni posiciones.
+   Siguen en naranja: los botones de reservar o apuntarse, la barra del logo y la tarjeta Striker, que tiene su color. */
+#contenido { --orange: #f1f3f6; --rotulo: #b7bec9; --linea: rgba(255,255,255,.2); --linea-viva: rgba(255,255,255,.72); --elegido: rgba(255,255,255,.15); }
+#contenido :is(.tarifa > a, .format-detail-cta, .sx__cta--lleno, .comparar td:nth-child(2) > a) { --orange: #e05a2b; }
+
+/* Rótulos pequeños */
+#contenido :is(.eyebrow, .hero-overline, .hero-console-label, .proof-card > small, .credential-gallery__proofhead > span, .semanas-fases li div > span, .semanas-logro > b, .resumen dt, .gf .gf__k, .kit-picker-label > b, .kit-included-item b, .kit-upsell-items b, .plan-comparison-table thead th, .training-card-number, .resenas-fila cite, blockquote > cite, .estas) { color: var(--rotulo) !important; }
+
+/* Cifras, precios, palabras destacadas, flechas y signos */
+#contenido :is(h2 > span, strong > span, .semanas-datos b, .format-service-price, .format-bonuses, .comparar th > b, .kit-color-option > b, .hero-method-arrow, .filtro a > i, .plan-comparison-toggle > span, .format-group-toggle > span, .grupos-abiertos > button em, .faq button > span) { color: #f1f3f6 !important; }
+#contenido li > b { color: #f1f3f6; }
+#contenido :is(.semanas-datos svg, .training-level-heading > svg, .training-level-heading > svg *) { stroke: #f1f3f6; }
+
+/* Opciones: ¿Cuál es tu caso?, Individual o grupo, una sesión o plan, días por semana */
+#contenido .filtro li > a { border-color: rgba(255,255,255,.34); background: rgba(255,255,255,.07); }
+#contenido .filtro li > a:is([aria-current="true"], [aria-current="page"], [aria-pressed="true"]) { border-color: var(--linea-viva); background: var(--elegido); }
+#contenido :is(.selector, .resumen__opciones, .semanas-dias) button[aria-pressed="true"] { border-color: var(--linea-viva); background: #343942; }
+
+/* Marcos y líneas */
+#contenido .hero-spatial-console { border-left-color: var(--linea-viva); }
+#contenido .hero-spatial-console::before { background-image: linear-gradient(90deg, rgba(255,255,255,.72), rgba(255,255,255,0)); }
+#contenido .hero-method-link { border-color: var(--linea); border-left-color: var(--linea-viva); background-image: linear-gradient(100deg, rgba(255,255,255,.07), rgba(255,255,255,.015)); }
+#contenido .hero-method-arrow { border-color: rgba(255,255,255,.4); }
+#contenido .hero::before { background-image: none; border-color: rgba(255,255,255,.1); box-shadow: none; }
+#contenido .hero::after { background-image: none; }
+#contenido .pricing-section::before { background-image: none; }
+#contenido :is(.tarifa, .resumen) { border-color: rgba(255,255,255,.32); background: rgba(255,255,255,.055); }
+#contenido .comparar table::before { border-color: rgba(255,255,255,.4); background-image: linear-gradient(rgba(255,255,255,.09), rgba(255,255,255,.03)); }
+#contenido .comparar td:not(:nth-child(2)) > a { border-color: rgba(255,255,255,.4); }
+#contenido :is(.booking-calendar, .booking-grid--secondary > article) { border-color: var(--linea); }
+#contenido :is(.booking-steps > li, .semanas-lema) { border-color: rgba(255,255,255,.34); }
+#contenido .proof-card > blockquote { border-left-color: rgba(255,255,255,.34) !important; }
+#contenido .secondary-cta { border-color: rgba(255,255,255,.5); }
+#contenido .plan-comparison-toggle { border-bottom-color: rgba(255,255,255,.4); }
+#contenido .plan-feature-mark { color: #f1f3f6; }
+#contenido article button > span { border-color: rgba(255,255,255,.4) !important; }
+#contenido .semanas-fases > li::before { background: rgba(255,255,255,.5); }
+#contenido .training-experience-card[data-active="true"] { border-color: #fff; box-shadow: 0 0 0 2px rgba(255,255,255,.28), 0 12px 30px rgba(0,0,0,.2); }
+#contenido .training-step-dot[data-active="true"] { background: #f1f3f6; }
+
+/* Kit: el elegido y el botón de pedir */
+#contenido .kit-color-option.is-selected { border-color: var(--linea-viva) !important; background: rgba(255,255,255,.08) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); }
+#contenido .kit-upsell-offer > .kit-pedir:not(#x) { border-color: rgba(255,255,255,.6) !important; background: transparent !important; color: #fff !important; }
+
+/* Grupos y mapa */
+#contenido .grupos-abiertos > button { border-color: rgba(255,255,255,.34); background: rgba(255,255,255,.06); }
+#contenido .grupos-abiertos > button[aria-expanded="true"], #contenido .grupos-abiertos__alta { border-color: var(--linea-viva); }
+#contenido .gf .gf__chips button[aria-pressed="true"] { border-color: #f1f3f6; background: #f1f3f6; color: #101114; }
+#contenido .gf .sx__cta:not(.sx__cta--lleno) { border-color: rgba(255,255,255,.5); }
+#contenido .gf .gf__districtPicker button { border-color: rgba(255,255,255,.3); }
+#contenido .gf .gf__districtPicker button > i { background: #f1f3f6; color: #101114; }
+#contenido .gf .gf__zone[data-demand="1"] path { fill: rgba(255,255,255,.1); }
+#contenido .gf .gf__zone[data-demand="2"] path { fill: rgba(255,255,255,.18); }
+#contenido .gf .gf__zone[data-demand="3"] path { fill: rgba(255,255,255,.28); }
+#contenido .gf .gf__zone[data-demand="4"] path { fill: rgba(255,255,255,.4); }
+#contenido .gf .gf__zone[data-active="true"] path { fill: rgba(255,255,255,.16); stroke: rgba(255,255,255,.75); }
+#contenido .gf .gf__zone[data-on="true"] path { fill: rgba(255,255,255,.34); stroke: #fff; }
+#contenido .gf :is(.gf__districtPicker button[data-active="true"], .gf__activeRow, .gf__ok) { border-color: rgba(255,255,255,.55); }
+#contenido .gf .gf__districtPicker button[data-on="true"] { border-color: #fff; background: rgba(255,255,255,.22); }
+#contenido .gf :is(.gf__activeRow, .gf__ok) { background: rgba(255,255,255,.07); }
+#contenido .gf .gf__activeStatus strong { color: #f1f3f6; }
+
+/* Calendario */
+#contenido .sml-booking__day.is-available { border-color: rgba(255,255,255,.34); }
+#contenido :is(.sml-booking__day.is-available > i, .sml-booking__legend > i) { background: #f1f3f6; }
+#contenido .sml-booking__day.is-selected { border-color: #f1f3f6; background: #f1f3f6; color: #101114; }
+#contenido .sml-booking__day.is-selected > i { background: #101114; }
+#contenido .sml-booking__opciones input:checked + span { border-color: #f1f3f6; background: #f1f3f6; color: #101114; }
+#contenido .sml-booking__time-list button:is(:hover, :active) { border-color: #f1f3f6; background: rgba(255,255,255,.12); }
+#contenido .sml-booking__success { border-left-color: var(--linea-viva); background: rgba(255,255,255,.055); }
+#contenido .sml-booking input[type="checkbox"], #contenido .gf input[type="checkbox"] { accent-color: #f1f3f6; }
+
+/* Menú */
+#root .topbar .nav :is(button, a)[aria-current] { border-bottom-color: rgba(255,255,255,.8); }
+#root .topbar .nav :is(button, a):hover { color: #fff !important; }
+
+/* Al pasar por encima, el mismo blanco; en los botones de reservar, su naranja */
+@media (hover: hover) {
+  #contenido .filtro li > a:hover, #contenido .grupos-abiertos > button:hover, #contenido .gf .sx__cta:not(.sx__cta--lleno):hover { background: rgba(255,255,255,.14); }
+  #contenido .hero-method-link:hover { border-color: rgba(255,255,255,.6); background-image: linear-gradient(105deg, rgba(255,255,255,.12), rgba(17,20,25,.7)); }
+  #contenido :is(.text-cta, .text-cta b, .hero-quicklinks button:hover) { color: #fff !important; }
+}

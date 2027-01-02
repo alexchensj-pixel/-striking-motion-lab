@@ -1,319 +1,270 @@
-// Biblioteca de movimientos. Cada técnica es una lista de fases clave; el motor calcula
-// las articulaciones con cinemática inversa para que los huesos no cambien de longitud.
-import { solvePose, sampleFrames, mergeFrame, rotY, add, sub, mul, norm, footPlant, BONE } from './rig.js';
+// Las técnicas del laboratorio: en qué fases se divide cada una, qué se explica en cada fase y qué se señala.
+// El movimiento sale de los datos del muñeco (src/Muneco/movimiento.js). `mov` es ese movimiento; `l`, 1 la forma correcta y 0 el fallo.
+// Los textos siguen el método de las lecciones (server/academyContent.mjs). Tiempos en segundos.
+const add = (a, b) => a.map((v, i) => v + b[i]);
+const mul = (a, k) => a.map((v) => v * k);
+const entre = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 
-const L_GUARD = [-0.06, 0.06, 0.27];
-const R_GUARD = [-0.06, 0.07, 0.25];
-const ELBOW = [0.25, -1, -0.1];
-
-// Guardia ortodoxa de Muay Thai: pie izquierdo adelante, talón trasero levantado.
-export const STANCE = {
-  pelvis: [0, 0.86, 0], pYaw: -0.45,
-  torso: { yaw: -0.55, pitch: 0.06, roll: 0 },
-  headYaw: 0.35, headPitch: 0.05,
-  hand: { L: L_GUARD, R: R_GUARD },
-  elbow: { L: ELBOW, R: ELBOW },
-  foot: {
-    L: { ball: [0.14, 0.34], yaw: -0.15, heel: 0.0 },
-    R: { ball: [-0.2, -0.26], yaw: -0.85, heel: 0.45 },
-  },
+// Las partes del cuerpo que se siguen o se señalan. L: izquierda (delante). R: derecha (atrás).
+const at = {
+  glove: (s) => (p) => p.arms[s].glove,
+  elbow: (s) => (p) => p.arms[s].elbow,
+  knee: (s) => (p) => p.legs[s].knee,
+  ankle: (s) => (p) => p.legs[s].ankle,
+  toe: (s) => (p) => p.legs[s].toe,
+  heel: (s) => (p) => p.legs[s].heel,
+  shin: (s, k = 0.7) => (p) => entre(p.legs[s].knee, p.legs[s].ankle, k),
+  pelvis: (p) => p.pelvis,
+  head: (p) => p.head,
 };
-
-// Pie trasero libre (pierna que patea) expresado en el sistema de la pelvis, equivalente a la guardia.
-function stanceFreeRear() {
-  const f = footPlant(STANCE.foot.R);
-  const rel = rotY(sub(f.ankle, STANCE.pelvis), -STANCE.pYaw);
-  return { rel: [rel[0], f.ankle[1], rel[2]], yaw: -0.85 + 0.45 + 0.0, pitch: 0.25 };
-}
-
-const K = (t, patch = {}, base = STANCE) => ({ t, ...mergeFrame(base, patch) });
-
-const jab = [
-  K(0),
-  K(0.18, { pelvis: [0, 0.86, 0.02], torso: { yaw: -0.5 }, hand: { L: [-0.06, 0.07, 0.35] } }),
-  K(0.38, {
-    pelvis: [0, 0.84, 0.12], pYaw: -0.36, torso: { yaw: -0.3, pitch: 0.1 }, headYaw: 0.25,
-    hand: { L: [-0.03, 0.01, 0.53], R: [-0.07, 0.08, 0.23] }, elbow: { L: [0.1, -1, 0] },
-    foot: { L: { ball: [0.14, 0.42] }, R: { ball: [-0.2, -0.2], heel: 0.6 } },
-  }),
-  K(0.52, {
-    pelvis: [0, 0.84, 0.12], pYaw: -0.36, torso: { yaw: -0.3, pitch: 0.1 }, headYaw: 0.25,
-    hand: { L: [-0.03, 0.01, 0.53], R: [-0.07, 0.08, 0.23] }, elbow: { L: [0.1, -1, 0] },
-    foot: { L: { ball: [0.14, 0.42] }, R: { ball: [-0.2, -0.2], heel: 0.6 } },
-  }),
-  K(0.76, { pelvis: [0, 0.85, 0.05], torso: { yaw: -0.48 }, hand: { L: [-0.06, 0.07, 0.31] }, foot: { L: { ball: [0.14, 0.38] }, R: { ball: [-0.2, -0.23] } } }),
-  K(1),
-];
-
-const cross = [
-  K(0),
-  K(0.2, { pelvis: [0, 0.85, 0.0], pYaw: -0.4, torso: { yaw: -0.62 }, hand: { R: [-0.06, 0.07, 0.22] }, foot: { R: { heel: 0.8 } } }),
-  K(0.4, {
-    pelvis: [0.02, 0.83, 0.16], pYaw: 0.3, torso: { yaw: 0.2, pitch: 0.1 }, headYaw: -0.2,
-    hand: { R: [-0.03, 0.02, 0.52], L: [-0.1, 0.07, 0.22] }, elbow: { R: [0.1, -1, 0] },
-    foot: { R: { yaw: -0.3, heel: 1.0 } },
-  }),
-  K(0.55, {
-    pelvis: [0.02, 0.83, 0.16], pYaw: 0.3, torso: { yaw: 0.2, pitch: 0.1 }, headYaw: -0.2,
-    hand: { R: [-0.03, 0.02, 0.52], L: [-0.1, 0.07, 0.22] }, elbow: { R: [0.1, -1, 0] },
-    foot: { R: { yaw: -0.3, heel: 1.0 } },
-  }),
-  K(0.78, { pelvis: [0, 0.85, 0.06], pYaw: -0.2, torso: { yaw: -0.25 }, headYaw: 0.1, hand: { R: [-0.06, 0.07, 0.3] }, foot: { R: { yaw: -0.6, heel: 0.7 } } }),
-  K(1),
-];
-
-const hook = [
-  K(0),
-  K(0.22, {
-    pelvis: [0, 0.85, 0], pYaw: -0.55, torso: { yaw: -0.72 }, headYaw: 0.5,
-    hand: { L: [0.22, 0.1, 0.28] }, elbow: { L: [1, 0.15, 0] }, foot: { L: { heel: 0.25 } },
-  }),
-  K(0.42, {
-    pelvis: [0, 0.84, 0.08], pYaw: 0.0, torso: { yaw: 0.0, pitch: 0.06 }, headYaw: 0.0,
-    hand: { L: [-0.2, 0.1, 0.4], R: [-0.08, 0.08, 0.24] }, elbow: { L: [1, 0.25, 0] },
-    foot: { L: { yaw: 0.45, heel: 0.85 }, R: { heel: 0.6 } },
-  }),
-  K(0.55, {
-    pelvis: [0, 0.84, 0.08], pYaw: 0.0, torso: { yaw: 0.0, pitch: 0.06 }, headYaw: 0.0,
-    hand: { L: [-0.2, 0.1, 0.4], R: [-0.08, 0.08, 0.24] }, elbow: { L: [1, 0.25, 0] },
-    foot: { L: { yaw: 0.45, heel: 0.85 }, R: { heel: 0.6 } },
-  }),
-  K(0.78, { pelvis: [0, 0.85, 0.03], pYaw: -0.3, torso: { yaw: -0.4 }, headYaw: 0.2, hand: { L: [-0.05, 0.07, 0.3] }, foot: { L: { yaw: 0.1, heel: 0.3 } } }),
-  K(1),
-];
-
-const slipFrame = (t) => K(t, {
-  pelvis: [-0.1, 0.78, 0.05], pYaw: -0.55, torso: { yaw: -0.8, roll: -0.3, pitch: 0.12 }, headYaw: 0.75,
-  hand: { L: [-0.06, 0.05, 0.27], R: [-0.06, 0.07, 0.24] },
-});
-const slip = [
-  K(0),
-  K(0.16, { pelvis: [0, 0.85, 0], torso: { yaw: -0.55 } }),
-  slipFrame(0.4),
-  slipFrame(0.56),
-  K(0.8, { pelvis: [-0.03, 0.84, 0.02], torso: { yaw: -0.62, roll: -0.08 }, headYaw: 0.4 }),
-  K(1),
-];
-
-const guard = [
-  K(0),
-  K(0.5, { pelvis: [0, 0.845, 0], hand: { L: [-0.06, 0.07, 0.275], R: [-0.06, 0.075, 0.255] } }),
-  K(1),
-];
-
-// Patada circular trasera. `h` = altura del impacto (0.45 low kick, 0.9 middle kick).
-function roundhouse(h) {
-  const base = { ...STANCE, foot: { L: STANCE.foot.L, R: stanceFreeRear() } };
-  const mid = h > 0.7;
-  const lean = mid ? 0.4 : 0.28;
-  const impact = {
-    pelvis: [0.0, mid ? 0.82 : 0.84, 0.1], pYaw: 0.95,
-    torso: { yaw: mid ? 0.7 : 0.75, pitch: mid ? -0.12 : -0.08, roll: lean }, headYaw: -0.65,
-    hand: { L: [-0.1, 0.1, 0.2], R: [0.3, -0.3, -0.12] }, elbow: { L: [0.2, -1, 0], R: [0.6, -1, 0] },
-    foot: { L: { yaw: 2.5, heel: 0.9 }, R: { rel: mid ? [-0.7, h + 0.16, 0.45] : [-0.62, h, 0.45], yaw: -0.25, pitch: 0.7 } },
-  };
-  return [
-    K(0, {}, base),
-    K(0.14, {
-      pelvis: [0, 0.85, 0.02], pYaw: -0.1, torso: { yaw: -0.25, pitch: 0.03 }, headYaw: 0.2,
-      hand: { L: [-0.08, 0.1, 0.22], R: [0.15, -0.08, 0.08] },
-      foot: { L: { yaw: 0.8, heel: 0.3 }, R: { rel: [-0.12, 0.24, -0.4], yaw: -0.1, pitch: 0.5 } },
-    }, base),
-    K(0.32, {
-      pelvis: [0, 0.84, 0.06], pYaw: 0.5, torso: { yaw: 0.35, roll: 0.15 }, headYaw: -0.4,
-      hand: { L: [-0.1, 0.1, 0.2], R: [0.3, -0.2, -0.2] },
-      foot: { L: { yaw: 1.8, heel: 0.7 }, R: { rel: [-0.5, h * 0.9 + 0.1, 0.12], yaw: -0.2, pitch: 0.6 } },
-    }, base),
-    K(0.46, impact, base),
-    K(0.58, { ...impact, pYaw: 1.05, torso: { ...impact.torso, yaw: 0.82 } }, base),
-    K(0.78, {
-      pelvis: [0, 0.85, 0.05], pYaw: 0.2, torso: { yaw: 0.0, roll: 0.1 }, headYaw: -0.1,
-      hand: { L: [-0.08, 0.08, 0.24], R: [0.1, 0.0, 0.15] },
-      foot: { L: { yaw: 0.6, heel: 0.4 }, R: { rel: [-0.3, 0.32, 0.0], yaw: -0.1, pitch: 0.4 } },
-    }, base),
-    K(1, {}, base),
-  ];
-}
-
-// Patada frontal de empuje (teep) con la pierna trasera.
-function teep() {
-  const base = { ...STANCE, foot: { L: STANCE.foot.L, R: stanceFreeRear() } };
-  const impact = {
-    pelvis: [0, 0.85, 0.1], pYaw: -0.05, torso: { yaw: -0.2, pitch: -0.12, roll: 0 }, headYaw: 0.2,
-    hand: { L: [-0.06, 0.08, 0.3], R: [-0.06, 0.09, 0.2] },
-    foot: { L: { heel: 0.4 }, R: { rel: [-0.1, 0.95, 0.74], yaw: -0.05, pitch: -0.25 } },
-  };
-  return [
-    K(0, {}, base),
-    K(0.22, {
-      pelvis: [0, 0.86, 0.03], pYaw: -0.25, torso: { yaw: -0.4 }, headYaw: 0.3,
-      foot: { R: { rel: [-0.12, 0.62, 0.35], yaw: -0.1, pitch: 0.2 }, L: { heel: 0.2 } },
-    }, base),
-    K(0.44, impact, base),
-    K(0.56, impact, base),
-    K(0.78, {
-      pelvis: [0, 0.85, 0.05], pYaw: -0.3, torso: { yaw: -0.4 },
-      foot: { R: { rel: [-0.12, 0.5, 0.2], yaw: -0.1, pitch: 0.2 }, L: { heel: 0.2 } },
-    }, base),
-    K(1, {}, base),
-  ];
-}
-
-const phase = (name, t0, t1, cue) => ({ name, t0, t1, cue });
-
-// Efectores cuya trayectoria se dibuja.
-const glove = (side) => (pose) => pose.arms[side].glove;
-const shin = (side, k = 0.7) => (pose) => add(pose.legs[side].knee, mul(sub(pose.legs[side].ankle, pose.legs[side].knee), k));
+const phase = (name, hasta, ver, cue) => ({ name, hasta, ver, cue }); // acaba en `hasta`; al tocarla se para en `ver`
+const label = (text, donde, side, r = donde === at.pelvis ? 0.2 : donde === at.head ? 0.13 : 0.1) => ({ text, at: donde, side, r }); // r: lo que abulta esa parte
 
 export const MOVES = {
-  guard: {
-    id: 'guard', label: 'Guardia', frames: guard, duration: 2.6, loop: true, impact: null,
-    effector: null, dominant: null,
+  guardia: {
+    label: 'Guardia',
     phases: [
-      phase('Base', 0, 0.25, 'Pies a la anchura de los hombros, uno adelante y otro atrás; rodillas flexionadas y talón trasero ligeramente levantado.'),
-      phase('Manos', 0.25, 0.5, 'Manos a la altura de la barbilla y codos cerca de las costillas, sin tensar los hombros.'),
-      phase('Cabeza', 0.5, 0.75, 'Barbilla baja y mirada al frente por encima de los guantes.'),
-      phase('Peso', 0.75, 1, 'Peso repartido y listo para moverse; un pequeño rebote mantiene el cuerpo activo.'),
+      phase('Base', 0.65, 0.3, 'Pierna dominante atrás, a la anchura de los hombros. El pie de atrás mira en diagonal y el de delante, al frente. Rodillas un poco flexionadas.'),
+      phase('Manos', 1.3, 1, 'Manos arriba, como si te pusieras una cinta alrededor de la cabeza. Codos cerrados, tocando las costillas.'),
+      phase('Cabeza', 1.95, 1.6, 'Barbilla baja y mirada al frente, por encima de los guantes.'),
+      phase('Peso', 2.6, 2.3, 'Más peso en la pierna de atrás. La de delante queda ligera para bloquear o mantener la distancia.'),
     ],
+    labels: [label('Manos', at.glove('L'), 1), label('Codos cerrados', at.elbow('R'), -1), label('Peso atrás', at.knee('R'), -1)],
+  },
+  desplazamientos: {
+    label: 'Pasos', effectors: [at.toe('L'), at.toe('R')],
+    phases: [
+      phase('Primer pie', 0.62, 0.42, 'Se mueve primero el pie más cercano a donde vas. Hacia la izquierda, el izquierdo.'),
+      phase('Segundo pie', 1.02, 0.8, 'El otro acompaña y recorre lo mismo. Los pies ni se cruzan ni se juntan.'),
+      phase('En guardia', 1.38, 1.2, 'Recuperas la postura: la misma distancia entre los pies y las manos arriba.'),
+      phase('Vuelta', 2.6, 1.55, 'Hacia la derecha, al revés: primero el derecho y después el izquierdo.'),
+    ],
+    labels: [label('Pie izquierdo', at.toe('L'), 1), label('Pie derecho', at.toe('R'), -1)],
   },
   jab: {
-    id: 'jab', label: 'Jab', frames: jab, duration: 1.5, impact: 0.45, effector: glove('L'), dominant: 'L',
-    target: { kind: 'pad', size: [0.28, 0.3] },
+    label: 'Jab', effectors: [at.glove('L')], impacts: [{ t: 1 }], target: { w: 0.28, h: 0.3 },
     phases: [
-      phase('Guardia', 0, 0.18, 'Manos arriba, codos cerca del cuerpo y peso repartido.'),
-      phase('Extensión', 0.18, 0.4, 'La mano delantera sale en línea recta; el hombro acompaña y la barbilla sigue baja.'),
-      phase('Impacto', 0.4, 0.58, 'Brazo casi extendido y mano trasera protegiendo la barbilla; el peso se adelanta un poco.'),
-      phase('Retorno', 0.58, 1, 'La mano vuelve por el mismo camino y se recupera la base antes de volver a golpear.'),
+      phase('Guardia', 0.34, 0.15, 'Manos arriba, codos cerrados y el peso en la pierna de atrás.'),
+      phase('Extensión', 0.68, 0.52, 'Un pasito corto a la vez que sale la mano de delante. La fuerza viene de impulsarte con el pie de atrás.'),
+      phase('Impacto', 1.3, 1, 'Los nudillos, alineados con el hombro y a la altura de la barbilla. El puño gira un poco al final y la otra mano sigue en la oreja.'),
+      phase('Retorno', 2.6, 1.5, 'La mano vuelve por el mismo camino y recuperas la guardia antes de repetir.'),
     ],
+    labels: [label('Mano delantera', at.glove('L'), 1), label('Impulso', at.heel('R'), -1), label('Rodilla detrás del pie', at.knee('L'), 1)],
   },
   cross: {
-    id: 'cross', label: 'Cross', frames: cross, duration: 1.6, impact: 0.47, effector: glove('R'), dominant: 'R',
-    target: { kind: 'pad', size: [0.28, 0.3] },
+    label: 'Cross', effectors: [at.glove('R')], impacts: [{ t: 1 }], target: { w: 0.28, h: 0.3 },
     phases: [
-      phase('Guardia', 0, 0.2, 'Posición de guardia con el peso ligeramente cargado sobre el pie trasero.'),
-      phase('Giro', 0.2, 0.4, 'El pie trasero pivota, la rodilla gira hacia dentro y la cadera empuja el giro.'),
-      phase('Impacto', 0.4, 0.6, 'Cadera y hombro llegan de frente; el brazo se extiende al final del giro y la mano delantera protege.'),
-      phase('Retorno', 0.6, 1, 'Se deshace el giro, la mano vuelve a la barbilla y se recupera la guardia.'),
+      phase('Guardia', 0.36, 0.15, 'Desde la guardia, con el peso en la pierna de atrás.'),
+      phase('Giro', 0.7, 0.54, 'Empujas el suelo con el pie de atrás y lo giras: el talón se levanta. La cadera rota fuerte y arrastra al resto del cuerpo.'),
+      phase('Impacto', 1.3, 1, 'El hombro de atrás sale hacia delante y el brazo se estira del todo. La mano de delante no se mueve de la oreja.'),
+      phase('Retorno', 2.6, 1.5, 'Se deshace el giro y la mano vuelve a la oreja.'),
     ],
+    labels: [label('Mano trasera', at.glove('R'), 1), label('Cadera', at.pelvis, -1), label('Pivote', at.heel('R'), -1)],
   },
-  hook: {
-    id: 'hook', label: 'Hook', frames: hook, duration: 1.6, impact: 0.47, effector: glove('L'), dominant: 'L',
-    target: { kind: 'pad', size: [0.3, 0.3] },
+  crochet: {
+    label: 'Crochet', effectors: [at.glove('L')], impacts: [{ t: 1.05 }], target: { w: 0.3, h: 0.3 },
     phases: [
-      phase('Guardia', 0, 0.22, 'Desde la guardia, el codo delantero se eleva y se abre hasta quedar casi a la altura de la mano.'),
-      phase('Giro', 0.22, 0.42, 'El pie delantero pivota y la cadera y el tronco giran, arrastrando el brazo en arco.'),
-      phase('Impacto', 0.42, 0.6, 'Codo y puño a la misma altura, brazo con ángulo fijo y tronco girado hacia el objetivo.'),
-      phase('Retorno', 0.6, 1, 'Se deshace el giro, la mano vuelve a la mejilla y se recupera la base.'),
+      phase('Guardia', 0.4, 0.15, 'De cerca: es un golpe corto.'),
+      phase('Giro', 0.74, 0.56, 'Aprietas el pie de delante contra el suelo y el talón se levanta. La cadera gira y el peso pasa al pie de atrás.'),
+      phase('Impacto', 1.36, 1.05, 'Codo doblado, puño firme y brazo más o menos a la altura de la barbilla. La otra mano sigue en la oreja.'),
+      phase('Retorno', 2.6, 1.55, 'Se deshace el giro, la mano vuelve a la oreja y recuperas la base.'),
     ],
+    labels: [label('Codo doblado', at.elbow('L'), 1), label('Cadera', at.pelvis, -1), label('Pivote', at.heel('L'), 1)],
   },
-  slip: {
-    id: 'slip', label: 'Esquiva', frames: slip, duration: 1.7, impact: 0.46, effector: (pose) => pose.head, dominant: null,
-    incoming: true, impactLabel: 'PASA',
+  uppercut: {
+    label: 'Uppercut', effectors: [at.glove('R')], impacts: [{ t: 1.35 }],
     phases: [
-      phase('Detectar', 0, 0.16, 'Ves salir el jab del rival: la guardia se mantiene y la mirada sigue en él.'),
-      phase('Salida', 0.16, 0.4, 'La cabeza sale de la línea del golpe con una flexión de rodillas y una inclinación del tronco, no solo con el cuello.'),
-      phase('El golpe pasa', 0.4, 0.62, 'El puño pasa junto a la cabeza sin tocarla; los ojos siguen al rival y las manos protegen.'),
-      phase('Volver', 0.62, 1, 'El tronco vuelve al centro y queda a distancia para contraatacar.'),
+      phase('Paso', 0.52, 0.36, 'Sacas un pie hacia fuera. El otro se queda donde está.'),
+      phase('Carga', 1.02, 0.8, 'El peso cae un momento en la pierna que no se ha movido. La flexionas y bajas la mano de ese lado, no más allá de las costillas.'),
+      phase('Impacto', 1.58, 1.35, 'Estiras esa pierna y la cadera gira. El puño sube con el codo doblado y pegado al cuerpo, hacia la barbilla.'),
+      phase('Retorno', 2.6, 1.7, 'La mano vuelve a la oreja y los pies, a su sitio.'),
     ],
+    labels: [label('Codo pegado', at.elbow('R'), -1), label('Cadera', at.pelvis, 1), label('Empuja el suelo', at.heel('R'), -1)],
   },
-  lowkick: {
-    id: 'lowkick', label: 'Low kick', frames: roundhouse(0.45), duration: 2.2, impact: 0.5, effector: shin('R'), dominant: 'R',
-    target: { kind: 'thigh' },
+  combinaciones: {
+    label: '1-2-3', effectors: [at.glove('L'), at.glove('R')], impacts: [{ t: 0.52 }, { t: 0.97, de: 1 }, { t: 1.48 }], numerados: true,
     phases: [
-      phase('Preparar base', 0, 0.14, 'Peso sobre la pierna delantera; el pie de apoyo empieza a girar.'),
-      phase('Cargar y girar', 0.14, 0.38, 'El pie de apoyo pivota hasta apuntar hacia fuera, la cadera gira y la pierna trasera sube en arco; el brazo del lado de la patada se abre hacia atrás.'),
-      phase('Impacto', 0.38, 0.62, 'La cadera termina de girar y la pierna pasa casi recta; golpea con la parte baja de la tibia el muslo del rival. El tronco se inclina un poco hacia atrás y la otra mano protege.'),
-      phase('Recuperar guardia', 0.62, 1, 'Se retira la pierna por el mismo camino y se vuelve a la guardia sin quedarse de espaldas.'),
+      phase('Jab', 0.7, 0.52, 'Con la mano de delante. Mide la distancia y tapa la vista.'),
+      phase('Cross', 1.18, 0.97, 'Sale mientras el jab vuelve a la oreja. Una mano va y la otra viene.'),
+      phase('Crochet', 1.7, 1.48, 'El cross ha girado la cadera hacia un lado. Al volver, la mano de delante sale sola.'),
+      phase('Guardia', 3.4, 2.4, 'Manos arriba y pies separados. Ahí termina siempre una combinación.'),
     ],
+    labels: [label('Izquierda', at.glove('L'), 1), label('Derecha', at.glove('R'), -1), label('Cadera', at.pelvis, -1)],
   },
-  middlekick: {
-    id: 'middlekick', label: 'Middle kick', frames: roundhouse(0.9), duration: 2.3, impact: 0.5, effector: shin('R'), dominant: 'R',
-    target: { kind: 'ribs' },
+  'juego-de-pies': {
+    label: 'Entrar y pegar', effectors: [at.glove('L'), at.toe('L')], impacts: [{ t: 0.86 }], target: { w: 0.28, h: 0.3 },
     phases: [
-      phase('Preparar base', 0, 0.14, 'Peso sobre la pierna delantera; el pie de apoyo empieza a girar.'),
-      phase('Cargar y girar', 0.14, 0.38, 'Pivote del pie de apoyo y giro de cadera; la rodilla sube para llevar la pierna a la altura de las costillas.'),
-      phase('Impacto', 0.38, 0.62, 'Tibia contra las costillas con la cadera girada; el tronco se inclina hacia atrás para contrapesar.'),
-      phase('Recuperar guardia', 0.62, 1, 'Se recoge la pierna y se vuelve a la guardia protegiendo la cabeza.'),
+      phase('Guardia', 0.34, 0.15, 'Siempre en guardia, también mientras te mueves.'),
+      phase('Pisar y pegar', 0.74, 0.62, 'El pie pisa y el jab sale a la vez. Márcalo en voz alta: pisar y pegar suenan juntos.'),
+      phase('Impacto', 1.3, 0.95, 'Pie apoyado y mano estirada en el mismo instante.'),
+      phase('Salir', 2.6, 2, 'La mano vuelve a la oreja y el pie sale. Acabas donde empezaste, en guardia.'),
     ],
+    labels: [label('Mano', at.glove('L'), 1), label('Pie, a la vez', at.toe('L'), 1)],
+  },
+  esquiva: {
+    label: 'Esquiva', effectors: [at.head], impacts: [{ t: 0.92 }], impactLabel: 'PASA', incoming: { recto: [0.3, 1.12] },
+    phases: [
+      phase('Detectar', 0.34, 0.2, 'Ves salir el jab: viene recto a tu cara. Mantienes la guardia y no dejas de mirar.'),
+      phase('Salida', 0.74, 0.58, 'Bajan las rodillas, el tronco se inclina a la derecha y la cabeza sale de la línea. Los pies no se mueven.'),
+      phase('El golpe pasa', 1.26, 0.95, 'El puño pasa por encima de tu hombro izquierdo. Has salido por fuera de su brazo: la otra mano te queda lejos.'),
+      phase('Volver', 2.6, 1.5, 'Las piernas te suben y vuelves al centro, en guardia. Si viene un cross, es lo mismo hacia la izquierda.'),
+    ],
+    labels: [label('Cabeza', at.head, -1), label('Rodillas flexionadas', at.knee('L'), 1)],
+  },
+  'media-luna': {
+    label: 'Media luna', effectors: [at.head], impacts: [{ t: 0.64 }], impactLabel: 'PASA', incoming: { curvo: [0.64, 1.54] },
+    phases: [
+      phase('Detectar', 0.42, 0.32, 'Un crochet de su mano izquierda te llega por la derecha. Vas a pasar por debajo hacia ese lado.'),
+      phase('Bajar y cruzar', 0.78, 0.64, 'Se doblan las dos rodillas y el tronco acompaña un poco hacia delante. El peso cambia de pierna mientras el brazo pasa por encima.'),
+      phase('Subir', 1.32, 1.08, 'Subes en el otro lado, por fuera de su brazo, con el peso en la pierna derecha y las manos en las orejas.'),
+      phase('Y al otro lado', 2.6, 1.54, 'El siguiente crochet llega por la izquierda: pasas por debajo hacia la izquierda.'),
+    ],
+    labels: [label('Cabeza', at.head, 1), label('Rodillas', at.knee('L'), 1)],
+  },
+  'pegar-y-esquivar': {
+    label: '1-2 y esquiva', effectors: [at.glove('L'), at.glove('R'), at.head], impacts: [{ t: 0.52 }, { t: 0.97, de: 1 }], numerados: true,
+    phases: [
+      phase('Jab', 0.7, 0.52, 'El 1. Sale la mano de delante y vuelve a la oreja.'),
+      phase('Cross', 1.08, 0.97, 'El 2. La cadera gira y el hombro derecho queda delante.'),
+      phase('Esquiva', 2.04, 1.68, 'La última mano ha sido la derecha. Al recogerla, el cuerpo gira de vuelta y sale hacia ese lado.'),
+      phase('Volver', 3, 2.5, 'Vuelves al centro, en guardia. Si acabas con la izquierda, sales hacia la izquierda.'),
+    ],
+    labels: [label('Izquierda', at.glove('L'), 1), label('Derecha', at.glove('R'), -1), label('Rodillas flexionadas', at.knee('L'), 1)],
+  },
+  'esquivar-y-responder': {
+    label: 'Esquiva y uppercut', effectors: [at.glove('R')], impacts: [{ t: 1.2 }], incoming: { recto: [0.22, 0.72] },
+    phases: [
+      phase('Detectar', 0.34, 0.2, 'Viene un jab. Sales a tu derecha, como en la esquiva lateral.'),
+      phase('Esquiva y carga', 0.88, 0.74, 'El golpe pasa y el peso cae en la pierna derecha, con la rodilla doblada. Ahí tienes el impulso.'),
+      phase('Uppercut', 1.46, 1.2, 'La pierna se estira, la cadera gira y el puño derecho sube. Sale mientras subes, no después.'),
+      phase('Volver', 2.9, 1.9, 'La mano vuelve a la oreja y recuperas la guardia. Hacia la izquierda es igual, con la otra mano.'),
+    ],
+    labels: [label('Mano derecha', at.glove('R'), -1), label('La otra, en la oreja', at.glove('L'), 1), label('Pierna cargada', at.knee('R'), -1)],
+  },
+  'low-kick': {
+    label: 'Low kick', effectors: [at.shin('R')], impacts: [{ t: 1.16 }], target: { w: 0.2, h: 0.55 },
+    phases: [
+      phase('Preparar base', 0.64, 0.48, 'Sales en diagonal con el pie de delante, hacia fuera, y lo apoyas ya abierto. Casi todo el peso va ahí, con la rodilla doblada.'),
+      phase('Cargar y girar', 0.98, 0.84, 'La cadera gira y arrastra la pierna de atrás.'),
+      phase('Impacto', 1.38, 1.16, 'La tibia entra en diagonal, hacia abajo, contra el muslo del rival. No golpees con el pie.'),
+      phase('Recuperar guardia', 2.6, 1.72, 'Recoges la pierna y te colocas antes de repetir.'),
+    ],
+    labels: [label('Tibia', at.shin('R'), 1), label('Cadera', at.pelvis, -1), label('Pie de apoyo', at.toe('L'), -1)],
+  },
+  'middle-kick': {
+    label: 'Middle kick', effectors: [at.shin('R')], impacts: [{ t: 1.18 }], target: { w: 0.34, h: 0.4 },
+    phases: [
+      phase('Preparar base', 0.5, 0.4, 'Un paso corto con el pie de delante. Ese pie va a ser tu apoyo.'),
+      phase('Cargar y girar', 1, 0.78, 'Te elevas de puntillas, el pie gira y metes la cintura hacia donde va la patada.'),
+      phase('Impacto', 1.4, 1.18, 'Sueltas la pierna, relajada. El tronco se inclina hacia atrás y el brazo de atrás se estira para equilibrarte. La otra mano no se mueve de la oreja.'),
+      phase('Recuperar guardia', 2.6, 1.72, 'Recoges la pierna y vuelves a la guardia sin saltitos.'),
+    ],
+    labels: [label('Tibia', at.shin('R'), 1), label('Cadera', at.pelvis, -1), label('De puntillas', at.heel('L'), -1)],
   },
   teep: {
-    id: 'teep', label: 'Teep', frames: teep(), duration: 1.7, impact: 0.5, effector: (pose) => pose.legs.R.ankle, dominant: 'R',
-    target: { kind: 'pad', size: [0.35, 0.35] },
+    label: 'Teep', effectors: [at.toe('L')], impacts: [{ t: 1.35 }], target: { w: 0.35, h: 0.35 },
     phases: [
-      phase('Guardia', 0, 0.22, 'Desde la guardia, el peso pasa a la pierna delantera.'),
-      phase('Subir rodilla', 0.22, 0.44, 'La rodilla trasera sube hacia delante con el pie recogido.'),
-      phase('Empuje', 0.44, 0.62, 'La pierna se extiende empujando con la planta del pie y la cadera avanza; el tronco se mantiene erguido.'),
-      phase('Retorno', 0.62, 1, 'Se recoge la pierna y se recupera la guardia.'),
+      phase('Guardia', 0.46, 0.32, 'El peso se va casi todo al pie de atrás y el tronco se inclina un poco hacia atrás.'),
+      phase('Subir rodilla', 1.1, 0.86, 'La rodilla de delante sube a la altura de la cintura.'),
+      phase('Empuje', 1.54, 1.35, 'Estiras con un golpe seco e impactas con la bola del pie. El tronco se echa hacia atrás para compensar.'),
+      phase('Retorno', 2.6, 1.74, 'Doblas otra vez la rodilla, bajas el pie y recuperas la guardia.'),
     ],
+    labels: [label('Bola del pie', at.toe('L'), 1), label('Rodilla', at.knee('L'), 1), label('Peso atrás', at.knee('R'), -1)],
+  },
+  rodillas: {
+    label: 'Rodilla', effectors: [at.knee('R')], impacts: [{ t: 1.16 }], target: { w: 0.34, h: 0.4 },
+    phases: [
+      phase('Preparar base', 0.66, 0.55, 'Un paso con el pie de delante mientras subes de puntillas. Más de la mitad del peso va a ese pie.'),
+      phase('Meter la cintura', 0.98, 0.82, 'La cadera entra hacia delante y el tronco se echa hacia atrás. Ahí está la fuerza.'),
+      phase('Impacto', 1.4, 1.16, 'El talón va hacia el trasero y la rodilla llega en punta. No solo sube: entra hacia delante.'),
+      phase('Recuperar guardia', 2.6, 1.72, 'Bajas la pierna con control y te colocas.'),
+    ],
+    labels: [label('Rodilla en punta', at.knee('R'), 1), label('Cadera', at.pelvis, -1), label('De puntillas', at.heel('L'), -1)],
+  },
+  bloqueo: {
+    label: 'Bloqueo', effectors: [at.knee('L')],
+    phases: [
+      phase('Pasar el peso', 0.46, 0.36, 'El peso va a la otra pierna. La que bloquea queda ligera, lista para subir.'),
+      phase('Subir rodilla', 0.72, 0.6, 'La rodilla sube deprisa. Las manos se quedan donde están.'),
+      phase('Bloquear', 1.42, 1.05, 'La rodilla casi toca el codo: la tibia es tu escudo. El tronco sigue recto y las manos, en las orejas.'),
+      phase('Volver', 2.6, 1.62, 'Bajas el pie y vuelves a la guardia, con el impulso listo para devolver la patada.'),
+    ],
+    labels: [label('Tibia: tu escudo', at.shin('L', 0.5), 1), label('Manos en las orejas', at.glove('R'), -1)],
+  },
+  'manos-y-piernas': {
+    label: 'Manos y patada', effectors: [at.shin('R')], impacts: [{ t: 1.18 }], target: { w: 0.34, h: 0.4 },
+    phases: [
+      phase('Pisar', 0.5, 0.42, 'Mientras vuelve la última mano, un paso corto con el pie de delante. Es el apoyo de la patada.'),
+      phase('Girar', 1, 0.78, 'De puntillas, entra la cintura.'),
+      phase('Impacto', 1.4, 1.18, 'Sueltas la pierna. Un brazo te equilibra y la otra mano se queda en la oreja.'),
+      phase('Recuperar guardia', 2.6, 1.72, 'Vuelves a la guardia con las dos manos arriba.'),
+    ],
+    labels: [label('Una mano en la oreja', at.glove('L'), 1), label('La otra equilibra', at.glove('R'), -1), label('Tibia', at.shin('R'), 1)],
+  },
+  salir: {
+    label: 'Pivote', effectors: [at.toe('R')],
+    phases: [
+      phase('Pisar', 0.42, 0.32, 'Apoyas el pie de delante y doblas un poco la rodilla. Vas a girar sobre él.'),
+      phase('Girar', 0.88, 0.64, 'El de delante pivota sobre la punta y el de atrás dibuja un arco por detrás.'),
+      phase('En guardia', 1.74, 1.3, 'Miras hacia otro lado, con los pies separados y las manos como al principio.'),
+      phase('Volver', 2.8, 2, 'El mismo giro, en el otro sentido.'),
+    ],
+    labels: [label('Pivota aquí', at.toe('L'), 1), label('Dibuja un arco', at.toe('R'), -1)],
   },
 };
+// Las fases, de 0 a 1.
+Object.entries(MOVES).forEach(([id, m]) => {
+  const dura = m.phases.at(-1).hasta;
+  m.id = id; m.dura = dura; m.effectors ||= []; m.impacts ||= [];
+  m.phases = m.phases.map((ph, i) => ({ name: ph.name, cue: ph.cue, t0: i ? m.phases[i - 1].hasta / dura : 0, t1: ph.hasta / dura, ver: ph.ver / dura }));
+});
 
+export const MOVE_ORDER = ['guardia', 'desplazamientos', 'jab', 'cross', 'crochet', 'uppercut', 'combinaciones', 'juego-de-pies', 'esquiva', 'media-luna', 'pegar-y-esquivar', 'esquivar-y-responder', 'teep', 'low-kick', 'middle-kick', 'rodillas', 'bloqueo', 'manos-y-piernas', 'salir'];
+// Los nombres que usan otros sitios y los enlaces antiguos.
+const ALIAS = { guard: 'guardia', hook: 'crochet', slip: 'esquiva', lowkick: 'low-kick', middlekick: 'middle-kick' };
+export const cualMove = (id) => { const x = ALIAS[id] || id; return MOVE_ORDER.includes(x) ? x : 'jab'; };
 
-const at = {
-  glove: (side) => (pose) => pose.arms[side].glove,
-  elbow: (side) => (pose) => pose.arms[side].elbow,
-  ankle: (side) => (pose) => pose.legs[side].ankle,
-  knee: (side) => (pose) => pose.legs[side].knee,
-  pelvis: (pose) => pose.pelvis,
-  head: (pose) => pose.head,
-  shin: (side, k = 0.7) => shin(side, k),
-};
-MOVES.guard.labels = [{ text: 'Manos', at: at.glove('L'), side: 1 }, { text: 'Peso', at: at.pelvis, side: -1 }, { text: 'Talón levantado', at: at.ankle('R'), side: -1 }];
-MOVES.jab.labels = [{ text: 'Mano delantera', at: at.glove('L'), side: 1 }, { text: 'Cadera', at: at.pelvis, side: -1 }];
-MOVES.cross.labels = [{ text: 'Mano trasera', at: at.glove('R'), side: 1 }, { text: 'Cadera', at: at.pelvis, side: -1 }, { text: 'Pivote', at: at.ankle('R'), side: -1 }];
-MOVES.hook.labels = [{ text: 'Codo', at: at.elbow('L'), side: 1 }, { text: 'Cadera', at: at.pelvis, side: -1 }, { text: 'Pivote', at: at.ankle('L'), side: 1 }];
-MOVES.slip.labels = [{ text: 'Cabeza', at: at.head, side: -1 }, { text: 'Rodillas flexionadas', at: at.knee('L'), side: 1 }];
-MOVES.lowkick.labels = [{ text: 'Tibia', at: at.shin('R'), side: 1 }, { text: 'Cadera', at: at.pelvis, side: -1 }, { text: 'Pie de apoyo', at: at.ankle('L'), side: -1 }];
-MOVES.middlekick.labels = MOVES.lowkick.labels;
-MOVES.teep.labels = [{ text: 'Planta del pie', at: at.ankle('R'), side: 1 }, { text: 'Cadera', at: at.pelvis, side: -1 }];
+const guardado = new WeakMap(); // lo que se calcula de cada movimiento se calcula una vez
+const una = (mov, clave, hace) => { if (!guardado.has(mov)) guardado.set(mov, {}); const g = guardado.get(mov); return clave in g ? g[clave] : (g[clave] = hace()); };
 
-export const MOVE_ORDER = ['guard', 'jab', 'cross', 'hook', 'slip', 'lowkick', 'middlekick', 'teep'];
+// Por dónde pasa cada parte que golpea.
+export const trail = (mov, l, n = 78) => una(mov, `trail${l}`, () => MOVES[mov.id].effectors.map((e) => Array.from({ length: n + 1 }, (_, i) => e(mov.pose(l, i / n)))));
 
-const cache = new Map();
-export function poseAt(id, t) {
-  const move = MOVES[id];
-  return solvePose(sampleFrames(move.frames, Math.min(1, Math.max(0, t))));
-}
+export const impactos = (mov, l) => una(mov, `impactos${l}`, () => MOVES[mov.id].impacts.map(({ t, de = 0 }) => ({ t: t / mov.dura, punto: MOVES[mov.id].effectors[de](mov.pose(l, t / mov.dura)) })));
 
-export function trail(id, samples = 60) {
-  const key = `${id}:${samples}`;
-  if (cache.has(key)) return cache.get(key);
-  const m = MOVES[id];
-  const pts = m.effector ? Array.from({ length: samples + 1 }, (_, i) => m.effector(poseAt(id, i / samples))) : [];
-  cache.set(key, pts);
-  return pts;
-}
+// El objetivo: dónde daría el golpe bien hecho.
+export const objetivo = (mov) => una(mov, 'objetivo', () => {
+  const m = MOVES[mov.id]; if (!m.target) return null;
+  const p = mov.pose(1, m.impacts[0].t / mov.dura); const punto = m.effectors[0](p);
+  const d = [punto[0] - p.pelvis[0], 0, punto[2] - p.pelvis[2]]; const n = Math.hypot(...d); const horiz = mul(d, 1 / n);
+  return { center: add(punto, mul(horiz, 0.11)), side: [horiz[2], 0, -horiz[0]], ...m.target };
+});
 
-// Elementos de contexto: objetivo (pad, muslo, costillas) y golpe entrante en la esquiva.
-export function scene(id) {
-  const key = `scene:${id}`;
-  if (cache.has(key)) return cache.get(key);
-  const m = MOVES[id];
-  let out = {};
-  if (m.target && m.impact != null) {
-    const p = poseAt(id, m.impact);
-    const point = m.effector(p);
-    const horiz = norm([point[0] - p.pelvis[0], 0, point[2] - p.pelvis[2]]);
-    const side = [horiz[2], 0, -horiz[0]];
-    if (m.target.kind === 'pad') out = { kind: 'pad', center: add(point, mul(horiz, 0.1)), normal: horiz, side, w: m.target.size[0], h: m.target.size[1] };
-    else if (m.target.kind === 'thigh') out = { kind: 'thigh', center: add(point, mul(horiz, 0.09)), normal: horiz, side, w: 0.2, h: 0.55 };
-    else if (m.target.kind === 'ribs') out = { kind: 'ribs', center: add(point, mul(horiz, 0.09)), normal: horiz, side, w: 0.34, h: 0.4 };
+// El golpe del rival en las defensas (`incoming`). `recto`: un jab que va a donde estaba la cabeza, [cuándo sale, cuándo vuelve]. `curvo`: crochets que
+// cruzan por encima, [cuándo pasa el de su izquierda, cuándo el de su derecha]. `donde(t)`: [x, y, z, cuánto se ve, giro del brazo, -1 si es el derecho].
+const suave = (k) => { const c = Math.min(1, Math.max(0, k)); return c * c * (3 - 2 * c); };
+export function rival(mov) {
+  const golpe = MOVES[mov.id].incoming; if (!golpe) return null;
+  const [x, y0, z] = mov.pose(1, 0).head; const y = y0 - 0.02;
+  if (golpe.recto) {
+    const lejos = 1.15; const [va, vuelve] = golpe.recto;
+    return {
+      linea: [[x, y, z - 0.35], [x, y, 1.9]],
+      entra: [[x, y, 0.62]],
+      donde(t) {
+        const s = t * mov.dura; const k = suave((s - va) / 0.5) * (1 - suave((s - vuelve) / 0.5));
+        return [x, y, z + 0.06 + lejos * (1 - k), suave(k * 2.4), 0, 1];
+      },
+    };
   }
-  if (m.incoming) {
-    const head = poseAt(id, 0).head;
-    out = { kind: 'incoming', line: [[head[0], head[1] - 0.02, 1.9], [head[0], head[1] - 0.02, -0.2]], head };
-  }
-  cache.set(key, out);
-  return out;
+  const radio = 0.62; const arco = (g, lado = 1) => [x + lado * radio * Math.sin(g), y, z + 0.04 + radio * (1 - Math.cos(g))]; // visto desde arriba, el puño dibuja un arco
+  return {
+    linea: Array.from({ length: 13 }, (_, i) => arco((i / 6 - 1) * 1.15)),
+    entra: [arco(-1), arco(1)],
+    donde(t) {
+      const s = t * mov.dura; const [a, b] = golpe.curvo; const lado = s < (a + b) / 2 ? 1 : -1; const u = (s - (lado > 0 ? a : b)) / 0.3; // de -1 a 1 mientras cruza
+      const g = Math.min(1.2, Math.max(-1.2, u)) * 1.05; const brazo = g - 0.2;
+      return [...arco(g, lado), suave((u + 1.3) / 0.5) * (1 - suave((u - 0.7) / 0.6)), Math.atan2(-lado * Math.cos(brazo), -Math.sin(brazo)), lado];
+    },
+  };
 }
-
-export function incomingGlove(id, t) {
-  const s = scene(id);
-  if (!s.line) return null;
-  const [a, b] = s.line;
-  const k = t < 0.12 ? 0 : t < 0.46 ? (t - 0.12) / 0.34 : t < 0.5 ? 1 : Math.max(0, 1 - (t - 0.5) / 0.3);
-  const e = k * k * (3 - 2 * k);
-  return [a[0] + (b[0] - a[0]) * e * 0.82, a[1], a[2] + (b[2] - a[2]) * e * 0.82];
-}
-
-export { BONE };

@@ -5,6 +5,8 @@ antiguos) está en [`docs/HISTORICO.md`](docs/HISTORICO.md); el código retirado
 
 React 18 + Vite 5 + GSAP/ScrollTrigger + React Three Fiber (three 0.169) + Zustand. Despliegue en Netlify (`netlify.toml`).
 
+El fondo de la página principal es una película que avanza con el dedo. Cómo se rueda, cómo se cambia y cuándo no sale: [`scripts/pelicula/LEEME.md`](scripts/pelicula/LEEME.md).
+
 ```bash
 npm install
 npm run dev       # desarrollo (API de grupos en memoria; atajo D = panel técnico de scroll)
@@ -154,10 +156,29 @@ Todos los archivos presentes están referenciados desde `Data/Media.js` o el 3D.
 | Entrenamiento | `Video/entrenamiento/{sala,exterior}.mp4` + pósters | `EnPractica` (se detectan por nombre) |
 Preparar clips nuevos: `scripts/prepare-media.sh` (requiere ffmpeg). `Assets/3D` y `Assets/Audio` están vacíos (sin uso).
 
-## 10. Grupos reducidos (backend)
-Buscador por demanda acumulada: `Experience/Slot/GrupoFinder.jsx` → `Data/gruposApi.js` → `/api/grupos` (`netlify/functions/grupos.mjs`, Netlify Blobs). Lógica única en `server/demand.js`
-(clave = barrio + día + franja + frecuencia; capacidad 4). Estados `abierto` (<4), `completo` (4/4, pendiente de SML), `confirmado` (lo marca SML). `GET` solo devuelve demanda agregada.
-Administración: definir `SML_ADMIN_TOKEN` en Netlify; `GET /api/grupos?vista=admin` (cabecera `x-sml-admin`) y `PUT {clave, confirmado}`. En `npm run dev` la API es en memoria y empieza vacía.
+## 10. Grupos, horario y visitas (backend)
+Nadie tiene que escribir por WhatsApp: todo se cierra en la web.
+
+**El horario sale de Google Calendar.** El entrenador tiene un calendario aparte, público y sin nombres de alumnos, «Grupos SML». Lo que pone ahí (sitio, día, hora y repetición) es lo que ofrece la web: si mueve o quita una clase, la web cambia sola en unos minutos.
+- `server/agenda.js` lee ese calendario por su dirección pública (.ics), sin claves. Su identificador va en la constante `CALENDARIO`. Si Google no responde, la web sigue con la última copia y, si no hay, con los grupos de `RESPALDO`.
+- Las horas de los grupos dejan de ofrecerse para las sesiones individuales (`server/reserva.mjs`).
+- «N plazas» en el título o la descripción cambia el tamaño de ese grupo; si no pone nada, son 4. El título no se enseña.
+- El sitio admite una pista detrás de un «·» («Parque de Roma · Sainz de Baranda, Madrid»): se enseña en la web y no se busca en el mapa.
+
+**Altas** (`/api/grupos`, `netlify/functions/grupos.mjs`; lógica en `server/demand.js`, guardado en Netlify Blobs con `server/gruposAlmacen.js`):
+- **Grupo abierto**: `Experience/Slot/GruposAbiertos.jsx` y `Apuntarse.jsx`. Eliges día y dejas nombre y contacto. Quien se apunta recibe la llave de su plaza (`Data/misPlazas.js`, en su dispositivo, y en el enlace de su calendario: `/?plaza=…`): con ella vuelve, cambia de día o la deja libre. Si el entrenador mueve la clase, ahí ve el cambio.
+- **Barrio sin grupo**: `Experience/Slot/GrupoFinder.jsx`. Se busca el barrio por su nombre (`Data/Barrios.js`) o en el mapa y se dejan los días y la hora. Quien coincide en barrio, día y hora se junta; con 3 personas (`ABRE`, en `Data/Grupos.js`) el entrenador abre el grupo. Cada uno puede invitar a su gente: `/?grupo=zona|día|hora`.
+- **Ninguna hora individual le va bien**: `Experience/Reserva/OtraHora.jsx`, debajo del calendario. Dice qué días puede y se le enseñan las horas libres de esos días; si ninguna le sirve, deja su contacto.
+- `GET` solo devuelve clases y demanda sumada: nunca un nombre ni un contacto.
+
+**Plazas de cada día** = tamaño del grupo − gente fija − apuntados. La gente fija la pone el entrenador en su panel de MI SML (`Client/GruposAdmin.jsx` → `/api/mi-sml/admin/groups`, `server/gruposPanel.js`), donde también ve quién viene cada día, quién busca hora y a quién avisar si una clase ha cambiado, con el mensaje escrito.
+**CRM**: cada alta, cambio o baja se anota sola en Airtable, tabla `Contactos` (`server/gruposCrm.js`). Si no responde, espera y se reintenta.
+
+**De la visita a la reserva** (`/api/visitas`, `server/visitas.js`; el entrenador lo ve en `Client/Visitas.jsx`): cuánta gente entra, llega a los precios, mira el calendario, elige hora y reserva. Sin cookies, sin IP y sin guardar nada en el dispositivo de quien entra (`Data/visita.js`). Se cuentan la portada, el método y la página de San Blas-Canillejas; quien pasa de una a otra cuenta una vez. Las vistas previas van aparte.
+
+**Página de un barrio**: `/muay-thai-san-blas-canillejas/` (`Spatial/SanBlasPage.jsx`), con su grupo y una foto de allí. Solo la tiene un barrio con contenido propio: Google penaliza las páginas casi iguales en las que solo cambia el nombre. Una nueva se añade en `src/main.jsx`, `src/servidor.jsx`, `scripts/generate-route-seo.mjs`, `public/sitemap.xml` y `CUENTAN` (`Data/visita.js`).
+
+En `npm run dev` todo esto es en memoria y empieza vacío.
 
 ## 11. Estado de cada módulo
 | Módulo | Estado |
@@ -165,9 +186,9 @@ Administración: definir `SML_ADMIN_TOKEN` en Netlify; `GET /api/grupos?vista=ad
 | Inicio + Bridge + Explore | Completo (flujo de selección, 3D, cámara, responsive). |
 | Método | Completo (escritorio con pin, móvil en flujo). |
 | Entrenamiento | Completo, incluida la máquina híbrida (tambor, palanca, clic y piloto responden a +/−). |
-| Grupos reducidos | Completo en front y función Netlify; requiere `SML_ADMIN_TOKEN` en producción para la vista de administración. |
+| Grupos reducidos | Completo: horario desde Google Calendar, alta, cambio de día, baja, plazas, barrios, CRM y panel del entrenador. Falta poner el identificador del calendario en `CALENDARIO` (`server/agenda.js`). |
 | Sobre Chen | Completo. |
-| Reserva | Completo (Calendly inline; confirmación por `postMessage`). |
+| Reserva | Completo: calendario propio sobre Calendly (`Experience/Reserva/Calendly.jsx`, `server/reserva.mjs`) y «¿No encuentras un horario que te encaje?» debajo. |
 | Experiences / B2B | Completo con el único caso documentado; el resto de datos del caso no se inventa (`null`). |
 | Footer, legales, CTA fijo | Completo. |
 
@@ -198,18 +219,17 @@ NAVEGADOR → MI SML → clientApi.js → GET /api/mi-sml/me → valida la sesi�
 - **Una sola capa en el frontend** (`clientApi.js`): habla solo con `/api/mi-sml/me`, con el token en la cabecera `Authorization` (nunca en la URL).
 - **Variables** (ver `.env.example`): públicas `VITE_AUTH0_DOMAIN`, `VITE_AUTH0_CLIENT_ID`, `VITE_AUTH0_AUDIENCE`; de servidor (sin `VITE_`) `AUTH0_DOMAIN`, `AUTH0_AUDIENCE`. Sin secretos en el navegador.
 - **Auth0 (externo)**: aplicación SPA con *Allowed Callback URLs*, *Allowed Logout URLs* y *Allowed Web Origins* = `https://<dominio>/mi-sml` (y `http://localhost:5173/mi-sml`); una **API** registrada con su *Identifier* (= audiencia) y algoritmo RS256. Recomendado un dominio propio de Auth0 (restauración silenciosa de sesión en Safari/Firefox).
-- **Pruebas**: `npm run test:mi-sml` (lógica de autorización, sin red ni dependencias).
+- **Pantallas**: `MiSMLDashboard` (la ficha: la del alumno y la del entrenador), `clase/Clase.jsx` («Analiza tu clase»: el vídeo se mira en el propio dispositivo y no sale de él; `clase/Comparar.jsx` pone el primero y el último a la vez), `LearnerExperience` (entrenador IA), `Rutina`, `Demo3D`. El diseño está en `miSml.css` y `learner-experience.css`; lo añadido después, en `mejoras.css`.
+- **Para verla sin entrar**: `/mi-sml?ejemplo` y `/mi-sml?ejemplo=nuevo`, con datos inventados. Solo en las vistas previas y en local.
+- **Pruebas**: `npm run test:mi-sml` (lógica de autorización, sin red ni dependencias) y `npm run test:mi-sml-all` (todas).
 
-## SML Academy — prototipo de producto digital (v31)
+## SML Academy (`/academia`)
 
-- Nueva ruta independiente: `/academia`, sin cargar la escena 3D pública.
-- Acceso a Academy añadido al menú principal de la web.
-- Página de presentación, recorrido de programa con módulos/lecciones de ejemplo y vista de lección con temporizador interactivo.
-- Mi SML, Auth0, funciones de Netlify y conexión de vinculación por email se conservan.
-- Los módulos, los textos y la imagen del reproductor son demostrativos. No hay todavía vídeos reales conectados, persistencia de progreso en Airtable, bloqueo de acceso ni pagos Stripe.
+Curso de boxeo y Muay Thai desde cero: 5 semanas, 20 lecciones y 5 entrenamientos guiados. Qué contiene, cómo está pensado y qué falta por grabar: [`ACADEMY.md`](ACADEMY.md).
 
-### Verificación
-
-- Sintaxis JSX comprobada en `src/main.jsx`, `src/UI/Navigation/Navigation.jsx` y `src/Academy/Academia.jsx`.
-- Pruebas existentes de Mi SML y Airtable: 16/16 superadas.
-- No se pudo completar `npm run build` en este entorno porque la instalación de dependencias no terminó; ejecutar `npm install` y `npm run build` en el entorno de desarrollo antes del despliegue.
+- **Textos**: todo el curso sale de `server/academyContent.mjs`. El entrenador de MI SML lee del mismo archivo.
+- **Pantallas**: `src/Academy/` (`Academia` inicio, `Programa` temario, `Leccion`, `Entreno`). El diseño está en `academia.css`; lo añadido después, en `mejoras.css`. No carga la escena 3D.
+- **Laboratorio 3D**: `/guardia-3d.html` (`src/guardia3d.jsx`). Se abre también dentro de las lecciones y de MI SML con `?embed=1&move=<técnica>`. El muñeco, en [`scripts/muneco/LEEME.md`](scripts/muneco/LEEME.md).
+- **Vídeos**: `src/Assets/Video/academy/`. Los clips cortos se recortan de los originales con `node scripts/clips-academy.mjs` (necesita ffmpeg). Los originales que ya no salen en la web y los dibujos sin rótulos están en `material/`.
+- **Progreso**: se guarda en el dispositivo y, con la sesión de MI SML iniciada, también en la ficha del alumno (`/api/academy/progress`).
+- **Pruebas**: `npm run test:academy` y, para el laboratorio, `npm run test:combat`.

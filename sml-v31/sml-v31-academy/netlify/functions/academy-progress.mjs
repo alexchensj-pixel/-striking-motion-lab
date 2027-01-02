@@ -1,6 +1,7 @@
+import { getStore } from '@netlify/blobs';
 import { configurado as authConfigurado, crearVerificador } from '../../server/miSmlAuth.js';
 import { tokenDe } from '../../server/miSml.js';
-import { leerProgresoAcademy, guardarProgresoAcademy } from '../../server/academyProgress.js';
+import { almacenCurso } from '../../server/curso.js';
 
 const json = (status, body, extra = {}) => new Response(JSON.stringify(body), {
   status,
@@ -38,8 +39,9 @@ export default async (req) => {
   }
 
   try {
+    const curso = almacenCurso(getStore('mi-sml-entreno'));
     if (req.method === 'GET') {
-      const result = await leerProgresoAcademy(identity);
+      const result = await curso.leer(identity);
       return json(200, { data: 'connected', ...result });
     }
 
@@ -47,7 +49,7 @@ export default async (req) => {
     if (raw.length > 50000) return json(413, { error: 'payload-too-large' });
     let body;
     try { body = JSON.parse(raw); } catch { return json(400, { error: 'invalid-json' }); }
-    const result = await guardarProgresoAcademy(identity, body && body.progress);
+    const result = await curso.guardar(identity, body && body.progress);
     return json(200, { data: 'saved', savedAt: result.savedAt });
   } catch (error) {
     const code = error && error.code;

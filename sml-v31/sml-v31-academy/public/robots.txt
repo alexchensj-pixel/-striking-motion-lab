@@ -1,6 +1,8 @@
+# /mi-sml no se bloquea aquí a propósito: lleva «noindex», y Google tiene que poder leerlo para no mostrarla.
 User-agent: *
 Allow: /
-Disallow: /mi-sml
+# Los horarios de los grupos sí se leen: sin ellos, Google vería la página sin sus días.
+Allow: /api/grupos
 Disallow: /api/
 
 Sitemap: https://strikingmotionlab.com/sitemap.xml

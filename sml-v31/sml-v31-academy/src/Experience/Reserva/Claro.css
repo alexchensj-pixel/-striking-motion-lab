@@ -1,0 +1,9 @@
+.claro { min-width: 0; font-size: 15px; line-height: 1.5; }
+.claro .claro__titulo { margin: 0 0 4px; color: #fff; font-size: 15px; font-weight: 700; }
+.claro dl { margin: 0; }
+.claro dl > div { display: grid; grid-template-columns: 104px minmax(0,1fr); gap: 4px 14px; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.14); }
+.claro dl > div > dt { margin: 0; color: #fff; font-family: inherit !important; font-size: 15px; font-weight: 700; line-height: 1.5; letter-spacing: 0 !important; text-transform: none; }
+.claro dd { margin: 0; color: rgba(242,239,232,.82); overflow-wrap: anywhere; }
+.claro a { color: #fff; font-weight: 700; text-underline-offset: 4px; }
+.sml-booking__success .claro { margin-top: 12px; }
+.gf .claro { width: 100%; }

@@ -1,8 +1,14 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import MiSMLAuth from './MiSMLAuth.jsx';
 import MiSMLDashboard from './MiSMLDashboard.jsx';
 import { getSession, watchSession } from './clientApi.js';
 import './miSml.css';
+import './mejoras.css';
+import './arcade.css';
+
+// En las vistas previas (nunca en strikingmotionlab.com), /mi-sml?ejemplo enseña la zona con datos inventados, sin entrar. ?ejemplo=nuevo: la de quien acaba de llegar. ?ejemplo=distancia: la de quien aprende sin venir a clase.
+const EJEMPLO = /(^|\.)strikingmotionlab\.com$/.test(window.location.hostname) ? null : new URLSearchParams(window.location.search).get('ejemplo');
+const Ejemplo = lazy(() => import('./Ejemplo.jsx'));
 
 // MI SML · zona privada del cliente (/mi-sml). Aplicación independiente de la experiencia pública: sin canvas 3D, sin scroll-scrub.
 //
@@ -24,13 +30,15 @@ export default function MiSML() {
     return () => { vivo = false; };
   }, []);
 
-  useEffect(() => comprobar(), [comprobar]);
+  const caducar = useCallback(() => setAuth({ status: 'unauthenticated' }), []);
+
+  useEffect(() => (EJEMPLO === null ? comprobar() : undefined), [comprobar]);
 
   // Con sesión abierta, si termina (caduca o se cierra en otra pestaña) se vuelve a la entrada privada.
   useEffect(() => {
     if (auth.status !== 'authenticated') return undefined;
-    return watchSession(() => setAuth({ status: 'unauthenticated' }));
-  }, [auth.status]);
+    return watchSession(caducar);
+  }, [auth.status, caducar]);
 
   // Zona privada: fuera de buscadores y con título propio. Al salir se restaura lo anterior.
   useEffect(() => {
@@ -54,9 +62,10 @@ export default function MiSML() {
         <span className="msml__where">Mi SML</span>
       </header>
 
-      {auth.status === 'loading' && <p className="msml__status" role="status" aria-live="polite">Comprobando acceso…</p>}
+      {EJEMPLO !== null && <Suspense fallback={null}><Ejemplo cual={EJEMPLO} /></Suspense>}
+      {EJEMPLO === null && auth.status === 'loading' && <p className="msml__status" role="status" aria-live="polite">Comprobando acceso…</p>}
       {(auth.status === 'unauthenticated' || auth.status === 'error') && <MiSMLAuth status={auth.status} onRetry={comprobar} />}
-      {auth.status === 'authenticated' && <MiSMLDashboard onSessionEnded={() => setAuth({ status: 'unauthenticated' })} />}
+      {auth.status === 'authenticated' && <MiSMLDashboard onSessionEnded={caducar} />}
     </main>
   );
 }

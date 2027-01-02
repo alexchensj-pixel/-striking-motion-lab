@@ -1,0 +1,135 @@
+/* MI SML EN EL MISMO JUEGO QUE LA PORTADA (Spatial/arcade.css): cómic de combate y menú de videojuego.
+   Solo aspecto: ni orden, ni textos, ni recorrido. Va la última. La letra de juego en etiquetas, cifras, pestañas y botones;
+   la de cómic en los titulares; lo que se lee, en la de siempre. */
+/* Las salas de entreno se pintan fuera de #root, en <body>: comparten colores, letra y botones. */
+:is(#root .msml, body > .msml__sala) {
+  --carbon: #0d0e17; --ar-panel: #171928; --ar-alto: #23263b; --ar-canto: #4d5172; --rojo: #dd1f2a; --rojo-hondo: #7d0d14; --amarillo: #ffd21e; --hueso: #f6f0e4; --negro: #08080d;
+  --juego: "Jersey 10", "Barlow Condensed", Impact, sans-serif; --comic: "Barlow Condensed", Impact, sans-serif;
+  --trama: radial-gradient(rgba(255,255,255,.055) 1px, transparent 1.6px) 0 0 / 8px 8px;
+  --marco: 0 -3px 0 0 var(--ar-canto), 0 3px 0 0 var(--ar-canto), -3px 0 0 0 var(--ar-canto), 3px 0 0 0 var(--ar-canto), 0 9px 0 0 rgba(0,0,0,.55);
+  --marco-amarillo: 0 -3px 0 0 var(--amarillo), 0 3px 0 0 var(--amarillo), -3px 0 0 0 var(--amarillo), 3px 0 0 0 var(--amarillo), 0 9px 0 0 rgba(0,0,0,.55);
+  --msml-orange: var(--rojo); --fg: #fff; --dim: #b9bccf; --line: rgba(255,255,255,.14);
+}
+#root .msml { position: relative; z-index: 0; background: #06070a; }
+#root .msml::before { content: ""; position: fixed; z-index: -1; inset: 0; height: 100lvh; background: linear-gradient(rgba(6,7,10,.45), rgba(6,7,10,.45)), url("/images/escenas/pasillo-alta.webp") 50% 0 / cover; }
+@media (min-width: 761px) { #root .msml::before { background-image: linear-gradient(rgba(6,7,10,.45), rgba(6,7,10,.45)), url("/images/escenas/pasillo-ancha.webp"); } }
+#root .msml .academy { --ac-orange: var(--rojo); --ac-ink: #fff; --ac-muted: #b9bccf; --ac-line: rgba(255,255,255,.14); --ac-panel: var(--ar-panel); --ac-bg: transparent; --board-orange: var(--amarillo); background: transparent; }
+
+/* ---------- Cabecera ---------- */
+#root .msml .msml__bar { align-items: center; border-bottom: 3px solid var(--ar-canto); }
+#root .msml .msml__brand { font: 400 34px/1 var(--juego); letter-spacing: .04em; color: #fff; text-shadow: 3px 3px 0 var(--rojo); }
+#root .msml .msml__where { padding: 3px 10px; background: var(--amarillo); color: var(--negro); font: 400 20px/1.1 var(--juego); letter-spacing: .06em; }
+#root .msml .msml__where::before { display: none; }
+
+/* ---------- Titulares de cómic y etiquetas ---------- */
+#root .msml :is(.msml__title, .msml__dashboard-title, .msml__client-hero h2, .msml__section-heading h2, .msml__puerta h2, .academy h1, .academy h2):not(#x) {
+  font-family: var(--comic) !important; font-style: italic; font-weight: 900 !important; letter-spacing: .004em !important; line-height: .98 !important; text-transform: uppercase !important;
+  color: #fff; text-shadow: 2px 2px 0 var(--negro), 4px 4px 0 var(--rojo); text-wrap: balance;
+}
+#root .msml .msml__title { font-size: clamp(66px, 20vw, 110px); }
+#root .msml .msml__dashboard-title { font-size: clamp(44px, 12vw, 64px); }
+#root .msml .msml__client-hero h2:not(#x) { font-size: clamp(40px, 11vw, 60px); }
+#root .msml .msml__section-heading h2:not(#x) { font-size: clamp(32px, 8.6vw, 46px); }
+#root .msml .academy :is(h1, h2) span, #root .msml .academy h1 em { color: var(--amarillo) !important; }
+
+#root .msml :is(.msml__kicker, .academy__eyebrow) {
+  display: block; width: fit-content; max-width: 100%; padding: 3px 11px; background: var(--hueso); box-shadow: 4px 4px 0 var(--rojo); color: var(--negro);
+  font: italic 900 15px/1.25 var(--comic); letter-spacing: .05em; text-transform: uppercase; transform: rotate(-2deg);
+}
+:is(#root .msml, body > .msml__sala) :is(.msml__eyebrow, .academy__day, .academy__progresslabel, .msml__analysis-field h3) { font: 400 20px/1.15 var(--juego) !important; letter-spacing: .05em !important; color: var(--amarillo) !important; text-transform: uppercase; }
+#root .msml .msml__count { padding: 2px 10px; border: 2px solid var(--amarillo); border-radius: 0; background: var(--negro); color: var(--amarillo); font: 400 18px/1.2 var(--juego); letter-spacing: .04em; }
+
+/* ---------- Botones de recreativa ---------- */
+:is(#root .msml, body > .msml__sala) :is(.msml__btn, .academy__button) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; min-height: 52px; padding: 8px 20px; border: 3px solid #fff; border-radius: 10px;
+  background: var(--rojo); color: #fff; box-shadow: 0 5px 0 var(--rojo-hondo), 0 0 0 3px var(--carbon); font: 400 23px/1.05 var(--juego); letter-spacing: .02em; text-align: center; text-transform: uppercase; text-decoration: none;
+  transition: translate .08s, box-shadow .08s;
+}
+:is(#root .msml, body > .msml__sala) :is(.msml__btn--ghost, .academy__button:not(.academy__button--accent)) { background: var(--ar-alto); color: #fff; box-shadow: 0 5px 0 rgba(0,0,0,.55); }
+:is(#root .msml, body > .msml__sala) :is(.msml__btn, .academy__button):hover:not(:disabled) { background: #f02a36; color: #fff; }
+:is(#root .msml, body > .msml__sala) :is(.msml__btn--ghost, .academy__button:not(.academy__button--accent)):hover:not(:disabled) { background: #30344f; }
+:is(#root .msml, body > .msml__sala) :is(.msml__btn, .academy__button):active:not(:disabled) { translate: 0 4px; box-shadow: 0 1px 0 var(--rojo-hondo); }
+
+/* ---------- La puerta de entrada ---------- */
+#root .msml .msml__lead { font-size: 18px; color: #e4e5ee; }
+#root .msml :is(.msml__example, .msml__note) { border: 0; border-radius: 0; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); padding: 13px 15px; margin-inline: 3px; color: #dfe0ea; }
+#root .msml .msml__puerta { width: 100%; box-sizing: border-box; border: 0; border-radius: 0; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); padding: 20px 16px; }
+#root .msml .msml__back { color: #dfe0ea; }
+
+/* ---------- Pestañas: como elegir modo de juego ---------- */
+#root .msml .msml__pestanas { gap: 7px; padding: 7px; border: 0; background: var(--carbon); box-shadow: var(--marco); margin-inline: 3px; }
+#root .msml .msml__pestanas > * { min-height: 48px; border: 2px solid transparent !important; border-radius: 6px; background: var(--ar-panel); color: #c9cbdc; font: 400 23px/1 var(--juego) !important; letter-spacing: .03em; text-transform: uppercase; }
+#root .msml .msml__pestanas > :is([aria-current], [aria-selected="true"], .is-activa, .is-active) { border-color: var(--amarillo) !important; background: var(--rojo); color: #fff; box-shadow: none; }
+#root .msml .msml__pestanas > *::after { display: none; }
+
+/* ---------- Tarjetas con marco de píxel ---------- */
+#root .msml :is(.msml__client-hero, .msml__student-focus, .msml__metric, .msml__section, .academy__module, .academy__passport, .msml__empty-state, .msml__analysis-card, .msml__routine-card):not(#x) {
+  box-sizing: border-box; border: 0; border-radius: 0; box-shadow: var(--marco);
+}
+#root .msml :is(.msml__student-focus, .msml__metric, .msml__section, .academy__module, .academy__passport, .msml__empty-state, .msml__analysis-card, .msml__routine-card):not(#x) { background: var(--trama), var(--ar-panel); }
+#root .msml :is(.msml__section, .msml__student-focus, .academy__module, .academy__passport):not(#x) { padding: 18px 14px; margin-inline: 3px; width: calc(100% - 6px); }
+#root .msml .msml__client-hero { margin-inline: 3px; box-shadow: var(--marco-amarillo); }
+#root .msml .msml__section-heading { border-bottom: 3px solid var(--ar-canto); }
+
+#root .msml .msml__student-focus-head h3 { font: italic 900 30px/1 var(--comic); text-transform: uppercase; }
+#root .msml .msml__student-focus-value { font: 400 62px/.9 var(--juego); color: var(--amarillo); text-shadow: 4px 4px 0 var(--rojo-hondo); }
+/* Barra de vida */
+#root .msml :is(.msml__student-progress, .academy__progress) { position: relative; height: 16px; border: 2px solid #fff; border-radius: 0; background: var(--negro); }
+#root .msml :is(.msml__student-progress, .academy__progress) > * { height: 100%; border-radius: 0; background: var(--rojo) !important; box-shadow: inset 0 4px 0 rgba(255,255,255,.35); }
+#root .msml :is(.msml__student-progress, .academy__progress)::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 3px), var(--carbon) calc(12.5% - 3px) 12.5%); }
+#root .msml .academy__progress::after { background: repeating-linear-gradient(90deg, transparent 0 calc(5% - 2px), var(--carbon) calc(5% - 2px) 5%); }
+
+#root .msml .msml__metric strong { font: 400 34px/1 var(--juego); letter-spacing: .02em; text-transform: uppercase; color: var(--amarillo); }
+
+/* ---------- Analiza tu clase ---------- */
+#root .msml .msml__subir { border: 3px dashed var(--amarillo); border-radius: 0; background: var(--negro); }
+#root .msml .msml__anterior ol > li { border: 2px solid var(--ar-canto); border-radius: 0; background: var(--ar-alto); }
+#root .msml .msml__anterior time { font: 400 19px/1 var(--juego); color: var(--amarillo); }
+#root .msml .msml__quita { color: #b9bccf; }
+
+/* ---------- El curso: semanas como niveles, lecciones como menú ---------- */
+#root .msml .academy__programhero h1:not(#x) { font-size: clamp(46px, 13.4vw, 82px) !important; }
+#root .msml .academy__programhero img { border: 3px solid #fff; box-shadow: 6px 6px 0 var(--rojo); }
+#root .msml .academy__moduleintro h3 { font: italic 900 28px/1 var(--comic); text-transform: uppercase; }
+#root .msml .academy__moduleintro > :first-child { font: 400 38px/.9 var(--juego); color: var(--amarillo); }
+#root .msml .academy__lessonrow { border: 0; border-bottom: 2px solid var(--ar-canto); }
+#root .msml .academy__lessonrow.is-next { background: var(--ar-alto); box-shadow: inset 4px 0 0 var(--amarillo); }
+#root .msml .academy__check { border: 2px solid var(--ar-canto); border-radius: 0; background: var(--negro); color: var(--amarillo); font: 400 19px/1 var(--juego); }
+#root .msml .academy__lessonmeta { font: 400 18px/1 var(--juego); letter-spacing: .04em; color: var(--amarillo); }
+#root .msml .academy__passportnum { font: 400 20px/1 var(--juego); color: var(--amarillo); }
+
+/* ---------- Tu semana y el entrenador ---------- */
+#root .msml :is(.msml__niveles > button, .msml__en3d button, .msml-ai-visual-tabs button) { border: 2px solid var(--ar-canto); border-radius: 6px; background: var(--ar-alto); color: #fff; font: 400 21px/1 var(--juego); letter-spacing: .03em; text-transform: uppercase; box-shadow: 0 4px 0 rgba(0,0,0,.5); }
+#root .msml .msml__niveles > button:is([aria-pressed="true"], [aria-selected="true"], [aria-current], .is-active, .is-activa) { border-color: var(--amarillo); background: var(--rojo); }
+#root .msml .msml__hoy-foto { border: 3px solid #fff; border-radius: 0; }
+#root .msml .msml__hoy-texto h3 { font: italic 900 30px/1 var(--comic); text-transform: uppercase; }
+#root .msml .msml__rondas > li > b { font: 400 24px/1 var(--juego); color: var(--amarillo); }
+#root .msml .msml__rondas > li strong { font: 400 23px/1.1 var(--juego); letter-spacing: .02em; text-transform: uppercase; color: #fff; }
+#root .msml .msml__rondas > li.is-tuya strong { color: var(--amarillo); }
+#root .msml .msml__pasos > li { border-bottom: 2px solid var(--ar-canto); }
+#root .msml .msml__pasos > li.is-ahora { background: var(--ar-alto); box-shadow: inset 4px 0 0 var(--amarillo); }
+#root .msml .msml__manuales { color: #fff; }
+
+@media (max-width: 380px) {
+  #root .msml .msml__pestanas > * { font-size: 20px !important; }
+  :is(#root .msml, body > .msml__sala) :is(.msml__btn, .academy__button) { padding-inline: 12px; font-size: 21px; }
+}
+
+/* ---------- Preguntar (el asistente) ---------- */
+#root .msml .msml-learn--coach { border: 0; border-radius: 0; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); margin-inline: 3px; width: calc(100% - 6px); box-sizing: border-box; }
+#root .msml .msml-learn__top h2 { font: italic 900 clamp(32px, 9vw, 46px)/1 var(--comic) !important; letter-spacing: .004em !important; text-transform: uppercase; text-shadow: 2px 2px 0 var(--negro), 4px 4px 0 var(--rojo); text-wrap: balance; }
+#root .msml :is(.msml-learn__eyebrow, .msml-learn__tag, .msml-ai-profile h3) { font: 400 19px/1.15 var(--juego) !important; letter-spacing: .05em !important; text-transform: uppercase; color: var(--amarillo) !important; }
+#root .msml .msml-learn__ai-mark { border: 2px solid #fff; border-radius: 6px; background: var(--rojo); color: #fff; font: 400 24px/1 var(--juego); }
+#root .msml :is(.msml-ai-profile, .msml-ai-chat, .msml-ai-welcome) { border: 2px solid var(--ar-canto); border-radius: 0; background: var(--negro); }
+#root .msml :is(.msml-learn__edit, .msml-ai-starters button, .msml-ai-composer button) { border: 2px solid var(--ar-canto); border-radius: 6px; background: var(--ar-alto); color: #fff; font: 400 20px/1.1 var(--juego); letter-spacing: .02em; text-transform: uppercase; box-shadow: 0 4px 0 rgba(0,0,0,.5); }
+#root .msml .msml-ai-composer button[type="submit"] { border-color: #fff; background: var(--rojo); }
+#root .msml .msml-ai-messages [data-role="user"], #root .msml .msml-ai-messages .is-user { border: 2px solid var(--negro); border-radius: 14px; background: var(--hueso); color: var(--negro); box-shadow: 4px 4px 0 var(--rojo); }
+
+/* ---------- Reservar desde Mi SML ---------- */
+#root .msml .msml__reserva { --accent: var(--rojo); }
+#root .msml .sml-booking__submit:not(#x) { border: 3px solid #fff; border-radius: 10px; background: var(--rojo); color: #fff; box-shadow: 0 5px 0 var(--rojo-hondo); font: 400 22px/1.05 var(--juego); letter-spacing: .02em; text-transform: uppercase; }
+
+/* ---------- El entrenador con manoplas, en marcha ---------- */
+body > .msml__sala :is(.msml__sala-nombre, .msml__sala-descanso h3) { font-family: var(--comic); font-style: italic; font-weight: 900; text-transform: uppercase; text-shadow: 3px 3px 0 var(--rojo-hondo); }
+body > .msml__sala .msml__sala-botones button { border: 2px solid #fff; border-radius: 10px; background: var(--ar-alto); color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.55); font: 400 21px/1 var(--juego); letter-spacing: .02em; text-transform: uppercase; }
+body > .msml__sala .msml__sala-botones button.is-solo { background: var(--rojo); box-shadow: 0 4px 0 var(--rojo-hondo); }

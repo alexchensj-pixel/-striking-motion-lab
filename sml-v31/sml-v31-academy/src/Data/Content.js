@@ -1,7 +1,7 @@
 // Estructura de la experiencia + contenido real (procedente de la web anterior, STRIKING_MOTION_LAB_PLANES_v8).
 // Lo que la web anterior no tenía no se muestra: nada de texto provisional en pantalla (ver README → Huecos abiertos).
 import { video, image, poster } from './Media.js';
-import { kitInicio } from './Programs.js';
+import { kitInicio, packs } from './Programs.js';
 
 // --- Datos de negocio (contacto, enlaces) ---
 export const site = {
@@ -24,7 +24,7 @@ export const waLink = (msg) => `https://wa.me/${site.whatsapp}${msg ? `?text=${e
 
 // Frases ya aprobadas que estaban repetidas en Chen y en la FAQ. Se definen una sola vez para poder usarlas
 // en el momento en que el cliente necesita entenderlas (Scene 03, Scene 04, FAQ) sin reescribirlas.
-export const evaluacionInicialTexto = 'Empiezas con la Evaluación inicial: sesión presencial y privada (35 €). Sirve para analizar tu punto de partida y construir tu plan a medida. Si después contratas un plan mensual, los 35 € se descuentan del primer mes.';
+export const evaluacionInicialTexto = 'Empiezas con la Evaluación inicial: sesión presencial y privada (35 €). Sirve para analizar tu punto de partida y construir tu plan a medida. Si después contratas un plan mensual, cuenta como su primera sesión y pagas solo la diferencia.';
 export const materialTexto = 'El material necesario para las sesiones lo aporta Striking Motion Lab: no necesitas comprar nada para empezar.';
 
 // --- 01 Entrada ---
@@ -44,6 +44,11 @@ export const hero = {
   ctaReservar: 'Reservar sesión · 35 €',
   contexto: 'Madrid · Sesiones privadas · Grupos reducidos',
   kicker: 'Madrid · Muay Thai · Boxeo · Kickboxing · K1',
+  subtitulo: 'Empieza desde cero, sin presión y sin tener que demostrar nada a nadie.',
+  entrada: 'Sesiones individuales en tu zona de Madrid y grupos reducidos de Muay Thai, boxeo y kickboxing. El material lo llevo yo.',
+  sinExperiencia: '¿Nunca has entrenado? No necesitas experiencia ni estar en forma: empezamos desde tu nivel.',
+  notaReserva: '60 minutos solo contigo. Ahora no pagas nada.',
+  confianza: '3.º en la Copa de España 2025 de K1 (−57 kg) · Licencia federativa FEKM',
   // Sin uso en pantalla. Reescrito: la web no recomienda disciplina automáticamente.
   texto: 'Entrenamiento privado de deportes de contacto en Madrid.',
 };
@@ -243,20 +248,20 @@ export const advisorySubstages = [
     titular: ['UN ENTRENAMIENTO QUE', 'EVOLUCIONA CONTIGO.'],
   },
   {
-    id: 'disciplinas', label: 'Aprende de diferentes disciplinas', num: '01', n: 'APRENDE DE DIFERENTES DISCIPLINAS',
-    texto: 'Detrás de cada entrenamiento hay conocimientos de boxeo, Kickboxing, K1 y Muay Thai, junto con recursos técnicos de otras disciplinas. Aprenderás a utilizar diferentes herramientas de movimiento y combate, entendiendo cómo y cuándo aplicarlas.',
+    id: 'disciplinas', label: 'Aprende de\u00a0diferentes disciplinas', num: '01', n: 'APRENDE DE DIFERENTES DISCIPLINAS',
+    texto: 'Boxeo para las manos, Muay Thai para las piernas y el cuerpo a cuerpo, kickboxing y K1 para enlazarlo todo. No tienes que elegir antes de empezar: aprendes a usar cada recurso y a saber cuándo te conviene.',
   },
   {
     id: 'movimiento', label: 'Entiende cómo te mueves', num: '02', n: 'ENTIENDE CÓMO TE MUEVES',
-    texto: 'No se trata solo de repetir golpes. Aprenderás a mejorar tu mecánica corporal, coordinación, equilibrio, transferencia de fuerza y desplazamientos. Comprenderás cómo ejecutar cada movimiento y qué puedes mejorar para hacerlo con mayor eficacia.',
+    texto: 'No se trata solo de repetir golpes. Te grabo, vemos el vídeo y te digo qué cambiar: la postura, el equilibrio, de dónde sale la fuerza. Así entiendes por qué un golpe te sale bien y cómo volver a hacerlo.',
   },
   {
     id: 'estilo', label: 'Desarrolla tu propia forma de combatir', num: '03', n: 'DESARROLLA TU PROPIA FORMA DE COMBATIR',
-    texto: 'No tienes que imitar el estilo de otra persona. Trabajaremos sobre tus características, aprovecharemos tus fortalezas y desarrollaremos los aspectos que necesitas mejorar. Aprenderás a utilizar los recursos técnicos que mejor se adapten a tus capacidades.',
+    texto: 'No tienes que imitar a nadie. Partimos de cómo eres tú: aprovechamos lo que ya se te da bien y trabajamos lo que te falta, a tu ritmo y sin compararte con otros.',
   },
   {
     id: 'continuidad', label: 'Sigue aprendiendo fuera de cada sesión', num: '04', n: 'SIGUE APRENDIENDO FUERA DE CADA SESIÓN',
-    texto: 'Tu aprendizaje no termina al acabar el entrenamiento. Podrás reforzar lo trabajado mediante vídeos de tus sesiones, contenidos formativos y ejercicios. Los recursos digitales complementan el trabajo presencial y te ayudan a revisar tu ejecución y seguir evolucionando.',
+    texto: 'Lo que aprendes no se queda en la sesión. Podrás repasar tus vídeos y practicar en casa con ejercicios pensados para lo que estás mejorando. Cuando vuelves, seguimos donde lo dejamos.',
   },
   {
     id: 'valor', label: 'Mucho más que entrenar', num: '05', n: 'MUCHO MÁS QUE ENTRENAR',
@@ -278,7 +283,7 @@ export const evaluacionInicial = {
   titulo: 'Evaluación inicial · sesión privada',
   precio: '35 €',
   texto: 'Una primera sesión privada para conocerte, observar cómo te mueves y entender qué necesitas.',
-  nota: 'Si continúas con un plan mensual, los 35 € se descuentan del primer pago mensual.',
+  nota: 'Si continúas con un plan mensual, cuenta como su primera sesión y pagas solo la diferencia.',
   cta: 'Reservar evaluación',
   ctaMas: 'Quiero saber más',
   // Contexto que se despliega con «Quiero saber más»: los mismos pasos del método aplicados a la primera sesión.
@@ -309,14 +314,13 @@ export const resenasGoogle = [
 
 export const dossierItems = [
   {
-    id: 'chen', label: 'Chen', titulo: 'Peleador. Entrenador.',
-    texto: ['Compito en Muay Thai y K1, y entreno dentro de un entorno con deportistas vinculados a la selección española y campeones nacionales FEKM. Cada sesión privada parte de esa misma exigencia.'],
+    id: 'chen', label: 'Alex Chen', titulo: 'Peleador. Entrenador.',
+    texto: ['Compito en Muay Thai y K1, y entreno dentro de un entorno con deportistas vinculados a la selección española y campeones nacionales FEKM. Ese cuidado por la técnica lo llevo a cada sesión, siempre a tu ritmo.'],
   },
   {
     id: 'trayectoria', label: 'Trayectoria',
-    datos: [['Disciplinas', 'Muay Thai y K1'], ['Resultado', site.logro]],
-    texto: ['Entreno dentro de un entorno con deportistas vinculados a la selección española y campeones nacionales FEKM.'],
-    imagen: { src: image.chenRing, alt: 'Chen, con pantalón corto rojo, de pie en el ring durante una competición federada FEKM de K1/Muay Thai' },
+    datos: [['Disciplinas', 'Muay Thai y K1'], ['Resultado', site.logro], ['Eventos', 'Experiencia de Muay Thai en El Corte Inglés · Madrid, 2026']],
+    imagen: { src: '/IMG_3495.webp', alt: 'Chen, con pantalón corto rojo, de pie en el ring durante una competición federada FEKM de K1/Muay Thai' },
   },
   {
     // Solo lo lee Data/B2B.js (títulos de los 4 pasos). La escena 05 NO lo muestra (ProofChen.jsx lo filtra).
@@ -339,7 +343,7 @@ export const dossierItems = [
 export const reserva = {
   titulo: 'Sesión individual · 35 €',
   subtitulo: 'Reserva directa',
-  texto: 'Elige día y hora. En la sesión conoceré tu nivel, trabajaremos la técnica y definiremos qué quieres mejorar.',
+  texto: 'En una hora conozco tu nivel, trabajamos la técnica y te digo qué mejorar. No necesitas experiencia ni traer material: voy a tu zona de Madrid y lo llevo yo.',
   // Dos caminos: reservar ya (calendario directo) o descubrir antes de decidir.
   caminos: {
     directo: { titulo: 'YA SÉ LO QUE QUIERO', accion: 'Sesión individual · 35 € → elige día y hora.' },
@@ -348,7 +352,9 @@ export const reserva = {
   // Única aclaración que reduce fricción (FAQ «¿Cómo funciona la reserva?»): el resto del proceso ya se explica en 03/04.
   despuesTitulo: 'Qué pasa después de reservar',
   despues: [
-    'La primera sesión privada cuesta 35 €. Si después contratas un plan mensual, se descuentan del primer mes. El pago se gestiona aparte, no online.',
+    ['Antes', 'Eliges día, hora y sitio: tu casa, un parque o donde te venga bien en Madrid. Te llega la confirmación al correo y no hay nada más que hacer. Solo trae ropa cómoda y agua.'],
+    ['Durante', '60 minutos a tu ritmo. Veo cómo te mueves, trabajamos los fundamentos y te corrijo en el momento.'],
+    ['Después', 'Te digo qué mejorar y cómo seguir. Si no quieres continuar, no hay ningún compromiso.'],
   ],
 };
 
@@ -356,15 +362,15 @@ export const reserva = {
 export const faq = [
   { q: '¿Puedo empezar completamente desde cero?', a: 'Sí. No se presupone ninguna experiencia previa — se empieza desde tu nivel real, priorizando técnica y progresión segura.' },
   { q: '¿Tengo que estar en forma para empezar?', a: 'No. La condición física se construye entrenando, no es un requisito de entrada. La intensidad se adapta a ti desde el primer día.' },
-  { q: '¿Tengo que hacer sparring?', a: 'No es obligatorio. No es para el primer día: se introduce poco a poco y se adapta a tu nivel. No es una pelea, es una forma de aprender.' },
-  { q: '¿Tengo que comprar material?', a: `${materialTexto} El Kit de Inicio (${kitInicio.precio} €: guantes + vendas + bucal) es opcional.` },
+  { q: '¿Dónde entrenamos?', a: 'Las sesiones individuales, donde te venga bien en Madrid: en tu casa, en un parque o en otro espacio de tu zona. Voy yo, con todo el material incluido. El sitio lo eliges tú al reservar. Los grupos entrenan en puntos fijos, que ves en «Grupos reducidos».' },
+  { q: '¿Cuánto cuesta?', a: 'La sesión individual, 35 €. En grupo reducido, 15 € la clase suelta, sin plan mensual, o desde 55 € al mes. Los planes individuales empiezan en 110 € al mes.' },
   { q: '¿Qué ocurre en mi primera sesión?', a: 'Evaluamos tu nivel y tu objetivo, y empezamos a trabajar fundamentos. Solo necesitas ropa deportiva cómoda y agua — el material técnico lo llevo yo.' },
-  { q: 'No sé qué disciplina elegir', a: 'No necesitas saberlo. Para eso existe Descubrir: explora Boxeo, K1/Kickboxing y Muay Thai antes de decidir, o pide asesoramiento directo si sigues sin tenerlo claro.' },
-  { q: '¿Cómo sé qué plan elegir?', a: 'No hace falta decidirlo antes de empezar. Después de tu primera sesión te oriento sobre el plan que mejor encaja contigo, y siempre puedes cambiar de plan más adelante.' },
-  { q: '¿Puedo empezar antes de contratar un plan?', a: `Sí. ${evaluacionInicialTexto}` },
-  { q: '¿Cómo funciona la reserva?', a: 'Directamente desde la web: eliges día y hora disponible en el calendario y confirmas. Si no encuentras un horario que te encaje, puedes escribirme por WhatsApp para buscar una alternativa. El pago de la sesión se gestiona aparte, no online.' },
-  { q: '¿Tengo que competir?', a: 'No. El entrenamiento puede orientarse a técnica y bienestar sin ninguna intención de competir.' },
-  { q: '¿Entrenáis a domicilio en toda Madrid?', a: 'Sí, con todo el material incluido. La disponibilidad concreta se confirma por WhatsApp.' },
+  { q: '¿Tengo que comprar material?', a: `${materialTexto} El Kit de Inicio (${kitInicio.precio} €: guantes + vendas + bucal) es opcional. Y si quieres empezar o regalar con todo, hay packs con el kit, una comba y la primera sesión: ${packs.map((p) => `${p.precio} € ${p.formato === 'grupo' ? 'en grupo' : 'individual'}`).join(' o ')}.` },
+  { q: '¿Tengo que hacer sparring o competir?', a: 'No. El sparring no es obligatorio ni es para el primer día: se introduce poco a poco, se adapta a tu nivel y es una forma de aprender, no una pelea. Y puedes entrenar solo por técnica y bienestar, sin ninguna intención de competir.' },
+  { q: '¿Y si no sé qué disciplina elegir?', a: 'No necesitas saberlo. En la primera sesión vemos tu nivel y lo que buscas, y te oriento entre boxeo, kickboxing, K1 y Muay Thai.' },
+  { q: '¿Cómo funciona la reserva?', a: 'Todo en la web. Para una sesión individual eliges día, hora y sitio, y confirmas. Para un plan mensual, eliges el plan y reservas igual tu primera sesión. Para un grupo, eliges el día y te apuntas. No hace falta que me escribas. Si ninguna hora te encaja, debajo del calendario me dices qué días puedes: ves las que tengo libres o te busco una. El pago de la sesión se gestiona aparte, no online.' },
+  { q: '¿Y si no puedo ir?', a: 'Lo cambias tú en la web, con 24 horas de antelación. En una sesión individual, con el enlace para cambiar la hora que te sale al reservar. En un grupo, entra en tu plaza y elige otro día o déjala libre.' },
+  { q: '¿Cómo sé qué plan elegir?', a: 'No hace falta decidirlo antes de empezar. Después de tu primera sesión te oriento sobre el plan que mejor encaja contigo, y siempre puedes cambiar de plan más adelante. Esa sesión ya cuenta como la primera del plan: pagas solo la diferencia. Por ejemplo, en Arsenal (110 € por 4 sesiones) te quedarían 3 sesiones y 75 € por pagar. En grupo es igual: si pruebas una clase por 15 € y coges el mes de 55 €, te quedan 3 clases y 40 € por pagar.' },
 ];
 
 export const empresas = {

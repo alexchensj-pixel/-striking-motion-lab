@@ -1,0 +1,70 @@
+/* «EL MÉTODO» Y SAN BLAS, EN EL MISMO JUEGO QUE LA PORTADA (arcade.css): cómic de combate y menú de videojuego.
+   Solo aspecto: ni orden, ni textos, ni recorrido. Va después de paginas.css. */
+:is(.method-page-main, .method-page-topbar, .method-page-footer):not(#x) {
+  --carbon: #0d0e17; --ar-panel: #171928; --ar-alto: #23263b; --ar-canto: #4d5172; --rojo: #dd1f2a; --rojo-hondo: #7d0d14; --amarillo: #ffd21e; --hueso: #f6f0e4; --negro: #08080d;
+  --juego: "Jersey 10", "Barlow Condensed", Impact, sans-serif; --comic: "Barlow Condensed", Impact, sans-serif;
+  --trama: radial-gradient(rgba(255,255,255,.055) 1px, transparent 1.6px) 0 0 / 8px 8px;
+  --marco: 0 -3px 0 0 var(--ar-canto), 0 3px 0 0 var(--ar-canto), -3px 0 0 0 var(--ar-canto), 3px 0 0 0 var(--ar-canto), 0 9px 0 0 rgba(0,0,0,.55);
+}
+
+/* Cabecera */
+.method-page-topbar:not(#x) .brand-mark span { color: var(--rojo); }
+.method-page-topbar:not(#x):not(#y) .nav a { font-family: var(--juego); font-size: 21px; font-weight: 400; letter-spacing: .03em; text-transform: uppercase; }
+.method-page-topbar:not(#x):not(#y) .nav .method-nav-reservar, .method-page-main:not(#x):not(#y) .method-booking-action .primary-cta {
+  box-sizing: border-box; border: 3px solid #fff; border-radius: 10px; background: var(--rojo); color: #fff; box-shadow: 0 5px 0 var(--rojo-hondo);
+  font-family: var(--juego); font-weight: 400; letter-spacing: .02em; text-transform: uppercase;
+}
+.method-page-topbar:not(#x):not(#y) .nav .method-nav-reservar { min-height: 40px; padding: 0 12px; border-width: 2px; border-radius: 8px; box-shadow: 0 3px 0 var(--rojo-hondo); }
+.method-page-main:not(#x):not(#y) .method-booking-action .primary-cta { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 10px 14px; font-size: 24px; line-height: 1.05; text-align: center; }
+.method-page-main:not(#x):not(#y) .method-booking-action .primary-cta::before { content: "A"; content: "A" / ""; display: grid; place-items: center; flex: none; position: static; width: 24px; height: 24px; border-radius: 50%; background: #fff; color: var(--rojo); font: 400 19px/1 var(--juego); }
+.method-page-main:not(#x):not(#y) .method-booking-action .primary-cta:hover { background: #f02a36; }
+
+/* Titulares de cómic y etiquetas */
+.method-page-main:not(#x):not(#y) :is(.method-intro h1, .method-closing-panel h3, .method-booking-copy h3) {
+  font-family: var(--comic) !important; font-style: italic; font-weight: 900 !important; letter-spacing: .004em !important; line-height: .98 !important; text-transform: uppercase;
+  color: #fff; text-shadow: 2px 2px 0 var(--negro), 5px 5px 0 var(--rojo); text-wrap: balance;
+}
+.method-page-main:not(#x):not(#y) .method-intro h1 { font-size: clamp(44px, 12.4vw, 88px) !important; }
+@media (min-width: 900px) { .method-page-main:not(#x):not(#y) .method-intro h1 { font-size: clamp(56px, 5.2vw, 76px) !important; } }
+.method-page-main:not(#x):not(#y) .method-intro h1 em { font-style: italic; color: var(--amarillo); text-shadow: 2px 2px 0 var(--negro), 4px 4px 0 var(--rojo-hondo); }
+.method-page-main:not(#x):not(#y) .method-closing-panel h3 span { color: var(--amarillo); }
+.method-page-main:not(#x):not(#y) :is(.method-intro .eyebrow, .method-closing-panel > p, .method-booking-copy > span) {
+  display: block; width: fit-content; max-width: 100%; margin: 0 0 18px; padding: 3px 11px; background: var(--hueso); box-shadow: 4px 4px 0 var(--rojo); color: var(--negro);
+  font: italic 900 15px/1.25 var(--comic); letter-spacing: .05em; text-transform: uppercase; transform: rotate(-2deg);
+}
+.method-page-main:not(#x) .method-intro .eyebrow span { color: inherit; }
+
+/* Pilares: cuatro casillas de consola */
+.method-page-main:not(#x):not(#y) .method-pillars { gap: 16px 14px; margin-inline: 3px; }
+.method-page-main:not(#x):not(#y) .method-pillars > div { padding: 12px 10px 13px; border: 0; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); }
+.method-page-main:not(#x):not(#y) .method-pillars strong { font: 400 24px/1 var(--juego); letter-spacing: .02em; text-transform: uppercase; color: var(--amarillo); }
+
+/* El ciclo: un menú de juego */
+.method-page-main:not(#x):not(#y) .method-journey-heading p { font: 400 30px/1 var(--juego); letter-spacing: .02em; text-transform: uppercase; text-shadow: 3px 3px 0 var(--negro); }
+.method-page-main:not(#x):not(#y) .method-journey-heading span { font: 400 20px/1 var(--juego); color: var(--amarillo); }
+.method-page-main:not(#x):not(#y) .method-tabs { gap: 12px; margin-inline: 3px; }
+.method-page-main:not(#x):not(#y) .method-tab { border: 0; border-radius: 0; background: var(--ar-panel); color: #d6d8e6; box-shadow: var(--marco); font: 400 21px/1.1 var(--juego); letter-spacing: .02em; text-transform: uppercase; }
+.method-page-main:not(#x):not(#y) .method-tab span { font: 400 20px/1 var(--juego); color: var(--amarillo); opacity: 1; }
+.method-page-main:not(#x):not(#y) .method-tab.is-active { background: var(--rojo); color: #fff; box-shadow: 0 -3px 0 0 var(--amarillo), 0 3px 0 0 var(--amarillo), -3px 0 0 0 var(--amarillo), 3px 0 0 0 var(--amarillo), 0 9px 0 0 rgba(0,0,0,.55); }
+.method-page-main:not(#x):not(#y) .method-step-copy { padding: 18px 16px; margin: 0 3px 18px; border: 3px solid #fff; background: var(--negro); box-shadow: 6px 6px 0 var(--rojo); }
+.method-page-main:not(#x):not(#y) .method-step-text strong { font: italic 900 clamp(30px, 8vw, 42px)/1 var(--comic); text-transform: uppercase; }
+.method-page-main:not(#x):not(#y) .method-step-visual { border: 3px solid #fff; border-radius: 0; box-shadow: 6px 6px 0 var(--rojo); }
+.method-page-main:not(#x):not(#y) .method-image-index { padding: 8px 10px; background: var(--hueso); color: var(--negro); font: italic 900 15px/1.2 var(--comic); letter-spacing: .04em; text-transform: uppercase; }
+.method-page-main:not(#x):not(#y) .method-closing-panel small { color: #e4e5ee; }
+
+/* Reseña: bocadillo de cómic */
+.method-page-main:not(#x):not(#y) .barrio-opinion blockquote { position: relative; margin: 0 6px 26px 0; padding: 18px; border: 3px solid var(--negro); border-radius: 18px; background: var(--hueso); box-shadow: 6px 6px 0 var(--rojo); color: var(--negro); font-size: 19px; line-height: 1.4; }
+.method-page-main:not(#x):not(#y) .barrio-opinion blockquote::after { content: ""; position: absolute; left: 26px; top: 100%; border: 11px solid transparent; border-top-color: var(--hueso); }
+.method-page-main:not(#x):not(#y) .barrio-opinion figcaption { font: 400 20px/1.1 var(--juego); letter-spacing: .03em; text-transform: uppercase; color: var(--amarillo); }
+
+/* Reserva y grupos */
+.method-page-main:not(#x):not(#y) .method-booking { border-top: 3px solid var(--ar-canto); }
+.method-page-main:not(#x):not(#y) .method-booking-details { box-sizing: border-box; padding: 18px 16px; margin-inline: 3px; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); }
+.method-page-main:not(#x):not(#y) .method-booking-details strong { font: 400 26px/1.1 var(--juego); letter-spacing: .02em; text-transform: uppercase; color: var(--amarillo); }
+.method-page-main:not(#x):not(#y) .method-booking-details li::before { content: "▶"; content: "▶" / ""; top: .25em; width: auto; height: auto; background: none; color: var(--rojo); font-size: 11px; }
+.method-page-main:not(#x):not(#y) .grupos-abiertos > button { border: 0; border-radius: 0; background: var(--ar-panel); box-shadow: var(--marco); }
+.method-page-main:not(#x) .barrio-grupo h3 { text-transform: uppercase; }
+
+/* Pie: Madrid en píxeles, como en la portada */
+.method-page-footer:not(#x) { padding-top: 120px; background: url("/images/portada/madrid.webp") 60% 0 / auto 96px repeat-x, var(--carbon); }
+.method-page-footer:not(#x):not(#y) a { font: 400 20px/1.2 var(--juego); letter-spacing: .03em; text-transform: uppercase; }

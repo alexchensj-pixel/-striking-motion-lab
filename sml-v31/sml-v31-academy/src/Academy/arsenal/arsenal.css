@@ -1,0 +1,39 @@
+/* El entrenador 3D dentro de una lección de codos o de combos: ocupa el sitio del vídeo. */
+.arsenal__escena{display:flex;flex-direction:column;background:radial-gradient(75% 46% at 50% 46%,#2a2c32 0,#15161a 60%,#0b0c0e 100%);border:1px solid var(--ac-line);position:relative}
+.arsenal__rotulo{text-align:center;padding:22px 16px 0;min-height:70px}
+.arsenal__rotulo strong{display:block;font-family:var(--ac-display);font-size:clamp(24px,2.4vw,32px);line-height:1;font-weight:800;letter-spacing:.01em}
+.arsenal__rotulo b{color:var(--ac-orange)}
+.arsenal__rotulo p{margin:6px 0 0;color:#c9c9c5;font-size:15px}
+.arsenal__lienzo{position:relative;height:clamp(340px,56vh,560px);overflow:hidden}
+.arsenal__lienzo.is-dos{height:clamp(320px,48vh,470px)}
+.arsenal__lienzo canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.arsenal__lienzo canvas:active{cursor:grabbing}
+.arsenal__aro{position:absolute;left:0;top:0;opacity:0;pointer-events:none;color:#ffd21e;font:800 17px/1 var(--ac-display);letter-spacing:.08em;text-shadow:0 0 6px #000,0 1px 3px #000}
+.arsenal__aviso{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;color:var(--ac-muted)}
+.arsenal__golpes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;list-style:none;margin:0;padding:0 14px}
+.arsenal__golpes li{padding:9px 6px;border-top:3px solid rgba(242,240,235,.2);text-align:center;transition:border-color .15s}
+.arsenal__golpes strong{display:block;font-size:14px;line-height:1.2;font-weight:600;color:#cfcfcb}
+.arsenal__golpes span{font-size:13px;color:var(--ac-muted)}
+.arsenal__golpes .is-hecho{border-color:rgba(221,31,42,.5)}
+.arsenal__golpes .is-ahora{border-color:var(--ac-orange)}
+.arsenal__golpes .is-ahora strong{color:#fff}
+.arsenal__golpes .is-ahora span{color:#ffd21e}
+.arsenal__clave{margin:0;padding:12px 18px 16px;min-height:76px;text-align:center;color:var(--ac-ink);font-size:15px;line-height:1.5;text-wrap:balance}
+.arsenal__barra{height:2px;background:rgba(242,240,235,.14)}
+.arsenal__barra i{display:block;height:100%;background:var(--ac-orange);transform-origin:0 0;transform:scaleX(0)}
+.arsenal__mandos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px}
+.arsenal__mandos button{min-height:44px;padding:0 14px;border:1px solid rgba(242,240,235,.24);background:none;color:var(--ac-ink);font:600 14px/1 var(--ac-body);cursor:pointer}
+.arsenal__mandos button:first-child{min-width:86px;background:var(--ac-orange);border-color:var(--ac-orange);color:#fff}
+.arsenal__mandos button[aria-pressed=true]{background:var(--ac-ink);border-color:var(--ac-ink);color:#111215}
+.arsenal__mandos span{margin-left:auto;color:var(--ac-muted);font-size:14px}
+@media(max-width:900px){
+  .arsenal__lienzo{height:min(48svh,410px)}
+  .arsenal__lienzo.is-dos{height:min(38svh,320px)}
+}
+@media(max-width:600px){
+  .arsenal__golpes{padding-inline:8px;gap:4px}
+  .arsenal__golpes strong,.arsenal__golpes span{font-size:13px}
+  .arsenal__mandos button{padding-inline:11px}
+}
+
+.arsenal__mandos button:first-child { color: #171411; }

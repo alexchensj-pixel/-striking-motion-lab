@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useLoader } from '@react-three/fiber';
 import { MeshBasicMaterial, MeshStandardMaterial, SRGBColorSpace, TextureLoader } from 'three';
-import heroLab from '../../../Assets/Images/hero-lab.jpg';
+import heroLab from '../../../Assets/Images/hero-lab.webp';
 
 // La fotografía vive como telón físico al fondo del corredor, no como una capa HTML
 // sobre el hero. La estructura 3D original queda delante y la oculta por perspectiva.

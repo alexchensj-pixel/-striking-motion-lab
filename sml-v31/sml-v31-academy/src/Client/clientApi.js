@@ -123,7 +123,8 @@ export async function getSession() {
 // ------------------------------------------------------------
 // INICIAR SESIÓN
 // ------------------------------------------------------------
-export async function signIn(returnTo = RUTA) {
+// `nueva`: para quien todavía no tiene cuenta; se abre directamente la pantalla de crearla.
+export async function signIn(returnTo = RUTA, { nueva = false } = {}) {
   clearExplicitLogout();
   const client = await iniciar();
   const destino =
@@ -134,6 +135,7 @@ export async function signIn(returnTo = RUTA) {
       : RUTA;
   try {
     await client.loginWithRedirect({
+      ...(nueva && { authorizationParams: { screen_hint: 'signup' } }),
       appState: {
         returnTo: destino,
       },
@@ -223,9 +225,16 @@ export async function getAccessToken() {
     throw new ClientApiError('unauthenticated');
   }
 }
+// El correo de la cuenta con la que ha entrado: ahí le llega la confirmación de la clase que reserva. '' si la cuenta no lo da.
+export async function getMyEmail() {
+  const client = await iniciar();
+  return (await client.getUser())?.email || '';
+}
 // ------------------------------------------------------------
 // DATOS DEL CLIENTE AUTENTICADO
 // ------------------------------------------------------------
+// 5xx: ha fallado el servidor, no la conexión de quien entra, y así se le dice.
+const falloDe = (res) => res.status >= 500 ? 'server-error' : 'request-failed';
 export async function getCurrentClient() {
   const session = await getSession();
   if (!session.authenticated) {
@@ -253,7 +262,7 @@ export async function getCurrentClient() {
     throw new ClientApiError('forbidden');
   }
   if (!res.ok) {
-    throw new ClientApiError('request-failed');
+    throw new ClientApiError(falloDe(res));
   }
   let body = null;
   try {
@@ -267,6 +276,8 @@ export async function getCurrentClient() {
   if (body.data === 'connected' && body.client) {
     return body.client;
   }
+  // Tiene cuenta y no tiene ficha: aprende a distancia.
+  if (body.data === 'distancia') return { distancia: true, entreno: body.entreno || null, confirmado: body.confirmado === true };
   throw new ClientApiError('not-connected');
 }
 // ------------------------------------------------------------
@@ -286,7 +297,7 @@ export async function getAdminClients() {
     throw new ClientApiError('forbidden');
   }
   if (!res.ok) {
-    throw new ClientApiError('request-failed');
+    throw new ClientApiError(falloDe(res));
   }
   const body = await res.json();
   if (body?.data !== 'admin') {
@@ -326,104 +337,43 @@ export async function getAdminClient(contactoId) {
   return body.client;
 }
 
-export async function generateAdminRoutine(payload) {
+// Apuntados a los grupos desde la web. Sin cambio, solo los lee; con { quitar } o { grupo, fijas }, lo cambia y devuelve la lista ya al día.
+export async function adminGroups(cambio) {
   const token = await getAccessToken();
-  let res;
-  try {
-    res = await fetch(`${API_BASE}/admin/routines/generate`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload), cache: 'no-store', credentials: 'omit',
-    });
-  } catch { throw new ClientApiError('request-failed'); }
-  if (res.status === 401) throw new ClientApiError('unauthenticated');
-  if (res.status === 403) throw new ClientApiError('forbidden');
-  if (res.status === 400) throw new ClientApiError('invalid-input');
-  if (res.status === 404) throw new ClientApiError('not-found');
-  if (res.status === 503) throw new ClientApiError('routine-generator-unavailable');
-  if (!res.ok) throw new ClientApiError('request-failed');
-  const body = await res.json().catch(() => null);
-  if (body?.data !== 'routine-draft-created' || !body.routine) throw new ClientApiError('request-failed');
-  return body.routine;
+  const res = await fetch(`${API_BASE}/admin/groups`, { ...(cambio && { method: 'POST', body: JSON.stringify(cambio) }), headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' }, cache: 'no-store', credentials: 'omit' });
+  const body = res.ok ? await res.json().catch(() => null) : null;
+  if (body?.data !== 'groups' || !body.groups) throw new ClientApiError(res.status === 403 ? 'forbidden' : 'request-failed');
+  return body.groups;
 }
 
-export async function publishAdminRoutine(payload) {
+// Lo que el alumno hace por su cuenta: { clase } lo que ha salido en su vídeo, { combos, sesion } lo que ha entrenado. Sin nada, lo borra todo. Devuelve cómo queda.
+export async function saveTraining(cambio) {
   const token = await getAccessToken();
-  let res;
-  try { res = await fetch(`${API_BASE}/admin/routines/publish`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(payload), cache: 'no-store', credentials: 'omit' }); }
-  catch { throw new ClientApiError('request-failed'); }
-  if (res.status === 401) throw new ClientApiError('unauthenticated');
-  if (res.status === 403) throw new ClientApiError('forbidden');
-  if (res.status === 400) throw new ClientApiError('invalid-input');
-  if (res.status === 404) throw new ClientApiError('not-found');
-  if (res.status === 503) throw new ClientApiError('routine-publish-unavailable');
-  if (!res.ok) throw new ClientApiError('request-failed');
-  const body = await res.json().catch(() => null);
-  if (body?.data !== 'routine-published' || !body.routine) throw new ClientApiError('request-failed');
-  return body.routine;
+  const res = await fetch(`${API_BASE}/entreno`, { method: cambio ? 'POST' : 'DELETE', ...(cambio && { body: JSON.stringify(cambio) }), headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' }, cache: 'no-store', credentials: 'omit' });
+  const body = res.ok ? await res.json().catch(() => null) : null;
+  if (body?.data !== 'training' || !body.entreno) throw new ClientApiError(res.status === 401 ? 'unauthenticated' : 'request-failed');
+  return body.entreno;
 }
 
-export async function createAdminSessionReport(payload) {
+// La clave que abre los manuales en PDF. Solo la recibe quien tiene bono o ha comprado Mi SML.
+export async function getManualsKey() {
   const token = await getAccessToken();
-  let res;
-  try {
-    res = await fetch(`${API_BASE}/admin/sessions/report`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload), cache: 'no-store', credentials: 'omit',
-    });
-  } catch { throw new ClientApiError('request-failed'); }
-  if (res.status === 401) throw new ClientApiError('unauthenticated');
-  if (res.status === 403) throw new ClientApiError('forbidden');
-  if (res.status === 400) throw new ClientApiError('invalid-input');
-  if (res.status === 404) throw new ClientApiError('not-found');
-  if (res.status === 503) throw new ClientApiError('session-report-unavailable');
-  if (!res.ok) throw new ClientApiError('request-failed');
-  const body = await res.json().catch(() => null);
-  if (body?.data !== 'session-report-created' || !body.report) throw new ClientApiError('request-failed');
-  return body.report;
+  const res = await fetch(`${API_BASE}/manuales`, { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' }, cache: 'no-store', credentials: 'omit' });
+  const body = res.ok ? await res.json().catch(() => null) : null;
+  if (!body?.key) throw new ClientApiError(res.status === 401 ? 'unauthenticated' : res.status === 403 ? 'forbidden' : 'request-failed');
+  return body.key;
 }
-
-
-export async function createAdminMovementAnalysis(payload) {
-  const token = await getAccessToken();
-  let res;
-  try { res = await fetch(`${API_BASE}/admin/movement-analysis`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(payload), cache: 'no-store', credentials: 'omit' }); }
-  catch { throw new ClientApiError('request-failed'); }
-  if (res.status === 401) throw new ClientApiError('unauthenticated');
-  if (res.status === 403) throw new ClientApiError('forbidden');
-  if (res.status === 400) throw new ClientApiError('invalid-input');
-  if (res.status === 404) throw new ClientApiError('not-found');
-  if (res.status === 503) throw new ClientApiError('movement-analysis-unavailable');
-  if (!res.ok) throw new ClientApiError('request-failed');
-  const body = await res.json().catch(() => null);
-  if (body?.data !== 'movement-analysis-created' || !body.analysis) throw new ClientApiError('request-failed');
-  return body.analysis;
-}
-
-export async function publishAdminMovementAnalysis(payload) {
-  const token = await getAccessToken();
-  let res;
-  try { res = await fetch(`${API_BASE}/admin/movement-analysis/publish`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(payload), cache: 'no-store', credentials: 'omit' }); }
-  catch { throw new ClientApiError('request-failed'); }
-  if (res.status === 401) throw new ClientApiError('unauthenticated');
-  if (res.status === 403) throw new ClientApiError('forbidden');
-  if (res.status === 400) throw new ClientApiError('invalid-input');
-  if (res.status === 404) throw new ClientApiError('not-found');
-  if (res.status === 503) throw new ClientApiError('movement-analysis-unavailable');
-  if (!res.ok) throw new ClientApiError('request-failed');
-  const body = await res.json().catch(() => null);
-  if (body?.data !== 'movement-analysis-published' || !body.analysis) throw new ClientApiError('request-failed');
-  return body.analysis;
-}
-
-
 
 export async function getStudentCoach() {
   const token = await getAccessToken();
   const res = await fetch(`${API_BASE}/coach`, { headers:{ Authorization:`Bearer ${token}`, Accept:'application/json' }, cache:'no-store', credentials:'omit' });
   if (!res.ok) throw new ClientApiError(res.status === 401 ? 'unauthenticated' : 'request-failed');
   return res.json();
+}
+export async function deleteStudentCoach() {
+  const token = await getAccessToken();
+  const res = await fetch(`${API_BASE}/coach`, { method:'DELETE', headers:{ Authorization:`Bearer ${token}`, Accept:'application/json' }, cache:'no-store', credentials:'omit' });
+  if (!res.ok) throw new ClientApiError(res.status === 401 ? 'unauthenticated' : 'request-failed');
 }
 export async function sendStudentCoachMessage(payload, { onChunk, timeoutMs = 60000 } = {}) {
   const controller = new AbortController();
@@ -440,7 +390,7 @@ export async function sendStudentCoachMessage(payload, { onChunk, timeoutMs = 60
     }), timeout]);
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
-      throw new ClientApiError(body.error || 'coach-generation-failed');
+      throw new ClientApiError(res.status === 401 ? 'unauthenticated' : body.error || 'coach-generation-failed');
     }
     if (!res.body || !res.headers.get('content-type')?.includes('text/event-stream')) return res.json();
     const reader = res.body.getReader();

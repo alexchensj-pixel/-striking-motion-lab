@@ -47,11 +47,13 @@ export const existingPlans = [
     texto: 'Una sesión individual para conocer tu nivel, trabajar la técnica y descubrir qué necesitas mejorar.',
   },
   {
+    // Ya no se ofrece en la web (31-12-2026): solo hay demanda de 1:1 y de grupo. Se queda por las reservas para dos ya hechas.
     id: 'duo', tipo: 'formato', nombre: 'Parejas', precio: 20, unidad: '€ / persona / sesión',
     texto: 'Mismo formato personalizado, entrenando junto a otra persona — pareja, amigo o familiar.',
   },
   {
     id: 'grupo', tipo: 'formato', nombre: 'Grupo reducido', precio: 15, unidad: '€ / sesión', desde: 'desde 55€/mes',
+    alMes: [55, 95], // con 1 y con 2 días por semana
     texto: 'Entrenamiento en grupos pequeños, máximo 4 personas, con más interacción sin perder la corrección individual. Si hay demanda en tu zona, podemos crear un grupo ahí.',
   },
   {
@@ -79,6 +81,20 @@ export const existingPlans = [
 
 // Kit opcional (no se suma automáticamente; se decide al reservar). Único sitio donde se cambia su precio.
 export const kitInicio = { nombre: 'Kit de Inicio', precio: 65, contenido: 'Guantes + vendas + protector bucal' };
+
+// Packs: el kit, una comba y la primera sesión. Precio y contenido, los que anuncia el entrenador en Instagram (27-12-2026).
+// `formato`: la sesión que llevan (su id en existingPlans). `ademas`: lo que suman al kit, con su detalle.
+const EN_CASA = [['Rutinas para entrenar en casa', 'ejercicios, repeticiones y rounds'], ['Tu curso en Mi SML', 'cursos y guías, paso a paso']];
+export const packs = [
+  {
+    id: 'starter', nombre: 'Starter', precio: 79, formato: 'grupo', sesion: 'En grupo',
+    ademas: [['Comba'], ['1 sesión de iniciación en grupo', 'boxeo, Muay Thai y K1, también desde cero'], ...EN_CASA],
+  },
+  {
+    id: 'private', nombre: 'Private', precio: 99, formato: '1-1', sesion: 'Individual',
+    ademas: [['Comba'], ['1 sesión privada 1:1', 'adaptada a tu nivel, también desde cero'], ['Corrección técnica y análisis'], ...EN_CASA],
+  },
+];
 
 // Utilidad de lectura de `variables`; hoy no la llama ningún componente (Data/Slot.js construye sus etiquetas con LABELS).
 export function labelFor(variableId, optionId) {

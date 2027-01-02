@@ -1,4 +1,5 @@
 // MI SML · fuente privada Airtable. El navegador nunca recibe AIRTABLE_TOKEN.
+import { PRIORIDADES } from '../src/Data/Prioridades.js';
 const BASE_ID = () => String(process.env.AIRTABLE_BASE_ID || '').trim();
 const TOKEN = () => String(process.env.AIRTABLE_TOKEN || '').trim();
 const CONTACTOS = 'Contactos';
@@ -15,6 +16,14 @@ const EMAIL_FIELD = () =>
   String(process.env.AIRTABLE_EMAIL_FIELD || 'Email Mi SML').trim();
 const api = (table, params = '') =>
   `https://api.airtable.com/v0/${encodeURIComponent(BASE_ID())}/${encodeURIComponent(table)}${params ? `?${params}` : ''}`;
+const espera = (ms) => new Promise((sigue) => setTimeout(sigue, ms));
+// El campo que falta, cuando lo que contesta Airtable es que ese nombre no existe.
+const campoQueFalta = (respuesta) => {
+  try { return /^Unknown field name: "(.+)"$/.exec(JSON.parse(respuesta).error.message)?.[1]; } catch { return undefined; }
+};
+// Dos cosas que pasan en Airtable no pueden dejar a un alumno sin su espacio:
+// · que se le cambie el nombre a un campo: se sigue con los demás y queda escrito en el registro cuál falta;
+// · que pida esperar (admite cinco lecturas por segundo) o falle un momento: se repite.
 async function airtableFetch(table, params = '') {
   const token = TOKEN();
   const base = BASE_ID();
@@ -23,14 +32,29 @@ async function airtableFetch(table, params = '') {
       code: 'AIRTABLE_NOT_CONFIGURED',
     });
   }
-  const res = await fetch(api(table, params), {
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: 'application/json',
-    },
-  });
-  const body = await res.text();
-  if (!res.ok) {
+  const query = new URLSearchParams(params);
+  for (let repetidas = 0; ;) {
+    const res = await fetch(api(table, query.toString()), {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/json',
+      },
+    });
+    const body = await res.text();
+    if (res.ok) return JSON.parse(body);
+    const campos = query.getAll('fields[]');
+    const falta = res.status === 422 && campoQueFalta(body);
+    if (falta && campos.includes(falta)) {
+      console.error(`MI SML: «${table}» ya no tiene el campo «${falta}» en Airtable. Se sigue sin él.`);
+      query.delete('fields[]');
+      campos.filter((campo) => campo !== falta).forEach((campo) => query.append('fields[]', campo));
+      continue;
+    }
+    if ((res.status === 429 || res.status >= 500) && repetidas < 2) {
+      repetidas += 1;
+      await espera(1000 * repetidas);
+      continue;
+    }
     console.error('MI SML Airtable diagnostic:', {
       status: res.status,
       table,
@@ -40,7 +64,6 @@ async function airtableFetch(table, params = '') {
       code: `AIRTABLE_HTTP_${res.status}`,
     });
   }
-  return JSON.parse(body);
 }
 async function airtableUpdate(table, recordId, fields) {
   const token = TOKEN();
@@ -70,6 +93,32 @@ async function airtableUpdate(table, recordId, fields) {
       response: response.slice(0, 1500),
     });
     throw Object.assign(new Error('Airtable update failed'), {
+      code: `AIRTABLE_HTTP_${res.status}`,
+    });
+  }
+  return res.json();
+}
+async function airtableCreate(table, payload) {
+  const token = TOKEN();
+  const base = BASE_ID();
+  if (!token || !base) {
+    throw Object.assign(new Error('Airtable no configurado'), {
+      code: 'AIRTABLE_NOT_CONFIGURED',
+    });
+  }
+  const res = await fetch(api(table), {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const response = await res.text();
+    console.error('MI SML Airtable CREATE diagnostic:', {
+      status: res.status,
+      table,
+      response: response.slice(0, 1500),
+    });
+    throw Object.assign(new Error('Airtable create failed'), {
       code: `AIRTABLE_HTTP_${res.status}`,
     });
   }
@@ -110,6 +159,22 @@ export function configurado(env = process.env) {
     String(env.AIRTABLE_TOKEN || '').trim()
   );
 }
+// Quien renueva tiene varios bonos en Airtable. El que se enseña: antes el suyo que el que comparte con su grupo,
+// antes el que aún tiene clases que el terminado y, entre los que queden, el último que se creó.
+export function bonoVigente(planes) {
+  const mejor = (lista, vale) => { const si = lista.filter(vale); return si.length ? si : lista; };
+  const abiertos = mejor(planes, ({ fields }) => !['cancelado', 'finalizado'].includes(String(fields?.['Estado pago'] ?? '').toLowerCase()));
+  const suyos = mejor(abiertos, ({ fields }) => linkedIds(fields?.Cliente).length === 1);
+  const conClases = mejor(suyos, ({ fields }) => num(fields?.['Clases contratadas']) > num(fields?.['Clases realizadas']));
+  return [...conClases].sort((a, b) => String(b.createdTime || '').localeCompare(String(a.createdTime || '')))[0];
+}
+// Quien compra Mi SML para aprender a distancia: en «Bonos y planes», un registro suyo con el Tipo «Mi SML digital». Abre los manuales cuando su Estado pago es «Pagado».
+const esDigital = ({ fields }) => /mi\s*sml/i.test(String(fields?.Tipo ?? ''));
+const estadoPago = ({ fields }) => String(fields?.['Estado pago']?.name ?? fields?.['Estado pago'] ?? '').trim().toLowerCase();
+export function acceso(planes) {
+  const comprado = planes.some((p) => esDigital(p) && estadoPago(p) === 'pagado'), deClases = planes.filter((p) => !esDigital(p) && estadoPago(p) !== 'cancelado');
+  return { manuales: comprado || deClases.length > 0, aDistancia: comprado && !deClases.length };
+}
 async function buildClient(
   contacto,
   get = airtableFetch,
@@ -130,6 +195,7 @@ async function buildClient(
   ] = await Promise.all([
     listByIds(PLANES, planIds, [
       'Registro',
+      'Cliente',
       'Tipo',
       'Clases contratadas',
       'Clases realizadas',
@@ -137,9 +203,7 @@ async function buildClient(
       'Estado pago',
       'Frecuencia',
       'Notas',
-      'Sesiones registradas (auto)',
       'Sesiones restantes (auto)',
-      'Progreso (auto)',
     ], get),
     listByIds(PAGOS, pagoIds, [
       'Pago',
@@ -158,7 +222,6 @@ async function buildClient(
       'Precio cobrado',
       'Notas',
       'Plan asociado',
-      'Notas',
     ], get),
     listByIds(ANALISIS, analisisIds, [
       'Análisis',
@@ -189,22 +252,15 @@ async function buildClient(
     ], get),
     listByIds(RUTINAS, rutinaIds, ['Rutina','Semana inicio','Semana fin','Estado','Objetivo','Nivel','Sesiones por semana','Contenido rutina','Visible al cliente','Fecha publicación','Origen'], get),
   ]);
-  const activePlans = planes.filter(record => {
-    const estado = String(
-      record.fields?.['Estado pago'] ?? ''
-    ).toLowerCase();
-    return estado !== 'cancelado' && estado !== 'finalizado';
-  });
-  const plan = activePlans[0]?.fields || planes[0]?.fields || {};
-  const realizadas = num(
-    plan['Clases realizadas'] ??
-    plan['Sesiones registradas (auto)']
-  );
+  const plan = bonoVigente(planes.filter((p) => !esDigital(p)))?.fields || {};
+  // El saldo es «Clases realizadas»; las sesiones enlazadas al bono no sirven, porque en un grupo hay una por persona.
   const contratadas = num(plan['Clases contratadas']);
-  const restantes =
-    plan['Sesiones restantes (auto)'] != null
-      ? num(plan['Sesiones restantes (auto)'])
-      : Math.max(0, contratadas - realizadas);
+  const restantes = plan['Sesiones restantes (auto)'] != null
+    ? num(plan['Sesiones restantes (auto)'])
+    : Math.max(0, contratadas - num(plan['Clases realizadas']));
+  const realizadas = plan['Clases realizadas'] != null
+    ? num(plan['Clases realizadas'])
+    : Math.max(0, contratadas - restantes);
   const pendingPayments = pagos.filter(record => {
     const estado = String(
       record.fields?.['Estado'] ?? ''
@@ -258,6 +314,8 @@ async function buildClient(
   }).sort((a, b) => String(b.fields?.['Semana inicio'] || '').localeCompare(String(a.fields?.['Semana inicio'] || '')));
   const client = {
     nombre: String(cf['Nombre'] ?? '').trim(),
+    ...acceso(planes), // si tiene los manuales, y si ve la zona de quien aprende a distancia
+    enGrupo: /grupo/i.test(JSON.stringify(cf['Formato'] ?? '')), // su próxima clase no se reserva en el calendario: el grupo tiene su día
     plan: {
       tipo: plan['Tipo'] ?? plan['Registro'] ?? null,
       frecuencia: plan['Frecuencia'] ?? null,
@@ -287,6 +345,8 @@ async function buildClient(
       zona: cf['Zona'] ?? null,
       formato: cf['Formato'] ?? null,
       frecuencia: cf['Frecuencia'] ?? null,
+      disponibilidad: cf['Disponibilidad'] ?? null,
+      notas: cf['Notas'] ?? null,
     };
     client.adminMovementAnalysis = visibleAnalysis.map(record => ({
       id: record.id,
@@ -389,8 +449,16 @@ export async function listarClientes(deps = {}) {
   ]) {
     params.append('fields[]', field);
   }
-  const data = await get(CONTACTOS, params.toString());
-  const clients = (data.records || []).map(record => ({
+  // Airtable da 100 fichas por página: con las solicitudes de la web pueden pasar de ahí y no debe quedarse nadie fuera.
+  const records = [];
+  let offset;
+  do {
+    if (offset) params.set('offset', offset);
+    const data = await get(CONTACTOS, params.toString());
+    records.push(...(data.records || []));
+    offset = data.offset;
+  } while (offset && records.length < 1000);
+  const clients = records.map(record => ({
     id: record.id,
     nombre: String(record.fields?.Nombre ?? '').trim(),
     estado: record.fields?.Estado ?? null,
@@ -421,6 +489,8 @@ export async function obtenerPorContactoId(contactoId, deps = {}) {
     'Zona',
     'Formato',
     'Frecuencia',
+    'Disponibilidad',
+    'Notas',
     'Auth0 ID',
     'Email Mi SML',
     'Bonos y planes',
@@ -439,6 +509,7 @@ export async function obtenerPorContactoId(contactoId, deps = {}) {
       get,
       { includeAdmin: true }
     ),
+    sub: String(rows[0].fields?.['Auth0 ID'] ?? '').trim(), // solo para el servidor: al navegador va `client`
   };
 }
 export async function crearBorradorRutina(input, deps = {}) {
@@ -460,13 +531,7 @@ export async function crearBorradorRutina(input, deps = {}) {
     'Contenido rutina': String(input.contenido || '').slice(0, 18000),
     'Visible al cliente': false,
   };
-  const createRecord = deps.createRecord || (async (table, payload) => {
-    const token = TOKEN(); const base = BASE_ID();
-    if (!token || !base) throw Object.assign(new Error('Airtable no configurado'), { code: 'AIRTABLE_NOT_CONFIGURED' });
-    const response = await fetch(api(table), { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-    if (!response.ok) throw Object.assign(new Error('Airtable create failed'), { code: `AIRTABLE_HTTP_${response.status}` });
-    return response.json();
-  });
+  const createRecord = deps.createRecord || airtableCreate;
   const created = await createRecord(RUTINAS, { fields });
   return { estado: 'created', rutina: { id: created.id, ...fields, estado: 'Pendiente revisión', visible: false } };
 }
@@ -509,7 +574,7 @@ export async function crearAnalisisMovimiento(input, deps = {}) {
     'Disciplina': disciplina,
     'Observación': observacion,
     'Hipótesis entrenador': clean(input.hipotesis, 1200),
-    'Prioridad': clean(input.prioridad, 120),
+    ...(PRIORIDADES.includes(input.prioridad) && { 'Prioridad': input.prioridad }),
     'Intervención': clean(input.intervencion, 1200),
     'Siguiente prueba': clean(input.siguientePrueba, 500),
     'Texto cliente — Observación': clean(input.textoObservacion, 1000),
@@ -519,12 +584,7 @@ export async function crearAnalisisMovimiento(input, deps = {}) {
     'Texto cliente — Siguiente objetivo': siguiente,
     'Visible al cliente': false,
   };
-  const createRecord = deps.createRecord || (async (table, payload) => {
-    const token = TOKEN(); const base = BASE_ID();
-    const response = await fetch(api(table), { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-    if (!response.ok) throw Object.assign(new Error('Airtable create failed'), { code: `AIRTABLE_HTTP_${response.status}` });
-    return response.json();
-  });
+  const createRecord = deps.createRecord || airtableCreate;
   const updateRecord = deps.updateRecord || airtableUpdate;
   const created = await createRecord(ANALISIS, { fields });
   const linked = [...new Set([...linkedIds(contact.fields?.['SML — Movement Analysis']), created.id])];
@@ -575,13 +635,7 @@ export async function crearInformeSesion(input, deps = {}) {
   const contact = contacts[0];
   const report = { version: 1, fecha, duracionMinutos, disciplina, formato: clean(input.formato, 80), contenido, tecnicas: clean(input.tecnicas, 1000), puntosFuertes: clean(input.puntosFuertes, 1000), correcciones: clean(input.correcciones, 1000), siguienteObjetivo };
   const fields = { 'Sesión': `Informe de sesión · ${fecha}`, Fecha: fecha, Disciplina: disciplina, Formato: report.formato || 'Personalizado', Notas: SESSION_REPORT_PREFIX + JSON.stringify(report) };
-  const createRecord = deps.createRecord || (async (table, payload) => {
-    const token = TOKEN(); const base = BASE_ID();
-    if (!token || !base) throw Object.assign(new Error('Airtable no configurado'), { code: 'AIRTABLE_NOT_CONFIGURED' });
-    const response = await fetch(api(table), { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-    if (!response.ok) throw Object.assign(new Error('Airtable create failed'), { code: `AIRTABLE_HTTP_${response.status}` });
-    return response.json();
-  });
+  const createRecord = deps.createRecord || airtableCreate;
   const created = await createRecord(SESIONES, { fields });
   const existing = linkedIds(contact.fields?.['Sesiones']);
   const updateRecord = deps.updateRecord || airtableUpdate;

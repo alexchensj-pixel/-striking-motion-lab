@@ -1,86 +1,43 @@
-const EVENT_TYPE = "https://api.calendly.com/event_types/f186c458-fd6d-46cc-bcc3-9992e7d7e3c5";
-const API = "https://api.calendly.com";
+// POST /api/calendly/book → crea la reserva en Calendly. Calendly manda la confirmación al correo del cliente.
+import { clasesDeGrupo } from '../../server/gruposAlmacen.js';
+import { API, cuerpo, diagnostico, enlaces, OCUPADA, rechazo, sinGrupo, sobraLaNota, validar } from '../../server/reserva.mjs';
 
-const redactDiagnosticText = (value, limit = 500) =>
-  typeof value === "string"
-    ? value
-        .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[correo oculto]")
-        .replace(/\b\+?[\d\s().-]{9,}\b/g, "[teléfono oculto]")
-        .slice(0, limit)
-    : null;
+const json = (status, data) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
 
 export default async (request) => {
-  if (request.method !== "POST") return Response.json({ error: "Método no permitido." }, { status: 405 });
-  const token = Netlify.env.get("CALENDLY_API_TOKEN");
-  if (!token) return Response.json({ error: "La conexión de reservas no está configurada." }, { status: 503 });
+  if (request.method !== 'POST') return json(405, { error: 'Método no permitido.' });
+  const token = Netlify.env.get('CALENDLY_API_TOKEN');
+  if (!token) return json(503, { codigo: 'calendly', error: 'La conexión de reservas no está configurada.' });
 
   let body;
-  try { body = await request.json(); } catch { return Response.json({ error: "Solicitud no válida." }, { status: 400 }); }
-  // Honeypot: ignore automated submissions without creating a real booking.
-  if (String(body?.website || "").trim()) return Response.json({ ok: true }, { status: 202 });
-  if (body?.privacyAccepted !== true) return Response.json({ error: "Debes aceptar la política de privacidad para continuar." }, { status: 400 });
-  const name = String(body?.name || "").trim();
-  const email = String(body?.email || "").trim().toLowerCase();
-  const start = new Date(body?.start_time || "");
-  if (name.length < 2 || name.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || !Number.isFinite(start.getTime()) || start <= new Date()) {
-    return Response.json({ error: "Revisa tu nombre, correo y hora seleccionada." }, { status: 400 });
-  }
+  try { body = await request.json(); } catch { return json(400, { codigo: 'datos', error: 'Solicitud no válida.' }); }
+  // Trampa antispam: si viene rellena, no se reserva nada.
+  if (String(body?.website || '').trim()) return json(202, { ok: true });
+  const datos = validar(body);
+  if (datos.error) return json(400, { codigo: 'datos', error: datos.error });
+  // La página puede llevar un rato abierta y el entrenador haber puesto un grupo a esa hora.
+  if (!sinGrupo(datos.start, await clasesDeGrupo())) return json(409, OCUPADA);
 
-  let response;
-  let payload;
+  const pedir = async (contenido) => {
+    const response = await fetch(`${API}/invitees`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(contenido) });
+    return { ok: response.ok, status: response.status, payload: await response.json().catch(() => ({})) };
+  };
+
+  let respuesta;
+  let sinNota = false; // la reserva entra, pero sin el sitio ni el teléfono: la web se lo dice al cliente
   try {
-    response = await fetch(`${API}/invitees`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        event_type: EVENT_TYPE,
-        start_time: start.toISOString(),
-        invitee: { name, email, timezone: "Europe/Madrid" }
-      })
-    });
-    payload = await response.json().catch(() => ({}));
+    respuesta = await pedir(cuerpo(datos));
+    if (!respuesta.ok && sobraLaNota(respuesta.status, respuesta.payload)) { sinNota = true; respuesta = await pedir(cuerpo(datos, '')); }
   } catch (error) {
-    console.error("[calendly-book] Calendly connection failure", {
-      error_name: typeof error?.name === "string" ? error.name.slice(0, 80) : "Error"
-    });
-    return Response.json({ error: "No se ha podido conectar con el servicio de reservas. Inténtalo de nuevo." }, { status: 502 });
+    console.error('[calendly-book] Sin conexión con Calendly', { error_name: typeof error?.name === 'string' ? error.name.slice(0, 80) : 'Error' });
+    return json(502, { codigo: 'calendly', error: 'No se ha podido confirmar la reserva desde aquí.' });
   }
 
-  if (!response.ok) {
-    const details = Array.isArray(payload?.details)
-      ? payload.details.slice(0, 5).map((item) => ({
-          code: typeof item?.code === "string" ? item.code.slice(0, 80) : null,
-          message: redactDiagnosticText(item?.message, 240),
-          parameter: typeof item?.parameter === "string" ? item.parameter.slice(0, 100) : null
-        }))
-      : [];
-    const safeMessage = redactDiagnosticText(payload?.message || payload?.title, 500)
-      || "No se ha podido confirmar la reserva. Prueba con otra hora.";
-    const detailSummary = details
-      .map((item) => [item.code, item.parameter, item.message].filter(Boolean).join(" / "))
-      .filter(Boolean)
-      .join(" | ");
-    // Log only status and structural identifiers; never free-text messages, names,
-    // email addresses, request bodies, headers, or credentials.
-    console.error("[calendly-book] Calendly API rejected invitee", {
-      status: response.status,
-      detail_codes: details.map((item) => item.code).filter(Boolean),
-      detail_parameters: details.map((item) => item.parameter).filter(Boolean)
-    });
-
-    // Include sanitized diagnostics in the error string so the existing booking UI
-    // can display the actual Calendly rejection even if it ignores the details field.
-    const diagnosticSuffix = ` [Calendly HTTP ${response.status}${detailSummary ? `: ${detailSummary}` : ""}]`;
-    return Response.json(
-      { error: `${safeMessage}${diagnosticSuffix}`, details, diagnostic: { provider: "Calendly", status: response.status } },
-      { status: response.status >= 500 ? 502 : response.status, headers: { "Cache-Control": "no-store" } }
-    );
+  if (!respuesta.ok) {
+    // El motivo técnico se queda en el registro y en `diagnostic`; el cliente lee una frase normal.
+    const motivo = diagnostico(respuesta.status, respuesta.payload);
+    console.error('[calendly-book] Calendly rechazó la reserva', motivo);
+    return json(respuesta.status >= 500 ? 502 : respuesta.status, { ...rechazo(respuesta.status, respuesta.payload), diagnostic: { provider: 'Calendly', ...motivo } });
   }
-
-  return Response.json({
-    ok: true,
-    event: payload?.resource?.event || null,
-    invitee: payload?.resource?.uri || null,
-    message: "Tu sesión está reservada. Recibirás la confirmación en tu correo."
-  }, { status: 201, headers: { "Cache-Control": "no-store" } });
+  return json(201, { ok: true, sinNota, ...enlaces(respuesta.payload) });
 };

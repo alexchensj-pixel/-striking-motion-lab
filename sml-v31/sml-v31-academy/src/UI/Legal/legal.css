@@ -1,0 +1,28 @@
+/* Páginas legales: para leerlas sin esfuerzo, con la letra y los colores de la web. */
+.legal { max-width: 760px; min-height: 100svh; margin: 0 auto; padding: 24px 20px 72px; color: #d9dce2; font: 400 17px/1.6 'DM Sans', system-ui, sans-serif; overflow-wrap: anywhere; }
+.legal a { color: #fff; text-decoration-color: #dd1f2a; text-underline-offset: 5px; }
+.legal a:hover { color: #ffd21e; }
+.legal :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.legal__back { display: inline-block; padding: 10px 0; font-size: 15px; }
+.legal__h1 { margin: 26px 0 16px; color: #fff; font: 800 var(--titulo-portada)/1.02 var(--letra-titulos); letter-spacing: -.03em; }
+.legal__aviso { padding: 14px 16px; border-left: 3px solid #dd1f2a; background: rgba(221,31,42,.1); font-size: 16px; }
+.legal__sec { margin-top: 44px; }
+.legal__h2 { margin-bottom: 14px; color: #fff; font: 800 var(--titulo-bloque)/1.14 var(--letra-titulos); letter-spacing: -.025em; }
+.legal__sec p + p, .legal__ul li + li { margin-top: 14px; }
+.legal__ul b { color: #fff; }
+.legal__dl > div { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.14); }
+.legal__dl dt { color: #aeb3bd; font: 400 15px/1.4 'DM Sans', system-ui, sans-serif; letter-spacing: normal; text-transform: none; }
+.legal__dl dd { margin-top: 2px; color: #fff; }
+.legal__pend { padding: 1px 6px; border-radius: 3px; background: #f1e7d8; color: #241b12; font-size: .88em; font-weight: 600; }
+.legal__nav { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 56px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.14); }
+.legal__nav a { padding: 10px 0; }
+@media (min-width: 700px) {
+  .legal { padding-top: 40px; }
+  .legal__dl > div { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
+  .legal__dl dd { margin: 0; }
+}
+
+/* El mismo juego que el resto de la web: titulares de cómic y marcos de píxel */
+.legal__back { font: 400 22px/1.2 "Jersey 10", "Barlow Condensed", Impact, sans-serif; letter-spacing: .03em; text-transform: uppercase; }
+.legal__h1:not(#x), .legal__h2:not(#x) { font-family: "Barlow Condensed", Impact, sans-serif; font-style: italic; font-weight: 900; letter-spacing: .004em; text-transform: uppercase; text-shadow: 2px 2px 0 #08080d, 4px 4px 0 #dd1f2a; }
+.legal__aviso:not(#x) { border: 0; background: #171928; box-shadow: 0 -3px 0 0 #4d5172, 0 3px 0 0 #4d5172, -3px 0 0 0 #4d5172, 3px 0 0 0 #4d5172; margin-inline: 3px; }
