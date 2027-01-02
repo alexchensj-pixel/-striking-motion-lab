@@ -1,6 +1,5 @@
-/* LA PELÍCULA. El fondo es anime que avanza con el dedo (proyector.js y guionPelicula.js). Dos reglas:
-   donde se lee, el pasillo está casi a oscuras; donde actúa el luchador, no hay textos encima.
-   Con «reducir movimiento», ahorro de datos o sin los permisos del navegador (html[data-cine="no"]) queda la foto de la portada y la página de siempre. */
+/* LA PELÍCULA. El fondo es el pasillo vacío, a oscuras, que avanza con el dedo (proyector.js y guionPelicula.js).
+   Con «reducir movimiento», ahorro de datos o sin los permisos del navegador (html[data-cine="no"]) queda la imagen fija y la página de siempre. */
 html[data-cine] { background: #06070a; } /* el mismo negro que la película: en un salto rápido no se ve otro */
 #root .world { inset: 0 0 auto; height: 100vh; height: 100lvh; background: #06070a; pointer-events: none; }
 #root #contenido :is(.camino, .content-section, .pricing-section, .booking-section, .founder-section, .recorrido > .content-section, .format-detail-card) { background: none !important; }
@@ -14,12 +13,9 @@ html[data-cine] { background: #06070a; } /* el mismo negro que la película: en 
 @media (min-aspect-ratio: 82/100) { .hero-cartel img { object-position: 50% 50%; } }
 html[data-cine="si"] .hero-cartel { visibility: hidden; }
 #root .grain { display: none; } /* el grano va solo sobre la película, no sobre los textos */
-html[data-cine="si"] #root .world::after { content: ""; position: absolute; inset: -96px; background: var(--grano) 0 0 / 96px; opacity: .09; animation: sml-grano .9s steps(1) infinite; }
-html[data-escena="bruma"] #root .world::after { opacity: .07; }
+html[data-cine="si"] #root .world::after { content: ""; position: absolute; inset: -96px; background: var(--grano) 0 0 / 96px; opacity: .07; animation: sml-grano .9s steps(1) infinite; }
 @keyframes sml-grano { 0% { transform: none; } 12% { transform: translate(-37px, 22px); } 25% { transform: translate(18px, -51px); } 37% { transform: translate(-64px, -13px); } 50% { transform: translate(43px, 35px); } 62% { transform: translate(-9px, 70px); } 75% { transform: translate(61px, -28px); } 87% { transform: translate(-48px, 57px); } }
 html[data-cine="no"] #root .world { position: absolute; } /* sin película, la foto se va con la portada: detrás de los textos queda el negro */
-@media (prefers-reduced-motion: no-preference) { .hero-cartel img { animation: sml-tubos 1.5s linear .1s both; } }
-@keyframes sml-tubos { 0% { opacity: 0; } 9% { opacity: .42; } 15% { opacity: .1; } 42% { opacity: .2; } 48% { opacity: .78; } 55% { opacity: .5; } 100% { opacity: 1; } }
 
 /* ---------- Un solo naranja, plano ---------- */
 #root #contenido :is(.primary-cta, .format-detail-cta), #root .topbar-booking { border: 0 !important; background: #f15a24 !important; box-shadow: none !important; }
@@ -31,18 +27,6 @@ html[data-cine="no"] #root .world { position: absolute; } /* sin película, la f
   #root #contenido .format-detail-copy { padding-bottom: 130px !important; background: linear-gradient(rgba(6,7,10,0), rgba(6,7,10,.82) 24svh, #06070a 54svh, #06070a calc(100% - 130px), rgba(6,7,10,0)) !important; }
   #root #contenido .format-detail-media { -webkit-mask-image: linear-gradient(#000 64%, rgba(0,0,0,0) 97%); mask-image: linear-gradient(#000 64%, rgba(0,0,0,0) 97%); }
   #root #contenido .format-detail-card--group .format-detail-copy { background: linear-gradient(rgba(6,7,10,.9), #06070a 20svh, #06070a calc(100% - 130px), rgba(6,7,10,0)) !important; }
-}
-
-/* ---------- Tramos libres: aquí solo actúa él ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-cine="no"]) #root #contenido .camino { margin-top: 160svh; }
-  html:not([data-cine="no"]) #root #contenido #reserva-content { margin-top: 205svh; }
-  html:not([data-cine="no"]) #root #contenido .semanas-datos { margin-top: 0; }
-  /* El 8 es de luz y está en la película: aquí queda su texto, al pie, mientras el bloque pasa. El número sigue en la página para quien la escucha. */
-  html:not([data-cine="no"]) #root #contenido .dato--sesiones { position: relative; display: flow-root; height: 200svh; padding: 0; border: 0; }
-  html:not([data-cine="no"]) #root #contenido .dato--sesiones b { position: absolute; top: 0; left: 0; font-size: 20px; opacity: 0; }
-  html:not([data-cine="no"]) #root #contenido .dato--sesiones > span { position: sticky; top: calc(100svh - 132px); display: block; max-width: none; height: 132px; margin: calc(100svh - 132px) 0 0; font-size: 17px; }
-  html:not([data-cine="no"]) #root #contenido .dato--sesiones > span::before { content: ""; position: absolute; z-index: -1; inset: -120px -50vw -170px; background: linear-gradient(rgba(6,7,10,0), rgba(6,7,10,.86) 36%, #06070a 52%, #06070a 64%, rgba(6,7,10,0)); }
 }
 
 @media (max-width: 760px) {
@@ -68,7 +52,7 @@ html[data-cine="no"] #root .world { position: absolute; } /* sin película, la f
 /* ---------- Cabecera de ordenador: sobre la portada no hay barra, solo los nombres ---------- */
 @media (min-width: 761px) {
   #root .topbar { transition: background-color .4s, border-color .4s; }
-  html:not([data-escena]) #root:has(#inicio) .topbar, html[data-escena="portada"] #root .topbar { border-color: transparent !important; background: linear-gradient(rgba(6,7,10,.84), rgba(6,7,10,0)) no-repeat !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html:not([data-bajado]) #root:has(#inicio) .topbar { border-color: transparent !important; background: linear-gradient(rgba(6,7,10,.84), rgba(6,7,10,0)) no-repeat !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
 
 /* ---------- Ordenador: un solo eje. Logo, titular y todos los bloques empiezan en la misma línea (antes quedaba un margen de un índice que ya no está) ---------- */
@@ -122,35 +106,8 @@ html[data-cine="no"] #root .world { position: absolute; } /* sin película, la f
   #root #contenido #inicio { padding-top: 92px !important; }
   #root #contenido .hero h1:not(.h1--largo) { font-size: clamp(34px, 4.6vw, 46px) !important; }
 }
-@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-  html:not([data-cine="no"]) #root #contenido .dato--sesiones { grid-column: 1 / -1; }
-  html:not([data-cine="no"]) #root #contenido .dato--sesiones > span { top: calc(100svh - 170px); height: 170px; margin-top: calc(100svh - 170px); font-size: 20px; }
-  html:not([data-cine="no"]) #root #contenido .dato--sesiones strong { font-size: clamp(30px, 3vw, 44px); letter-spacing: -.03em; line-height: 1.1; margin-bottom: 8px; }
-  /* la sombra del texto, solo a la izquierda: los pies y el suelo se ven */
-  html:not([data-cine="no"]) #root #contenido .dato--sesiones > span::before { right: auto; width: calc(50vw + 640px); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 520px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 520px), transparent); }
-  html:not([data-cine="no"]) #root #contenido .dato--precio { grid-column: 1 / -1; padding-top: 32px; border-top: 1px solid var(--hilo); }
-}
-
-/* Si la escena del 8 todavía no ha llegado (mala cobertura), el 8 va escrito */
-html[data-cine="si"][data-falta="ocho"] #root #contenido .dato--sesiones strong::before { content: "8 "; }
-
-/* Teléfono tumbado: el texto de la escena, más pequeño para no pisar al luchador */
-@media (min-width: 761px) and (max-height: 500px) and (prefers-reduced-motion: no-preference) {
-  html:not([data-cine="no"]) #root #contenido .dato--sesiones > span { top: calc(100svh - 96px); height: 96px; margin-top: calc(100svh - 96px); font-size: 15px; }
-  html:not([data-cine="no"]) #root #contenido .dato--sesiones strong { font-size: 22px; margin-bottom: 4px; }
-}
-
 /* Los vídeos reales, con el mismo color que la película y que las fotos (esas ya vienen así de /images/cine/) */
 #root #contenido video { filter: saturate(.5) contrast(1.08) brightness(.78); }
-
-/* Mientras actúa el luchador, el botón flotante se aparta: vuelve con el texto */
-#root .quick-booking { transition: opacity .35s, transform .35s; }
-html[data-cine="si"]:is([data-escena="golpe"], [data-escena="ocho"], [data-escena="saludo"]) #root .quick-booking { opacity: 0 !important; pointer-events: none; transform: translateY(14px); }
-/* En pantallas grandes, el selector «Individual / En grupo» también: si no, tapa la parte de arriba del 8 */
-@media (min-width: 761px) {
-  #root #contenido .selector { transition: opacity .35s; }
-  html[data-cine="si"][data-escena="ocho"] #root #contenido .selector:not(:focus-within) { opacity: 0; pointer-events: none; }
-}
 
 /* ---------- Los tres titulares que mandan: después del golpe, al llegar al precio y al reservar. La letra de los rótulos de combate. ---------- */
 #root #contenido :is(.camino > h2, .precios-cabeza > h2, .booking-section > h2):not(#x):not(#y) {

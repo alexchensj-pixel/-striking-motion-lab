@@ -325,7 +325,7 @@ function App() {
   const ponerCaso = (id) => {
     flushSync(() => { setCaso(id); setCasoElegido(true); });
     window.history.replaceState(null, '', conCaso(window.location.href, id));
-    window.dispatchEvent(new Event('sml:recorrido')); // la película vuelve a medir la página
+    window.dispatchEvent(new Event('sml:recorrido')); // las animaciones vuelven a medir la página
   };
   const go = (id) => {
     if (esEmpresas && ['ocho-semanas', 'entrenamiento', 'reserva'].includes(id)) ponerCaso('cero'); // en el de empresas, lo de entrenar está guardado
@@ -638,7 +638,7 @@ function App() {
   return <>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <div className="world" aria-hidden="true">
-      <picture className="hero-cartel" aria-hidden="true"><source media="(min-aspect-ratio: 82/100)" srcSet="/pelicula/v4/ancha-cartel.webp" width="1920" height="1080" /><img src="/pelicula/v4/alta-cartel.webp" width="1080" height="1920" alt="" fetchpriority="low" decoding="async" /></picture>
+      <picture className="hero-cartel" aria-hidden="true"><source media="(min-aspect-ratio: 82/100)" srcSet="/pelicula/v5/ancha-cartel.webp" width="1280" height="720" /><img src="/pelicula/v5/alta-cartel.webp" width="720" height="1280" alt="" fetchpriority="low" decoding="async" /></picture>
       {worldReady && <Pelicula />}
     </div>
     <div className="grain" aria-hidden="true" />

@@ -4,7 +4,7 @@ import { comoLlegar } from '../Data/Grupos.js';
 import { existingPlans } from '../Data/Programs.js';
 import { contarVisita, paso } from '../Data/visita.js';
 import GruposAbiertos from '../Experience/Slot/GruposAbiertos.jsx';
-import { Cabecera, Fondo, Pie } from './PaginaAparte.jsx';
+import { Cabecera, Pie } from './PaginaAparte.jsx';
 import SpatialBoundary from './SpatialBoundary.jsx';
 import '../Experience/Slot/grupos-abiertos.css';
 import './barrio.css';
@@ -22,7 +22,6 @@ export default function SanBlasPage() {
   return <>
     <Cabecera saltar="Saltar al contenido" a="barrio" reservar={RESERVAR} />
     <main className="method-page-main">
-      <Fondo escena="sanblas" />
       <section className="spatial-chapter spatial-chapter--method" id="barrio">
         <div className="method-stage">
           <header className="method-intro">

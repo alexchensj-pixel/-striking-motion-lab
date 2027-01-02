@@ -18,11 +18,6 @@ export const Cabecera = ({ saltar, a, reservar = '/#calendario' }) => <>
   </header>
 </>;
 
-// El peleador de la portada, en otra escena, y detrás el mismo pasillo (scripts/pelicula/paradas.py).
-export const Fondo = ({ escena }) => <div className="pagina-fondo" aria-hidden="true">
-  <picture><source media="(min-width: 761px)" srcSet={`/images/escenas/${escena}-ancha.webp`} width="1600" height="900" /><img src={`/images/escenas/${escena}-alta.webp`} width="900" height="1600" alt="" fetchpriority="high" decoding="async" /></picture>
-</div>;
-
 export const Pie = ({ mensaje }) => <footer className="site-footer method-page-footer">
   <a href="/">← Volver al inicio</a>
   <a href={waLink(mensaje)} target="_blank" rel="noopener noreferrer">WhatsApp</a>

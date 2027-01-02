@@ -44,14 +44,6 @@
   #root #contenido .format-detail-card--group .format-detail-media video { object-position: 64% 100% !important; transform-origin: 50% 100%; }
   #root #contenido .format-detail-card--group .format-detail-copy { margin-top: -9svh !important; }
 
-  /* Un número, una pantalla */
-  #root #contenido .semanas-datos { margin-top: 130px; }
-  #root #contenido .dato { display: block; padding: 0 0 110px; border: 0; }
-  #root #contenido .dato--sesiones b { font-size: 138vw; line-height: .76; letter-spacing: -.08em !important; text-align: center; transform: scale(calc(.62 + var(--p, 1) * .38)); transform-origin: 50% 100%; padding-right: .06em; }
-  #root #contenido .dato--precio b { font-size: 37vw; line-height: .86; letter-spacing: -.065em !important; transform: scale(calc(.7 + var(--p, 1) * .3)); transform-origin: 0 100%; padding: 0 .07em .04em 0; }
-  #root #contenido .dato > span { display: block; max-width: 300px; margin-top: 30px; font-size: 17px; line-height: 1.5; }
-  #root #contenido .dato strong { margin-bottom: 8px; font-size: 27px; letter-spacing: -.01em; }
-
   /* Su foto, también a sangre y a toda pantalla */
   #root #contenido .founder-section > .founder-human figure:first-child { position: relative; overflow: hidden; }
   #root #contenido .founder-section > .founder-human figure:first-child img { height: 66svh !important; aspect-ratio: auto !important; object-fit: cover; object-position: 73% 50% !important; clip-path: inset(calc((1 - var(--p, 1)) * 13%) calc((1 - var(--p, 1)) * 12%) round calc((1 - var(--p, 1)) * 34px)); }

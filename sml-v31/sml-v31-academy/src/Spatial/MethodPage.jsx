@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { advisorySubstages, evaluacionInicial } from '../Data/Content.js';
 import { contarVisita } from '../Data/visita.js';
-import { Cabecera, Fondo, Pie } from './PaginaAparte.jsx';
+import { Cabecera, Pie } from './PaginaAparte.jsx';
 
 const spatialEvaluationText = 'No es una clase de prueba: es una sesión privada para analizar tu punto de partida, observar cómo te mueves y definir qué necesitas trabajar.';
 const methodStepMedia = [
@@ -49,7 +49,6 @@ export default function MethodPage() {
   return <>
     <Cabecera saltar="Saltar al método" a="metodo" />
     <main className="method-page-main">
-      <Fondo escena="metodo" />
       <section className="spatial-chapter spatial-chapter--method">
           <div id="metodo" className="method-section journey-section">
             <div className="method-stage">

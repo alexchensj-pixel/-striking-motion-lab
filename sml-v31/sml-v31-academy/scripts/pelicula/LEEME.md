@@ -1,37 +1,13 @@
-# La película de la portada
+# La película del fondo
 
-El fondo de la página principal es una película de anime que avanza con el dedo. El peleador es un personaje propio: inventado, no es nadie real ni el de ninguna serie. Se le reconoce por el pelo rapado a los lados, la tirita de la mejilla, los cordones de los brazos y el pantalón de Muay Thai rojo. Nada de naranja en el dibujo.
+El fondo de la página principal es el pasillo vacío, a oscuras y sin lámparas (nada cruza las letras), que avanza con el dedo. No sale nadie: el peleador de la primera pantalla son los dibujos de `public/images/portada`.
 
-- `portada`: en guardia. Respira mientras no tocas nada.
-- `golpe`: sale de la guardia y el guante llena la pantalla.
-- `ocho`: la patada delante de un 8 de luz, en «8 semanas».
-- `saludo`: te ofrece el guante antes de reservar.
-- `bruma`: el pasillo vacío, a oscuras y sin lámparas (nada cruza las letras), que va detrás de los textos. Acaba donde empieza.
+Hasta el commit `8d3899f` había además cuatro escenas con otro peleador dibujado (en guardia, el golpe, la patada ante el 8 y el guante antes de reservar), con un tramo libre de texto para cada una. Se quitaron porque no era el personaje de la primera pantalla. Siguen en el historial de git; `originales/`, `anime.py` y `recorta.py` son con lo que se montaron.
 
-Cada una existe dos veces: de pie para el teléfono (`alta-*`) y apaisada para el ordenador (`ancha-*`).
-
-## De dónde sale
-
-Las ilustraciones y los dos clips (`originales/`) se hicieron con el generador de Canva, en la cuenta de Alex. Con ellos, `anime.py` monta las escenas: separa los dibujos de los clips (12 por segundo, como en la tele), anima la patada a partir de una sola ilustración (en sombra, la pierna se mueve por sus articulaciones: `pose`), dibuja el pasillo vacío, les da la forma de cada pantalla y los guarda en `public/pelicula/v4`.
-
-    pip install numpy pillow opencv-python-headless     # y ffmpeg
-    python anime.py alta
-    python anime.py ancha golpe ocho                    # o solo unas escenas
-
-## Dos reglas
-
-1. Donde hay texto, pasillo casi a oscuras. Donde actúa el peleador, ningún texto encima.
-2. De una escena a otra se pasa siempre por negro.
-
-Qué sale en cada punto de la página está en `src/Spatial/guionPelicula.js`, y `server/pelicula.test.mjs` avisa si se rompe algo.
-
-## Cambiar algo
-
-- **Cuándo aparece o cuánto dura una escena:** `guionPelicula.js`. No hay que volver a montar nada.
-- **Una ilustración o un clip:** se cambia en `originales/` (con la portada de referencia, para que siga siendo el mismo). Si es un clip, después `python recorta.py isnet-anime.onnx`. Si cambia el número de dibujos, ponlo también en `LARGO` (`guionPelicula.js`).
-- **Las imágenes fijas de «El método» y «San Blas»:** salen de la película con `python scripts/pelicula/paradas.py`.
-- **Encuadre en ordenador:** los números de `coloca` en cada escena de `anime.py`.
-- **Al volver a montar, cambia el número de la carpeta** (`v4` → `v5`) en `anime.py`, en `src/Spatial/proyector.js` y en la imagen de portada de `SpatialApp.jsx`: los teléfonos guardan la anterior para siempre.
+- **Los dibujos:** `public/pelicula/v5`, uno de pie para el teléfono (`alta-*`) y otro apaisado para el ordenador (`ancha-*`): `*-bruma.sml` son los 48 fotogramas y `*-cartel.webp` el primero, fijo.
+- **A qué ritmo avanza y cuánta luz tiene:** `src/Spatial/guionPelicula.js`. `server/pelicula.test.mjs` avisa si se rompe algo.
+- **La imagen fija de «El método» y «San Blas»:** `python scripts/pelicula/paradas.py`.
+- **Si se vuelve a montar, cambia el número de la carpeta** (`v5` → `v6`) en `src/Spatial/proyector.js`, en la imagen fija de `SpatialApp.jsx` y en `paradas.py`: los teléfonos guardan la anterior para siempre.
 
 ## Las fotos reales
 
@@ -39,4 +15,4 @@ Qué sale en cada punto de la página está en `src/Spatial/guionPelicula.js`, y
 
 ## Cuándo no hay película
 
-Con «reducir movimiento», ahorro de datos o un navegador sin lo necesario, queda la ilustración de la portada, desaparecen los tramos vacíos y la página se lee igual. Con mala cobertura sí la hay: se descarga primero lo que antes se ve, y si llegas a una escena que aún no está, ves el pasillo.
+Con «reducir movimiento», ahorro de datos o un navegador sin lo necesario, queda la imagen fija del pasillo y la página se lee igual.
