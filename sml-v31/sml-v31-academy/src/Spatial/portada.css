@@ -9,7 +9,7 @@
 .portada__peleador { position: absolute; z-index: 0; top: 12px; left: 50%; width: auto; max-width: none; height: min(191vw, 820px); pointer-events: none; }
 .portada__texto { position: relative; z-index: 1; padding: 0 14px; }
 
-#root #contenido .portada p { margin: 0; text-wrap: balance; }
+#root #contenido :where(.portada p) { margin: 0; text-wrap: balance; } /* :where: los márgenes de cada línea mandan sobre este */
 #root #contenido .portada__disciplinas { font: italic 700 10.5px/1.4 "DM Sans", sans-serif; letter-spacing: .06em; text-align: center; text-transform: uppercase; white-space: nowrap; color: #fff; }
 .portada__disciplinas i { margin: 0 3px; color: var(--rojo); font-style: normal; }
 
