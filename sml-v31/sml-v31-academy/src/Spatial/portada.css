@@ -40,7 +40,7 @@
 .portada__pie { position: relative; z-index: 2; width: min(100%, 440px); margin: -14px auto 0; padding: 0 14px; box-sizing: border-box; text-align: center; }
 #root #contenido .portada__accion { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 56px; border: 3px solid #fff; border-radius: 10px; background: var(--rojo); box-shadow: 0 5px 0 #7d0d14, 0 0 0 3px var(--carbon); color: #fff; font: 400 clamp(20px, 6.4vw, 25px)/1 var(--juego); letter-spacing: .02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
 .portada__accion b { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; color: var(--rojo); font: 400 19px/1 var(--juego); }
-#root #contenido .portada__donde { margin-top: clamp(11px, 2svh, 16px); font: 400 clamp(20px, 5.9vw, 23px)/1 var(--juego); color: var(--amarillo); }
+#root #contenido .portada__donde { margin-top: clamp(15px, 2.4svh, 20px); font: 400 clamp(20px, 5.9vw, 23px)/1 var(--juego); color: var(--amarillo); }
 #root #contenido .portada__datos { display: flex; justify-content: center; margin: 7px 0 0; padding: 0; list-style: none; font: 500 12px/1.4 "DM Sans", sans-serif; }
 .portada__datos li { padding: 0 10px; border-left: 1px solid var(--rojo); white-space: nowrap; }
 .portada__datos li:first-child { border-left: 0; }
