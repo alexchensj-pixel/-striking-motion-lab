@@ -1,11 +1,11 @@
 /* La página de un barrio: las mismas piezas que la del método, con los grupos de ahí y una foto del sitio.
    Las reglas pesan más que las de method-page.css a propósito: así da igual cuál de los dos archivos cargue antes. */
-.barrio-grupo { --orange: #e05a2b; }
+.barrio-grupo { --orange: #dd1f2a; }
 .method-page-main .method-booking.barrio-grupo { align-items: start; margin-bottom: 58px; }
 .barrio-grupo .grupos-abiertos { margin-top: 22px; }
 .method-page-main .barrio-grupo .grupos-abiertos > p { margin: 0 0 8px; color: #fff; }
 .barrio-grupo .method-step-visual img:not(#x) { max-height: none; aspect-ratio: 4 / 3; object-position: 50% 80%; }
-.method-page-main .barrio-enlace { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: #f3f1ed; font-size: 15px; line-height: 1.4; text-decoration: underline; text-decoration-color: #e36a42; text-underline-offset: 4px; }
+.method-page-main .barrio-enlace { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: #f3f1ed; font-size: 15px; line-height: 1.4; text-decoration: underline; text-decoration-color: #dd1f2a; text-underline-offset: 4px; }
 .method-page-main .method-booking .barrio-llegar { margin-top: 10px; padding-top: 16px; border-top: 1px solid #ffffff1f; }
 .barrio-llegar a { display: inline-block; padding: 10px 0; color: #f3f1ed; text-underline-offset: 4px; }
 .barrio-opinion blockquote { margin: 0; color: #f3f1ed; font-size: 17px; line-height: 1.6; }

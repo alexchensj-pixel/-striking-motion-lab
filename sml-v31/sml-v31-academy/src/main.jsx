@@ -29,10 +29,10 @@ function NotFound() {
 
   return (
     <main className="sml-not-found" style={{ minHeight: '100vh', display: 'grid', placeContent: 'center', padding: '2rem', textAlign: 'center', background: '#050608', color: '#fff' }}>
-      <p style={{ color: '#E05A2B', letterSpacing: '.18em', fontSize: '.8rem' }}>ERROR 404</p>
-      <h1 style={{ fontSize: 'clamp(2rem, 6vw, 4rem)', margin: '0 0 1rem' }}>Esta página no existe</h1>
+      <p style={{ color: '#ffd21e', letterSpacing: '.18em', fontSize: '.8rem' }}>ERROR 404</p>
+      <h1 style={{ fontFamily: '"Barlow Condensed", Impact, sans-serif', fontStyle: 'italic', fontWeight: 900, textTransform: 'uppercase', textShadow: '3px 3px 0 #dd1f2a', fontSize: 'clamp(2.6rem, 8vw, 4.5rem)', margin: '0 0 1rem' }}>Esta página no existe</h1>
       <p style={{ maxWidth: '34rem', lineHeight: 1.6, color: '#b8b8b8' }}>Puede que el enlace esté desactualizado o que la dirección se haya escrito mal.</p>
-      <a href="/" style={{ justifySelf: 'center', marginTop: '1.5rem', padding: '.9rem 1.3rem', border: '1px solid #E05A2B', color: '#fff', textDecoration: 'none' }}>Volver al inicio</a>
+      <a href="/" style={{ justifySelf: 'center', marginTop: '1.5rem', padding: '.9rem 1.3rem', border: '3px solid #fff', borderRadius: 10, background: '#dd1f2a', color: '#fff', fontWeight: 800, textTransform: 'uppercase', textDecoration: 'none' }}>Volver al inicio</a>
     </main>
   );
 }

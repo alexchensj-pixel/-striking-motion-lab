@@ -3,7 +3,7 @@ import { FALLOS } from './fallos.js';
 import { PT, tronco } from './seguir.js';
 
 const LINEAS = [[5, 6], [5, 11], [6, 12], [11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [5, 7], [7, 9], [6, 8], [8, 10]];
-export const COLOR = { tu: '#f36a32', mal: '#ff4b3e', bien: '#5fd487' };
+export const COLOR = { tu: '#ffd21e', mal: '#ff4b3e', bien: '#5fd487' };
 
 // Pasa un trozo del vídeo al lienzo. `zona`: [x, y, ancho, alto] en puntos del vídeo. Devuelve cómo pasar de un punto del cuerpo a un punto del lienzo.
 export function pinta(lienzo, video, [x, y, ancho]) {

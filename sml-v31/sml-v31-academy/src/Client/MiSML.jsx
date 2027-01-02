@@ -4,6 +4,7 @@ import MiSMLDashboard from './MiSMLDashboard.jsx';
 import { getSession, watchSession } from './clientApi.js';
 import './miSml.css';
 import './mejoras.css';
+import './arcade.css';
 
 // En las vistas previas (nunca en strikingmotionlab.com), /mi-sml?ejemplo enseña la zona con datos inventados, sin entrar. ?ejemplo=nuevo: la de quien acaba de llegar. ?ejemplo=distancia: la de quien aprende sin venir a clase.
 const EJEMPLO = /(^|\.)strikingmotionlab\.com$/.test(window.location.hostname) ? null : new URLSearchParams(window.location.search).get('ejemplo');

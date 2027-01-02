@@ -56,7 +56,7 @@ function geometria(bin, { sitio, puntos, caras, corrige, origen, tam }) {
   return g;
 }
 
-// Cuatro paneles de luz, como los focos de los vídeos: principal a un lado, contraluz naranja y contraluz frío. Dan los brillos de los guantes.
+// Cuatro paneles de luz, como los focos de los vídeos: principal a un lado, contraluz rojo y contraluz frío. Dan los brillos de los guantes.
 function reflejos(render) {
   const cuarto = new THREE.Scene();
   const panel = (x, y, z, ancho, alto, color, fuerza) => {
@@ -66,7 +66,7 @@ function reflejos(render) {
   cuarto.background = new THREE.Color(0x0a0b0e);
   panel(-3.0, 2.2, 1.6, 1.5, 1.5, 0xfff4ea, 22);
   panel(2.4, 0.4, 3.4, 3, 3, 0xc6ddff, 0.55);
-  panel(2.6, 1.0, -2.0, 1.1, 2.6, 0xff954f, 20);
+  panel(2.6, 1.0, -2.0, 1.1, 2.6, 0xff5a5a, 20);
   panel(-2.0, 1.8, -2.4, 1.1, 1.8, 0xd6e6ff, 9);
   const pmrem = new THREE.PMREMGenerator(render);
   const luz = pmrem.fromScene(cuarto, 0.03);
@@ -227,7 +227,7 @@ export async function montaMuneco(lienzo, { tecnica, lado: l0 = -37, alto: a0 = 
     const l = new tipo(color, fuerza); l.position.set(x, y, z); l.target.position.set(0, hacia, 0); luces.add(l, l.target); return l;
   };
   const clave = foco(THREE.DirectionalLight, -2.7, 2.8, 1.55, 0xfff6ec, 4.3);
-  const contra = foco(THREE.DirectionalLight, 2.0, 1.9, -1.6, 0xff9a55, 3.6);
+  const contra = foco(THREE.DirectionalLight, 2.0, 1.9, -1.6, 0xff5f63, 3.6);
   for (const [l, px] of [[clave, 1024], [contra, 512]]) {
     l.castShadow = true; l.shadow.mapSize.set(px, px); l.shadow.radius = 4 * px / 1024; l.shadow.bias = -0.0006; l.shadow.normalBias = 0.02;
     Object.assign(l.shadow.camera, { left: -1.6, right: 1.6, top: 1.6, bottom: -1.6, near: 0.5, far: 8 });

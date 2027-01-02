@@ -71,7 +71,7 @@ function drawTarget(ctx, pr, o) {
   const hw = o.w / 2, hh = o.h / 2;
   const P = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => pr([o.center[0] + o.side[0] * a * hw, o.center[1] + b * hh, o.center[2] + o.side[2] * a * hw]));
   ctx.beginPath(); P.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.closePath();
-  ctx.fillStyle = 'rgba(255,150,40,.16)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,170,70,.9)'; ctx.lineWidth = 1.6; ctx.setLineDash([6, 4]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(255,210,30,.16)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,210,30,.9)'; ctx.lineWidth = 1.6; ctx.setLineDash([6, 4]); ctx.stroke(); ctx.setLineDash([]);
 }
 
 export function debajo(ctx, e, opts) {

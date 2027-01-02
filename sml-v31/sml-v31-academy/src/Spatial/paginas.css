@@ -8,9 +8,9 @@
 .method-page-topbar:not(#x) { border: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .method-page-topbar:not(#x)::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -26px; background: linear-gradient(rgba(6,7,10,.94) 55%, rgba(6,7,10,0)); pointer-events: none; }
 .method-page-topbar:not(#x) .nav a { color: #e9ebef; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
-.method-page-topbar:not(#x) .nav .method-nav-reservar { padding: 0 16px; border-radius: 4px; background: #f15a24; color: #0b0c0e; font-weight: 800; }
-.method-page-topbar:not(#x) .nav .method-nav-reservar:hover { background: #ff6c38; color: #0b0c0e; }
-.method-page-topbar:not(#x) .brand-mark span { color: #f15a24; }
+.method-page-topbar:not(#x) .nav .method-nav-reservar { padding: 0 16px; border-radius: 4px; background: #dd1f2a; color: #0b0c0e; font-weight: 800; }
+.method-page-topbar:not(#x) .nav .method-nav-reservar:hover { background: #dd1f2a; color: #0b0c0e; }
+.method-page-topbar:not(#x) .brand-mark span { color: #ffd21e; }
 .method-page-footer:not(#x) { position: relative; background: #0d0f13; }
 .method-page-footer:not(#x) a { color: #c6cbd4; font-size: 14px; letter-spacing: 0; text-transform: none; }
 .method-page-footer:not(#x) a:hover { color: #fff; }
@@ -52,8 +52,8 @@
 .method-page-main:not(#x) .method-booking-details ul { color: #d5d9e0; font-size: 16px; }
 .method-page-main:not(#x) .method-booking-details li::before { top: .72em; width: 9px; height: 1px; background: #fff; }
 .method-page-main:not(#x) :is(.method-booking-details > p, .method-booking-action small) { color: #b4bac4; font-size: 15px; }
-.method-page-main:not(#x) .method-booking-action .primary-cta { min-height: 58px; border: 0; border-radius: 4px; background: #f15a24; color: #0b0c0e; font-size: 17px; font-weight: 800; letter-spacing: 0; text-transform: none; }
-.method-page-main:not(#x) .method-booking-action .primary-cta:hover { background: #ff6c38; }
+.method-page-main:not(#x) .method-booking-action .primary-cta { min-height: 58px; border: 0; border-radius: 4px; background: #dd1f2a; color: #0b0c0e; font-size: 17px; font-weight: 800; letter-spacing: 0; text-transform: none; }
+.method-page-main:not(#x) .method-booking-action .primary-cta:hover { background: #dd1f2a; }
 
 /* El grupo abierto: una puerta clara, no otra caja naranja */
 .method-page-main:not(#x) .grupos-abiertos > button { border-color: rgba(255,255,255,.22); border-radius: 6px; background: rgba(28,31,38,.86); }

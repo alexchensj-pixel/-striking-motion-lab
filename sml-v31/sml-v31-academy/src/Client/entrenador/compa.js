@@ -26,7 +26,7 @@ export async function montaCompa(lienzo, { guantes = true } = {}) {
 
   const luces = new THREE.Group(); escena.add(luces); // giran con la cámara
   const foco = (x, y, z, color, f) => { const l = new THREE.DirectionalLight(color, f); l.position.set(x, y, z); l.target.position.set(0, 0.9, 0); luces.add(l, l.target); return l; };
-  const clave = foco(-1.9, 2.9, 2.3, 0xfff6ec, 3.9); foco(2.2, 1.9, -1.5, 0xff8a45, 4.6); foco(-2.0, 2.2, -1.9, 0xdcebff, 2.6); foco(1.6, 1.2, 2.6, 0xdfeaff, 0.55);
+  const clave = foco(-1.9, 2.9, 2.3, 0xfff6ec, 3.9); foco(2.2, 1.9, -1.5, 0xff5a5a, 4.6); foco(-2.0, 2.2, -1.9, 0xdcebff, 2.6); foco(1.6, 1.2, 2.6, 0xdfeaff, 0.55);
   clave.castShadow = true; clave.shadow.mapSize.set(1024, 1024); clave.shadow.radius = 3; clave.shadow.bias = -0.0005; clave.shadow.normalBias = 0.02; Object.assign(clave.shadow.camera, { left: -1.5, right: 1.5, top: 1.5, bottom: -1.5, near: 0.5, far: 8 });
   const camara = new THREE.PerspectiveCamera(CAMPO, 1, 0.05, 30), hechos = new Map();
   let vivo = true, este = null, otro = false, plano = null, nitidez = Math.min(window.devicePixelRatio || 1, 2), ancho = 0, alto = 0, lentas = 0, antes = 0; render.setPixelRatio(nitidez);

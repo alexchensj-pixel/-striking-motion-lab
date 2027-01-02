@@ -1,5 +1,6 @@
 import './method-page.css';
 import './paginas.css';
+import './arcade-paginas.css';
 import React from 'react';
 import { waLink } from '../Data/Content.js';
 import { RUTAS } from '../Data/Legal.js';

@@ -6,7 +6,7 @@ import { alOtroLado } from '../../Client/entrenador/ejercicios.js';
 import { muneco, vestido } from '../../Client/entrenador/manoplas.js';
 import { movimientos } from './movimientos.js';
 
-const V = (x, y, z) => new THREE.Vector3(x, y, z), RAD = Math.PI / 180, CAMPO = 24, NARANJA = 0xff6a35, suave = (k) => { const x = Math.min(1, Math.max(0, k)); return x * x * (3 - 2 * x); };
+const V = (x, y, z) => new THREE.Vector3(x, y, z), RAD = Math.PI / 180, CAMPO = 24, NARANJA = 0xff4a4f, suave = (k) => { const x = Math.min(1, Math.max(0, k)); return x * x * (3 - 2 * x); };
 const OCUPA = { head: 0.17, hand_l: 0.17, hand_r: 0.17, lowerarm_l: 0.07, lowerarm_r: 0.07, spine_03: 0.18, pelvis: 0.19, calf_l: 0.08, calf_r: 0.08, foot_l: 0.09, foot_r: 0.09, ball_l: 0.11, ball_r: 0.11 };
 
 export async function montaArsenal(lienzo) {
@@ -22,7 +22,7 @@ export async function montaArsenal(lienzo) {
 
   const luces = new THREE.Group(); escena.add(luces); // giran con la cámara
   const foco = (x, y, z, color, f) => { const l = new THREE.DirectionalLight(color, f); l.position.set(x, y, z); l.target.position.set(0, 0.9, 0); luces.add(l, l.target); return l; };
-  const clave = foco(-1.9, 2.9, 2.3, 0xfff6ec, 3.9); foco(2.2, 1.9, -1.5, 0xff8a45, 4.8); foco(-2.0, 2.2, -1.9, 0xdcebff, 2.8); foco(1.6, 1.2, 2.6, 0xdfeaff, 0.55);
+  const clave = foco(-1.9, 2.9, 2.3, 0xfff6ec, 3.9); foco(2.2, 1.9, -1.5, 0xff5a5a, 4.8); foco(-2.0, 2.2, -1.9, 0xdcebff, 2.8); foco(1.6, 1.2, 2.6, 0xdfeaff, 0.55);
   clave.castShadow = true; clave.shadow.mapSize.set(1024, 1024); clave.shadow.radius = 3; clave.shadow.bias = -0.0005; clave.shadow.normalBias = 0.02; Object.assign(clave.shadow.camera, { left: -1.9, right: 1.9, top: 1.6, bottom: -1.6, near: 0.5, far: 8 });
 
   // El camino: rayas que van saliendo con el golpe y una punta al final.

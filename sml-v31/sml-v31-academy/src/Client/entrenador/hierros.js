@@ -4,7 +4,7 @@ import { mano } from './manoplas.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), Y = V(0, 1, 0), LADOS = ['l', 'r'], PULGAR = { l: V(-0.80566, 0.18014, 0.56434), r: V(0.80566, 0.18014, 0.56434) }; // en reposo, hacia dónde va el pulgar
 export function montaHierros(escena) {
-  const metal = new THREE.MeshStandardMaterial({ color: 0x8d929b, roughness: 0.32, metalness: 0.7 }), negro = new THREE.MeshStandardMaterial({ color: 0x26282d, roughness: 0.5 }), cuero = new THREE.MeshStandardMaterial({ color: 0x1f2126, roughness: 0.6 }), marca = new THREE.MeshStandardMaterial({ color: 0xe85a24, roughness: 0.55 }), piel = new THREE.MeshStandardMaterial({ color: 0xb9b2a9, roughness: 0.56 });
+  const metal = new THREE.MeshStandardMaterial({ color: 0x8d929b, roughness: 0.32, metalness: 0.7 }), negro = new THREE.MeshStandardMaterial({ color: 0x26282d, roughness: 0.5 }), cuero = new THREE.MeshStandardMaterial({ color: 0x1f2126, roughness: 0.6 }), marca = new THREE.MeshStandardMaterial({ color: 0xdd1f2a, roughness: 0.55 }), piel = new THREE.MeshStandardMaterial({ color: 0xb9b2a9, roughness: 0.56 });
   const pon = (padre, g, m, [x, y, z] = [0, 0, 0], tumba = false) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); if (tumba) o.rotation.z = Math.PI / 2; o.castShadow = o.receiveShadow = true; padre.add(o); return o; };
   const grupo = () => { const g = new THREE.Group(); g.visible = false; escena.add(g); return g; }, disco = (r, ancho) => new THREE.CylinderGeometry(r, r, ancho, 40);
   const forma = mano(), punos = LADOS.map(() => pon(escena, forma, piel)); // la forma es la de la izquierda; la derecha, en espejo

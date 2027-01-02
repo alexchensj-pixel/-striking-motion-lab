@@ -13,13 +13,13 @@ const CAMPO = 42; // lo que abarca la vista, en grados, de arriba abajo
 const DE_LADO = { campo: 24, gira: 100, sube: 13, alto: 1.98, medio: 0.90 }; // desde dónde se ve a los dos: la cámara, cuántos metros de alto ocupan y a qué altura les cae el centro
 
 const dibujo = (ancho, alto, reves, pinta) => { const c = document.createElement('canvas'); c.width = ancho; c.height = alto; const g = c.getContext('2d'); if (reves) { g.translate(ancho, 0); g.scale(-1, 1); } pinta(g); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-const marca = (g, px, x, y, letra = '#e8e6e0') => { g.font = `900 ${px}px "Barlow Condensed"`; g.textAlign = 'left'; x -= g.measureText('S/ML').width / 2; for (const l of 'S/ML') { g.fillStyle = l === '/' ? '#e85a24' : letra; g.fillText(l, x, y); x += g.measureText(l).width; } };
+const marca = (g, px, x, y, letra = '#e8e6e0') => { g.font = `900 ${px}px "Barlow Condensed"`; g.textAlign = 'left'; x -= g.measureText('S/ML').width / 2; for (const l of 'S/ML') { g.fillStyle = l === '/' ? '#dd1f2a' : letra; g.fillText(l, x, y); x += g.measureText(l).width; } };
 const caraDe = (brilla, reves) => dibujo(512, 512, reves, (g) => {
   g.fillStyle = brilla ? '#000' : '#1b1c1f'; g.fillRect(0, 0, 512, 512);
   if (!brilla) { const r = g.createRadialGradient(256, 240, 30, 256, 256, 260); r.addColorStop(0, 'rgba(70,72,78,.55)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 512, 512); }
   const aro = (k, ancho, color) => { g.strokeStyle = color; g.lineWidth = ancho; g.beginPath(); for (let i = 0; i <= 120; i++) { const t = i / 120 * Math.PI * 2, e = 2 / 2.6; g.lineTo(256 + 256 * k * Math.sign(Math.cos(t)) * Math.abs(Math.cos(t)) ** e, 256 + 256 * k * Math.sign(Math.sin(t)) * Math.abs(Math.sin(t)) ** e); } g.closePath(); g.stroke(); };
-  aro(0.86, brilla ? 26 : 11, '#e85a24'); if (!brilla) aro(0.78, 2, 'rgba(255,255,255,.18)');
-  g.fillStyle = brilla ? '#e85a24' : '#e8e6e0'; g.beginPath(); g.arc(256, 282, brilla ? 46 : 26, 0, Math.PI * 2); g.fill(); if (!brilla) marca(g, 92, 256, 178);
+  aro(0.86, brilla ? 26 : 11, '#dd1f2a'); if (!brilla) aro(0.78, 2, 'rgba(255,255,255,.18)');
+  g.fillStyle = brilla ? '#dd1f2a' : '#e8e6e0'; g.beginPath(); g.arc(256, 282, brilla ? 46 : 26, 0, Math.PI * 2); g.fill(); if (!brilla) marca(g, 92, 256, 178);
 });
 const malla = (P, U, I) => { const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); q.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); q.setIndex(I); q.computeVertexNormals(); return q; };
 const cuadros = (filas, columnas) => { const I = []; for (let i = 0; i < filas; i++) for (let j = 0; j < columnas; j++) { const k = i * (columnas + 1) + j; I.push(k, k + columnas + 1, k + 1, k + 1, k + columnas + 1, k + columnas + 2); } return I; };
@@ -53,8 +53,8 @@ const mano = () => junta([
 const telaDelEscudo = (brilla, reves) => dibujo(512, 964, reves, (g) => { // como la cara de la manopla; el punto, donde le das
   const y = 482 - ESCUDO.diana / ESCUDO.alto * 964; g.fillStyle = brilla ? '#000' : '#1b1c1f'; g.fillRect(0, 0, 512, 964);
   if (!brilla) { const r = g.createRadialGradient(256, y, 40, 256, 482, 560); r.addColorStop(0, 'rgba(78,81,88,.60)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 512, 964); }
-  const marco = (d, ancho, color) => { g.strokeStyle = color; g.lineWidth = ancho; g.beginPath(); g.roundRect(d, d, 512 - 2 * d, 964 - 2 * d, 96 - d * 0.6); g.stroke(); }; marco(46, brilla ? 40 : 20, '#e85a24'); if (!brilla) marco(74, 3, 'rgba(255,255,255,.18)');
-  g.fillStyle = brilla ? '#e85a24' : '#e8e6e0'; g.beginPath(); g.arc(256, y, brilla ? 72 : 40, 0, Math.PI * 2); g.fill(); if (!brilla) marca(g, 150, 256, y - 110);
+  const marco = (d, ancho, color) => { g.strokeStyle = color; g.lineWidth = ancho; g.beginPath(); g.roundRect(d, d, 512 - 2 * d, 964 - 2 * d, 96 - d * 0.6); g.stroke(); }; marco(46, brilla ? 40 : 20, '#dd1f2a'); if (!brilla) marco(74, 3, 'rgba(255,255,255,.18)');
+  g.fillStyle = brilla ? '#dd1f2a' : '#e8e6e0'; g.beginPath(); g.arc(256, y, brilla ? 72 : 40, 0, Math.PI * 2); g.fill(); if (!brilla) marca(g, 150, 256, y - 110);
 });
 
 // El peto: un acolchado que le rodea la barriga y se cierra por detrás con una correa. Está hecho a la medida de la cintura del muñeco y se mueve con su tronco.
@@ -72,10 +72,10 @@ function peto() {
   return { delante, correa };
 }
 const telaDelPeto = (brilla, reves) => dibujo(1536, 512, reves, (g) => {
-  if (brilla) { g.fillStyle = '#000'; g.fillRect(0, 0, 1536, 512); g.strokeStyle = '#e85a24'; g.lineWidth = 26; g.beginPath(); g.roundRect(440, 44, 656, 424, 70); g.stroke(); marca(g, 230, 768, 336, '#e85a24'); return; }
+  if (brilla) { g.fillStyle = '#000'; g.fillRect(0, 0, 1536, 512); g.strokeStyle = '#dd1f2a'; g.lineWidth = 26; g.beginPath(); g.roundRect(440, 44, 656, 424, 70); g.stroke(); marca(g, 230, 768, 336, '#dd1f2a'); return; }
   g.fillStyle = '#1a1b1f'; g.fillRect(0, 0, 1536, 512); const r = g.createRadialGradient(768, 220, 60, 768, 256, 760); r.addColorStop(0, 'rgba(78,81,88,.55)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 1536, 512);
   g.strokeStyle = 'rgba(255,255,255,.13)'; g.lineWidth = 3; for (const x of [430, 1106]) { g.beginPath(); g.moveTo(x, 60); g.lineTo(x, 452); g.stroke(); }
-  g.fillStyle = '#e85a24'; for (const y of [30, 464]) g.fillRect(0, y, 1536, 18); g.fillRect(14, 30, 16, 452); g.fillRect(1506, 30, 16, 452); marca(g, 230, 768, 336);
+  g.fillStyle = '#dd1f2a'; for (const y of [30, 464]) g.fillRect(0, y, 1536, 18); g.fillRect(14, 30, 16, 452); g.fillRect(1506, 30, 16, 452); marca(g, 230, 768, 336);
 });
 
 // Camiseta negra pintada sobre el cuerpo, con las mangas a medio brazo y la marca en el pecho.
@@ -90,7 +90,7 @@ function vestido(reves) {
         float cuello = 1.505 - 0.35 * max(0.0, 0.07 - abs(vR.x)) * step(0.0, vNR.z); float ac = fwidth(vR.y) + 0.0015;
         float br = smoothstep(0.196, 0.204, q.x) * step(1.0, vR.y); tela_ = (1.0 - br * smoothstep(0.135 - an, 0.135 + an, s_)) * (1.0 - smoothstep(cuello - ac, cuello + ac, vR.y)) * step(0.9, vR.y);
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.018, 0.019, 0.023), tela_);
-        float borde = br * smoothstep(0.121 - an, 0.121 + an, s_) * tela_; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.80, 0.10, 0.018), borde * 0.9);
+        float borde = br * smoothstep(0.121 - an, 0.121 + an, s_) * tela_; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.72, 0.015, 0.024), borde * 0.9);
         vec2 l_ = (vR.xy - vec2(0.0, 1.315)) / vec2(0.21, 0.105) + 0.5; vec4 c_ = texture2D(logo, clamp(l_, 0.0, 1.0));
         diffuseColor.rgb = mix(diffuseColor.rgb, c_.rgb * 0.8, c_.a * 0.95 * step(0.15, vNR.z) * step(0.0, l_.x) * step(l_.x, 1.0) * step(0.0, l_.y) * step(l_.y, 1.0));`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.82, tela_);');
@@ -121,7 +121,7 @@ export async function montaEntrenador(lienzo, { zurdo = false, baja = () => 0, h
   const tuRopa = ropa(dibujos, entorno), tu = muneco(bin, tuRopa); tu.grupo.rotation.y = Math.PI; tu.grupo.position.z = LEJOS; tu.grupo.visible = false; escena.add(tu.grupo); // el que pega, enfrente: solo se ve de lado
   const piso = suelo(render, escena); piso.plano.visible = false; escena.add(piso.plano);
 
-  const gm = almohadilla(), tm = caraDe(false, zurdo), te = caraDe(true, zurdo), dorso = new THREE.MeshStandardMaterial({ color: 0x1a1b1e, roughness: 0.55 }), vivo = new THREE.MeshStandardMaterial({ color: 0xe85a24, roughness: 0.5 });
+  const gm = almohadilla(), tm = caraDe(false, zurdo), te = caraDe(true, zurdo), dorso = new THREE.MeshStandardMaterial({ color: 0x1a1b1e, roughness: 0.55 }), vivo = new THREE.MeshStandardMaterial({ color: 0xdd1f2a, roughness: 0.5 });
   const bola = new THREE.SphereGeometry(1, 32, 20), anillo = new THREE.TorusGeometry(0.043, 0.013, 12, 40), tubo = new THREE.CapsuleGeometry(0.043, 0.085, 10, 28);
   const pieza = (g, m) => { const x = new THREE.Mesh(g, m); x.castShadow = true; return x; };
   const manopla = () => {
@@ -133,10 +133,10 @@ export async function montaEntrenador(lienzo, { zurdo = false, baja = () => 0, h
   const tl = telaDelEscudo(false, zurdo), bl = telaDelEscudo(true, zurdo), escudo = new THREE.Group(), lona = new THREE.MeshStandardMaterial({ map: tl, roughness: 0.5, envMap: entorno.texture, envMapIntensity: 0.6, emissive: 0xffffff, emissiveMap: bl, emissiveIntensity: 0 });
   const cuerpoE = pieza(colchon(ESCUDO), [lona, dorso]), asaE = pieza(asa(), dorso), manoE = pieza(mano(), new THREE.MeshStandardMaterial({ color: 0xb9b2a9, roughness: 0.56 })); cuerpoE.receiveShadow = manoE.receiveShadow = true; asaE.position.y = ESCUDO.alto / 2 + ESCUDO.asa; escudo.add(cuerpoE, asaE); todo.add(escudo, manoE);
 
-  // clave a un lado, contraluz naranja al otro y un relleno suave
+  // clave a un lado, contraluz rojo al otro y un relleno suave
   const luces = new THREE.Group(); escena.add(luces); // giran con quien mira
   const foco = (x, y, z, color, f) => { const l = new THREE.DirectionalLight(color, f); l.position.set(x, y, z); l.target.position.set(0, 1.3, 0); luces.add(l, l.target); return l; };
-  const clave = foco(-1.9, 2.9, 2.3, 0xfff6ec, 3.9); foco(2.2, 1.9, -1.5, 0xff8a45, 4.6); foco(-2.0, 2.2, -1.9, 0xdcebff, 2.6); foco(1.6, 1.2, 2.6, 0xdfeaff, 0.55);
+  const clave = foco(-1.9, 2.9, 2.3, 0xfff6ec, 3.9); foco(2.2, 1.9, -1.5, 0xff5a5a, 4.6); foco(-2.0, 2.2, -1.9, 0xdcebff, 2.6); foco(1.6, 1.2, 2.6, 0xdfeaff, 0.55);
   clave.castShadow = true; clave.shadow.mapSize.set(1024, 1024); clave.shadow.radius = 3; clave.shadow.bias = -0.0005; clave.shadow.normalBias = 0.02; Object.assign(clave.shadow.camera, { left: -1.1, right: 1.1, top: 1.1, bottom: -1.1, near: 0.5, far: 8 });
   const camara = new THREE.PerspectiveCamera(CAMPO, 1, 0.05, 30);
 
