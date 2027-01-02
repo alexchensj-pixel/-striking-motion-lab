@@ -1,0 +1,124 @@
+/* LA PRIMERA PANTALLA (Portada.jsx): carbón, rojo y amarillo, como el menú de un juego de lucha.
+   La letra de juego va solo en la pregunta, las dos opciones y el botón; lo que se lee, en la letra de siempre.
+   Va dentro de #inicio, encima de la película: por eso lleva su propio fondo. */
+.portada { --carbon: #0d0e17; --rojo: #dd1f2a; --amarillo: #ffd21e; --juego: "Jersey 10", "Barlow Condensed", Impact, sans-serif;
+  position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; min-height: 100vh; min-height: 100svh; padding-top: calc(env(safe-area-inset-top) + 70px); overflow: hidden; background: var(--carbon); color: #fff; }
+.portada::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 30px; background: linear-gradient(rgba(6,7,10,0), #06070a); pointer-events: none; } /* abajo se funde con la película */
+
+.portada__alto { position: relative; width: min(100%, 440px); margin: 0 auto; padding-bottom: 20px; overflow: hidden; }
+.portada__peleador { position: absolute; z-index: 0; top: 12px; left: 50%; width: auto; max-width: none; height: min(191vw, 820px); pointer-events: none; }
+.portada__texto { position: relative; z-index: 1; padding: 0 14px; }
+
+#root #contenido .portada p { margin: 0; text-wrap: balance; }
+#root #contenido .portada__disciplinas { font: italic 700 10.5px/1.4 "DM Sans", sans-serif; letter-spacing: .06em; text-align: center; text-transform: uppercase; white-space: nowrap; color: #fff; }
+.portada__disciplinas i { margin: 0 3px; color: var(--rojo); font-style: normal; }
+
+#root #contenido .hero .portada h1 { margin: clamp(6px, 1.4svh, 14px) 0 0 !important; max-width: none !important; white-space: normal !important; }
+#root #contenido .hero .portada h1.portada__logo { width: min(67vw, 295px); margin-left: -6px !important; line-height: 0 !important; }
+.portada__logo img { display: block; width: 100%; height: auto; }
+#root #contenido .hero .portada h1.portada__titulo { width: min(64vw, 280px); font: 900 clamp(34px, 10.4vw, 46px)/.92 "Barlow Condensed", sans-serif !important; letter-spacing: 0 !important; text-transform: uppercase; transform: skew(-6deg); color: #fff; text-shadow: 3px 3px 0 var(--rojo); }
+#root #contenido .hero .portada h1.portada__titulo span { display: block; color: inherit; -webkit-text-stroke: 0; } /* en la portada, ninguna línea va hueca */
+#root #contenido .portada h1.portada__titulo + .portada__sub { margin-top: clamp(13px, 2.2svh, 20px); } /* que las letras inclinadas no pisen el texto */
+
+#root #contenido .portada__sub { width: min(57vw, 250px); margin-top: clamp(8px, 1.8svh, 16px); padding-left: 9px; border-left: 3px solid var(--rojo); font: italic 500 13px/1.45 "DM Sans", sans-serif; color: #fff; text-shadow: 0 0 8px var(--carbon); }
+
+.portada__partida { width: 234px; margin-top: clamp(12px, 2.6svh, 24px); }
+#root #contenido .portada__partida p { position: relative; padding: 0 18px; font: 400 25px/.95 var(--juego); letter-spacing: .01em; text-align: center; text-transform: uppercase; color: #fff; }
+.portada__partida p::before, .portada__partida p::after { position: absolute; top: 50%; translate: 0 -50%; font-size: 11px; color: var(--rojo); content: "▶︎"; }
+.portada__partida p::before { left: 0; }
+.portada__partida p::after { right: 0; content: "◀︎"; }
+#root #contenido .portada__partida ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: clamp(14px, 2.4svh, 20px) 0 0; padding: 0; list-style: none; }
+.portada__partida li { position: relative; display: flex; }
+.portada__partida li[data-marcado]::before { content: ""; position: absolute; z-index: 2; top: -11px; left: calc(50% - 9px); border: 9px solid transparent; border-top-color: var(--amarillo); border-bottom: 0; border-top-width: 11px; }
+#root #contenido .portada__partida a { display: flex; flex: 1; flex-direction: column; align-items: center; min-height: 152px; padding: 9px 4px 10px; border: 3px solid #b9b7cc; background: #66647c; color: #fff; text-align: center; text-decoration: none;
+  clip-path: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px)); }
+#root #contenido .portada__partida li[data-marcado] a { border-color: var(--amarillo); background: var(--rojo); box-shadow: inset 0 0 0 2px #7d0d14; }
+.portada__partida img { display: block; width: auto; height: 78px; margin-bottom: 6px; }
+.portada__partida strong { font: 400 20px/.9 var(--juego); text-transform: uppercase; }
+.portada__partida small { margin-top: 3px; font: 500 10.5px/1.25 "DM Sans", sans-serif; }
+
+.portada__pie { position: relative; z-index: 2; width: min(100%, 440px); margin: -14px auto 0; padding: 0 14px; box-sizing: border-box; text-align: center; }
+#root #contenido .portada__accion { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 56px; border: 3px solid #fff; border-radius: 10px; background: var(--rojo); box-shadow: 0 5px 0 #7d0d14, 0 0 0 3px var(--carbon); color: #fff; font: 400 clamp(20px, 6.4vw, 25px)/1 var(--juego); letter-spacing: .02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.portada__accion b { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; color: var(--rojo); font: 400 19px/1 var(--juego); }
+#root #contenido .portada__donde { margin-top: clamp(11px, 2svh, 16px); font: 400 clamp(20px, 5.9vw, 23px)/1 var(--juego); color: var(--amarillo); }
+#root #contenido .portada__datos { display: flex; justify-content: center; margin: 7px 0 0; padding: 0; list-style: none; font: 500 12px/1.4 "DM Sans", sans-serif; }
+.portada__datos li { padding: 0 10px; border-left: 1px solid var(--rojo); white-space: nowrap; }
+.portada__datos li:first-child { border-left: 0; }
+#root #contenido .portada__enlaces { display: flex; flex-direction: column; align-items: center; margin-top: 4px; font: 500 12.5px/1.4 "DM Sans", sans-serif; color: #d5d5dd; }
+.portada__enlaces span, .portada__enlaces > a { display: inline-flex; align-items: center; gap: .3em; min-height: 32px; }
+#root #contenido .portada__enlaces a { color: #fff; text-underline-offset: 4px; }
+#root #contenido .portada__enlaces span a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 700; }
+
+.portada__madrid { display: block; width: 100%; height: clamp(74px, 13svh, 140px); margin-top: auto; object-fit: cover; object-position: 60% 100%; -webkit-mask-image: linear-gradient(rgba(0,0,0,0), #000 38%); mask-image: linear-gradient(rgba(0,0,0,0), #000 38%); }
+
+/* Se nota que se toca: la opción y el botón se hunden, y la flecha señala la elegida */
+.portada__partida a, .portada__accion { transition: translate .08s, box-shadow .08s; }
+.portada__partida a:active { translate: 0 3px; }
+#root #contenido .portada__accion:active { translate: 0 4px; box-shadow: 0 1px 0 #7d0d14, 0 0 0 3px var(--carbon); }
+#root #contenido .portada a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.portada__partida a:focus-visible { outline-offset: -8px !important; }
+@media (prefers-reduced-motion: no-preference) { .portada__partida li[data-marcado]::before { animation: portada-flecha .9s steps(2, jump-none) infinite alternate; } }
+@keyframes portada-flecha { to { transform: translateY(-4px); } }
+
+/* La portada ocupa todo el ancho; lo que va debajo (el bloque de reserva) sigue como estaba, centrado */
+#root #contenido #inicio.hero--portada { display: block !important; padding: 0 0 48px !important; min-height: 0 !important; }
+#root #contenido .hero--portada .hero-spatial-layout { display: block !important; width: 100% !important; }
+#root #contenido .hero--portada .hero-spatial-console { box-sizing: border-box; width: auto !important; margin: 0 !important; padding: 34px 20px 30px !important; }
+@media (min-width: 761px) {
+  #root #contenido .hero--portada .hero-spatial-console { max-width: 560px !important; margin: 20px auto 0 !important; }
+}
+
+/* Ordenador y tableta apaisada: el menú a la izquierda y el peleador a la derecha */
+@media (min-width: 761px) and (min-aspect-ratio: 82/100) {
+  .portada__alto, .portada__pie { position: relative; width: min(480px, 46vw); margin-left: max(5vw, calc(50% - 540px)); margin-right: auto; }
+  .portada__alto { position: static; overflow: visible; }
+  .portada__pie { margin-top: 0; padding: 0 14px; }
+  .portada__peleador { top: 90px; left: auto; right: max(3vw, calc(50% - 560px)); height: calc(100% - 100px); max-height: 960px; }
+  #root #contenido .portada__disciplinas { font-size: 12px; text-align: left; }
+  #root #contenido .hero .portada h1.portada__logo { width: min(440px, 50svh, 42vw); }
+  #root #contenido .hero .portada h1.portada__titulo { width: auto; font-size: clamp(48px, 5vw, 72px) !important; }
+  #root #contenido .portada__sub { width: min(360px, 100%); font-size: 15px; }
+  .portada__partida { width: 330px; }
+  #root #contenido .portada__partida p { font-size: 30px; }
+  #root #contenido .portada__partida a { min-height: 168px; }
+  .portada__partida img { height: min(100px, 11svh); }
+  .portada__partida small { font-size: 12px; }
+  #root #contenido .portada__pie .portada__accion { margin-top: 18px; max-width: 420px; }
+  #root #contenido .portada__pie :is(.portada__donde, .portada__datos, .portada__enlaces) { justify-content: flex-start; align-items: flex-start; max-width: 420px; text-align: left; }
+  .portada__datos li:first-child { padding-left: 0; }
+  /* La ciudad, detrás del peleador: a la izquierda quedan los textos sobre carbón limpio */
+  .portada__madrid { position: absolute; z-index: -1; inset: auto 0 0 auto; width: 64%; height: 30svh;
+    -webkit-mask-image: linear-gradient(rgba(0,0,0,0), #000 40%), linear-gradient(90deg, rgba(0,0,0,0), #000 38%); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(rgba(0,0,0,0), #000 40%), linear-gradient(90deg, rgba(0,0,0,0), #000 38%); mask-composite: intersect; }
+}
+
+/* En el móvil la cabecera ocupa su propio hueco: el carbón sube por detrás de ella. En pantallas grandes va fija encima. */
+@media (max-width: 760px) { #root #contenido .portada { margin-top: -70px; } }
+@media (min-width: 761px) { .portada { padding-top: 96px; } }
+
+/* Pantallas bajas: todo un poco más junto, para que el botón de reservar se vea sin bajar */
+@media (max-width: 760px) and (max-height: 700px) {
+  #root #contenido .portada__sub { margin-top: 7px; font-size: 12.5px; line-height: 1.4; }
+  .portada__partida { margin-top: 9px; }
+  #root #contenido .portada__partida p { font-size: 22px; }
+  #root #contenido .portada__partida ul { margin-top: 13px; }
+  #root #contenido .portada__partida a { min-height: 128px; padding: 6px 4px 8px; }
+  .portada__partida img { height: 60px; margin-bottom: 4px; }
+  .portada__alto { padding-bottom: 18px; }
+}
+@media (max-width: 760px) and (max-height: 600px) {
+  #root #contenido .hero .portada h1.portada__logo { width: min(56vw, 210px); }
+  #root #contenido .hero .portada h1.portada__titulo { font-size: 32px !important; }
+  #root #contenido .portada__partida a { min-height: 104px; }
+  .portada__partida img { height: 40px; }
+}
+@media (min-width: 761px) and (max-height: 760px) {
+  .portada { padding-top: 86px; }
+  #root #contenido .hero .portada h1.portada__logo { width: min(330px, 46svh); }
+  #root #contenido .hero .portada h1.portada__titulo { font-size: clamp(38px, 7.4svh, 56px) !important; }
+  .portada__partida { margin-top: 12px; }
+  #root #contenido .portada__partida p { font-size: 25px; }
+  #root #contenido .portada__partida a { min-height: 136px; }
+  .portada__partida img { height: 66px; }
+  #root #contenido .portada__pie .portada__accion { margin-top: 10px; }
+}

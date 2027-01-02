@@ -23,11 +23,12 @@ import Etapas from './Etapas.jsx';
 import { trainingStepVisual } from './trainingVisuals.js';
 import Comparacion from './Comparacion.jsx';
 import PlanDeck from './PlanDeck.jsx';
-import { Entrada, Estas, Filtro, RecorridoNivel, ResenasCaso, SelectorFormato } from './Caso.jsx';
+import { Entrada, Estas, RecorridoNivel, ResenasCaso, SelectorFormato } from './Caso.jsx';
 import Tarifas from './Tarifas.jsx';
 import ResumenReserva from './ResumenReserva.jsx';
 import SpatialBoundary from './SpatialBoundary.jsx';
 import Pelicula from './Pelicula.jsx';
+import Portada from './Portada.jsx';
 import './plan-deck.css';
 import './arreglos.css';
 import '../Experience/Slot/grupos-abiertos.css';
@@ -175,6 +176,7 @@ const SessionPhoto = ({ photo, alt, caption, framing = 'portrait' }) => <figure 
 const money = (value) => `${Number(value).toLocaleString('es-ES', { maximumFractionDigits: 2 })}\u00a0€`;
 // El mismo botón en toda la página: siempre dice lo mismo y siempre lleva al calendario.
 const RESERVAR = `Reserva tu primera sesión · ${money(existingPlans.find((plan) => plan.id === '1-1').precio)}`;
+const RESERVAR_PORTADA = RESERVAR.replace('Reserva tu', 'Reservar'); // en el botón de la portada cabe en una línea
 
 const PROPUESTA = 'Hola, quiero preparar una experiencia con SML para mi empresa, hotel, evento o marca.';
 
@@ -583,7 +585,7 @@ function App() {
   return <>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <div className="world" aria-hidden="true">
-      <picture className="hero-cartel" aria-hidden="true"><source media="(min-aspect-ratio: 82/100)" srcSet="/pelicula/v4/ancha-cartel.webp" width="1920" height="1080" /><img src="/pelicula/v4/alta-cartel.webp" width="1080" height="1920" alt="" fetchpriority="high" decoding="async" /></picture>
+      <picture className="hero-cartel" aria-hidden="true"><source media="(min-aspect-ratio: 82/100)" srcSet="/pelicula/v4/ancha-cartel.webp" width="1920" height="1080" /><img src="/pelicula/v4/alta-cartel.webp" width="1080" height="1920" alt="" fetchpriority="low" decoding="async" /></picture>
       {worldReady && <Pelicula />}
     </div>
     <div className="grain" aria-hidden="true" />
@@ -606,14 +608,11 @@ function App() {
     <main id="contenido">
       <>
       <Chapter id="entrada" className="spatial-chapter spatial-chapter--entry">
-        <div id="inicio" className="hero journey-section">
+        <div id="inicio" className="hero journey-section hero--portada">
+        <Portada caso={caso} elegido={casoElegido} onElegir={elegirCaso} titular={titular} subtitulo={CASOS[caso].subtitulo ?? hero.subtitulo} disciplinas={hero.kicker}
+          accion={esEmpresas ? { texto: 'Pedir propuesta', href: waLink(PROPUESTA), fuera: true } : { texto: RESERVAR_PORTADA, href: '#calendario', onClick: irAlCalendario }}
+          whatsapp={waLink('Hola, quiero información sobre los entrenamientos.')} />
         <div className="hero-spatial-layout">
-          <div className="hero-spatial-copy">
-            <p className="hero-overline">{hero.kicker}</p>
-            <h1 className={esEmpresas ? 'h1--largo' : undefined}>{titular.map((line, i) => <React.Fragment key={line}>{line}{i < titular.length - 1 && <>{' '}<br/></>}</React.Fragment>)}</h1>
-            <p className="hero-subtitle">{CASOS[caso].subtitulo ?? hero.subtitulo}</p>
-            <Filtro caso={caso} elegido={casoElegido} onElegir={elegirCaso} />
-          </div>
           <aside className="hero-spatial-console" aria-label={esEmpresas ? 'Pedir una propuesta' : 'Reservar directamente'}>
             <p className="hero-console-label">¿Ya lo tienes claro?</p>
             <div className="hero-actions hero-actions--editorial">

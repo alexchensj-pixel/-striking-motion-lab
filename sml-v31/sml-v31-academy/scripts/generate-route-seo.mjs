@@ -73,7 +73,7 @@ const clave = (texto) => Object.keys(piezas).find((k) => k === texto || piezas[k
 
 const guardar = async (archivo, html) => { await mkdir(dirname(archivo), { recursive: true }); await writeFile(archivo, html, 'utf8'); console.log(`Página: ${archivo} (${Math.round(html.length / 1024)} KB)`); };
 
-await guardar('dist/index.html', conContenido(precarga(plantilla, clave('SpatialApp'), ['dm-sans', 'inter-tight-800']), '/'));
+await guardar('dist/index.html', conContenido(precarga(plantilla, clave('SpatialApp'), ['dm-sans', 'inter-tight-800', 'jersey-10']), '/'));
 
 await guardar('dist/metodo/index.html', conContenido(precarga(cabecera({
   ruta: '/metodo/',

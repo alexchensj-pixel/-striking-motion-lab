@@ -5,18 +5,6 @@ import { entrenamientoMedia } from '../Data/Media.js';
 const euros = (n) => `${n}\u00a0€`;
 const enlace = (id) => `/?caso=${CASOS[id].enlace}`;
 
-// ¿CUÁL ES TU CASO?, en la portada. Son enlaces de verdad: se pueden abrir aparte o copiar para mandarlos.
-export function Filtro({ caso, elegido, onElegir }) {
-  const elegir = (id) => (event) => { event.preventDefault(); onElegir(id); };
-  return <nav className="filtro" aria-labelledby="filtro-titulo">
-    <p id="filtro-titulo">¿Cuál es tu caso?</p>
-    <ul>{['cero', 'nivel'].map((id) => <li key={id}><a href={enlace(id)} aria-current={elegido && caso === id ? 'true' : undefined} onClick={elegir(id)}>
-      <span><strong>{CASOS[id].nombre}</strong><small>{CASOS[id].nota}</small></span><i aria-hidden="true">→</i>
-    </a></li>)}</ul>
-    <a className="filtro__empresas" href={enlace('empresas')} onClick={elegir('empresas')}>¿Eres empresa, hotel o evento?</a>
-  </nav>;
-}
-
 // Dónde está y cómo pasar al otro recorrido con un toque.
 export function Estas({ caso, onElegir }) {
   const otro = caso === 'cero' ? 'nivel' : 'cero';
