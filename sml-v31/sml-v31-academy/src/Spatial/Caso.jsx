@@ -8,7 +8,7 @@ const enlace = (id) => `/?caso=${CASOS[id].enlace}`;
 // Dónde está y cómo pasar al otro recorrido con un toque.
 export function Estas({ caso, onElegir }) {
   const otro = caso === 'cero' ? 'nivel' : 'cero';
-  return <p className="estas" aria-live="polite">
+  return <p className="estas" data-caso={caso} aria-live="polite">
     <span>Estás en: <strong>{CASOS[caso].nombre}</strong></span>
     <a href={enlace(otro)} onClick={(event) => { event.preventDefault(); onElegir(otro); }}>{caso === 'empresas' ? 'Quiero entrenar yo' : `Cambiar a «${CASOS[otro].nombre}»`}</a>
   </p>;

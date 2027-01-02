@@ -38,6 +38,7 @@ import './sobrio.css';
 import './composicion.css';
 import './movimiento.css';
 import './inmersiva.css';
+import './arcade.css';
 import { useMovimiento } from './useMovimiento.js';
 
 // Lo que no hace falta para leer ni para reservar se descarga después: la película del fondo y el mapa de grupos.
@@ -641,7 +642,7 @@ function App() {
       {worldReady && <Pelicula />}
     </div>
     <div className="grain" aria-hidden="true" />
-    <header className="topbar">
+    <header className="topbar topbar--arcade">
       <a className="brand" href="#inicio" onClick={(e) => { e.preventDefault(); go('inicio'); }} aria-label="Striking Motion Lab, inicio">
         <span className="brand-mark">S<span>/</span>ML</span>
         <span className="brand-caption">STRIKING MOTION LAB<br/>MADRID</span>
@@ -657,7 +658,7 @@ function App() {
     </header>
 
     {!esEmpresas && !reservaALaVista && !showGroupFinder && !apuntando && <button className="quick-booking" type="button" onClick={verHorarios}><span>{activeService === 'grupos' ? 'Ver grupos' : 'Ver horarios'}</span><span aria-hidden="true">↗︎</span></button>}
-    <main id="contenido">
+    <main id="contenido" className="arcade">
       <>
       <Chapter id="entrada" className="spatial-chapter spatial-chapter--entry">
         <div id="inicio" className="hero journey-section hero--portada">
@@ -810,7 +811,7 @@ function App() {
       </>
     </main>
 
-    <footer className="footer footer-complete">
+    <footer className="footer footer-complete footer--arcade">
       <div><strong>{site.nombre}</strong><p>{site.claim} · {site.ciudad}</p><p>{site.disciplinas}</p></div>
       <div><strong>Contacto</strong><a href={waLink('Hola, quiero información sobre los entrenamientos.')} target="_blank" rel="noopener noreferrer">WhatsApp · {site.whatsappVisible}</a><a href={site.instagram.url} target="_blank" rel="noopener noreferrer">Instagram · {site.instagram.handle}</a><a href={site.maps} target="_blank" rel="noopener noreferrer">Google Maps</a></div>
       <div><strong>Acceso</strong><a href="/metodo/">Descubre el método ↗︎</a><a href="/muay-thai-san-blas-canillejas/">San Blas-Canillejas ↗︎</a><a href="/mi-sml">Mi SML ↗︎</a><a href={RUTAS.privacidad}>Política de privacidad</a><a href={RUTAS.aviso}>Aviso legal</a></div>

@@ -14,7 +14,7 @@ export default function Etapas({ etapas, logros }) {
   // Las fotos esperan a que se llegue a esta parte; en cuanto carga una, se piden las demás, para que al pasar ya estén.
   return <>
     <ol ref={fila} className="semanas-fases" onScroll={alDeslizar} onPointerDown={suelta} onWheel={suelta} onKeyDown={suelta}>
-      {etapas.map((etapa, i) => <li key={etapa.semanas}><img src={etapa.foto} style={{ objectPosition: etapa.foco }} alt="" loading={cerca ? 'eager' : 'lazy'} decoding="async" onLoad={() => setCerca(true)} /><div><span>Semanas {etapa.semanas}</span><h4>{etapa.titulo}</h4><p className="semanas-logro"><b>Al acabar la semana {etapa.semanas.at(-1)}</b>{logros[i]}</p></div></li>)}
+      {etapas.map((etapa, i) => <li key={etapa.semanas}><img src={etapa.foto} style={{ objectPosition: etapa.foco }} alt="" loading={cerca ? 'eager' : 'lazy'} decoding="async" onLoad={() => setCerca(true)} /><div><span>Semanas {etapa.semanas}</span><div className="nivel-barra" aria-hidden="true">{[1, 2, 3, 4, 5, 6, 7, 8].map((nivel) => <i key={nivel} data-lleno={nivel <= (i + 1) * 2 || undefined} />)}<b>Nivel {(i + 1) * 2}/8</b></div><h4>{etapa.titulo}</h4><p className="semanas-logro"><b>Al acabar la semana {etapa.semanas.at(-1)}</b>{logros[i]}</p></div></li>)}
     </ol>
     <div className="training-experience-controls semanas-mandos" role="group" aria-label="Pasar las etapas">
       <button type="button" className="training-step-arrow" aria-label="Etapa anterior" disabled={n === 0} onClick={() => va(n - 1)}>‹</button>

@@ -1,0 +1,342 @@
+/* EL RESTO DE LA PÁGINA, EN EL MISMO JUEGO QUE LA PRIMERA PANTALLA (Portada.jsx): cómic de combate y menú de videojuego.
+   Solo aspecto: ni orden, ni textos, ni recorrido. Va la última.
+   La letra de juego (Jersey 10) en etiquetas, cifras, selectores y botones; la de cómic en los titulares; lo que se lee, en la de siempre.
+   `.arcade` es <main>; cabecera, pie y botón flotante llevan su propia clase porque están fuera. */
+
+#root :is(#contenido.arcade, .topbar--arcade, .footer--arcade, .quick-booking) {
+  --carbon: #0d0e17; --ar-panel: #171928; --ar-alto: #23263b; --ar-canto: #4d5172; --rojo: #dd1f2a; --rojo-hondo: #7d0d14; --amarillo: #ffd21e; --hueso: #f6f0e4; --negro: #08080d;
+  --juego: "Jersey 10", "Barlow Condensed", Impact, sans-serif; --comic: "Barlow Condensed", Impact, sans-serif;
+  --trama: radial-gradient(rgba(255,255,255,.055) 1px, transparent 1.6px) 0 0 / 8px 8px;
+  /* marco de píxel: cuatro lados sin las esquinas, como una caja de diálogo de consola */
+  --marco: 0 -3px 0 0 var(--ar-canto), 0 3px 0 0 var(--ar-canto), -3px 0 0 0 var(--ar-canto), 3px 0 0 0 var(--ar-canto), 0 9px 0 0 rgba(0,0,0,.55);
+  --marco-blanco: 0 -3px 0 0 #fff, 0 3px 0 0 #fff, -3px 0 0 0 #fff, 3px 0 0 0 #fff, 0 9px 0 0 rgba(0,0,0,.55);
+}
+
+/* ---------- Titulares de cómic y etiquetas ---------- */
+#root #contenido.arcade :is(h2, .format-detail-copy h3) {
+  font-family: var(--comic) !important; font-style: italic; font-weight: 900 !important; letter-spacing: .004em !important; line-height: .98 !important; text-transform: uppercase !important;
+  color: #fff; text-shadow: 2px 2px 0 var(--negro), 5px 5px 0 var(--rojo); text-wrap: balance;
+}
+#root #contenido.arcade h2 { font-size: clamp(40px, 11.6vw, 68px) !important; }
+#root #contenido.arcade .format-detail-copy h3 { font-size: clamp(44px, 12.4vw, 68px) !important; }
+#root #contenido.arcade .semanas-section h2 { font-size: clamp(33px, 10.6vw, 68px) !important; } /* «a sentirte capaz» va junto y es largo */
+#root #contenido.arcade h2 > span { color: var(--amarillo) !important; text-shadow: 2px 2px 0 var(--negro), 4px 4px 0 var(--rojo-hondo); }
+
+#root #contenido.arcade .eyebrow {
+  display: block; width: fit-content; max-width: 100%; margin: 0 0 18px; padding: 3px 11px 3px 10px; background: var(--hueso); box-shadow: 4px 4px 0 var(--rojo); color: var(--negro) !important;
+  font: italic 900 15px/1.2 var(--comic) !important; letter-spacing: .05em !important; text-transform: uppercase; text-shadow: none; transform: rotate(-2deg);
+}
+
+/* Subtítulos: como los rótulos de un menú de juego */
+#root #contenido.arcade :is(.planes-titulo, .resenas-titulo, .subsection-title, .faq h3, .training-resumen h3, .training-adaptado > h3, .booking-calendar-heading h3, .resumen h3, .booking-grid--secondary h3, .training-primera h3) {
+  font: 400 30px/1 var(--juego) !important; letter-spacing: .015em !important; text-transform: uppercase; color: #fff; text-shadow: 3px 3px 0 var(--negro);
+}
+
+/* ---------- Botones: el mismo rojo de recreativa que arriba ---------- */
+#root #contenido.arcade :is(.primary-cta, .format-detail-cta, .tarifa > a, .sml-booking__submit, .kit-upsell-offer > a),
+#root .topbar--arcade .topbar-booking, #root .quick-booking {
+  display: flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box;
+  border: 3px solid #fff !important; border-radius: 10px !important; background: var(--rojo) !important; color: #fff !important;
+  box-shadow: 0 5px 0 var(--rojo-hondo), 0 0 0 3px var(--carbon) !important;
+  font: 400 24px/1.05 var(--juego) !important; letter-spacing: .02em !important; text-align: center; text-transform: uppercase !important; text-decoration: none; text-wrap: balance;
+  transition: translate .08s, box-shadow .08s;
+}
+#root #contenido.arcade :is(.primary-cta, .format-detail-cta, .tarifa > a, .sml-booking__submit, .kit-upsell-offer > a) { min-height: 58px !important; padding: 10px 14px !important; }
+#root #contenido.arcade :is(.primary-cta, .format-detail-cta, .tarifa > a, .sml-booking__submit, .kit-upsell-offer > a) span { min-width: 0; white-space: normal !important; font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; color: inherit; }
+#root #contenido.arcade :is(.primary-cta, .format-detail-cta) svg { display: none; }
+#root #contenido.arcade :is(.primary-cta, .format-detail-cta, .tarifa > a, .sml-booking__submit, .kit-upsell-offer > a):active { translate: 0 4px; box-shadow: 0 1px 0 var(--rojo-hondo), 0 0 0 3px var(--carbon) !important; }
+@media (max-width: 380px) { #root #contenido.arcade :is(.primary-cta, .format-detail-cta, .sml-booking__submit) { gap: 8px; padding-inline: 8px !important; font-size: 21px !important; } }
+/* La «A» del mando, solo en lo que reserva */
+#root #contenido.arcade :is(a.primary-cta[href="#calendario"], .format-detail-cta, .tarifa > a, .sml-booking__submit[type="submit"]):is(*, #x)::before {
+  content: "A"; content: "A" / ""; display: grid; place-items: center; flex: none; position: static; width: 24px; height: 24px; border-radius: 50%; background: #fff; color: var(--rojo); font: 400 19px/1 var(--juego);
+}
+#root #contenido.arcade .secondary-cta, #root #contenido.arcade .sml-booking__salidas a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 18px; border: 3px solid #fff !important; border-radius: 10px !important; background: var(--ar-alto) !important; color: #fff !important;
+  box-shadow: 0 5px 0 rgba(0,0,0,.55) !important; font: 400 22px/1.05 var(--juego) !important; letter-spacing: .02em !important; text-transform: uppercase !important; text-decoration: none;
+}
+
+/* ---------- Cabecera y botón flotante ---------- */
+#root .topbar--arcade .brand-mark > span { color: var(--rojo) !important; }
+#root .topbar--arcade .topbar-booking { min-height: 40px; padding: 4px 12px !important; border-width: 2px !important; border-radius: 8px !important; box-shadow: 0 3px 0 var(--rojo-hondo) !important; font-size: 21px !important; }
+#root .topbar--arcade .topbar-booking svg { display: none; }
+#root .topbar--arcade .menu-toggle { border: 2px solid #fff; border-radius: 8px; box-shadow: 0 3px 0 rgba(0,0,0,.55); }
+#root .topbar--arcade .nav > :is(button, a) { font-family: var(--juego) !important; font-size: 21px !important; font-weight: 400 !important; letter-spacing: .03em !important; text-transform: uppercase; }
+#root .topbar--arcade .nav > button[aria-current] { color: var(--amarillo) !important; }
+#root .quick-booking { min-height: 48px; padding: 8px 16px !important; font-size: 22px !important; }
+
+/* ---------- «¿Ya lo tienes claro?» ---------- */
+#root #contenido.arcade .hero-console-label { font: 400 26px/1 var(--juego) !important; letter-spacing: .02em; text-transform: uppercase; color: var(--amarillo) !important; }
+#root #contenido.arcade .hero-resena { margin-top: 34px; }
+#root #contenido.arcade .hero-resena q {
+  position: relative; padding: 18px 18px 20px; border: 3px solid var(--negro); border-radius: 18px; background: var(--hueso); box-shadow: 6px 6px 0 var(--rojo);
+  color: var(--negro); font: italic 800 27px/1.1 var(--comic); letter-spacing: .005em; text-wrap: balance;
+}
+#root #contenido.arcade .hero-resena q::after { content: ""; position: absolute; bottom: -17px; left: 30px; border: 14px solid transparent; border-top-color: var(--hueso); border-bottom: 0; border-left-width: 0; }
+#root #contenido.arcade .hero-resena small { margin-top: 24px; }
+#root #contenido.arcade .hero-proof { padding-inline: 2px; }
+#root #contenido.arcade .hero-method-link { margin-top: 6px; padding: 14px !important; border: 0 !important; border-radius: 0; background: var(--trama), var(--ar-panel) !important; box-shadow: var(--marco); }
+#root #contenido.arcade .hero-method-copy strong { font: 400 22px/1 var(--juego) !important; letter-spacing: .02em !important; text-transform: uppercase; }
+#root #contenido.arcade .hero-method-arrow { color: var(--amarillo) !important; }
+
+/* ---------- Dónde está: el personaje que ha elegido ---------- */
+#root #contenido.arcade .estas { display: grid; grid-template-columns: 58px minmax(0,1fr); align-items: center; column-gap: 12px; margin: 0 0 30px; padding: 10px 12px; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); }
+#root #contenido.arcade .estas::before { content: ""; grid-row: span 2; width: 58px; height: 64px; background: url("/images/portada/cero.webp") 50% 100% / contain no-repeat; image-rendering: pixelated; }
+#root #contenido.arcade .estas[data-caso="nivel"]::before { background-image: url("/images/portada/nivel.webp"); }
+#root #contenido.arcade .estas[data-caso="empresas"]::before { display: none; }
+#root #contenido.arcade .estas[data-caso="empresas"] { grid-template-columns: minmax(0,1fr); }
+#root #contenido.arcade .estas span { color: #c9cbdb; }
+#root #contenido.arcade .estas strong { display: block; font: 400 24px/1 var(--juego); letter-spacing: .02em; text-transform: uppercase; color: var(--amarillo); }
+#root #contenido.arcade .estas a { min-height: 32px; font-weight: 700; }
+
+/* ---------- Individual o en grupo: elegir jugador ---------- */
+#root #contenido.arcade .selector { gap: 6px; padding: 6px; }
+#root #contenido.arcade .selector::after { border: 3px solid var(--ar-canto); border-radius: 12px; background: var(--carbon); box-shadow: 0 6px 0 rgba(0,0,0,.5); }
+#root #contenido.arcade .selector button { position: relative; min-height: 60px; padding: 6px 2px 6px 32px; border: 3px solid transparent !important; border-radius: 7px !important; background: var(--ar-alto) !important; color: #fff !important; }
+#root #contenido.arcade .selector button::before {
+  content: "1P"; content: "1P" / ""; position: absolute; top: 50%; left: 5px; translate: 0 -50%; display: grid; place-items: center; width: 24px; height: 28px; border-radius: 6px; background: var(--negro); color: var(--amarillo); font: 400 19px/1 var(--juego);
+}
+#root #contenido.arcade .selector button:nth-child(2)::before { content: "4P"; content: "4P" / ""; }
+#root #contenido.arcade .selector button[aria-pressed="true"] { border-color: var(--amarillo) !important; background: var(--rojo) !important; }
+#root #contenido.arcade .selector button :is(strong, span, small) { color: #fff !important; }
+#root #contenido.arcade .selector button strong { font: 400 20px/1 var(--juego) !important; letter-spacing: .01em; text-transform: uppercase; white-space: nowrap; }
+
+/* ---------- La ficha de la sesión ---------- */
+#root #contenido.arcade .format-detail-copy .format-service-price { font-family: var(--juego) !important; font-size: 104px; font-weight: 400 !important; letter-spacing: 0 !important; line-height: .82; color: var(--amarillo) !important; text-shadow: 5px 5px 0 var(--rojo-hondo); }
+#root #contenido.arcade .format-detail-copy .format-service-price span { font: 400 26px/1 var(--juego) !important; text-shadow: none; color: #fff !important; }
+@media (min-width: 761px) {
+  #root #contenido.arcade .format-detail-media :is(img, video) { box-sizing: border-box; border: 4px solid #fff; border-radius: 4px; box-shadow: 0 0 0 4px var(--negro), 14px 14px 0 4px var(--rojo); }
+}
+
+/* ---------- La sesión, paso a paso: fases de un combate ---------- */
+#root #contenido.arcade .training-resumen table { background: var(--trama), var(--ar-panel); box-shadow: var(--marco); border-collapse: collapse; }
+#root #contenido.arcade .training-resumen thead th { font: 400 20px/1 var(--juego); letter-spacing: .04em; text-transform: uppercase; color: var(--amarillo); }
+#root #contenido.arcade .training-resumen :is(th, td) { padding-inline: 12px !important; }
+#root #contenido.arcade .training-resumen tbody th b { display: inline-grid; place-items: center; min-width: 30px; margin-right: 6px; padding: 2px 4px; background: var(--ar-alto); font: 400 21px/1 var(--juego); color: #fff; vertical-align: middle; }
+#root #contenido.arcade .training-resumen tbody td { font: 400 22px/1 var(--juego); white-space: nowrap; color: #fff; }
+#root #contenido.arcade .training-resumen tr[data-clave] { background: rgba(255,210,30,.1); }
+#root #contenido.arcade .training-resumen tr[data-clave] th b { background: var(--amarillo); color: var(--negro); }
+#root #contenido.arcade .training-resumen tr[data-clave] td { color: var(--amarillo); }
+
+#root #contenido.arcade .training-card-image { border: 3px solid #fff; border-radius: 4px; box-shadow: 0 0 0 3px var(--negro); }
+#root #contenido.arcade .training-card-number { font-family: var(--juego); font-size: 88px; font-weight: 400 !important; letter-spacing: 0 !important; color: var(--amarillo) !important; text-shadow: 4px 4px 0 var(--negro); }
+#root #contenido.arcade .training-experience-card[data-active="true"] .training-card-image { border-color: var(--amarillo); }
+#root #contenido.arcade .training-experience-card .training-card-copy strong { font: 400 23px/1 var(--juego) !important; letter-spacing: .02em !important; text-transform: uppercase; }
+#root #contenido.arcade .training-experience-card .training-card-copy > :first-child:not(strong) { color: var(--amarillo); font: 400 21px/1 var(--juego); }
+
+#root #contenido.arcade .training-step-arrow { width: 46px; height: 46px; border: 3px solid #fff !important; border-radius: 10px; background: var(--ar-alto) !important; box-shadow: 0 4px 0 rgba(0,0,0,.55); color: #fff; font: 400 30px/1 var(--juego); }
+#root #contenido.arcade .training-step-arrow:disabled { border-color: var(--ar-canto) !important; }
+#root #contenido.arcade .training-step-arrow:not(:disabled):active { translate: 0 3px; box-shadow: 0 1px 0 rgba(0,0,0,.55); }
+#root #contenido.arcade .training-step-dot::before, #root #contenido.arcade .training-step-dot::after { border-radius: 0 !important; }
+#root #contenido.arcade .training-step-dot[data-active="true"] { background: var(--amarillo); }
+
+#root #contenido.arcade .training-experience-detail { position: relative; padding: 18px 16px 26px; border: 0; border-radius: 0; background: var(--trama), var(--ar-panel); box-shadow: var(--marco-blanco); }
+#root #contenido.arcade .training-experience-detail h3 { font: 400 27px/1 var(--juego) !important; letter-spacing: .02em !important; text-transform: uppercase; color: var(--amarillo); }
+#root #contenido.arcade .training-experience-detail::after { content: "▼"; content: "▼" / ""; position: absolute; right: 12px; bottom: 6px; font-size: 13px; color: var(--amarillo); }
+
+#root #contenido.arcade .training-experience .training-experience-level-card { display: grid; grid-template-columns: 62px minmax(0,1fr); column-gap: 14px; align-content: start; margin-bottom: 14px; padding: 14px; border: 0; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); }
+#root #contenido.arcade .training-experience .training-experience-level-card::before { content: ""; grid-row: span 2; width: 62px; height: 70px; background: url("/images/portada/cero.webp") 50% 100% / contain no-repeat; image-rendering: pixelated; }
+#root #contenido.arcade .training-experience .training-experience-level-card + .training-experience-level-card::before { background-image: url("/images/portada/nivel.webp"); }
+#root #contenido.arcade .training-experience .training-experience-level-card[hidden] { display: none; }
+#root #contenido.arcade .training-level-heading h3 { font: 400 23px/1 var(--juego) !important; letter-spacing: .02em !important; text-transform: uppercase; color: var(--amarillo); }
+#root #contenido.arcade .training-adaptado h4 { margin: 0 0 4px; font: 400 23px/1 var(--juego); letter-spacing: .02em; text-transform: uppercase; color: var(--amarillo); }
+#root #contenido.arcade .training-experience .training-experience-level-card p { margin: 0; }
+
+#root #contenido.arcade .training-primera { margin-inline: 3px; border: 0; border-radius: 0; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); }
+
+/* ---------- 8 semanas: ocho niveles ---------- */
+#root #contenido.arcade .semanas-fases > li { overflow: visible; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); }
+#root #contenido.arcade .semanas-fases img { border-radius: 0; }
+#root #contenido.arcade .semanas-fases li > div { padding: 14px; }
+#root #contenido.arcade .semanas-fases li > div > span { font: 400 22px/1 var(--juego); letter-spacing: .04em; color: var(--amarillo) !important; text-transform: uppercase; }
+#root #contenido.arcade .semanas-fases h4 { font: italic 900 30px/1 var(--comic) !important; letter-spacing: .005em !important; text-transform: uppercase; color: #fff; }
+#root #contenido.arcade .semanas-logro { margin-top: auto; }
+#root #contenido.arcade .semanas-logro b { font: 400 21px/1.1 var(--juego); letter-spacing: .02em; text-transform: uppercase; color: var(--amarillo) !important; }
+#root #contenido.arcade .semanas-logro::before { border-color: var(--ar-canto); }
+.nivel-barra { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)) auto; align-items: center; gap: 3px; margin: 8px 0 12px; }
+.nivel-barra i { height: 12px; background: #3a3d58; }
+.nivel-barra i[data-lleno] { background: var(--rojo); box-shadow: inset 0 3px 0 rgba(255,255,255,.35); }
+#root #contenido.arcade .nivel-barra b { margin-left: 6px; font: 400 19px/1 var(--juego); letter-spacing: .03em; white-space: nowrap; color: #fff; }
+
+#root #contenido.arcade .dato b { font-family: var(--juego); font-weight: 400 !important; letter-spacing: 0 !important; color: var(--amarillo) !important; -webkit-text-fill-color: var(--amarillo) !important; background: none !important; text-shadow: 6px 6px 0 var(--rojo-hondo); }
+@media (prefers-reduced-motion: reduce), (min-width: 761px) { /* en móvil con movimiento, el tamaño lo lleva movimiento.css */
+  #root #contenido.arcade .dato--sesiones b { font-size: 250px; line-height: .72; }
+  #root #contenido.arcade .dato--precio b { font-size: clamp(74px, 24vw, 108px); line-height: .76; }
+}
+#root #contenido.arcade .dato strong { font: 400 25px/1 var(--juego); letter-spacing: .02em; text-transform: uppercase; }
+
+@media (min-width: 761px) and (max-width: 1100px) { #root #contenido.arcade .semanas-section .semanas-inicio { grid-template-columns: minmax(0,1fr); gap: 16px; } }
+
+/* ---------- Lo que se abre si interesa: opciones de menú ---------- */
+#root #contenido.arcade .opcional { margin: 0 3px 20px; border: 0; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); }
+#root #contenido.arcade .plan-comparison-placement + .opcional { margin-top: 0; }
+#root #contenido.arcade .opcional[open] { box-shadow: 0 -3px 0 0 var(--amarillo), 0 3px 0 0 var(--amarillo), -3px 0 0 0 var(--amarillo), 3px 0 0 0 var(--amarillo), 0 9px 0 0 rgba(0,0,0,.55); }
+#root #contenido.arcade .opcional > summary { gap: 12px; padding: 16px 12px !important; }
+#root #contenido.arcade .opcional > summary > span { flex: 1 1 auto; min-width: 0; }
+#root #contenido.arcade .opcional > summary strong { font: 400 25px/1 var(--juego); letter-spacing: .02em; text-transform: uppercase; }
+#root #contenido.arcade .opcional > summary > span::before { content: "▶"; content: "▶" / ""; float: left; margin: 3px 9px 0 0; font-size: 13px; color: var(--rojo); }
+#root #contenido.arcade .opcional[open] > summary > span::before { color: var(--amarillo); }
+#root #contenido.arcade .opcional > summary small { margin-left: 22px; }
+#root #contenido.arcade .opcional__contenido { padding: 4px 12px 16px; }
+#root #contenido.arcade .opcional .opcional { margin-inline: 0; }
+
+/* ---------- Reseñas: bocadillos ---------- */
+#root #contenido.arcade :is(.resenas-caso, .resenas-fila, .nivel) blockquote { margin: 0; padding: 0; border: 0 !important; background: none !important; }
+#root #contenido.arcade :is(.resenas-caso, .resenas-fila, .nivel) blockquote p {
+  position: relative; margin: 0 6px 26px 0; padding: 16px; border: 3px solid var(--negro); border-radius: 18px; background: var(--hueso); box-shadow: 5px 5px 0 var(--rojo); color: var(--negro) !important; text-shadow: none;
+}
+#root #contenido.arcade :is(.resenas-caso, .resenas-fila, .nivel) blockquote p::after { content: ""; position: absolute; bottom: -17px; left: 26px; border: 14px solid transparent; border-top-color: var(--hueso); border-bottom: 0; border-left-width: 0; }
+#root #contenido.arcade :is(.resenas-caso, .resenas-fila, .nivel) cite { font: 400 22px/1 var(--juego) !important; letter-spacing: .03em; font-style: normal; color: var(--amarillo) !important; text-transform: uppercase; }
+#root #contenido.arcade .resenas-caso blockquote + blockquote { margin-top: 30px; padding-top: 0; border: 0; }
+#root #contenido.arcade .resenas-caso blockquote:first-child p { font-weight: 700; }
+#root #contenido.arcade .resenas-fila { padding-bottom: 6px; }
+#root #contenido.arcade .proof-card > blockquote { margin: 0 6px 22px 0; padding: 16px; border: 3px solid var(--negro) !important; border-radius: 18px; background: var(--hueso) !important; box-shadow: 5px 5px 0 var(--rojo); color: var(--negro) !important; }
+#root #contenido.arcade .proof-card > blockquote cite { display: block; margin-top: 10px; font: 400 21px/1 var(--juego); font-style: normal; color: var(--rojo-hondo) !important; text-transform: uppercase; }
+
+/* ---------- Precios: la tienda ---------- */
+#root #contenido.arcade .tarifa { grid-template-columns: minmax(0,1fr) auto; margin: 0 3px; padding: 18px 14px; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); }
+#root #contenido.arcade .tarifa > a { grid-column: 1 / -1; margin-top: 8px; }
+#root #contenido.arcade .tarifa h3 { font: 400 28px/1 var(--juego) !important; letter-spacing: .02em !important; text-transform: uppercase; }
+#root #contenido.arcade .tarifa b { font-family: var(--juego); font-size: 82px; font-weight: 400 !important; letter-spacing: 0 !important; color: var(--amarillo); text-shadow: 4px 4px 0 var(--rojo-hondo); }
+
+/* Los planes: tres modos, cada uno con su color */
+#root #contenido.arcade .plan-deck-nombre { position: relative; border: 3px solid var(--color); border-radius: 8px; box-shadow: 0 4px 0 rgba(0,0,0,.55); }
+#root #contenido.arcade .plan-deck-nombre :is(strong, span) { font-family: var(--juego); font-weight: 400; letter-spacing: .03em; }
+#root #contenido.arcade .plan-deck-nombre strong { font-size: 22px; line-height: 1; text-transform: uppercase; }
+#root #contenido.arcade .plan-deck-nombre span { font-size: 20px; }
+#root #contenido.arcade .plan-deck-nombre[aria-pressed="true"] { border-color: var(--amarillo); }
+#root #contenido.arcade .plan-deck-nombre[aria-pressed="true"]::before { content: ""; position: absolute; top: -12px; left: calc(50% - 9px); border: 9px solid transparent; border-top-color: var(--amarillo); border-bottom: 0; }
+#root #contenido.arcade .plan-deck-nombres { margin-bottom: 18px; padding-top: 10px; }
+#root #contenido.arcade .plan-card { border: 4px solid var(--claro) !important; border-radius: 10px !important; }
+#root #contenido.arcade .plan-card h3 { font-family: var(--comic) !important; font-size: 54px !important; font-style: italic; font-weight: 900; letter-spacing: .005em !important; text-transform: uppercase !important; text-shadow: 2px 2px 0 var(--negro), 4px 4px 0 var(--hondo); }
+#root #contenido.arcade .plan-card :is(.plan-card-top, .plan-card-top > span, .plan-skill-rank, .plan-feature-index, .plan-popular-badge) { font-family: var(--juego) !important; font-size: 20px !important; font-weight: 400 !important; letter-spacing: .05em !important; text-transform: uppercase; }
+#root #contenido.arcade .plan-card .plan-skill-rank { font-size: 18px !important; white-space: nowrap; }
+#root #contenido.arcade .plan-card .plan-skill-emblem { border-radius: 4px !important; font-family: var(--juego) !important; font-weight: 400 !important; box-shadow: 0 0 0 3px var(--claro) !important; }
+#root #contenido.arcade .plan-card :is(.plan-stat-bars, .plan-stat-bars > *) { border-radius: 0 !important; }
+#root #contenido.arcade .plan-card .plan-stat-bars > * { min-height: 9px; }
+#root #contenido.arcade .plan-card .plan-card-price strong { font-family: var(--juego) !important; font-size: 92px; font-weight: 400 !important; letter-spacing: 0 !important; text-shadow: 4px 4px 0 var(--hondo); }
+#root #contenido.arcade .plan-card .plan-card-price span { font: 400 24px/1 var(--juego) !important; }
+#root #contenido.arcade .plan-card .plan-feature-copy strong { font: 400 21px/1.05 var(--juego) !important; letter-spacing: .02em !important; text-transform: uppercase; }
+#root #contenido.arcade .plan-card .plan-card-content { align-self: stretch; width: 100%; }
+#root #contenido.arcade .plan-card .plan-feature-index { display: block !important; }
+#root #contenido.arcade .plan-card .plan-card-action {
+  min-height: 58px; border: 3px solid #fff !important; border-radius: 10px !important; background: var(--claro) !important; color: var(--negro) !important; box-shadow: 0 5px 0 rgba(0,0,0,.55), 0 0 0 3px var(--negro) !important;
+  font: 400 24px/1 var(--juego) !important; letter-spacing: .02em !important; text-transform: uppercase !important;
+}
+#root #contenido.arcade .plan-card .plan-card-action span { font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; color: inherit !important; }
+#root #contenido.arcade .plan-comparison-toggle { padding: 16px 12px; border: 0; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); font: 400 24px/1 var(--juego) !important; letter-spacing: .02em !important; text-transform: uppercase; }
+#root #contenido.arcade .plan-comparison-panel { box-shadow: var(--marco); }
+#root #contenido.arcade .plan-comparison-table thead th { font: 400 21px/1 var(--juego); letter-spacing: .03em; text-transform: uppercase; color: var(--amarillo); }
+
+/* ---------- El entrenador: ficha de luchador ---------- */
+#root #contenido.arcade .credential-gallery__item { border: 0; border-radius: 0; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); }
+#root #contenido.arcade .credential-gallery__proofhead { padding: 12px 10px !important; }
+#root #contenido.arcade .credential-gallery__proofhead > strong:is(strong, #x) { font: italic 900 clamp(42px, 14vw, 64px)/1 var(--comic) !important; letter-spacing: 0 !important; color: var(--amarillo); text-shadow: 4px 4px 0 var(--rojo-hondo); } /* con la letra de juego, «3.º» se leía «3.o» */
+#root #contenido.arcade .credential-gallery__open { border-radius: 0; }
+#root #contenido.arcade .founder-human img { border: 3px solid #fff; border-radius: 4px; box-shadow: 0 0 0 3px var(--negro), 8px 8px 0 3px var(--rojo); box-sizing: border-box; }
+#root #contenido.arcade .founder-human figcaption { width: fit-content; margin-top: 16px; padding: 3px 10px; background: var(--hueso); color: var(--negro); font: italic 800 15px/1.25 var(--comic); letter-spacing: .02em; text-transform: uppercase; }
+@media (max-width: 760px) {
+  #root #contenido.arcade .founder-section > .founder-human figure:first-child { margin-inline: 0; }
+  #root #contenido.arcade .founder-section > .founder-human figure:first-child figcaption { padding-inline: 10px; }
+}
+
+/* ---------- La reserva: pulsar Start ---------- */
+#root #contenido.arcade .resumen { margin-inline: 3px; padding: 18px 14px; border: 0; border-radius: 0; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); }
+#root #contenido.arcade .resumen__opciones button { border: 3px solid var(--ar-canto); border-radius: 8px; background: var(--ar-alto); }
+#root #contenido.arcade .resumen__opciones button strong { font: 400 22px/1 var(--juego); letter-spacing: .02em; text-transform: uppercase; }
+#root #contenido.arcade .resumen__opciones button[aria-pressed="true"] { border-color: var(--amarillo); background: var(--rojo); }
+#root #contenido.arcade .resumen__opciones button[aria-pressed="true"] :is(strong, small) { color: #fff; }
+#root #contenido.arcade .resumen dt { font: 400 20px/1 var(--juego); letter-spacing: .03em; text-transform: uppercase; color: var(--amarillo) !important; }
+#root #contenido.arcade .resumen dd strong { font: 400 27px/1.05 var(--juego); letter-spacing: .02em; }
+
+#root #contenido.arcade .sml-booking__month :is(strong, h3, h4, p, span) { font: 400 28px/1 var(--juego); letter-spacing: .03em; text-transform: uppercase; }
+#root #contenido.arcade .sml-booking__month button { border: 3px solid #fff; border-radius: 10px; background: var(--ar-alto); box-shadow: 0 4px 0 rgba(0,0,0,.55); color: #fff; }
+#root #contenido.arcade .sml-booking__month button:disabled { border-color: var(--ar-canto); }
+#root #contenido.arcade .sml-booking__weekday { font: 400 19px/1 var(--juego); color: var(--amarillo); }
+#root #contenido.arcade .sml-booking__day { border-radius: 0; font: 400 23px/1 var(--juego); }
+#root #contenido.arcade .sml-booking__day.is-available { border: 2px solid var(--amarillo); background: var(--ar-alto); color: #fff; }
+#root #contenido.arcade .sml-booking__day.is-selected { border-color: #fff; background: var(--rojo); color: #fff; }
+#root #contenido.arcade .sml-booking__time-list button { border: 2px solid var(--ar-canto); border-radius: 6px; background: var(--ar-alto); font: 400 23px/1 var(--juego); letter-spacing: .03em; }
+#root #contenido.arcade .sml-booking__time-list button:is(:hover, :focus-visible) { border-color: var(--amarillo); }
+#root #contenido.arcade .booking-grid--secondary > article { border: 0; border-radius: 0; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); }
+#root #contenido.arcade .booking-grid--secondary { padding-inline: 3px; }
+
+#root #contenido.arcade .booking-steps { counter-reset: paso; padding: 0; list-style: none; }
+#root #contenido.arcade .booking-steps > li { position: relative; margin: 0 3px 20px; padding: 14px 14px 14px 62px; border: 0; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); counter-increment: paso; }
+#root #contenido.arcade .booking-steps > li::before { content: counter(paso); content: counter(paso) / ""; position: absolute; top: 14px; left: 14px; display: grid; place-items: center; width: 36px; height: 36px; background: var(--amarillo); color: var(--negro); font: 400 28px/1 var(--juego); }
+#root #contenido.arcade .booking-steps strong { display: block; font: 400 26px/1 var(--juego); letter-spacing: .03em; text-transform: uppercase; color: var(--amarillo); }
+
+#root #contenido.arcade .faq article { margin: 0 3px 16px; border: 0; background: var(--ar-panel); box-shadow: var(--marco); }
+#root #contenido.arcade .faq article button { gap: 10px; padding-inline: 12px; font-size: 16.5px; text-align: left; }
+#root #contenido.arcade .faq article button::before { content: "▶"; content: "▶" / ""; flex: none; font-size: 12px; color: var(--rojo); }
+#root #contenido.arcade .faq article button > span { margin-left: auto; font-family: var(--juego); font-size: 30px; color: var(--amarillo) !important; }
+#root #contenido.arcade .faq article button[aria-expanded="true"] { color: var(--amarillo) !important; }
+#root #contenido.arcade .faq article button[aria-expanded="true"]::before { color: var(--amarillo); }
+#root #contenido.arcade .faq article > p { padding-inline: 14px !important; }
+
+/* ---------- Packs y kit: el inventario ---------- */
+#root #contenido.arcade .kit-upsell { border: 0; border-radius: 0; background: none; padding-inline: 0; }
+#root #contenido.arcade .kit-upsell-heading h3 { font: italic 900 38px/1 var(--comic) !important; text-transform: uppercase; text-shadow: 2px 2px 0 var(--negro), 4px 4px 0 var(--rojo); }
+#root #contenido.arcade .kit-picker-label { font: 400 22px/1.1 var(--juego) !important; letter-spacing: .04em !important; text-transform: uppercase; color: var(--amarillo); }
+#root #contenido.arcade :is(.kit-picker-label > b, .kit-included-item b, .kit-included-list li > b) { font: 400 22px/1 var(--juego); color: var(--amarillo) !important; }
+#root #contenido.arcade .kit-color-option { border: 3px solid var(--ar-canto); border-radius: 8px; background: var(--ar-alto); }
+#root #contenido.arcade .kit-color-option.is-selected { border-color: var(--amarillo) !important; background: var(--rojo) !important; box-shadow: none; }
+#root #contenido.arcade .kit-color-option.is-selected :is(strong, small, b, span) { color: #fff !important; }
+#root #contenido.arcade .kit-color-option > :is(strong, b) { font: 400 23px/1 var(--juego); letter-spacing: .02em; }
+#root #contenido.arcade :is(.kit-product-main-image, .kit-included-item) { border: 0; border-radius: 0; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); }
+#root #contenido.arcade .kit-included-item { margin: 0 3px 18px; }
+#root #contenido.arcade .kit-upsell-price { font: 400 70px/.9 var(--juego) !important; color: var(--amarillo) !important; text-shadow: 4px 4px 0 var(--rojo-hondo); }
+
+/* ---------- Empresas ---------- */
+#root #contenido.arcade .business-section :is(.b2b-offer, .b2b-proposal, .b2b-process article, .b2b-fact) { border: 0; border-radius: 0; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); }
+#root #contenido.arcade .business-section :is(.b2b-offer, .b2b-proposal) h3, #root #contenido.arcade .business-section .b2b-process strong { font: 400 27px/1 var(--juego) !important; letter-spacing: .02em !important; text-transform: uppercase; color: #fff; }
+#root #contenido.arcade .business-section .b2b-fact { min-width: 0; padding: 10px 7px; }
+#root #contenido.arcade .business-section .b2b-facts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; padding-inline: 3px; }
+#root #contenido.arcade .business-section .b2b-fact span { font-size: 11px; letter-spacing: 0; overflow-wrap: anywhere; }
+#root #contenido.arcade .business-section .b2b-fact strong { font: 400 clamp(30px, 9vw, 52px)/.9 var(--juego) !important; color: var(--amarillo) !important; }
+
+/* ---------- Grupos ---------- */
+#root #contenido.arcade .format-group-toggle { min-height: 56px; margin-inline: 3px; padding: 10px 12px; border: 0; background: var(--trama), var(--ar-panel); box-shadow: var(--marco); font: 400 23px/1.05 var(--juego) !important; letter-spacing: .02em !important; text-transform: uppercase; }
+#root #contenido.arcade .grupos-abiertos > button { border: 3px solid var(--ar-canto); border-radius: 8px; background: var(--ar-panel); }
+#root #contenido.arcade .grupos-abiertos > button[aria-expanded="true"] { border-color: var(--amarillo); border-radius: 8px 8px 0 0; }
+#root #contenido.arcade .grupos-abiertos > button strong { font: 400 23px/1 var(--juego); letter-spacing: .02em; }
+#root #contenido.arcade .grupos-abiertos em { font: 400 21px/1 var(--juego); color: var(--amarillo); }
+#root #contenido.arcade .grupos-abiertos__alta { border: 3px solid var(--amarillo); border-top: 0; border-radius: 0 0 8px 8px; }
+
+#root #contenido.arcade .grupos-abiertos > p:first-child { font: 400 27px/1 var(--juego) !important; letter-spacing: .02em; text-transform: uppercase; }
+#root #contenido.arcade .sx__cta { min-height: 56px; border: 3px solid #fff !important; border-radius: 10px !important; background: var(--ar-alto) !important; color: #fff !important; box-shadow: 0 5px 0 rgba(0,0,0,.55) !important; font: 400 23px/1.05 var(--juego) !important; letter-spacing: .02em !important; text-transform: uppercase !important; }
+#root #contenido.arcade .sx__cta--lleno { background: var(--rojo) !important; box-shadow: 0 5px 0 var(--rojo-hondo) !important; }
+#root #contenido.arcade .gf__chips button { border: 3px solid var(--ar-canto) !important; border-radius: 8px; background: var(--ar-panel) !important; }
+#root #contenido.arcade .gf__chips button[aria-pressed="true"] { border-color: var(--amarillo) !important; background: var(--rojo) !important; color: #fff !important; }
+#root #contenido.arcade .gf__f input:not([type="radio"], [type="checkbox"]) { border: 3px solid var(--ar-canto); border-radius: 8px; background: var(--ar-panel); }
+
+/* ---------- Comparar, días por semana y lo que corrijo ---------- */
+#root #contenido.arcade .comparar td > a { border: 2px solid #fff !important; border-radius: 8px; font: 400 19px/1 var(--juego) !important; letter-spacing: .02em; text-transform: uppercase; }
+#root #contenido.arcade .comparar td:nth-child(2) > a { --orange: var(--rojo); background: var(--rojo) !important; color: #fff !important; }
+#root #contenido.arcade .comparar th > strong { font: 400 22px/1 var(--juego); letter-spacing: .02em; text-transform: uppercase; color: var(--amarillo); }
+#root #contenido.arcade .comparar th > b { font-family: var(--juego); font-size: 30px; font-weight: 400; letter-spacing: 0; }
+#root #contenido.arcade .semanas-dias button { border: 3px solid var(--ar-canto); border-radius: 8px; background: var(--ar-alto); }
+#root #contenido.arcade .semanas-dias button[aria-pressed="true"] { border-color: var(--amarillo) !important; background: var(--rojo) !important; }
+#root #contenido.arcade .semanas-dias strong { font: 400 24px/1 var(--juego); text-transform: uppercase; }
+#root #contenido.arcade .semanas-texto .semanas-lema { border-left-color: var(--rojo); }
+#root #contenido.arcade .nivel__corrijo img, #root #contenido.arcade .nivel__par :is(img, video) { box-sizing: border-box; border: 3px solid #fff; border-radius: 4px; }
+#root #contenido.arcade .nivel__corrijo h3 { font: 400 24px/1 var(--juego) !important; letter-spacing: .02em !important; text-transform: uppercase; color: var(--amarillo); }
+
+/* ---------- El formulario de la reserva ---------- */
+#root #contenido.arcade .sml-booking__opciones span { border: 3px solid var(--ar-canto); border-radius: 8px; background: var(--ar-alto); font: 400 21px/1 var(--juego); letter-spacing: .02em; text-transform: uppercase; }
+#root #contenido.arcade .sml-booking__opciones input:checked + span { border-color: var(--amarillo); background: var(--rojo); color: #fff; }
+#root #contenido.arcade .sml-booking__form input:not([type="radio"], [type="checkbox"]) { border: 3px solid var(--ar-canto); border-radius: 8px; background: var(--ar-panel); }
+#root #contenido.arcade .sml-booking__form input:not([type="radio"], [type="checkbox"]):focus { border-color: var(--amarillo); }
+
+/* ---------- Móviles estrechos: que ningún rótulo se corte ---------- */
+#root #contenido.arcade .training-primera .portada__accion span { min-width: 0; white-space: normal; }
+@media (max-width: 380px) {
+  #root #contenido.arcade .training-primera .portada__accion { gap: 7px; padding-inline: 6px; font-size: 20px; }
+  #root #contenido.arcade .comparar th > strong { font-size: 17px; letter-spacing: 0; }
+  #root #contenido.arcade .kit-color-option { padding-inline: 4px; }
+  #root #contenido.arcade .kit-color-option > :is(strong, b) { font-size: 18px; letter-spacing: 0; }
+}
+
+/* ---------- Pie: Madrid de fondo, como arriba ---------- */
+#root .footer.footer--arcade { position: relative; padding-top: 150px !important; border-top: 0; background: var(--carbon); }
+#root .footer.footer--arcade::before { content: ""; position: absolute; inset: 0 0 auto; height: 120px; background: url("/images/portada/madrid.webp") 60% 100% / cover no-repeat; -webkit-mask-image: linear-gradient(rgba(0,0,0,0), #000 40%); mask-image: linear-gradient(rgba(0,0,0,0), #000 40%); }
+#root .footer.footer--arcade strong { font: 400 23px/1 var(--juego) !important; letter-spacing: .04em !important; text-transform: uppercase; color: var(--amarillo); }
